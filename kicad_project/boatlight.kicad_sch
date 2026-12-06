@@ -3817,6 +3817,20 @@
 		)
 		(uuid "f8a98b7c-5de6-43c5-ad02-43230da4088e")
 	)
+	(wire
+		(pts
+			(xy 360.68 125.73)
+			(xy 365.76 125.73)
+		)
+		(uuid "3c5166c0-2a32-4ea9-a4ef-5d183142e9de")
+	)
+	(wire
+		(pts
+			(xy 360.68 133.35)
+			(xy 365.76 133.35)
+		)
+		(uuid "c3e504ae-d6de-4463-ae1d-2ff74f607789")
+	)
 	(text "GREEN SIDE LEDs (F.Cu)"
 		(at 15.24 26.67 0)
 		(effects
@@ -4916,10 +4930,10 @@
 	)
 	
   
-  (text "4. MODE SWITCH & WHITE STERN LIGHT:\n   - SW2: SHOU HAN MSK12C02 right-angle SMD SPDT slide (LCSC C431540), F.Cu top edge (End A)\n     COM -> VLED, pin 1 -> EN_NAV (U2/U3 CTRL, red/green), pin 3 -> EN_STERN (U4 CTRL, white)\n     Switches only the TPS61165 CTRL pins (800k internal pull-down, ~5uA), not battery current\n   - C12/C13 100nF hold CTRL high through contact bounce (prevents EasyScale entry);\n     deselected driver shuts down ~0.2s after the slide moves\n   - U4 TPS61165 drives 6x Samsung LM301H EVO 5000K (C17397252) in one series string,\n     D18-D20 on F.Cu + D21-D23 on B.Cu, R3 4.3R -> 46.5mA, Vout ~16.4V\n   - ~30 lm per LED (~90 lm per side, ~180 lm total); ~9.5 cd on-axis per LED,\n     ~28 cd per side on-axis, ~16 cd per side at 56deg (2nm stern = 4.3cd)\n   - Battery draw ~222mA at 3.7V (red/green ~230mA) -> ~8h on 1800mAh, matches nav mode"
+  (text "4. MODE SWITCH & WHITE STERN LIGHT:\n   - SW2: SHOU HAN MSK12C02 right-angle SMD SPDT slide (LCSC C431540), F.Cu top edge (End A)\n     COM -> VLED, pin 1 -> EN_NAV (U2/U3 CTRL, red/green), pin 3 -> EN_STERN (U4 CTRL, white)\n     Switches only the TPS61165 CTRL pins (800k internal pull-down, ~5uA), not battery current\n   - C12/C13 100nF hold CTRL high through contact bounce (prevents EasyScale entry);\n     deselected driver shuts down ~0.2s after the slide moves\n   - U4 TPS61165 drives 6x Samsung LM301H EVO 5000K (C17397252) in one series string,\n     D18-D20 on F.Cu + D21-D23 on B.Cu, R3 4.7R -> 42.6mA, Vout ~16.3V\n   - ~27.5 lm per LED (~82 lm per side, ~165 lm total); ~8.7 cd on-axis per LED,\n     ~26 cd per side on-axis, ~15 cd per side at 56deg (2nm stern = 4.3cd)\n   - Battery draw ~202mA at 3.7V (red/green ~230mA) -> ~8.9h on 1800mAh\n5. JLCPCB BASIC PARTS (no extended-part fee): R2 || R4 = 2x 5.1R (C17724) = 2.55R, 78.4mA red;\n   R3 4.7R (C17675); D15-D17 B5819W SL (C8598); C4/C6/C11 CL21B105KBFNNNE (C28323)"
     (at 243.84 213.36 0)
     (effects (font (size 1.8 1.8)) (justify left top))
-    (uuid "08fd5eec-087a-4e20-b8a0-d70a2aac84e5")
+    (uuid "f36114fc-bff8-48a5-8284-f52b3b49eeff")
   )(symbol
 		(lib_id "power:GND")
 		(at 190.5 76.2 0)
@@ -5752,7 +5766,7 @@
 				)
 			)
 		)
-		(property "Value" "2.55R"
+		(property "Value" "5.1R"
 			(at 360.68 129.54 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5795,7 +5809,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2933407"
+		(property "LCSC" "C17724"
 			(at 360.68 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -5806,7 +5820,7 @@
 				)
 			)
 		)
-		(property "MPN" "FRC0805F2R55TS"
+		(property "MPN" "0805W8F510KT5E"
 			(at 360.68 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -6007,7 +6021,7 @@
 				)
 			)
 		)
-		(property "Value" "MBR0540"
+		(property "Value" "B5819W"
 			(at 365.76 114.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6028,7 +6042,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.mccsemi.com/up_pdf/MBR0520~MBR0580(SOD123).pdf"
+		(property "Datasheet" ""
 			(at 365.76 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -6039,7 +6053,7 @@
 				)
 			)
 		)
-		(property "Description" "40V 0.5A Schottky Power Rectifier Diode, SOD-123"
+		(property "Description" "40V 1A Schottky Barrier Rectifier Diode, SOD-123"
 			(at 365.76 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -6050,7 +6064,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C21353"
+		(property "LCSC" "C8598"
 			(at 365.76 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -6061,7 +6075,7 @@
 				)
 			)
 		)
-		(property "MPN" "MBR0540T1G"
+		(property "MPN" "B5819W SL"
 			(at 365.76 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -7270,7 +7284,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C126592"
+		(property "LCSC" "C28323"
 			(at 381 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -7281,7 +7295,7 @@
 				)
 			)
 		)
-		(property "MPN" "GCM21BR71H105KA03L"
+		(property "MPN" "CL21B105KBFNNNE"
 			(at 381 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -8733,7 +8747,7 @@
 				)
 			)
 		)
-		(property "Value" "MBR0540"
+		(property "Value" "B5819W"
 			(at 365.76 68.58 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8754,7 +8768,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.mccsemi.com/up_pdf/MBR0520~MBR0580(SOD123).pdf"
+		(property "Datasheet" ""
 			(at 365.76 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -8765,7 +8779,7 @@
 				)
 			)
 		)
-		(property "Description" "40V 0.5A Schottky Power Rectifier Diode, SOD-123"
+		(property "Description" "40V 1A Schottky Barrier Rectifier Diode, SOD-123"
 			(at 365.76 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -8776,7 +8790,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C21353"
+		(property "LCSC" "C8598"
 			(at 365.76 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -8787,7 +8801,7 @@
 				)
 			)
 		)
-		(property "MPN" "MBR0540T1G"
+		(property "MPN" "B5819W SL"
 			(at 365.76 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -10976,7 +10990,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C126592"
+		(property "LCSC" "C28323"
 			(at 381 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -10987,7 +11001,7 @@
 				)
 			)
 		)
-		(property "MPN" "GCM21BR71H105KA03L"
+		(property "MPN" "CL21B105KBFNNNE"
 			(at 381 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -11347,7 +11361,7 @@
 				)
 			)
 		)
-		(property "Value" "MBR0540"
+		(property "Value" "B5819W"
 			(at 365.76 161.29 0)
 			(effects
 				(font
@@ -11364,7 +11378,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.mccsemi.com/up_pdf/MBR0520~MBR0580(SOD123).pdf"
+		(property "Datasheet" ""
 			(at 365.76 158.75 0)
 			(hide yes)
 			(effects
@@ -11373,7 +11387,7 @@
 				)
 			)
 		)
-		(property "Description" "40V 0.5A Schottky Power Rectifier Diode, SOD-123"
+		(property "Description" "40V 1A Schottky Barrier Rectifier Diode, SOD-123"
 			(at 365.76 158.75 0)
 			(hide yes)
 			(effects
@@ -11382,7 +11396,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C21353"
+		(property "LCSC" "C8598"
 			(at 365.76 158.75 0)
 			(hide yes)
 			(effects
@@ -11391,7 +11405,7 @@
 				)
 			)
 		)
-		(property "MPN" "MBR0540T1G"
+		(property "MPN" "B5819W SL"
 			(at 365.76 158.75 0)
 			(hide yes)
 			(effects
@@ -11462,7 +11476,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C126592"
+		(property "LCSC" "C28323"
 			(at 381 163.83 0)
 			(hide yes)
 			(effects
@@ -11471,7 +11485,7 @@
 				)
 			)
 		)
-		(property "MPN" "GCM21BR71H105KA03L"
+		(property "MPN" "CL21B105KBFNNNE"
 			(at 381 163.83 0)
 			(hide yes)
 			(effects
@@ -11505,7 +11519,7 @@
 				)
 			)
 		)
-		(property "Value" "4.3R"
+		(property "Value" "4.7R"
 			(at 360.68 176.53 90)
 			(effects
 				(font
@@ -11540,7 +11554,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17669"
+		(property "LCSC" "C17675"
 			(at 360.68 176.53 0)
 			(hide yes)
 			(effects
@@ -11549,7 +11563,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F430KT5E"
+		(property "MPN" "0805W8F470KT5E"
 			(at 360.68 176.53 0)
 			(hide yes)
 			(effects
@@ -12766,6 +12780,84 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "Device:R")
+		(at 365.76 129.54 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "88fc0028-9fa0-4b7a-bef6-7c1384e27ad1")
+		(property "Reference" "R4"
+			(at 367.792 129.54 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "5.1R"
+			(at 365.76 129.54 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 365.76 129.54 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 365.76 129.54 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 365.76 129.54 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "LCSC" "C17724"
+			(at 365.76 129.54 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F510KT5E"
+			(at 365.76 129.54 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(embedded_fonts no)
 	(sheet_instances
 		(path "/"
