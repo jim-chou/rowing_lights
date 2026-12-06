@@ -4582,6 +4582,62 @@
 		)
 		(uuid "8496e56e-5cde-4280-86eb-66d892e0e7f4")
 	)
+	(wire
+		(pts
+			(xy 360.68 80.01)
+			(xy 365.76 80.01)
+		)
+		(uuid "1d5f4d10-c534-4167-a117-a193085c5030")
+	)
+	(wire
+		(pts
+			(xy 360.68 87.63)
+			(xy 365.76 87.63)
+		)
+		(uuid "05f53aad-1e81-4da6-aa1e-5c47c53d8c1f")
+	)
+	(wire
+		(pts
+			(xy 33.02 74.93)
+			(xy 33.02 72.39)
+		)
+		(uuid "0d4c79d9-6820-46c8-b634-946476fd0ce6")
+	)
+	(wire
+		(pts
+			(xy 33.02 82.55)
+			(xy 33.02 85.09)
+		)
+		(uuid "4b44598d-0cfe-4cfb-88ad-6cb944cea976")
+	)
+	(wire
+		(pts
+			(xy 58.42 74.93)
+			(xy 58.42 72.39)
+		)
+		(uuid "bd0568f1-ce74-4b29-b6ac-516dd9ddb433")
+	)
+	(wire
+		(pts
+			(xy 58.42 82.55)
+			(xy 58.42 85.09)
+		)
+		(uuid "eae05f92-8f50-4705-a0ed-6c4d2b9c1312")
+	)
+	(wire
+		(pts
+			(xy 83.82 74.93)
+			(xy 83.82 72.39)
+		)
+		(uuid "b9e0d72b-a50c-4126-8b62-fe49eac16777")
+	)
+	(wire
+		(pts
+			(xy 83.82 82.55)
+			(xy 83.82 85.09)
+		)
+		(uuid "51a8bf43-fd16-4d46-aeeb-3c09c65132c1")
+	)
 	(text "GREEN SIDE LEDs (F.Cu)"
 		(at 15.24 26.67 0)
 		(effects
@@ -4671,6 +4727,16 @@
 		)
 		(uuid "f36114fc-bff8-48a5-8284-f52b3b49eeff")
 	)
+	(text "BOW LIGHT REV 2.0 - DUAL-SIDE SCHEMATIC SUMMARY\n\n1. POWER & CHARGING (B.Cu End A):\n   - J1, J3: 2x SHOU HAN TYPE-C 6PFS 4J-H7.5 IPX8 6-pin power-only USB-C receptacles\n     (LCSC C3020034), flush at End A (Y=0), J1 at X=45.5mm, J3 at X=33mm\n   - J1/J3 VBUS tied directly (no ORing diodes) - charge from one port at a time\n   - R13, R14 (J1) and R18, R19 (J3): 5.1k 0805 CC1/CC2 pull-downs to GND, separate\n     per port so each USB-C source enables 5V independently\n   - U1: TP4056 SOP-8-EP Linear LiPo Charger (R15 = 2k PROG -> 600mA charge rate)\n   - D13 (Red 0805 + R16 1k): CHRG active indicator; D14 (Green 0805 + R17 1k): STDBY full charge\n   - C1, C2: 10uF 0805 X5R decoupling capacitors on VBUS and VBAT\n\n2. BATTERY & SWITCHING (F.Cu):\n   - J2: JST PH 2.0mm 2-pin header for YDL 113442 (3.7V 1800mAh LiPo, 44x34x11mm at End B)\n   - SW1: Omron D2HW-BR231DR IP67 SPDT Sealed Microswitch (LCSC C2734499), right-angle terminals,\n     lying on F.Cu at End A (X=1.8..15.1mm), lever overhangs top edge toward +X\n     COM -> VBAT, NO -> VLED (Switched 3.7V rail), NC -> No Connect\n   - Reverse polarity: Q1 AO3401A P-FET high side (D=BAT_RAW from J2, S=VBAT); R5 1M holds\n     gate off, Q2 AO3400A (gate=BAT_RAW) pulls it on only when the cell is the right way round,\n     so USB charging cannot back-feed a reversed cell. ~60-85mOhm loss, ~4uA idle draw\n   - D24 red 0805 + R6 1k from GND to BAT_RAW: lights (~1.7mA) only when battery is reversed\n\n3. ILLUMINATION ARRAYS (Runtime ~6 hrs 1800mAh cell):\n   3 OSRAM LEDs per side, 42.6 mA green and 78.4 mA red\n   - Green (STBD): OSLON Signal LV CRBP.01, 505nm, ~14 lm / ~4.5 cd per LED\n     (~42 lm / ~13 cd per side; bin range 8.6-18 lm per LED)\n   - Red (PORT): OSLON Signal LJ CRBP.01, 625nm, ~22 lm / ~7 cd per LED\n     (~66 lm / ~21 cd per side; bin range 14-29 lm per LED)\n   Typical values at 25C, scaled linearly from 350 mA datasheet flux; 120deg Lambertian\n\n   COLREG Annex I bins (check reel label \"Brightness-Wavelength-Vf\", e.g. JZ-3-3A):\n   - Red LJ CRBP.01: use wavelength group 3..7 (>=616nm), reject group 2 (612-616nm,\n     straddles COLREG red limit y<=0.320). Any brightness group JZ..LX OK for 1nm.\n   - Green LV CRBP.01: use wavelength group B..D (496-512.5nm), reject group A\n     (492-496nm, chromaticity below COLREG green boundary). Any brightness KX..LY OK.\n   - Worst-case brightness (JZ red / KX green) ~2.5 cd / ~1.5 cd per LED at 56deg\n     -> meets 0.9 cd (1nm, vessel <12m). 2nm (4.3cd) not guaranteed."
+		(at 23.876 117.856 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+			(justify left top)
+		)
+		(uuid "ba0060a8-cbb4-4264-a91e-cfc23fc66cee")
+	)
 	(label "CHRG_LED_A"
 		(at 170.18 107.95 0)
 		(effects
@@ -4690,16 +4756,6 @@
 			(justify right bottom)
 		)
 		(uuid "03c721cd-d6f9-47ef-aa28-fa3601bdc0e3")
-	)
-	(label "LED9_K"
-		(at 45.72 85.09 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "05a67373-5ff4-485c-8433-341dbd2dd1b6")
 	)
 	(label "LED1_K"
 		(at 20.32 44.45 0)
@@ -4931,16 +4987,6 @@
 		)
 		(uuid "523359d1-a064-43dd-a6bd-abf6192558b7")
 	)
-	(label "LED7_K"
-		(at 20.32 85.09 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "56760119-8681-4fb4-96a9-5d76fddfaeac")
-	)
 	(label "J3_CC2"
 		(at 281.94 110.49 0)
 		(effects
@@ -4970,16 +5016,6 @@
 			(justify left bottom)
 		)
 		(uuid "5eb725e7-3322-4bc1-9413-f213240bcdea")
-	)
-	(label "LED8_K"
-		(at 71.12 85.09 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7000eff6-407b-4be8-94b2-b58bf5411759")
 	)
 	(label "VOUT_CY"
 		(at 20.32 31.75 0)
@@ -5749,12 +5785,97 @@
 		)
 		(uuid "fc3bfdde-6d14-4753-8964-4416b9975d39")
 	)
-	
-  (text "BOW LIGHT REV 2.0 - DUAL-SIDE SCHEMATIC SUMMARY\n\n1. POWER & CHARGING (B.Cu End A):\n   - J1, J3: 2x SHOU HAN TYPE-C 6PFS 4J-H7.5 IPX8 6-pin power-only USB-C receptacles\n     (LCSC C3020034), flush at End A (Y=0), J1 at X=45.5mm, J3 at X=33mm\n   - J1/J3 VBUS tied directly (no ORing diodes) - charge from one port at a time\n   - R13, R14 (J1) and R18, R19 (J3): 5.1k 0805 CC1/CC2 pull-downs to GND, separate\n     per port so each USB-C source enables 5V independently\n   - U1: TP4056 SOP-8-EP Linear LiPo Charger (R15 = 2k PROG -> 600mA charge rate)\n   - D13 (Red 0805 + R16 1k): CHRG active indicator; D14 (Green 0805 + R17 1k): STDBY full charge\n   - C1, C2: 10uF 0805 X5R decoupling capacitors on VBUS and VBAT\n\n2. BATTERY & SWITCHING (F.Cu):\n   - J2: JST PH 2.0mm 2-pin header for YDL 113442 (3.7V 1800mAh LiPo, 44x34x11mm at End B)\n   - SW1: Omron D2HW-BR231DR IP67 SPDT Sealed Microswitch (LCSC C2734499), right-angle terminals,\n     lying on F.Cu at End A (X=1.8..15.1mm), lever overhangs top edge toward +X\n     COM -> VBAT, NO -> VLED (Switched 3.7V rail), NC -> No Connect\n   - Reverse polarity: Q1 AO3401A P-FET high side (D=BAT_RAW from J2, S=VBAT); R5 1M holds\n     gate off, Q2 AO3400A (gate=BAT_RAW) pulls it on only when the cell is the right way round,\n     so USB charging cannot back-feed a reversed cell. ~60-85mOhm loss, ~4uA idle draw\n   - D24 red 0805 + R6 1k from GND to BAT_RAW: lights (~1.7mA) only when battery is reversed\n\n3. ILLUMINATION ARRAYS (Runtime ~6 hrs 1800mAh cell):\n   3 OSRAM LEDs per side, 42.6 mA green and 78.4 mA red\n   - Green (STBD): OSLON Signal LV CRBP.01, 505nm, ~14 lm / ~4.5 cd per LED\n     (~42 lm / ~13 cd per side; bin range 8.6-18 lm per LED)\n   - Red (PORT): OSLON Signal LJ CRBP.01, 625nm, ~22 lm / ~7 cd per LED\n     (~66 lm / ~21 cd per side; bin range 14-29 lm per LED)\n   Typical values at 25C, scaled linearly from 350 mA datasheet flux; 120deg Lambertian\n\n   COLREG Annex I bins (check reel label \"Brightness-Wavelength-Vf\", e.g. JZ-3-3A):\n   - Red LJ CRBP.01: use wavelength group 3..7 (>=616nm), reject group 2 (612-616nm,\n     straddles COLREG red limit y<=0.320). Any brightness group JZ..LX OK for 1nm.\n   - Green LV CRBP.01: use wavelength group B..D (496-512.5nm), reject group A\n     (492-496nm, chromaticity below COLREG green boundary). Any brightness KX..LY OK.\n   - Worst-case brightness (JZ red / KX green) ~2.5 cd / ~1.5 cd per LED at 56deg\n     -> meets 0.9 cd (1nm, vessel <12m). 2nm (4.3cd) not guaranteed."
-    (at 23.876 117.856 0)
-    (effects (font (size 2.54 2.54)) (justify left top))
-    (uuid "ba0060a8-cbb4-4264-a91e-cfc23fc66cee")
-  )(symbol
+	(label "LED7A_K"
+		(at 20.32 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "382a9ff0-555f-4001-95f4-84b6a89ee110")
+	)
+	(label "LED9A_K"
+		(at 45.72 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "63aa09bb-6e63-47bf-b05f-1173dc3c4759")
+	)
+	(label "LED11A_K"
+		(at 71.12 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "342c351b-770e-41f8-9140-8bedb3943e7d")
+	)
+	(label "LED7A_K"
+		(at 33.02 72.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f40bec76-8ffb-46f6-9479-a5fbb37daa3c")
+	)
+	(label "LED7_K"
+		(at 33.02 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6f04c159-c2fe-4344-9cfd-172246682fbb")
+	)
+	(label "LED9A_K"
+		(at 58.42 72.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f638b7f5-4211-45ee-a701-294d20e3504f")
+	)
+	(label "LED9_K"
+		(at 58.42 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "42e316da-2855-4520-bea2-494293dcfc41")
+	)
+	(label "LED11A_K"
+		(at 83.82 72.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "871ba81d-2d6d-424e-a3bb-84e826803840")
+	)
+	(label "LED8_K"
+		(at 83.82 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3f65639b-d483-4b27-bcff-8c14fcda2b04")
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 190.5 76.2 0)
 		(unit 1)
@@ -5927,7 +6048,7 @@
 				)
 			)
 		)
-		(property "Value" "LJ CRBP.01"
+		(property "Value" "S2-2835SRTA-60MA"
 			(at 48.26 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5937,7 +6058,7 @@
 				)
 			)
 		)
-		(property "Footprint" "bow_light_fp:LED_OSRAM_OSLON_Signal_CRBP_3x3mm"
+		(property "Footprint" "bow_light_fp:LED_PLCC_2835_REV"
 			(at 45.72 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -5981,7 +6102,7 @@
 				)
 			)
 		)
-		(property "MPN" "LJ CRBP.01-JZLX-27-3A4A-350-R18"
+		(property "MPN" "S2-2835SRTA-60MA"
 			(at 45.72 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -5992,7 +6113,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17590353"
+		(property "LCSC" "C2827311"
 			(at 45.72 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -6586,7 +6707,7 @@
 				)
 			)
 		)
-		(property "Value" "5.1R"
+		(property "Value" "4.7R"
 			(at 360.68 129.54 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6629,7 +6750,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17724"
+		(property "LCSC" "C17675"
 			(at 360.68 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -6640,7 +6761,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F510KT5E"
+		(property "MPN" "0805W8F470KT5E"
 			(at 360.68 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -7199,7 +7320,7 @@
 				)
 			)
 		)
-		(property "Value" "LJ CRBP.01"
+		(property "Value" "S2-2835SRTA-60MA"
 			(at 73.66 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7209,7 +7330,7 @@
 				)
 			)
 		)
-		(property "Footprint" "bow_light_fp:LED_OSRAM_OSLON_Signal_CRBP_3x3mm"
+		(property "Footprint" "bow_light_fp:LED_PLCC_2835_REV"
 			(at 71.12 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -7253,7 +7374,7 @@
 				)
 			)
 		)
-		(property "MPN" "LJ CRBP.01-JZLX-27-3A4A-350-R18"
+		(property "MPN" "S2-2835SRTA-60MA"
 			(at 71.12 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -7264,7 +7385,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17590353"
+		(property "LCSC" "C2827311"
 			(at 71.12 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -9781,7 +9902,7 @@
 				)
 			)
 		)
-		(property "Value" "LJ CRBP.01"
+		(property "Value" "S2-2835SRTA-60MA"
 			(at 22.86 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9791,7 +9912,7 @@
 				)
 			)
 		)
-		(property "Footprint" "bow_light_fp:LED_OSRAM_OSLON_Signal_CRBP_3x3mm"
+		(property "Footprint" "bow_light_fp:LED_PLCC_2835_REV"
 			(at 20.32 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -9835,7 +9956,7 @@
 				)
 			)
 		)
-		(property "MPN" "LJ CRBP.01-JZLX-27-3A4A-350-R18"
+		(property "MPN" "S2-2835SRTA-60MA"
 			(at 20.32 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -9846,7 +9967,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17590353"
+		(property "LCSC" "C2827311"
 			(at 20.32 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -13616,7 +13737,7 @@
 				)
 			)
 		)
-		(property "Value" "5.1R"
+		(property "Value" "51R"
 			(at 365.76 129.54 90)
 			(effects
 				(font
@@ -13651,7 +13772,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17724"
+		(property "LCSC" "C17738"
 			(at 365.76 129.54 0)
 			(hide yes)
 			(effects
@@ -13660,7 +13781,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F510KT5E"
+		(property "MPN" "0805W8F510JT5E"
 			(at 365.76 129.54 0)
 			(hide yes)
 			(effects
@@ -14200,6 +14321,351 @@
 			(project "boatlight"
 				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
 					(reference "#PWR038")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 365.76 83.82 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a72808cb-73d7-4b52-be81-5aa45d70ebea")
+		(property "Reference" "R7"
+			(at 367.792 83.82 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10R"
+			(at 365.76 83.82 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 365.76 83.82 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 365.76 83.82 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 365.76 83.82 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17415"
+			(at 365.76 83.82 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F100JT5E"
+			(at 365.76 83.82 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "R7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 33.02 78.74 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "662ce915-c98b-4060-9b8a-ea034f37c60f")
+		(property "Reference" "D25"
+			(at 30.48 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "S2-2835SRTA-60MA"
+			(at 35.56 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "bow_light_fp:LED_PLCC_2835_REV"
+			(at 33.02 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 33.02 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 33.02 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 33.02 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2827311"
+			(at 33.02 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "S2-2835SRTA-60MA"
+			(at 33.02 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "D25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 58.42 78.74 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6deee642-fc99-4de2-87eb-aed57abf7de7")
+		(property "Reference" "D26"
+			(at 55.88 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "S2-2835SRTA-60MA"
+			(at 60.96 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "bow_light_fp:LED_PLCC_2835_REV"
+			(at 58.42 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 58.42 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 58.42 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 58.42 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2827311"
+			(at 58.42 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "S2-2835SRTA-60MA"
+			(at 58.42 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "D26")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 83.82 78.74 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f78f306c-1c8f-45bf-94a3-d40a5bfbf441")
+		(property "Reference" "D27"
+			(at 81.28 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "S2-2835SRTA-60MA"
+			(at 86.36 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "bow_light_fp:LED_PLCC_2835_REV"
+			(at 83.82 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 83.82 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 83.82 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 83.82 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2827311"
+			(at 83.82 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "S2-2835SRTA-60MA"
+			(at 83.82 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "D27")
 					(unit 1)
 				)
 			)
