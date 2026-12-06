@@ -6048,7 +6048,7 @@
 				)
 			)
 		)
-		(property "Value" "GR JTLPS1.23"
+		(property "Value" "S2-2835SRTA-60MA"
 			(at 48.26 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6102,7 +6102,7 @@
 				)
 			)
 		)
-		(property "MPN" "GR JTLPS1.23-G7H4-45-1-150-R33"
+		(property "MPN" "S2-2835SRTA-60MA"
 			(at 45.72 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -6113,7 +6113,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17189008"
+		(property "LCSC" "C2827311"
 			(at 45.72 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -6707,7 +6707,7 @@
 				)
 			)
 		)
-		(property "Value" "5.1R"
+		(property "Value" "4.7R"
 			(at 360.68 129.54 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6750,7 +6750,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17724"
+		(property "LCSC" "C17675"
 			(at 360.68 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -6761,7 +6761,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F510KT5E"
+		(property "MPN" "0805W8F470KT5E"
 			(at 360.68 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -7320,7 +7320,7 @@
 				)
 			)
 		)
-		(property "Value" "GR JTLPS1.23"
+		(property "Value" "S2-2835SRTA-60MA"
 			(at 73.66 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7374,7 +7374,7 @@
 				)
 			)
 		)
-		(property "MPN" "GR JTLPS1.23-G7H4-45-1-150-R33"
+		(property "MPN" "S2-2835SRTA-60MA"
 			(at 71.12 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -7385,7 +7385,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17189008"
+		(property "LCSC" "C2827311"
 			(at 71.12 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -9902,7 +9902,7 @@
 				)
 			)
 		)
-		(property "Value" "GR JTLPS1.23"
+		(property "Value" "S2-2835SRTA-60MA"
 			(at 22.86 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9956,7 +9956,7 @@
 				)
 			)
 		)
-		(property "MPN" "GR JTLPS1.23-G7H4-45-1-150-R33"
+		(property "MPN" "S2-2835SRTA-60MA"
 			(at 20.32 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -9967,7 +9967,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17189008"
+		(property "LCSC" "C2827311"
 			(at 20.32 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -13737,7 +13737,7 @@
 				)
 			)
 		)
-		(property "Value" "100R"
+		(property "Value" "51R"
 			(at 365.76 129.54 90)
 			(effects
 				(font
@@ -13772,7 +13772,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17408"
+		(property "LCSC" "C17738"
 			(at 365.76 129.54 0)
 			(hide yes)
 			(effects
@@ -13781,7 +13781,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F1000T5E"
+		(property "MPN" "0805W8F510JT5E"
 			(at 365.76 129.54 0)
 			(hide yes)
 			(effects
@@ -14420,7 +14420,7 @@
 				)
 			)
 		)
-		(property "Value" "GR JTLPS1.23"
+		(property "Value" "S2-2835SRTA-60MA"
 			(at 35.56 78.74 0)
 			(effects
 				(font
@@ -14466,7 +14466,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17189008"
+		(property "LCSC" "C2827311"
 			(at 33.02 78.74 0)
 			(hide yes)
 			(effects
@@ -14475,7 +14475,7 @@
 				)
 			)
 		)
-		(property "MPN" "GR JTLPS1.23-G7H4-45-1-150-R33"
+		(property "MPN" "S2-2835SRTA-60MA"
 			(at 33.02 78.74 0)
 			(hide yes)
 			(effects
@@ -14509,7 +14509,7 @@
 				)
 			)
 		)
-		(property "Value" "GR JTLPS1.23"
+		(property "Value" "S2-2835SRTA-60MA"
 			(at 60.96 78.74 0)
 			(effects
 				(font
@@ -14555,7 +14555,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17189008"
+		(property "LCSC" "C2827311"
 			(at 58.42 78.74 0)
 			(hide yes)
 			(effects
@@ -14564,7 +14564,7 @@
 				)
 			)
 		)
-		(property "MPN" "GR JTLPS1.23-G7H4-45-1-150-R33"
+		(property "MPN" "S2-2835SRTA-60MA"
 			(at 58.42 78.74 0)
 			(hide yes)
 			(effects
@@ -14598,7 +14598,7 @@
 				)
 			)
 		)
-		(property "Value" "GR JTLPS1.23"
+		(property "Value" "S2-2835SRTA-60MA"
 			(at 86.36 78.74 0)
 			(effects
 				(font
@@ -14644,7 +14644,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17189008"
+		(property "LCSC" "C2827311"
 			(at 83.82 78.74 0)
 			(hide yes)
 			(effects
@@ -14653,7 +14653,7 @@
 				)
 			)
 		)
-		(property "MPN" "GR JTLPS1.23-G7H4-45-1-150-R33"
+		(property "MPN" "S2-2835SRTA-60MA"
 			(at 83.82 78.74 0)
 			(hide yes)
 			(effects
