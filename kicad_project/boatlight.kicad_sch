@@ -523,7 +523,8 @@
 			(symbol "C_0_1"
 				(polyline
 					(pts
-						(xy -2.032 0.762) (xy 2.032 0.762)
+						(xy -2.032 0.762)
+						(xy 2.032 0.762)
 					)
 					(stroke
 						(width 0.508)
@@ -535,7 +536,8 @@
 				)
 				(polyline
 					(pts
-						(xy -2.032 -0.762) (xy 2.032 -0.762)
+						(xy -2.032 -0.762)
+						(xy 2.032 -0.762)
 					)
 					(stroke
 						(width 0.508)
@@ -866,7 +868,11 @@
 			(symbol "LED_0_1"
 				(polyline
 					(pts
-						(xy -3.048 -0.762) (xy -4.572 -2.286) (xy -3.81 -2.286) (xy -4.572 -2.286) (xy -4.572 -1.524)
+						(xy -3.048 -0.762)
+						(xy -4.572 -2.286)
+						(xy -3.81 -2.286)
+						(xy -4.572 -2.286)
+						(xy -4.572 -1.524)
 					)
 					(stroke
 						(width 0)
@@ -878,7 +884,11 @@
 				)
 				(polyline
 					(pts
-						(xy -1.778 -0.762) (xy -3.302 -2.286) (xy -2.54 -2.286) (xy -3.302 -2.286) (xy -3.302 -1.524)
+						(xy -1.778 -0.762)
+						(xy -3.302 -2.286)
+						(xy -2.54 -2.286)
+						(xy -3.302 -2.286)
+						(xy -3.302 -1.524)
 					)
 					(stroke
 						(width 0)
@@ -890,7 +900,8 @@
 				)
 				(polyline
 					(pts
-						(xy -1.27 0) (xy 1.27 0)
+						(xy -1.27 0)
+						(xy 1.27 0)
 					)
 					(stroke
 						(width 0)
@@ -902,7 +913,8 @@
 				)
 				(polyline
 					(pts
-						(xy -1.27 -1.27) (xy -1.27 1.27)
+						(xy -1.27 -1.27)
+						(xy -1.27 1.27)
 					)
 					(stroke
 						(width 0.254)
@@ -914,7 +926,10 @@
 				)
 				(polyline
 					(pts
-						(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+						(xy 1.27 -1.27)
+						(xy 1.27 1.27)
+						(xy -1.27 0)
+						(xy 1.27 -1.27)
 					)
 					(stroke
 						(width 0.254)
@@ -1196,7 +1211,12 @@
 			(symbol "MBR0540_0_1"
 				(polyline
 					(pts
-						(xy -1.905 0.635) (xy -1.905 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.635 -1.27) (xy -0.635 -0.635)
+						(xy -1.905 0.635)
+						(xy -1.905 1.27)
+						(xy -1.27 1.27)
+						(xy -1.27 -1.27)
+						(xy -0.635 -1.27)
+						(xy -0.635 -0.635)
 					)
 					(stroke
 						(width 0.254)
@@ -1208,7 +1228,10 @@
 				)
 				(polyline
 					(pts
-						(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+						(xy 1.27 1.27)
+						(xy 1.27 -1.27)
+						(xy -1.27 0)
+						(xy 1.27 1.27)
 					)
 					(stroke
 						(width 0.254)
@@ -1220,7 +1243,8 @@
 				)
 				(polyline
 					(pts
-						(xy 1.27 0) (xy -1.27 0)
+						(xy 1.27 0)
+						(xy -1.27 0)
 					)
 					(stroke
 						(width 0)
@@ -1563,7 +1587,8 @@
 				)
 				(polyline
 					(pts
-						(xy -1.651 0.254) (xy 1.651 2.286)
+						(xy -1.651 0.254)
+						(xy 1.651 2.286)
 					)
 					(stroke
 						(width 0)
@@ -2716,7 +2741,12 @@
 			(symbol "GND_0_1"
 				(polyline
 					(pts
-						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+						(xy 0 0)
+						(xy 0 -1.27)
+						(xy 1.27 -1.27)
+						(xy 0 -2.54)
+						(xy -1.27 -1.27)
+						(xy 0 -1.27)
 					)
 					(stroke
 						(width 0)
@@ -2851,7 +2881,12 @@
 			(symbol "PWR_FLAG_0_1"
 				(polyline
 					(pts
-						(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+						(xy 0 0)
+						(xy 0 1.27)
+						(xy -1.016 1.905)
+						(xy 0 2.54)
+						(xy 1.016 1.905)
+						(xy 0 1.27)
 					)
 					(stroke
 						(width 0)
@@ -2865,8 +2900,924 @@
 			(embedded_fonts no)
 		)
 	)
+	(no_connect
+		(at 256.54 91.44)
+		(uuid "35dccc3e-2ad3-4990-b1af-06b738fff2f4")
+	)
+	(wire
+		(pts
+			(xy 20.32 74.93)
+			(xy 20.32 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "028fc283-12e7-4d76-93dc-89d566d007ac")
+	)
+	(wire
+		(pts
+			(xy 170.18 118.11)
+			(xy 170.18 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0861c5be-baf8-46a1-950b-46273369005e")
+	)
+	(wire
+		(pts
+			(xy 246.38 114.3)
+			(xy 243.84 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0df98f65-e436-4bbb-939a-6785e481040a")
+	)
+	(wire
+		(pts
+			(xy 327.66 66.04)
+			(xy 330.2 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0fad5a51-39a2-4f08-9cd9-75320896818e")
+	)
+	(wire
+		(pts
+			(xy 381 67.31)
+			(xy 381 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "11e10466-e352-4b6a-b6c6-e78abe535e4f")
+	)
+	(wire
+		(pts
+			(xy 200.66 63.5)
+			(xy 203.2 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "122f759c-e262-4ef0-aa5f-d2783b624ba8")
+	)
+	(wire
+		(pts
+			(xy 261.62 105.41)
+			(xy 264.16 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "14a5affb-b787-4be0-aaef-9a0a0253dee0")
+	)
+	(wire
+		(pts
+			(xy 345.44 113.03)
+			(xy 345.44 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "15aa6e25-7b32-4bd0-befc-09fe9cd862f9")
+	)
+	(wire
+		(pts
+			(xy 312.42 116.84)
+			(xy 309.88 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "15b45d8b-cdc0-41be-b86a-dad624e70048")
+	)
+	(wire
+		(pts
+			(xy 345.44 67.31)
+			(xy 345.44 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "184a7307-7680-48e3-9856-03a1d076448e")
+	)
+	(wire
+		(pts
+			(xy 241.3 38.1)
+			(xy 241.3 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1987155f-6725-4aba-b79d-41af39c928a0")
+	)
+	(wire
+		(pts
+			(xy 200.66 58.42)
+			(xy 203.2 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1b059e6c-7bc8-45a0-a3a3-794169a01c8b")
+	)
+	(wire
+		(pts
+			(xy 116.84 76.2)
+			(xy 116.84 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1c489ddc-f695-4bd8-bdfa-330b47996d6a")
+	)
+	(wire
+		(pts
+			(xy 243.84 40.64)
+			(xy 243.84 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1d047054-4066-40a5-92c7-20abc898278a")
+	)
+	(wire
+		(pts
+			(xy 20.32 41.91)
+			(xy 20.32 44.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1df7a9d6-48f4-4a3b-9ee0-e8e68625770f")
+	)
+	(wire
+		(pts
+			(xy 256.54 86.36)
+			(xy 259.08 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1f6fea3f-76fe-4adc-a1a9-b755534c7469")
+	)
+	(wire
+		(pts
+			(xy 261.62 107.95)
+			(xy 264.16 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1fe8fa49-53ad-4eee-b1e8-68a5108ac967")
+	)
+	(wire
+		(pts
+			(xy 261.62 110.49)
+			(xy 264.16 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "24f27dec-3321-4a3e-9cfb-56ce12b72da0")
+	)
+	(wire
+		(pts
+			(xy 180.34 66.04)
+			(xy 177.8 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "265e2595-bc20-46b3-bc7a-f5cec3eecd9f")
+	)
+	(wire
+		(pts
+			(xy 302.26 80.01)
+			(xy 302.26 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "27497d38-ecae-4cc3-b648-ead31179e409")
+	)
+	(wire
+		(pts
+			(xy 360.68 125.73)
+			(xy 360.68 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "29f98b4b-548a-49f2-927f-19d9b4b4ebe9")
+	)
+	(wire
+		(pts
+			(xy 190.5 50.8)
+			(xy 190.5 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2d818fdd-7eb1-4bba-b399-c2cd2b830e18")
+	)
+	(wire
+		(pts
+			(xy 345.44 59.69)
+			(xy 345.44 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2eb8814b-ca1f-4c7f-84cb-5d8e2c78456e")
+	)
+	(wire
+		(pts
+			(xy 297.18 113.03)
+			(xy 297.18 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "38659fd9-aab3-4e6e-bfcb-e8459e84e10b")
+	)
+	(wire
+		(pts
+			(xy 45.72 82.55)
+			(xy 45.72 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3f69d231-a3a1-4478-bec7-1afc7f6aee0b")
+	)
+	(wire
+		(pts
+			(xy 246.38 116.84)
+			(xy 243.84 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "479d7e57-e57b-47ee-877b-a193057c23be")
+	)
+	(wire
+		(pts
+			(xy 327.66 111.76)
+			(xy 330.2 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4f35896b-bc94-4994-b1d3-21603a18f20b")
+	)
+	(wire
+		(pts
+			(xy 187.96 76.2)
+			(xy 190.5 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "50e65ff6-5fb0-44a6-aa2f-e6ea168243b4")
+	)
+	(wire
+		(pts
+			(xy 327.66 68.58)
+			(xy 330.2 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5a586d33-c9ec-4fc3-b657-d1dd5a5947c5")
+	)
+	(wire
+		(pts
+			(xy 361.95 111.76)
+			(xy 359.41 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5cd86543-35d8-4e9f-9d5a-5f15e6fb20a3")
+	)
+	(wire
+		(pts
+			(xy 369.57 111.76)
+			(xy 372.11 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5d21af20-2e8c-4be5-9556-bbba32eeb769")
+	)
+	(wire
+		(pts
+			(xy 45.72 41.91)
+			(xy 45.72 44.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5f6ae52c-4038-4754-8d5e-71b90501296a")
+	)
+	(wire
+		(pts
+			(xy 71.12 74.93)
+			(xy 71.12 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "62ba1cf4-b2c4-437a-8e3c-23456dfe8fc3")
+	)
+	(wire
+		(pts
+			(xy 274.32 120.65)
+			(xy 274.32 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "694fdad5-25bc-4692-a595-fc80e23c6eac")
+	)
+	(wire
+		(pts
+			(xy 119.38 71.12)
+			(xy 116.84 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6a8194d5-9b7e-418c-9ea7-9f2b23ada0bc")
+	)
+	(wire
+		(pts
+			(xy 327.66 114.3)
+			(xy 330.2 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6c6fe5ac-8292-4efd-846d-4f0f3028769d")
+	)
+	(wire
+		(pts
+			(xy 144.78 85.09)
+			(xy 144.78 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d2d5eee-65df-4492-850f-978562976e62")
+	)
+	(wire
+		(pts
+			(xy 381 113.03)
+			(xy 381 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "756558ba-ba82-4d2d-8c5d-033f028d8e70")
+	)
+	(wire
+		(pts
+			(xy 119.38 76.2)
+			(xy 116.84 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "761d813e-9d51-43f6-abd1-211d43f6bdae")
+	)
+	(wire
+		(pts
+			(xy 134.62 69.85)
+			(xy 137.16 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "76dc88f8-7296-4cd6-a11d-dd6d325f51a7")
+	)
+	(wire
+		(pts
+			(xy 71.12 82.55)
+			(xy 71.12 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "82f1b2d3-68dc-43a6-b18e-a05e73451493")
+	)
+	(wire
+		(pts
+			(xy 360.68 80.01)
+			(xy 360.68 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8a82d605-6267-420e-b639-c955f00c82aa")
+	)
+	(wire
+		(pts
+			(xy 20.32 82.55)
+			(xy 20.32 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8dc7081a-67d4-4941-91a5-676b579134c7")
+	)
+	(wire
+		(pts
+			(xy 119.38 73.66)
+			(xy 116.84 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8e42e78e-ba88-495b-9e85-37087ebca1e4")
+	)
+	(wire
+		(pts
+			(xy 134.62 62.23)
+			(xy 137.16 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "91651090-cdc0-4872-add0-3f7bd364a88b")
+	)
+	(wire
+		(pts
+			(xy 312.42 66.04)
+			(xy 309.88 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9616bf07-1fd3-46a7-a91c-f4afb2c2143e")
+	)
+	(wire
+		(pts
+			(xy 162.56 46.99)
+			(xy 162.56 44.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9660bce2-f7ab-4107-800a-538ac31719f4")
+	)
+	(wire
+		(pts
+			(xy 312.42 71.12)
+			(xy 309.88 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "98fc9979-3c68-47bf-a85b-275508140be5")
+	)
+	(wire
+		(pts
+			(xy 45.72 74.93)
+			(xy 45.72 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "99339c7e-254d-4d75-83eb-45a223ca0280")
+	)
+	(wire
+		(pts
+			(xy 180.34 63.5)
+			(xy 177.8 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9a905245-75ae-4c69-ac39-1e7c38753e53")
+	)
+	(wire
+		(pts
+			(xy 274.32 113.03)
+			(xy 274.32 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9efd6bbc-baf3-48d4-937c-872f90f93750")
+	)
+	(wire
+		(pts
+			(xy 195.58 118.11)
+			(xy 195.58 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a008b12f-894b-42b8-97e1-516ff138d86a")
+	)
+	(wire
+		(pts
+			(xy 71.12 34.29)
+			(xy 71.12 31.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a083bfde-3b2b-43ee-8f78-7d6451f9bf84")
+	)
+	(wire
+		(pts
+			(xy 137.16 57.15)
+			(xy 137.16 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a9e67471-e8d2-40f8-b589-61c62f9aade1")
+	)
+	(wire
+		(pts
+			(xy 297.18 67.31)
+			(xy 297.18 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "acbbe7ef-7a6c-4552-8641-9f7c39678dfa")
+	)
+	(wire
+		(pts
+			(xy 246.38 40.64)
+			(xy 243.84 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "af0b46d3-fe4d-4b45-be5a-27932fd3b2b0")
+	)
+	(wire
+		(pts
+			(xy 345.44 105.41)
+			(xy 345.44 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b04df8a9-e681-48d9-ba27-84e67072c1b5")
+	)
+	(wire
+		(pts
+			(xy 302.26 125.73)
+			(xy 302.26 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b0a9014a-5800-48ea-b0c8-48685d3b21a7")
+	)
+	(wire
+		(pts
+			(xy 170.18 97.79)
+			(xy 170.18 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b1cec221-2c4b-4f94-9597-09627bd96efe")
+	)
+	(wire
+		(pts
+			(xy 312.42 111.76)
+			(xy 309.88 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b1d9774d-aadb-4590-9455-1af498aba5d6")
+	)
+	(wire
+		(pts
+			(xy 71.12 41.91)
+			(xy 71.12 44.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b8a49666-dc73-4c1e-b5d0-a07b64b5f206")
+	)
+	(wire
+		(pts
+			(xy 261.62 113.03)
+			(xy 264.16 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c1ce8054-94c8-4235-b296-9125736ec254")
+	)
+	(wire
+		(pts
+			(xy 170.18 105.41)
+			(xy 170.18 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c36639cf-3073-4ee6-adaa-c320bbc427d2")
+	)
+	(wire
+		(pts
+			(xy 246.38 38.1)
+			(xy 241.3 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c5871c03-a732-47e9-a8eb-68c753741613")
+	)
+	(wire
+		(pts
+			(xy 195.58 105.41)
+			(xy 195.58 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c607401f-bc31-49ea-bf5d-003183adeea5")
+	)
+	(wire
+		(pts
+			(xy 134.62 64.77)
+			(xy 137.16 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c9709ddb-372d-4488-91fb-05f4a597ef7b")
+	)
+	(wire
+		(pts
+			(xy 281.94 113.03)
+			(xy 281.94 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cede0a93-03d4-4f69-ad24-c20cfd02419c")
+	)
+	(wire
+		(pts
+			(xy 200.66 66.04)
+			(xy 203.2 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d39d6e4b-6e23-4367-81e2-8e3b7e53b374")
+	)
+	(wire
+		(pts
+			(xy 312.42 114.3)
+			(xy 309.88 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d783f6b4-b9b6-4eac-8abe-9fe18bc79f0d")
+	)
+	(wire
+		(pts
+			(xy 134.62 67.31)
+			(xy 137.16 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d90a5482-fbb7-4d74-a8f0-c748bb31345f")
+	)
+	(wire
+		(pts
+			(xy 246.38 88.9)
+			(xy 243.84 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "db166938-d567-4c8d-9647-8c0ae7eb687c")
+	)
+	(wire
+		(pts
+			(xy 369.57 66.04)
+			(xy 372.11 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "db852912-d989-4818-8155-5a978003a3fe")
+	)
+	(wire
+		(pts
+			(xy 312.42 68.58)
+			(xy 309.88 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dbddf3c7-6156-49fe-9fed-c6bec1c813e2")
+	)
+	(wire
+		(pts
+			(xy 195.58 97.79)
+			(xy 195.58 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ddb6935d-a3d0-4288-9c11-a7648edaf157")
+	)
+	(wire
+		(pts
+			(xy 215.9 72.39)
+			(xy 215.9 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e0be9dd4-a0f4-417d-b13b-4fc94bb98a17")
+	)
+	(wire
+		(pts
+			(xy 20.32 34.29)
+			(xy 20.32 31.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e266ab0d-1c96-4e23-8a18-c5c4dce4a5e7")
+	)
+	(wire
+		(pts
+			(xy 180.34 58.42)
+			(xy 177.8 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e31ecb6a-9459-4723-9b1a-cd8d00535f84")
+	)
+	(wire
+		(pts
+			(xy 246.38 119.38)
+			(xy 243.84 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e77acef3-c649-4cf5-a9bc-a802ec059bae")
+	)
+	(wire
+		(pts
+			(xy 220.98 54.61)
+			(xy 220.98 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e78ca69a-5670-4bec-ba16-1fb16c687958")
+	)
+	(wire
+		(pts
+			(xy 45.72 34.29)
+			(xy 45.72 31.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e877558b-fdae-4ffb-b395-46812bc036bf")
+	)
+	(wire
+		(pts
+			(xy 361.95 66.04)
+			(xy 359.41 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f6806b4f-4d49-4aee-b964-cc7994e690a7")
+	)
+	(wire
+		(pts
+			(xy 281.94 120.65)
+			(xy 281.94 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f78633a1-3645-4af6-b5a8-9a166a0bd496")
+	)
+	(wire
+		(pts
+			(xy 152.4 85.09)
+			(xy 152.4 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f8a98b7c-5de6-43c5-ad02-43230da4088e")
+	)
 	(text "GREEN SIDE LEDs (F.Cu)"
-		(exclude_from_sim no)
 		(at 15.24 26.67 0)
 		(effects
 			(font
@@ -2878,7 +3829,6 @@
 		(uuid "00651e19-487b-4cdc-a3af-ecaf951de232")
 	)
 	(text "Bow Light Dual-Side Navigation Beacon - Rev 2.0"
-		(exclude_from_sim no)
 		(at 15.24 17.526 0)
 		(effects
 			(font
@@ -2890,7 +3840,6 @@
 		(uuid "12e2adae-9cea-4c62-b7e2-f3f9c853cb39")
 	)
 	(text "CHARGE STATUS INDICATORS"
-		(exclude_from_sim no)
 		(at 160.02 88.9 0)
 		(effects
 			(font
@@ -2902,7 +3851,6 @@
 		(uuid "1a331d06-b36c-4f7b-88ec-9be2b4fdcb1d")
 	)
 	(text "BOW LIGHT REV 2.0 - DUAL-SIDE SCHEMATIC SUMMARY\n\n1. POWER & CHARGING (B.Cu End A):\n   - J1, J3: 2x SHOU HAN TYPE-C 6PFS 4J-H7.5 IPX8 6-pin power-only USB-C receptacles\n     (LCSC C3020034), flush at End A (Y=0), J1 at X=45.5mm, J3 at X=33mm\n   - J1/J3 VBUS tied directly (no ORing diodes) - charge from one port at a time\n   - R13, R14 (J1) and R18, R19 (J3): 5.1k 0805 CC1/CC2 pull-downs to GND, separate\n     per port so each USB-C source enables 5V independently\n   - U1: TP4056 SOP-8-EP Linear LiPo Charger (R15 = 2k PROG -> 600mA charge rate)\n   - D13 (Red 0805 + R16 1k): CHRG active indicator; D14 (Green 0805 + R17 1k): STDBY full charge\n   - C1, C2: 10uF 0805 X5R decoupling capacitors on VBUS and VBAT\n\n2. BATTERY & SWITCHING (F.Cu):\n   - J2: JST PH 2.0mm 2-pin header for YDL 113442 (3.7V 1800mAh LiPo, 44x34x11mm at End B)\n   - SW1: Omron D2HW-BR231DR IP67 SPDT Sealed Microswitch (LCSC C2734499), right-angle terminals,\n     lying on F.Cu at End A (X=1.8..15.1mm), lever overhangs top edge toward +X\n     COM -> VBAT, NO -> VLED (Switched 3.7V rail), NC -> No Connect\n\n3. ILLUMINATION ARRAYS (Runtime ~6 hrs 1800mAh cell):\n   3 OSRAM LEDs per side, 42.6 mA green and 78.4 mA red\n   - Green (STBD): OSLON Signal LV CRBP.01, 505nm, ~14 lm / ~4.5 cd per LED\n     (~42 lm / ~13 cd per side; bin range 8.6-18 lm per LED)\n   - Red (PORT): OSLON Signal LJ CRBP.01, 625nm, ~22 lm / ~7 cd per LED\n     (~66 lm / ~21 cd per side; bin range 14-29 lm per LED)\n   Typical values at 25C, scaled linearly from 350 mA datasheet flux; 120deg Lambertian\n\n   COLREG Annex I bins (check reel label \"Brightness-Wavelength-Vf\", e.g. JZ-3-3A):\n   - Red LJ CRBP.01: use wavelength group 3..7 (>=616nm), reject group 2 (612-616nm,\n     straddles COLREG red limit y<=0.320). Any brightness group JZ..LX OK for 1nm.\n   - Green LV CRBP.01: use wavelength group B..D (496-512.5nm), reject group A\n     (492-496nm, chromaticity below COLREG green boundary). Any brightness KX..LY OK.\n   - Worst-case brightness (JZ red / KX green) ~2.5 cd / ~1.5 cd per LED at 56deg\n     -> meets 0.9 cd (1nm, vessel <12m). 2nm (4.3cd) not guaranteed."
-		(exclude_from_sim no)
 		(at 23.876 117.856 0)
 		(effects
 			(font
@@ -2913,7 +3861,6 @@
 		(uuid "3e01d4c6-ecb1-4f0e-a93e-1b46f649fdae")
 	)
 	(text "RED SIDE LEDs (B.Cu)"
-		(exclude_from_sim no)
 		(at 15.24 67.31 0)
 		(effects
 			(font
@@ -2925,7 +3872,6 @@
 		(uuid "5185c9b3-9cc5-4589-8402-bc408cb5c7bd")
 	)
 	(text "BATTERY + POWER SWITCH"
-		(exclude_from_sim no)
 		(at 226.06 28.58 0)
 		(effects
 			(font
@@ -2937,7 +3883,6 @@
 		(uuid "545a92c9-2b35-49b4-b493-7e4f9fc92d1e")
 	)
 	(text "USB-C + TP4056 CHARGER"
-		(exclude_from_sim no)
 		(at 115.57 30.48 0)
 		(effects
 			(font
@@ -2948,839 +3893,18 @@
 		)
 		(uuid "5c6a9873-812b-420e-97ea-67379ddfdb32")
 	)
-	(no_connect
-		(at 256.54 91.44)
-		(uuid "35dccc3e-2ad3-4990-b1af-06b738fff2f4")
-	)
-	(wire
-		(pts
-			(xy 20.32 74.93) (xy 20.32 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "028fc283-12e7-4d76-93dc-89d566d007ac")
-	)
-	(wire
-		(pts
-			(xy 170.18 118.11) (xy 170.18 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0861c5be-baf8-46a1-950b-46273369005e")
-	)
-	(wire
-		(pts
-			(xy 246.38 114.3) (xy 243.84 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0df98f65-e436-4bbb-939a-6785e481040a")
-	)
-	(wire
-		(pts
-			(xy 327.66 66.04) (xy 330.2 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0fad5a51-39a2-4f08-9cd9-75320896818e")
-	)
-	(wire
-		(pts
-			(xy 381 67.31) (xy 381 64.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "11e10466-e352-4b6a-b6c6-e78abe535e4f")
-	)
-	(wire
-		(pts
-			(xy 200.66 63.5) (xy 203.2 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "122f759c-e262-4ef0-aa5f-d2783b624ba8")
-	)
-	(wire
-		(pts
-			(xy 261.62 105.41) (xy 264.16 105.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "14a5affb-b787-4be0-aaef-9a0a0253dee0")
-	)
-	(wire
-		(pts
-			(xy 345.44 113.03) (xy 345.44 115.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "15aa6e25-7b32-4bd0-befc-09fe9cd862f9")
-	)
-	(wire
-		(pts
-			(xy 312.42 116.84) (xy 309.88 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "15b45d8b-cdc0-41be-b86a-dad624e70048")
-	)
-	(wire
-		(pts
-			(xy 345.44 67.31) (xy 345.44 69.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "184a7307-7680-48e3-9856-03a1d076448e")
-	)
-	(wire
-		(pts
-			(xy 241.3 38.1) (xy 241.3 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1987155f-6725-4aba-b79d-41af39c928a0")
-	)
-	(wire
-		(pts
-			(xy 200.66 58.42) (xy 203.2 58.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1b059e6c-7bc8-45a0-a3a3-794169a01c8b")
-	)
-	(wire
-		(pts
-			(xy 116.84 76.2) (xy 116.84 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1c489ddc-f695-4bd8-bdfa-330b47996d6a")
-	)
-	(wire
-		(pts
-			(xy 243.84 40.64) (xy 243.84 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1d047054-4066-40a5-92c7-20abc898278a")
-	)
-	(wire
-		(pts
-			(xy 20.32 41.91) (xy 20.32 44.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1df7a9d6-48f4-4a3b-9ee0-e8e68625770f")
-	)
-	(wire
-		(pts
-			(xy 256.54 86.36) (xy 259.08 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1f6fea3f-76fe-4adc-a1a9-b755534c7469")
-	)
-	(wire
-		(pts
-			(xy 261.62 107.95) (xy 264.16 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1fe8fa49-53ad-4eee-b1e8-68a5108ac967")
-	)
-	(wire
-		(pts
-			(xy 261.62 110.49) (xy 264.16 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "24f27dec-3321-4a3e-9cfb-56ce12b72da0")
-	)
-	(wire
-		(pts
-			(xy 180.34 66.04) (xy 177.8 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "265e2595-bc20-46b3-bc7a-f5cec3eecd9f")
-	)
-	(wire
-		(pts
-			(xy 302.26 80.01) (xy 302.26 77.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "27497d38-ecae-4cc3-b648-ead31179e409")
-	)
-	(wire
-		(pts
-			(xy 360.68 125.73) (xy 360.68 123.19)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "29f98b4b-548a-49f2-927f-19d9b4b4ebe9")
-	)
-	(wire
-		(pts
-			(xy 190.5 50.8) (xy 190.5 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2d818fdd-7eb1-4bba-b399-c2cd2b830e18")
-	)
-	(wire
-		(pts
-			(xy 345.44 59.69) (xy 345.44 57.15)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2eb8814b-ca1f-4c7f-84cb-5d8e2c78456e")
-	)
-	(wire
-		(pts
-			(xy 297.18 113.03) (xy 297.18 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "38659fd9-aab3-4e6e-bfcb-e8459e84e10b")
-	)
-	(wire
-		(pts
-			(xy 45.72 82.55) (xy 45.72 85.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3f69d231-a3a1-4478-bec7-1afc7f6aee0b")
-	)
-	(wire
-		(pts
-			(xy 246.38 116.84) (xy 243.84 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "479d7e57-e57b-47ee-877b-a193057c23be")
-	)
-	(wire
-		(pts
-			(xy 327.66 111.76) (xy 330.2 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4f35896b-bc94-4994-b1d3-21603a18f20b")
-	)
-	(wire
-		(pts
-			(xy 187.96 76.2) (xy 190.5 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "50e65ff6-5fb0-44a6-aa2f-e6ea168243b4")
-	)
-	(wire
-		(pts
-			(xy 327.66 68.58) (xy 330.2 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5a586d33-c9ec-4fc3-b657-d1dd5a5947c5")
-	)
-	(wire
-		(pts
-			(xy 361.95 111.76) (xy 359.41 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5cd86543-35d8-4e9f-9d5a-5f15e6fb20a3")
-	)
-	(wire
-		(pts
-			(xy 369.57 111.76) (xy 372.11 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5d21af20-2e8c-4be5-9556-bbba32eeb769")
-	)
-	(wire
-		(pts
-			(xy 45.72 41.91) (xy 45.72 44.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5f6ae52c-4038-4754-8d5e-71b90501296a")
-	)
-	(wire
-		(pts
-			(xy 71.12 74.93) (xy 71.12 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "62ba1cf4-b2c4-437a-8e3c-23456dfe8fc3")
-	)
-	(wire
-		(pts
-			(xy 274.32 120.65) (xy 274.32 123.19)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "694fdad5-25bc-4692-a595-fc80e23c6eac")
-	)
-	(wire
-		(pts
-			(xy 119.38 71.12) (xy 116.84 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6a8194d5-9b7e-418c-9ea7-9f2b23ada0bc")
-	)
-	(wire
-		(pts
-			(xy 327.66 114.3) (xy 330.2 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6c6fe5ac-8292-4efd-846d-4f0f3028769d")
-	)
-	(wire
-		(pts
-			(xy 144.78 85.09) (xy 144.78 82.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6d2d5eee-65df-4492-850f-978562976e62")
-	)
-	(wire
-		(pts
-			(xy 381 113.03) (xy 381 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "756558ba-ba82-4d2d-8c5d-033f028d8e70")
-	)
-	(wire
-		(pts
-			(xy 119.38 76.2) (xy 116.84 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "761d813e-9d51-43f6-abd1-211d43f6bdae")
-	)
-	(wire
-		(pts
-			(xy 134.62 69.85) (xy 137.16 69.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "76dc88f8-7296-4cd6-a11d-dd6d325f51a7")
-	)
-	(wire
-		(pts
-			(xy 71.12 82.55) (xy 71.12 85.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "82f1b2d3-68dc-43a6-b18e-a05e73451493")
-	)
-	(wire
-		(pts
-			(xy 360.68 80.01) (xy 360.68 77.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8a82d605-6267-420e-b639-c955f00c82aa")
-	)
-	(wire
-		(pts
-			(xy 20.32 82.55) (xy 20.32 85.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8dc7081a-67d4-4941-91a5-676b579134c7")
-	)
-	(wire
-		(pts
-			(xy 119.38 73.66) (xy 116.84 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8e42e78e-ba88-495b-9e85-37087ebca1e4")
-	)
-	(wire
-		(pts
-			(xy 134.62 62.23) (xy 137.16 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "91651090-cdc0-4872-add0-3f7bd364a88b")
-	)
-	(wire
-		(pts
-			(xy 312.42 66.04) (xy 309.88 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9616bf07-1fd3-46a7-a91c-f4afb2c2143e")
-	)
-	(wire
-		(pts
-			(xy 162.56 46.99) (xy 162.56 44.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9660bce2-f7ab-4107-800a-538ac31719f4")
-	)
-	(wire
-		(pts
-			(xy 312.42 71.12) (xy 309.88 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "98fc9979-3c68-47bf-a85b-275508140be5")
-	)
-	(wire
-		(pts
-			(xy 45.72 74.93) (xy 45.72 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "99339c7e-254d-4d75-83eb-45a223ca0280")
-	)
-	(wire
-		(pts
-			(xy 180.34 63.5) (xy 177.8 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9a905245-75ae-4c69-ac39-1e7c38753e53")
-	)
-	(wire
-		(pts
-			(xy 274.32 113.03) (xy 274.32 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9efd6bbc-baf3-48d4-937c-872f90f93750")
-	)
-	(wire
-		(pts
-			(xy 195.58 118.11) (xy 195.58 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a008b12f-894b-42b8-97e1-516ff138d86a")
-	)
-	(wire
-		(pts
-			(xy 71.12 34.29) (xy 71.12 31.75)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a083bfde-3b2b-43ee-8f78-7d6451f9bf84")
-	)
-	(wire
-		(pts
-			(xy 137.16 57.15) (xy 137.16 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a9e67471-e8d2-40f8-b589-61c62f9aade1")
-	)
-	(wire
-		(pts
-			(xy 297.18 67.31) (xy 297.18 64.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "acbbe7ef-7a6c-4552-8641-9f7c39678dfa")
-	)
-	(wire
-		(pts
-			(xy 246.38 40.64) (xy 243.84 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "af0b46d3-fe4d-4b45-be5a-27932fd3b2b0")
-	)
-	(wire
-		(pts
-			(xy 345.44 105.41) (xy 345.44 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b04df8a9-e681-48d9-ba27-84e67072c1b5")
-	)
-	(wire
-		(pts
-			(xy 302.26 125.73) (xy 302.26 123.19)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b0a9014a-5800-48ea-b0c8-48685d3b21a7")
-	)
-	(wire
-		(pts
-			(xy 170.18 97.79) (xy 170.18 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b1cec221-2c4b-4f94-9597-09627bd96efe")
-	)
-	(wire
-		(pts
-			(xy 312.42 111.76) (xy 309.88 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b1d9774d-aadb-4590-9455-1af498aba5d6")
-	)
-	(wire
-		(pts
-			(xy 71.12 41.91) (xy 71.12 44.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b8a49666-dc73-4c1e-b5d0-a07b64b5f206")
-	)
-	(wire
-		(pts
-			(xy 261.62 113.03) (xy 264.16 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c1ce8054-94c8-4235-b296-9125736ec254")
-	)
-	(wire
-		(pts
-			(xy 170.18 105.41) (xy 170.18 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c36639cf-3073-4ee6-adaa-c320bbc427d2")
-	)
-	(wire
-		(pts
-			(xy 246.38 38.1) (xy 241.3 38.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c5871c03-a732-47e9-a8eb-68c753741613")
-	)
-	(wire
-		(pts
-			(xy 195.58 105.41) (xy 195.58 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c607401f-bc31-49ea-bf5d-003183adeea5")
-	)
-	(wire
-		(pts
-			(xy 134.62 64.77) (xy 137.16 64.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c9709ddb-372d-4488-91fb-05f4a597ef7b")
-	)
-	(wire
-		(pts
-			(xy 281.94 113.03) (xy 281.94 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cede0a93-03d4-4f69-ad24-c20cfd02419c")
-	)
-	(wire
-		(pts
-			(xy 200.66 66.04) (xy 203.2 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d39d6e4b-6e23-4367-81e2-8e3b7e53b374")
-	)
-	(wire
-		(pts
-			(xy 312.42 114.3) (xy 309.88 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d783f6b4-b9b6-4eac-8abe-9fe18bc79f0d")
-	)
-	(wire
-		(pts
-			(xy 134.62 67.31) (xy 137.16 67.31)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d90a5482-fbb7-4d74-a8f0-c748bb31345f")
-	)
-	(wire
-		(pts
-			(xy 246.38 88.9) (xy 243.84 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "db166938-d567-4c8d-9647-8c0ae7eb687c")
-	)
-	(wire
-		(pts
-			(xy 369.57 66.04) (xy 372.11 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "db852912-d989-4818-8155-5a978003a3fe")
-	)
-	(wire
-		(pts
-			(xy 312.42 68.58) (xy 309.88 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dbddf3c7-6156-49fe-9fed-c6bec1c813e2")
-	)
-	(wire
-		(pts
-			(xy 195.58 97.79) (xy 195.58 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ddb6935d-a3d0-4288-9c11-a7648edaf157")
-	)
-	(wire
-		(pts
-			(xy 215.9 72.39) (xy 215.9 69.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e0be9dd4-a0f4-417d-b13b-4fc94bb98a17")
-	)
-	(wire
-		(pts
-			(xy 20.32 34.29) (xy 20.32 31.75)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e266ab0d-1c96-4e23-8a18-c5c4dce4a5e7")
-	)
-	(wire
-		(pts
-			(xy 180.34 58.42) (xy 177.8 58.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e31ecb6a-9459-4723-9b1a-cd8d00535f84")
-	)
-	(wire
-		(pts
-			(xy 246.38 119.38) (xy 243.84 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e77acef3-c649-4cf5-a9bc-a802ec059bae")
-	)
-	(wire
-		(pts
-			(xy 220.98 54.61) (xy 220.98 52.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e78ca69a-5670-4bec-ba16-1fb16c687958")
-	)
-	(wire
-		(pts
-			(xy 45.72 34.29) (xy 45.72 31.75)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e877558b-fdae-4ffb-b395-46812bc036bf")
-	)
-	(wire
-		(pts
-			(xy 361.95 66.04) (xy 359.41 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f6806b4f-4d49-4aee-b964-cc7994e690a7")
-	)
-	(wire
-		(pts
-			(xy 281.94 120.65) (xy 281.94 123.19)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f78633a1-3645-4af6-b5a8-9a166a0bd496")
-	)
-	(wire
-		(pts
-			(xy 152.4 85.09) (xy 152.4 82.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f8a98b7c-5de6-43c5-ad02-43230da4088e")
+	(text "WHITE STERN LIGHT + BOW/STERN MODE SWITCH"
+		(at 243.84 148.59 0)
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.4)
+				(bold yes)
+				(color 0 0 194 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "6dbca5ed-2244-4672-b44e-fde0f14daeaf")
 	)
 	(label "CHRG_LED_A"
 		(at 170.18 107.95 0)
@@ -3941,16 +4065,6 @@
 			(justify left bottom)
 		)
 		(uuid "293d2dd4-c768-46bd-95c7-ee019d23d7c3")
-	)
-	(label "VLED"
-		(at 309.88 114.3 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "2d71fc86-c8ab-4c89-95c2-858f3546accc")
 	)
 	(label "COMP_CY"
 		(at 309.88 71.12 180)
@@ -4352,16 +4466,6 @@
 		)
 		(uuid "c9a026bc-74aa-45c7-ad25-501ee8c4212c")
 	)
-	(label "VLED"
-		(at 309.88 68.58 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ce0917e1-8198-4334-8a30-946322da56f3")
-	)
 	(label "LED8_K"
 		(at 330.2 114.3 0)
 		(effects
@@ -4462,15 +4566,366 @@
 		)
 		(uuid "fe451b72-7993-4efc-a9f3-d8f244ccde75")
 	)
-	(symbol
+	(label "VLED"
+		(at 312.42 158.75 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "583aca80-42ae-4bd6-872e-9ec8d2218fd1")
+	)
+	(label "VLED"
+		(at 297.18 160.02 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d531835d-78d9-49a1-a183-948bd76a88f4")
+	)
+	(label "VLED"
+		(at 345.44 152.4 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "de3aa9f3-cf4b-44ce-99ab-c4c0a3136799")
+	)
+	(label "VLED"
+		(at 248.92 160.02 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b0c711bf-3492-4572-85dd-4419a7e4859d")
+	)
+	(label "EN_STERN"
+		(at 312.42 161.29 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1897e3ce-8237-4f1a-84f3-15a894fe42a7")
+	)
+	(label "EN_STERN"
+		(at 281.94 160.02 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c4f15c3e-432c-40a5-a8ac-28e7381864c3")
+	)
+	(label "EN_NAV"
+		(at 271.78 160.02 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ed0f259d-d130-49eb-be09-18ec6360ddd3")
+	)
+	(label "SW_WH"
+		(at 327.66 158.75 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7c5ba078-e21e-433a-81aa-8b48ca6a2742")
+	)
+	(label "SW_WH"
+		(at 345.44 160.02 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1f6ccc67-89f0-49a8-84c6-1adfa1dcf2f6")
+	)
+	(label "SW_WH"
+		(at 369.57 158.75 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6128957a-3786-42b3-8276-3cf4934d7952")
+	)
+	(label "COMP_WH"
+		(at 312.42 163.83 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e8620030-1235-4001-bbe8-1b6b49678137")
+	)
+	(label "COMP_WH"
+		(at 302.26 172.72 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ada1e103-7f07-442c-9082-62439e99ff22")
+	)
+	(label "LEDW_K"
+		(at 327.66 161.29 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bf49f489-11c2-47da-9c34-f16ecd756bf1")
+	)
+	(label "LEDW_K"
+		(at 360.68 172.72 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2989daa7-b33b-40c0-806f-258f466d4c99")
+	)
+	(label "LEDW_K"
+		(at 355.6 204.47 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ec6d5dc5-103e-4be8-b7e4-7a8634bd50eb")
+	)
+	(label "VOUT_WH"
+		(at 361.95 158.75 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "33f4e763-637d-45a7-a4b0-9126b6831fbe")
+	)
+	(label "VOUT_WH"
+		(at 381 160.02 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "753df59e-3404-4b47-9329-59a8d4cef451")
+	)
+	(label "VOUT_WH"
+		(at 266.7 196.85 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "15e5a109-93df-4b22-89f3-33bfd5eeccff")
+	)
+	(label "WH1_K"
+		(at 266.7 204.47 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2811df82-117b-45b4-afef-5b2bed26da61")
+	)
+	(label "WH1_K"
+		(at 284.48 196.85 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "eb8b49d4-b2b7-4dc8-8f3c-1a1b15abf52c")
+	)
+	(label "WH2_K"
+		(at 284.48 204.47 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6114a277-bc67-4a7a-abeb-2292c3e76003")
+	)
+	(label "WH2_K"
+		(at 302.26 196.85 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f0b2efff-e108-4537-92d5-72ef6e227be5")
+	)
+	(label "WH3_K"
+		(at 302.26 204.47 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6feb035e-ca5f-4346-b78f-e5c88762581c")
+	)
+	(label "WH3_K"
+		(at 320.04 196.85 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6ee90433-8a66-440f-887a-ca205b41584c")
+	)
+	(label "WH4_K"
+		(at 320.04 204.47 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fddcb4ec-eaf5-44f2-8999-a7392f8426bf")
+	)
+	(label "WH4_K"
+		(at 337.82 196.85 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f967be79-5676-48b6-8f87-0c96b469fc43")
+	)
+	(label "WH5_K"
+		(at 337.82 204.47 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ee236ff6-64b4-41a7-b5c0-a41933799fb8")
+	)
+	(label "WH5_K"
+		(at 355.6 196.85 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dcaf73a8-76fc-489f-a7f0-9dc5334e5d02")
+	)
+	(label "EN_NAV"
+		(at 309.88 68.58 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "da2d086e-a9c5-46dc-90c3-d3a8654b4d4a")
+	)
+	(label "EN_NAV"
+		(at 309.88 114.3 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "417eb320-4eb9-4b5e-8930-76061b1c2faf")
+	)
+	(label "EN_NAV"
+		(at 259.08 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "55ba1094-8aa5-4282-ba21-a5fe04f4d791")
+	)
+	(label "EN_STERN"
+		(at 259.08 162.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d5ba83ac-cec6-4200-92cd-b4162f54d5dd")
+	)
+	
+  (text "4. MODE SWITCH & WHITE STERN LIGHT:\n   - SW2: SHOU HAN MSK12C02 right-angle SMD SPDT slide (LCSC C431540), F.Cu top edge (End A)\n     COM -> VLED, pin 1 -> EN_NAV (U2/U3 CTRL, red/green), pin 3 -> EN_STERN (U4 CTRL, white)\n     Switches only the TPS61165 CTRL pins (800k internal pull-down, ~5uA), not battery current\n   - C12/C13 100nF hold CTRL high through contact bounce (prevents EasyScale entry);\n     deselected driver shuts down ~0.2s after the slide moves\n   - U4 TPS61165 drives 6x Samsung LM301H EVO 5000K (C17397252) in one series string,\n     D18-D20 on F.Cu + D21-D23 on B.Cu, R3 6.8R -> 29.4mA, Vout ~16-17V\n   - ~19 lm per LED, ~6 cd on-axis per LED; ~10 cd per side at 56deg (2nm stern = 4.3cd)\n   - Battery draw ~150mA at 3.7V -> ~12h on 1800mAh in stern mode"
+    (at 243.84 213.36 0)
+    (effects (font (size 1.8 1.8)) (justify left top))
+    (uuid "a22a0bd0-7b28-4130-9032-4cb24464306e")
+  )(symbol
 		(lib_id "power:GND")
 		(at 190.5 76.2 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "01f7c134-9db0-46a6-a4a0-adeddac55a2e")
 		(property "Reference" "#PWR016"
@@ -4527,6 +4982,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "12df37d0-d02f-4cf8-8e6b-7c448a5e5e25")
 		)
@@ -4543,11 +5000,9 @@
 		(lib_id "power:GND")
 		(at 297.18 120.65 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "03bca8fd-e87f-4605-b23f-0f6d31c1cee3")
 		(property "Reference" "#PWR04"
@@ -4604,6 +5059,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "0286e179-2a28-495e-ba1f-41df5a938b4e")
 		)
@@ -4620,11 +5077,9 @@
 		(lib_id "Device:LED")
 		(at 45.72 78.74 90)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "04a3aaf2-d88f-4bc2-bb88-f33299636662")
 		(property "Reference" "D9"
@@ -4713,6 +5168,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "fe612217-fbea-48c4-84c4-34ab6b0fd2e2")
 		)
@@ -4732,11 +5189,9 @@
 		(lib_id "Device:LED")
 		(at 20.32 38.1 90)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "072575bb-db9a-4d26-8a90-36e46fb6a476")
 		(property "Reference" "D1"
@@ -4825,6 +5280,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "5e06474d-a318-442e-9c7a-cf2e3d18dc1f")
 		)
@@ -4844,11 +5301,9 @@
 		(lib_id "power:GND")
 		(at 320.04 81.28 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "0974c2c6-c726-454f-bae5-67bfdc3f2274")
 		(property "Reference" "#PWR01"
@@ -4905,6 +5360,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "8dd5ea2a-25d0-417b-a9c1-9eeb84c66169")
 		)
@@ -4921,11 +5378,9 @@
 		(lib_id "power:GND")
 		(at 116.84 78.74 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "18f161fd-1c20-4024-bcd6-dc8b9ce6f0d5")
 		(property "Reference" "#PWR013"
@@ -4982,6 +5437,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "68c1d9d8-968f-472b-8738-71e5129505de")
 		)
@@ -4998,11 +5455,9 @@
 		(lib_id "Device:C")
 		(at 297.18 71.12 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "1b8c82cd-2a27-403a-ae7f-d49db1ee51c9")
 		(property "Reference" "C3"
@@ -5082,6 +5537,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "2"
 			(uuid "32758045-fc5f-440e-8f23-8c61aac77773")
 		)
@@ -5101,11 +5558,9 @@
 		(lib_id "power:GND")
 		(at 243.84 116.84 270)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "1c04d806-8e24-4a90-b736-3893ff4cada6")
 		(property "Reference" "#PWR024"
@@ -5162,6 +5617,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "ae823a81-fe6b-4a4f-ab5c-6ea5ea974bb7")
 		)
@@ -5178,11 +5635,9 @@
 		(lib_id "Device:R")
 		(at 195.58 101.6 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "1cc30219-5acc-48ec-a148-0000ae896a44")
 		(property "Reference" "R17"
@@ -5260,6 +5715,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "589da27e-d40c-45f6-b93a-2570b3b5a393")
 		)
@@ -5279,11 +5736,9 @@
 		(lib_id "Device:R")
 		(at 360.68 129.54 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "1f71c617-2a14-435e-b2c6-37e2cdfe8da7")
 		(property "Reference" "R2"
@@ -5361,6 +5816,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "070a3a77-0c04-4e47-8785-dfc019b43bf1")
 		)
@@ -5380,11 +5837,9 @@
 		(lib_id "power:GND")
 		(at 360.68 133.35 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "224f6105-db74-4dba-86c8-e2a6a08be286")
 		(property "Reference" "#PWR010"
@@ -5441,6 +5896,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "3b2e17b5-f9f1-4de1-a981-7585ca074c67")
 		)
@@ -5457,11 +5914,9 @@
 		(lib_id "power:GND")
 		(at 243.84 119.38 270)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "227ba81e-261b-402e-b43d-8bcf5561c0e5")
 		(property "Reference" "#PWR027"
@@ -5518,6 +5973,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "aa418219-a356-40c0-b705-ecf605af998b")
 		)
@@ -5534,11 +5991,9 @@
 		(lib_id "Diode:MBR0540")
 		(at 365.76 111.76 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "22dde7dd-5f59-4453-9af0-a8f7de5d3d66")
 		(property "Reference" "D16"
@@ -5616,6 +6071,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "1458012d-22ae-48ee-b94c-ad02def91d4a")
 		)
@@ -5635,11 +6092,9 @@
 		(lib_id "power:GND")
 		(at 274.32 123.19 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "27959d1d-7a3a-4924-9b17-bfc0736911b8")
 		(property "Reference" "#PWR028"
@@ -5696,6 +6151,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "8b4733a1-e1b2-4ca3-ac64-01931f301e3d")
 		)
@@ -5712,11 +6169,9 @@
 		(lib_id "Device:C")
 		(at 162.56 50.8 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "32169def-8da2-4752-b5b6-504a0f89eef1")
 		(property "Reference" "C1"
@@ -5796,6 +6251,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "9b096710-d442-4769-93a7-bcfcbaf78a17")
 		)
@@ -5815,11 +6272,9 @@
 		(lib_id "power:PWR_FLAG")
 		(at 137.16 57.15 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "34c2e304-656f-4418-801b-b2496639fb79")
 		(property "Reference" "#PWR015"
@@ -5876,6 +6331,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "cc4a5c4f-3508-4f1d-8417-16ef65215da9")
 		)
@@ -5892,11 +6349,9 @@
 		(lib_id "Device:LED")
 		(at 71.12 78.74 90)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "34e9682e-5401-4fe8-8fab-595c9649a113")
 		(property "Reference" "D11"
@@ -5985,6 +6440,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "ea32d07b-3b1f-4b43-9d36-372d16c43f19")
 		)
@@ -6004,11 +6461,9 @@
 		(lib_id "power:GND")
 		(at 220.98 62.23 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "3ceadc83-fdb8-4ccf-a43b-36ccf3b4406e")
 		(property "Reference" "#PWR019"
@@ -6065,6 +6520,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "3e84ca2f-bcc7-4911-b1a7-1afd49a9abd3")
 		)
@@ -6081,11 +6538,9 @@
 		(lib_id "power:GND")
 		(at 144.78 92.71 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "3f471c96-f640-4361-9df3-9d0a7bf67647")
 		(property "Reference" "#PWR021"
@@ -6142,6 +6597,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "cb322f2f-151b-4b61-8cd2-c15aee157948")
 		)
@@ -6158,11 +6615,9 @@
 		(lib_id "Device:C")
 		(at 302.26 83.82 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "41d2d459-e31e-4556-ad40-21b8f55a3dad")
 		(property "Reference" "C7"
@@ -6242,6 +6697,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "5c4688c2-98fc-4d32-b14e-c86576be3f8d")
 		)
@@ -6261,11 +6718,9 @@
 		(lib_id "Driver_LED:TPS61165DBV")
 		(at 320.04 71.12 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "439c39b0-4319-4b69-8583-cc095a2547cc")
 		(property "Reference" "U2"
@@ -6343,6 +6798,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "711488fe-4e90-4fc9-8cd0-89ea2b6c4d85")
 		)
@@ -6374,11 +6831,9 @@
 		(lib_id "power:GND")
 		(at 320.04 127 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "4e1947e9-dc83-460a-ade8-2e7c376b39a6")
 		(property "Reference" "#PWR02"
@@ -6435,6 +6890,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "12e4ed0a-fef9-447d-838d-db792d6f1af2")
 		)
@@ -6451,11 +6908,9 @@
 		(lib_id "power:PWR_FLAG")
 		(at 297.18 64.77 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "4fa6fb1a-c71b-4c00-b80b-338d07be2e90")
 		(property "Reference" "#PWR011"
@@ -6512,6 +6967,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "a3f9e2f1-9ef8-479c-8c78-0236f506679d")
 		)
@@ -6528,11 +6985,9 @@
 		(lib_id "Device:LED")
 		(at 170.18 114.3 90)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "52f18c7e-0565-44d4-ba5e-9166d631e48b")
 		(property "Reference" "D13"
@@ -6621,6 +7076,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "8230aaf5-c099-44be-a871-ca02fe045213")
 		)
@@ -6640,11 +7097,9 @@
 		(lib_id "Device:LED")
 		(at 195.58 114.3 90)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "530dfa5a-c4d2-4c1a-8c10-7c6e94ba4a91")
 		(property "Reference" "D14"
@@ -6733,6 +7188,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "2"
 			(uuid "5a854777-7db8-457c-b416-cd74dab673b7")
 		)
@@ -6752,11 +7209,9 @@
 		(lib_id "Device:C")
 		(at 381 71.12 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "5ec87306-f1c0-4a32-a505-820baf566d18")
 		(property "Reference" "C4"
@@ -6836,6 +7291,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "2"
 			(uuid "988a36be-215b-493c-979d-88b71b62d926")
 		)
@@ -6855,11 +7312,9 @@
 		(lib_id "Battery_Management:TP4056-42-ESOP8")
 		(at 190.5 63.5 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "6112e9eb-2842-40ff-b688-0e9fc47032c7")
 		(property "Reference" "U1"
@@ -6948,6 +7403,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "1b2a2f18-00b2-47c1-9e9c-de9482852425")
 		)
@@ -6988,11 +7445,9 @@
 		(lib_id "power:GND")
 		(at 116.84 73.66 270)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "613e9ede-6570-4a5e-82a1-763aa89ec42f")
 		(property "Reference" "#PWR026"
@@ -7049,6 +7504,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "8b4d2219-1ab8-4874-b7a6-d52cdaa166a1")
 		)
@@ -7065,11 +7522,9 @@
 		(lib_id "Device:R")
 		(at 215.9 76.2 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "623aaa03-901a-4925-bf48-831f0024e3dd")
 		(property "Reference" "R15"
@@ -7147,6 +7602,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "2"
 			(uuid "fc671c8d-c921-49c6-9774-9e8e85f754ee")
 		)
@@ -7166,11 +7623,9 @@
 		(lib_id "power:GND")
 		(at 297.18 74.93 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "6d247f0b-f396-497d-913c-a380ccd26728")
 		(property "Reference" "#PWR03"
@@ -7227,6 +7682,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "bc80b53d-c7a8-4921-b87d-007ace05ccbd")
 		)
@@ -7243,11 +7700,9 @@
 		(lib_id "Device:C")
 		(at 297.18 116.84 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "6e8515c6-237c-4850-bd08-f342d254054d")
 		(property "Reference" "C5"
@@ -7327,6 +7782,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "4cb36f7f-a6dc-4d7c-b9b6-cfd0a5acc102")
 		)
@@ -7346,11 +7803,9 @@
 		(lib_id "Device:L")
 		(at 345.44 63.5 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "709d223b-4cfb-4319-9a22-e768e1502f87")
 		(property "Reference" "L1"
@@ -7428,6 +7883,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "2"
 			(uuid "db114ae0-1eb1-46e2-8c27-bb9967e0c981")
 		)
@@ -7447,11 +7904,9 @@
 		(lib_id "Device:R")
 		(at 170.18 101.6 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "7c7960fb-16e1-4c73-8e36-dae370586898")
 		(property "Reference" "R16"
@@ -7529,6 +7984,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "a3959b1a-7c19-4d01-93d8-d9d2e6a566fc")
 		)
@@ -7548,11 +8005,9 @@
 		(lib_id "Device:L")
 		(at 345.44 109.22 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "7cc18b20-2efe-4ec7-be29-5568a3e68cc6")
 		(property "Reference" "L2"
@@ -7630,6 +8085,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "2"
 			(uuid "ff6151f1-e4e2-4a13-8c10-ff9a17a55d16")
 		)
@@ -7649,11 +8106,9 @@
 		(lib_id "Device:R")
 		(at 281.94 116.84 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "8354aa8e-1f05-476f-bbc3-d6cbdc8960f5")
 		(property "Reference" "R19"
@@ -7731,6 +8186,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "93274bc3-3583-4bf6-a8ef-e068bf80d95a")
 		)
@@ -7750,11 +8207,9 @@
 		(lib_id "Device:R")
 		(at 144.78 88.9 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "84de3c8b-a0ab-4cfb-a1d2-7c0c13aca557")
 		(property "Reference" "R13"
@@ -7832,6 +8287,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "4344934a-1784-4dce-ad7f-0abad56e780c")
 		)
@@ -7851,11 +8308,9 @@
 		(lib_id "power:GND")
 		(at 152.4 92.71 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "8db6b4e7-dd59-4489-877c-669b1f5cd257")
 		(property "Reference" "#PWR022"
@@ -7912,6 +8367,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "d6414efe-1687-4217-88ca-991200494697")
 		)
@@ -7928,11 +8385,9 @@
 		(lib_id "Connector_Generic:Conn_01x02")
 		(at 251.46 38.1 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "8f5cae44-9dc3-40c6-8f5d-e70763baa5f6")
 		(property "Reference" "J2"
@@ -8010,6 +8465,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "2"
 			(uuid "0a2fb6b6-924a-483f-8adf-8c1d03ec8dd7")
 		)
@@ -8029,11 +8486,9 @@
 		(lib_id "power:GND")
 		(at 281.94 123.19 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "8fb06e48-9cc2-47ec-bfa4-c95e1492e387")
 		(property "Reference" "#PWR029"
@@ -8090,6 +8545,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "cc8d3ab6-5ff5-4b4a-98c0-f4098343a571")
 		)
@@ -8106,11 +8563,9 @@
 		(lib_id "power:GND")
 		(at 302.26 133.35 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "9891d6a3-6cc9-43f6-a964-82eb7e412460")
 		(property "Reference" "#PWR08"
@@ -8167,6 +8622,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "dfc9713e-ee53-475a-8ab5-24cb8d81408e")
 		)
@@ -8183,11 +8640,9 @@
 		(lib_id "power:GND")
 		(at 162.56 54.61 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "99308884-6db5-4584-9013-e6ccb12daae9")
 		(property "Reference" "#PWR018"
@@ -8244,6 +8699,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "129fc5bd-a3c4-4726-914e-3f9d5afef1d3")
 		)
@@ -8260,11 +8717,9 @@
 		(lib_id "Diode:MBR0540")
 		(at 365.76 66.04 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "a04399d9-7a41-46f3-8f00-f1c8607c8211")
 		(property "Reference" "D15"
@@ -8342,6 +8797,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "59cb3dab-9821-4250-9eb1-8a85ec9e39e4")
 		)
@@ -8361,11 +8818,9 @@
 		(lib_id "Driver_LED:TPS61165DBV")
 		(at 320.04 116.84 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "a3914da4-7275-4cbc-9bd0-11a608c29c62")
 		(property "Reference" "U3"
@@ -8443,6 +8898,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "2"
 			(uuid "d1655209-f6be-4bc2-8de6-350d46ad6d05")
 		)
@@ -8474,11 +8931,9 @@
 		(lib_id "Device:LED")
 		(at 20.32 78.74 90)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "a78b22bf-61cd-4d29-b371-4db1cec34509")
 		(property "Reference" "D7"
@@ -8567,6 +9022,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "76f8a76b-9dec-44e2-a02a-8836c3e122b4")
 		)
@@ -8586,11 +9043,9 @@
 		(lib_id "power:GND")
 		(at 302.26 87.63 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "af3ddfa4-a148-4817-8d72-805752de6082")
 		(property "Reference" "#PWR07"
@@ -8647,6 +9102,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "d9cb5268-7b7d-45eb-91ba-4e907784ce87")
 		)
@@ -8663,11 +9120,9 @@
 		(lib_id "power:GND")
 		(at 215.9 80.01 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "b0b31875-615a-4deb-9a8b-eab41f66310c")
 		(property "Reference" "#PWR020"
@@ -8724,6 +9179,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "07b7621a-45be-4a92-afcc-16fd04efe6ad")
 		)
@@ -8740,11 +9197,9 @@
 		(lib_id "power:PWR_FLAG")
 		(at 116.84 78.74 90)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "b26c6cb0-aee5-4879-9e6e-00212c562054")
 		(property "Reference" "#PWR014"
@@ -8801,6 +9256,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "3aa34376-7147-46bb-a517-4f34fb3ca7ac")
 		)
@@ -8817,11 +9274,9 @@
 		(lib_id "power:GND")
 		(at 381 120.65 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "bff78858-3b03-457d-859c-f0f9390c2346")
 		(property "Reference" "#PWR06"
@@ -8878,6 +9333,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "8843cef4-cf2e-47d8-9d38-5e2613c03996")
 		)
@@ -8894,11 +9351,9 @@
 		(lib_id "Device:LED")
 		(at 45.72 38.1 90)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "c2454b0f-a4b4-431c-9deb-4a91dbea62b7")
 		(property "Reference" "D3"
@@ -8987,6 +9442,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "3b81f524-9382-46d5-9244-a0524c256013")
 		)
@@ -9006,11 +9463,9 @@
 		(lib_id "Device:R")
 		(at 360.68 83.82 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "c44c5a86-46be-4704-a3d7-477e76ddb854")
 		(property "Reference" "R1"
@@ -9088,6 +9543,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "2"
 			(uuid "c5a0e414-d104-4ffb-b42b-6e5251b89c07")
 		)
@@ -9107,11 +9564,9 @@
 		(lib_id "power:GND")
 		(at 360.68 87.63 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "c8ca5b14-08cb-4e08-82b1-1aa662f9e9cf")
 		(property "Reference" "#PWR09"
@@ -9168,6 +9623,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "2e9fa860-07ab-4a30-abbb-1b6d5e9fb0e9")
 		)
@@ -9184,11 +9641,9 @@
 		(lib_id "power:GND")
 		(at 243.84 114.3 270)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "caad966e-4321-44d0-8722-e7b4d1cc9793")
 		(property "Reference" "#PWR012"
@@ -9245,6 +9700,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "aba50d72-d191-49e1-bfd2-c01fe2288344")
 		)
@@ -9261,11 +9718,9 @@
 		(lib_id "bow_light:USB_C_SHOUHAN_6PFS_IPX8")
 		(at 254 106.68 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "ccc63a7f-761e-44de-b7ca-cdeb5ff791a9")
 		(property "Reference" "J3"
@@ -9354,6 +9809,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "A9"
 			(uuid "86f01c65-b8a6-465b-9135-747d3aae538e")
 		)
@@ -9388,11 +9845,9 @@
 		(lib_id "Device:R")
 		(at 152.4 88.9 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "d40556ef-3218-4416-bbf9-bf355ac92e77")
 		(property "Reference" "R14"
@@ -9470,6 +9925,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "2"
 			(uuid "2c2b33d6-07cd-4626-a89c-1b568bc1dc2f")
 		)
@@ -9489,11 +9946,9 @@
 		(lib_id "Device:LED")
 		(at 71.12 38.1 90)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "d68a2007-d261-41f3-b7f6-782a181858fa")
 		(property "Reference" "D5"
@@ -9582,6 +10037,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "2"
 			(uuid "ec65eac5-d1c9-408e-93e8-7315b6e61222")
 		)
@@ -9601,11 +10058,9 @@
 		(lib_id "Switch:SW_SPDT")
 		(at 251.46 88.9 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "dcea2b29-205d-4c72-9a44-69608f400ab4")
 		(property "Reference" "SW1"
@@ -9694,6 +10149,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "3"
 			(uuid "f9aecfde-28f1-4489-93a2-243509882d8e")
 		)
@@ -9716,11 +10173,9 @@
 		(lib_id "power:GND")
 		(at 203.2 63.5 90)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "dd779415-f8fb-4848-aee7-1c289333c13b")
 		(property "Reference" "#PWR017"
@@ -9777,6 +10232,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "bc971d0d-682e-49d5-9fe5-f187d60aafe3")
 		)
@@ -9793,11 +10250,9 @@
 		(lib_id "power:GND")
 		(at 381 74.93 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "e540d17f-2d42-43df-8049-6c6991bb2c19")
 		(property "Reference" "#PWR05"
@@ -9854,6 +10309,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "c062c677-3a63-4c34-9fab-d118117d5be2")
 		)
@@ -9870,11 +10327,9 @@
 		(lib_id "Device:R")
 		(at 274.32 116.84 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "e8432a42-93d1-4580-8989-1168f3b6f083")
 		(property "Reference" "R18"
@@ -9952,6 +10407,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "2"
 			(uuid "0ec8cd4e-6761-42d5-8615-1f51c5f4b5d0")
 		)
@@ -9971,11 +10428,9 @@
 		(lib_id "Device:C")
 		(at 302.26 129.54 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "eeeca94b-de32-42e0-b64f-072d6058e594")
 		(property "Reference" "C8"
@@ -10055,6 +10510,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "2"
 			(uuid "6408a594-6f94-4ff4-9342-467a9b274565")
 		)
@@ -10074,11 +10531,9 @@
 		(lib_id "power:GND")
 		(at 241.3 43.18 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "f399e26c-5494-4ddf-a652-9903f079878e")
 		(property "Reference" "#PWR023"
@@ -10135,6 +10590,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "91484e80-7fca-429f-99ab-b0b7bbb9f1db")
 		)
@@ -10151,11 +10608,9 @@
 		(lib_id "power:GND")
 		(at 116.84 71.12 270)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "f46ed77c-394e-471d-b8a8-812deb5fc6c1")
 		(property "Reference" "#PWR025"
@@ -10212,6 +10667,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "6fed5011-4d0a-4d1f-902c-145c71a52ca5")
 		)
@@ -10228,11 +10685,9 @@
 		(lib_id "bow_light:USB_C_SHOUHAN_6PFS_IPX8")
 		(at 127 63.5 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "f5cabb4e-a7ed-4378-9c67-135d865822d9")
 		(property "Reference" "J1"
@@ -10321,6 +10776,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "A9"
 			(uuid "77682d56-45fd-4aa7-8ed7-230deee99674")
 		)
@@ -10355,11 +10812,9 @@
 		(lib_id "Device:C")
 		(at 220.98 58.42 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "fb6aa706-91f0-4753-bde1-59949d7a16dd")
 		(property "Reference" "C2"
@@ -10439,6 +10894,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "061878d2-4737-4c30-bd43-b01fac6368aa")
 		)
@@ -10458,11 +10915,9 @@
 		(lib_id "Device:C")
 		(at 381 116.84 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(uuid "fd225926-3580-4c19-b69f-6ba5af5c6caa")
 		(property "Reference" "C6"
@@ -10542,6 +10997,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "5fefff26-e62f-4937-b439-dd91bf188891")
 		)
@@ -10557,10 +11014,1761 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "Driver_LED:TPS61165DBV")
+		(at 320.04 163.83 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "fcc7d2a1-33ba-4505-bbe7-a0603bfd53d1")
+		(property "Reference" "U4"
+			(at 320.04 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TPS61165DBV"
+			(at 320.04 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+			(at 320.04 163.83 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps61165.pdf"
+			(at 320.04 163.83 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "High-Brightness, White LED Driver, 3V to 18V input voltage range, internal switch, constant current, up to 38V/1.2A output, SOT-23-6"
+			(at 320.04 163.83 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C58756"
+			(at 320.04 163.83 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TPS61165DBVR"
+			(at 320.04 163.83 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "U4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 297.18 163.83 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "24c2954d-ac38-4355-b13b-9310093ea7c5")
+		(property "Reference" "C9"
+			(at 297.815 161.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7uF"
+			(at 297.815 166.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 297.18 163.83 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 297.18 163.83 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 297.18 163.83 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1779"
+			(at 297.18 163.83 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21A475KAQNNNE"
+			(at 297.18 163.83 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "C9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 302.26 176.53 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7e89da95-5528-40ff-9e65-a25f036cef94")
+		(property "Reference" "C10"
+			(at 302.895 173.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "220nF"
+			(at 302.895 179.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 302.26 176.53 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 302.26 176.53 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 302.26 176.53 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5378"
+			(at 302.26 176.53 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21B224KBFNNNE"
+			(at 302.26 176.53 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "C10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:L")
+		(at 345.44 156.21 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "32d0a8d5-04a7-438a-9ba3-9e3ce17d6e6a")
+		(property "Reference" "L3"
+			(at 344.17 156.21 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "22uH"
+			(at 347.345 156.21 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Inductor_SMD:L_Sunlord_SWPA4020S"
+			(at 345.44 156.21 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 345.44 156.21 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Inductor"
+			(at 345.44 156.21 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C82401"
+			(at 345.44 156.21 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Sunlord SWPA4020S220MT"
+			(at 345.44 156.21 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "L3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Diode:MBR0540")
+		(at 365.76 158.75 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "00c4af4b-d964-4667-8bf3-639bb7811d8b")
+		(property "Reference" "D17"
+			(at 365.76 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MBR0540"
+			(at 365.76 161.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-123"
+			(at 365.76 158.75 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "http://www.mccsemi.com/up_pdf/MBR0520~MBR0580(SOD123).pdf"
+			(at 365.76 158.75 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "40V 0.5A Schottky Power Rectifier Diode, SOD-123"
+			(at 365.76 158.75 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21353"
+			(at 365.76 158.75 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MBR0540T1G"
+			(at 365.76 158.75 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "D17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 381 163.83 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "30d76cc2-2c1c-45d2-8215-0d29ab60ebc6")
+		(property "Reference" "C11"
+			(at 381.635 161.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1uF 50V"
+			(at 381.635 166.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 381 163.83 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 381 163.83 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 381 163.83 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C126592"
+			(at 381 163.83 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GCM21BR71H105KA03L"
+			(at 381 163.83 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "C11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 360.68 176.53 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "850614da-aab0-41e6-bd7a-4d9882dd4fdb")
+		(property "Reference" "R3"
+			(at 362.712 176.53 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "6.8R"
+			(at 360.68 176.53 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 360.68 176.53 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 360.68 176.53 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 360.68 176.53 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17774"
+			(at 360.68 176.53 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F680KT5E"
+			(at 360.68 176.53 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_SPDT")
+		(at 254 160.02 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "831fb348-6de9-4676-9369-09e7771b4a0e")
+		(property "Reference" "SW2"
+			(at 254 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MSK12C02"
+			(at 254 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_SPDT_Shouhan_MSK12C02"
+			(at 254 160.02 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 254 160.02 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Switch, single pole double throw"
+			(at 254 160.02 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C431540"
+			(at 254 160.02 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MSK12C02"
+			(at 254 160.02 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "SW2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 271.78 163.83 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5d23523a-1703-4f6d-ad48-e2fa05c25dcc")
+		(property "Reference" "C12"
+			(at 272.415 161.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 272.415 166.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 271.78 163.83 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 271.78 163.83 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 271.78 163.83 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C49678"
+			(at 271.78 163.83 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0805KRX7R9BB104"
+			(at 271.78 163.83 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "C12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 281.94 163.83 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f04c8f5e-abe4-4488-85ce-9a38ec936138")
+		(property "Reference" "C13"
+			(at 282.575 161.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 282.575 166.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 281.94 163.83 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 281.94 163.83 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 281.94 163.83 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C49678"
+			(at 281.94 163.83 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0805KRX7R9BB104"
+			(at 281.94 163.83 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "C13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 266.7 200.66 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5ec0be6b-cb88-43ef-8140-1470363125fa")
+		(property "Reference" "D18"
+			(at 264.16 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LM301H 5000K"
+			(at 269.24 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "bow_light_fp:LED_Samsung_LM301H_3030"
+			(at 266.7 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 266.7 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 266.7 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 266.7 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17397252"
+			(at 266.7 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SPMWHD32AMH0XAR0PR"
+			(at 266.7 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "D18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 284.48 200.66 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "78d9da48-66a6-42e4-a58e-b9f0e761abef")
+		(property "Reference" "D19"
+			(at 281.94 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LM301H 5000K"
+			(at 287.02 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "bow_light_fp:LED_Samsung_LM301H_3030"
+			(at 284.48 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 284.48 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 284.48 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 284.48 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17397252"
+			(at 284.48 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SPMWHD32AMH0XAR0PR"
+			(at 284.48 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "D19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 302.26 200.66 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "db1e1970-3cad-4217-a39c-c158c434276e")
+		(property "Reference" "D20"
+			(at 299.72 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LM301H 5000K"
+			(at 304.8 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "bow_light_fp:LED_Samsung_LM301H_3030"
+			(at 302.26 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 302.26 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 302.26 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 302.26 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17397252"
+			(at 302.26 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SPMWHD32AMH0XAR0PR"
+			(at 302.26 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "D20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 320.04 200.66 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "690cab85-ee1c-4385-b5b0-0ac92af21c4c")
+		(property "Reference" "D21"
+			(at 317.5 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LM301H 5000K"
+			(at 322.58 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "bow_light_fp:LED_Samsung_LM301H_3030"
+			(at 320.04 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.04 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 320.04 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 320.04 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17397252"
+			(at 320.04 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SPMWHD32AMH0XAR0PR"
+			(at 320.04 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "D21")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 337.82 200.66 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d0035d4b-0450-4c22-99f0-1066687dcfc8")
+		(property "Reference" "D22"
+			(at 335.28 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LM301H 5000K"
+			(at 340.36 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "bow_light_fp:LED_Samsung_LM301H_3030"
+			(at 337.82 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 337.82 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 337.82 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 337.82 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17397252"
+			(at 337.82 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SPMWHD32AMH0XAR0PR"
+			(at 337.82 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "D22")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 355.6 200.66 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a8efa852-113d-4250-8599-87a8a0a120f2")
+		(property "Reference" "D23"
+			(at 353.06 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LM301H 5000K"
+			(at 358.14 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "bow_light_fp:LED_Samsung_LM301H_3030"
+			(at 355.6 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 355.6 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 355.6 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 355.6 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17397252"
+			(at 355.6 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SPMWHD32AMH0XAR0PR"
+			(at 355.6 200.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "D23")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 320.04 173.99 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a783e502-8f94-4dd3-aaa2-ed5a5172a76b")
+		(property "Reference" "#PWR030"
+			(at 320.04 180.34 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 320.04 177.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 320.04 173.99 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.04 173.99 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 320.04 173.99 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "#PWR030")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 297.18 167.64 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "cf749b2a-bece-4d61-b265-875db7f47e4f")
+		(property "Reference" "#PWR031"
+			(at 297.18 173.99 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 297.18 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 297.18 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 297.18 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 297.18 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "#PWR031")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 302.26 180.34 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a093e9a4-2c31-4ebf-92cc-b5df57c71c46")
+		(property "Reference" "#PWR032"
+			(at 302.26 186.69 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 302.26 184.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 302.26 180.34 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 302.26 180.34 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 302.26 180.34 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "#PWR032")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 381 167.64 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "156b980a-06b8-4b3d-bca0-6070fcfccac5")
+		(property "Reference" "#PWR033"
+			(at 381 173.99 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 381 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 381 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 381 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 381 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "#PWR033")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 360.68 180.34 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7e6c8311-5690-4c9d-8ff4-97724a62a3b2")
+		(property "Reference" "#PWR034"
+			(at 360.68 186.69 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 360.68 184.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 360.68 180.34 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 360.68 180.34 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 360.68 180.34 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "#PWR034")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 271.78 167.64 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6688a9bd-fc47-40f9-b144-64d10b081aa8")
+		(property "Reference" "#PWR035"
+			(at 271.78 173.99 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 271.78 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 271.78 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 271.78 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 271.78 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "#PWR035")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 281.94 167.64 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "fe7a0577-2013-4d56-8025-b6106e8e42f6")
+		(property "Reference" "#PWR036"
+			(at 281.94 173.99 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 281.94 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 281.94 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 281.94 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 281.94 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "#PWR036")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(embedded_fonts no)
 	(sheet_instances
 		(path "/"
 			(page "1")
 		)
 	)
-	(embedded_fonts no)
 )

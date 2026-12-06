@@ -5,12 +5,12 @@
       "Application": "Pcbnew",
       "Version": "10.0.8"
     },
-    "CreationDate": "2026-12-06T00:46:43-06:00"
+    "CreationDate": "2026-12-06T02:51:30-06:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "boatlight",
-      "GUID": "626f775f-6c69-4676-9874-2e6b69636164",
+      "GUID": "626f6174-6c69-4676-9874-2e6b69636164",
       "Revision": "2.0"
     },
     "Size": {
