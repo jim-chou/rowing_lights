@@ -14018,7 +14018,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_1206_3216Metric"
+		(property "Footprint" "LED_SMD:LED_PLCC-2_3.4x3.0mm_KA"
 			(at 281.94 72.39 0)
 			(hide yes)
 			(effects
@@ -14056,7 +14056,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C965822"
+		(property "LCSC" "C2843800"
 			(at 281.94 72.39 0)
 			(hide yes)
 			(effects
@@ -14065,7 +14065,7 @@
 				)
 			)
 		)
-		(property "MPN" "XL-3216SURC"
+		(property "MPN" "XL-3528SURC"
 			(at 281.94 72.39 0)
 			(hide yes)
 			(effects
