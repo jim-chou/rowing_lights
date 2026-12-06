@@ -311,7 +311,7 @@
 		(descr "SOD-123")
 		(tags "SOD-123")
 		(property "Reference" "D17"
-			(at 0 -2 0)
+			(at 2.1 2 0)
 			(layer "F.SilkS")
 			(uuid "bedd6ee9-7945-4579-b67c-b5a99a8abcf7")
 			(effects
@@ -1527,7 +1527,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C13"
-			(at 0 -1.68 -90)
+			(at 2.55 0 0)
 			(layer "F.SilkS")
 			(uuid "a1eb29a4-5928-42de-a180-ecbec4054333")
 			(effects
@@ -1891,7 +1891,7 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R3"
-			(at 0 -1.65 180)
+			(at 0 1.6 0)
 			(layer "F.SilkS")
 			(uuid "01336289-aa0e-4e5f-aa60-74c1d211ccea")
 			(effects
@@ -2063,7 +2063,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C10"
-			(at 0 -1.68 0)
+			(at 0 1.7 0)
 			(layer "F.SilkS")
 			(uuid "f8957802-c534-48ba-ba7d-c40069796bb1")
 			(effects
@@ -2424,7 +2424,7 @@
 		(descr "Inductor, Sunlord, SWPA4020S, 4.0x4.0x2.0mm, (https://www.sunlordinc.com/UploadFiles/PDF_Cat/20120704094224784.pdf)")
 		(tags "swpa")
 		(property "Reference" "L3"
-			(at 0 -2.95 -90)
+			(at 0 0 0)
 			(layer "F.SilkS")
 			(uuid "b513ca8d-e332-467d-9dd2-c735b5ceea0e")
 			(effects
@@ -3476,7 +3476,7 @@
 		(descr "SOT, 6 Pin (JEDEC MO-178 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U4"
-			(at 0 -2.4 0)
+			(at -0.2 2.4 0)
 			(layer "F.SilkS")
 			(uuid "c8113ce1-caec-4a64-89c3-bf1387092fc9")
 			(effects
