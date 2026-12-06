@@ -2899,10 +2899,172 @@
 			)
 			(embedded_fonts no)
 		)
-	)
-	(no_connect
-		(at 256.54 91.44)
-		(uuid "35dccc3e-2ad3-4990-b1af-06b738fff2f4")
+		(symbol "Switch:SW_Push"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "SW"
+				(at 1.27 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "SW_Push"
+				(at 0 -1.524 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Push button switch, generic, two pins"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "switch normally-open pushbutton push-button"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "SW_Push_0_1"
+				(circle
+					(center -2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 1.27)
+						(xy 0 3.048)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 1.27)
+						(xy -2.54 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(wire
 		(pts
@@ -3817,6 +3979,13 @@
 		)
 		(uuid "f8a98b7c-5de6-43c5-ad02-43230da4088e")
 	)
+	(wire
+		(pts
+			(xy 256.54 88.9)
+			(xy 256.54 86.36)
+		)
+		(uuid "88a7d9ce-aee2-46ed-9490-1e954996c7b5")
+	)
 	(text "GREEN SIDE LEDs (F.Cu)"
 		(at 15.24 26.67 0)
 		(effects
@@ -3849,16 +4018,6 @@
 			(justify left bottom)
 		)
 		(uuid "1a331d06-b36c-4f7b-88ec-9be2b4fdcb1d")
-	)
-	(text "BOW LIGHT REV 2.0 - DUAL-SIDE SCHEMATIC SUMMARY\n\n1. POWER & CHARGING (B.Cu End A):\n   - J1, J3: 2x SHOU HAN TYPE-C 6PFS 4J-H7.5 IPX8 6-pin power-only USB-C receptacles\n     (LCSC C3020034), flush at End A (Y=0), J1 at X=45.5mm, J3 at X=33mm\n   - J1/J3 VBUS tied directly (no ORing diodes) - charge from one port at a time\n   - R13, R14 (J1) and R18, R19 (J3): 5.1k 0805 CC1/CC2 pull-downs to GND, separate\n     per port so each USB-C source enables 5V independently\n   - U1: TP4056 SOP-8-EP Linear LiPo Charger (R15 = 2k PROG -> 600mA charge rate)\n   - D13 (Red 0805 + R16 1k): CHRG active indicator; D14 (Green 0805 + R17 1k): STDBY full charge\n   - C1, C2: 10uF 0805 X5R decoupling capacitors on VBUS and VBAT\n\n2. BATTERY & SWITCHING (F.Cu):\n   - J2: JST PH 2.0mm 2-pin header for YDL 113442 (3.7V 1800mAh LiPo, 44x34x11mm at End B)\n   - SW1: Omron D2HW-BR231DR IP67 SPDT Sealed Microswitch (LCSC C2734499), right-angle terminals,\n     lying on F.Cu at End A (X=1.8..15.1mm), lever overhangs top edge toward +X\n     COM -> VBAT, NO -> VLED (Switched 3.7V rail), NC -> No Connect\n\n3. ILLUMINATION ARRAYS (Runtime ~6 hrs 1800mAh cell):\n   3 OSRAM LEDs per side, 42.6 mA green and 78.4 mA red\n   - Green (STBD): OSLON Signal LV CRBP.01, 505nm, ~14 lm / ~4.5 cd per LED\n     (~42 lm / ~13 cd per side; bin range 8.6-18 lm per LED)\n   - Red (PORT): OSLON Signal LJ CRBP.01, 625nm, ~22 lm / ~7 cd per LED\n     (~66 lm / ~21 cd per side; bin range 14-29 lm per LED)\n   Typical values at 25C, scaled linearly from 350 mA datasheet flux; 120deg Lambertian\n\n   COLREG Annex I bins (check reel label \"Brightness-Wavelength-Vf\", e.g. JZ-3-3A):\n   - Red LJ CRBP.01: use wavelength group 3..7 (>=616nm), reject group 2 (612-616nm,\n     straddles COLREG red limit y<=0.320). Any brightness group JZ..LX OK for 1nm.\n   - Green LV CRBP.01: use wavelength group B..D (496-512.5nm), reject group A\n     (492-496nm, chromaticity below COLREG green boundary). Any brightness KX..LY OK.\n   - Worst-case brightness (JZ red / KX green) ~2.5 cd / ~1.5 cd per LED at 56deg\n     -> meets 0.9 cd (1nm, vessel <12m). 2nm (4.3cd) not guaranteed."
-		(at 23.876 117.856 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-			)
-			(justify left top)
-		)
-		(uuid "3e01d4c6-ecb1-4f0e-a93e-1b46f649fdae")
 	)
 	(text "RED SIDE LEDs (B.Cu)"
 		(at 15.24 67.31 0)
@@ -3976,16 +4135,6 @@
 		)
 		(uuid "0ee5f260-a3bf-437a-93aa-a7df262ce524")
 	)
-	(label "VLED"
-		(at 345.44 102.87 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "10583c0e-9b4a-4adf-bf06-14dd8c469eb9")
-	)
 	(label "COMP_RD"
 		(at 302.26 123.19 0)
 		(effects
@@ -4005,16 +4154,6 @@
 			(justify left bottom)
 		)
 		(uuid "1dbb86a1-3b4c-4b4f-998f-55c40c4c09cb")
-	)
-	(label "VLED"
-		(at 345.44 57.15 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "20baddbc-ff6f-4ce3-aa9a-5501237dbfb5")
 	)
 	(label "J3_CC1"
 		(at 274.32 110.49 0)
@@ -4045,16 +4184,6 @@
 			(justify right bottom)
 		)
 		(uuid "24ffa58f-eca9-4772-bf94-70f33234ac70")
-	)
-	(label "VLED"
-		(at 309.88 66.04 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "261d3c0c-5362-4369-9072-c77d09f6cc3e")
 	)
 	(label "LED2_K"
 		(at 330.2 68.58 0)
@@ -4146,16 +4275,6 @@
 		)
 		(uuid "486d551a-5c2b-431b-b691-0c0bac4b0919")
 	)
-	(label "VLED"
-		(at 243.84 88.9 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "48d1456c-cfa9-4132-8991-c69049261eaa")
-	)
 	(label "VBUS"
 		(at 162.56 44.45 0)
 		(effects
@@ -4196,16 +4315,6 @@
 		)
 		(uuid "58edfde4-1a19-4b9d-a58a-f62d667f1a88")
 	)
-	(label "VLED"
-		(at 297.18 64.77 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5df58079-b8a1-40c7-b667-ea0400e80cb0")
-	)
 	(label "LED2_K"
 		(at 71.12 44.45 0)
 		(effects
@@ -4235,16 +4344,6 @@
 			(justify left bottom)
 		)
 		(uuid "720a159c-bf0c-4b8b-8e43-cb2b6f253ddc")
-	)
-	(label "VLED"
-		(at 297.18 110.49 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7b01d13e-b317-4c9a-b5e0-d6bafb3c73af")
 	)
 	(label "VBAT"
 		(at 259.08 86.36 0)
@@ -4436,16 +4535,6 @@
 		)
 		(uuid "be8ec390-ea5e-4bbf-b056-247dcee11d04")
 	)
-	(label "VLED"
-		(at 309.88 111.76 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c007bbb6-5632-44f4-bdd2-6391e473d049")
-	)
 	(label "VBUS"
 		(at 195.58 95.25 0)
 		(effects
@@ -4565,50 +4654,6 @@
 			(justify left bottom)
 		)
 		(uuid "fe451b72-7993-4efc-a9f3-d8f244ccde75")
-	)
-	(label "VLED"
-		(at 312.42 158.75 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "583aca80-42ae-4bd6-872e-9ec8d2218fd1")
-	)
-	(label "VLED"
-		(at 297.18 160.02 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d531835d-78d9-49a1-a183-948bd76a88f4")
-	)
-	(label "VLED"
-		(at 345.44 152.4 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "de3aa9f3-cf4b-44ce-99ab-c4c0a3136799")
-	)
-	(label "VLED"
-		(at 248.92 160.02 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b0c711bf-3492-4572-85dd-4419a7e4859d")
 	)
 	(label "EN_STERN"
 		(at 312.42 161.29 180)
@@ -4914,12 +4959,126 @@
 		)
 		(uuid "d5ba83ac-cec6-4200-92cd-b4162f54d5dd")
 	)
+	(label "PWR_EN"
+		(at 243.84 88.9 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5702e4fb-8a0b-4182-8f83-503aa7463c79")
+	)
+	(label "PWR_EN"
+		(at 248.92 160.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9f6ec37d-39c0-4905-90e9-231d1a1b6079")
+	)
+	(label "VBAT"
+		(at 345.44 102.87 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4f43aeaf-e0b5-4d29-9bcb-0c662a1f38f9")
+	)
+	(label "VBAT"
+		(at 345.44 57.15 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3374e597-1a2c-4147-94c1-c510300e6c7a")
+	)
+	(label "VBAT"
+		(at 309.88 66.04 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ef2ceb24-0217-474a-9a46-4c3fa3fecce6")
+	)
+	(label "VBAT"
+		(at 297.18 64.77 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ddb9de4e-cfc6-484c-94bb-309312608364")
+	)
+	(label "VBAT"
+		(at 297.18 110.49 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "97d45339-cc84-4bad-b081-91a7791edc05")
+	)
+	(label "VBAT"
+		(at 309.88 111.76 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6c574805-a885-4b1d-9e43-d64388206fb6")
+	)
+	(label "VBAT"
+		(at 312.42 158.75 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "15538980-aaf1-41b4-876c-0110dbb4e8a9")
+	)
+	(label "VBAT"
+		(at 297.18 160.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0dc0891d-1fef-4d66-80f8-289d3bebbab1")
+	)
+	(label "VBAT"
+		(at 345.44 152.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f5b76426-5b7d-4dfe-accb-347f7e7ec6f2")
+	)
 	
-  
-  (text "4. MODE SWITCH & WHITE STERN LIGHT:\n   - SW2: SHOU HAN MSK12C02 right-angle SMD SPDT slide (LCSC C431540), F.Cu top edge (End A)\n     COM -> VLED, pin 1 -> EN_NAV (U2/U3 CTRL, red/green), pin 3 -> EN_STERN (U4 CTRL, white)\n     Switches only the TPS61165 CTRL pins (800k internal pull-down, ~5uA), not battery current\n   - C12/C13 100nF hold CTRL high through contact bounce (prevents EasyScale entry);\n     deselected driver shuts down ~0.2s after the slide moves\n   - U4 TPS61165 drives 6x Samsung LM301H EVO 5000K (C17397252) in one series string,\n     D18-D20 on F.Cu + D21-D23 on B.Cu, R3 4.3R -> 46.5mA, Vout ~16.4V\n   - ~30 lm per LED (~90 lm per side, ~180 lm total); ~9.5 cd on-axis per LED,\n     ~28 cd per side on-axis, ~16 cd per side at 56deg (2nm stern = 4.3cd)\n   - Battery draw ~222mA at 3.7V (red/green ~230mA) -> ~8h on 1800mAh, matches nav mode"
+  (text "BOW LIGHT REV 2.0 - DUAL-SIDE SCHEMATIC SUMMARY\n\n1. POWER & CHARGING (B.Cu End A):\n   - J1, J3: 2x SHOU HAN TYPE-C 6PFS 4J-H7.5 IPX8 6-pin power-only USB-C receptacles\n     (LCSC C3020034), flush at End A (Y=0), J1 at X=45.5mm, J3 at X=33mm\n   - J1/J3 VBUS tied directly (no ORing diodes) - charge from one port at a time\n   - R13, R14 (J1) and R18, R19 (J3): 5.1k 0805 CC1/CC2 pull-downs to GND, separate\n     per port so each USB-C source enables 5V independently\n   - U1: TP4056 SOP-8-EP Linear LiPo Charger (R15 = 2k PROG -> 600mA charge rate)\n   - D13 (Red 0805 + R16 1k): CHRG active indicator; D14 (Green 0805 + R17 1k): STDBY full charge\n   - C1, C2: 10uF 0805 X5R decoupling capacitors on VBUS and VBAT\n\n2. BATTERY & SWITCHING (F.Cu):\n   - J2: JST PH 2.0mm 2-pin header for YDL 113442 (3.7V 1800mAh LiPo, 44x34x11mm at End B)\n   - SW1: Alps SKRAAKE010 IP67 sealed SMD tact switch (LCSC C115354), 6.2x6.2x3.4mm,\n     F.Cu near End A, plunger faces up off the board; SPST-NO, rated 50mA - lights on while pressed\n     VBAT -> PWR_EN (signal only, feeds SW2 COM); TPS61165 VIN on VBAT permanently,\n     off-state drain ~3uA (3x TPS61165 shutdown, LED strings cannot conduct at VBAT)\n\n3. ILLUMINATION ARRAYS (Runtime ~6 hrs 1800mAh cell):\n   3 OSRAM LEDs per side, 42.6 mA green and 78.4 mA red\n   - Green (STBD): OSLON Signal LV CRBP.01, 505nm, ~14 lm / ~4.5 cd per LED\n     (~42 lm / ~13 cd per side; bin range 8.6-18 lm per LED)\n   - Red (PORT): OSLON Signal LJ CRBP.01, 625nm, ~22 lm / ~7 cd per LED\n     (~66 lm / ~21 cd per side; bin range 14-29 lm per LED)\n   Typical values at 25C, scaled linearly from 350 mA datasheet flux; 120deg Lambertian\n\n   COLREG Annex I bins (check reel label \"Brightness-Wavelength-Vf\", e.g. JZ-3-3A):\n   - Red LJ CRBP.01: use wavelength group 3..7 (>=616nm), reject group 2 (612-616nm,\n     straddles COLREG red limit y<=0.320). Any brightness group JZ..LX OK for 1nm.\n   - Green LV CRBP.01: use wavelength group B..D (496-512.5nm), reject group A\n     (492-496nm, chromaticity below COLREG green boundary). Any brightness KX..LY OK.\n   - Worst-case brightness (JZ red / KX green) ~2.5 cd / ~1.5 cd per LED at 56deg\n     -> meets 0.9 cd (1nm, vessel <12m). 2nm (4.3cd) not guaranteed."
+    (at 23.876 117.856 0)
+    (effects (font (size 2.54 2.54)) (justify left top))
+    (uuid "b493b927-198c-4610-8335-3ef51d5b358b")
+  )
+  (text "4. MODE SWITCH & WHITE STERN LIGHT:\n   - SW2: SHOU HAN MSK12C02 right-angle SMD SPDT slide (LCSC C431540), F.Cu top edge (End A)\n     COM -> PWR_EN (from SW1), pin 1 -> EN_NAV (U2/U3 CTRL, red/green), pin 3 -> EN_STERN (U4 CTRL, white)\n     Switches only the TPS61165 CTRL pins (800k internal pull-down, ~5uA), not battery current\n   - C12/C13 100nF hold CTRL high through contact bounce (prevents EasyScale entry);\n     deselected driver shuts down ~0.2s after the slide moves\n   - U4 TPS61165 drives 6x Samsung LM301H EVO 5000K (C17397252) in one series string,\n     D18-D20 on F.Cu + D21-D23 on B.Cu, R3 4.3R -> 46.5mA, Vout ~16.4V\n   - ~30 lm per LED (~90 lm per side, ~180 lm total); ~9.5 cd on-axis per LED,\n     ~28 cd per side on-axis, ~16 cd per side at 56deg (2nm stern = 4.3cd)\n   - Battery draw ~222mA at 3.7V (red/green ~230mA) -> ~8h on 1800mAh, matches nav mode"
     (at 243.84 213.36 0)
     (effects (font (size 1.8 1.8)) (justify left top))
-    (uuid "08fd5eec-087a-4e20-b8a0-d70a2aac84e5")
+    (uuid "87054eb2-0738-4ba5-a2f9-dac87f8e64db")
   )(symbol
 		(lib_id "power:GND")
 		(at 190.5 76.2 0)
@@ -6900,83 +7059,6 @@
 			(project "boatlight"
 				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
 					(reference "#PWR02")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 297.18 64.77 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "4fa6fb1a-c71b-4c00-b80b-338d07be2e90")
-		(property "Reference" "#PWR011"
-			(at 297.18 62.865 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 297.18 60.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 297.18 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 297.18 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 297.18 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(body_style 1)
-		(in_pos_files yes)
-		(pin "1"
-			(uuid "a3f9e2f1-9ef8-479c-8c78-0236f506679d")
-		)
-		(instances
-			(project "boatlight"
-				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
-					(reference "#PWR011")
 					(unit 1)
 				)
 			)
@@ -10056,121 +10138,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Switch:SW_SPDT")
-		(at 251.46 88.9 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "dcea2b29-205d-4c72-9a44-69608f400ab4")
-		(property "Reference" "SW1"
-			(at 251.46 83.82 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "D2HW-BR231DR"
-			(at 251.46 93.98 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Switch_Custom:Omron_D2HW-BR2xxDR_RightAngle"
-			(at 251.46 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.aratas.com/us-en/system/files/datasheet_pdf/B105-E1.pdf"
-			(at 251.46 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Switch, single pole double throw"
-			(at 251.46 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C2734499"
-			(at 251.46 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "D2HW-BR231DR"
-			(at 251.46 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Omron Electronics"
-			(at 251.46 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(body_style 1)
-		(in_pos_files yes)
-		(pin "3"
-			(uuid "f9aecfde-28f1-4489-93a2-243509882d8e")
-		)
-		(pin "1"
-			(uuid "4d7f848f-4a1c-4d82-b534-3066a938ff1f")
-		)
-		(pin "2"
-			(uuid "89d98c76-4ed7-4110-8a5d-773147e7739e")
-		)
-		(instances
-			(project "boatlight"
-				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
-					(reference "SW1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 203.2 63.5 90)
 		(unit 1)
@@ -12761,6 +12728,94 @@
 			(project "boatlight"
 				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
 					(reference "#PWR036")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 251.46 88.9 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6ebd9388-36b3-40ee-ab5c-ad108a153437")
+		(property "Reference" "SW1"
+			(at 251.46 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SKRAAKE010"
+			(at 251.46 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "bow_light_fp:SW_Alps_SKRA_6.2x6.2mm"
+			(at 251.46 88.9 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://tech.alpsalpine.com/e/products/detail/SKRAAKE010/"
+			(at 251.46 88.9 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "IP67 sealed SMD tact switch 6.2x6.2x3.4mm, 2.45N, 50mA 12VDC"
+			(at 251.46 88.9 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C115354"
+			(at 251.46 88.9 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SKRAAKE010"
+			(at 251.46 88.9 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Alps Alpine"
+			(at 251.46 88.9 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "SW1")
 					(unit 1)
 				)
 			)
