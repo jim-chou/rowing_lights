@@ -2899,6 +2899,673 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Transistor_FET:AO3401A"
+			(property "Reference" "Q"
+				(at 5.08 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "AO3401A"
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+				(at 5.08 -1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf"
+				(at 5.08 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Description" "-4.0A Id, -30V Vds, P-Channel MOSFET, SOT-23"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "P-Channel MOSFET"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOT?23*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(embedded_fonts no)
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(symbol "AO3401A_0_1"
+				(polyline
+					(pts
+						(xy 0.254 1.905)
+						(xy 0.254 -1.905)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 0)
+						(xy -2.54 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 2.286)
+						(xy 0.762 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 1.778)
+						(xy 3.302 1.778)
+						(xy 3.302 -1.778)
+						(xy 0.762 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 0.508)
+						(xy 0.762 -0.508)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.27)
+						(xy 0.762 -2.286)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 1.651 0)
+					(radius 2.794)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.286 0)
+						(xy 1.27 0.381)
+						(xy 1.27 -0.381)
+						(xy 2.286 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 2.54)
+						(xy 2.54 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.54 1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 2.54 -1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -2.54)
+						(xy 2.54 0)
+						(xy 0.762 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.794 -0.508)
+						(xy 2.921 -0.381)
+						(xy 3.683 -0.381)
+						(xy 3.81 -0.254)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.302 -0.381)
+						(xy 2.921 0.254)
+						(xy 3.683 0.254)
+						(xy 3.302 -0.381)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "AO3401A_1_1"
+				(pin input line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "G"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "D"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol "Transistor_FET:AO3400A"
+			(property "Reference" "Q"
+				(at 5.08 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "AO3400A"
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+				(at 5.08 -1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf"
+				(at 5.08 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Description" "30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "N-Channel MOSFET"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOT?23*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(embedded_fonts no)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(symbol "AO3400A_0_1"
+				(polyline
+					(pts
+						(xy 0.254 1.905)
+						(xy 0.254 -1.905)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 0)
+						(xy -2.54 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 2.286)
+						(xy 0.762 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 0.508)
+						(xy 0.762 -0.508)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.27)
+						(xy 0.762 -2.286)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.778)
+						(xy 3.302 -1.778)
+						(xy 3.302 1.778)
+						(xy 0.762 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 0)
+						(xy 2.032 0.381)
+						(xy 2.032 -0.381)
+						(xy 1.016 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 1.651 0)
+					(radius 2.794)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 2.54)
+						(xy 2.54 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.54 1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 2.54 -1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -2.54)
+						(xy 2.54 0)
+						(xy 0.762 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.921 0.381)
+						(xy 3.683 0.381)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.302 0.381)
+						(xy 2.921 -0.254)
+						(xy 3.683 -0.254)
+						(xy 3.302 0.381)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "AO3400A_1_1"
+				(pin input line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "G"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "D"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
 	)
 	(no_connect
 		(at 256.54 91.44)
@@ -3831,6 +4498,90 @@
 		)
 		(uuid "c3e504ae-d6de-4463-ae1d-2ff74f607789")
 	)
+	(wire
+		(pts
+			(xy 269.24 35.56)
+			(xy 269.24 33.02)
+		)
+		(uuid "874326f3-02c1-4131-acbc-56d8d74749e4")
+	)
+	(wire
+		(pts
+			(xy 261.62 60.96)
+			(xy 259.08 60.96)
+		)
+		(uuid "adf8ea41-b451-4657-87d6-e759597fae5c")
+	)
+	(wire
+		(pts
+			(xy 281.94 57.15)
+			(xy 281.94 54.61)
+		)
+		(uuid "876d5833-b2cc-4f14-99c7-9f8d101abff5")
+	)
+	(wire
+		(pts
+			(xy 269.24 45.72)
+			(xy 269.24 48.26)
+		)
+		(uuid "b79e7a58-06b8-44df-96ba-7e82234c9d5e")
+	)
+	(wire
+		(pts
+			(xy 281.94 36.83)
+			(xy 281.94 34.29)
+		)
+		(uuid "e228ad14-dab3-4f7d-a647-e68f722e860c")
+	)
+	(wire
+		(pts
+			(xy 261.62 40.64)
+			(xy 259.08 40.64)
+		)
+		(uuid "50a6b277-4d7d-4617-a336-64665b212f6e")
+	)
+	(wire
+		(pts
+			(xy 281.94 44.45)
+			(xy 281.94 46.99)
+		)
+		(uuid "3591c7f9-872d-444c-ae17-1b3e4d93c557")
+	)
+	(wire
+		(pts
+			(xy 269.24 55.88)
+			(xy 269.24 53.34)
+		)
+		(uuid "506af240-80e6-479c-a30b-9de4750edc60")
+	)
+	(wire
+		(pts
+			(xy 281.94 64.77)
+			(xy 281.94 68.58)
+		)
+		(uuid "fb2ade8c-acef-4ede-9786-18e1b6626d1d")
+	)
+	(wire
+		(pts
+			(xy 259.08 40.64)
+			(xy 259.08 50.8)
+		)
+		(uuid "f3444f9f-8704-48db-8e15-66f27b84518b")
+	)
+	(wire
+		(pts
+			(xy 259.08 50.8)
+			(xy 281.94 50.8)
+		)
+		(uuid "501c6cc0-14a6-49af-9f42-a547e5a8243e")
+	)
+	(wire
+		(pts
+			(xy 281.94 50.8)
+			(xy 281.94 46.99)
+		)
+		(uuid "8496e56e-5cde-4280-86eb-66d892e0e7f4")
+	)
 	(text "GREEN SIDE LEDs (F.Cu)"
 		(at 15.24 26.67 0)
 		(effects
@@ -3863,16 +4614,6 @@
 			(justify left bottom)
 		)
 		(uuid "1a331d06-b36c-4f7b-88ec-9be2b4fdcb1d")
-	)
-	(text "BOW LIGHT REV 2.0 - DUAL-SIDE SCHEMATIC SUMMARY\n\n1. POWER & CHARGING (B.Cu End A):\n   - J1, J3: 2x SHOU HAN TYPE-C 6PFS 4J-H7.5 IPX8 6-pin power-only USB-C receptacles\n     (LCSC C3020034), flush at End A (Y=0), J1 at X=45.5mm, J3 at X=33mm\n   - J1/J3 VBUS tied directly (no ORing diodes) - charge from one port at a time\n   - R13, R14 (J1) and R18, R19 (J3): 5.1k 0805 CC1/CC2 pull-downs to GND, separate\n     per port so each USB-C source enables 5V independently\n   - U1: TP4056 SOP-8-EP Linear LiPo Charger (R15 = 2k PROG -> 600mA charge rate)\n   - D13 (Red 0805 + R16 1k): CHRG active indicator; D14 (Green 0805 + R17 1k): STDBY full charge\n   - C1, C2: 10uF 0805 X5R decoupling capacitors on VBUS and VBAT\n\n2. BATTERY & SWITCHING (F.Cu):\n   - J2: JST PH 2.0mm 2-pin header for YDL 113442 (3.7V 1800mAh LiPo, 44x34x11mm at End B)\n   - SW1: Omron D2HW-BR231DR IP67 SPDT Sealed Microswitch (LCSC C2734499), right-angle terminals,\n     lying on F.Cu at End A (X=1.8..15.1mm), lever overhangs top edge toward +X\n     COM -> VBAT, NO -> VLED (Switched 3.7V rail), NC -> No Connect\n\n3. ILLUMINATION ARRAYS (Runtime ~6 hrs 1800mAh cell):\n   3 OSRAM LEDs per side, 42.6 mA green and 78.4 mA red\n   - Green (STBD): OSLON Signal LV CRBP.01, 505nm, ~14 lm / ~4.5 cd per LED\n     (~42 lm / ~13 cd per side; bin range 8.6-18 lm per LED)\n   - Red (PORT): OSLON Signal LJ CRBP.01, 625nm, ~22 lm / ~7 cd per LED\n     (~66 lm / ~21 cd per side; bin range 14-29 lm per LED)\n   Typical values at 25C, scaled linearly from 350 mA datasheet flux; 120deg Lambertian\n\n   COLREG Annex I bins (check reel label \"Brightness-Wavelength-Vf\", e.g. JZ-3-3A):\n   - Red LJ CRBP.01: use wavelength group 3..7 (>=616nm), reject group 2 (612-616nm,\n     straddles COLREG red limit y<=0.320). Any brightness group JZ..LX OK for 1nm.\n   - Green LV CRBP.01: use wavelength group B..D (496-512.5nm), reject group A\n     (492-496nm, chromaticity below COLREG green boundary). Any brightness KX..LY OK.\n   - Worst-case brightness (JZ red / KX green) ~2.5 cd / ~1.5 cd per LED at 56deg\n     -> meets 0.9 cd (1nm, vessel <12m). 2nm (4.3cd) not guaranteed."
-		(at 23.876 117.856 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-			)
-			(justify left top)
-		)
-		(uuid "3e01d4c6-ecb1-4f0e-a93e-1b46f649fdae")
 	)
 	(text "RED SIDE LEDs (B.Cu)"
 		(at 15.24 67.31 0)
@@ -3919,6 +4660,16 @@
 			(justify left bottom)
 		)
 		(uuid "6dbca5ed-2244-4672-b44e-fde0f14daeaf")
+	)
+	(text "4. MODE SWITCH & WHITE STERN LIGHT:\n   - SW2: SHOU HAN MSK12C02 right-angle SMD SPDT slide (LCSC C431540), F.Cu top edge (End A)\n     COM -> VLED, pin 1 -> EN_NAV (U2/U3 CTRL, red/green), pin 3 -> EN_STERN (U4 CTRL, white)\n     Switches only the TPS61165 CTRL pins (800k internal pull-down, ~5uA), not battery current\n   - C12/C13 100nF hold CTRL high through contact bounce (prevents EasyScale entry);\n     deselected driver shuts down ~0.2s after the slide moves\n   - U4 TPS61165 drives 6x Samsung LM301H EVO 5000K (C17397252) in one series string,\n     D18-D20 on F.Cu + D21-D23 on B.Cu, R3 4.7R -> 42.6mA, Vout ~16.3V\n   - ~27.5 lm per LED (~82 lm per side, ~165 lm total); ~8.7 cd on-axis per LED,\n     ~26 cd per side on-axis, ~15 cd per side at 56deg (2nm stern = 4.3cd)\n   - Battery draw ~202mA at 3.7V (red/green ~230mA) -> ~8.9h on 1800mAh\n5. JLCPCB BASIC PARTS (no extended-part fee): R2 || R4 = 2x 5.1R (C17724) = 2.55R, 78.4mA red;\n   R3 4.7R (C17675); D15-D17 B5819W SL (C8598); C4/C6/C11 CL21B105KBFNNNE (C28323)"
+		(at 243.84 213.36 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left top)
+		)
+		(uuid "f36114fc-bff8-48a5-8284-f52b3b49eeff")
 	)
 	(label "CHRG_LED_A"
 		(at 170.18 107.95 0)
@@ -4049,16 +4800,6 @@
 			(justify left bottom)
 		)
 		(uuid "22b95b54-2c37-461d-ad96-ce69bb93e063")
-	)
-	(label "VBAT"
-		(at 243.84 45.72 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "24ffa58f-eca9-4772-bf94-70f33234ac70")
 	)
 	(label "VLED"
 		(at 309.88 66.04 180)
@@ -4928,12 +5669,91 @@
 		)
 		(uuid "d5ba83ac-cec6-4200-92cd-b4162f54d5dd")
 	)
+	(label "BAT_RAW"
+		(at 269.24 33.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bddb82e9-2c63-4f63-8df8-3dbed4a63e18")
+	)
+	(label "BAT_RAW"
+		(at 259.08 60.96 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "32894267-8004-4b18-8713-bf1802be1c70")
+	)
+	(label "BAT_RAW"
+		(at 281.94 54.61 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ea655e75-4fbb-40d4-8f64-e39cb60226f3")
+	)
+	(label "VBAT"
+		(at 269.24 48.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a462d826-f69f-455b-a8b0-79bdf9f27101")
+	)
+	(label "VBAT"
+		(at 281.94 34.29 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c6dbe194-3bd8-42f4-88de-512079720c8c")
+	)
+	(label "Q1_GATE"
+		(at 281.94 46.99 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "032ee6ae-1432-4dc0-8ab9-9cf84330e8bf")
+	)
+	(label "Q1_GATE"
+		(at 269.24 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "386e3baf-7bf5-4356-810d-d6718bf903f6")
+	)
+	(label "BAT_RAW"
+		(at 243.84 45.72 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "fc3bfdde-6d14-4753-8964-4416b9975d39")
+	)
 	
-  
-  (text "4. MODE SWITCH & WHITE STERN LIGHT:\n   - SW2: SHOU HAN MSK12C02 right-angle SMD SPDT slide (LCSC C431540), F.Cu top edge (End A)\n     COM -> VLED, pin 1 -> EN_NAV (U2/U3 CTRL, red/green), pin 3 -> EN_STERN (U4 CTRL, white)\n     Switches only the TPS61165 CTRL pins (800k internal pull-down, ~5uA), not battery current\n   - C12/C13 100nF hold CTRL high through contact bounce (prevents EasyScale entry);\n     deselected driver shuts down ~0.2s after the slide moves\n   - U4 TPS61165 drives 6x Samsung LM301H EVO 5000K (C17397252) in one series string,\n     D18-D20 on F.Cu + D21-D23 on B.Cu, R3 4.7R -> 42.6mA, Vout ~16.3V\n   - ~27.5 lm per LED (~82 lm per side, ~165 lm total); ~8.7 cd on-axis per LED,\n     ~26 cd per side on-axis, ~15 cd per side at 56deg (2nm stern = 4.3cd)\n   - Battery draw ~202mA at 3.7V (red/green ~230mA) -> ~8.9h on 1800mAh\n5. JLCPCB BASIC PARTS (no extended-part fee): R2 || R4 = 2x 5.1R (C17724) = 2.55R, 78.4mA red;\n   R3 4.7R (C17675); D15-D17 B5819W SL (C8598); C4/C6/C11 CL21B105KBFNNNE (C28323)"
-    (at 243.84 213.36 0)
-    (effects (font (size 1.8 1.8)) (justify left top))
-    (uuid "f36114fc-bff8-48a5-8284-f52b3b49eeff")
+  (text "BOW LIGHT REV 2.0 - DUAL-SIDE SCHEMATIC SUMMARY\n\n1. POWER & CHARGING (B.Cu End A):\n   - J1, J3: 2x SHOU HAN TYPE-C 6PFS 4J-H7.5 IPX8 6-pin power-only USB-C receptacles\n     (LCSC C3020034), flush at End A (Y=0), J1 at X=45.5mm, J3 at X=33mm\n   - J1/J3 VBUS tied directly (no ORing diodes) - charge from one port at a time\n   - R13, R14 (J1) and R18, R19 (J3): 5.1k 0805 CC1/CC2 pull-downs to GND, separate\n     per port so each USB-C source enables 5V independently\n   - U1: TP4056 SOP-8-EP Linear LiPo Charger (R15 = 2k PROG -> 600mA charge rate)\n   - D13 (Red 0805 + R16 1k): CHRG active indicator; D14 (Green 0805 + R17 1k): STDBY full charge\n   - C1, C2: 10uF 0805 X5R decoupling capacitors on VBUS and VBAT\n\n2. BATTERY & SWITCHING (F.Cu):\n   - J2: JST PH 2.0mm 2-pin header for YDL 113442 (3.7V 1800mAh LiPo, 44x34x11mm at End B)\n   - SW1: Omron D2HW-BR231DR IP67 SPDT Sealed Microswitch (LCSC C2734499), right-angle terminals,\n     lying on F.Cu at End A (X=1.8..15.1mm), lever overhangs top edge toward +X\n     COM -> VBAT, NO -> VLED (Switched 3.7V rail), NC -> No Connect\n   - Reverse polarity: Q1 AO3401A P-FET high side (D=BAT_RAW from J2, S=VBAT); R5 1M holds\n     gate off, Q2 AO3400A (gate=BAT_RAW) pulls it on only when the cell is the right way round,\n     so USB charging cannot back-feed a reversed cell. ~60-85mOhm loss, ~4uA idle draw\n   - D24 red 0805 + R6 1k from GND to BAT_RAW: lights (~1.7mA) only when battery is reversed\n\n3. ILLUMINATION ARRAYS (Runtime ~6 hrs 1800mAh cell):\n   3 OSRAM LEDs per side, 42.6 mA green and 78.4 mA red\n   - Green (STBD): OSLON Signal LV CRBP.01, 505nm, ~14 lm / ~4.5 cd per LED\n     (~42 lm / ~13 cd per side; bin range 8.6-18 lm per LED)\n   - Red (PORT): OSLON Signal LJ CRBP.01, 625nm, ~22 lm / ~7 cd per LED\n     (~66 lm / ~21 cd per side; bin range 14-29 lm per LED)\n   Typical values at 25C, scaled linearly from 350 mA datasheet flux; 120deg Lambertian\n\n   COLREG Annex I bins (check reel label \"Brightness-Wavelength-Vf\", e.g. JZ-3-3A):\n   - Red LJ CRBP.01: use wavelength group 3..7 (>=616nm), reject group 2 (612-616nm,\n     straddles COLREG red limit y<=0.320). Any brightness group JZ..LX OK for 1nm.\n   - Green LV CRBP.01: use wavelength group B..D (496-512.5nm), reject group A\n     (492-496nm, chromaticity below COLREG green boundary). Any brightness KX..LY OK.\n   - Worst-case brightness (JZ red / KX green) ~2.5 cd / ~1.5 cd per LED at 56deg\n     -> meets 0.9 cd (1nm, vessel <12m). 2nm (4.3cd) not guaranteed."
+    (at 23.876 117.856 0)
+    (effects (font (size 2.54 2.54)) (justify left top))
+    (uuid "ba0060a8-cbb4-4264-a91e-cfc23fc66cee")
   )(symbol
 		(lib_id "power:GND")
 		(at 190.5 76.2 0)
@@ -12831,15 +13651,6 @@
 				)
 			)
 		)
-		(instances
-			(project "boatlight"
-				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
-					(reference "R4")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C17724"
 			(at 365.76 129.54 0)
 			(hide yes)
@@ -12857,7 +13668,543 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Transistor_FET:AO3401A")
+		(at 266.7 40.64 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6e1576b2-92ca-47ba-a4a0-8c2823655f04")
+		(property "Reference" "Q1"
+			(at 271.78 38.735 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "AO3401A"
+			(at 271.78 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 266.7 40.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf"
+			(at 266.7 40.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "-4.0A Id, -30V Vds, P-Channel MOSFET, SOT-23"
+			(at 266.7 40.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15127"
+			(at 266.7 40.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AO3401A"
+			(at 266.7 40.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "Q1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Transistor_FET:AO3400A")
+		(at 266.7 60.96 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "dd14bf46-5816-4dd3-b119-7dc29a5de7ac")
+		(property "Reference" "Q2"
+			(at 271.78 59.055 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "AO3400A"
+			(at 271.78 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 266.7 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf"
+			(at 266.7 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23"
+			(at 266.7 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C20917"
+			(at 266.7 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AO3400A"
+			(at 266.7 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "Q2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 281.94 40.64 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "dad83918-2781-46d3-9016-95060368f77a")
+		(property "Reference" "R5"
+			(at 283.972 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1M"
+			(at 283.972 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 281.94 40.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 281.94 40.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 281.94 40.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17514"
+			(at 281.94 40.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1004T5E"
+			(at 281.94 40.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "R5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 281.94 60.96 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "df762176-2a01-4682-b9d4-9a4495336f3b")
+		(property "Reference" "R6"
+			(at 283.972 59.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 283.972 62.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 281.94 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 281.94 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 281.94 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17513"
+			(at 281.94 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1001T5E"
+			(at 281.94 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "R6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 281.94 72.39 270)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d2d21c3c-58c1-443d-a454-850bf1119b20")
+		(property "Reference" "D24"
+			(at 286.51 72.39 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LED_Red_REV"
+			(at 273.05 73.66 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_1206_3216Metric"
+			(at 281.94 72.39 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 281.94 72.39 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 281.94 72.39 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 281.94 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C965822"
+			(at 281.94 72.39 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "XL-3216SURC"
+			(at 281.94 72.39 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "D24")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 269.24 66.04 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d09da421-8c5b-404d-ab17-fd70ecf87535")
+		(property "Reference" "#PWR037"
+			(at 269.24 72.39 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 269.24 69.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 269.24 66.04 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 269.24 66.04 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 269.24 66.04 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "#PWR037")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 281.94 76.2 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ad5920b4-7faf-439c-8ec6-87b5da8d9b47")
+		(property "Reference" "#PWR038"
+			(at 281.94 82.55 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 281.94 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 281.94 76.2 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 281.94 76.2 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 281.94 76.2 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "#PWR038")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(embedded_fonts no)
 	(sheet_instances
 		(path "/"
