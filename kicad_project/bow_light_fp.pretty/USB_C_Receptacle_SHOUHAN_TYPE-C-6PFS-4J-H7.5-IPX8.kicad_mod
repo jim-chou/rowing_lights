@@ -59,18 +59,18 @@
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "e9e0a2d1-64de-412b-92db-5401b9e78781")
+		(uuid "29772961-ade8-4e64-963e-0699075effc3")
 	)
 	(fp_circle
-		(center -6.4 0)
-		(end -6.25 0)
+		(center -4.1 0)
+		(end -3.95 0)
 		(stroke
 			(width 0.1)
 			(type solid)
 		)
 		(fill yes)
 		(layer "F.SilkS")
-		(uuid "bc154f5e-65ad-46d3-bd37-a085be63b805")
+		(uuid "d24f6cf6-51ba-41dd-b05b-47041e2b484e")
 	)
 	(fp_line
 		(start -7 -7.795)
