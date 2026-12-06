@@ -1901,7 +1901,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8R"
+		(property "Value" "4.3R"
 			(at 0 1.65 180)
 			(layer "F.Fab")
 			(uuid "4e8bb8fc-5ace-4e99-a9de-78ca14f5929b")

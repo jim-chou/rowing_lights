@@ -4915,10 +4915,11 @@
 		(uuid "d5ba83ac-cec6-4200-92cd-b4162f54d5dd")
 	)
 	
-  (text "4. MODE SWITCH & WHITE STERN LIGHT:\n   - SW2: SHOU HAN MSK12C02 right-angle SMD SPDT slide (LCSC C431540), F.Cu top edge (End A)\n     COM -> VLED, pin 1 -> EN_NAV (U2/U3 CTRL, red/green), pin 3 -> EN_STERN (U4 CTRL, white)\n     Switches only the TPS61165 CTRL pins (800k internal pull-down, ~5uA), not battery current\n   - C12/C13 100nF hold CTRL high through contact bounce (prevents EasyScale entry);\n     deselected driver shuts down ~0.2s after the slide moves\n   - U4 TPS61165 drives 6x Samsung LM301H EVO 5000K (C17397252) in one series string,\n     D18-D20 on F.Cu + D21-D23 on B.Cu, R3 6.8R -> 29.4mA, Vout ~16-17V\n   - ~19 lm per LED, ~6 cd on-axis per LED; ~10 cd per side at 56deg (2nm stern = 4.3cd)\n   - Battery draw ~150mA at 3.7V -> ~12h on 1800mAh in stern mode"
+  
+  (text "4. MODE SWITCH & WHITE STERN LIGHT:\n   - SW2: SHOU HAN MSK12C02 right-angle SMD SPDT slide (LCSC C431540), F.Cu top edge (End A)\n     COM -> VLED, pin 1 -> EN_NAV (U2/U3 CTRL, red/green), pin 3 -> EN_STERN (U4 CTRL, white)\n     Switches only the TPS61165 CTRL pins (800k internal pull-down, ~5uA), not battery current\n   - C12/C13 100nF hold CTRL high through contact bounce (prevents EasyScale entry);\n     deselected driver shuts down ~0.2s after the slide moves\n   - U4 TPS61165 drives 6x Samsung LM301H EVO 5000K (C17397252) in one series string,\n     D18-D20 on F.Cu + D21-D23 on B.Cu, R3 4.3R -> 46.5mA, Vout ~16.4V\n   - ~30 lm per LED (~90 lm per side, ~180 lm total); ~9.5 cd on-axis per LED,\n     ~28 cd per side on-axis, ~16 cd per side at 56deg (2nm stern = 4.3cd)\n   - Battery draw ~222mA at 3.7V (red/green ~230mA) -> ~8h on 1800mAh, matches nav mode"
     (at 243.84 213.36 0)
     (effects (font (size 1.8 1.8)) (justify left top))
-    (uuid "a22a0bd0-7b28-4130-9032-4cb24464306e")
+    (uuid "08fd5eec-087a-4e20-b8a0-d70a2aac84e5")
   )(symbol
 		(lib_id "power:GND")
 		(at 190.5 76.2 0)
@@ -11504,7 +11505,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8R"
+		(property "Value" "4.3R"
 			(at 360.68 176.53 90)
 			(effects
 				(font
@@ -11539,7 +11540,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17774"
+		(property "LCSC" "C17669"
 			(at 360.68 176.53 0)
 			(hide yes)
 			(effects
@@ -11548,7 +11549,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F680KT5E"
+		(property "MPN" "0805W8F430KT5E"
 			(at 360.68 176.53 0)
 			(hide yes)
 			(effects
