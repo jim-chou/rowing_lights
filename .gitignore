@@ -1,0 +1,14 @@
+# KiCad local/session files
+*.lck
+~*.lck
+*.kicad_prl
+*.bak
+*-backups/
+.history/
+fp-info-cache
+_autosave-*
+\#auto_saved_files#
+
+# Downloaded plugin packages
+*.kicad-jlcpcb-tools_*.zip
+kicad_project/com.github.*.zip

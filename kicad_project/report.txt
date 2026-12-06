@@ -1,0 +1,1 @@
+Changed footprint U1 from 'Package_SO:SOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.4x3.2mm' to 'boat_light_fp:SOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.4x3.2mm': : OK

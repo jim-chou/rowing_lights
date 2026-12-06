@@ -1,0 +1,15 @@
+Comment,Designator,Footprint,LCSC Part #
+Cree JE2835AGR-N-0002A0000-N0000001 (525nm Green),"D1,D2,D3,D4,D5,D6",LED_2835_3528Metric,C2908667
+Xinglight XL-2835SURC-05 (625nm Red),"D7,D8,D9,D10,D11,D12",LED_2835_3528Metric,C2843878
+0805 Red LED (Charging Indicator),D13,LED_0805_2012Metric,C84256
+0805 Green LED (Full Charge Indicator),D14,LED_0805_2012Metric,C2297
+68R 1% 0805 Resistor,"R1,R2,R3,R4,R5,R6",R_0805_2012Metric,C17798
+100R 1% 0805 Resistor,"R7,R8,R9,R10,R11,R12",R_0805_2012Metric,C17408
+5.1k 1% 0805 Resistor,"R13,R14",R_0805_2012Metric,C27834
+2.4k 1% 0805 Resistor,R15,R_0805_2012Metric,C17526
+1k 1% 0805 Resistor,"R16,R17",R_0805_2012Metric,C17513
+10uF 10V X5R 0805 Capacitor,"C1,C2",C_0805_2012Metric,C15850
+TP4056 LiPo Charger IC,U1,SOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.4x3.2mm,C16581
+HRO TYPE-C-31-M-12 USB-C 16-Pin Receptacle,J1,USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948
+JST PH 2.0mm 2-Pin Horizontal Header (for YDL 113442),J2,JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal,C131337
+Baolian V-154-1C25 Microswitch (DNP - Mechanical/Hand Mount),SW1,Baolian_V-154-1C25_FlatSide,DNP
