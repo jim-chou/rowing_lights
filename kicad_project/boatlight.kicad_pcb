@@ -4876,7 +4876,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "4.7R"
+		(property "Value" "5.1R"
 			(at 0 -1.65 0)
 			(layer "B.Fab")
 			(uuid "47c682d6-4f2b-4343-936d-fceac81fdee4")
@@ -4912,7 +4912,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "0805W8F470KT5E"
+		(property "MPN" "0805W8F510KT5E"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -4926,7 +4926,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C17675"
+		(property "LCSC" "C17724"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -6733,7 +6733,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "S2-2835SRTA-60MA"
+		(property "Value" "GR JTLPS1.23"
 			(at 0 -1 180)
 			(unlocked yes)
 			(layer "B.SilkS")
@@ -6785,7 +6785,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C2827311"
+		(property "LCSC" "C17189008"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -6799,7 +6799,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "S2-2835SRTA-60MA"
+		(property "MPN" "GR JTLPS1.23-G7H4-45-1-150-R33"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -7245,7 +7245,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "S2-2835SRTA-60MA"
+		(property "Value" "GR JTLPS1.23"
 			(at 0 -1 0)
 			(unlocked yes)
 			(layer "B.SilkS")
@@ -7297,7 +7297,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C2827311"
+		(property "LCSC" "C17189008"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -7311,7 +7311,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "S2-2835SRTA-60MA"
+		(property "MPN" "GR JTLPS1.23-G7H4-45-1-150-R33"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -9520,7 +9520,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "S2-2835SRTA-60MA"
+		(property "Value" "GR JTLPS1.23"
 			(at 0 -1 0)
 			(unlocked yes)
 			(layer "B.SilkS")
@@ -9572,7 +9572,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C2827311"
+		(property "LCSC" "C17189008"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -9586,7 +9586,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "S2-2835SRTA-60MA"
+		(property "MPN" "GR JTLPS1.23-G7H4-45-1-150-R33"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -9984,7 +9984,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "S2-2835SRTA-60MA"
+		(property "Value" "GR JTLPS1.23"
 			(at 0 -1 180)
 			(unlocked yes)
 			(layer "B.SilkS")
@@ -10036,7 +10036,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "S2-2835SRTA-60MA"
+		(property "MPN" "GR JTLPS1.23-G7H4-45-1-150-R33"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -10050,7 +10050,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C2827311"
+		(property "LCSC" "C17189008"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -11781,7 +11781,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "S2-2835SRTA-60MA"
+		(property "Value" "GR JTLPS1.23"
 			(at 0 -1 0)
 			(unlocked yes)
 			(layer "B.SilkS")
@@ -11833,7 +11833,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "S2-2835SRTA-60MA"
+		(property "MPN" "GR JTLPS1.23-G7H4-45-1-150-R33"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -11847,7 +11847,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C2827311"
+		(property "LCSC" "C17189008"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -13346,7 +13346,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "S2-2835SRTA-60MA"
+		(property "Value" "GR JTLPS1.23"
 			(at 0 -1 180)
 			(unlocked yes)
 			(layer "B.SilkS")
@@ -13398,7 +13398,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "S2-2835SRTA-60MA"
+		(property "MPN" "GR JTLPS1.23-G7H4-45-1-150-R33"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -13412,7 +13412,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C2827311"
+		(property "LCSC" "C17189008"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -13568,7 +13568,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "51R"
+		(property "Value" "100R"
 			(at 0 -1.65 180)
 			(unlocked yes)
 			(layer "B.SilkS")
@@ -13606,7 +13606,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C17738"
+		(property "LCSC" "C17408"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -13620,7 +13620,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "0805W8F510JT5E"
+		(property "MPN" "0805W8F1000T5E"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
