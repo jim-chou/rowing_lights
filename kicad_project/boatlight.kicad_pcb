@@ -8472,10 +8472,9 @@
 		(at 15 57.8)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D27"
-			(at 0 1 180)
+			(at -3.9 0 180)
 			(unlocked yes)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "79033b84-834f-4f44-9d10-a3617795eb56")
 			(effects
 				(font
@@ -9351,10 +9350,9 @@
 		(at 28 48 180)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D26"
-			(at 0 1 0)
+			(at 0 -2.5 0)
 			(unlocked yes)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "3a91519b-6f46-4200-a42e-c1d6966c72e3")
 			(effects
 				(font
@@ -12321,7 +12319,7 @@
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "B.Cu")
 		(uuid "6d13c124-df77-43d7-891a-02bda119e981")
-		(at 32.2 75.8 180)
+		(at 32.2 75 180)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R7"
@@ -12686,10 +12684,9 @@
 		(at 15 38.3 180)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D25"
-			(at 0 1 0)
+			(at 0 -2.5 0)
 			(unlocked yes)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "8ccf53d1-2a67-4e95-8620-8cba4a2a688a")
 			(effects
 				(font
@@ -13150,10 +13147,9 @@
 		(at 15 34.7)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D7"
-			(at 0 1 180)
+			(at 0 -2.5 180)
 			(unlocked yes)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "c9f42afb-b0ca-4d65-924b-6b37b2df8eeb")
 			(effects
 				(font
@@ -15003,7 +14999,6 @@
 		(property "Reference" "R1"
 			(at 0 1.65 0)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "f5be3092-59d7-4558-aaea-c40cee7fa498")
 			(effects
 				(font
@@ -15680,10 +15675,9 @@
 		(at 15 54.2 180)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D11"
-			(at 0 1 0)
+			(at 0 2.5 0)
 			(unlocked yes)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "fe9fb7c6-53fa-40b2-81db-9ea5ac43533c")
 			(effects
 				(font
@@ -17428,10 +17422,9 @@
 		(at 28 44.4)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D9"
-			(at 0 1 180)
+			(at 0 -2.5 180)
 			(unlocked yes)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "2147d924-f419-4083-98d6-69852cd91b37")
 			(effects
 				(font
@@ -21857,6 +21850,14 @@
 		(uuid "1965082c-1d2d-4da2-bbe1-c97604f35abf")
 	)
 	(segment
+		(start 34.1 75)
+		(end 34.9 75.8)
+		(width 0.4)
+		(layer "B.Cu")
+		(net "/LED2_K")
+		(uuid "9b58641e-edd4-45dc-abed-3ef9b9de937b")
+	)
+	(segment
 		(start 34.9 81.05)
 		(end 34.9 78)
 		(width 0.3)
@@ -21865,12 +21866,12 @@
 		(uuid "aae6de9c-a253-4db1-ba31-f5457a90d275")
 	)
 	(segment
-		(start 33.1125 75.8)
-		(end 34.9 75.8)
+		(start 33.1125 75)
+		(end 34.1 75)
 		(width 0.4)
 		(layer "B.Cu")
 		(net "/LED2_K")
-		(uuid "f1dbe2bc-2132-4c8a-8f00-47966737c8b5")
+		(uuid "b68c4ab5-1807-4f44-802d-b9e524542bf6")
 	)
 	(segment
 		(start 26.7 46.2)
