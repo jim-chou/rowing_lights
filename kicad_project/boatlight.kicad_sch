@@ -17811,7 +17811,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_PLCC-2_3.4x3.0mm_KA"
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
 			(at 281.94 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -17855,7 +17855,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2843800"
+		(property "LCSC" "C84256"
 			(at 281.94 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -17866,7 +17866,7 @@
 				)
 			)
 		)
-		(property "MPN" "XL-3528SURC"
+		(property "MPN" "NCD0805R1"
 			(at 281.94 72.39 0)
 			(hide yes)
 			(show_name no)
