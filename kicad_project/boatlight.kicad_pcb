@@ -19593,7 +19593,7 @@
 		)
 	)
 	(gr_text "RED 612-636nm"
-		(at 27.5 40.7 0)
+		(at 26.9 15.8 0)
 		(layer "B.SilkS")
 		(uuid "0e1f064c-4408-4642-accc-363192545b66")
 		(effects
@@ -19605,7 +19605,7 @@
 		)
 	)
 	(gr_text "PORT"
-		(at 28 33.5 0)
+		(at 27.4 12.8 0)
 		(layer "B.SilkS")
 		(uuid "140fc5c7-2b86-4e72-b21e-e0b674f1bed1")
 		(effects
