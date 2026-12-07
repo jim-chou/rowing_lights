@@ -8103,6 +8103,17 @@
 			(uuid "d6ccc7fd-b5da-49f0-84af-8c839f1f556f")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/3dmodels/USB_C_Receptacle_SHOUHAN_TYPE-C-6PFS-4J-H7.5-IPX8.step"
+			(offset
+				(xyz 0 4.045 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "B.Cu")
@@ -10622,6 +10633,17 @@
 			(uuid "5e9fc1cc-5473-4643-9a76-b1f13fd2b705")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/3dmodels/USB_C_Receptacle_SHOUHAN_TYPE-C-6PFS-4J-H7.5-IPX8.step"
+			(offset
+				(xyz 0 4.045 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "B.Cu")
@@ -11647,6 +11669,17 @@
 			(uuid "3c82698a-75be-4b7d-8e42-584b83969d0e")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/3dmodels/USB_C_Receptacle_SHOUHAN_TYPE-C-6PFS-4J-H7.5-IPX8.step"
+			(offset
+				(xyz 0 4.045 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
 	)
 	(footprint "bow_light_fp:SOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.4x3.2mm"
 		(layer "B.Cu")
@@ -19183,8 +19216,8 @@
 		(layer "F.CrtYd")
 		(uuid "c68dd6ed-9ce1-40d8-a99d-621379aecd3f")
 	)
-	(gr_text "<STERN NAV>"
-		(at 8.5 29.5 0)
+	(gr_text "Nav/Stern Mode"
+		(at 36.1 26.6 0)
 		(layer "F.SilkS")
 		(uuid "dedcb56e-eeb1-4c82-a713-395c50d0ec52")
 		(effects
