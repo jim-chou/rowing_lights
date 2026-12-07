@@ -7,7 +7,7 @@
 	(property "Reference" "REF**"
 		(at 0 -7.155 0)
 		(layer "F.SilkS")
-		(uuid "f44c2c38-cc38-4463-a0df-128ed2600ff8")
+		(uuid "e041b07f-516b-4e1a-9ce6-48f68485df38")
 		(effects
 			(font
 				(size 1 1)
@@ -18,7 +18,7 @@
 	(property "Value" "USB_C_Receptacle_SHOUHAN_TYPE-C-6PFS-4J-H7.5-IPX8"
 		(at 0 1.775 0)
 		(layer "F.Fab")
-		(uuid "3940ba87-a40f-49ad-9a5b-74fca49c1f4c")
+		(uuid "02ed4153-a8f8-4c40-9a9d-d1f4eb60037a")
 		(effects
 			(font
 				(size 1 1)
@@ -30,7 +30,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "5c011546-aeb5-4f16-a9ee-990aa4ea219e")
+		(uuid "b9cd5099-0ad3-4228-991a-52baae4c6af3")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -41,7 +41,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "e1c1bce1-dcf8-442b-897e-907702117a81")
+		(uuid "d68d14a7-b4b8-4579-b921-24219d8b62e7")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -59,7 +59,7 @@
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "29772961-ade8-4e64-963e-0699075effc3")
+		(uuid "476012fd-c4fb-4bcb-bb51-1316d2aef117")
 	)
 	(fp_circle
 		(center -4.1 0)
@@ -70,7 +70,7 @@
 		)
 		(fill yes)
 		(layer "F.SilkS")
-		(uuid "d24f6cf6-51ba-41dd-b05b-47041e2b484e")
+		(uuid "4d1a0a63-9654-4930-a7d2-bd2af6d3c671")
 	)
 	(fp_line
 		(start -7 -7.795)
@@ -80,7 +80,7 @@
 			(type solid)
 		)
 		(layer "Dwgs.User")
-		(uuid "2ca71b89-29e1-44e3-a75a-cd4c54c9fc3a")
+		(uuid "b786d54d-751c-44d9-90d0-1a019a6b5f64")
 	)
 	(fp_rect
 		(start -6.1 -8.05)
@@ -91,7 +91,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "644d8b5e-a480-4108-8842-bd2e47adeec0")
+		(uuid "0e52fbe8-1efe-449c-b699-3beff166cd0c")
 	)
 	(fp_rect
 		(start -5.85 -7.795)
@@ -102,57 +102,57 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "516ad62b-80bf-45e4-b827-08301a784502")
+		(uuid "80450eec-acac-448c-bc0d-15a5217acfb4")
 	)
 	(pad "" np_thru_hole circle
 		(at -3.25 -2.495)
 		(size 1 1)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
-		(uuid "5a60f9d9-fa5e-474e-8a63-2d8f49fe2a8d")
+		(uuid "e19570df-d47f-45ec-af2d-8ab56208f755")
 	)
 	(pad "" np_thru_hole circle
 		(at 3.25 -2.495)
 		(size 1 1)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
-		(uuid "fdfea6ec-242b-45c0-b50e-c033e0dfa3c4")
+		(uuid "55868d67-db02-4cb6-8850-5bf113ba6712")
 	)
 	(pad "A5" smd rect
 		(at -0.6 0)
 		(size 0.9 1.05)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "0c8170d5-bfcc-4648-a44c-948d66d25e4f")
+		(uuid "f039e7aa-812f-4ee5-8f6b-c425f90b93d7")
 	)
 	(pad "A9" smd rect
 		(at 1.8 0)
 		(size 0.9 1.05)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "87aadc79-5056-4cf4-8026-573d29def439")
+		(uuid "614fc72a-df76-4707-a0fa-f3980ab4de12")
 	)
 	(pad "A12" smd rect
 		(at 3 0)
 		(size 0.9 1.05)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "7dad91c0-2d9a-416f-8620-5b31a0c2b50c")
+		(uuid "e137bdbc-65cb-49de-b50f-7cdc202ee644")
 	)
 	(pad "B5" smd rect
 		(at 0.6 0)
 		(size 0.9 1.05)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "68b7e1db-1f9d-4385-9e3b-171b3f1b8709")
+		(uuid "c44e195c-1802-4bad-a24f-d7d032819d25")
 	)
 	(pad "B9" smd rect
 		(at -1.8 0)
 		(size 0.9 1.05)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "a8cc119e-34c6-4102-868d-6ac7ad67280f")
+		(uuid "4275c614-b4f1-4b77-ab38-d90ae0789156")
 	)
 	(pad "B12" smd rect
 		(at -3 0)
 		(size 0.9 1.05)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "b696c92c-c6bf-4d6a-98e6-5e8022a280d1")
+		(uuid "f3aa04a7-60dd-4675-8e74-c5956709d0ea")
 	)
 	(pad "SH" thru_hole oval
 		(at -4.9 -4.955)
@@ -161,7 +161,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "3a7be7a2-dec4-4068-899b-b5040a38bf60")
+		(uuid "3a54c5f3-7a3e-4bb1-9d73-f3cd99721224")
 	)
 	(pad "SH" thru_hole oval
 		(at -4.9 -1.955)
@@ -170,7 +170,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "2244eb87-26dc-42f0-9708-56c8bb936f30")
+		(uuid "ecb70494-4bb8-48ab-8111-287c7d38ff3b")
 	)
 	(pad "SH" thru_hole oval
 		(at 4.9 -4.955)
@@ -179,7 +179,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "5f5b594d-7808-4835-af9d-a8500dae9084")
+		(uuid "b9fcfac1-dd57-47c0-8db2-c831453bd89f")
 	)
 	(pad "SH" thru_hole oval
 		(at 4.9 -1.955)
@@ -188,7 +188,18 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "3c0722f0-bb4b-4ed0-9e90-70b88ed1741c")
+		(uuid "f3b997b8-2f16-45bc-bcfd-c93ffbb0c72a")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/3dmodels/USB_C_Receptacle_SHOUHAN_TYPE-C-6PFS-4J-H7.5-IPX8.step"
+		(offset
+			(xyz 0 4.045 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -0 -0 -180)
+		)
+	)
 )
