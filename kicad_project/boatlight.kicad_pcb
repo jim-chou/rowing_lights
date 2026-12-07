@@ -345,7 +345,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Light emitting diode"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -358,10 +358,55 @@
 				)
 			)
 		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c1e5ef20-0a9b-4f1e-999b-73a77efa5769")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C2843800"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "99599997-911c-4988-8e74-4370fcfeec24")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "XL-3528SURC"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "795b6298-e8de-44e5-a2c9-ee709d00a246")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/d2d21c3c-58c1-443d-a454-850bf1119b20")
 		(sheetname "/")
 		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19157,7 +19202,7 @@
 		)
 	)
 	(gr_text "GREEN 495-510nm"
-		(at 27.5 40.7 0)
+		(at 19.8 15.3 0)
 		(layer "F.SilkS")
 		(uuid "1018c6d2-1f6c-4407-8c1d-ffd71890ca50")
 		(effects
@@ -19190,7 +19235,7 @@
 		)
 	)
 	(gr_text "STARBOARD"
-		(at 28 33.5 0)
+		(at 21.3 12.4 0)
 		(layer "F.SilkS")
 		(uuid "6e7fb2f4-e2a1-40c1-987d-c20cfcb57593")
 		(effects
