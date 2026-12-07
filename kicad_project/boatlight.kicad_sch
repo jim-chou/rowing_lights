@@ -4220,21 +4220,6 @@
 		(color 0 0 0 0)
 		(uuid "94db7310-232c-42bb-86c7-3b58b0c9440e")
 	)
-	(junction
-		(at 309.88 40.64)
-		(diameter 0)
-		(uuid "0046030c-91f7-49a5-a0d1-243903c07a99")
-	)
-	(junction
-		(at 317.5 25.4)
-		(diameter 0)
-		(uuid "7739784b-5e7d-4d09-9162-fd57410850e3")
-	)
-	(junction
-		(at 373.38 25.4)
-		(diameter 0)
-		(uuid "5a60818d-8a9a-4dcd-a216-2f356882891c")
-	)
 	(no_connect
 		(at 264.16 83.82)
 		(uuid "d5fcd8a4-6599-4ff0-a444-5f73e1d050f7")
@@ -4242,6 +4227,17 @@
 	(no_connect
 		(at 68.58 97.79)
 		(uuid "e6e85e53-3980-41ea-9b49-69305a446f9a")
+	)
+	(wire
+		(pts
+			(xy 368.3 25.4)
+			(xy 373.38 25.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "01962750-54db-4a92-9894-4f57ea74c1f4")
 	)
 	(wire
 		(pts
@@ -4520,6 +4516,17 @@
 	)
 	(wire
 		(pts
+			(xy 309.88 25.4)
+			(xy 317.5 25.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "263f73b5-9be4-4b5f-9966-42d39e6cf882")
+	)
+	(wire
+		(pts
 			(xy 180.34 66.04)
 			(xy 177.8 66.04)
 		)
@@ -4583,6 +4590,17 @@
 			(type default)
 		)
 		(uuid "2eb8814b-ca1f-4c7f-84cb-5d8e2c78456e")
+	)
+	(wire
+		(pts
+			(xy 309.88 40.64)
+			(xy 309.88 44.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "36a607fd-a268-4b6f-b0e3-4dd3c3f69eb6")
 	)
 	(wire
 		(pts
@@ -4748,17 +4766,6 @@
 			(type default)
 		)
 		(uuid "51a8bf43-fd16-4d46-aeeb-3c09c65132c1")
-	)
-	(wire
-		(pts
-			(xy 317.5 25.4)
-			(xy 317.5 26.67)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "52d435d0-0860-4649-9f90-59c42654fd14")
 	)
 	(wire
 		(pts
@@ -5048,6 +5055,17 @@
 	)
 	(wire
 		(pts
+			(xy 317.5 25.4)
+			(xy 325.12 25.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "93bdfa90-a02c-4327-bb9f-5ea66440cdd5")
+	)
+	(wire
+		(pts
 			(xy 27.94 100.33)
 			(xy 27.94 105.41)
 		)
@@ -5155,17 +5173,6 @@
 			(type default)
 		)
 		(uuid "a083bfde-3b2b-43ee-8f78-7d6451f9bf84")
-	)
-	(wire
-		(pts
-			(xy 309.88 40.64)
-			(xy 314.96 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a30da410-8840-4a02-8e8f-c2b75f2a0994")
 	)
 	(wire
 		(pts
@@ -5499,6 +5506,17 @@
 	)
 	(wire
 		(pts
+			(xy 309.88 34.29)
+			(xy 309.88 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "daff9be6-8264-4018-a49a-999d6afb5d04")
+	)
+	(wire
+		(pts
 			(xy 369.57 66.04)
 			(xy 372.11 66.04)
 		)
@@ -5587,6 +5605,17 @@
 	)
 	(wire
 		(pts
+			(xy 373.38 25.4)
+			(xy 401.32 25.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e607f210-c3cf-4f81-90f6-e0756e8b9f63")
+	)
+	(wire
+		(pts
 			(xy 246.38 119.38)
 			(xy 243.84 119.38)
 		)
@@ -5628,17 +5657,6 @@
 			(type default)
 		)
 		(uuid "ea8ecff0-5f32-4229-af18-43836dcd3f59")
-	)
-	(wire
-		(pts
-			(xy 373.38 25.4)
-			(xy 373.38 27.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eaa9bb14-66e8-4025-9565-3a5ee2ea8688")
 	)
 	(wire
 		(pts
@@ -5705,6 +5723,13 @@
 			(type default)
 		)
 		(uuid "fb2ade8c-acef-4ede-9786-18e1b6626d1d")
+	)
+	(wire
+		(pts
+			(xy 311.15 40.64)
+			(xy 314.96 40.64)
+		)
+		(uuid "7d2cbe27-065d-464c-914b-90410e64e2f9")
 	)
 	(text "GREEN SIDE LEDs (F.Cu)"
 		(at 15.24 26.67 0)
@@ -7127,61 +7152,37 @@
 		)
 		(uuid "fe451b72-7993-4efc-a9f3-d8f244ccde75")
 	)
-	(wire
-		(pts
-			(xy 309.88 34.29) (xy 309.88 40.64)
+	(label "VLED"
+		(at 317.5 26.67 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
 		)
-		(stroke
-			(width 0)
-			(type default)
+		(uuid "29f4a486-0579-4bd5-b15e-1bae0c8e9b32")
+	)
+	(label "VLED"
+		(at 373.38 27.94 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
 		)
-		(uuid "daff9be6-8264-4018-a49a-999d6afb5d04")
-	)(wire
-		(pts
-			(xy 309.88 40.64) (xy 309.88 44.45)
+		(uuid "ea486fb8-d8d8-4fa8-9246-6c567bd0d725")
+	)
+	(label "BTN"
+		(at 309.88 38.1 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
 		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "36a607fd-a268-4b6f-b0e3-4dd3c3f69eb6")
-	)(wire
-		(pts
-			(xy 309.88 25.4) (xy 317.5 25.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "263f73b5-9be4-4b5f-9966-42d39e6cf882")
-	)(wire
-		(pts
-			(xy 317.5 25.4) (xy 325.12 25.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "93bdfa90-a02c-4327-bb9f-5ea66440cdd5")
-	)(wire
-		(pts
-			(xy 368.3 25.4) (xy 373.38 25.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "01962750-54db-4a92-9894-4f57ea74c1f4")
-	)(wire
-		(pts
-			(xy 373.38 25.4) (xy 401.32 25.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e607f210-c3cf-4f81-90f6-e0756e8b9f63")
-	)(symbol
+		(uuid "8db00efd-94d4-47f0-8086-e6f20711f2b6")
+	)
+	(symbol
 		(lib_id "Diode:MBR0540")
 		(at 365.76 158.75 0)
 		(unit 1)
@@ -19599,7 +19600,6 @@
 			)
 		)
 	)
-	(embedded_fonts no)
 	(sheet_instances
 		(path "/"
 			(page "1")
