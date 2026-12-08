@@ -1621,7 +1621,7 @@
 				)
 			)
 		)
-		(property "Value" "5.6R"
+		(property "Value" "5.1R"
 			(at 0 1.65 180)
 			(layer "F.Fab")
 			(uuid "4e8bb8fc-5ace-4e99-a9de-78ca14f5929b")
@@ -1654,7 +1654,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17729"
+		(property "LCSC" "C17724"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1667,7 +1667,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F560KT5E"
+		(property "MPN" "0805W8F510KT5E"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
