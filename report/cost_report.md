@@ -25,7 +25,7 @@ Shipping, tariffs and sales tax add about 55–80% to the factory price. US cont
 
 Tariffs are the largest uncertainty. This report uses 37.5% on the assembled boards, the rate for parts of marine navigation lights (HTS 8531.90.30.00). If the rate were 27.5%, landed costs would fall by about $105–160 at 50 boats.
 
-Rowkraft sells a complete nav or stern light for $35, battery included, shipped from within the US. With shipping and sales tax that comes to about $76–78 per boat. It is the cheapest choice below about 13 boats. From about 13 boats up, Option B is cheapest: $11.50 per boat less than Rowkraft at 20 boats and $27.14 less at 100. Option A beats Rowkraft from about 20 boats, but by under $3 per boat until about 25, which is within the uncertainty of these estimates. It is clearly cheaper only from about 30 boats, by $4.09 per boat.
+RowKraft sells a complete nav or stern light for $35, battery included, shipped from within the US. With shipping and sales tax that comes to about $76–78 per boat. It is the cheapest choice below about 13 boats. From about 13 boats up, Option B is cheapest: $11.50 per boat less than RowKraft at 20 boats and $27.14 less at 100. Option A beats RowKraft from about 20 boats, but by under $3 per boat until about 25, which is within the uncertainty of these estimates. It is clearly cheaper only from about 30 boats, by $4.09 per boat.
 
 ## Design options
 
@@ -63,7 +63,7 @@ Spread over the order, that is $10.09 per board at 10 batteries, $9.28 at 20, $8
 
 ## Order size needed to reach a price target
 
-The target here is $35 per board, Rowkraft's price for a complete light. At factory prices with one battery per board, every board gets under $35 on a small order of 5–8 boards. These are factory prices before shipping, tariffs and tax. Each order also pays fixed fees, whatever its size:
+The target here is $35 per board, RowKraft's price for a complete light. At factory prices with one battery per board, every board gets under $35 on a small order of 5–8 boards. These are factory prices before shipping, tariffs and tax. Each order also pays fixed fees, whatever its size:
 
 | Fixed cost per order | A: Combined board | B: Nav board | B: Stern board |
 | --- | --- | --- | --- |
@@ -81,7 +81,7 @@ JLCPCB makes bare boards in batches of 5, 10, 15 and so on, but can assemble few
 | Factory price, with battery | 8 boards at $33.83 each, $270.64 total (batch of 10) | 6 boards at $33.04 each, $198.24 total (batch of 10) | 5 boards at $32.45 each, $162.27 total (batch of 5) |
 | Delivered, with shipping, tariffs and tax | about 80 boards (40 boats) | 21 boards | 13 boards |
 
-Once shipping, tariffs and tax are added, the stern board gets under $35 at 13 boards and the nav board at 21, with both ordered together in equal numbers. The combined board needs about 80 boards (40 boats). For comparison, a Rowkraft light comes to about $38–39 delivered once its shipping and sales tax are added.
+Once shipping, tariffs and tax are added, the stern board gets under $35 at 13 boards and the nav board at 21, with both ordered together in equal numbers. The combined board needs about 80 boards (40 boats). For comparison, a RowKraft light comes to about $38–39 delivered once its shipping and sales tax are added.
 
 ## Landed cost per order
 
@@ -132,19 +132,19 @@ Option A orders two combined boards per boat in one order. Option B orders one n
 
 ![Delivered cost per boat](chart_landed_cost.json)
 
-Rowkraft's line is almost flat at $76–78 per boat, because it has no setup fees to spread. Both JLCPCB options start far above it and fall as setup and shipping costs are shared across more boats.
+RowKraft's line is almost flat at $76–78 per boat, because it has no setup fees to spread. Both JLCPCB options start far above it and fall as setup and shipping costs are shared across more boats.
 
-- **Below about 8 boats,** Option A is cheaper than Option B, because Option B pays setup and stencil fees for two board designs. Rowkraft beats both here.
-- **From about 13 boats,** Option B is the cheapest of the three, and the gap widens to $27.14 per boat under Rowkraft and $16.90 under Option A at 100 boats.
-- **From about 20 boats,** Option A also beats Rowkraft, but only by $0.35 per boat at 20 and $2.75 at 25. That is within the uncertainty of these estimates: a 10-point tariff change alone moves Option A by about $3 per boat. Option A only clearly beats Rowkraft from about 30 boats, by $4.09 per boat at 30, $7.64 at 50 and $10.24 at 100.
+- **Below about 8 boats,** Option A is cheaper than Option B, because Option B pays setup and stencil fees for two board designs. RowKraft beats both here.
+- **From about 13 boats,** Option B is the cheapest of the three, and the gap widens to $27.14 per boat under RowKraft and $16.90 under Option A at 100 boats.
+- **From about 20 boats,** Option A also beats RowKraft, but only by $0.35 per boat at 20 and $2.75 at 25. That is within the uncertainty of these estimates: a 10-point tariff change alone moves Option A by about $3 per boat. Option A only clearly beats RowKraft from about 30 boats, by $4.09 per boat at 30, $7.64 at 50 and $10.24 at 100.
 
 Option A keeps one design to stock, test and repair; Option B means two designs, but each board is simpler and has no mode to set.
 
-## Compared with Rowkraft at $35 per board
+## Compared with RowKraft at $35 per board
 
-Rowkraft sells a complete nav light or stern light for $35 each, battery included, so a boat's pair costs $70. It ships from within the US, so there are no tariffs, but shipping and sales tax are extra. This comparison assumes $10 for domestic shipping per order and adds 8.25% Austin sales tax on the lights and the shipping.
+RowKraft sells a complete nav light or stern light for $35 each, battery included, so a boat's pair costs $70. It ships from within the US, so there are no tariffs, but shipping and sales tax are extra. This comparison assumes $10 for domestic shipping per order and adds 8.25% Austin sales tax on the lights and the shipping.
 
-| Boats | A: Combined | B: Split | Rowkraft |
+| Boats | A: Combined | B: Split | RowKraft |
 | --- | --- | --- | --- |
 | 5 | $113.16 | $124.13 | **$77.94** |
 | 10 | $88.49 | $84.39 | **$76.86** |
@@ -157,9 +157,11 @@ Rowkraft sells a complete nav light or stern light for $35 each, battery include
 
 All figures are delivered cost per boat, with batteries, shipping and sales tax, plus tariffs for the JLCPCB options. The lowest in each row is in bold.
 
-- **Below about 13 boats,** Rowkraft is cheapest: at 10 boats it is $7.53 per boat less than Option B and $11.63 less than Option A.
+- **Below about 13 boats,** RowKraft is cheapest: at 10 boats it is $7.53 per boat less than Option B and $11.63 less than Option A.
 - **From about 13 boats up,** Option B is cheaper, saving $5.16 per boat at 15, $11.50 at 20, $23.16 at 50 and $27.14 at 100.
-- **From about 20 boats up,** Option A also beats Rowkraft, by $0.35 per boat at 20 and $10.24 at 100.
+- **From about 20 boats up,** Option A also beats RowKraft, by $0.35 per boat at 20 and $10.24 at 100.
+
+The two are not equally bright: Appendix D compares the RowKraft beacon with this board.
 
 ## US-based assembly compared
 
@@ -191,7 +193,7 @@ All figures are estimates for ordering from JLCPCB to Austin, Texas. For firm nu
 | JLCPCB shipping | One combined DHL DDP shipment, $30 + $1 per board |
 | Brokerage | $40 per shipment for DHL DDP customs clearance |
 | Sales tax | 8.25% (Austin, Texas) on goods plus shipping |
-| Rowkraft | $35 per complete light, battery included, shipped within the US (no tariffs); $10 shipping per order |
+| RowKraft | $35 per complete light, battery included, shipped within the US (no tariffs); $10 shipping per order |
 
 - **Tariff rate:** rates on goods from China have changed several times since 2025 and may change again. Each 10-point change in the board rate moves the landed cost by about $105–160 at 50 boats.
 - **Battery price:** taken from one sale listing; a bulk discount would lower every total.
@@ -208,6 +210,9 @@ All figures are estimates for ordering from JLCPCB to Austin, Texas. For firm nu
 - [Amtech: Low-volume PCB assembly in North America](https://buildamtech.com/low-volume-pcb-assembly-services-north-america/)
 - [Octopart: The 2026 tariff reset](https://octopart.com/pulse/p/tariff-reset-pcb-workarounds)
 - [MacroFab platform](https://www.macrofab.com/platform)
+- [RowKraft: The KraftLight Beacon](https://rowkraft.com/the-kraftlight-beacon/)
+- [OptoSupply OSW44L56A1A white straw-hat LED datasheet](https://dtsheet.com/model/2890349)
+- [OptoSupply OSCR56A1A red straw-hat LED datasheet](https://elektronik.ropla.eu/pdf/stock/ops/oscr56a1a-op.pdf)
 
 ## Appendix A: Board differences
 
@@ -310,3 +315,73 @@ KiCad 3D renders of the combined board (Option A), white mask and black silkscre
 - **All 15 LEDs:** the green OSLON LEDs (D1, D3, D5), the red 2835 LEDs (D7, D9, D11, D25–D27) and the white LM301H LEDs (D18–D23). The red LEDs' footprint points to a KiCad model that isn't installed.
 - **The charger chip, U1 (TP4056).**
 - **The battery,** which plugs into J2 and sits in the keep-out area marked on the starboard face.
+
+## Appendix D: Brightness: Comparison to RowKraft Beacon
+
+The RowKraft KraftLight Beacon uses the same cylindrical white enclosure. Board figures are from Appendix B (dimmest LED grade); RowKraft figures are estimates for 8 hours on 1200 mAh at 1 nm with typical straw-hat LEDs.
+
+| Light | RowKraft over 8 h | This board, 1 nm setting | This board as built (2 nm) |
+| --- | --- | --- | --- |
+| Red, port | 1.7 → 1.3 cd, then 0.9 at the end | 0.97 cd, constant | 4.5 cd, constant |
+| Green, starboard | 1.9 → 1.1 cd, then 0.55 at the end | 1.0 cd, constant | 4.7 cd, constant |
+| White, stern (per face) | 4.9 → 2.9 cd, then 1.4 at the end | — | about 9 cd, constant |
+| Nav runtime on 1200 mAh | about 8 h | about 14 h | about 3.1 h |
+| Nav runtime on 1800 mAh | about 12 h | about 21 h | 4.7 h |
+
+1 nm needs 0.9 cd at the arc edge and 2 nm needs 4.3 cd.
+
+- **As built, this board is about 3 times brighter in red and 2.5–4 times in green.** It holds 2 nm all run, and RowKraft never reaches 2 nm. That brightness costs runtime: 3.1 hours on RowKraft's 1200 mAh cell, against about 8.
+- **At the 1 nm setting, RowKraft is about 1.5–1.8 times brighter on a full charge.** The gap narrows to about 1.1–1.3 times by 7 hours. In the last few percent of charge, RowKraft's green falls below 1 nm while this board's stays put. This board also runs about 75% longer on the same cell.
+- **Stern light:** this board gives about twice RowKraft's start-of-charge brightness and three times its brightness late in the run. It holds 2 nm for its full 7.9 hours. RowKraft's meets 2 nm for only about the first hour, then holds 1 nm for the rest.
+- **RowKraft's green is probably not a legal colour.** Reaching 8 hours at 1 nm needs a 525 nm green, which is outside the COLREG green limit of about 510 nm. With a compliant 505 nm green, RowKraft's green stays at 1 nm for only about 3.4 hours with typical LEDs.
+
+### Details
+
+**Why RowKraft dims and this board doesn't.** Each RowKraft LED runs from the battery through a resistor, so its current falls with the battery voltage. This board's drivers hold the current constant until U9 cuts off at 2.93 V. To still meet 1 nm near the end of the run, a resistor-driven light has to start brighter than it needs.
+
+**Why this board runs longer at the same brightness.** On a 3.7 V battery, about half of each red LED's share of battery power is lost in its resistor, since the LED needs only about 1.9 V. This board's boost drivers lose about 20%. Starting brighter than needed also costs RowKraft power.
+
+**How long RowKraft stays at 1 nm, by LED quality and green wavelength:**
+
+| Green used | LEDs | Red | Green |
+| --- | --- | --- | --- |
+| 525 nm | typical | 8.0 h | 7.7 h |
+| 525 nm | low-grade | 5.5 h | 4.5 h |
+| 505 nm (COLREG) | typical | 7.8 h | 3.4 h |
+| 505 nm (COLREG) | low-grade | 1.7 h | none |
+
+**RowKraft bow light hour by hour, typical LEDs, 525 nm green:**
+
+| Time | Battery | Red current | Red | Green current | Green |
+| --- | --- | --- | --- | --- | --- |
+| Start | 4.18 V | 20.6 mA | 1.73 cd | 10.8 mA | 1.85 cd |
+| 3.7 h | 3.76 V | 17.0 mA | 1.40 cd | 7.9 mA | 1.34 cd |
+| 7.0 h | 3.58 V | 15.5 mA | 1.27 cd | 6.7 mA | 1.12 cd |
+| 8.0 h | 3.09 V | 11.3 mA | 0.91 cd | 3.3 mA | 0.55 cd |
+
+### Assumptions
+
+**RowKraft, as published:** 12 LEDs, 6 per side, in the same cylindrical enclosure as this board; a 1200 mAh LiPo; at least 8 hours per charge; visible to 1 mile.
+
+**RowKraft, guessed:** 4.8 mm straw-hat LEDs, each with its own series resistor straight off the battery. The resistors are chosen to last 8 hours to 3.0 V, and the red/green split keeps both colours above 1 nm for the longest:
+
+| Light | Resistor | Current per LED at 3.7 V |
+| --- | --- | --- |
+| Red | 108 Ω | 16.5 mA |
+| Green, 525 nm | 132 Ω | 7.5 mA |
+| White | 78 Ω | 11.8 mA |
+
+**LED efficiency** of straw-hat LEDs at 10–20 mA, in lumens per watt. The figures above use the typical column:
+
+| | Low | Typical | High |
+| --- | --- | --- | --- |
+| Red, 625 nm | 30 | 45 | 60 |
+| Green, 525 nm | 45 | 65 | 90 |
+| Green, 505 nm | 25 | 35 | 45 |
+| White | 80 | 105 | 130 |
+
+- **Beam:** axis brightness equals total light output divided by 2.2, taken from the OptoSupply OSW44L56A1A white straw hat. At 56° off axis the LEDs give half their axis brightness.
+- **Battery:** a typical LiPo discharge curve, 4.18 V full to 3.0 V empty.
+- **This board:** Appendix B figures: dimmest brightness grade for red and green, typical grade for white, 80% driver efficiency and 95% of the cell usable. The 1 nm setting is Appendix B's two resistor changes.
+- **Both lights:** brightness taken at 56° off axis, the edge of the sidelight arc; 30% lost in the enclosure; the COLREG minimums of 0.9 cd for 1 nm and 4.3 cd for 2 nm.
+- **Accuracy:** the RowKraft figures could be off by about a factor of 2 either way, because its LEDs, resistors and green wavelength are guesses. To replace them with measurements, measure both lights with a lux meter, 1 m away at 56° off the LED face; lux at 1 m equals candela. Measure once on a full charge and again near the end of the run.
