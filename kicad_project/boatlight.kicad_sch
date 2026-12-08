@@ -9386,7 +9386,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TLV803EA29DBZR"
+		(property "Value" "TPV803S-3STR"
 			(at 22.86 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9408,7 +9408,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlv803e.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2842356.pdf"
 			(at 20.32 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -9419,7 +9419,7 @@
 				)
 			)
 		)
-		(property "Description" "TLV803E supply supervisor, open-drain active-low RESET, 2.93 V, 200 ms, SOT-23 (pin 1 GND, 2 RESET, 3 VDD); battery cutoff"
+		(property "Description" "TPV803S supply supervisor, open-drain active-low RESET, 2.93 V, 200 ms, SOT-23 (pin 1 GND, 2 RESET, 3 VCC); battery cutoff"
 			(at 20.32 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -9430,7 +9430,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1852114"
+		(property "LCSC" "C2842356"
 			(at 20.32 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -9441,7 +9441,7 @@
 				)
 			)
 		)
-		(property "MPN" "TLV803EA29DBZR"
+		(property "MPN" "TPV803S-3STR"
 			(at 20.32 132.08 0)
 			(hide yes)
 			(show_name no)

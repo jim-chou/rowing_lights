@@ -13246,7 +13246,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "TLV803EA29DBZR"
+		(property "Value" "TPV803S-3STR"
 			(at 0 -2.4 180)
 			(unlocked yes)
 			(layer "B.SilkS")
@@ -13260,7 +13260,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlv803e.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2842356.pdf"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -13272,7 +13272,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "TLV803E supply supervisor, open-drain active-low RESET, 2.93 V, 200 ms, SOT-23 (pin 1 GND, 2 RESET, 3 VDD); battery cutoff"
+		(property "Description" "TPV803S supply supervisor, open-drain active-low RESET, 2.93 V, 200 ms, SOT-23 (pin 1 GND, 2 RESET, 3 VCC); battery cutoff"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -13284,7 +13284,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C1852114"
+		(property "LCSC" "C2842356"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -13298,7 +13298,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TLV803EA29DBZR"
+		(property "MPN" "TPV803S-3STR"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
