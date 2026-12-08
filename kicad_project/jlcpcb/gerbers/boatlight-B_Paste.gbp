@@ -1,12 +1,12 @@
 %TF.GenerationSoftware,KiCad,Pcbnew,10.0.8*%
-%TF.CreationDate,2026-12-07T23:46:10-06:00*%
+%TF.CreationDate,2026-12-07T23:52:31-06:00*%
 %TF.ProjectId,boatlight,626f6174-6c69-4676-9874-2e6b69636164,2.0*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Paste,Bot*%
 %TF.FilePolarity,Positive*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 10.0.8) date 2026-12-07 23:46:10*
+G04 Created by KiCad (PCBNEW 10.0.8) date 2026-12-07 23:52:31*
 %MOMM*%
 %LPD*%
 G01*
@@ -207,8 +207,8 @@ X29950000Y-23500000D03*
 %TD*%
 D28*
 %TO.C,D14*%
-X50500000Y-13062500D03*
-X50500000Y-14937500D03*
+X21500000Y-4862500D03*
+X21500000Y-6737500D03*
 %TD*%
 D10*
 %TO.C,R7*%
@@ -239,8 +239,8 @@ X14100000Y-38300000D03*
 %TD*%
 D28*
 %TO.C,D13*%
-X50500000Y-9462500D03*
-X50500000Y-11337500D03*
+X18500000Y-4862500D03*
+X18500000Y-6737500D03*
 %TD*%
 D19*
 %TO.C,D7*%
