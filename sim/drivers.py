@@ -3,7 +3,7 @@
 Power path: battery (Rint) -> Q1 AO3401A (reverse-polarity PFET, gate pulled low by Q2) -> VBAT
             -> Q3 AO3401A (power switch) -> VLED.
 Nav mode   : U2 (green, 3x LV CRBP, R1 4.7 || R7 10)  +  U3 (red, 6x S2-2835, R2 4.7 || R4 51), both on VLED.
-Stern mode : U4 (white, 6x LM301H, R3 4.7).
+Stern mode : U4 (white, 6x LM301H, R3 5.1).
 TPS61165 behavioural model (SLVS790): 1.2 MHz peak-current-mode, Gea 320 uS into 220 nF COMP,
 VREF 200 mV with 32-step soft start, Dmax 90 %, switch 0.3 ohm, current limit 1.2 A (0.7 A at start),
 UVLO 2.2 V falling / 2.27 V rising. L = 22 uH (DCR 0.38), Cin 4.7 uF, Cout 1 uF 50 V (derated), B5819W diode.
@@ -56,7 +56,7 @@ Bgate_{t} gate_{t} 0 V = V(q_{t}) * (V(saw) < {{DMAX}} ? 1 : 0) * V(uv)
 """
 
 
-RS = {"g": 1 / (1 / 4.7 + 1 / 10), "r": 1 / (1 / 4.7 + 1 / 51), "w": 4.7}
+RS = {"g": 1 / (1 / 4.7 + 1 / 10), "r": 1 / (1 / 4.7 + 1 / 51), "w": 5.1}
 NLED = {"g": 3, "r": 6, "w": 6}
 
 

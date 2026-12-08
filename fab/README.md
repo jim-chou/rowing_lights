@@ -15,7 +15,7 @@ from the same board commit, so any difference in cost is the vendor's.
 ## Rules
 
 - Vendor part numbers and MPNs live in the schematic fields. Export the BOMs; don't edit them by hand.
-- Placement files are per vendor. JLCPCB's file carries JLCPCB's rotation corrections.
+- Placement files are per vendor. JLCPCB's file has KiCad's rotations (mirrored for the bottom side) and position offsets for J1, J2 and J3, but no rotation corrections. Check every IC, diode and LED in JLCPCB's placement preview and ask for placement confirmation before paying.
 - `quote.md` records the date, quantity, options and every fee. The cost report reads its vendor figures from these files.
 - The JLCPCB plugin writes to `kicad_project/jlcpcb/`, which git ignores. Copy a new export into `fab/jlcpcb/`.
 - When ordering, copy the vendor folder to `archive/<date>/` and tag the commit, for example `order-jlcpcb-2026-12-03`.

@@ -256,7 +256,7 @@ This appendix covers the current design, which applies equally to both options. 
 
 ### Requirements
 
-COLREG Annex I sets a minimum intensity for each visibility range, measured at the edge of the light's arc. This report applies those minimums after 30% is lost in the enclosure, using each LED's dimmest brightness grade.
+COLREG Annex I sets a minimum intensity for each visibility range. The board stands on the fore-aft line inside a white translucent cylinder, faces to port and starboard, so the weakest direction for the sidelights is dead ahead (and dead astern for the sternlight). Figures below come from a ray-trace model of the board in the cylinder (`review/sidelight_cylinder_model.py`), using each LED's dimmest brightness grade for red and the datasheet flux curve for green, with the LED edge of the board facing forward.
 
 | Visibility range | Minimum intensity |
 | --- | --- |
@@ -275,8 +275,12 @@ The current design is built for 2 nm sidelights, so it covers every boat length.
 | | Red, port | Green, starboard | White, stern (each face) |
 | --- | --- | --- | --- |
 | LEDs | 6× S2-2835 at 46.5 mA | 3× LV CRBP.01 at 62.6 mA | 3× LM301H at 39.2 mA |
-| At the arc edge, after enclosure loss | 4.5 cd (dimmest grade) | 4.7 cd (dimmest grade) | about 9 cd (typical grade) |
-| Range | 2.0 nm | 2.1 nm | about 2.7 nm |
+| Dead ahead (astern for white), 65% fully diffusing wall | 5.0 cd | 6.6 cd | 10.9 cd, both faces (typical grade) |
+| Dead ahead, 50% fully diffusing wall | 4.2 cd | 5.6 cd | 10.0 cd |
+| Dead ahead, 75% wall that scatters mostly forward | 2.7 cd | 4.0 cd | 9.5 cd |
+| Abeam, range of walls | 4.4–9.4 cd | 6.7–14.6 cd | 12–14 cd |
+
+The sidelights meet 1 nm dead ahead with any wall modelled. 2 nm dead ahead needs a fully diffusing wall that passes about 52% or more (red) or 35% or more (green). The real tube has not been measured; 1 lux at 1 m from a lux meter is 1 cd. The sternlight meets 2 nm dead astern with every wall modelled.
 
 | Mode | LED power | Battery draw | Runtime on 1800 mAh |
 | --- | --- | --- | --- |
@@ -301,6 +305,8 @@ For boats under 12 m, the sidelights only need 1 nm. Lowering the LED currents t
 | Sense resistor | 20 Ω, replacing R2 and R4 | 15 Ω, replacing R1 and R7 |
 | LED current | 10 mA (was 46.5) | 13.3 mA (was 62.6) |
 | At the arc edge, after enclosure loss | 0.97 cd (dimmest grade) | 1.0 cd (dimmest grade) |
+
+These 1 nm figures still use the earlier basis (30% enclosure loss, 56° off axis) and need rechecking in the real tube. Green at 13.3 mA is also below the LED's 30 mA minimum; use PWM dimming instead (see the design review, S8).
 | LED power | 0.11 W (was 0.55) | 0.10 W (was 0.53) |
 
 | Mode | LED power | Battery draw | Runtime on 1800 mAh |
@@ -319,7 +325,7 @@ The drivers hold the LED current constant, so the lights keep full brightness un
 - **Battery:** 95% of the rated 1800 mAh at 3.7 V is usable.
 - **Driver efficiency:** 80% (75–85%) at full brightness; 75% (65–80%) at 1 nm, plus about 1.5 mA per driver chip.
 - **Brightness:** red and green from the datasheet brightness grades scaled to these currents (about ±15%). White is the typical grade only, scaled from about 30 lm per LED at 46.5 mA, so it is less certain.
-- **Arc edge:** 56° off axis for all three lights. A sternlight's arc edge is at 67.5°, where white is somewhat lower but still well above 4.3 cd.
+- **Direction:** dead ahead for the sidelights and dead astern for the sternlight, from a ray-trace model of the board in a 57 mm white cylinder (about ±10% for a given wall; the wall itself is the larger unknown). The 1 nm option and Appendix D still use the earlier basis of 56° off axis with 30% enclosure loss.
 - **Low-current colour shift:** at 1 nm currents the red may move 1–2 nm toward orange and the green 2–3 nm toward yellow-green. Check both against the COLREG colour limits (red at least 616 nm, green at most about 510 nm) before switching.
 - **Accuracy:** runtimes are about ±10% at 2 nm and ±15% at 1 nm.
 
@@ -339,7 +345,7 @@ KiCad 3D renders of the combined board (Option A), white mask and black silkscre
 
 ## Appendix D: Brightness: Comparison to RowKraft Beacon
 
-The RowKraft KraftLight Beacon uses the same cylindrical white enclosure. Board figures are from Appendix B (dimmest LED grade); RowKraft figures are estimates for 8 hours on 1200 mAh at 1 nm with typical straw-hat LEDs.
+The RowKraft KraftLight Beacon uses the same cylindrical white enclosure. Both lights are compared on the same simple basis, 56° off the LED axis with 30% lost in the enclosure, rather than the dead-ahead model in Appendix B. Board figures use the dimmest LED grade; RowKraft figures are estimates for 8 hours on 1200 mAh at 1 nm with typical straw-hat LEDs.
 
 | Light | RowKraft over 8 h | This board, 1 nm setting | This board as built (2 nm) |
 | --- | --- | --- | --- |

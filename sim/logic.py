@@ -4,8 +4,8 @@ Modelled from the current schematic:
   J2 battery (Rint, lead L) -> Q1 AO3401A reverse-polarity PFET, gate = R5 1M to VBAT, pulled down by Q2 AO3400A (gate = BAT_RAW)
   D24 + R6 reverse-battery indicator from BAT_RAW to GND
   VBAT: C2 10u, C20/C21 100n.  U7 74LVC1G14 + U8 74LVC1G74 on VBAT:
-     SW1 -> node18 (R20 47k pull-up, C18 100n) -> U7 -> PWR_CLK -> U8 toggle (D = /Q), /CLR = R21 100k / C19 100n POR
-     U8 /Q = PWR_N -> Q3 AO3401A gate (VBAT -> VLED)
+     SW1 -> node18 (R20 47k pull-up, C18 100n) -> U7 -> PWR_CLK -> U8 toggle (D = /Q), /CLR = R21 1M / C19 100n POR
+     U8 /Q = PWR_N -> R26 47k -> Q3 AO3401A gate (VBAT -> VLED), C23 100n from gate to VBAT (soft turn-on)
   VLED: C3/C5/C9 4.7u, C14/C15 100n.  U6 74LVC1G14 + U5 74LVC1G74 on VLED:
      SW2 -> BTN (R8 47k, C16 100n) -> U6 -> BTN_CLK -> U5 toggle, /CLR = R9 100k / C17 100n POR
      U5 /Q = EN_NAV (C12 100n) -> U2/U3 CTRL,  U5 Q = EN_STERN (C13 100n) -> U4 CTRL
@@ -14,8 +14,9 @@ Modelled from the current schematic:
 Logic gates are behavioural: Schmitt thresholds are fractions of the local VCC; the D flip-flop is
 a master-slave pair clocked at VCC/2; outputs drive through 25 ohm.
 """
-import sys, json
+import os, sys, json
 import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # so that "python -I" finds ngs.py
 import ngs
 
 
@@ -89,7 +90,7 @@ def sw_pwl(events, bounce):
 def sup_block(sup, rc):
     """U9 TLV803EA29 on U8 /CLR: open-drain, VIT- 2.93 V, +1.2 % hysteresis, VDD through R24 1k / C22 1 uF.
     Glitch immunity is a ~10 us filter on the comparator; the 200 ms release delay is left out
-    (R21/C19 still delay the /CLR release by ~10 ms)."""
+    (R21/C19 still delay the /CLR release by ~100 ms)."""
     if not sup:
         return ""
     vdd = "supv" if rc else "vbat"
@@ -106,7 +107,7 @@ Ssup pwr_clr 0 sgi 0 SWC
 
 def netlist(vbat=3.7, sw1=(), sw2=(), bounce=1e-3, tstop=1.6, vtp=0.6, vtm=0.35, p_nav=1.2, p_st=0.80,
             rbat=0.12, lbat=200e-9, vleak_ua=0, rbleed=0, memory=False, ctrl_pd=0, btn_rail=None,
-            sup=False, sup_rc=True, vb_ramp=""):
+            sup=False, sup_rc=True, vb_ramp="", q3_rg=47e3, q3_cgs=100e-9, r21=1e6):
     mr = "vbat" if memory else "vled"   # rail for U5, U6, R8, R9
     br = btn_rail or mr                 # rail for U6 and R8 only
     pd = f"Rpdn en_nav 0 {ctrl_pd}\nRpds en_stern 0 {ctrl_pd}" if ctrl_pd else ""
@@ -131,14 +132,15 @@ C18 n18 0 100n
 S1 n18 0 sw1 0 SWC
 Vsw1 sw1 0 PWL({sw_pwl(sw1, bounce)})
 {schmitt('u7', 'n18', 'pwr_clk', 'vbat', vtp, vtm)}
-R21 vbat pwr_clr 100k
+R21 vbat pwr_clr {r21}
 C19 pwr_clr 0 100n
 {sup_block(sup, sup_rc)}
 {dff('u8', 'pwr_clk', 'pwr_clr', 'vbat', 'u8q', 'pwr_n')}
-* Q3 power switch
+* Q3 power switch. R26 (q3_rg) and C23 (q3_cgs) slow the gate; q3_rg=1, q3_cgs=0, r21=100e3 gives the board before 2026-12-08
 M3 vled q3g vbat vbat PAO3401
 D3b vled vbat DBODY
-Rq3g pwr_n q3g 1
+Rq3g pwr_n q3g {q3_rg}
+Cq3x q3g vbat {q3_cgs if q3_cgs else 1e-15}
 Cq3gs q3g vbat 600p
 Cq3gd q3g vled 80p
 * ---- VLED rail ----
@@ -186,7 +188,7 @@ Cuv uvd 0 1p
 
 
 VECS = ["v(braw)", "v(vbat)", "v(vled)", "i(vb)", "v(n18)", "v(pwr_clk)", "v(pwr_clr)", "v(pwr_n)",
-        "v(btn)", "v(btn_clk)", "v(nclr)", "v(en_nav)", "v(en_stern)", "v(navrp)", "v(strp)", "v(u8qd)", "v(u7sd)", "v(bi)"]
+        "v(btn)", "v(btn_clk)", "v(nclr)", "v(en_nav)", "v(en_stern)", "v(navrp)", "v(strp)", "v(u8qd)", "v(u7sd)", "v(bi)", "v(q3g)"]
 
 
 ngs.cmd("codemodel C:/PROGRA~1/KiCad/10.0/lib/ngspice/digital.cm")

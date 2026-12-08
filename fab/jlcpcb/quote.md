@@ -1,5 +1,7 @@
 # JLCPCB: combined board
 
+> **Files changed after this quote (2026-12-08 afternoon):** the board now adds R25, R26 and C23 (all Basic parts), moves the sidelight LEDs and J1, and adds fiducials and test pads. Re-upload the current files in this folder before ordering; the price change should be a few cents per board.
+
 ## Online quote, 2026-12-08 about 8:12 am Austin time
 
 **Status:** JLCPCB's own quote page, signed in, for the same build as the PCBWay quote: 10 boards, white mask, black silkscreen, lead-free HASL, Standard PCBA on both sides. Files: `gerbers.zip`, `bom.csv`, `cpl.csv` from this folder. Not saved to the cart: JLCPCB asks for a customs product description first, which sets the tariff category.

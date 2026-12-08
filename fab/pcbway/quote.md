@@ -1,5 +1,7 @@
 # PCBWay: combined board
 
+> **Files changed after this quote (2026-12-08 afternoon):** the board now adds R25, R26 and C23 (all Basic parts), moves the sidelight LEDs and J1, and adds fiducials and test pads. Re-upload the current files in this folder before ordering; the price change should be a few cents per board.
+
 **Status:** submitted for PCBWay's review on 2026-12-08 at 8:05 am Austin time: 10 boards with turnkey assembly on both sides, white mask. Both items show "Subject to audit" in the cart (PCB W1279800AS1V1, assembly T-1V2W1279800A). Parts are priced after the review; until then the cart shows $0 for components.
 
 Files were sent the way the PCBWay Plug-in for KiCad does it: gerbers, BOM, positions and IPC-356 netlist in one zip. PCBWay detected a 2-layer board, 109.05 × 55.05 mm.
