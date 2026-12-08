@@ -29,18 +29,9 @@ Build time: PCB 3 days, assembly 4–5 days. Weight 1.26 kg. Shipping is shown a
 
 Bare boards alone with these options: $11.20 for 10.
 
-### Where the cost report's model differs
+The cost report uses these parts prices and fees as of 2026-12-08. For the split boards it applies $3.10 per Extended part per board side (11 on each) and prices parts from the same quote lines.
 
-| Item | Report model | This quote |
-| --- | --- | --- |
-| 10 boards | $10.00 | $13.00 (white mask and lead-free HASL add $1.50 each, engineering fee $4) |
-| Setup | $50.00 | $51.50 |
-| Stencil | $15.72 | $16.54 |
-| Extended-part fees | $33.00 | $49.60 |
-| Assembly fixture | not modeled | $16.54 |
-| Parts | $141.70 (10 × $14.17) | $114.79 |
-
-## Estimate the cost report uses
+## Earlier estimate, before this quote
 
 | Item | Figure | As of |
 | --- | --- | --- |
