@@ -21,3 +21,7 @@ report/build/
 
 # JLCPCB plugin output; the kept copies are in fab/jlcpcb/
 kicad_project/jlcpcb/
+
+# Local Python environment; recreate with:
+#   python -m venv sim/venv && sim/venv/Scripts/python -m pip install -r sim/requirements.txt
+sim/venv/
