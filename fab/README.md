@@ -8,7 +8,8 @@ from the same board commit, so any difference in cost is the vendor's.
 | `parts.csv` | One row per BOM line, with JLCPCB and PCBWay sourcing side by side |
 | `make_parts.py` | Rebuilds `parts.csv` from `jlcpcb/bom.csv` and the JLCPCB parts database |
 | `jlcpcb/` | `gerbers.zip`, `bom.csv`, `cpl.csv`, `quote.md` |
-| `pcbway/` | Gerbers, BOM, centroid file and `quote.md`, once exported |
+| `pcbway/` | `gerbers.zip`, `bom.csv`, `positions.csv`, `netlist.ipc`, `quote.md` |
+| `export_pcbway.py` | Exports the PCBWay files headless with the PCBWay plugin's code |
 | `archive/<date>/` | Frozen copy of what was sent on that date |
 
 ## Rules
