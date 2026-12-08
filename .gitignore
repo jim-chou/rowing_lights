@@ -18,3 +18,6 @@ sim/lg_*.txt
 sim/lg_*.npz
 __pycache__/
 report/build/
+
+# JLCPCB plugin output; the kept copies are in fab/jlcpcb/
+kicad_project/jlcpcb/

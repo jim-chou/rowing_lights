@@ -1,0 +1,26 @@
+# Fabrication outputs
+
+One design (`kicad_project/`), one folder of outputs per fab. Both vendors build
+from the same board commit, so any difference in cost is the vendor's.
+
+| Path | Holds |
+| --- | --- |
+| `parts.csv` | One row per BOM line, with JLCPCB and PCBWay sourcing side by side |
+| `make_parts.py` | Rebuilds `parts.csv` from `jlcpcb/bom.csv` and the JLCPCB parts database |
+| `jlcpcb/` | `gerbers.zip`, `bom.csv`, `cpl.csv`, `quote.md` |
+| `pcbway/` | Gerbers, BOM, centroid file and `quote.md`, once exported |
+| `archive/<date>/` | Frozen copy of what was sent on that date |
+
+## Rules
+
+- Vendor part numbers and MPNs live in the schematic fields. Export the BOMs; don't edit them by hand.
+- Placement files are per vendor. JLCPCB's file carries JLCPCB's rotation corrections.
+- `quote.md` records the date, quantity, options and every fee. The cost report reads its vendor figures from these files.
+- The JLCPCB plugin writes to `kicad_project/jlcpcb/`, which git ignores. Copy a new export into `fab/jlcpcb/`.
+- When ordering, copy the vendor folder to `archive/<date>/` and tag the commit, for example `order-jlcpcb-2026-12-03`.
+
+## parts.csv
+
+The JLCPCB type, unit price and stock columns come from the parts database
+(data published 2026-12-07 18:20 UTC). Prices are single-unit. The PCBWay and
+Notes columns are filled in by hand and survive a rebuild.
