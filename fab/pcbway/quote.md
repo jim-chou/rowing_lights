@@ -1,12 +1,14 @@
 # PCBWay: combined board
 
-**Status:** PCBWay's instant online quote, 2026-12-08 about 8 am Austin time, not signed in. Parts are not priced yet. PCBWay prices the parts and confirms assembly only after an engineer reviews the files, which needs a PCBWay account (Save to Cart, then submit for review).
+**Status:** submitted for PCBWay's review on 2026-12-08 at 8:05 am Austin time: 10 boards with turnkey assembly on both sides, white mask. Both items show "Subject to audit" in the cart (PCB W1279800AS1V1, assembly T-1V2W1279800A). Parts are priced after the review; until then the cart shows $0 for components.
 
 Files were sent the way the PCBWay Plug-in for KiCad does it: gerbers, BOM, positions and IPC-356 netlist in one zip. PCBWay detected a 2-layer board, 109.05 × 55.05 mm.
 
-Board options (PCBWay defaults, none changed): FR-4 TG130-140 (upgraded to TG150 free), 1.6 mm, 6/6 mil, 0.3 mm min hole, green mask, white silkscreen, HASL lead free, 1 oz copper, tented vias.
+Board options: FR-4 TG130-140 (upgraded to TG150 free), 1.6 mm, 6/6 mil, 0.3 mm min hole, **white mask, black silkscreen**, HASL lead free, 1 oz copper, tented vias. All are PCBWay defaults except the mask; PCBWay switched the silkscreen to black with it.
 
-## Bare boards, 24-hour build
+## Bare boards
+
+Prices below are for green mask with a 24-hour build. White mask cost the same at 10 boards ($33.49) but takes 3–4 days.
 
 | Quantity | Total | Per board |
 | --- | --- | --- |
@@ -37,7 +39,7 @@ The page says assembly prices exclude parts and PCB, and the final price follows
 | Order | Weight | Shipping |
 | --- | --- | --- |
 | 5 bare boards | 0.11 kg | $26.55 |
-| 10 assembled boards | 0.61 kg | $28.95 (shown discounted to $0 as a new-customer offer) |
+| 10 assembled boards | 0.71 kg | $28.95 (shown discounted to $0 as a new-customer offer) |
 
 Customs duties and VAT are not included.
 
