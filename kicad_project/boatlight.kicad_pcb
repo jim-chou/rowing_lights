@@ -12883,7 +12883,7 @@
 		(descr "SOD-123")
 		(tags "SOD-123")
 		(property "Reference" "D28"
-			(at 0 2 270)
+			(at 0 -2 270)
 			(layer "B.SilkS")
 			(uuid "476ff39e-b25c-4d0c-82bf-dad1e7ad1486")
 			(effects
@@ -20306,7 +20306,7 @@
 		)
 	)
 	(gr_text "GREEN 495-510nm"
-		(at 19.8 15.3 0)
+		(at 23.3 15.3 0)
 		(layer "F.SilkS")
 		(uuid "1018c6d2-1f6c-4407-8c1d-ffd71890ca50")
 		(effects
@@ -20724,7 +20724,7 @@
 		)
 	)
 	(gr_text "RED 612-636nm"
-		(at 26.9 15.8 0)
+		(at 24.9 15.8 0)
 		(layer "B.SilkS")
 		(uuid "0e1f064c-4408-4642-accc-363192545b66")
 		(effects
