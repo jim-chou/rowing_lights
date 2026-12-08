@@ -33,7 +33,7 @@ JLCPCB's placement file still has KiCad's rotations with only the bottom-side mi
 | M2 | Tripped pack cannot recharge | Fixed | R25 47 kΩ from `/VBAT` to `/BAT_RAW`. `sim/revpol.py` shows it starts a pack of 0 V behind 25 kΩ or more, and reverse protection holds |
 | M3 | Sidelights dead ahead | **Open** | LEDs moved and fab files re-exported. Left: mount the LED edge forward, mark the enclosure, measure the real cylinder |
 | S1 | R21 drain on an empty cell | Fixed | R21 is 1 MΩ (C17514). The drain through it is now 2.9 µA |
-| S2 | Red LEDs above their derating curve when warm | **Open** | No change. Needs a decision: accept, or lower the current and add LEDs |
+| S2 | Red LEDs above their derating curve when warm | Fixed | Two LEDs added (D32, D33), eight at 40 mA: R2 and R4 are both 10 Ω (C17415). 40 mA is within the derating curve up to about 48 °C ambient (was 40 °C), and red output rises about 15%. See "S2 fix" below |
 | S3 | Power-on inrush dip | Fixed | R26 47 kΩ and C23 100 nF on Q3's gate. Simulated `/VBAT` minimum at turn-on is 2.93 V at 3.0 V (was 1.96 V). Measure it on the first board at TP1 |
 | S4 | Standby drain and supervisor in the notes | Fixed | `sim/README.md` now gives about 20 µA typical and names the TPV803S |
 | S5 | U9 hysteresis in the notes | Fixed | `sim/README.md` now gives about 2.94 V and 6 mV |
@@ -49,11 +49,19 @@ JLCPCB's placement file still has KiCad's rotations with only the bottom-side mi
 | N9 | No "+" mark at J2 | Fixed | "+" on the front silkscreen beside J2 pin 2 |
 | N1–N5, N10–N15 | Other nice-to-have items | Open | No change. None blocks an order |
 
+### S2 fix (later on 2026-12-08)
+
+- **Change:** D32 and D33 (S2-2835SRTA-60MA, C2827311) join the red string after D27, on the back at the front edge, 3.6 mm apart (board y 61.4 and 65.0). R2 and R4 are now both 10 Ω (0805W8F100JT5E, C17415), so 0.2 V ÷ 5 Ω = 40 mA. R4's old part (51 Ω, C17738) is gone; the BOM has 90 parts on 33 lines.
+- **Driver (`sim/drivers.py`, rerun):** the red string holds 40.0 mA from 4.2 V down to 2.6 V. The boost output is 15.7 V typical and 18.9 V with high-Vf LEDs, well under the 38 V OVP. The worst case, 2.6 V with high-Vf LEDs (a new case), needs 88.7% duty against the 90% maximum; U9 cuts off at 2.93 V, where the duty is about 86%. Nav battery current rises 7–8%, to 330 mA at 3.7 V, so nav runtime on 1800 mAh falls from 5.5 to about 5.1 h.
+- **Light:** total red flux rises by 8 × 40 / (6 × 46.5) = 1.15. `review/sidelight_cylinder_model.py` with the new positions gives exactly that ratio in every direction and wall: dead ahead 5.7 cd with the 65% wall and 4.9 cd with the 50% wall. Red now meets 2 nm dead ahead with a fully diffusing wall of about 42% or more (was 52%).
+- **Checks:** ERC 0. DRC 0 violations, 0 unconnected. The new footprints have their LCSC, MPN and Sim.Pins fields, their reference texts sit beside the LEDs, and the library's `REF**` text is on B.Fab as on the other red LEDs. Both vendors' files were re-exported; both have 90 parts. `fab/parts.csv`, the cost model and the cost report were updated.
+- **Assembly note (S9):** D32 and D33 are the same part and footprint, so the note now lists eight LEDs.
+
 ### Found in the final check
 
 | # | Finding | Status |
 | --- | --- | --- |
-| F1 | Both quotes predate R25, R26 and C23, and the cost report still described the 85-part board | The cost report now has 88 parts and adds the three parts on top of the JLCPCB quote at catalogue prices, about $0.03 per board, in every table. Re-quote before ordering |
+| F1 | Both quotes predate R25, R26 and C23, and the cost report still described the 85-part board | The cost report now has 90 parts (with the S2 fix's D32 and D33) and adds the five parts on top of the JLCPCB quote at catalogue prices, about $0.08 per combined or nav board, in every table. Re-quote before ordering |
 | F2 | `sim/logic.py` drew 3% more than its stated driver loads, because the soft-start ramp settled at 1.03 | Fixed and rerun. Nav is now 308 mA at 3.7 V, as in `drivers.py`. The cutoff points moved by 1–2 mV |
 | F3 | `sim/README.md` said the 3.1 V turn-on dip falsely trips U9 without R24/C22. With R26/C23 there is no dip and no trip either way | Corrected |
 | F4 | The board renders in the cost report showed the board before the LED and J1 moves, without fiducials or test pads | Re-rendered from the final board |
@@ -69,7 +77,7 @@ JLCPCB's placement file still has KiCad's rotations with only the bottom-side mi
 1. Re-upload the current `fab/` files to both vendors and re-quote (F1, F7). PCBWay's parts price is still "after review".
 2. JLCPCB: check rotations in the placement preview and ask for placement confirmation (M1).
 3. Send the red LED assembly note with the order (S9).
-4. Decide on S2 (red LED current when warm) and F8 (revision number).
+4. Decide on F8 (revision number). S2 is fixed.
 5. JLCPCB asks for a customs product description before the order can go in the cart.
 6. On the first boards: measure the turn-on dip at TP1 (S3) and the light output in the real cylinder (M3).
 
@@ -271,7 +279,7 @@ Before and after, in cd, at 0° / 10° / 30° / 90° from the bow:
 **What this means now**
 
 - **1 nm (0.9 cd) dead ahead: met in every case.** The worst case is 1.2 cd red. COLREG Rule 22(c) asks 1 mile of a sidelight on a vessel under 12 m, so the legal minimum is covered.
-- **2 nm (4.3 cd) dead ahead, red:** now met with a fully diffusing wall of about 52% transmission or more. Not met with a denser wall or with a forward-scattering one.
+- **2 nm (4.3 cd) dead ahead, red:** now met with a fully diffusing wall of about 52% transmission or more (about 42% after the S2 fix). Not met with a denser wall or with a forward-scattering one.
 - **2 nm dead ahead, green:** met with a fully diffusing wall of about 35% or more. With the 42° lobe it is 4.0 cd, just short.
 - **Increase still needed for 2 nm dead ahead:**
 
@@ -322,7 +330,7 @@ Before and after, in cd, at 0° / 10° / 30° / 90° from the bow:
 - **Evidence:** U9 is open-drain and pulls `/PWR_CLR` low whenever `/VBAT` is under its threshold. R21 (100 kΩ to `/VBAT`) then carries 2.9 V ÷ 100 kΩ = 29 µA. That more than doubles the drain at exactly the point the cell is empty, and shortens the time to the M2 failure.
 - **Fix:** change R21 to 1 MΩ (the same part as R5, C17514, JLCPCB Basic). The R21·C19 delay becomes 100 ms, which is harmless. This is a BOM change only.
 
-### S2. Red LEDs run above their derating curve when the enclosure is warm (open)
+### S2. Red LEDs run above their derating curve when the enclosure is warm (fixed: eight LEDs at 40 mA)
 
 - **Evidence:** D7, D9, D11, D25–D27 run at 46.5 mA (0.2 V ÷ (4.7 Ω ∥ 51 Ω)). The S2-2835SRTA-60MA is rated 60 mA and 120 mW at 25 °C. Its derating curve falls from 60 mA at 25 °C to about 12 mA at 80 °C, which allows 46.5 mA only up to about 40 °C ambient. At Vf max (2.4 V) each LED dissipates 112 mW, 93% of its rating.
 - **Why it matters:** the LEDs sit in a sealed enclosure with about 1 W of LED power, in Austin. Inside temperatures above 40 °C are likely in summer.
@@ -379,7 +387,7 @@ Before and after, in cd, at 0° / 10° / 30° / 90° from the bow:
 
 - **Evidence:** the S2-2835SRTA datasheet shows the package's corner mark beside terminal 2 (+), with the large pad as anode. The `LED_PLCC_2835_REV` footprint matches this (pad 2 large, anode). Its silkscreen dot is beside pad 1, the cathode.
 - **Why it matters:** an assembler who lines the package mark up with the silkscreen dot places the LED reversed. PCBWay places from silkscreen and the BOM.
-- **Fix:** send an assembly note with the order: "D7, D9, D11, D25, D26, D27: package corner mark is the anode; silkscreen dot is the cathode." Check one loose LED with a diode tester when the parts arrive.
+- **Fix:** send an assembly note with the order: "D7, D9, D11, D25, D26, D27, D32, D33: package corner mark is the anode; silkscreen dot is the cathode." Check one loose LED with a diode tester when the parts arrive.
 
 ### S10. No fiducials, mounting holes or test points (fixed, except mounting holes)
 
@@ -434,7 +442,7 @@ N6, N7, N8 and N9 are fixed. The others are unchanged.
 | Channel | Sense resistors | Current | String | Rating check |
 | --- | --- | --- | --- | --- |
 | Green (U2) | R1 4.7 Ω ∥ R7 10 Ω = 3.20 Ω | 62.6 mA | 3× LV CRBP.01, about 7.9 V | 30–1200 mA allowed. Fine |
-| Red (U3) | R2 4.7 Ω ∥ R4 51 Ω = 4.30 Ω | 46.5 mA | 6× S2-2835, about 12–14.4 V | 60 mA at 25 °C. See S2 |
+| Red (U3) | R2 4.7 Ω ∥ R4 51 Ω = 4.30 Ω (now 10 Ω ∥ 10 Ω = 5 Ω) | 46.5 mA (now 40 mA) | 6× S2-2835, about 12–14.4 V (now 8×, about 15–19 V) | 60 mA at 25 °C. See S2 |
 | White (U4) | R3 5.1 Ω | 39.2 mA | 6× LM301H, about 16.3 V | 200 mA allowed. Fine |
 
 - **Tolerance:** ±3% (reference ±2%, resistors ±1%).

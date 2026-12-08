@@ -14,7 +14,7 @@ An image whose path ends in .json is drawn as a chart from that file
 
 Dec 8, 2026 · Jim
 
-Prices: JLCPCB parts and assembly fees from its online quote of Dec 8, 2026 for 10 combined boards; PCBWay prices from its online quote of the same day. Battery, shipping and tariff figures were not rechecked. Both quotes were taken before three small parts (R25, R26 and C23) were added to the board later on Dec 8. The JLCPCB quote is still the base of every JLCPCB figure below; the three parts are added on top of it at JLCPCB's catalogue prices ($0.02 per board) with three more machine placements, about $0.03 per board in all. The quote itself has not been rerun.
+Prices: JLCPCB parts and assembly fees from its online quote of Dec 8, 2026 for 10 combined boards; PCBWay prices from its online quote of the same day. Battery, shipping and tariff figures were not rechecked. Both quotes were taken before five parts were added to the board later on Dec 8: R25, R26 and C23, and two more red LEDs (D32, D33) that let the red string run cooler (design review S2). The same change made R2 and R4 10 Ω, which leaves the parts price unchanged. The JLCPCB quote is still the base of every JLCPCB figure below; the added parts go on top of it at JLCPCB's catalogue prices with their machine placements: about $0.08 per combined or nav board and $0.03 per stern board. The quote itself has not been rerun.
 
 **Contents**
 
@@ -22,22 +22,22 @@ Prices: JLCPCB parts and assembly fees from its online quote of Dec 8, 2026 for 
 
 ## Summary
 
-There are two ways to build the light set: **Option A**, one combined board that serves as either the nav or the stern light (two per boat), and **Option B**, split boards (a dedicated nav board and a dedicated stern board, one of each per boat). Option A costs less below about 12 boats, because it needs only one order and one set of setup fees: $87.24 vs $89.04 per boat at 10 boats. From about 12 boats up, Option B costs less: $65.85 vs $72.11 per boat at 20 boats, and $51.71 vs $62.93 at 50.
+There are two ways to build the light set: **Option A**, one combined board that serves as either the nav or the stern light (two per boat), and **Option B**, split boards (a dedicated nav board and a dedicated stern board, one of each per boat). Option A costs less below about 12 boats, because it needs only one order and one set of setup fees: $87.38 vs $89.11 per boat at 10 boats. From about 12 boats up, Option B costs less: $65.92 vs $72.25 per boat at 20 boats, and $51.78 vs $63.07 at 50.
 
 Shipping, tariffs and sales tax add about 55–80% to the factory price. US contract assembly would likely cost $150–400 or more per boat at these quantities. PCBWay's quote charges more than JLCPCB's for bare boards and about the same for assembly; its parts price comes after review.
 
 Tariffs are the largest uncertainty. This report uses 37.5% on the assembled boards, the rate for parts of marine navigation lights (HTS 8531.90.30.00). If the rate were 27.5%, landed costs would fall by about $100–140 at 50 boats.
 
-RowKraft sells a complete nav or stern light for $35, battery included, shipped from within the US. With shipping and sales tax that comes to about $76–78 per boat. It is the cheapest choice below about 14 boats. From about 14 boats up, Option B is cheapest: $10.46 per boat less than RowKraft at 20 boats and $28.99 less at 100. Option A beats RowKraft from about 16 boats, but by under $2.50 per boat until about 18, which is within the uncertainty of these estimates. It is clearly cheaper from about 20 boats, by $4.21 per boat.
+RowKraft sells a complete nav or stern light for $35, battery included, shipped from within the US. With shipping and sales tax that comes to about $76–78 per boat. It is the cheapest choice below about 14 boats. From about 14 boats up, Option B is cheapest: $10.39 per boat less than RowKraft at 20 boats and $28.92 less at 100. Option A beats RowKraft from about 16 boats, but by under $2.50 per boat until about 18, which is within the uncertainty of these estimates. It is clearly cheaper from about 20 boats, by $4.07 per boat.
 
-The lights are not equally bright. As built, this board's sidelights are about 3 times brighter in red and 2.5–4 times in green than RowKraft's estimated output, and hold that brightness for the whole charge; RowKraft's reach about 1 nm and dim as the battery runs down. Whether this board reaches 2 nm dead ahead depends on the enclosure wall (Appendix B). The cost of that brightness is runtime: 5.5 hours in nav mode on this board's 1800 mAh cell, against RowKraft's 8 hours on 1200 mAh. Set to 1 nm, this board runs about 21 hours on its cell, or about 14 on RowKraft's. The stern light gives about 9 cd per face for 9.2 hours, about twice RowKraft's brightness on a full charge. RowKraft's 8 hours at 1 nm probably also depends on a green outside the COLREG colour limit. Appendix D has the details; the RowKraft figures are estimates, not measurements.
+The lights are not equally bright. As built, this board's sidelights are about 3 times brighter in red and 2.5–4 times in green than RowKraft's estimated output, and hold that brightness for the whole charge; RowKraft's reach about 1 nm and dim as the battery runs down. Whether this board reaches 2 nm dead ahead depends on the enclosure wall (Appendix B). The cost of that brightness is runtime: 5.1 hours in nav mode on this board's 1800 mAh cell, against RowKraft's 8 hours on 1200 mAh. Set to 1 nm, this board runs about 21 hours on its cell, or about 14 on RowKraft's. The stern light gives about 9 cd per face for 9.2 hours, about twice RowKraft's brightness on a full charge. RowKraft's 8 hours at 1 nm probably also depends on a green outside the COLREG colour limit. Appendix D has the details; the RowKraft figures are estimates, not measurements.
 
 ## Design options
 
 - **Option A, combined board:** one board design does both jobs. The SW2 button switches it between nav and stern mode, and each boat uses two of them. This is the board as designed today.
 - **Option B, split boards:** a dedicated nav board and a dedicated stern board, one of each per boat. Each is the combined board with the unused circuits taken out.
 
-The combined board has 88 parts, the nav board 66 and the stern board 54. Appendix A lists exactly what each board leaves out.
+The combined board has 90 parts, the nav board 68 and the stern board 54. Appendix A lists exactly what each board leaves out.
 
 ## Cost per board without setup fees
 
@@ -45,13 +45,13 @@ Not counting setup fees, a combined board costs about $13.50. In Option B, a nav
 
 | Boards per order | A: Combined board | B: Nav board | B: Stern board |
 | --- | --- | --- | --- |
-| 5 | $14.12 | $10.35 | $7.81 |
-| 10 | $13.52 | $9.75 | $7.21 |
-| 20 | $13.32 | $9.55 | $7.01 |
-| 50 | $13.12 | $9.35 | $6.81 |
-| 100 | $13.02 | $9.25 | $6.71 |
+| 5 | $14.17 | $10.40 | $7.81 |
+| 10 | $13.57 | $9.80 | $7.21 |
+| 20 | $13.37 | $9.60 | $7.01 |
+| 50 | $13.17 | $9.40 | $6.81 |
+| 100 | $13.07 | $9.30 | $6.71 |
 
-These figures cover the bare PCB, parts at the prices in JLCPCB's quote (including the spares it buys) plus R25, R26 and C23 at catalogue prices, and JLCPCB's per-board assembly charges (machine placement, hand-soldering the battery connector, packaging and the USB-C handling fee). They leave out setup, stencil and fixture fees, Extended-part fees, the battery, shipping, tariffs and tax.
+These figures cover the bare PCB, parts at the prices in JLCPCB's quote (including the spares it buys) plus the parts added after it (R25, R26, C23, D32, D33) at catalogue prices, and JLCPCB's per-board assembly charges (machine placement, hand-soldering the battery connector, packaging and the USB-C handling fee). They leave out setup, stencil and fixture fees, Extended-part fees, the battery, shipping, tariffs and tax.
 
 The biggest single costs are the three OSLON green LEDs ($3.51, nav only), the six LM301H white LEDs ($1.93, stern only), the SW1 on/off circuit (about $1.07, both) and the two USB-C sockets ($0.72, both).
 
@@ -86,53 +86,53 @@ JLCPCB makes bare boards in batches of 5, 10, 15 and so on, but can assemble few
 
 | Under $35 per board | A: Combined board | B: Nav board | B: Stern board |
 | --- | --- | --- | --- |
-| Factory price, with battery | 9 boards at $34.04 each, $306.39 total (batch of 10) | 7 boards at $32.64 each, $228.45 total (batch of 10) | 6 boards at $33.16 each, $198.96 total (batch of 10) |
+| Factory price, with battery | 9 boards at $34.09 each, $306.83 total (batch of 10) | 7 boards at $32.68 each, $228.79 total (batch of 10) | 6 boards at $33.16 each, $198.96 total (batch of 10) |
 | Delivered, with shipping, tariffs and tax | about 48 boards (24 boats) | 21 boards | 15 boards |
 
 Once shipping, tariffs and tax are added, the stern board gets under $35 at 15 boards and the nav board at 21, with both ordered together in equal numbers. The combined board needs about 48 boards (24 boats). For comparison, a RowKraft light comes to about $38–39 delivered once its shipping and sales tax are added.
 
 ## Landed cost per order
 
-For 10 boats, Option A costs $872 delivered and Option B $890. At 50 boats it is $3,146 against $2,585. Each boat gets one nav and one stern light, each with a battery. Either option ships from JLCPCB in one combined DHL shipment.
+For 10 boats, Option A costs $874 delivered and Option B $891. At 50 boats it is $3,154 against $2,589. Each boat gets one nav and one stern light, each with a battery. Either option ships from JLCPCB in one combined DHL shipment.
 
 **Option A (combined board): cost breakdown per order**
 
 | Boats | Boards | Factory price | Shipping | Brokerage | Tariffs | Sales tax | **Total** |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 5 | 10 | $324 | $59 | $40 | $129 | $33 | **$586** |
-| 10 | 20 | $511 | $73 | $40 | $197 | $51 | **$872** |
-| 15 | 30 | $696 | $87 | $40 | $265 | $69 | **$1,157** |
-| 20 | 40 | $880 | $101 | $40 | $333 | $87 | **$1,442** |
-| 25 | 50 | $1,065 | $115 | $40 | $401 | $105 | **$1,727** |
-| 30 | 60 | $1,250 | $129 | $40 | $469 | $123 | **$2,011** |
-| 50 | 100 | $1,987 | $185 | $40 | $740 | $195 | **$3,146** |
-| 100 | 200 | $3,819 | $325 | $40 | $1,413 | $374 | **$5,971** |
+| 5 | 10 | $325 | $59 | $40 | $129 | $33 | **$586** |
+| 10 | 20 | $512 | $73 | $40 | $198 | $51 | **$874** |
+| 15 | 30 | $697 | $87 | $40 | $266 | $69 | **$1,159** |
+| 20 | 40 | $882 | $101 | $40 | $334 | $87 | **$1,445** |
+| 25 | 50 | $1,068 | $115 | $40 | $402 | $106 | **$1,731** |
+| 30 | 60 | $1,253 | $129 | $40 | $470 | $124 | **$2,015** |
+| 50 | 100 | $1,991 | $185 | $40 | $742 | $195 | **$3,154** |
+| 100 | 200 | $3,829 | $325 | $40 | $1,417 | $374 | **$5,985** |
 
 **Option B (split boards): cost breakdown per order**
 
 | Boats | Boards | Factory price | Shipping | Brokerage | Tariffs | Sales tax | **Total** |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 5 | 10 | $383 | $59 | $40 | $160 | $38 | **$680** |
-| 10 | 20 | $517 | $73 | $40 | $208 | $52 | **$890** |
-| 15 | 30 | $653 | $87 | $40 | $258 | $66 | **$1,104** |
-| 20 | 40 | $789 | $101 | $40 | $308 | $80 | **$1,317** |
-| 25 | 50 | $923 | $115 | $40 | $357 | $94 | **$1,528** |
-| 30 | 60 | $1,058 | $129 | $40 | $406 | $107 | **$1,740** |
-| 50 | 100 | $1,596 | $185 | $40 | $602 | $163 | **$2,585** |
-| 100 | 200 | $2,934 | $325 | $40 | $1,090 | $301 | **$4,690** |
+| 10 | 20 | $518 | $73 | $40 | $209 | $52 | **$891** |
+| 15 | 30 | $654 | $87 | $40 | $258 | $66 | **$1,105** |
+| 20 | 40 | $790 | $101 | $40 | $308 | $80 | **$1,318** |
+| 25 | 50 | $924 | $115 | $40 | $357 | $94 | **$1,530** |
+| 30 | 60 | $1,059 | $129 | $40 | $406 | $108 | **$1,742** |
+| 50 | 100 | $1,598 | $185 | $40 | $603 | $163 | **$2,589** |
+| 100 | 200 | $2,939 | $325 | $40 | $1,092 | $301 | **$4,697** |
 
 **Both options, delivered**
 
 | Boats | A: per board | A: order total | B: nav board | B: stern board | B: order total | Lower-cost option |
 | --- | --- | --- | --- | --- | --- | --- |
-| 5 | $58.56 | $586 | $70.19 | $65.80 | $680 | A, by $94 |
-| 10 | $43.62 | $872 | $46.66 | $42.37 | $890 | A, by $18 |
-| 15 | $38.58 | $1,157 | $38.90 | $34.68 | $1,104 | B, by $53 |
-| 20 | $36.05 | $1,442 | $35.02 | $30.83 | $1,317 | B, by $125 |
-| 25 | $34.54 | $1,727 | $32.65 | $28.49 | $1,528 | B, by $199 |
-| 30 | $33.52 | $2,011 | $31.06 | $26.93 | $1,740 | B, by $271 |
-| 50 | $31.46 | $3,146 | $27.90 | $23.81 | $2,585 | B, by $561 |
-| 100 | $29.85 | $5,971 | $25.47 | $21.43 | $4,690 | B, by $1,281 |
+| 5 | $58.63 | $586 | $70.27 | $65.79 | $680 | A, by $94 |
+| 10 | $43.69 | $874 | $46.74 | $42.37 | $891 | A, by $17 |
+| 15 | $38.65 | $1,159 | $38.98 | $34.67 | $1,105 | B, by $54 |
+| 20 | $36.12 | $1,445 | $35.09 | $30.83 | $1,318 | B, by $127 |
+| 25 | $34.61 | $1,731 | $32.72 | $28.49 | $1,530 | B, by $201 |
+| 30 | $33.59 | $2,015 | $31.14 | $26.93 | $1,742 | B, by $273 |
+| 50 | $31.54 | $3,154 | $27.97 | $23.81 | $2,589 | B, by $565 |
+| 100 | $29.93 | $5,985 | $25.54 | $21.42 | $4,697 | B, by $1,288 |
 
 Option A orders two combined boards per boat in one order. Option B orders one nav and one stern board per boat, as two orders that ship together.
 
@@ -143,8 +143,8 @@ Option A orders two combined boards per boat in one order. Option B orders one n
 RowKraft's line is almost flat at $76–78 per boat, because it has no setup fees to spread. Both JLCPCB options start far above it and fall as setup and shipping costs are shared across more boats.
 
 - **Below about 12 boats,** Option A is cheaper than Option B, because Option B pays setup and stencil fees for two board designs. RowKraft beats both here.
-- **From about 14 boats,** Option B is the cheapest of the three, and the gap widens to $28.99 per boat under RowKraft and $12.81 under Option A at 100 boats.
-- **From about 16 boats,** Option A also beats RowKraft, but only by $0.43 per boat at 16 and $2.44 at 18. That is within the uncertainty of these estimates: a 10-point tariff change alone moves Option A by about $3.30 per boat at these sizes. Option A clearly beats RowKraft from about 20 boats, by $4.21 per boat at 20, $13.06 at 50 and $16.17 at 100.
+- **From about 14 boats,** Option B is the cheapest of the three, and the gap widens to $28.92 per boat under RowKraft and $12.88 under Option A at 100 boats.
+- **From about 16 boats,** Option A also beats RowKraft, but only by $0.29 per boat at 16 and $2.29 at 18. That is within the uncertainty of these estimates: a 10-point tariff change alone moves Option A by about $3.30 per boat at these sizes. Option A clearly beats RowKraft from about 20 boats, by $4.07 per boat at 20, $12.92 at 50 and $16.03 at 100.
 
 Option A keeps one design to stock, test and repair; Option B means two designs, but each board is simpler and has no mode to set.
 
@@ -154,20 +154,20 @@ RowKraft sells a complete nav light or stern light for $35 each, battery include
 
 | Boats | A: Combined | B: Split | RowKraft |
 | --- | --- | --- | --- |
-| 5 | $117.12 | $135.99 | **$77.94** |
-| 10 | $87.24 | $89.04 | **$76.86** |
-| 15 | $77.15 | **$73.58** | $76.50 |
-| 20 | $72.11 | **$65.85** | $76.32 |
-| 25 | $69.08 | **$61.14** | $76.21 |
-| 30 | $67.03 | **$57.99** | $76.14 |
-| 50 | $62.93 | **$51.71** | $75.99 |
-| 100 | $59.71 | **$46.90** | $75.88 |
+| 5 | $117.26 | $136.06 | **$77.94** |
+| 10 | $87.38 | $89.11 | **$76.86** |
+| 15 | $77.29 | **$73.65** | $76.50 |
+| 20 | $72.25 | **$65.92** | $76.32 |
+| 25 | $69.22 | **$61.21** | $76.21 |
+| 30 | $67.17 | **$58.07** | $76.14 |
+| 50 | $63.07 | **$51.78** | $75.99 |
+| 100 | $59.85 | **$46.97** | $75.88 |
 
 All figures are delivered cost per boat, with batteries, shipping and sales tax, plus tariffs for the JLCPCB options. RowKraft's figures assume $10 for domestic shipping per order and 8.25% Austin sales tax on the lights and the shipping. The lowest in each row is in bold.
 
-- **Below about 14 boats,** RowKraft is cheapest: at 10 boats it is $10.38 per boat less than Option A and $12.18 less than Option B.
-- **From about 14 boats up,** Option B is cheaper, saving $2.92 per boat at 15, $10.46 at 20, $24.28 at 50 and $28.99 at 100.
-- **From about 16 boats up,** Option A also beats RowKraft, by $4.21 per boat at 20 and $16.17 at 100.
+- **Below about 14 boats,** RowKraft is cheapest: at 10 boats it is $10.53 per boat less than Option A and $12.25 less than Option B.
+- **From about 14 boats up,** Option B is cheaper, saving $2.85 per boat at 15, $10.39 at 20, $24.21 at 50 and $28.92 at 100.
+- **From about 16 boats up,** Option A also beats RowKraft, by $4.07 per boat at 20 and $16.03 at 100.
 
 The two are not equally bright: Appendix D compares the RowKraft beacon with this board.
 
@@ -179,11 +179,11 @@ US prototype assemblers are unlikely to beat JLCPCB's delivered price at these q
 | --- | --- | --- | --- |
 | Setup, stencil and fixture per order | ~$85 (one design) | ~$85 per design, two designs | $600–1,750 per job |
 | Extended-part fees | $50 | $68 | Usually included in setup |
-| Assembly per board | ~$1.02 | ~$0.85 | $50–250 |
+| Assembly per board | ~$1.03 | ~$0.86 | $50–250 |
 | Bare board | ~$0.80 | ~$1 | Often $18–40 for small 2-layer batches |
 | Tariffs | 37.5% on the boards | 37.5% on the boards | Built into imported part prices |
 | **Per boat, with batteries** | **~$87** | **~$89** | **likely $150–400+** |
-| **Total for 10 boats** | **~$872** | **~$890** | **likely $1,500–4,000+** |
+| **Total for 10 boats** | **~$874** | **~$891** | **likely $1,500–4,000+** |
 
 Buying in the US doesn't avoid tariffs: the LEDs, charger, LED drivers, USB-C sockets and battery are all made in Asia. [MacroFab](https://www.macrofab.com/platform) in Houston is the one US option worth quoting. It takes small runs with no minimums and has shared setup across customers' orders. Being in Texas, its shipping to Austin is cheap ground freight.
 
@@ -208,7 +208,7 @@ All figures are estimates for ordering from JLCPCB to Austin, Texas. JLCPCB's pa
 
 | Item | Assumption |
 | --- | --- |
-| Parts | Prices from JLCPCB's online quote of 2026-12-08 for 10 combined boards, $114.79 including the spares JLCPCB buys: $11.48 per combined board. The split boards use the same quote lines: $7.86 per nav board, $5.36 per stern board. R25 and R26 (47 kΩ, $0.004 each) and C23 (100 nF, $0.014) were added after the quote and are priced from JLCPCB's catalogue, $0.02 per board on every board: $11.50, $7.88 and $5.38. Volume price breaks would lower larger orders |
+| Parts | Prices from JLCPCB's online quote of 2026-12-08 for 10 combined boards, $114.79 including the spares JLCPCB buys: $11.48 per combined board. The split boards use the same quote lines: $7.86 per nav board, $5.36 per stern board. R25 and R26 (47 kΩ, $0.004 each) and C23 (100 nF, $0.014) were added after the quote on every board, and D32 and D33 (red LEDs, $0.02 each) on the combined and nav boards; they are priced from JLCPCB's catalogue: $11.54, $7.92 and $5.38. Volume price breaks would lower larger orders |
 | Assembly | Per order and board design: $51.50 setup, $16.54 stencils, $16.54 assembly fixture, and $3.10 for each Extended part on each board side it is placed on. Per board: about $0.0021 per machine-placed joint, plus about $0.51 for hand-soldering the battery connector, manual assembly, packaging and the USB-C handling fee. From JLCPCB's online quote of 2026-12-08 |
 | Bare boards | $8 for 5, $10 for 10, $16 for 20, $30 for 50, $50 for 100; other sizes rounded up to a batch of 5 and estimated between those; 200 boards estimated at $0.40 each |
 | Battery | YDL 113442 1800 mAh LiPo with JST-PH plug, $5.50 each, from YDL's Dongguan warehouse in China; shipping $15 + $0.40 per battery |
@@ -243,15 +243,15 @@ All figures are estimates for ordering from JLCPCB to Austin, Texas. JLCPCB's pa
 
 | Board | Per boat | Parts | Extended-part fees charged (part × side) | Joints (SMD + through-hole) |
 | --- | --- | --- | --- | --- |
-| A: Combined | 2 | 88 | 16 | 242 + 10 |
-| B: Nav (red, green) | 1 | 66 | 11 | 171 + 10 |
+| A: Combined | 2 | 90 | 16 | 246 + 10 |
+| B: Nav (red, green) | 1 | 68 | 11 | 175 + 10 |
 | B: Stern (white) | 1 | 54 | 11 | 152 + 10 |
 
 All three boards need parts on both sides. Option B's boards differ from the combined board as follows:
 
 - **Not on either split board:** the mode switch (SW2, U5, U6, R8, R9, C12, C13, C16, C17). Each LED driver's enable pin connects straight to the switched supply, so the light comes on with the power button.
 - **Not on the nav board:** the white channel (U4, L3, D17, C9–C11, R3) and the six LM301H white LEDs (D18–D23).
-- **Not on the stern board:** the green and red channels (U2, U3 and their parts), the three OSLON green LEDs (D1, D3, D5) and the six red 2835 LEDs (D7, D9, D11, D25–D27).
+- **Not on the stern board:** the green and red channels (U2, U3 and their parts), the three OSLON green LEDs (D1, D3, D5) and the eight red 2835 LEDs (D7, D9, D11, D25–D27, D32, D33).
 - **On every board in both options:** the TP4056 charger with its D13 (charging) and D14 (charged) LEDs, two USB-C sockets with their input diodes and surge protector, the battery connector, reverse-battery protection with its jump-start resistor (R25), the 2.93 V battery cutoff (U9) and the SW1 on/off circuit with its soft-start parts R26 and C23 (about $1.07 per board).
 
 ## Appendix B: Runtime and visibility
@@ -278,27 +278,27 @@ The current design is built for 2 nm sidelights, so it covers every boat length.
 
 | | Red, port | Green, starboard | White, stern (each face) |
 | --- | --- | --- | --- |
-| LEDs | 6× S2-2835 at 46.5 mA | 3× LV CRBP.01 at 62.6 mA | 3× LM301H at 39.2 mA |
-| Dead ahead (astern for white), 65% fully diffusing wall | 5.0 cd | 6.6 cd | 10.9 cd, both faces (typical grade) |
-| Dead ahead, 50% fully diffusing wall | 4.2 cd | 5.6 cd | 10.0 cd |
-| Dead ahead, 75% wall that scatters mostly forward | 2.7 cd | 4.0 cd | 9.5 cd |
-| Abeam, range of walls | 4.4–9.4 cd | 6.7–14.6 cd | 12–14 cd |
+| LEDs | 8× S2-2835 at 40 mA | 3× LV CRBP.01 at 62.6 mA | 3× LM301H at 39.2 mA |
+| Dead ahead (astern for white), 65% fully diffusing wall | 5.7 cd | 6.6 cd | 10.9 cd, both faces (typical grade) |
+| Dead ahead, 50% fully diffusing wall | 4.9 cd | 5.6 cd | 10.0 cd |
+| Dead ahead, 75% wall that scatters mostly forward | 3.1 cd | 4.0 cd | 9.5 cd |
+| Abeam, range of walls | 5.0–10.8 cd | 6.7–14.6 cd | 12–14 cd |
 
-The sidelights meet 1 nm dead ahead with any wall modelled. 2 nm dead ahead needs a fully diffusing wall that passes about 52% or more (red) or 35% or more (green). The real tube has not been measured; 1 lux at 1 m from a lux meter is 1 cd. The sternlight meets 2 nm dead astern with every wall modelled.
+The sidelights meet 1 nm dead ahead with any wall modelled. 2 nm dead ahead needs a fully diffusing wall that passes about 42% or more (red) or 35% or more (green). The real tube has not been measured; 1 lux at 1 m from a lux meter is 1 cd. The sternlight meets 2 nm dead astern with every wall modelled.
 
 | Mode | LED power | Battery draw | Runtime on 1800 mAh |
 | --- | --- | --- | --- |
-| Nav (red and green) | 1.03 W | about 311 mA | **5.5 h** (4.6–6.1) |
+| Nav (red and green) | 1.10 W | about 333 mA | **5.1 h** (4.3–5.7) |
 | Stern (white) | 0.63 W | about 186 mA | **9.2 h** (8.7–9.7) |
 
 With a larger cell:
 
 | Cell | Nav | Stern |
 | --- | --- | --- |
-| 1800 mAh (current) | 5.5 h | 9.2 h |
-| 2500 mAh | 7.6 h | 12.7 h |
-| 3000 mAh | 9.2 h | 15.3 h |
-| 3600 mAh | 11.0 h | 18.3 h |
+| 1800 mAh (current) | 5.1 h | 9.2 h |
+| 2500 mAh | 7.0 h | 12.7 h |
+| 3000 mAh | 8.5 h | 15.3 h |
+| 3600 mAh | 10.2 h | 18.3 h |
 
 ### Sidelights reduced to 1 nm
 
@@ -306,10 +306,10 @@ For boats under 12 m, the sidelights only need 1 nm. Lowering the LED currents t
 
 | | Red, port | Green, starboard |
 | --- | --- | --- |
-| Sense resistor | 20 Ω, replacing R2 and R4 | 15 Ω, replacing R1 and R7 |
-| LED current | 10 mA (was 46.5) | 13.3 mA (was 62.6) |
-| At the arc edge, after enclosure loss | 0.97 cd (dimmest grade) | 1.0 cd (dimmest grade) |
-| LED power | 0.11 W (was 0.55) | 0.10 W (was 0.48) |
+| Sense resistor | 27 Ω, replacing R2 and R4 | 15 Ω, replacing R1 and R7 |
+| LED current | 7.4 mA (was 40) | 13.3 mA (was 62.6) |
+| At the arc edge, after enclosure loss | 0.96 cd (dimmest grade) | 1.0 cd (dimmest grade) |
+| LED power | 0.11 W (was 0.62) | 0.10 W (was 0.48) |
 
 These 1 nm figures still use the earlier basis (30% enclosure loss, 56° off axis) and need rechecking in the real tube. Green at 13.3 mA is also below the LED's 30 mA minimum; use PWM dimming instead (see the design review, S8).
 
@@ -339,11 +339,11 @@ KiCad 3D renders of the combined board (Option A) as of Dec 8, 2026, white mask 
 
 ![Port face](../kicad_project/boatlight_port.png) ![Starboard face](../kicad_project/boatlight_starboard.png)
 
-**Left, port face:** six red LEDs and three white. **Right, starboard face:** three green LEDs and three white.
+**Left, port face:** eight red LEDs and three white. **Right, starboard face:** three green LEDs and three white.
 
 **Not shown in the renders.** These parts have no 3D model in the design, so only their pads appear. All of them are placed and assembled as normal.
 
-- **All 15 LEDs:** the green OSLON LEDs (D1, D3, D5), the red 2835 LEDs (D7, D9, D11, D25–D27) and the white LM301H LEDs (D18–D23). The red LEDs' footprint points to a KiCad model that isn't installed.
+- **All 17 LEDs:** the green OSLON LEDs (D1, D3, D5), the red 2835 LEDs (D7, D9, D11, D25–D27, D32, D33) and the white LM301H LEDs (D18–D23). The red LEDs' footprint points to a KiCad model that isn't installed.
 - **The charger chip, U1 (TP4056).**
 - **The battery,** which plugs into J2 and sits in the keep-out area marked on the starboard face.
 
@@ -353,15 +353,15 @@ The RowKraft KraftLight Beacon uses the same cylindrical white enclosure. Both l
 
 | Light | RowKraft over 8 h | This board, 1 nm setting | This board as built (2 nm) |
 | --- | --- | --- | --- |
-| Red, port | 1.7 → 1.3 cd, then 0.9 at the end | 0.97 cd, constant | 4.5 cd, constant |
+| Red, port | 1.7 → 1.3 cd, then 0.9 at the end | 0.96 cd, constant | 5.2 cd, constant |
 | Green, starboard | 1.9 → 1.1 cd, then 0.55 at the end | 1.0 cd, constant | 4.7 cd, constant |
 | White, stern (per face) | 4.9 → 2.9 cd, then 1.4 at the end | — | about 9 cd, constant |
-| Nav runtime on 1200 mAh | about 8 h | about 14 h | about 3.7 h |
-| Nav runtime on 1800 mAh | about 12 h | about 21 h | 5.5 h |
+| Nav runtime on 1200 mAh | about 8 h | about 14 h | about 3.4 h |
+| Nav runtime on 1800 mAh | about 12 h | about 21 h | 5.1 h |
 
 1 nm needs 0.9 cd at the arc edge and 2 nm needs 4.3 cd.
 
-- **As built, this board is about 3 times brighter in red and 2.5–4 times in green.** It holds 2 nm all run, and RowKraft never reaches 2 nm. That brightness costs runtime: 3.7 hours on RowKraft's 1200 mAh cell, against about 8.
+- **As built, this board is about 3 times brighter in red and 2.5–4 times in green.** It holds 2 nm all run, and RowKraft never reaches 2 nm. That brightness costs runtime: 3.4 hours on RowKraft's 1200 mAh cell, against about 8.
 - **At the 1 nm setting, RowKraft is about 1.5–1.8 times brighter on a full charge.** The gap narrows to about 1.1–1.3 times by 7 hours. In the last few percent of charge, RowKraft's green falls below 1 nm while this board's stays put. This board also runs about 75% longer on the same cell.
 - **Stern light:** this board gives about twice RowKraft's start-of-charge brightness and three times its brightness late in the run. It holds 2 nm for its full 9.2 hours. RowKraft's meets 2 nm for only about the first hour, then holds 1 nm for the rest.
 - **RowKraft's green is probably not a legal colour.** Reaching 8 hours at 1 nm needs a 525 nm green, which is outside the COLREG green limit of about 510 nm. With a compliant 505 nm green, RowKraft's green stays at 1 nm for only about 3.4 hours with typical LEDs.

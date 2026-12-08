@@ -2,7 +2,7 @@
 
 Power path: battery (Rint) -> Q1 AO3401A (reverse-polarity PFET, gate pulled low by Q2) -> VBAT
             -> Q3 AO3401A (power switch) -> VLED.
-Nav mode   : U2 (green, 3x LV CRBP, R1 4.7 || R7 10)  +  U3 (red, 6x S2-2835, R2 4.7 || R4 51), both on VLED.
+Nav mode   : U2 (green, 3x LV CRBP, R1 4.7 || R7 10)  +  U3 (red, 8x S2-2835, R2 10 || R4 10), both on VLED.
 Stern mode : U4 (white, 6x LM301H, R3 5.1).
 TPS61165 behavioural model (SLVS790): 1.2 MHz peak-current-mode, Gea 320 uS into 220 nF COMP,
 VREF 200 mV with 32-step soft start, Dmax 90 %, switch 0.3 ohm, current limit 1.2 A (0.7 A at start),
@@ -57,15 +57,15 @@ Bgate_{t} gate_{t} 0 V = V(q_{t}) * (V(saw) < {{DMAX}} ? 1 : 0) * V(uv)
 """
 
 
-RS = {"g": 1 / (1 / 4.7 + 1 / 10), "r": 1 / (1 / 4.7 + 1 / 51), "w": 5.1}
-NLED = {"g": 3, "r": 6, "w": 6}
+RS = {"g": 1 / (1 / 4.7 + 1 / 10), "r": 1 / (1 / 10 + 1 / 10), "w": 5.1}
+NLED = {"g": 3, "r": 8, "w": 6}
 
 
 def netlist(mode, vbat, vf_r=2.0, vf_g=2.85, vf_w=2.75, cout="0.6u", tstop=9e-3, rbat=0.12):
     chans = ["g", "r"] if mode == "nav" else ["w"]
     body = ""
     if "g" in chans: body += channel("g", 3, "LEDG", f"{RS['g']:.4f}", cout)
-    if "r" in chans: body += channel("r", 6, "LEDR", f"{RS['r']:.4f}", cout)
+    if "r" in chans: body += channel("r", NLED["r"], "LEDR", f"{RS['r']:.4f}", cout)
     if "w" in chans: body += channel("w", 6, "LEDW", f"{RS['w']:.4f}", cout)
     return f"""boatlight {mode}
 .param RDCR=0.38 RI=0.4 SLOPE=0.12 DMAX=0.90 TSTART_LIM=5m

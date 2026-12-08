@@ -16,7 +16,7 @@ ngspice transients of the boatlight, run through KiCad 10's bundled `ngspice.dll
 
 ## Results (2026-12-08, board as built)
 
-- **Drivers:** red 46.5 mA, green 62.5 mA and white 39.2 mA (R3 5.1 Ω), held from 4.2 V down to UVLO. Efficiency is 90–95%. Battery current is 241–472 mA in nav mode and 152–280 mA in stern mode. Full numbers are in `results_drivers.json`, regenerated with R3 5.1 Ω on 2026-12-08.
+- **Drivers:** red 40 mA (eight LEDs, R2 and R4 10 Ω each), green 62.5 mA and white 39.2 mA (R3 5.1 Ω), held from 4.2 V down to UVLO. Efficiency is 88–95%. Battery current is 258–509 mA in nav mode and 152–280 mA in stern mode. The red boost needs 88.7% duty in the worst case (2.6 V, high-Vf LEDs; limit 90%). Full numbers are in `results_drivers.json`, regenerated with the eight-LED red string on 2026-12-08.
 - **Mode memory:** U5, U6, R8, R9, C14 and C15 are on VBAT, so the mode is kept while the light is off. Across the 2.7, 3.0, 3.7 and 4.2 V cases, with up to 3 ms of contact bounce, stern and nav each survive a power-off/on cycle.
   - Connecting a battery always starts in nav, because the R9/C17 power-on reset clears U5.
   - At re-power, VBAT sags by about 0.09 V at most (to 2.61 V in the 2.7 V case, 3.65 V at 3.7 V) with no fast spike. /CLR stays high and the EN lines never flip.
@@ -30,6 +30,8 @@ ngspice transients of the boatlight, run through KiCad 10's bundled `ngspice.dll
 ## Board changes (2026-12-08)
 
 R21 is now 1 MΩ, R26 47 kΩ and C23 100 nF slow Q3's gate, and R25 47 kΩ sits across Q1. `logic.py` models these by default. `revpol.py` runs the board without R25 and then with R25 at 22k, 47k, 100k and 220k; its 47k block is the board as built, with nav loads of 308 mA at 3.7 V and 392 mA at 3.0 V from `drivers.py`. The figures in this file were rerun with them on 2026-12-08, with 1.12 W nav and 0.68 W stern driver loads (308 mA and 186 mA at 3.7 V, as in `results_drivers.json`). The "was" and "before" figures are from the earlier runs.
+
+The S2 fix (eight red LEDs at 40 mA) raised the nav load to 1.20 W, 330 mA at 3.7 V and 422 mA at 3.0 V. `logic.py` and `revpol.py` still use the 1.12 W / 308 mA nav load and were not rerun. The difference is about 22 mA through about 0.22 Ω of cell and switch resistance, so the nav cutoff moves up by about 5 mV open-circuit; the stern figures are unchanged.
 
 - **Turn-on (R26/C23, τ = 4.7 ms):** the VBAT minimum at turn-on is 3.65 V at 3.7 V (was 2.22 V), 2.93 V at 3.0 V (was 1.96 V) and 4.15 V at 4.2 V (was 2.41 V). The peak battery current at 3.7 V falls from 6.4 A to 0.31 A. VLED reaches 90% in 1.5–2.5 ms.
 - **Turn-off:** the battery current is under 10 mA after 3.5–7 ms. The U9 cutoff still trips at 2.93 V at VBAT and the light stays off.

@@ -17,9 +17,11 @@ import numpy as np
 HALF_W, HALF_L = 27.5, 54.5
 XC = 28.3  # board centre in board x (outline 0.8..55.8)
 # LED positions (board x, board y). *_V1 = before the 2026-12-08 move; RED/GREEN = after it.
+# RED_6 = the six red LEDs at 46.5 mA; RED = eight at 40 mA, D32 and D33 added for design review S2.
 RED_V1 = [(15.0, 34.7), (28.0, 44.4), (15.0, 54.2), (15.0, 38.3), (28.0, 48.0), (15.0, 57.8)]
 GREEN_V1 = [(15.0, 36.5), (28.0, 46.2), (15.0, 56.0)]
-RED = [(8.0, 34.7), (8.0, 44.4), (8.0, 54.2), (8.0, 38.3), (8.0, 48.0), (8.0, 57.8)]
+RED_6 = [(8.0, 34.7), (8.0, 44.4), (8.0, 54.2), (8.0, 38.3), (8.0, 48.0), (8.0, 57.8)]
+RED = RED_6 + [(8.0, 61.4), (8.0, 65.0)]
 GREEN = [(12.5, 36.5), (12.5, 46.2), (12.5, 56.0)]
 WHITE = [(27.0, 36.5), (36.0, 46.2), (28.0, 56.0)]   # per face, back to back on both faces
 FLUX_WHITE_FACE = 72.0   # lm per face at 39.2 mA, typical grade (cost report basis)
@@ -185,7 +187,8 @@ def view_dirs(side, bow, angles, elev=0.0):
 
 
 # Flux (lm) at the design currents, dimmest brightness grade
-FLUX_RED_REPORT = np.pi * 4.5 / 0.7 / np.cos(np.radians(56))      # 36 lm: cost report basis
+FLUX_RED_6 = np.pi * 4.5 / 0.7 / np.cos(np.radians(56))           # 36 lm: six LEDs at 46.5 mA, cost report basis
+FLUX_RED_REPORT = FLUX_RED_6 * (8 * 40.0) / (6 * 46.5)             # 41 lm: eight LEDs at 40 mA, flux taken as linear in current
 FLUX_GREEN_REPORT = np.pi * 4.7 / 0.7 / np.cos(np.radians(56))    # 38 lm: cost report basis (linear in current)
 FLUX_GREEN_DS = 3 * 71 * 0.265                                    # 56 lm: OSRAM flux-vs-current curve at 62.6 mA
 ANG = [0, 5, 10, 30, 90, -5, -10]
@@ -208,7 +211,7 @@ if __name__ == "__main__":
     if mode == 'validate':
         # same cases as cyl.py at 100% diffusion, report flux for both colours
         for name, T, Rw in (('T75 R20', .75, .20), ('T55 R40', .55, .40), ('T35 R55', .35, .55)):
-            for col, F in (('red', FLUX_RED_REPORT), ('green', FLUX_GREEN_REPORT)):
+            for col, F in (('red', FLUX_RED_6), ('green', FLUX_GREEN_REPORT)):
                 near, far, esc = run(col, T, Rw, 1.0, 0, n_per=60000, v1=True)
                 print(f"{name} {col:5s} loss {1-esc:4.0%} near " + ' '.join(f"{v*F:5.2f}" for v in near)
                       + "   far " + ' '.join(f"{v*F:5.2f}" for v in far))
@@ -258,11 +261,12 @@ if __name__ == "__main__":
                 I, esc = trace(leds, side, T, Rw, s, sg, om, **kw)
                 print(f"{name:24s} {mat:16s} " + ' '.join(f"{v*F:5.2f}" for v in I), flush=True)
         print('angles', ang2)
-        go('red before move', RED_V1, -1, FLUX_RED_REPORT)
+        go('red before move', RED_V1, -1, FLUX_RED_6)
         for sh in (-4, -8, -12):
-            go(f'red before, {-sh} mm fwd', RED_V1, -1, FLUX_RED_REPORT, xshift=sh)
-        go('red one column x=5', [(5.0, y) for _, y in RED], -1, FLUX_RED_REPORT)
-        go('red after move (x=8)', RED, -1, FLUX_RED_REPORT)
+            go(f'red before, {-sh} mm fwd', RED_V1, -1, FLUX_RED_6, xshift=sh)
+        go('red one column x=5', [(5.0, y) for _, y in RED_6], -1, FLUX_RED_6)
+        go('red after move (x=8)', RED_6, -1, FLUX_RED_6)
+        go('red, 8 LEDs at 40 mA', RED, -1, FLUX_RED_REPORT)
         go('green before move', GREEN_V1, 1, FLUX_GREEN_DS, battery=True)
         go('green after move (x=12.5)', GREEN, 1, FLUX_GREEN_DS, battery=True)
     elif mode == 'compare':
@@ -271,7 +275,8 @@ if __name__ == "__main__":
                  ('T75 lobe 42', .75, .21, 0, 42), ('T85 lobe 18', .85, .12, 0, 18))
         for mat, T, Rw, s, sg in walls:
             print(mat)
-            for name, leds, side, F, kw in (('red before', RED_V1, -1, FLUX_RED_REPORT, {}), ('red after', RED, -1, FLUX_RED_REPORT, {}),
+            for name, leds, side, F, kw in (('red before', RED_V1, -1, FLUX_RED_6, {}), ('red after', RED_6, -1, FLUX_RED_6, {}),
+                                            ('red 8 LEDs', RED, -1, FLUX_RED_REPORT, {}),
                                             ('green before', GREEN_V1, 1, FLUX_GREEN_DS, dict(battery=True)), ('green after', GREEN, 1, FLUX_GREEN_DS, dict(battery=True))):
                 I, esc = trace(leds, side, T, Rw, s, sg, view_dirs(side, -1, [0, 10, 30, 90, 112.5]), n_per=80000, **kw)
                 print(f"  {name:13s} 0/10/30/90/112.5: " + ' '.join(f"{v*F:5.2f}" for v in I), flush=True)

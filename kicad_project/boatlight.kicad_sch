@@ -6846,6 +6846,34 @@
 		)
 		(uuid "fb2ade8c-acef-4ede-9786-18e1b6626d1d")
 	)
+	(wire
+		(pts
+			(xy 93.98 72.39)
+			(xy 93.98 74.93)
+		)
+		(uuid "194723c4-9855-42f3-8e9f-fd2e5cadba15")
+	)
+	(wire
+		(pts
+			(xy 93.98 82.55)
+			(xy 93.98 85.09)
+		)
+		(uuid "514e279f-ce42-418e-9092-246145c4340a")
+	)
+	(wire
+		(pts
+			(xy 104.14 72.39)
+			(xy 104.14 74.93)
+		)
+		(uuid "17daee56-8501-47ad-847f-e86cfce7bdc2")
+	)
+	(wire
+		(pts
+			(xy 104.14 82.55)
+			(xy 104.14 85.09)
+		)
+		(uuid "15e3402c-0b1c-4ed6-aca7-3f9596233c33")
+	)
 	(text "GREEN SIDE LEDs (F.Cu)"
 		(at 15.24 26.67 0)
 		(effects
@@ -7356,16 +7384,6 @@
 			(justify left bottom)
 		)
 		(uuid "386e3baf-7bf5-4356-810d-d6718bf903f6")
-	)
-	(label "LED8_K"
-		(at 83.82 85.09 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3f65639b-d483-4b27-bcff-8c14fcda2b04")
 	)
 	(label "PROG"
 		(at 203.2 66.04 0)
@@ -7937,16 +7955,6 @@
 		)
 		(uuid "af66cbcf-220a-42f9-8057-6d4d50f8ad19")
 	)
-	(label "LED8_K"
-		(at 360.68 123.19 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b685233c-28a6-43b9-a07e-1788c33022f1")
-	)
 	(label "PWR_CLR"
 		(at 53.34 115.57 180)
 		(effects
@@ -8076,16 +8084,6 @@
 			(justify right bottom)
 		)
 		(uuid "c9a026bc-74aa-45c7-ad25-501ee8c4212c")
-	)
-	(label "LED8_K"
-		(at 330.2 114.3 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "cf70cb21-1e6b-43e9-a427-a69effbf5a8a")
 	)
 	(label "PWR_N"
 		(at 40.64 97.79 180)
@@ -8476,6 +8474,76 @@
 			(justify left bottom)
 		)
 		(uuid "fe451b72-7993-4efc-a9f3-d8f244ccde75")
+	)
+	(label "LED12_K"
+		(at 93.98 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "58aea80d-33ec-46ee-92a6-7fb5d2336ef2")
+	)
+	(label "LED12_K"
+		(at 104.14 72.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "34f3efb2-0e7a-4d7e-ae65-1a43cd05164c")
+	)
+	(label "LED11_K"
+		(at 83.82 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e12f87c9-0895-4945-b0a1-b40ed530b28f")
+	)
+	(label "LED11_K"
+		(at 93.98 72.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a393527d-7ce1-436b-8435-60188811a06f")
+	)
+	(label "LED8_K"
+		(at 104.14 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "51f52abc-5efa-4cfb-b0ab-e89f6dcae923")
+	)
+	(label "LED8_K"
+		(at 360.68 123.19 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "206db3ae-abcb-444a-9341-0160d9ce70a6")
+	)
+	(label "LED8_K"
+		(at 330.2 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "71ae64d2-1bde-441a-aee6-42f522335c80")
 	)
 	(symbol
 		(lib_id "Diode:MBR0540")
@@ -10226,7 +10294,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7R"
+		(property "Value" "10R"
 			(at 360.68 129.54 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10269,7 +10337,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17675"
+		(property "LCSC" "C17415"
 			(at 360.68 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -10280,7 +10348,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F470KT5E"
+		(property "MPN" "0805W8F100JT5E"
 			(at 360.68 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -16197,7 +16265,7 @@
 				)
 			)
 		)
-		(property "Value" "51R"
+		(property "Value" "10R"
 			(at 365.76 129.54 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16240,7 +16308,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17738"
+		(property "LCSC" "C17415"
 			(at 365.76 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -16251,7 +16319,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F510JT5E"
+		(property "MPN" "0805W8F100JT5E"
 			(at 365.76 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -23056,6 +23124,184 @@
 			(project "boatlight"
 				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
 					(reference "#PWR036")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 93.98 78.74 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4e620e8f-d1c1-4d2c-bc42-7af1a6dcc1e5")
+		(property "Reference" "D32"
+			(at 91.44 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "S2-2835SRTA-60MA"
+			(at 96.52 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "bow_light_fp:LED_PLCC_2835_REV"
+			(at 93.98 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 93.98 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 93.98 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 93.98 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2827311"
+			(at 93.98 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "S2-2835SRTA-60MA"
+			(at 93.98 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "D32")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 104.14 78.74 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d591c080-5b2b-45b2-a25d-987e72e7c218")
+		(property "Reference" "D33"
+			(at 101.6 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "S2-2835SRTA-60MA"
+			(at 106.68 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "bow_light_fp:LED_PLCC_2835_REV"
+			(at 104.14 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 104.14 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 104.14 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 104.14 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2827311"
+			(at 104.14 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "S2-2835SRTA-60MA"
+			(at 104.14 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "D33")
 					(unit 1)
 				)
 			)

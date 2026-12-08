@@ -25,16 +25,23 @@ QUOTE_SMT, QUOTE_JOINTS = 5.04, 236        # machine placement
 QUOTE_PER_BOARD_FEES = 3.61 + 0.33 + 0.52 + 0.60   # hand-soldering J2, manual assembly, packaging, USB-C fee
 SETUP, STENCIL, FIXTURE, EXTENDED_FEE = 51.50, 16.54, 16.54, 3.10
 
-# ---- parts added after the quote: (reference, JLCPCB part, catalogue price, SMD joints) ----
-ADDED = [("R25", "C17713", 0.004, 2), ("R26", "C17713", 0.004, 2), ("C23", "C49678", 0.014, 2)]
-ADDED_PARTS = sum(a[2] for a in ADDED)
-ADDED_JOINTS = sum(a[3] for a in ADDED)
+# ---- parts added after the quote: (reference, JLCPCB part, catalogue price, SMD joints, boards it is on) ----
+# D32 and D33 are the 7th and 8th red LEDs (design review S2). The same change made R2 and R4 10 ohm (C17415):
+# R2 drops $0.001 and R4 gains $0.001, both Basic, so the quote's parts price stands for them.
+ADDED = [("R25", "C17713", 0.004, 2, "ANS"), ("R26", "C17713", 0.004, 2, "ANS"), ("C23", "C49678", 0.014, 2, "ANS"),
+         ("D32", "C2827311", 0.020, 2, "AN"), ("D33", "C2827311", 0.020, 2, "AN")]
+
+
+def added(key):
+    """(parts added after the quote, their price, their SMD joints) on board `key`."""
+    a = [x for x in ADDED if key in x[4]]
+    return len(a), sum(x[2] for x in a), sum(x[3] for x in a)
 
 # ---- boards: parts price per board from the quote lines, SMD joints and Extended part-sides at the quote ----
 BOARDS = {
-    "A": dict(name="Combined", parts=QUOTE_PARTS / QUOTE_BOARDS, joints=236, extended=16, count=85),
-    "N": dict(name="Nav", parts=7.86, joints=165, extended=11, count=63),
-    "S": dict(name="Stern", parts=5.36, joints=146, extended=11, count=51),
+    "A": dict(key="A", name="Combined", parts=QUOTE_PARTS / QUOTE_BOARDS, joints=236, extended=16, count=85),
+    "N": dict(key="N", name="Nav", parts=7.86, joints=165, extended=11, count=63),
+    "S": dict(key="S", name="Stern", parts=5.36, joints=146, extended=11, count=51),
 }
 
 # ---- other assumptions (see "Assumptions and caveats" in the report) ----
@@ -59,11 +66,11 @@ def pcb(n):
 
 
 def parts(b):
-    return b["parts"] + ADDED_PARTS
+    return b["parts"] + added(b["key"])[1]
 
 
 def assembly(b):
-    return (b["joints"] + ADDED_JOINTS) * QUOTE_SMT / QUOTE_BOARDS / QUOTE_JOINTS + QUOTE_PER_BOARD_FEES / QUOTE_BOARDS
+    return (b["joints"] + added(b["key"])[2]) * QUOTE_SMT / QUOTE_BOARDS / QUOTE_JOINTS + QUOTE_PER_BOARD_FEES / QUOTE_BOARDS
 
 
 def per_board(b):
@@ -177,7 +184,7 @@ def text_figures():
     a_beats_rk = first(lambda n: per_boat(n)[0] < per_boat(n)[2])
     a10, b10, a50, b50 = option_a(10), option_b(10), option_a(50), option_b(50)
     return [
-        f"The combined board has {A['count'] + len(ADDED)} parts, the nav board {N['count'] + len(ADDED)} and the stern board {S['count'] + len(ADDED)}.",
+        f"The combined board has {A['count'] + added('A')[0]} parts, the nav board {N['count'] + added('N')[0]} and the stern board {S['count'] + added('S')[0]}.",
         f"{d2(pb[10][0])} vs {d2(pb[10][1])} per boat at 10 boats",
         f"From about {b_beats_a} boats up, Option B costs less: {d2(pb[20][1])} vs {d2(pb[20][0])} per boat at 20 boats, and {d2(pb[50][1])} vs {d2(pb[50][0])} at 50.",
         f"{d2(pb[20][2] - pb[20][1])} per boat less than RowKraft at 20 boats and {d2(pb[100][2] - pb[100][1])} less at 100",
@@ -198,9 +205,9 @@ def text_figures():
         f"| Assembly per board | ~{d2(assembly(A))} | ~{d2((assembly(N) + assembly(S)) / 2)} |",
         f"| **Total for 10 boats** | **~{d0(a10['total'])}** | **~{d0(b10['total'])}** |",
         f"{d2(parts(A))}, {d2(parts(N))} and {d2(parts(S))}",
-        f"| A: Combined | 2 | {A['count'] + len(ADDED)} | {A['extended']} | {A['joints'] + ADDED_JOINTS} + 10 |",
-        f"| B: Nav (red, green) | 1 | {N['count'] + len(ADDED)} | {N['extended']} | {N['joints'] + ADDED_JOINTS} + 10 |",
-        f"| B: Stern (white) | 1 | {S['count'] + len(ADDED)} | {S['extended']} | {S['joints'] + ADDED_JOINTS} + 10 |",
+        f"| A: Combined | 2 | {A['count'] + added('A')[0]} | {A['extended']} | {A['joints'] + added('A')[2]} + 10 |",
+        f"| B: Nav (red, green) | 1 | {N['count'] + added('N')[0]} | {N['extended']} | {N['joints'] + added('N')[2]} + 10 |",
+        f"| B: Stern (white) | 1 | {S['count'] + added('S')[0]} | {S['extended']} | {S['joints'] + added('S')[2]} + 10 |",
     ]
 
 
@@ -231,9 +238,10 @@ def main():
         new = replace_rows(new, anchor, t[key])
         print(anchor)
         print("\n".join(t[key]) + "\n")
-    added = ADDED_PARTS + ADDED_JOINTS * QUOTE_SMT / QUOTE_BOARDS / QUOTE_JOINTS
-    print(f"Added after the quote: {', '.join(a[0] for a in ADDED)}: ${ADDED_PARTS:.3f} parts and {ADDED_JOINTS} joints, "
-          f"${added:.4f} per board")
+    for k in "ANS":
+        n, price, joints = added(k)
+        print(f"Added after the quote, {BOARDS[k]['name']}: {', '.join(a[0] for a in ADDED if k in a[4])}: "
+              f"${price:.3f} parts and {joints} joints, ${price + joints * QUOTE_SMT / QUOTE_BOARDS / QUOTE_JOINTS:.4f} per board")
     chart_raw = CHART.read_bytes().decode("utf-8")
     c = json.loads(chart_raw)
     stale = new != text or c["rows"] != chart
