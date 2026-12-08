@@ -658,6 +658,618 @@
 			)
 		)
 	)
+	(footprint "bow_light_fp:LED_OSRAM_OSLON_Signal_CRBP_3x3mm"
+		(layer "F.Cu")
+		(uuid "805e3862-90ba-451d-8d96-3e8b69fee8e5")
+		(at 8 54.5)
+		(descr "ams OSRAM OSLON Signal CRBP.01 ceramic LED, 3.0x3.0 mm (LV/LJ CRBP.01). Pad 1 = cathode, pad 2 = anode, centre = electrically isolated thermal pad. Cu per datasheet recommended solder pad, trimmed to package; paste reduced per OSRAM stencil.")
+		(property "Reference" "D2"
+			(at 0 -2.65 0)
+			(unlocked yes)
+			(layer "F.SilkS")
+			(uuid "206412d5-f098-42d2-b7f6-67f363703160")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+			)
+		)
+		(property "Value" "LV CRBP.01"
+			(at 0 1 0)
+			(unlocked yes)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "55617e69-53ef-4e37-ba5f-67fec54f05fe")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b7726c11-47b3-4299-9dc0-997afcd1e5e4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "256a069e-39b1-4896-90c7-42a50146d6e4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17387904"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "24f95d7b-fd7d-40f4-9559-4a8487cce788")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "LV CRBP.01-KXLY-AD-Q525-350-R18"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "370d4927-d2db-4146-a764-5efdde5ad53a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "ams OSRAM"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2973a8f2-157b-4a5d-96bc-1d9f96247305")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ceff380a-398b-443f-8bb6-053a228e7266")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/6cb8fc77-7a6c-4d4f-8f6c-6d57fde01d97")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.9 -1.55)
+			(end 1.9 1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "5cdc36bc-7430-496d-ac63-fe995985b7e9")
+		)
+		(fp_circle
+			(center -2.3 0)
+			(end -2.15 0)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill yes)
+			(layer "F.SilkS")
+			(uuid "b110109c-187b-4ffe-ada6-0e68cb84950c")
+		)
+		(fp_rect
+			(start -2 -1.65)
+			(end 2 1.65)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "9984f0dc-02dd-40cd-8e4c-f9f54d696734")
+		)
+		(fp_poly
+			(pts
+				(xy -1.5 -0.75) (xy -0.75 -1.5) (xy 1.5 -1.5) (xy 1.5 1.5) (xy -1.5 1.5)
+			)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "eaa6848d-3dbe-4072-a737-db3d0447ffe2")
+		)
+		(fp_text user "LED_OSRAM_OSLON_Signal_CRBP_3x3mm"
+			(at 0 2.65 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(uuid "51f9f16c-cfa4-469a-a1af-834c98dc78e2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "" smd rect
+			(at -1.1 0)
+			(size 0.45 2.5)
+			(layers "F.Paste")
+			(uuid "e4b17fd5-0820-4d0f-8a41-d88551ffa69f")
+		)
+		(pad "" smd rect
+			(at 0 0)
+			(size 0.8 2.2)
+			(layers "F.Paste")
+			(uuid "7517fd73-d3cf-4241-9435-d6e98975a260")
+		)
+		(pad "" smd rect
+			(at 0 0)
+			(size 1 2.8)
+			(layers "F.Cu" "F.Mask")
+			(uuid "f28eb9ca-06ad-44b6-aaa2-36740012b4b7")
+		)
+		(pad "" smd rect
+			(at 1.1 0)
+			(size 0.45 2.5)
+			(layers "F.Paste")
+			(uuid "a98cfe6f-305d-4d53-b7ff-efe696d73cbd")
+		)
+		(pad "1" smd rect
+			(at -1.3 0)
+			(size 0.9 2.8)
+			(layers "F.Cu" "F.Mask")
+			(net "unconnected-(D2-K-Pad1)")
+			(uuid "5ef1ab81-aed7-4a7b-be35-c510c3717a3e")
+		)
+		(pad "2" smd rect
+			(at 1.3 0)
+			(size 0.9 2.8)
+			(layers "F.Cu" "F.Mask")
+			(net "unconnected-(D2-A-Pad2)")
+			(uuid "a1762a56-051c-4d65-8d2f-e8e7d460cb00")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "bow_light_fp:LED_OSRAM_OSLON_Signal_CRBP_3x3mm"
+		(layer "F.Cu")
+		(uuid "9223adce-a8b7-4827-b588-c091a5cd72e6")
+		(at 8 34.5)
+		(descr "ams OSRAM OSLON Signal CRBP.01 ceramic LED, 3.0x3.0 mm (LV/LJ CRBP.01). Pad 1 = cathode, pad 2 = anode, centre = electrically isolated thermal pad. Cu per datasheet recommended solder pad, trimmed to package; paste reduced per OSRAM stencil.")
+		(property "Reference" "D1"
+			(at 0 -2.65 0)
+			(unlocked yes)
+			(layer "F.SilkS")
+			(uuid "76dc0fc5-98ad-4cc8-b0de-81fc8d88689b")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+			)
+		)
+		(property "Value" "LV CRBP.01"
+			(at 0 1 0)
+			(unlocked yes)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d8bd4661-983c-4823-b1a0-de4da3504f47")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "507ecde7-66d1-4f73-90f8-21e7fb6b328a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d5eee328-93c4-4453-8675-f8ad3d6bcdca")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17387904"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c97058fb-dc11-47e6-8619-2b116fdc6b00")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "LV CRBP.01-KXLY-AD-Q525-350-R18"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "560acf3c-334d-4145-a4fd-b9f9ad30e0d2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "ams OSRAM"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cc6ece8b-e390-469a-af5c-acd8dfe02f49")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "608ea165-d57d-459f-a633-1c1c95ca4f30")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/9d9805f9-af78-420b-896a-678928f3d4a3")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.9 -1.55)
+			(end 1.9 1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "d5ebb965-fe6f-4d73-877f-dd11d39b0f24")
+		)
+		(fp_circle
+			(center -2.3 0)
+			(end -2.15 0)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill yes)
+			(layer "F.SilkS")
+			(uuid "983b3133-bc6f-47a1-a056-073beef2d174")
+		)
+		(fp_rect
+			(start -2 -1.65)
+			(end 2 1.65)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "57bb03e7-237f-49d7-b34e-0f3d9a03d4c9")
+		)
+		(fp_poly
+			(pts
+				(xy -1.5 -0.75) (xy -0.75 -1.5) (xy 1.5 -1.5) (xy 1.5 1.5) (xy -1.5 1.5)
+			)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "729335d0-0755-4aee-85d2-6111e8d7800c")
+		)
+		(fp_text user "LED_OSRAM_OSLON_Signal_CRBP_3x3mm"
+			(at 0 2.65 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(uuid "d73f553b-19ea-4282-a5cd-6dfcb853ac33")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "" smd rect
+			(at -1.1 0)
+			(size 0.45 2.5)
+			(layers "F.Paste")
+			(uuid "9343177e-07c8-4e98-b5f0-c5852d565619")
+		)
+		(pad "" smd rect
+			(at 0 0)
+			(size 0.8 2.2)
+			(layers "F.Paste")
+			(uuid "0c4c2d1c-4395-44db-baaa-dbd39a3c964e")
+		)
+		(pad "" smd rect
+			(at 0 0)
+			(size 1 2.8)
+			(layers "F.Cu" "F.Mask")
+			(uuid "35e55ddc-7190-452f-b107-8e30c3ee81e6")
+		)
+		(pad "" smd rect
+			(at 1.1 0)
+			(size 0.45 2.5)
+			(layers "F.Paste")
+			(uuid "5d230f6d-5199-41ba-90a9-cd393b838824")
+		)
+		(pad "1" smd rect
+			(at -1.3 0)
+			(size 0.9 2.8)
+			(layers "F.Cu" "F.Mask")
+			(net "unconnected-(D1-K-Pad1)")
+			(uuid "ea1dc0ca-402b-4320-bb11-e8a33721b26f")
+		)
+		(pad "2" smd rect
+			(at 1.3 0)
+			(size 0.9 2.8)
+			(layers "F.Cu" "F.Mask")
+			(net "unconnected-(D1-A-Pad2)")
+			(uuid "4b0fa349-93d3-4c3c-99a3-8359deb6ab9f")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "bow_light_fp:LED_OSRAM_OSLON_Signal_CRBP_3x3mm"
+		(layer "F.Cu")
+		(uuid "928f35ad-1e9e-470b-8d08-61a4a326b95a")
+		(at 8 74.5)
+		(descr "ams OSRAM OSLON Signal CRBP.01 ceramic LED, 3.0x3.0 mm (LV/LJ CRBP.01). Pad 1 = cathode, pad 2 = anode, centre = electrically isolated thermal pad. Cu per datasheet recommended solder pad, trimmed to package; paste reduced per OSRAM stencil.")
+		(property "Reference" "D3"
+			(at 0 -2.65 0)
+			(unlocked yes)
+			(layer "F.SilkS")
+			(uuid "f0217321-ba38-4136-aa6b-1d5dc068c857")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+			)
+		)
+		(property "Value" "LV CRBP.01"
+			(at 0 1 0)
+			(unlocked yes)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "28808d16-a872-4079-a07d-7f92602b2707")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d432b89a-567d-4825-ab15-4d7b253c8517")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ea246659-c1ae-4412-92af-d3042181a12c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17387904"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e5a06e8b-a5fa-47c6-add6-652dca4f96d6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "LV CRBP.01-KXLY-AD-Q525-350-R18"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "565ae26d-53d4-4e3f-8139-17666c41081f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "ams OSRAM"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "120008a8-7daa-4493-9205-883f2ee927d6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b23bb557-54f7-4417-a2be-5d25f09b1704")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/d49ebaaf-d0e0-4102-8a59-520fbe2b52f3")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.9 -1.55)
+			(end 1.9 1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "6dfac359-4569-4b96-94d0-71d0aeb5cd49")
+		)
+		(fp_circle
+			(center -2.3 0)
+			(end -2.15 0)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill yes)
+			(layer "F.SilkS")
+			(uuid "0808e21e-f808-4548-bb36-8d39c8387b8c")
+		)
+		(fp_rect
+			(start -2 -1.65)
+			(end 2 1.65)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "64b2da42-4672-493c-be76-13ff21144da3")
+		)
+		(fp_poly
+			(pts
+				(xy -1.5 -0.75) (xy -0.75 -1.5) (xy 1.5 -1.5) (xy 1.5 1.5) (xy -1.5 1.5)
+			)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "63bc20dd-adbd-410a-9a09-9d290eaf7a44")
+		)
+		(fp_text user "LED_OSRAM_OSLON_Signal_CRBP_3x3mm"
+			(at 0 2.65 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(uuid "d2e28d20-71cb-476f-8d60-4a1e2516a0a3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "" smd rect
+			(at -1.1 0)
+			(size 0.45 2.5)
+			(layers "F.Paste")
+			(uuid "963671ff-96f1-4cbd-87ac-ae968df4e6cb")
+		)
+		(pad "" smd rect
+			(at 0 0)
+			(size 0.8 2.2)
+			(layers "F.Paste")
+			(uuid "b9af3a1f-3b5b-4958-9e32-d9402f6b59b1")
+		)
+		(pad "" smd rect
+			(at 0 0)
+			(size 1 2.8)
+			(layers "F.Cu" "F.Mask")
+			(uuid "cf4b08a0-2562-4bc7-8bcf-dcd29d8e7e74")
+		)
+		(pad "" smd rect
+			(at 1.1 0)
+			(size 0.45 2.5)
+			(layers "F.Paste")
+			(uuid "ae44986d-8ddd-48e8-bac1-9b681b5ecb84")
+		)
+		(pad "1" smd rect
+			(at -1.3 0)
+			(size 0.9 2.8)
+			(layers "F.Cu" "F.Mask")
+			(net "unconnected-(D3-K-Pad1)")
+			(uuid "a94aa9e6-a7c4-40fd-bda9-98ad98813f2f")
+		)
+		(pad "2" smd rect
+			(at 1.3 0)
+			(size 0.9 2.8)
+			(layers "F.Cu" "F.Mask")
+			(net "unconnected-(D3-A-Pad2)")
+			(uuid "028132bd-be5a-4484-9375-421199324f28")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "bow_light_fp:BatteryHolder_MYOUNG_BH-18650-B1BA002_1x18650"
 		(layer "F.Cu")
 		(uuid "b486ea31-8bdb-449c-9147-2ff9aaa1ddbb")
@@ -1275,6 +1887,1476 @@
 			)
 		)
 	)
+	(footprint "bow_light_fp:LED_PLCC_2835_REV"
+		(layer "B.Cu")
+		(uuid "180b8367-2916-41de-a895-dd9b1ae7c689")
+		(at 8 77.9)
+		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
+		(property "Reference" "D18"
+			(at 0 1 180)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "2fa23c5e-40cc-4ea0-b380-dbe9dd171423")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "S2-2835SRTA-60MA"
+			(at 0 -1 180)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "2ae53642-9559-4801-a4a4-46486932be91")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c0f100e3-26c5-4956-9b50-b5364eeb7ecf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "609f0e66-ea24-4e49-882a-f385baba6a93")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C2827311"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "5ca88c1c-2149-47cc-9a46-f39579380283")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "S2-2835SRTA-60MA"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "350807c6-e2a8-4f2c-8975-eeb41421bb64")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "TUOZHAN"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "abf67f17-8f53-4776-833a-5fc6d1cdae6a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "245ead66-676b-4a2c-87f0-3b69252bf29c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/9efb1892-e26f-47cf-90b9-8ea34ffb6a87")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.75 -1.55)
+			(end 1.75 -1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "fcf256cb-b180-4f5e-ba03-df178e81af3a")
+		)
+		(fp_line
+			(start -1.75 1.55)
+			(end 1.75 1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "5706b5de-78b9-4c6b-8911-01a9502f0f41")
+		)
+		(fp_circle
+			(center -2.55 0)
+			(end -2.4 0)
+			(stroke
+				(width 0)
+				(type default)
+			)
+			(fill yes)
+			(layer "B.SilkS")
+			(uuid "18228178-7a8f-4dc6-bcb6-ed4db4cd278e")
+		)
+		(fp_rect
+			(start -2.25 1.35)
+			(end 2.25 -1.35)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "51fb117b-ac5b-4ae4-8833-5fbdbdce4b6e")
+		)
+		(fp_poly
+			(pts
+				(xy -1.75 0.7) (xy -1.05 1.4) (xy 1.75 1.4) (xy 1.75 -1.4) (xy -1.75 -1.4)
+			)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "2ffc60f0-30b8-4adf-bc98-f0d0eafd8994")
+		)
+		(fp_text user "LED_PLCC_2835_REV"
+			(at 0 -2.35 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(uuid "4c008f15-ddd5-419f-afae-fdb7e5ec2469")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd rect
+			(at -1.375 0)
+			(size 1.25 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D18-K-Pad1)")
+			(uuid "8955b44f-951d-4280-8170-9dd9a58e6387")
+		)
+		(pad "2" smd rect
+			(at 0.9 0)
+			(size 2.2 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D18-A-Pad2)")
+			(uuid "12a52ab4-cd18-4713-83ef-f38585eec357")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
+	)
+	(footprint "bow_light_fp:LED_PLCC_2835_REV"
+		(layer "B.Cu")
+		(uuid "1cb70249-c8c5-425d-b058-ae16e8e31ee5")
+		(at 8 52.7 180)
+		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
+		(property "Reference" "D11"
+			(at 0 1 0)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "9735e8de-db4d-4fdb-a27d-df8ca457fd82")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "S2-2835SRTA-60MA"
+			(at 0 -1 0)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "bb9c5006-4457-449a-8f25-f7786371b760")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1f66b8d9-8dcb-4338-9e45-b2155df73338")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "05d4ac80-5531-4bae-9516-93e876d63eec")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C2827311"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "5de247d1-84c4-4c07-a650-771fbc82a2a3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "S2-2835SRTA-60MA"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "acbf2b72-747c-4d0e-be52-9dc2a953fd8c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "TUOZHAN"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a4ead64b-a952-4729-8762-fe77a33e785b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "968fedeb-710c-4e6a-a856-ae3cba10af2d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/bd5d3d36-4441-4662-b00d-10f360a432c7")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.75 1.55)
+			(end 1.75 1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "c73790fd-a0cd-40b6-8fc4-5843b23db709")
+		)
+		(fp_line
+			(start -1.75 -1.55)
+			(end 1.75 -1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "3d0b10a6-79dc-4b71-b602-364bcd36e3b3")
+		)
+		(fp_circle
+			(center -2.55 0)
+			(end -2.4 0)
+			(stroke
+				(width 0)
+				(type default)
+			)
+			(fill yes)
+			(layer "B.SilkS")
+			(uuid "b0d8783a-06e3-49e2-b3da-76a7282bf035")
+		)
+		(fp_rect
+			(start -2.25 1.35)
+			(end 2.25 -1.35)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "46d591cd-f893-41a7-95a6-c21f6a91e448")
+		)
+		(fp_poly
+			(pts
+				(xy -1.75 0.7) (xy -1.05 1.4) (xy 1.75 1.4) (xy 1.75 -1.4) (xy -1.75 -1.4)
+			)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "54ef764d-0c62-4ed4-affd-37a5d73e0995")
+		)
+		(fp_text user "LED_PLCC_2835_REV"
+			(at 0 -2.35 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(uuid "e860328c-45cc-4da3-b67c-e5b3676cc204")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd rect
+			(at -1.375 0 180)
+			(size 1.25 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D11-K-Pad1)")
+			(uuid "6b909171-c269-4bcd-b844-9dddabee4e68")
+		)
+		(pad "2" smd rect
+			(at 0.9 0 180)
+			(size 2.2 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D11-A-Pad2)")
+			(uuid "d1f060fb-fffe-48cf-9540-2dbce1fb0e21")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
+	)
+	(footprint "bow_light_fp:LED_PLCC_2835_REV"
+		(layer "B.Cu")
+		(uuid "1e104103-fc0b-4650-8bfc-70fc4e7542f2")
+		(at 8 63.5)
+		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
+		(property "Reference" "D14"
+			(at 0 1 180)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "608b9812-5b9a-47a3-aca7-536aa87ddf24")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "S2-2835SRTA-60MA"
+			(at 0 -1 180)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "f40e8a50-288f-47d9-9e78-cbce95ba0da5")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a19a0edf-b26a-4b4e-b575-f7dafe916601")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "067c5646-264d-4d3f-8324-502cff658270")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C2827311"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6c9abf26-bcb9-419b-bb06-19c49e400d46")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "S2-2835SRTA-60MA"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "bf7dd8fe-3794-4203-811a-8d8566a9d7a3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "TUOZHAN"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "4ef546a1-2b54-4cc6-962a-f7a6f3a6289d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2eabbd37-9d2f-48d1-b931-83772655121c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/639ee3c4-bcfa-4fa0-a57f-f59427fd4e98")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.75 -1.55)
+			(end 1.75 -1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "b6c0defb-d139-4891-9f58-35a1ace2ba8f")
+		)
+		(fp_line
+			(start -1.75 1.55)
+			(end 1.75 1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "c7868531-a03d-4cfc-b6e3-17a21c484825")
+		)
+		(fp_circle
+			(center -2.55 0)
+			(end -2.4 0)
+			(stroke
+				(width 0)
+				(type default)
+			)
+			(fill yes)
+			(layer "B.SilkS")
+			(uuid "83bcb4bf-85af-447f-a689-b24f79d4e147")
+		)
+		(fp_rect
+			(start -2.25 1.35)
+			(end 2.25 -1.35)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "2432f8d4-a3dc-4675-8aea-10d8ac878294")
+		)
+		(fp_poly
+			(pts
+				(xy -1.75 0.7) (xy -1.05 1.4) (xy 1.75 1.4) (xy 1.75 -1.4) (xy -1.75 -1.4)
+			)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "212b71f1-4dac-419e-b3dc-707323d884c7")
+		)
+		(fp_text user "LED_PLCC_2835_REV"
+			(at 0 -2.35 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(uuid "9bba6b21-1e8a-4159-9e86-db4efdb8c433")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd rect
+			(at -1.375 0)
+			(size 1.25 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D14-K-Pad1)")
+			(uuid "96668f78-0949-47fa-86f5-46ac9855216b")
+		)
+		(pad "2" smd rect
+			(at 0.9 0)
+			(size 2.2 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D14-A-Pad2)")
+			(uuid "2ad1632f-631f-4b15-8c3e-42991abf7b9c")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
+	)
+	(footprint "bow_light_fp:LED_PLCC_2835_REV"
+		(layer "B.Cu")
+		(uuid "2c0c1b29-4d4a-4ba9-976e-bff971b85b41")
+		(at 8 38.3 180)
+		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
+		(property "Reference" "D7"
+			(at 0 1 0)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "14167e9a-5682-404c-8334-ee5ce5089183")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "S2-2835SRTA-60MA"
+			(at 0 -1 0)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "5b88221b-18f1-4822-a377-2c5394766681")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "136509de-afab-41da-a2ba-c926b0e392b0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "644d51e4-ef54-4dab-aa57-7751c5e24bf9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C2827311"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e1f572b8-eb2a-4889-bed6-153493b056e5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "S2-2835SRTA-60MA"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1767c344-76a5-4370-a469-5cf14134c848")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "TUOZHAN"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "171a5ba5-8113-40ed-beeb-2ef4c82510cc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2ec8b155-3eb1-4e0b-8e91-9fe2280e5dbe")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/38d9c8eb-1808-4cb7-83d6-90311a8597e7")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.75 1.55)
+			(end 1.75 1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "c5b2f2c4-38e2-42dc-8302-9119195ee9ca")
+		)
+		(fp_line
+			(start -1.75 -1.55)
+			(end 1.75 -1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "202714d8-2c68-42c9-b369-ef37cc7266b2")
+		)
+		(fp_circle
+			(center -2.55 0)
+			(end -2.4 0)
+			(stroke
+				(width 0)
+				(type default)
+			)
+			(fill yes)
+			(layer "B.SilkS")
+			(uuid "98fc8899-beca-42f0-8670-f01ee5c8d19c")
+		)
+		(fp_rect
+			(start -2.25 1.35)
+			(end 2.25 -1.35)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "a1d435a4-710e-4ece-a6dd-d99355c302c8")
+		)
+		(fp_poly
+			(pts
+				(xy -1.75 0.7) (xy -1.05 1.4) (xy 1.75 1.4) (xy 1.75 -1.4) (xy -1.75 -1.4)
+			)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "31ad20b3-b0b1-4961-a498-aa16ccbf6511")
+		)
+		(fp_text user "LED_PLCC_2835_REV"
+			(at 0 -2.35 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(uuid "083375c9-ce99-4cf8-88bd-48a136843b82")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd rect
+			(at -1.375 0 180)
+			(size 1.25 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D7-K-Pad1)")
+			(uuid "7270424d-5c0a-4efc-902d-ac27e85b7262")
+		)
+		(pad "2" smd rect
+			(at 0.9 0 180)
+			(size 2.2 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D7-A-Pad2)")
+			(uuid "d4a7caed-c87c-4870-926a-8252c32d62b1")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
+	)
+	(footprint "bow_light_fp:LED_PLCC_2835_REV"
+		(layer "B.Cu")
+		(uuid "30a88e2a-532a-43d4-bc68-8a167e2ebdd2")
+		(at 8 74.3 180)
+		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
+		(property "Reference" "D17"
+			(at 0 1 0)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "550d2ae5-22ab-4a2a-bb6d-dafce5461bec")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "S2-2835SRTA-60MA"
+			(at 0 -1 0)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "b6004df4-7ba9-4dfe-bbf5-2319474bab36")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2c195679-b5a4-4cdb-bc0e-dfa951b8852d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e132fcc6-f13b-419e-9332-c492e437d314")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C2827311"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "df4276bb-8e89-478a-8a8a-72b1a805b04b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "S2-2835SRTA-60MA"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "fa356b37-7e5d-4903-8489-357966ac1b0f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "TUOZHAN"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "00e5c541-317c-4fe0-9a87-4645d93acdb1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d9970e3c-7d5a-4327-81b3-65e5866c6494")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/0103cb30-3cee-452b-8da0-021a26c59bda")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.75 1.55)
+			(end 1.75 1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "e2821ba9-ea5e-4e8b-8a31-663da95a2aed")
+		)
+		(fp_line
+			(start -1.75 -1.55)
+			(end 1.75 -1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "d011a8d5-b2f1-4dba-9fb0-bf08742ecb6b")
+		)
+		(fp_circle
+			(center -2.55 0)
+			(end -2.4 0)
+			(stroke
+				(width 0)
+				(type default)
+			)
+			(fill yes)
+			(layer "B.SilkS")
+			(uuid "77d86a6d-e68a-4d57-852a-599c0082dea9")
+		)
+		(fp_rect
+			(start -2.25 1.35)
+			(end 2.25 -1.35)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "4fabe055-5ca9-475c-a0e9-3ce7f7041499")
+		)
+		(fp_poly
+			(pts
+				(xy -1.75 0.7) (xy -1.05 1.4) (xy 1.75 1.4) (xy 1.75 -1.4) (xy -1.75 -1.4)
+			)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "984ce78b-b7ac-4128-8915-41b8ef54a78b")
+		)
+		(fp_text user "LED_PLCC_2835_REV"
+			(at 0 -2.35 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(uuid "73d27d21-ba96-4873-99d4-cf586657dc2b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd rect
+			(at -1.375 0 180)
+			(size 1.25 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D17-K-Pad1)")
+			(uuid "589e7eb1-7c78-453f-83c5-a5ae046d9438")
+		)
+		(pad "2" smd rect
+			(at 0.9 0 180)
+			(size 2.2 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D17-A-Pad2)")
+			(uuid "33aed643-4df4-44de-964a-13f698dd6acc")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
+	)
+	(footprint "bow_light_fp:LED_PLCC_2835_REV"
+		(layer "B.Cu")
+		(uuid "41e5f65e-2661-4166-b055-8b1f23cc3e26")
+		(at 8 81.5 180)
+		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
+		(property "Reference" "D19"
+			(at 0 1 0)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "7d1db5b3-efa0-4895-b6c0-ddd035a6ea97")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "S2-2835SRTA-60MA"
+			(at 0 -1 0)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "19aeb7b6-3314-4275-a831-2230743156fc")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "60845b28-52cd-479e-ae7d-3151a81d5017")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1896f55d-3266-42c3-83b5-fec7fd96fd01")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C2827311"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d3ef9c4a-d43b-45ac-88e1-1c2888fa990f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "S2-2835SRTA-60MA"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "db1d51c2-c17c-4770-844b-0d43305d0b3b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "TUOZHAN"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "06118661-6ff6-4cf9-98bf-a165fcb3f5bb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "cb1a31e7-393d-4a8c-a688-a797e9b49cf3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/d175a84e-c707-420a-b832-c490fd7e3a18")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.75 1.55)
+			(end 1.75 1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "ca1d2ef7-5255-48ae-b227-42c9c71bf7c2")
+		)
+		(fp_line
+			(start -1.75 -1.55)
+			(end 1.75 -1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "ed164c50-8bec-4794-b1eb-0a6652a937c2")
+		)
+		(fp_circle
+			(center -2.55 0)
+			(end -2.4 0)
+			(stroke
+				(width 0)
+				(type default)
+			)
+			(fill yes)
+			(layer "B.SilkS")
+			(uuid "d96991be-3861-485c-ab30-91f1ddcf4481")
+		)
+		(fp_rect
+			(start -2.25 1.35)
+			(end 2.25 -1.35)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "8fe2ef2d-a9a2-467c-87e8-88602d0f61f4")
+		)
+		(fp_poly
+			(pts
+				(xy -1.75 0.7) (xy -1.05 1.4) (xy 1.75 1.4) (xy 1.75 -1.4) (xy -1.75 -1.4)
+			)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "582a286d-60db-47d1-a2ec-3838af1c0766")
+		)
+		(fp_text user "LED_PLCC_2835_REV"
+			(at 0 -2.35 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(uuid "0b38c028-68ac-4be6-b0fe-e8cca95bee0d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd rect
+			(at -1.375 0 180)
+			(size 1.25 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D19-K-Pad1)")
+			(uuid "69d6d80b-6f94-4413-a910-cc34f5c5af24")
+		)
+		(pad "2" smd rect
+			(at 0.9 0 180)
+			(size 2.2 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D19-A-Pad2)")
+			(uuid "cb6a6088-318b-4ad4-93df-fc24ba4fbc61")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
+	)
+	(footprint "bow_light_fp:LED_PLCC_2835_REV"
+		(layer "B.Cu")
+		(uuid "4cfa18ce-9505-45c8-bfb3-9e0752443f28")
+		(at 8 45.5 180)
+		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
+		(property "Reference" "D9"
+			(at 0 1 0)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "bd6ae935-33ad-46dd-b779-0003e2f4f557")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "S2-2835SRTA-60MA"
+			(at 0 -1 0)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "989a9cd1-8374-47da-a7cd-236c08e09332")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b2162317-6e80-42c9-9ca5-208d9c1080fd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f5736a6b-c966-4103-85f3-0d14b3fc7701")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C2827311"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "62f5af7c-9e98-47e1-a730-fe6f5bca08ed")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "S2-2835SRTA-60MA"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "7cc068f3-24a9-4fec-ab3e-da33b2abb7e4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "TUOZHAN"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6c1c3fa1-6a53-4e7f-a03e-3bda7b815933")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "19a400a9-f104-46e0-9203-ee1af6227f12")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/a713b4ab-76d7-4cca-ae1f-d8556e3ec857")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.75 1.55)
+			(end 1.75 1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "19561ade-5cbb-4f51-ac57-dd02ee6ae6e9")
+		)
+		(fp_line
+			(start -1.75 -1.55)
+			(end 1.75 -1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "b83fb0e7-723e-41e3-82f8-ae69135f9ea4")
+		)
+		(fp_circle
+			(center -2.55 0)
+			(end -2.4 0)
+			(stroke
+				(width 0)
+				(type default)
+			)
+			(fill yes)
+			(layer "B.SilkS")
+			(uuid "eeeedae3-b540-48a2-9e86-a262f51964b7")
+		)
+		(fp_rect
+			(start -2.25 1.35)
+			(end 2.25 -1.35)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "35344b38-318d-4e85-bfe8-15539757a4d1")
+		)
+		(fp_poly
+			(pts
+				(xy -1.75 0.7) (xy -1.05 1.4) (xy 1.75 1.4) (xy 1.75 -1.4) (xy -1.75 -1.4)
+			)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "01d396e3-da39-4ba2-8acf-b310fc4394f7")
+		)
+		(fp_text user "LED_PLCC_2835_REV"
+			(at 0 -2.35 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(uuid "1ba83cfb-ae3c-4c86-8b48-12032c77a4a8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd rect
+			(at -1.375 0 180)
+			(size 1.25 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D9-K-Pad1)")
+			(uuid "64658aca-2dbf-4de3-ab45-01a3afbe24ba")
+		)
+		(pad "2" smd rect
+			(at 0.9 0 180)
+			(size 2.2 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D9-A-Pad2)")
+			(uuid "130d4809-25d2-480b-b3dd-86fe2c8fabc2")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
+	)
 	(footprint "bow_light_fp:USB_C_Receptacle_SHOUHAN_TYPE-C-6PFS-4J-H7.5-IPX8"
 		(locked yes)
 		(layer "B.Cu")
@@ -1581,6 +3663,1896 @@
 			)
 		)
 	)
+	(footprint "bow_light_fp:LED_PLCC_2835_REV"
+		(layer "B.Cu")
+		(uuid "62ffdf70-bb32-40a9-b7d8-cfa4268c86cb")
+		(at 8 27.5)
+		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
+		(property "Reference" "D4"
+			(at 0 1 180)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "54dcb3e4-d986-4d79-8c6a-7f7515c714bd")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "S2-2835SRTA-60MA"
+			(at 0 -1 180)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "c807431b-9610-4d0f-80e1-15c1b3841a49")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b529a722-0838-401c-b684-3eb37684e42d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "915a0562-792d-4543-9a55-ceed05cf4f26")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C2827311"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "94b409f7-51e0-4c7b-a1dc-bf77aa38c56b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "S2-2835SRTA-60MA"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ed1ee02d-b7c5-4708-ba1c-8a1df6993bbc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "TUOZHAN"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "bb124c6f-9135-4c03-86e2-eaafde45dea3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3070d8f4-9119-43d9-b439-cbce0b184c23")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/b79ae450-518b-4ca8-9f90-9cd4012fa757")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.75 -1.55)
+			(end 1.75 -1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "f6a7c854-abd5-46af-ad74-a0a7f7a406db")
+		)
+		(fp_line
+			(start -1.75 1.55)
+			(end 1.75 1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "f07ade53-dfd8-4f58-a62f-8847a7a76538")
+		)
+		(fp_circle
+			(center -2.55 0)
+			(end -2.4 0)
+			(stroke
+				(width 0)
+				(type default)
+			)
+			(fill yes)
+			(layer "B.SilkS")
+			(uuid "73e5fc66-a565-43c9-ad4c-5a04b5033979")
+		)
+		(fp_rect
+			(start -2.25 1.35)
+			(end 2.25 -1.35)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "77eb9a28-f011-460f-894d-28a4f4fa5b00")
+		)
+		(fp_poly
+			(pts
+				(xy -1.75 0.7) (xy -1.05 1.4) (xy 1.75 1.4) (xy 1.75 -1.4) (xy -1.75 -1.4)
+			)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "a87484f4-e04b-4598-8bc6-3bbc84fd2974")
+		)
+		(fp_text user "LED_PLCC_2835_REV"
+			(at 0 -2.35 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(uuid "6f15233b-e77e-460c-afa1-ba0592dfcfc7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd rect
+			(at -1.375 0)
+			(size 1.25 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D4-K-Pad1)")
+			(uuid "64d9728a-b20b-45e1-8261-164c62490c48")
+		)
+		(pad "2" smd rect
+			(at 0.9 0)
+			(size 2.2 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D4-A-Pad2)")
+			(uuid "aad3f502-44ac-4e46-9997-f2424ac8378a")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
+	)
+	(footprint "bow_light_fp:LED_PLCC_2835_REV"
+		(layer "B.Cu")
+		(uuid "70cb33a5-449c-4571-8cd0-33009aaa6bc6")
+		(at 8 67.1 180)
+		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
+		(property "Reference" "D15"
+			(at 0 1 0)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "7544c137-f0d7-4e66-9def-7d605c4dd66c")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "S2-2835SRTA-60MA"
+			(at 0 -1 0)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "b2aff0fc-cfc2-4a78-b227-10553a292c36")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "4fb66e3d-6d7f-434e-8f0e-faaa819f471b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2f3908ef-a71e-481f-9dbe-bdca43946ca8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C2827311"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "dfea6458-147d-42d1-bbe2-b4849f7fed30")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "S2-2835SRTA-60MA"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "272ab233-92df-4523-b250-8bce9639492f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "TUOZHAN"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a5e570b1-8987-4b24-87a2-e82c6644cbee")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "85741488-8a35-4548-84e3-7664db070a2e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/c92ce74b-4d83-4aef-9f97-eeff1d53ae72")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.75 1.55)
+			(end 1.75 1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "0b976063-7dad-4ba2-9cc3-944a2057183f")
+		)
+		(fp_line
+			(start -1.75 -1.55)
+			(end 1.75 -1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "81a8fcce-bc3b-4b7e-bb87-9b9da3eabd24")
+		)
+		(fp_circle
+			(center -2.55 0)
+			(end -2.4 0)
+			(stroke
+				(width 0)
+				(type default)
+			)
+			(fill yes)
+			(layer "B.SilkS")
+			(uuid "4821e2f7-75d0-441e-99e9-7b1e4080d07f")
+		)
+		(fp_rect
+			(start -2.25 1.35)
+			(end 2.25 -1.35)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "ffdce5b7-5e76-400f-ad34-61904d99950d")
+		)
+		(fp_poly
+			(pts
+				(xy -1.75 0.7) (xy -1.05 1.4) (xy 1.75 1.4) (xy 1.75 -1.4) (xy -1.75 -1.4)
+			)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "7878306c-816b-4ad1-b45a-d633391cd854")
+		)
+		(fp_text user "LED_PLCC_2835_REV"
+			(at 0 -2.35 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(uuid "2841bf5b-e711-4646-88d5-e9792633ef41")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd rect
+			(at -1.375 0 180)
+			(size 1.25 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D15-K-Pad1)")
+			(uuid "cf57dbb9-9d71-4bca-b593-d704440626d2")
+		)
+		(pad "2" smd rect
+			(at 0.9 0 180)
+			(size 2.2 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D15-A-Pad2)")
+			(uuid "f5b7088a-e5d1-476a-a87f-86632700bf50")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
+	)
+	(footprint "bow_light_fp:LED_PLCC_2835_REV"
+		(layer "B.Cu")
+		(uuid "87e3e050-92cd-4570-bd6e-ad606b8a2a8e")
+		(at 8 56.3)
+		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
+		(property "Reference" "D12"
+			(at 0 1 180)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "a94f1116-8384-4e5f-b140-b691fa674b8b")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "S2-2835SRTA-60MA"
+			(at 0 -1 180)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "1563a7ff-a78b-4c2f-aa8a-81985714a7c0")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "507fa3c2-f0fc-46eb-9434-9671ebe7a84a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ac224ded-da73-46c4-83d2-ba711d4e28f1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C2827311"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6ab56bcd-678d-4780-9e4a-783386c5feaa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "S2-2835SRTA-60MA"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "47d6f37b-1a7a-4dd2-9cc5-510e1aa27174")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "TUOZHAN"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "04be689a-d05a-4bf4-bf46-7dacb85360b7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6f7f16fb-7442-4ce9-bc28-85ff5e38bd6a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/af42cc7e-f649-4ad0-a7eb-7b147544b18a")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.75 -1.55)
+			(end 1.75 -1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "8ab441e1-4ba4-4190-bd94-02d066e77f79")
+		)
+		(fp_line
+			(start -1.75 1.55)
+			(end 1.75 1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "db8d3dcf-e0f0-4c2a-9079-a1c9f78e92a2")
+		)
+		(fp_circle
+			(center -2.55 0)
+			(end -2.4 0)
+			(stroke
+				(width 0)
+				(type default)
+			)
+			(fill yes)
+			(layer "B.SilkS")
+			(uuid "a8476d26-bdee-45c8-a69c-866d43411c03")
+		)
+		(fp_rect
+			(start -2.25 1.35)
+			(end 2.25 -1.35)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "951a866c-1589-47d8-a1f4-b29a42a5b0ac")
+		)
+		(fp_poly
+			(pts
+				(xy -1.75 0.7) (xy -1.05 1.4) (xy 1.75 1.4) (xy 1.75 -1.4) (xy -1.75 -1.4)
+			)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "92e5768d-e952-4739-a5b9-d108e3846656")
+		)
+		(fp_text user "LED_PLCC_2835_REV"
+			(at 0 -2.35 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(uuid "ecdae78e-30d4-4f23-9449-b4437c2f4e96")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd rect
+			(at -1.375 0)
+			(size 1.25 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D12-K-Pad1)")
+			(uuid "03c5b021-b395-45b1-9820-6078e30c36dd")
+		)
+		(pad "2" smd rect
+			(at 0.9 0)
+			(size 2.2 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D12-A-Pad2)")
+			(uuid "23caa3c7-c482-4604-a274-c485838aa93b")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
+	)
+	(footprint "bow_light_fp:LED_PLCC_2835_REV"
+		(layer "B.Cu")
+		(uuid "abf56b7b-988c-4a44-a831-331648e1aec6")
+		(at 8 41.9)
+		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
+		(property "Reference" "D8"
+			(at 0 1 180)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "a70c9ff6-9a0f-4476-8f79-a02e8e1a9f25")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "S2-2835SRTA-60MA"
+			(at 0 -1 180)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "920e59e2-95c7-49f9-b4dc-341779e49b75")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "4557ca25-19c5-46d2-8943-d9d036f3cb01")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1845359b-11fa-4b91-8698-4b05b462ede4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C2827311"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "9845a7a4-99d3-43ec-b06f-4d4848c27d53")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "S2-2835SRTA-60MA"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "50010ff9-fa8d-4591-819c-d7cfcd00de80")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "TUOZHAN"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "58261497-f73f-4f77-a45b-d3a3683b0148")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0523a868-3840-408b-b98a-2af4784ca83b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/384d68a5-caa0-4233-93ea-02872572a314")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.75 -1.55)
+			(end 1.75 -1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "62068c1b-f850-47cf-9384-b55f08eac2cd")
+		)
+		(fp_line
+			(start -1.75 1.55)
+			(end 1.75 1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "580c68c9-a0a8-4ddc-9535-e1b98faa030f")
+		)
+		(fp_circle
+			(center -2.55 0)
+			(end -2.4 0)
+			(stroke
+				(width 0)
+				(type default)
+			)
+			(fill yes)
+			(layer "B.SilkS")
+			(uuid "abfbc740-b6ae-463a-b23e-b7e357ede4e1")
+		)
+		(fp_rect
+			(start -2.25 1.35)
+			(end 2.25 -1.35)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "cf3251ed-d709-4d0b-9f61-e8ea71259a0d")
+		)
+		(fp_poly
+			(pts
+				(xy -1.75 0.7) (xy -1.05 1.4) (xy 1.75 1.4) (xy 1.75 -1.4) (xy -1.75 -1.4)
+			)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "45964922-a528-449e-9f73-9808e6d17328")
+		)
+		(fp_text user "LED_PLCC_2835_REV"
+			(at 0 -2.35 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(uuid "a65e9502-7e3c-4481-894b-583a37cd4ff7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd rect
+			(at -1.375 0)
+			(size 1.25 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D8-K-Pad1)")
+			(uuid "e8872362-4c2a-4747-a3e6-0916890b48c2")
+		)
+		(pad "2" smd rect
+			(at 0.9 0)
+			(size 2.2 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D8-A-Pad2)")
+			(uuid "e16ad186-5042-4299-8f58-57cafbee8aab")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
+	)
+	(footprint "bow_light_fp:LED_PLCC_2835_REV"
+		(layer "B.Cu")
+		(uuid "adc2f4c5-08e6-4fb9-b26a-f96b85192c2d")
+		(at 8 70.7)
+		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
+		(property "Reference" "D16"
+			(at 0 1 180)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "dda194be-0864-46be-99d8-8fac1a6a64d5")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "S2-2835SRTA-60MA"
+			(at 0 -1 180)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "29181eec-7cb1-4da1-b118-b03dac8ad1c4")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "4de4f6f2-63b3-4cfe-b590-099e457966aa")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d5f78021-14a0-4cb0-945c-ea6e297e0a13")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C2827311"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6d2f6de2-92a4-4ad1-b8ac-b6b3824fdd42")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "S2-2835SRTA-60MA"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "16a41007-833b-4093-8a62-2709c06b490d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "TUOZHAN"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c4638897-b5fc-4558-b6cc-3e69de185fc1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "92549313-517c-4f51-bb31-1ca46de64ee5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/a6f5b528-8258-4a1c-9a92-76958d77763e")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.75 -1.55)
+			(end 1.75 -1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "75bf800b-9929-4b0b-82e5-d05415829140")
+		)
+		(fp_line
+			(start -1.75 1.55)
+			(end 1.75 1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "a471e48e-7c1b-4644-a1d7-778bc3da1845")
+		)
+		(fp_circle
+			(center -2.55 0)
+			(end -2.4 0)
+			(stroke
+				(width 0)
+				(type default)
+			)
+			(fill yes)
+			(layer "B.SilkS")
+			(uuid "b497c017-d20d-42da-bae1-2e489618768b")
+		)
+		(fp_rect
+			(start -2.25 1.35)
+			(end 2.25 -1.35)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "b3c22afd-a95b-4872-aded-2b8249835351")
+		)
+		(fp_poly
+			(pts
+				(xy -1.75 0.7) (xy -1.05 1.4) (xy 1.75 1.4) (xy 1.75 -1.4) (xy -1.75 -1.4)
+			)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "7f1862c5-936f-4bb4-819c-1c5156b9d885")
+		)
+		(fp_text user "LED_PLCC_2835_REV"
+			(at 0 -2.35 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(uuid "aac9f0d3-8e73-445a-afe0-1c2082a191b5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd rect
+			(at -1.375 0)
+			(size 1.25 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D16-K-Pad1)")
+			(uuid "8a786ea2-1233-4e4b-92dd-09f07c548e84")
+		)
+		(pad "2" smd rect
+			(at 0.9 0)
+			(size 2.2 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D16-A-Pad2)")
+			(uuid "af408f61-f918-4036-894b-51b113b9acfc")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
+	)
+	(footprint "bow_light_fp:LED_PLCC_2835_REV"
+		(layer "B.Cu")
+		(uuid "c3da6022-54e1-4c13-8e59-f09d5f014371")
+		(at 8 34.7)
+		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
+		(property "Reference" "D6"
+			(at 0 1 180)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "bfed0936-15bd-414d-b263-24ba397d513d")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "S2-2835SRTA-60MA"
+			(at 0 -1 180)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "130928cd-b61a-482d-80ad-8255355548db")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a51fad08-9ac2-4822-a381-9ebf9b406bdb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b0e35443-bc9d-488a-81bc-9748f6df3129")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C2827311"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "71c1f189-49bf-4590-9cd0-ca0a8c06a42a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "S2-2835SRTA-60MA"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ca202f15-960e-48c8-a7bf-7283751797af")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "TUOZHAN"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "dd9b8a30-88b7-405c-b04c-db7b5e520557")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d04bf090-6ffe-48b7-9c91-a008824afffb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/785d201c-79d5-4950-9506-57a9e9cc7d03")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.75 -1.55)
+			(end 1.75 -1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "02d1ed52-a6ae-43bb-8598-6e1dd0a5778c")
+		)
+		(fp_line
+			(start -1.75 1.55)
+			(end 1.75 1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "7946b827-5763-48b5-9dda-01f7a98285a7")
+		)
+		(fp_circle
+			(center -2.55 0)
+			(end -2.4 0)
+			(stroke
+				(width 0)
+				(type default)
+			)
+			(fill yes)
+			(layer "B.SilkS")
+			(uuid "b7f83b95-9e03-42c5-98ce-c864ad2cb01e")
+		)
+		(fp_rect
+			(start -2.25 1.35)
+			(end 2.25 -1.35)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "65d88ee5-3188-455e-af50-774efef015c0")
+		)
+		(fp_poly
+			(pts
+				(xy -1.75 0.7) (xy -1.05 1.4) (xy 1.75 1.4) (xy 1.75 -1.4) (xy -1.75 -1.4)
+			)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "27c36a81-67ac-40ee-a771-c5d05e8a359e")
+		)
+		(fp_text user "LED_PLCC_2835_REV"
+			(at 0 -2.35 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(uuid "b90afafb-2089-4e57-9c48-5f0e9efc116f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd rect
+			(at -1.375 0)
+			(size 1.25 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D6-K-Pad1)")
+			(uuid "31fc8e12-4328-47fe-9b3c-a8cacd8b98ae")
+		)
+		(pad "2" smd rect
+			(at 0.9 0)
+			(size 2.2 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D6-A-Pad2)")
+			(uuid "5312f6aa-a73e-4f9d-92f0-7eac6a62eefa")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
+	)
+	(footprint "bow_light_fp:LED_PLCC_2835_REV"
+		(layer "B.Cu")
+		(uuid "d078ef98-5c37-4d7d-a64c-ebdd0c73c812")
+		(at 8 59.9 180)
+		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
+		(property "Reference" "D13"
+			(at 0 1 0)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "875c7f98-6f77-4a3c-b330-237970b5522d")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "S2-2835SRTA-60MA"
+			(at 0 -1 0)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "5e28fab1-6794-496d-a7e7-bd228e361c75")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "43724480-77b9-4d87-a2ad-b49ef1050228")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "02368c07-54c5-484d-b549-1bfa653c88c4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C2827311"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8fd67fc7-15c4-4ce3-8d9b-99f812e96094")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "S2-2835SRTA-60MA"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c8ed553c-87db-411f-aa4f-b00a0feb08bb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "TUOZHAN"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "97e3bb64-3e34-4132-a0f9-4e2ca376d2c6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f6f6a547-b37b-46bf-934e-79a68552af0c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/44868f7b-7179-4dbb-adb4-406f40ea5992")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.75 1.55)
+			(end 1.75 1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "29a47cfd-ec9f-4ab1-ac30-95c8d8e9c2ed")
+		)
+		(fp_line
+			(start -1.75 -1.55)
+			(end 1.75 -1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "d117d810-33f2-4c2f-9a73-ab84fc6ac0e1")
+		)
+		(fp_circle
+			(center -2.55 0)
+			(end -2.4 0)
+			(stroke
+				(width 0)
+				(type default)
+			)
+			(fill yes)
+			(layer "B.SilkS")
+			(uuid "e18d80b1-1ee0-4519-933b-bbfd45ca45b9")
+		)
+		(fp_rect
+			(start -2.25 1.35)
+			(end 2.25 -1.35)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "84156f38-c9bd-44c2-8c37-877bd834a4bb")
+		)
+		(fp_poly
+			(pts
+				(xy -1.75 0.7) (xy -1.05 1.4) (xy 1.75 1.4) (xy 1.75 -1.4) (xy -1.75 -1.4)
+			)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "4d146bea-18ac-40c4-8177-7dc86dede04b")
+		)
+		(fp_text user "LED_PLCC_2835_REV"
+			(at 0 -2.35 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(uuid "459b340f-e6b3-4f1b-b473-f29e2c08d8b0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd rect
+			(at -1.375 0 180)
+			(size 1.25 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D13-K-Pad1)")
+			(uuid "e75e189a-64b4-4f62-9dac-4defb8810729")
+		)
+		(pad "2" smd rect
+			(at 0.9 0 180)
+			(size 2.2 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D13-A-Pad2)")
+			(uuid "b6300863-ecbd-4475-a89a-b277450eb639")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
+	)
+	(footprint "bow_light_fp:LED_PLCC_2835_REV"
+		(layer "B.Cu")
+		(uuid "d7fa8be8-885b-4887-ab75-1974bb35cbae")
+		(at 8 49.1)
+		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
+		(property "Reference" "D10"
+			(at 0 1 180)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "93859506-47fc-4eb4-8507-579bd182a100")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "S2-2835SRTA-60MA"
+			(at 0 -1 180)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "9f13a5b8-20c8-4b51-89b9-310f3151ea72")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8ab8410a-f764-4504-a967-e1a05a174bb0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "4e511b70-8094-4710-8afd-51d8a563b67d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C2827311"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a93ee77f-ba3e-41ff-a77b-d1ed14f6782b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "S2-2835SRTA-60MA"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e73e0d5f-35da-4b60-bd51-ad2b2adedc9c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "TUOZHAN"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "afe5471b-04ac-4698-a898-8b1bbff43148")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a2dccd9f-65ea-4775-88e3-248c972f48b6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/bdb91428-ceb0-4b2c-811a-a9f99b5e19b4")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.75 -1.55)
+			(end 1.75 -1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "5dd5a748-550a-4e1d-8083-5996dfe8b680")
+		)
+		(fp_line
+			(start -1.75 1.55)
+			(end 1.75 1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "c488d603-1531-4d48-a546-2729f1fe7e97")
+		)
+		(fp_circle
+			(center -2.55 0)
+			(end -2.4 0)
+			(stroke
+				(width 0)
+				(type default)
+			)
+			(fill yes)
+			(layer "B.SilkS")
+			(uuid "0f64b2e7-95c9-494c-8a33-b7f72ba5ffc9")
+		)
+		(fp_rect
+			(start -2.25 1.35)
+			(end 2.25 -1.35)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "ffff5717-1d4a-4d2f-81c8-ecd19a8dcd9c")
+		)
+		(fp_poly
+			(pts
+				(xy -1.75 0.7) (xy -1.05 1.4) (xy 1.75 1.4) (xy 1.75 -1.4) (xy -1.75 -1.4)
+			)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "27dd7555-4f1e-47b8-a6fe-bfac693603e4")
+		)
+		(fp_text user "LED_PLCC_2835_REV"
+			(at 0 -2.35 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(uuid "948ede95-fd24-4981-862d-56d48c0ed160")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd rect
+			(at -1.375 0)
+			(size 1.25 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D10-K-Pad1)")
+			(uuid "c30b8449-895d-4035-bb94-f8e5ec84731e")
+		)
+		(pad "2" smd rect
+			(at 0.9 0)
+			(size 2.2 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D10-A-Pad2)")
+			(uuid "18882fbe-24e2-4cde-9980-5a64a96f466a")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
+	)
+	(footprint "bow_light_fp:LED_PLCC_2835_REV"
+		(layer "B.Cu")
+		(uuid "dee6e7dc-485a-4331-ba8f-18811f4057d5")
+		(at 8 31.1 180)
+		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
+		(property "Reference" "D5"
+			(at 0 1 0)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "3603f7a1-510b-446f-9cae-bae298c7c97a")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "S2-2835SRTA-60MA"
+			(at 0 -1 0)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "83738634-c4db-456b-aa74-eabdf8267a9b")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "26055ef5-c12a-4f1f-ac7f-5c906c6b1b2c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "5e934e57-b2c0-4a05-8aac-390d0f883de4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C2827311"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d3ed82ee-aa69-4334-8dd7-c47d1e807d5a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "S2-2835SRTA-60MA"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f92f89a0-1763-4406-bb22-b76f919ba125")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "TUOZHAN"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "13766df8-a5ac-4423-919b-e71f2fc26f35")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a9781a2b-0d1d-49b8-ab4f-11dba3e8eb2c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/25e2ad0f-ab8d-49ee-98ef-87b016da66d2")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.75 1.55)
+			(end 1.75 1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "7bdcaa11-fd25-4abc-ba4b-e2208fea2b35")
+		)
+		(fp_line
+			(start -1.75 -1.55)
+			(end 1.75 -1.55)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "f97facd7-d16e-452a-8806-170d91c932b3")
+		)
+		(fp_circle
+			(center -2.55 0)
+			(end -2.4 0)
+			(stroke
+				(width 0)
+				(type default)
+			)
+			(fill yes)
+			(layer "B.SilkS")
+			(uuid "1a3ceab8-d0b3-4978-8d5f-efd8feefd327")
+		)
+		(fp_rect
+			(start -2.25 1.35)
+			(end 2.25 -1.35)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "dcbcb575-fc5b-495b-96e9-44c9178b011b")
+		)
+		(fp_poly
+			(pts
+				(xy -1.75 0.7) (xy -1.05 1.4) (xy 1.75 1.4) (xy 1.75 -1.4) (xy -1.75 -1.4)
+			)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "8a92d27e-1d2c-41bb-9210-776f079e69a1")
+		)
+		(fp_text user "LED_PLCC_2835_REV"
+			(at 0 -2.35 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(uuid "02224326-9db0-4c59-a2af-6f4d5de85bc5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd rect
+			(at -1.375 0 180)
+			(size 1.25 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D5-K-Pad1)")
+			(uuid "14b50bce-274b-4b6f-802e-f72868a75d17")
+		)
+		(pad "2" smd rect
+			(at 0.9 0 180)
+			(size 2.2 2.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "unconnected-(D5-A-Pad2)")
+			(uuid "17abd0dd-2b07-4b1d-aed0-6ceba0c9b0ae")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
+	)
 	(gr_line
 		(start 0.8 0)
 		(end 55.8 0)
@@ -1641,6 +5613,18 @@
 				(size 3 3)
 				(thickness 0.45)
 			)
+		)
+	)
+	(gr_text "D4-D19"
+		(at 12 54.5 90)
+		(layer "B.SilkS")
+		(uuid "491e3455-dfdf-42f0-a45d-fbdd33031a1a")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.225)
+			)
+			(justify mirror)
 		)
 	)
 	(embedded_fonts no)
