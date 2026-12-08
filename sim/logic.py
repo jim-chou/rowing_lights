@@ -105,7 +105,7 @@ Ssup pwr_clr 0 sgi 0 SWC
 """
 
 
-def netlist(vbat=3.7, sw1=(), sw2=(), bounce=1e-3, tstop=1.6, vtp=0.6, vtm=0.35, p_nav=1.2, p_st=0.68,
+def netlist(vbat=3.7, sw1=(), sw2=(), bounce=1e-3, tstop=1.6, vtp=0.6, vtm=0.35, p_nav=1.12, p_st=0.68,
             rbat=0.12, lbat=200e-9, vleak_ua=0, rbleed=0, memory=False, ctrl_pd=0, btn_rail=None,
             sup=False, sup_rc=True, vb_ramp="", q3_rg=47e3, q3_cgs=100e-9, r21=1e6):
     mr = "vbat" if memory else "vled"   # rail for U5, U6, R8, R9
