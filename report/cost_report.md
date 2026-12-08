@@ -27,6 +27,8 @@ Tariffs are the largest uncertainty. This report uses 37.5% on the assembled boa
 
 RowKraft sells a complete nav or stern light for $35, battery included, shipped from within the US. With shipping and sales tax that comes to about $76–78 per boat. It is the cheapest choice below about 13 boats. From about 13 boats up, Option B is cheapest: $11.50 per boat less than RowKraft at 20 boats and $27.14 less at 100. Option A beats RowKraft from about 20 boats, but by under $3 per boat until about 25, which is within the uncertainty of these estimates. It is clearly cheaper only from about 30 boats, by $4.09 per boat.
 
+The lights are not equally bright. As built, this board's sidelights are about 3 times brighter in red and 2.5–4 times in green than RowKraft's estimated output, and hold the 2 nm range for the whole charge; RowKraft's reach about 1 nm and dim as the battery runs down. The cost of that brightness is runtime: 4.7 hours in nav mode on this board's 1800 mAh cell, against RowKraft's 8 hours on 1200 mAh. Set to 1 nm, this board runs about 21 hours on its cell, or about 14 on RowKraft's. The stern light gives about 9 cd per face for 7.9 hours, about twice RowKraft's brightness on a full charge. RowKraft's 8 hours at 1 nm probably also depends on a green outside the COLREG colour limit. Appendix D has the details; the RowKraft figures are estimates, not measurements.
+
 ## Design options
 
 - **Option A, combined board:** one board design does both jobs. The SW2 button switches it between nav and stern mode, and each boat uses two of them. This is the board as designed today.
