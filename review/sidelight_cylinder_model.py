@@ -1,0 +1,283 @@
+"""Independent Monte Carlo of the nav board inside a white translucent cylinder.
+
+Differences from the first model (cyl.py):
+  * weighted rays and next-event estimation: every wall hit adds its exact contribution
+    to the intensity in each viewing direction, so results are for a point direction
+    (elevation 0 or +-5 deg), not an average over a +-10 deg band, and noise is low
+  * partial diffusion is a forward-scatter lobe (von Mises-Fisher, width sigma) about the
+    incident ray, not an unscattered straight-through ray
+  * LED X positions use the real board centre (outline 0.8..55.8 mm, centre 28.3)
+  * optional battery block on the green face, optional opaque caps, variable wall gap
+
+Coordinates (mm): X fore-aft along the board width, Y athwartships, Z up the cylinder axis.
+Board = plane Y=0, |X|<=27.5, |Z|<=54.5. Red on the -Y face (port), green on +Y (starboard).
+"""
+import numpy as np
+
+HALF_W, HALF_L = 27.5, 54.5
+XC = 28.3  # board centre in board x (outline 0.8..55.8)
+# LED positions (board x, board y). *_V1 = before the 2026-12-08 move; RED/GREEN = after it.
+RED_V1 = [(15.0, 34.7), (28.0, 44.4), (15.0, 54.2), (15.0, 38.3), (28.0, 48.0), (15.0, 57.8)]
+GREEN_V1 = [(15.0, 36.5), (28.0, 46.2), (15.0, 56.0)]
+RED = [(8.0, 34.7), (8.0, 44.4), (8.0, 54.2), (8.0, 38.3), (8.0, 48.0), (8.0, 57.8)]
+GREEN = [(12.5, 36.5), (12.5, 46.2), (12.5, 56.0)]
+WHITE = [(27.0, 36.5), (36.0, 46.2), (28.0, 56.0)]   # per face, back to back on both faces
+FLUX_WHITE_FACE = 72.0   # lm per face at 39.2 mA, typical grade (cost report basis)
+# battery keepout on F.Cu (green face): board x 5.9..49.9, y 72..106, 11 mm thick
+BAT_LO = np.array([5.9 - XC, 0.0, HALF_L - 106.0])
+BAT_HI = np.array([49.9 - XC, 11.0, HALF_L - 72.0])
+
+
+def basis(normal):
+    a = np.where(np.abs(normal[:, 0:1]) < 0.9, np.array([[1.0, 0, 0]]), np.array([[0, 1.0, 0]]))
+    t1 = np.cross(normal, a)
+    t1 /= np.linalg.norm(t1, axis=1, keepdims=True)
+    t2 = np.cross(normal, t1)
+    return t1, t2
+
+
+def cos_power(rng, normal, m=1.0):
+    """Directions with intensity ~ cos^m about per-ray normals (m=1 Lambertian)."""
+    n = len(normal)
+    u1, u2 = rng.random(n), rng.random(n)
+    ct = u1 ** (1.0 / (m + 1.0))
+    st = np.sqrt(1 - ct * ct)
+    phi = 2 * np.pi * u2
+    t1, t2 = basis(normal)
+    return (st * np.cos(phi))[:, None] * t1 + (st * np.sin(phi))[:, None] * t2 + ct[:, None] * normal
+
+
+class Lobe:
+    """Forward-scatter lobe: vMF about the incident direction, truncated to the outward hemisphere."""
+
+    def __init__(self, sigma_deg):
+        self.k = 1.0 / np.radians(sigma_deg) ** 2
+        k = self.k
+        self.C = k / (2 * np.pi * (1 - np.exp(-2 * k)))
+        # fraction of the lobe in the outward hemisphere as a function of mu = D.n
+        rng = np.random.default_rng(7)
+        self.mu = np.linspace(0, 1, 101)
+        m = 40000
+        u = rng.random(m)
+        w = 1 + np.log(u + (1 - u) * np.exp(-2 * k)) / k
+        phi = 2 * np.pi * rng.random(m)
+        sw = np.sqrt(np.clip(1 - w * w, 0, 1))
+        frac = []
+        for mu in self.mu:
+            sm = np.sqrt(1 - mu * mu)
+            # D = (sm, 0, mu); tangent basis e1 = (mu, 0, -sm), e2 = (0, 1, 0); z of sample:
+            z = sw * np.cos(phi) * (-sm) + w * mu
+            frac.append((z > 0).mean())
+        self.frac = np.maximum(np.array(frac), 1e-3)
+
+    def pdf(self, D, n, omega):
+        """Probability per steradian of leaving along omega (k x 3) for each ray: (rays x k)."""
+        mu = np.clip(np.einsum('ij,ij->i', D, n), 0, 1)
+        F = np.interp(mu, self.mu, self.frac)
+        dw = D @ omega.T
+        nw = n @ omega.T
+        return np.where(nw > 0, self.C * np.exp(self.k * (dw - 1)), 0.0) / F[:, None]
+
+
+def trace(leds, side, T, Rw, s, sigma, omega, R=28.5, H=115.0, RB=0.75, n_per=40000, m_led=1.0,
+          battery=False, R_bat=0.3, caps_opaque=False, xshift=0.0, yb=0.0, seed=1, wmin=1e-4, max_bounce=300):
+    """Returns (per-unit-flux intensity in each omega direction [1/sr], escaped fraction)."""
+    rng = np.random.default_rng(seed)
+    lobe = Lobe(sigma) if s < 1 else None
+    pts = [np.tile([bx - XC + xshift, 0.0, HALF_L - by], (n_per, 1)) for bx, by in leds]
+    p = np.vstack(pts)
+    p[:, 1] = yb + side * 1e-6   # yb: board plane offset from the cylinder axis (mm, + = starboard)
+    n = len(p)
+    d = cos_power(rng, np.tile([0, side, 0.0], (n, 1)), m_led)
+    w = np.full(n, 1.0 / n)
+    I = np.zeros(len(omega))
+    esc = 0.0
+    use_bat = battery and side > 0
+    for _ in range(max_bounce):
+        if not len(p):
+            break
+        a = d[:, 0] ** 2 + d[:, 1] ** 2
+        b = 2 * (p[:, 0] * d[:, 0] + p[:, 1] * d[:, 1])
+        c = p[:, 0] ** 2 + p[:, 1] ** 2 - R * R
+        disc = np.maximum(b * b - 4 * a * c, 0)
+        with np.errstate(divide='ignore', invalid='ignore'):
+            t_side = np.where(a > 1e-14, (-b + np.sqrt(disc)) / (2 * a), np.inf)
+            t_cap = np.where(d[:, 2] > 0, (H / 2 - p[:, 2]) / d[:, 2],
+                             np.where(d[:, 2] < 0, (-H / 2 - p[:, 2]) / d[:, 2], np.inf))
+            t_brd = np.where(np.abs(d[:, 1]) > 1e-14, (yb - p[:, 1]) / d[:, 1], np.inf)
+        t_brd = np.where(t_brd > 1e-7, t_brd, np.inf)
+        hb = p + np.where(np.isfinite(t_brd), t_brd, 0)[:, None] * d
+        t_brd = np.where((np.abs(hb[:, 0]) <= HALF_W) & (np.abs(hb[:, 2]) <= HALF_L), t_brd, np.inf)
+        t_bat = np.full(len(p), np.inf)
+        bat_axis = np.zeros(len(p), int)
+        if use_bat:
+            with np.errstate(divide='ignore', invalid='ignore'):
+                t1 = (BAT_LO - p) / d
+                t2 = (BAT_HI - p) / d
+            tn, tf = np.minimum(t1, t2), np.maximum(t1, t2)
+            tn = np.where(np.isnan(tn), -np.inf, tn)
+            tf = np.where(np.isnan(tf), np.inf, tf)
+            tmin, tmax = tn.max(axis=1), tf.min(axis=1)
+            hitb = (tmax >= tmin) & (tmin > 1e-7)
+            t_bat = np.where(hitb, tmin, np.inf)
+            bat_axis = tn.argmax(axis=1)
+        t = np.minimum(np.minimum(t_side, t_cap), np.minimum(t_brd, t_bat))
+        hit = p + t[:, None] * d
+        kind = np.where(t == t_bat, 3, np.where(t == t_brd, 2, np.where(t == t_cap, 1, 0)))
+        newp, newd, neww = hit.copy(), d.copy(), w.copy()
+        # ---- board
+        m2 = kind == 2
+        if m2.any():
+            sg = -np.sign(d[m2, 1])
+            bn = np.zeros((m2.sum(), 3))
+            bn[:, 1] = sg
+            newd[m2] = cos_power(rng, bn)
+            newp[m2, 1] = yb + sg * 1e-6
+            neww[m2] = w[m2] * RB
+        # ---- battery
+        m3 = kind == 3
+        if m3.any():
+            ax = bat_axis[m3]
+            bn = np.zeros((m3.sum(), 3))
+            bn[np.arange(m3.sum()), ax] = -np.sign(d[m3][np.arange(m3.sum()), ax])
+            newd[m3] = cos_power(rng, bn)
+            newp[m3] = hit[m3] + bn * 1e-6
+            neww[m3] = w[m3] * R_bat
+        # ---- wall and caps
+        mw = kind <= 1
+        if mw.any():
+            nrm = np.zeros((mw.sum(), 3))
+            k0 = kind[mw] == 0
+            nrm[k0, 0:2] = hit[mw][k0, 0:2] / R
+            nrm[~k0, 2] = np.sign(hit[mw][~k0, 2])
+            ww, Dw = w[mw], d[mw]
+            Tloc = np.full(mw.sum(), T)
+            if caps_opaque:
+                Tloc[~k0] = 0.0
+            esc += (ww * Tloc).sum()
+            nw = nrm @ omega.T
+            contrib = s * np.maximum(nw, 0) / np.pi
+            if lobe is not None:
+                contrib = contrib + (1 - s) * lobe.pdf(Dw, nrm, omega)
+            I += ((ww * Tloc)[:, None] * contrib).sum(axis=0)
+            newd[mw] = cos_power(rng, -nrm)
+            newp[mw] = hit[mw] - nrm * 1e-6
+            neww[mw] = ww * Rw
+        # Russian roulette on small weights
+        small = neww < wmin / n
+        if small.any():
+            surv = rng.random(small.sum()) < 0.25
+            idx = np.nonzero(small)[0]
+            neww[idx[surv]] *= 4
+            keep = np.ones(len(neww), bool)
+            keep[idx[~surv]] = False
+            newp, newd, neww = newp[keep], newd[keep], neww[keep]
+        p, d, w = newp, newd, neww
+    return I, esc
+
+
+def view_dirs(side, bow, angles, elev=0.0):
+    """Unit vectors at bow-relative azimuths, positive toward the light's own side.
+    bow = -1: the LED end of the board (board x = 0 edge) faces forward; +1: it faces aft."""
+    a = np.radians(np.asarray(angles, float))
+    e = np.radians(elev)
+    return np.stack([bow * np.cos(a) * np.cos(e), side * np.sin(a) * np.cos(e), np.full(len(a), np.sin(e))], axis=1)
+
+
+# Flux (lm) at the design currents, dimmest brightness grade
+FLUX_RED_REPORT = np.pi * 4.5 / 0.7 / np.cos(np.radians(56))      # 36 lm: cost report basis
+FLUX_GREEN_REPORT = np.pi * 4.7 / 0.7 / np.cos(np.radians(56))    # 38 lm: cost report basis (linear in current)
+FLUX_GREEN_DS = 3 * 71 * 0.265                                    # 56 lm: OSRAM flux-vs-current curve at 62.6 mA
+ANG = [0, 5, 10, 30, 90, -5, -10]
+
+
+def run(col, T, Rw, s, sigma, v1=False, **kw):
+    """v1=True uses the LED positions from before the move."""
+    leds, side = ((RED_V1 if v1 else RED), -1) if col == 'red' else ((GREEN_V1 if v1 else GREEN), 1)
+    om = np.vstack([view_dirs(side, -1, ANG), view_dirs(side, +1, ANG)])
+    I, esc = trace(leds, side, T, Rw, s, sigma, om, **kw)
+    return I[:len(ANG)], I[len(ANG):], esc
+
+
+# Usage: python sidelight_cylinder_model.py [validate|grid|sens|place|compare]   (needs numpy only)
+if __name__ == "__main__":
+    import sys
+    mode = sys.argv[1] if len(sys.argv) > 1 else 'grid'
+    fl = {'red': FLUX_RED_REPORT, 'green': FLUX_GREEN_DS}
+    print(f"flux: red {FLUX_RED_REPORT:.1f} lm (report basis), green {FLUX_GREEN_DS:.1f} lm (datasheet curve; report basis {FLUX_GREEN_REPORT:.1f} lm)")
+    if mode == 'validate':
+        # same cases as cyl.py at 100% diffusion, report flux for both colours
+        for name, T, Rw in (('T75 R20', .75, .20), ('T55 R40', .55, .40), ('T35 R55', .35, .55)):
+            for col, F in (('red', FLUX_RED_REPORT), ('green', FLUX_GREEN_REPORT)):
+                near, far, esc = run(col, T, Rw, 1.0, 0, n_per=60000, v1=True)
+                print(f"{name} {col:5s} loss {1-esc:4.0%} near " + ' '.join(f"{v*F:5.2f}" for v in near)
+                      + "   far " + ' '.join(f"{v*F:5.2f}" for v in far))
+    elif mode == 'grid':
+        mats = [('T85 R12 A3', .85, .12), ('T75 R21 A4', .75, .21), ('T65 R31 A4', .65, .31),
+                ('T50 R45 A5', .50, .45), ('T35 R57 A8', .35, .57), ('T20 R70 A10', .20, .70)]
+        diffs = [('Lambertian', 1.0, 0), ('lobe 42deg', 0.0, 42), ('lobe 30deg', 0.0, 30), ('lobe 18deg', 0.0, 18)]
+        print('angles (deg from bow, own side +):', ANG)
+        for name, T, Rw in mats:
+            for dn, s, sg in diffs:
+                for col in ('red', 'green'):
+                    near, far, esc = run(col, T, Rw, s, sg, battery=(col == 'green'))
+                    F = fl[col]
+                    print(f"{name:12s} {dn:11s} {col:5s} loss {1-esc:4.0%} | near " + ' '.join(f"{v*F:5.2f}" for v in near)
+                          + " | far " + ' '.join(f"{v*F:5.2f}" for v in far), flush=True)
+    elif mode == 'sens':
+        base = dict(T=.65, Rw=.31, s=1.0, sigma=0)
+        cases = [('base R28.5 RB.75', {}), ('gap 0.5 (R28.0)', dict(R=28.0)), ('gap 2 (R29.5)', dict(R=29.5)),
+                 ('gap 5 (R32.5)', dict(R=32.5)), ('RB 0.60', dict(RB=.60)), ('RB 0.85', dict(RB=.85)),
+                 ('caps opaque', dict(caps_opaque=True)), ('H 130', dict(H=130.0)),
+                 ('LED cos^1.3', dict(m_led=1.3)), ('elev +5', None), ('LEDs 8 mm fwd', dict(xshift=-8.0))]
+        for cn, kw in cases:
+            for col in ('red', 'green'):
+                if kw is None:
+                    leds, side = (RED, -1) if col == 'red' else (GREEN, 1)
+                    for el in (5.0, -5.0):
+                        om = np.vstack([view_dirs(side, -1, ANG, el), view_dirs(side, +1, ANG, el)])
+                        I, esc = trace(leds, side, omega=om, **base)
+                        print(f"elev {el:+.0f} {col:5s} loss {1-esc:4.0%} | near " + ' '.join(f"{v*fl[col]:5.2f}" for v in I[:7])
+                              + " | far " + ' '.join(f"{v*fl[col]:5.2f}" for v in I[7:]), flush=True)
+                    continue
+                near, far, esc = run(col, **base, **kw)
+                print(f"{cn:18s} {col:5s} loss {1-esc:4.0%} | near " + ' '.join(f"{v*fl[col]:5.2f}" for v in near)
+                      + " | far " + ' '.join(f"{v*fl[col]:5.2f}" for v in far), flush=True)
+        near, far, esc = run('green', **base, battery=True)
+        print(f"{'battery block':18s} green loss {1-esc:4.0%} | near " + ' '.join(f"{v*fl['green']:5.2f}" for v in near)
+              + " | far " + ' '.join(f"{v*fl['green']:5.2f}" for v in far))
+    elif mode == 'place':
+        # effect of moving the sidelight LEDs toward the forward edge (LED end forward)
+        ang2 = [0, 5, 10, 30, 90, 112.5]
+        walls = (('T65 Lambertian', .65, .31, 1, 0), ('T50 Lambertian', .50, .45, 1, 0),
+                 ('T75 lobe 42', .75, .21, 0, 42), ('T75 lobe 18', .75, .21, 0, 18))
+
+        def go(name, leds, side, F, **kw):
+            om = view_dirs(side, -1, ang2)
+            for mat, T, Rw, s, sg in walls:
+                I, esc = trace(leds, side, T, Rw, s, sg, om, **kw)
+                print(f"{name:24s} {mat:16s} " + ' '.join(f"{v*F:5.2f}" for v in I), flush=True)
+        print('angles', ang2)
+        go('red before move', RED_V1, -1, FLUX_RED_REPORT)
+        for sh in (-4, -8, -12):
+            go(f'red before, {-sh} mm fwd', RED_V1, -1, FLUX_RED_REPORT, xshift=sh)
+        go('red one column x=5', [(5.0, y) for _, y in RED], -1, FLUX_RED_REPORT)
+        go('red after move (x=8)', RED, -1, FLUX_RED_REPORT)
+        go('green before move', GREEN_V1, 1, FLUX_GREEN_DS, battery=True)
+        go('green after move (x=12.5)', GREEN, 1, FLUX_GREEN_DS, battery=True)
+    elif mode == 'compare':
+        # before and after the LED move, and the sternlight, at 0/10/30/90 (67.5 for white)
+        walls = (('T65 fully diffusing', .65, .31, 1, 0), ('T50 fully diffusing', .50, .45, 1, 0), ('T35 fully diffusing', .35, .57, 1, 0),
+                 ('T75 lobe 42', .75, .21, 0, 42), ('T85 lobe 18', .85, .12, 0, 18))
+        for mat, T, Rw, s, sg in walls:
+            print(mat)
+            for name, leds, side, F, kw in (('red before', RED_V1, -1, FLUX_RED_REPORT, {}), ('red after', RED, -1, FLUX_RED_REPORT, {}),
+                                            ('green before', GREEN_V1, 1, FLUX_GREEN_DS, dict(battery=True)), ('green after', GREEN, 1, FLUX_GREEN_DS, dict(battery=True))):
+                I, esc = trace(leds, side, T, Rw, s, sg, view_dirs(side, -1, [0, 10, 30, 90, 112.5]), n_per=80000, **kw)
+                print(f"  {name:13s} 0/10/30/90/112.5: " + ' '.join(f"{v*F:5.2f}" for v in I), flush=True)
+            # sternlight: both faces lit, viewed from astern (+X end), own side plus the other face's spill
+            ang = [0, 10, 30, 67.5, 90]
+            for name, leds in (('white as built', WHITE), ('white x=46', [(46.0, y) for _, y in WHITE])):
+                I, esc = trace(leds, -1, T, Rw, s, sg, np.vstack([view_dirs(-1, +1, ang), view_dirs(-1, +1, [-a for a in ang])]), n_per=80000)
+                tot = (I[:5] + I[5:]) * FLUX_WHITE_FACE
+                print(f"  {name:13s} 0/10/30/67.5/90 from astern: " + ' '.join(f"{v:5.2f}" for v in tot), flush=True)
