@@ -40,7 +40,7 @@ R21 is now 1 MΩ, R26 47 kΩ and C23 100 nF slow Q3's gate, and R25 47 kΩ sits 
 
 U9 (TPV803S, 2.93 V falling, open-drain) pulls U8 /CLR (PWR_CLR) low when the battery runs down. Its VDD comes from VBAT through R24 1k / C22 1 µF (τ = 1 ms).
 
-- **Cutoff point:** the light turns off at about 3.01 V open-circuit in nav mode and 2.98 V in stern mode, which is 2.93 V at VBAT under load.
+- **Cutoff point:** the light turns off at about 3.005 V open-circuit in nav mode and 2.975 V in stern mode (1.12 W and 0.68 W driver loads), which is 2.93 V at VBAT under load.
 - **Stays off:** pressing power does nothing until the cell recovers above about 2.94 V (the TPV803S has about 6 mV of hysteresis). The 200 ms release delay holds /CLR low after that.
 - **Filter:** without R24/C22, the turn-on dip at 3.1 V falsely clears U8. With the filter there are no false trips.
 - **Normal use:** the 3.7 V on/off/mode sequence is unchanged and the mode is still remembered.
