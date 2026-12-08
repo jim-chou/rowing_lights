@@ -1,4 +1,4 @@
-﻿"""System-level transient of the boatlight power path and button logic.
+"""System-level transient of the boatlight power path and button logic.
 
 Modelled from the current schematic:
   J2 battery (Rint, lead L) -> Q1 AO3401A reverse-polarity PFET, gate = R5 1M to VBAT, pulled down by Q2 AO3400A (gate = BAT_RAW)
@@ -6,7 +6,8 @@ Modelled from the current schematic:
   VBAT: C2 10u, C20/C21 100n.  U7 74LVC1G14 + U8 74LVC1G74 on VBAT:
      SW1 -> node18 (R20 47k pull-up, C18 100n) -> U7 -> PWR_CLK -> U8 toggle (D = /Q), /CLR = R21 1M / C19 100n POR
      U8 /Q = PWR_N -> R26 47k -> Q3 AO3401A gate (VBAT -> VLED), C23 100n from gate to VBAT (soft turn-on)
-  VLED: C3/C5/C9 4.7u, C14/C15 100n.  U6 74LVC1G14 + U5 74LVC1G74 on VLED:
+  VLED: C3/C5/C9 4.7u.  U6 74LVC1G14 + U5 74LVC1G74 with C14/C15 100n, on VBAT when a case sets
+  "memory": true (the board as built; every case file does) and on VLED otherwise (the earlier board):
      SW2 -> BTN (R8 47k, C16 100n) -> U6 -> BTN_CLK -> U5 toggle, /CLR = R9 100k / C17 100n POR
      U5 /Q = EN_NAV (C12 100n) -> U2/U3 CTRL,  U5 Q = EN_STERN (C13 100n) -> U4 CTRL
   LED drivers replaced by behavioural loads: input power taken from drivers.py results, TPS61165 CTRL
@@ -64,7 +65,7 @@ G{name}r 0 {name}rp cur = V({name}en) > 0.5 ? 1u/6.8m : -1
 C{name}r {name}rp 0 1u
 D{name}r1 {name}rp {name}hi DCL
 D{name}r2 0 {name}rp DCL
-B{name}ld vled 0 I = max(V({name}rp), 0) * {pin} / max(V(vled), 1.5) + (V({name}en) > 0.5 ? 0 : 1e-6)
+B{name}ld vled 0 I = min(max(V({name}rp), 0), 1) * {pin} / max(V(vled), 1.5) + (V({name}en) > 0.5 ? 0 : 1e-6)
 """
 
 
@@ -88,7 +89,8 @@ def sw_pwl(events, bounce):
 
 
 def sup_block(sup, rc):
-    """U9 TLV803EA29 on U8 /CLR: open-drain, VIT- 2.93 V, +1.2 % hysteresis, VDD through R24 1k / C22 1 uF.
+    """U9 TPV803S on U8 /CLR: open-drain, 2.93 V falling, VDD through R24 1k / C22 1 uF.
+    The model releases at 2.965 V (+1.2 %); the real part has about 6 mV of hysteresis.
     Glitch immunity is a ~10 us filter on the comparator; the 200 ms release delay is left out
     (R21/C19 still delay the /CLR release by ~100 ms)."""
     if not sup:
@@ -203,6 +205,7 @@ def run(label, **kw):
     errs = [l for l in ngs.LOG if "rror" in l or "abort" in l.lower() or "too small" in l]
     ngs.cmd("destroy all"); ngs.cmd("remcirc")
     raw = np.loadtxt(out)
+    os.remove(out)  # the text dump is far larger than the .npz and holds the same data
     t = raw[:, 0]
     d = {v: raw[:, 2 * i + 1] for i, v in enumerate(VECS)}
     np.savez_compressed(f"lg_{label}.npz", t=t, **{k[2:-1] if k.startswith('v(') else 'ib': v for k, v in d.items()})

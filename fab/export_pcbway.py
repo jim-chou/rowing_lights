@@ -3,12 +3,17 @@
 Runs the PCBWay Fabrication Toolkit plugin's own export code with KiCad's Python,
 without the GUI. It reads the board and never saves it.
 
+Two things differ from the plugin's own output:
+  - the User.Comments gerber is left out of gerbers.zip (it holds notes outside the outline);
+  - positions.csv keeps only the parts that are in bom.csv, so the fiducials are dropped
+    (the test pads are already excluded from position files in the board).
+
 Usage:  "C:/Program Files/KiCad/10.0/bin/python.exe" -I fab/export_pcbway.py PLUGIN_DIR BOARD OUT_DIR
   PLUGIN_DIR  .../KiCad/10.0/3rdparty/plugins/com_github_pcbway_PCBWay-Fabrication-Toolkit-for-KiCad
   BOARD       kicad_project/boatlight.kicad_pcb
   OUT_DIR     a scratch folder (it is deleted first); copy the four files into fab/pcbway/
 """
-import importlib.util, os, shutil, sys, types
+import csv, importlib.util, os, shutil, sys, types
 plug, board_path, out = sys.argv[1:4]
 pkg = types.ModuleType("pcbwaytk"); pkg.__path__ = [plug]; sys.modules["pcbwaytk"] = pkg
 for name in ("config", "utils", "process"):
@@ -21,8 +26,16 @@ P = sys.modules["pcbwaytk.process"].PCBWayProcess()
 if os.path.exists(out): shutil.rmtree(out)
 g = os.path.join(out, "gerber"); os.makedirs(g)
 P.get_gerber_file(g); P.get_netlist_file(out); P.get_components_file(out)
+for f in os.listdir(g):
+    if "User_Comments" in f: os.remove(os.path.join(g, f))
 shutil.make_archive(os.path.join(out, "gerbers"), "zip", g); shutil.rmtree(g)
 b = P.get_basename()
 for src, dst in ((b + "_bom.csv", "bom.csv"), (b + "_positions.csv", "positions.csv"), (b + "_netlist.ipc", "netlist.ipc")):
     os.replace(os.path.join(out, src), os.path.join(out, dst))
+with open(os.path.join(out, "bom.csv"), newline="", encoding="utf-8-sig") as f:
+    in_bom = {d.strip() for r in csv.DictReader(f) for d in r["Designator"].split(",")}
+pos = os.path.join(out, "positions.csv")
+with open(pos, "rb") as f: lines = f.read().splitlines(keepends=True)
+keep = [lines[0]] + [l for l in lines[1:] if l.split(b",")[4].decode() in in_bom]
+with open(pos, "wb") as f: f.writelines(keep)
 print(P.get_gerber_parameter()); print(sorted(os.listdir(out)))

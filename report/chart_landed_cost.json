@@ -43,50 +43,50 @@
   "rows": [
     {
       "boats": 5,
-      "A: Combined": 117.02,
-      "B: Split": 135.89,
+      "A: Combined": 117.12,
+      "B: Split": 135.99,
       "RowKraft": 77.94
     },
     {
       "boats": 10,
-      "A: Combined": 87.14,
-      "B: Split": 88.94,
+      "A: Combined": 87.24,
+      "B: Split": 89.04,
       "RowKraft": 76.86
     },
     {
       "boats": 15,
-      "A: Combined": 77.05,
-      "B: Split": 73.48,
+      "A: Combined": 77.15,
+      "B: Split": 73.58,
       "RowKraft": 76.5
     },
     {
       "boats": 20,
-      "A: Combined": 72.01,
-      "B: Split": 65.75,
+      "A: Combined": 72.11,
+      "B: Split": 65.85,
       "RowKraft": 76.32
     },
     {
       "boats": 25,
-      "A: Combined": 68.98,
-      "B: Split": 61.04,
+      "A: Combined": 69.08,
+      "B: Split": 61.14,
       "RowKraft": 76.21
     },
     {
       "boats": 30,
-      "A: Combined": 67.22,
-      "B: Split": 57.89,
+      "A: Combined": 67.03,
+      "B: Split": 57.99,
       "RowKraft": 76.14
     },
     {
       "boats": 50,
-      "A: Combined": 62.83,
-      "B: Split": 51.61,
+      "A: Combined": 62.93,
+      "B: Split": 51.71,
       "RowKraft": 75.99
     },
     {
       "boats": 100,
-      "A: Combined": 59.61,
-      "B: Split": 46.8,
+      "A: Combined": 59.71,
+      "B: Split": 46.9,
       "RowKraft": 75.88
     }
   ],

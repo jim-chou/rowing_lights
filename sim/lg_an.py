@@ -1,4 +1,4 @@
-﻿import sys, numpy as np
+import sys, numpy as np
 lab = sys.argv[1]
 z = np.load(f"lg_{lab}.npz"); t = z["t"]
 def at(n, tt): return float(np.interp(tt, t, z[n]))
@@ -14,7 +14,7 @@ for c in checks:
     print(f"{c:5.3f}  {at('vbat',c):5.2f} {at('vled',c):5.2f} {at('pwr_n',c):5.2f}  {at('nclr',c):5.2f} {at('en_nav',c):5.2f}  {at('en_stern',c):5.2f}  {at('navrp',c):4.2f}  {at('strp',c):4.2f}  {-at('ib',c)*1e3:7.1f}")
 ib = -z["ib"]
 k = np.argmax(ib); print(f"peak battery current {ib[k]:.2f} A at {t[k]:.6f} s")
-for a, b in [(0.099, 0.103), (1.399, 1.403)]:
+for a, b in [(0.099, 0.13), (1.499, 1.53), (2.799, 2.83)]:  # the three turn-ons in the case files
     m = (t > a) & (t < b)
     if m.any():
         kk = np.argmax(ib[m]); w = t[m][ib[m] > 1.0]
