@@ -1,0 +1,23 @@
+﻿import sys, numpy as np
+lab = sys.argv[1]
+z = np.load(f"lg_{lab}.npz"); t = z["t"]
+def at(n, tt): return float(np.interp(tt, t, z[n]))
+def edges(n, vccn, th=0.5):
+    x = z[n] > th * np.maximum(z[vccn], 0.8)
+    i = np.where(np.diff(x.astype(int)) == 1)[0]
+    return [round(float(t[k]), 5) for k in i]
+print("PWR_CLK rising edges:", edges("pwr_clk", "vbat"))
+print("BTN_CLK rising edges:", edges("btn_clk", sys.argv[3] if len(sys.argv) > 3 else "vled"))
+checks = [float(x) for x in sys.argv[2].split(",")] if len(sys.argv) > 2 else []
+print(" t      VBAT  VLED  PWR_N  NCLR  EN_NAV EN_ST  navP  stP   Ibat(mA)")
+for c in checks:
+    print(f"{c:5.3f}  {at('vbat',c):5.2f} {at('vled',c):5.2f} {at('pwr_n',c):5.2f}  {at('nclr',c):5.2f} {at('en_nav',c):5.2f}  {at('en_stern',c):5.2f}  {at('navrp',c):4.2f}  {at('strp',c):4.2f}  {-at('ib',c)*1e3:7.1f}")
+ib = -z["ib"]
+k = np.argmax(ib); print(f"peak battery current {ib[k]:.2f} A at {t[k]:.6f} s")
+for a, b in [(0.099, 0.103), (1.399, 1.403)]:
+    m = (t > a) & (t < b)
+    if m.any():
+        kk = np.argmax(ib[m]); w = t[m][ib[m] > 1.0]
+        print(f"  turn-on window {a}: peak {ib[m][kk]:.2f} A, >1 A for {(w[-1]-w[0])*1e6 if len(w) else 0:.1f} us, VBAT min {z['vbat'][m].min():.2f} V")
+m = t > 0.001
+print(f"VBAT min after insertion {z['vbat'][m].min():.3f} V at {t[m][np.argmin(z['vbat'][m])]:.5f}")

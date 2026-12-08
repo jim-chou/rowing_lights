@@ -1,0 +1,14 @@
+[
+{"label":"nav_4V2","mode":"nav","vbat":4.2},
+{"label":"nav_3V7","mode":"nav","vbat":3.7},
+{"label":"nav_3V0","mode":"nav","vbat":3.0},
+{"label":"nav_2V6","mode":"nav","vbat":2.6},
+{"label":"nav_3V0_hiVf","mode":"nav","vbat":3.0,"vf_r":2.4,"vf_g":3.3},
+{"label":"nav_4V2_loVf","mode":"nav","vbat":4.2,"vf_r":1.8,"vf_g":2.6},
+{"label":"st_4V2","mode":"stern","vbat":4.2},
+{"label":"st_3V7","mode":"stern","vbat":3.7},
+{"label":"st_3V0","mode":"stern","vbat":3.0},
+{"label":"st_2V6","mode":"stern","vbat":2.6},
+{"label":"st_3V0_hiVf","mode":"stern","vbat":3.0,"vf_w":2.9},
+{"label":"st_4V2_loVf","mode":"stern","vbat":4.2,"vf_w":2.6}
+]

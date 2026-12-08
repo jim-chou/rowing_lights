@@ -12,3 +12,8 @@ _autosave-*
 # Downloaded plugin packages
 *.kicad-jlcpcb-tools_*.zip
 kicad_project/com.github.*.zip
+
+# Simulation outputs and caches
+sim/lg_*.txt
+sim/lg_*.npz
+__pycache__/
