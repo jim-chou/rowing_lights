@@ -19,17 +19,18 @@ ngspice transients of the boatlight, run through KiCad 10's bundled `ngspice.dll
 - **Drivers:** red 46.5 mA, green 62.5 mA and white 39.2 mA (R3 5.1 Ω), held from 4.2 V down to UVLO. Efficiency is 90–95%. Battery current is 241–472 mA in nav mode and 152–280 mA in stern mode. Full numbers are in `results_drivers.json`, regenerated with R3 5.1 Ω on 2026-12-08.
 - **Mode memory:** across the 2.7, 3.0, 3.7 and 4.2 V cases, with up to 3 ms of contact bounce, stern and nav each survive a power-off/on cycle.
   - Connecting a battery always starts in nav, because the R9/C17 power-on reset clears U5.
-  - At re-power, VBAT dips to 2.4–3.2 V for about 12 µs. /CLR stays high and the EN lines never flip.
-- **Inrush:** the first power-on after the battery is connected draws a 3.4–8 A spike for about 12 µs. VBAT dips to 1.85–2.4 V.
+  - At re-power, VBAT sags by about 0.09 V at most (to 2.61 V in the 2.7 V case, 3.65 V at 3.7 V) with no fast spike. /CLR stays high and the EN lines never flip.
+- **Inrush:** with R26/C23 there is no spike at power-on. The battery current rises to the running draw, peaking at 0.32–0.45 A (before R26/C23: a 3.4–8 A spike for about 12 µs, with VBAT down to 1.85–2.4 V).
+  - Connecting the battery charges the input capacitors with a 2.3–3.2 A pulse that lasts 14–17 µs of the model's 20 µs battery ramp. VBAT follows the ramp and does not dip afterwards.
 - **Standby:** with the light off, the simulated draw is about 3.7 µA (R5 only).
   - The model's logic outputs are ideal sources, so it leaves out two currents: the high EN line driving its TPS61165 CTRL pull-down (400 kΩ–1.6 MΩ, about 2–9 µA) and the logic chips' own supply current.
   - Estimated real draw is about 20 µA typical with nav stored, up to about 80 µA worst case (design review S4).
 
 ## Board changes (2026-12-08)
 
-R21 is now 1 MΩ, R26 47 kΩ and C23 100 nF slow Q3's gate, and R25 47 kΩ sits across Q1. `logic.py` and `revpol.py` model these by default, so the dip and inrush figures above are from before the change.
+R21 is now 1 MΩ, R26 47 kΩ and C23 100 nF slow Q3's gate, and R25 47 kΩ sits across Q1. `logic.py` and `revpol.py` model these by default. The mode-memory, dip and inrush figures above were rerun with them on 2026-12-08, with 1.12 W nav and 0.68 W stern driver loads.
 
-- **Turn-on (R26/C23, τ = 4.7 ms):** the VBAT minimum at turn-on is 3.64 V at 3.7 V (was 2.22 V), 2.92 V at 3.0 V (was 1.96 V) and 4.15 V at 4.2 V (was 2.41 V). The peak battery current falls from 6.4 A to 0.34 A. VLED reaches 90% in 1.6–2.3 ms.
+- **Turn-on (R26/C23, τ = 4.7 ms):** the VBAT minimum at turn-on is 3.65 V at 3.7 V (was 2.22 V), 2.92 V at 3.0 V (was 1.96 V) and 4.15 V at 4.2 V (was 2.41 V). The peak battery current at 3.7 V falls from 6.4 A to 0.32 A. VLED reaches 90% in 1.5–2.3 ms.
 - **Turn-off:** the battery current is under 10 mA after 4–6 ms. The U9 cutoff still trips at 2.93 V at VBAT and the light stays off.
 - **Worst case** (Q3 Vth −0.5 V, 0.25 Ω pack, 3.0 V): 2.88 V with R26/C23, 1.36 V without.
 - **Jump start (R25):** with USB present, a tripped pack (0 V behind 300 kΩ) now turns Q1 on. Without R25 it never starts. It still starts with a pack as low as 25 kΩ at Q2's maximum threshold.
