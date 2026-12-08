@@ -13,14 +13,14 @@
     {"name": "Rowkraft", "color": "#1aa36f", "dashed": true, "label_start": false}
   ],
   "rows": [
-    {"boats": 5,   "A: Combined": 113.19, "B: Split": 124.14, "Rowkraft": 77.94},
-    {"boats": 10,  "A: Combined": 88.52,  "B: Split": 84.41,  "Rowkraft": 76.86},
-    {"boats": 15,  "A: Combined": 80.17,  "B: Split": 71.36,  "Rowkraft": 76.50},
-    {"boats": 20,  "A: Combined": 75.99,  "B: Split": 64.83,  "Rowkraft": 76.32},
-    {"boats": 25,  "A: Combined": 73.49,  "B: Split": 60.84,  "Rowkraft": 76.21},
-    {"boats": 30,  "A: Combined": 72.07,  "B: Split": 58.18,  "Rowkraft": 76.14},
-    {"boats": 50,  "A: Combined": 68.38,  "B: Split": 52.85,  "Rowkraft": 75.99},
-    {"boats": 100, "A: Combined": 65.68,  "B: Split": 48.76,  "Rowkraft": 75.88}
+    {"boats": 5,   "A: Combined": 113.16, "B: Split": 124.13, "Rowkraft": 77.94},
+    {"boats": 10,  "A: Combined": 88.49,  "B: Split": 84.39,  "Rowkraft": 76.86},
+    {"boats": 15,  "A: Combined": 80.14,  "B: Split": 71.34,  "Rowkraft": 76.50},
+    {"boats": 20,  "A: Combined": 75.96,  "B: Split": 64.82,  "Rowkraft": 76.32},
+    {"boats": 25,  "A: Combined": 73.46,  "B: Split": 60.82,  "Rowkraft": 76.21},
+    {"boats": 30,  "A: Combined": 72.04,  "B: Split": 58.16,  "Rowkraft": 76.14},
+    {"boats": 50,  "A: Combined": 68.35,  "B: Split": 52.84,  "Rowkraft": 75.99},
+    {"boats": 100, "A: Combined": 65.65,  "B: Split": 48.75,  "Rowkraft": 75.88}
   ],
   "markers": [
     {"x": 8,  "label_y": 128, "label": "B beats A from ≈ 8 boats"},
