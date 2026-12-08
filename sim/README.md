@@ -16,7 +16,7 @@ ngspice transients of the boatlight, run through KiCad 10's bundled `ngspice.dll
 
 ## Results (2026-12-07, after moving U5, U6, R8, R9, C14 and C15 to VBAT)
 
-- **Drivers:** red 46.5 mA, green 62.5 mA and white 42.5 mA, held from 4.2 V down to UVLO. White is now 39.2 mA (R3 5.1 Ω since commit `f235aba`); `drivers.py` uses 5.1 Ω, but `results_drivers.json` is from the 4.7 Ω run and has not been regenerated. Efficiency is 89–95%. Battery current is 241–472 mA in nav mode and 166–309 mA in stern mode. Full numbers are in `results_drivers.json`.
+- **Drivers:** red 46.5 mA, green 62.5 mA and white 39.2 mA (R3 5.1 Ω), held from 4.2 V down to UVLO. Efficiency is 90–95%. Battery current is 241–472 mA in nav mode and 152–280 mA in stern mode. Full numbers are in `results_drivers.json`, regenerated with R3 5.1 Ω on 2026-12-08.
 - **Mode memory:** across the 2.7, 3.0, 3.7 and 4.2 V cases, with up to 3 ms of contact bounce, stern and nav each survive a power-off/on cycle.
   - Connecting a battery always starts in nav, because the R9/C17 power-on reset clears U5.
   - At re-power, VBAT dips to 2.4–3.2 V for about 12 µs. /CLR stays high and the EN lines never flip.
