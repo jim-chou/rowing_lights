@@ -17,3 +17,4 @@ kicad_project/com.github.*.zip
 sim/lg_*.txt
 sim/lg_*.npz
 __pycache__/
+report/build/

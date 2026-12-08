@@ -1,0 +1,310 @@
+<!--
+Source of "Boat Light Production Cost Report.pdf". Edit this file, then run:
+    python report/build.py
+Supported Markdown: # / ## / ### headings, paragraphs, "- " bullets, pipe tables,
+**bold**, *italic*, [links](url), ![images](path). [TOC] lists the ## headings.
+An image whose path ends in .json is drawn as a chart from that file
+(see chart_landed_cost.json). Images on one line sit side by side.
+-->
+
+# Boat Light Production Cost Report
+
+Dec 8, 2026 · Jim
+
+**Contents**
+
+[TOC]
+
+## Summary
+
+There are two ways to build the light set: **Option A**, one combined board that serves as either the nav or the stern light (two per boat), and **Option B**, split boards (a dedicated nav board and a dedicated stern board, one of each per boat). Option A costs less below about 8 boats, because it needs only one order and one set of setup fees. From about 8 boats up, Option B costs less: $84.41 vs $88.52 per boat at 10 boats, and $52.85 vs $68.38 at 50.
+
+Shipping, tariffs and sales tax add about 55–80% to the factory price. US contract assembly would likely cost $150–400 or more per boat at these quantities.
+
+Tariffs are the largest uncertainty. This report uses 37.5% on the assembled boards, the rate for parts of marine navigation lights (HTS 8531.90.30.00). If the rate were 27.5%, landed costs would fall by about $105–160 at 50 boats.
+
+Rowkraft sells a complete nav or stern light for $35, battery included, shipped from within the US. With shipping and sales tax that comes to about $76–78 per boat. It is the cheapest choice below about 13 boats. From about 13 boats up, Option B is cheapest: $11.49 per boat less than Rowkraft at 20 boats and $27.12 less at 100. Option A beats Rowkraft from about 20 boats, but by under $3 per boat until about 25, which is within the uncertainty of these estimates. It is clearly cheaper only from about 30 boats, by $4.06 per boat.
+
+## Design options
+
+- **Option A, combined board:** one board design does both jobs. The SW2 button switches it between nav and stern mode, and each boat uses two of them. This is the board as designed today.
+- **Option B, split boards:** a dedicated nav board and a dedicated stern board, one of each per boat. Each is the combined board with the unused circuits taken out.
+
+The combined board has 85 parts, the nav board 63 and the stern board 51. Appendix A lists exactly what each board leaves out.
+
+## Cost per board without setup fees
+
+Not counting setup fees, a combined board costs about $16. In Option B, a nav board costs about $11 and a stern board about $8, so a boat's pair costs about $19 against about $32 for two combined boards. These figures cover the bare PCB, parts at JLCPCB's single-unit prices and assembly per solder joint. They leave out setup and stencil fees, Extended-part fees, the battery, shipping, tariffs and tax.
+
+| Boards per order | A: Combined board | B: Nav board | B: Stern board |
+| --- | --- | --- | --- |
+| 5 | $16.35 | $11.53 | $8.42 |
+| 10 | $15.75 | $10.93 | $7.82 |
+| 20 | $15.55 | $10.73 | $7.62 |
+| 50 | $15.35 | $10.53 | $7.42 |
+| 100 | $15.25 | $10.43 | $7.32 |
+
+The biggest single costs are the three OSLON green LEDs ($4.83, nav only), the six LM301H white LEDs ($2.78, stern only), the two USB-C sockets ($0.92, both) and the SW1 on/off circuit ($1.15, both).
+
+**Battery, not included above.** Each board needs one YDL 113442 battery. Most of its cost is charged per board; only the base shipping charge is per order:
+
+| Battery cost | Charged | Amount |
+| --- | --- | --- |
+| Battery | per board | $5.50 |
+| Tariff (35% of the battery price) | per board | $1.93 |
+| Shipping | per board | $0.40 |
+| Sales tax (8.25%) | per board | $0.64 |
+| **Total per board** | | **$8.47** |
+| Shipping base charge, with sales tax | per order | $16.24 |
+
+Spread over the order, that is $10.09 per board at 10 batteries, $9.28 at 20, $8.80 at 50 and $8.63 at 100, or about $17–20 per boat, since each boat has two boards in either option. The landed-cost figures later in this report include it.
+
+## Order size needed to reach a price target
+
+The target here is $35 per board, Rowkraft's price for a complete light. At factory prices with one battery per board, every board gets under $35 on a small order of 5–8 boards. These are factory prices before shipping, tariffs and tax. Each order also pays fixed fees, whatever its size:
+
+| Fixed cost per order | A: Combined board | B: Nav board | B: Stern board |
+| --- | --- | --- | --- |
+| Assembly setup | $50.00 | $50.00 | $50.00 |
+| Stencils, both sides | $15.72 | $15.72 | $15.72 |
+| Extended-part fees ($3 each) | $33.00 | $30.00 | $27.00 |
+| **Total** | **$98.72** | **$95.72** | **$92.72** |
+
+Option A pays these fees once per production run; Option B pays them twice, once for each board design ($188.44 in all).
+
+JLCPCB makes bare boards in batches of 5, 10, 15 and so on, but can assemble fewer than it makes. The counts below allow for paying for the whole batch.
+
+| Under $35 per board | A: Combined board | B: Nav board | B: Stern board |
+| --- | --- | --- | --- |
+| Factory price, with battery | 8 boards at $33.84 each, $270.72 total (batch of 10) | 6 boards at $33.04 each, $198.24 total (batch of 10) | 5 boards at $32.46 each, $162.32 total (batch of 5) |
+| Delivered, with shipping, tariffs and tax | about 80 boards (40 boats) | 21 boards | 13 boards |
+
+Once shipping, tariffs and tax are added, the stern board gets under $35 at 13 boards and the nav board at 21, with both ordered together in equal numbers. The combined board needs about 80 boards (40 boats). For comparison, a Rowkraft light comes to about $38–39 delivered once its shipping and sales tax are added.
+
+## Landed cost per order
+
+For 10 boats, Option A costs $885 delivered and Option B $844. At 50 boats it is $3,419 against $2,643. Each boat gets one nav and one stern light, each with a battery. Either option ships from JLCPCB in one combined DHL shipment.
+
+**Option A (combined board): cost breakdown per order**
+
+| Boats | Boards | Factory price | Shipping | Brokerage | Tariffs | Sales tax | **Total** |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 5 | 10 | $311 | $59 | $40 | $124 | $32 | **$566** |
+| 10 | 20 | $520 | $73 | $40 | $200 | $52 | **$885** |
+| 15 | 30 | $727 | $87 | $40 | $277 | $72 | **$1,203** |
+| 20 | 40 | $934 | $101 | $40 | $353 | $92 | **$1,520** |
+| 25 | 50 | $1,141 | $115 | $40 | $429 | $112 | **$1,837** |
+| 30 | 60 | $1,354 | $129 | $40 | $508 | $132 | **$2,162** |
+| 50 | 100 | $2,174 | $185 | $40 | $810 | $210 | **$3,419** |
+| 100 | 200 | $4,229 | $325 | $40 | $1,567 | $407 | **$6,568** |
+
+**Option B (split boards): cost breakdown per order**
+
+| Boats | Boards | Factory price | Shipping | Brokerage | Tariffs | Sales tax | **Total** |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 5 | 10 | $343 | $59 | $40 | $144 | $35 | **$621** |
+| 10 | 20 | $486 | $73 | $40 | $196 | $49 | **$844** |
+| 15 | 30 | $631 | $87 | $40 | $249 | $64 | **$1,070** |
+| 20 | 40 | $775 | $101 | $40 | $302 | $79 | **$1,297** |
+| 25 | 50 | $919 | $115 | $40 | $354 | $93 | **$1,521** |
+| 30 | 60 | $1,062 | $129 | $40 | $406 | $108 | **$1,745** |
+| 50 | 100 | $1,635 | $185 | $40 | $616 | $166 | **$2,643** |
+| 100 | 200 | $3,062 | $325 | $40 | $1,137 | $311 | **$4,876** |
+
+**Both options, delivered**
+
+| Boats | A: per board | A: order total | B: nav board | B: stern board | B: order total | Lower-cost option |
+| --- | --- | --- | --- | --- | --- | --- |
+| 5 | $56.59 | $566 | $65.42 | $58.72 | $621 | A, by $55 |
+| 10 | $44.26 | $885 | $45.16 | $39.25 | $844 | B, by $41 |
+| 15 | $40.08 | $1,203 | $38.48 | $32.88 | $1,070 | B, by $132 |
+| 20 | $38.00 | $1,520 | $35.13 | $29.70 | $1,297 | B, by $223 |
+| 25 | $36.74 | $1,837 | $33.08 | $27.75 | $1,521 | B, by $316 |
+| 30 | $36.04 | $2,162 | $31.72 | $26.46 | $1,745 | B, by $417 |
+| 50 | $34.19 | $3,419 | $28.98 | $23.87 | $2,643 | B, by $776 |
+| 100 | $32.84 | $6,568 | $26.87 | $21.89 | $4,876 | B, by $1,692 |
+
+Option A orders two combined boards per boat in one order. Option B orders one nav and one stern board per boat, as two orders that ship together.
+
+## Landed cost per boat
+
+![Delivered cost per boat](chart_landed_cost.json)
+
+Rowkraft's line is almost flat at $76–78 per boat, because it has no setup fees to spread. Both JLCPCB options start far above it and fall as setup and shipping costs are shared across more boats.
+
+- **Below about 8 boats,** Option A is cheaper than Option B, because Option B pays setup and stencil fees for two board designs. Rowkraft beats both here.
+- **From about 13 boats,** Option B is the cheapest of the three, and the gap widens to $27.12 per boat under Rowkraft and $16.92 under Option A at 100 boats.
+- **From about 20 boats,** Option A also beats Rowkraft, but only by $0.33 per boat at 20 and $2.72 at 25. That is within the uncertainty of these estimates: a 10-point tariff change alone moves Option A by about $3 per boat. Option A only clearly beats Rowkraft from about 30 boats, by $4.06 per boat at 30, $7.61 at 50 and $10.21 at 100.
+
+Option A keeps one design to stock, test and repair; Option B means two designs, but each board is simpler and has no mode to set.
+
+## Compared with Rowkraft at $35 per board
+
+Rowkraft sells a complete nav light or stern light for $35 each, battery included, so a boat's pair costs $70. It ships from within the US, so there are no tariffs, but shipping and sales tax are extra. This comparison assumes $10 for domestic shipping per order and adds 8.25% Austin sales tax on the lights and the shipping.
+
+| Boats | A: Combined | B: Split | Rowkraft |
+| --- | --- | --- | --- |
+| 5 | $113.19 | $124.14 | **$77.94** |
+| 10 | $88.52 | $84.41 | **$76.86** |
+| 15 | $80.17 | **$71.36** | $76.50 |
+| 20 | $75.99 | **$64.83** | $76.32 |
+| 25 | $73.49 | **$60.84** | $76.21 |
+| 30 | $72.07 | **$58.18** | $76.14 |
+| 50 | $68.38 | **$52.85** | $75.99 |
+| 100 | $65.68 | **$48.76** | $75.88 |
+
+All figures are delivered cost per boat, with batteries, shipping and sales tax, plus tariffs for the JLCPCB options. The lowest in each row is in bold.
+
+- **Below about 13 boats,** Rowkraft is cheapest: at 10 boats it is $7.55 per boat less than Option B and $11.66 less than Option A.
+- **From about 13 boats up,** Option B is cheaper, saving $5.14 per boat at 15, $11.49 at 20, $23.14 at 50 and $27.12 at 100.
+- **From about 20 boats up,** Option A also beats Rowkraft, by $0.33 per boat at 20 and $10.21 at 100.
+
+## US-based assembly compared
+
+US prototype assemblers are unlikely to beat JLCPCB's delivered price at these quantities. Their setup fees alone exceed JLCPCB's whole 10-boat order. The US figures below are general 2026 industry ranges, not quotes for this board.
+
+| For 10 boats | A: Combined board via JLCPCB | B: Split boards via JLCPCB | Typical US prototype assembly |
+| --- | --- | --- | --- |
+| Setup per order | ~$66 (one design) | ~$66 per design, two designs | $600–1,750 per job |
+| Extended-part fees | $33 | $57 | Usually included in setup |
+| Assembly per board | ~$0.57 | ~$0.44 | $50–250 |
+| Bare board | ~$0.80 | ~$1 | Often $18–40 for small 2-layer batches |
+| Tariffs | 37.5% on the boards | 37.5% on the boards | Built into imported part prices |
+| **Per boat, with batteries** | **~$89** | **~$84** | **likely $150–400+** |
+| **Total for 10 boats** | **~$885** | **~$844** | **likely $1,500–4,000+** |
+
+Buying in the US doesn't avoid tariffs: the LEDs, charger, LED drivers, USB-C sockets and battery are all made in Asia. [MacroFab](https://www.macrofab.com/platform) in Houston is the one US option worth quoting. It takes small runs with no minimums and has shared setup across customers' orders. Being in Texas, its shipping to Austin is cheap ground freight.
+
+## Assumptions and caveats
+
+All figures are estimates for ordering from JLCPCB to Austin, Texas. For firm numbers, get a JLCPCB quote with DHL delivered-duty-paid (DDP) shipping and a YDL checkout quote for the batteries.
+
+| Item | Assumption |
+| --- | --- |
+| Parts | JLCPCB single-unit prices from its parts database as of 2026-12-05; volume price breaks would lower larger orders |
+| Assembly | $0.0017 per machine-placed joint, $0.0173 per hand-soldered through-hole joint |
+| Bare boards | $8 for 5, $10 for 10, $16 for 20, $30 for 50, $50 for 100; other sizes estimated between those; 200 boards estimated at $0.40 each |
+| Battery | YDL 113442 1800 mAh LiPo with JST-PH plug, $5.50 each, from YDL's Dongguan warehouse in China; shipping $15 + $0.40 per battery |
+| Tariffs | 37.5% on the assembled boards, classed as parts of marine navigation lights (HTS 8531.90.30.00); 35% on the batteries; 90% on stencils (JLCPCB's prepaid US rate, updated 2026-03-17) |
+| JLCPCB shipping | One combined DHL DDP shipment, $30 + $1 per board |
+| Brokerage | $40 per shipment for DHL DDP customs clearance |
+| Sales tax | 8.25% (Austin, Texas) on goods plus shipping |
+| Rowkraft | $35 per complete light, battery included, shipped within the US (no tariffs); $10 shipping per order |
+
+- **Tariff rate:** rates on goods from China have changed several times since 2025 and may change again. Each 10-point change in the board rate moves the landed cost by about $105–160 at 50 boats.
+- **Battery price:** taken from one sale listing; a bulk discount would lower every total.
+- **Not included:** the enclosure, attaching the batteries, and any rework.
+
+## Sources
+
+- [JLCPCB: Policy adjustments due to US tariffs on China](https://jlcpcb.com/news/logistics-update-us-china-tariff)
+- [JLCPCB: US tariff policy FAQ](https://jlcpcb.com/help/article/us-tariff-policy-faq)
+- [EEVblog forum: JLC tariffs etc. to US](https://www.eevblog.com/forum/manufacture/jlc-tarriffs-etc-to-us/)
+- [YDL 113442 1800 mAh battery](https://ydlbattery.com/products/ydlll-3-7v-1800mah-113442-rechargeable-lipo-battery)
+- [YDL shipping policy](https://ydlbattery.com/policies/shipping-policy)
+- [YDL: Tariff impact for US customers](https://ydlbattery.com/pages/tariff-impact-on-your-order-for-us-customers)
+- [Amtech: Low-volume PCB assembly in North America](https://buildamtech.com/low-volume-pcb-assembly-services-north-america/)
+- [Octopart: The 2026 tariff reset](https://octopart.com/pulse/p/tariff-reset-pcb-workarounds)
+- [MacroFab platform](https://www.macrofab.com/platform)
+
+## Appendix A: Board differences
+
+| Board | Per boat | Parts | Extended parts | Joints (SMD + through-hole) |
+| --- | --- | --- | --- | --- |
+| A: Combined | 2 | 85 | 11 | 236 + 10 |
+| B: Nav (red, green) | 1 | 63 | 10 | 165 + 10 |
+| B: Stern (white) | 1 | 51 | 9 | 146 + 10 |
+
+All three boards need parts on both sides. Option B's boards differ from the combined board as follows:
+
+- **Not on either split board:** the mode switch (SW2, U5, U6, R8, R9, C12, C13, C16, C17). Each LED driver's enable pin connects straight to the switched supply, so the light comes on with the power button.
+- **Not on the nav board:** the white channel (U4, L3, D17, C9–C11, R3) and the six LM301H white LEDs (D18–D23).
+- **Not on the stern board:** the green and red channels (U2, U3 and their parts), the three OSLON green LEDs (D1, D3, D5) and the six red 2835 LEDs (D7, D9, D11, D25–D27).
+- **On every board in both options:** the TP4056 charger with its D13 (charging) and D14 (charged) LEDs, two USB-C sockets with their input diodes and surge protector, the battery connector, reverse-battery protection, the 2.93 V battery cutoff (U9) and the SW1 on/off circuit ($1.15 per board).
+
+## Appendix B: Runtime and visibility
+
+This appendix covers the current design, which applies equally to both options. Option B's nav and stern boards use the same LED strings and currents as the combined board in the matching mode.
+
+### Requirements
+
+COLREG Annex I sets a minimum intensity for each visibility range, measured at the edge of the light's arc. This report applies those minimums after 30% is lost in the enclosure, using each LED's dimmest brightness grade.
+
+| Visibility range | Minimum intensity |
+| --- | --- |
+| 1 nm | 0.9 cd |
+| 2 nm | 4.3 cd |
+
+| Boat length | Sidelights | Sternlight |
+| --- | --- | --- |
+| Under 12 m (singles, doubles, fours) | 1 nm | 2 nm |
+| 12–20 m (eights, about 17 m) | 2 nm | 2 nm |
+
+The current design is built for 2 nm sidelights, so it covers every boat length. The sternlight must give 2 nm at any length.
+
+### Current design (2 nm)
+
+| | Red, port | Green, starboard | White, stern (each face) |
+| --- | --- | --- | --- |
+| LEDs | 6× S2-2835 at 46.5 mA | 3× LV CRBP.01 at 62.6 mA | 3× LM301H at 39.2 mA |
+| At the arc edge, after enclosure loss | 4.5 cd (dimmest grade) | 4.7 cd (dimmest grade) | about 9 cd (typical grade) |
+| Range | 2.0 nm | 2.1 nm | about 2.7 nm |
+
+| Mode | LED power | Battery draw | Runtime on 1800 mAh |
+| --- | --- | --- | --- |
+| Nav (red and green) | 1.08 W | about 366 mA | **4.7 h** (4.4–5.0) |
+| Stern (white) | 0.64 W | about 217 mA | **7.9 h** (7.4–8.4) |
+
+With a larger cell:
+
+| Cell | Nav | Stern |
+| --- | --- | --- |
+| 1800 mAh (current) | 4.7 h | 7.9 h |
+| 2500 mAh | 6.5 h | 10.9 h |
+| 3000 mAh | 7.8 h | 13.1 h |
+| 3600 mAh | 9.4 h | 15.7 h |
+
+### Sidelights reduced to 1 nm
+
+For boats under 12 m, the sidelights only need 1 nm. Lowering the LED currents to that level needs two resistor changes and no other parts:
+
+| | Red, port | Green, starboard |
+| --- | --- | --- |
+| Sense resistor | 20 Ω, replacing R2 and R4 | 15 Ω, replacing R1 and R7 |
+| LED current | 10 mA (was 46.5) | 13.3 mA (was 62.6) |
+| At the arc edge, after enclosure loss | 0.97 cd (dimmest grade) | 1.0 cd (dimmest grade) |
+| LED power | 0.11 W (was 0.55) | 0.10 W (was 0.53) |
+
+| Mode | LED power | Battery draw | Runtime on 1800 mAh |
+| --- | --- | --- | --- |
+| Nav at 1 nm | 0.21 W | about 80 mA | **about 21 h** (19–23) |
+| Stern (must stay 2 nm) | 0.64 W | about 217 mA | 7.9 h |
+
+A board built this way would not be legal as a sidelight on an eight. Supporting both ratings on one board would need a brightness setting, for example a PWM signal on the drivers' CTRL pin from a small timer or microcontroller.
+
+### What happens as the battery runs down
+
+The drivers hold the LED current constant, so the lights keep full brightness until the battery is nearly empty. When it falls to about 2.93 V, the U9 supervisor switches the light off. There is no low-battery warning before that. Charge before every outing and treat the runtimes above as hard limits.
+
+### Basis of these figures
+
+- **Battery:** 95% of the rated 1800 mAh at 3.7 V is usable.
+- **Driver efficiency:** 80% (75–85%) at full brightness; 75% (65–80%) at 1 nm, plus about 1.5 mA per driver chip.
+- **Brightness:** red and green from the datasheet brightness grades scaled to these currents (about ±15%). White is the typical grade only, scaled from about 30 lm per LED at 46.5 mA, so it is less certain.
+- **Arc edge:** 56° off axis for all three lights. A sternlight's arc edge is at 67.5°, where white is somewhat lower but still well above 4.3 cd.
+- **Low-current colour shift:** at 1 nm currents the red may move 1–2 nm toward orange and the green 2–3 nm toward yellow-green. Check both against the COLREG colour limits (red at least 616 nm, green at most about 510 nm) before switching.
+- **Accuracy:** runtimes are about ±10% at 2 nm and ±15% at 1 nm.
+
+## Appendix C: Board renders
+
+KiCad 3D renders of the combined board (Option A), white mask and black silkscreen as ordered.
+
+![Port face](../kicad_project/boatlight_port.png) ![Starboard face](../kicad_project/boatlight_starboard.png)
+
+**Left, port face:** six red LEDs and three white. **Right, starboard face:** three green LEDs and three white.
+
+**Not shown in the renders.** These parts have no 3D model in the design, so only their pads appear. All of them are placed and assembled as normal.
+
+- **All 15 LEDs:** the green OSLON LEDs (D1, D3, D5), the red 2835 LEDs (D7, D9, D11, D25–D27) and the white LM301H LEDs (D18–D23). The red LEDs' footprint points to a KiCad model that isn't installed.
+- **The charger chip, U1 (TP4056).**
+- **The battery,** which plugs into J2 and sits in the keep-out area marked on the starboard face.
