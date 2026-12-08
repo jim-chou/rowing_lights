@@ -1,0 +1,8 @@
+[
+{"label":"sup_ramp_nav","memory":true,"sup":true,"vbat":3.4,"vb_ramp":"0.3 3.4 2.3 2.85","tstop":2.6,"sw1":[[0.1,0.2],[2.4,2.5]]},
+{"label":"sup_ramp_stern","memory":true,"sup":true,"vbat":3.4,"vb_ramp":"0.3 3.4 2.3 2.85","tstop":2.6,"sw1":[[0.1,0.2],[2.4,2.5]],"sw2":[[0.25,0.28]]},
+{"label":"sup_dip_3V1","memory":true,"sup":true,"vbat":3.1,"tstop":1.3,"sw1":[[0.1,0.2],[0.7,0.8],[1.0,1.1]],"sw2":[[0.4,0.5]]},
+{"label":"sup_dip_nofilt","memory":true,"sup":true,"sup_rc":false,"vbat":3.1,"tstop":1.3,"sw1":[[0.1,0.2],[0.7,0.8],[1.0,1.1]],"sw2":[[0.4,0.5]]},
+{"label":"sup_recover","memory":true,"sup":true,"vbat":2.9,"vb_ramp":"0.6 2.9 1.0 3.3","tstop":1.8,"sw1":[[0.2,0.3],[1.4,1.5]]},
+{"label":"sup_3V7_seq","memory":true,"sup":true,"vbat":3.7,"bounce":0.003,"tstop":3.2,"sw1":[[0.1,0.2],[0.8,0.9],[1.5,1.6],[2.4,2.5],[2.8,2.9]],"sw2":[[0.4,0.5],[2.0,2.1]]}
+]

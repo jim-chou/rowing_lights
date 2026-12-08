@@ -10,6 +10,7 @@ ngspice transients of the boatlight, run through KiCad 10's bundled `ngspice.dll
 | `dip.py` | Checks that the stored mode survives the VBAT dip at each turn-on, and the standby current | `python dip.py new_3V7 new_3V0_stress` |
 | `plot_logic.py` | Plots the `new_3V7` run to `boatlight_logic_remember_mode.png` | `python plot_logic.py` |
 | `revpol.py` | DC operating points of the reverse-polarity circuit, the D24 indicator and the charge path | `python revpol.py` |
+| `sup_an.py` | Battery cutoff (U9 TLV803EA29 on U8 /CLR): prints the light on/off and /CLR transitions for each case | `python logic.py cases_cutoff.json` then `python sup_an.py sup_ramp_nav sup_ramp_stern sup_dip_3V1 sup_dip_nofilt sup_recover sup_3V7_seq` |
 
 `logic.py` writes `lg_<label>.txt` and `lg_<label>.npz` waveform files. They are large, so they are git-ignored.
 
@@ -23,6 +24,16 @@ ngspice transients of the boatlight, run through KiCad 10's bundled `ngspice.dll
 - **Standby:** with the light off, the simulated draw is about 3.7 µA (R5 only).
   - The model's logic outputs are ideal sources, so it leaves out two currents: the high EN line driving its TPS61165 CTRL pull-down (400 kΩ–1.6 MΩ, about 2–9 µA) and the logic chips' own supply current.
   - Estimated real draw is about 6–14 µA typical.
+
+## Battery cutoff (2026-12-07)
+
+U9 (TLV803EA29, 2.93 V falling, open-drain) pulls U8 /CLR (PWR_CLR) low when the battery runs down. Its VDD comes from VBAT through R24 1k / C22 1 µF (τ = 1 ms).
+
+- **Cutoff point:** the light turns off at about 3.01 V open-circuit in nav mode and 2.98 V in stern mode, which is 2.93 V at VBAT under load.
+- **Stays off:** pressing power does nothing until the cell recovers above about 2.97 V. The 200 ms release delay holds /CLR low after that.
+- **Filter:** without R24/C22, the turn-on dip at 3.1 V falsely clears U8. With the filter there are no false trips.
+- **Normal use:** the 3.7 V on/off/mode sequence is unchanged and the mode is still remembered.
+- **Model:** U9 is a behavioural comparator (2.93 V trip, 2.965 V release) with a 10 µs glitch filter. Its supply current (0.25 µA typical) is not modelled.
 
 ## Model limits
 

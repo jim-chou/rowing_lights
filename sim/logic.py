@@ -86,13 +86,32 @@ def sw_pwl(events, bounce):
     return " ".join(f"{t:.7g} {v}" for t, v in pts)
 
 
+def sup_block(sup, rc):
+    """U9 TLV803EA29 on U8 /CLR: open-drain, VIT- 2.93 V, +1.2 % hysteresis, VDD through R24 1k / C22 1 uF.
+    Glitch immunity is a ~10 us filter on the comparator; the 200 ms release delay is left out
+    (R21/C19 still delay the /CLR release by ~10 ms)."""
+    if not sup:
+        return ""
+    vdd = "supv" if rc else "vbat"
+    filt = "R24 vbat supv 1k\nC22 supv 0 1u\n" if rc else ""
+    return f"""* ---- U9 battery cutoff supervisor ----
+{filt}Bsc sc 0 V = V({vdd}) < 2.93 ? 1 : (V({vdd}) > 2.965 ? 0 : (V(scd) > 0.5 ? 1 : 0))
+Rsc sc scd 1
+Csc scd 0 1p
+Rgi scd sgi 10k
+Cgi sgi 0 1n
+Ssup pwr_clr 0 sgi 0 SWC
+"""
+
+
 def netlist(vbat=3.7, sw1=(), sw2=(), bounce=1e-3, tstop=1.6, vtp=0.6, vtm=0.35, p_nav=1.2, p_st=0.80,
-            rbat=0.12, lbat=200e-9, vleak_ua=0, rbleed=0, memory=False, ctrl_pd=0, btn_rail=None):
+            rbat=0.12, lbat=200e-9, vleak_ua=0, rbleed=0, memory=False, ctrl_pd=0, btn_rail=None,
+            sup=False, sup_rc=True, vb_ramp=""):
     mr = "vbat" if memory else "vled"   # rail for U5, U6, R8, R9
     br = btn_rail or mr                 # rail for U6 and R8 only
     pd = f"Rpdn en_nav 0 {ctrl_pd}\nRpds en_stern 0 {ctrl_pd}" if ctrl_pd else ""
     return f"""boatlight logic
-Vb bi 0 PWL(0 0 20u {vbat})
+Vb bi 0 PWL(0 0 20u {vbat} {vb_ramp})
 Rbat bi bl {rbat}
 Lbat bl braw {lbat}
 * reverse-battery indicator
@@ -114,6 +133,7 @@ Vsw1 sw1 0 PWL({sw_pwl(sw1, bounce)})
 {schmitt('u7', 'n18', 'pwr_clk', 'vbat', vtp, vtm)}
 R21 vbat pwr_clr 100k
 C19 pwr_clr 0 100n
+{sup_block(sup, sup_rc)}
 {dff('u8', 'pwr_clk', 'pwr_clr', 'vbat', 'u8q', 'pwr_n')}
 * Q3 power switch
 M3 vled q3g vbat vbat PAO3401
@@ -166,7 +186,7 @@ Cuv uvd 0 1p
 
 
 VECS = ["v(braw)", "v(vbat)", "v(vled)", "i(vb)", "v(n18)", "v(pwr_clk)", "v(pwr_clr)", "v(pwr_n)",
-        "v(btn)", "v(btn_clk)", "v(nclr)", "v(en_nav)", "v(en_stern)", "v(navrp)", "v(strp)", "v(u8qd)", "v(u7sd)"]
+        "v(btn)", "v(btn_clk)", "v(nclr)", "v(en_nav)", "v(en_stern)", "v(navrp)", "v(strp)", "v(u8qd)", "v(u7sd)", "v(bi)"]
 
 
 ngs.cmd("codemodel C:/PROGRA~1/KiCad/10.0/lib/ngspice/digital.cm")
