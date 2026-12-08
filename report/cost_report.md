@@ -1,9 +1,13 @@
 <!--
 Source of "Boat Light Production Cost Report.pdf". Edit this file, then run:
     python report/build.py
-The cost tables and the chart rows come from report/cost_model.py. After changing a price or
-a part count there, run "python report/cost_model.py --write"; it rewrites the tables and
-lists any sentence whose figures no longer match.
+report/report.json lists the designs (folders under designs/) and options the report covers.
+The tables between "model:" and "end model" comments and the chart rows come from
+report/cost_model.py, which reads each design's design.json and board.json. After changing a
+price or a part count there, or the selection, run "python report/cost_model.py --write"; it
+rewrites those tables and lists any sentence whose figures no longer match.
+Text between "if: NAME" and "endif" comments is left out when NAME (a design, an option or a
+reference in report.json) is not selected.
 Supported Markdown: # / ## / ### headings, paragraphs, "- " bullets, pipe tables,
 **bold**, *italic*, [links](url), ![images](path). [TOC] lists the ## headings.
 An image whose path ends in .json is drawn as a chart from that file
@@ -43,6 +47,7 @@ The combined board has 90 parts, the nav board 68 and the stern board 54. Append
 
 Not counting setup fees, a combined board costs about $13.50. In Option B, a nav board costs about $10 and a stern board about $7, so a boat's pair costs about $17 against about $27 for two combined boards.
 
+<!-- model: per_board -->
 | Boards per order | A: Combined board | B: Nav board | B: Stern board |
 | --- | --- | --- | --- |
 | 5 | $14.17 | $10.40 | $7.81 |
@@ -50,6 +55,7 @@ Not counting setup fees, a combined board costs about $13.50. In Option B, a nav
 | 20 | $13.37 | $9.60 | $7.01 |
 | 50 | $13.17 | $9.40 | $6.81 |
 | 100 | $13.07 | $9.30 | $6.71 |
+<!-- end model -->
 
 These figures cover the bare PCB, parts at the prices in JLCPCB's quote (including the spares it buys) plus the parts added after it (R25, R26, C23, D32, D33) at catalogue prices, and JLCPCB's per-board assembly charges (machine placement, hand-soldering the battery connector, packaging and the USB-C handling fee). They leave out setup, stencil and fixture fees, Extended-part fees, the battery, shipping, tariffs and tax.
 
@@ -95,6 +101,7 @@ Once shipping, tariffs and tax are added, the stern board gets under $35 at 15 b
 
 For 10 boats, Option A costs $874 delivered and Option B $891. At 50 boats it is $3,154 against $2,589. Each boat gets one nav and one stern light, each with a battery. Either option ships from JLCPCB in one combined DHL shipment.
 
+<!-- model: breakdown -->
 **Option A (combined board): cost breakdown per order**
 
 | Boats | Boards | Factory price | Shipping | Brokerage | Tariffs | Sales tax | **Total** |
@@ -133,6 +140,7 @@ For 10 boats, Option A costs $874 delivered and Option B $891. At 50 boats it is
 | 30 | $33.59 | $2,015 | $31.14 | $26.93 | $1,742 | B, by $273 |
 | 50 | $31.54 | $3,154 | $27.97 | $23.81 | $2,589 | B, by $565 |
 | 100 | $29.93 | $5,985 | $25.54 | $21.42 | $4,697 | B, by $1,288 |
+<!-- end model -->
 
 Option A orders two combined boards per boat in one order. Option B orders one nav and one stern board per boat, as two orders that ship together.
 
@@ -148,10 +156,12 @@ RowKraft's line is almost flat at $76–78 per boat, because it has no setup fee
 
 Option A keeps one design to stock, test and repair; Option B means two designs, but each board is simpler and has no mode to set.
 
+<!-- if: RowKraft -->
 ## Compared with RowKraft at $35 per board
 
 RowKraft sells a complete nav light or stern light for $35 each, battery included, so a boat's pair costs $70. It ships from within the US, so there are no tariffs, but shipping and sales tax are extra.
 
+<!-- model: per_boat -->
 | Boats | A: Combined | B: Split | RowKraft |
 | --- | --- | --- | --- |
 | 5 | $117.26 | $136.06 | **$77.94** |
@@ -162,6 +172,7 @@ RowKraft sells a complete nav light or stern light for $35 each, battery include
 | 30 | $67.17 | **$58.07** | $76.14 |
 | 50 | $63.07 | **$51.78** | $75.99 |
 | 100 | $59.85 | **$46.97** | $75.88 |
+<!-- end model -->
 
 All figures are delivered cost per boat, with batteries, shipping and sales tax, plus tariffs for the JLCPCB options. RowKraft's figures assume $10 for domestic shipping per order and 8.25% Austin sales tax on the lights and the shipping. The lowest in each row is in bold.
 
@@ -170,6 +181,7 @@ All figures are delivered cost per boat, with batteries, shipping and sales tax,
 - **From about 16 boats up,** Option A also beats RowKraft, by $4.07 per boat at 20 and $16.03 at 100.
 
 The two are not equally bright: Appendix D compares the RowKraft beacon with this board.
+<!-- endif -->
 
 ## PCBWay and US-based assembly compared
 
@@ -204,7 +216,7 @@ PCBWay's bare boards cost about 2.5 times JLCPCB's, and its list price for assem
 
 ## Assumptions and caveats
 
-All figures are estimates for ordering from JLCPCB to Austin, Texas. JLCPCB's parts prices and assembly fees come from its online quote of Dec 8, 2026 (recorded in fab/jlcpcb/quote.md).
+All figures are estimates for ordering from JLCPCB to Austin, Texas. JLCPCB's parts prices and assembly fees come from its online quote of Dec 8, 2026 (recorded in designs/preliminary/combined/fab/jlcpcb/quote.md).
 
 | Item | Assumption |
 | --- | --- |
@@ -239,6 +251,7 @@ All figures are estimates for ordering from JLCPCB to Austin, Texas. JLCPCB's pa
 - [OptoSupply OSW44L56A1A white straw-hat LED datasheet](https://dtsheet.com/model/2890349)
 - [OptoSupply OSCR56A1A red straw-hat LED datasheet](https://elektronik.ropla.eu/pdf/stock/ops/oscr56a1a-op.pdf)
 
+<!-- if: split -->
 ## Appendix A: Board differences
 
 | Board | Per boat | Parts | Extended-part fees charged (part × side) | Joints (SMD + through-hole) |
@@ -253,6 +266,7 @@ All three boards need parts on both sides. Option B's boards differ from the com
 - **Not on the nav board:** the white channel (U4, L3, D17, C9–C11, R3) and the six LM301H white LEDs (D18–D23).
 - **Not on the stern board:** the green and red channels (U2, U3 and their parts), the three OSLON green LEDs (D1, D3, D5) and the eight red 2835 LEDs (D7, D9, D11, D25–D27, D32, D33).
 - **On every board in both options:** the TP4056 charger with its D13 (charging) and D14 (charged) LEDs, two USB-C sockets with their input diodes and surge protector, the battery connector, reverse-battery protection with its jump-start resistor (R25), the 2.93 V battery cutoff (U9) and the SW1 on/off circuit with its soft-start parts R26 and C23 (about $1.07 per board).
+<!-- endif -->
 
 ## Appendix B: Runtime and visibility
 
@@ -327,17 +341,18 @@ The drivers hold the LED current constant, so the lights keep full brightness un
 ### Basis of these figures
 
 - **Battery:** 95% of the rated 1800 mAh at 3.7 V is usable.
-- **Driver efficiency:** at full brightness, the sim/drivers.py results at 3.7 V (90–95%), plus about 1.5 mA per driver chip. The ranges in brackets cover the LEDs' forward-voltage spread. The simulation leaves out switching losses, so real efficiency may be a few points lower. At 1 nm, not simulated: 75% (65–80%) plus about 1.5 mA per driver chip.
+- **Driver efficiency:** at full brightness, the driver simulation's results at 3.7 V (90–95%), plus about 1.5 mA per driver chip. The ranges in brackets cover the LEDs' forward-voltage spread. The simulation leaves out switching losses, so real efficiency may be a few points lower. At 1 nm, not simulated: 75% (65–80%) plus about 1.5 mA per driver chip.
 - **Brightness:** red and green from the datasheet brightness grades scaled to these currents (about ±15%). White is the typical grade only, about 24 lm per LED at 39.2 mA, so it is less certain.
 - **Direction:** dead ahead for the sidelights and dead astern for the sternlight, from a ray-trace model of the board in a 57 mm white cylinder (about ±10% for a given wall; the wall itself is the larger unknown). The 1 nm option and Appendix D still use the earlier basis of 56° off axis with 30% enclosure loss.
 - **Low-current colour shift:** at 1 nm currents the red may move 1–2 nm toward orange and the green 2–3 nm toward yellow-green. Check both against the COLREG colour limits (red at least 616 nm, green at most about 510 nm) before switching.
 - **Accuracy:** runtimes are about ±10% at 2 nm and ±15% at 1 nm.
 
+<!-- if: preliminary -->
 ## Appendix C: Board renders
 
 KiCad 3D renders of the combined board (Option A) as of Dec 8, 2026, white mask and black silkscreen as quoted.
 
-![Port face](../kicad_project/boatlight_port.png) ![Starboard face](../kicad_project/boatlight_starboard.png)
+![Port face](../designs/preliminary/combined/kicad/boatlight_port.png) ![Starboard face](../designs/preliminary/combined/kicad/boatlight_starboard.png)
 
 **Left, port face:** eight red LEDs and three white. **Right, starboard face:** three green LEDs and three white.
 
@@ -346,7 +361,9 @@ KiCad 3D renders of the combined board (Option A) as of Dec 8, 2026, white mask 
 - **All 17 LEDs:** the green OSLON LEDs (D1, D3, D5), the red 2835 LEDs (D7, D9, D11, D25–D27, D32, D33) and the white LM301H LEDs (D18–D23). The red LEDs' footprint points to a KiCad model that isn't installed.
 - **The charger chip, U1 (TP4056).**
 - **The battery,** which plugs into J2 and sits in the keep-out area marked on the starboard face.
+<!-- endif -->
 
+<!-- if: RowKraft -->
 ## Appendix D: Brightness: Comparison to RowKraft Beacon
 
 The RowKraft KraftLight Beacon uses the same cylindrical white enclosure. Both lights are compared on the same simple basis, 56° off the LED axis with 30% lost in the enclosure, rather than the dead-ahead model in Appendix B. Board figures use the dimmest LED grade; RowKraft figures are estimates for 8 hours on 1200 mAh at 1 nm with typical straw-hat LEDs.
@@ -416,3 +433,4 @@ The RowKraft KraftLight Beacon uses the same cylindrical white enclosure. Both l
 - **This board:** Appendix B figures: dimmest brightness grade for red and green, typical grade for white, simulated driver efficiency (75% at the 1 nm setting) and 95% of the cell usable. The 1 nm setting is Appendix B's two resistor changes.
 - **Both lights:** brightness taken at 56° off axis, the edge of the sidelight arc; 30% lost in the enclosure; the COLREG minimums of 0.9 cd for 1 nm and 4.3 cd for 2 nm.
 - **Accuracy:** the RowKraft figures could be off by about a factor of 2 either way, because its LEDs, resistors and green wavelength are guesses. To replace them with measurements, measure both lights with a lux meter, 1 m away at 56° off the LED face; lux at 1 m equals candela. Measure once on a full charge and again near the end of the run.
+<!-- endif -->

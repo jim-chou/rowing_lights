@@ -1,10 +1,12 @@
-# Boatlight circuit simulations
+# Boatlight circuit simulations: preliminary design
 
-ngspice transients of the boatlight, run through KiCad 10's bundled `ngspice.dll` (`ngs.py` loads it from `C:\Program Files\KiCad\10.0\bin`). They need Python 3 with numpy and matplotlib (`requirements.txt`). Run them from this folder; `python` in the table stands for `venv/Scripts/python.exe -I`.
+ngspice transients of the boatlight, run through KiCad 10's bundled `ngspice.dll` (`common/sim/ngs.py` loads it from `C:\Program Files\KiCad\10.0\bin`). They need Python 3 with numpy and matplotlib (`requirements.txt` at the top of the repository). Run them from this folder; `python` in the table stands for `../../../.venv/Scripts/python.exe -I`.
+
+`ngs.py` and `drivers.py` are shared by all designs and live in `common/sim/`. `drivers.py` reads this design's LED strings from `../design.json`. The other scripts model this design's circuit and stay here.
 
 | Script | What it checks | Run |
 |---|---|---|
-| `drivers.py` | The three TPS61165 boost drivers (red, green, white) from 2.5 to 4.2 V, with high- and low-Vf LEDs: LED current, efficiency, ripple, battery current | `python drivers.py cases_drv.json results_drivers.json` |
+| `drivers.py` | The three TPS61165 boost drivers (red, green, white) from 2.5 to 4.2 V, with high- and low-Vf LEDs: LED current, efficiency, ripple, battery current | `python ../../../common/sim/drivers.py cases_drv.json results_drivers.json` |
 | `logic.py` | Power and mode logic: Q1/Q2 reverse polarity, power toggle U7/U8, mode toggle U6/U5, Q3 switch, behavioural driver loads, button bounce | `python logic.py cases_logic.json` |
 | `lg_an.py` | Prints the logic state at given times for one `logic.py` run | `python lg_an.py new_3V7 0.3,0.7,1.2,1.9 vbat` |
 | `dip.py` | Checks that the stored mode survives the VBAT dip at each turn-on, and the standby current | `python dip.py new_3V7 new_3V0_stress` |

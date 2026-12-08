@@ -2,6 +2,10 @@
 
 Usage:  python report/build.py [--html-only]
 
+report/report.json lists the designs, options and references the report covers. Text between
+"<!-- if: NAME -->" and "<!-- endif -->" is left out when NAME is not one of them. The cost
+tables are kept up to date by report/cost_model.py; run it first.
+
 No packages to install: the Markdown subset the report uses is converted here,
 charts are drawn as SVG from their .json files, and Microsoft Edge (or Chrome)
 prints the HTML to PDF in headless mode. Set BROWSER to use another Chromium.
@@ -20,6 +24,8 @@ HERE = Path(__file__).resolve().parent
 SRC = HERE / "cost_report.md"
 HTML_OUT = HERE / "build" / "cost_report.html"
 PDF_OUT = HERE.parent / "Boat Light Production Cost Report.pdf"
+CONFIG = json.loads((HERE / "report.json").read_text(encoding="utf-8"))
+SELECTED = {n.lower() for n in CONFIG["alternatives"] + CONFIG["options"] + list(CONFIG.get("references", {}))}
 
 CSS = """
 @page { size: Letter; margin: 0.8in 0.85in 0.75in 0.85in;
@@ -72,6 +78,12 @@ def image(src, alt):
 
 def split_row(line):
     return [c.strip() for c in line.strip().strip("|").split("|")]
+
+
+def select(md):
+    """Drop the text between <!-- if: NAME --> and <!-- endif --> when NAME is not selected in report.json."""
+    return re.sub(r"<!-- if: ([\w-]+) -->\n(.*?)<!-- endif -->\n?",
+                  lambda m: m.group(2) if m.group(1).lower() in SELECTED else "", md, flags=re.S)
 
 
 def markdown_to_html(md):
@@ -201,7 +213,7 @@ def find_browser():
 
 
 def main():
-    md = SRC.read_text(encoding="utf-8")
+    md = select(SRC.read_text(encoding="utf-8"))
     title = re.search(r"^# (.+)$", md, re.M).group(1)
     body = markdown_to_html(md)
     HTML_OUT.parent.mkdir(exist_ok=True)

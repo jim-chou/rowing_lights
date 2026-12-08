@@ -1,4 +1,8 @@
-"""Transient SPICE simulation of the boatlight LED drivers as currently on the schematic.
+"""Transient SPICE simulation of the boatlight's TPS61165 LED drivers.
+
+Usage, from a design's sim folder:  python ../../../common/sim/drivers.py cases_drv.json results_drivers.json
+The LED count and sense resistors of each string come from the "drivers" block of the design.json
+in the folder above the case file. The figures below are the preliminary design's.
 
 Power path: battery (Rint) -> Q1 AO3401A (reverse-polarity PFET, gate pulled low by Q2) -> VBAT
             -> Q3 AO3401A (power switch) -> VLED.
@@ -57,16 +61,25 @@ Bgate_{t} gate_{t} 0 V = V(q_{t}) * (V(saw) < {{DMAX}} ? 1 : 0) * V(uv)
 """
 
 
-RS = {"g": 1 / (1 / 4.7 + 1 / 10), "r": 1 / (1 / 10 + 1 / 10), "w": 5.1}
-NLED = {"g": 3, "r": 8, "w": 6}
+RS, NLED = {}, {}   # sense resistance (ohm) and LEDs in series for the g, r and w strings
+
+
+def load_design(path):
+    """Fill RS and NLED from a design.json "drivers" block."""
+    with open(path, encoding="utf-8") as f:
+        d = json.load(f)["drivers"]
+    for k in "grw":
+        r = d[k]["sense_ohm"]
+        RS[k] = r[0] if len(r) == 1 else 1 / sum(1 / x for x in r)
+        NLED[k] = d[k]["leds"]
 
 
 def netlist(mode, vbat, vf_r=2.0, vf_g=2.85, vf_w=2.75, cout="0.6u", tstop=9e-3, rbat=0.12):
     chans = ["g", "r"] if mode == "nav" else ["w"]
     body = ""
-    if "g" in chans: body += channel("g", 3, "LEDG", f"{RS['g']:.4f}", cout)
+    if "g" in chans: body += channel("g", NLED["g"], "LEDG", f"{RS['g']:.4f}", cout)
     if "r" in chans: body += channel("r", NLED["r"], "LEDR", f"{RS['r']:.4f}", cout)
-    if "w" in chans: body += channel("w", 6, "LEDW", f"{RS['w']:.4f}", cout)
+    if "w" in chans: body += channel("w", NLED["w"], "LEDW", f"{RS['w']:.4f}", cout)
     return f"""boatlight {mode}
 .param RDCR=0.38 RI=0.4 SLOPE=0.12 DMAX=0.90 TSTART_LIM=5m
 Vb bi 0 PWL(0 0 10u {vbat})
@@ -151,6 +164,7 @@ def run(label, mode, **kw):
 
 
 if __name__ == "__main__":
+    load_design(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "..", "design.json"))
     cases = json.loads(open(sys.argv[1]).read())
     out = {}
     for c in cases:

@@ -1,10 +1,11 @@
 # Boatlight pre-fabrication design review
 
 **Date:** 2026-12-08
-**Design reviewed:** `kicad_project/boatlight.kicad_sch` and `boatlight.kicad_pcb` as saved (board file 2026-12-08 00:26, commit `8545725`; working tree clean).
-**Fab files reviewed:** `fab/jlcpcb/` and `fab/pcbway/`.
+**Paths:** relative to `designs/preliminary/`, where this review now lives, unless they start with `common/` or `report/`. The repository was rearranged after the review; only the paths in this file were changed.
+**Design reviewed:** `combined/kicad/boatlight.kicad_sch` and `boatlight.kicad_pcb` as saved (board file 2026-12-08 00:26, commit `8545725`; working tree clean).
+**Fab files reviewed:** `combined/fab/jlcpcb/` and `combined/fab/pcbway/`.
 **Scope:** the review itself was read-only. Afterwards, at the user's request, the nine sidelight LEDs were moved and re-routed on 2026-12-08 (see M3, "Change made").
-**Status updated:** 2026-12-08, after the fixes. The board, the fab files and the notes were checked again as of commit `aced7a7`. `fab/` has been re-exported and matches the board.
+**Status updated:** 2026-12-08, after the fixes. The board, the fab files and the notes were checked again as of commit `aced7a7`. `combined/fab/` has been re-exported and matches the board.
 
 ## Status after the fixes (2026-12-08)
 
@@ -19,9 +20,9 @@ The board was changed after this review (commits `f5460bb` and `160c4a6`), and t
 | Netlist | Konnect `generate_netlist`, parsed per net | 98 symbols: 88 parts, 4 test pads, 6 fiducials. 56 nets, 3 of them single no-connect pins (U6.1, U7.1, U8.5). R25, R26, C23 and Q3 are wired as intended |
 | Design audits | Konnect `run_design_review`, `audit_manufacturing` (both fabs), `check_bom_health` | Same false positives as before, plus FID3/FID6, which are on opposite sides. No missing value, footprint, LCSC number or MPN |
 | JLCPCB gerbers and drill files | Fresh Konnect export | Identical |
-| PCBWay gerbers, drill files, BOM, positions, IPC-356 netlist | Fresh run of `fab/export_pcbway.py` | Identical. The zip has no comments layer |
-| `fab/jlcpcb/cpl.csv`, `fab/pcbway/positions.csv` | Fresh Konnect position export | 88 parts each, positions match. No fiducial or test-pad rows |
-| Both BOMs and `fab/parts.csv` | Netlist fields | 88 parts on 34 lines. Values, footprints, LCSC numbers and MPNs match |
+| PCBWay gerbers, drill files, BOM, positions, IPC-356 netlist | Fresh run of `common/fab/export_pcbway.py` | Identical. The zip has no comments layer |
+| `combined/fab/jlcpcb/cpl.csv`, `combined/fab/pcbway/positions.csv` | Fresh Konnect position export | 88 parts each, positions match. No fiducial or test-pad rows |
+| Both BOMs and `combined/fab/parts.csv` | Netlist fields | 88 parts on 34 lines. Values, footprints, LCSC numbers and MPNs match |
 
 JLCPCB's placement file still has KiCad's rotations with only the bottom-side mirror (M1). Its position offsets are unchanged: J1 and J3 +2.69 mm, J2 +1.0 mm.
 
@@ -29,7 +30,7 @@ JLCPCB's placement file still has KiCad's rotations with only the bottom-side mi
 
 | # | Item | Status | What was done, or what is left |
 | --- | --- | --- | --- |
-| M1 | JLCPCB rotations uncorrected | **Open** | Check every IC, diode and LED in JLCPCB's placement preview and ask for placement confirmation. `fab/README.md` now says so |
+| M1 | JLCPCB rotations uncorrected | **Open** | Check every IC, diode and LED in JLCPCB's placement preview and ask for placement confirmation. `combined/fab/README.md` now says so |
 | M2 | Tripped pack cannot recharge | Fixed | R25 47 kΩ from `/VBAT` to `/BAT_RAW`. `sim/revpol.py` shows it starts a pack of 0 V behind 25 kΩ or more, and reverse protection holds |
 | M3 | Sidelights dead ahead | **Open** | LEDs moved and fab files re-exported. Left: mount the LED edge forward, mark the enclosure, measure the real cylinder |
 | S1 | R21 drain on an empty cell | Fixed | R21 is 1 MΩ (C17514). The drain through it is now 2.9 µA |
@@ -40,21 +41,21 @@ JLCPCB's placement file still has KiCad's rotations with only the bottom-side mi
 | S6 | USB-C sockets 12.3 mm apart | Fixed | J1 moved to x = 45.5 mm. Pitch is 13.2 mm, same edge alignment |
 | S7 | Charging needs close to 5.0 V | Open, no action needed | There are no user notes yet to mention it in |
 | S8 | 1 nm option runs green below its minimum current | Open if that option is built | The cost report now says to use PWM dimming |
-| S9 | Red LED polarity mark is on the anode side | **Open** | Send the assembly note with the order. It is now in `fab/README.md` |
+| S9 | Red LED polarity mark is on the anode side | **Open** | Send the assembly note with the order. It is now in `combined/fab/README.md` |
 | S10 | No fiducials, mounting holes or test points | Fixed | FID1–FID3 front, FID4–FID6 back, TP1 `/VBAT`, TP2 `/VLED`, TP3 `/VBUS`, TP4 GND. No mounting holes, because the enclosure is not defined |
 | S11 | Notes and title block out of date | Fixed | R3 5.1 Ω in the simulations, title block comments and `BOARD_DIM` rewritten. The title block date and revision are still 2026-12-03 and 2.0 (see below) |
 | N6 | Stray "REF**" on bottom silkscreen | Fixed | Removed |
 | N7 | MPN field includes the maker | Fixed | L1–L3 MPN is "SWPA4020S220MT" |
-| N8 | Comments layer in PCBWay zip | Fixed | Left out by `fab/export_pcbway.py` |
+| N8 | Comments layer in PCBWay zip | Fixed | Left out by `common/fab/export_pcbway.py` |
 | N9 | No "+" mark at J2 | Fixed | "+" on the front silkscreen beside J2 pin 2 |
 | N1–N5, N10–N15 | Other nice-to-have items | Open | No change. None blocks an order |
 
 ### S2 fix (later on 2026-12-08)
 
 - **Change:** D32 and D33 (S2-2835SRTA-60MA, C2827311) join the red string after D27, on the back at the front edge, 3.6 mm apart (board y 61.4 and 65.0). R2 and R4 are now both 10 Ω (0805W8F100JT5E, C17415), so 0.2 V ÷ 5 Ω = 40 mA. R4's old part (51 Ω, C17738) is gone; the BOM has 90 parts on 33 lines.
-- **Driver (`sim/drivers.py`, rerun):** the red string holds 40.0 mA from 4.2 V down to 2.6 V. The boost output is 15.7 V typical and 18.9 V with high-Vf LEDs, well under the 38 V OVP. The worst case, 2.6 V with high-Vf LEDs (a new case), needs 88.7% duty against the 90% maximum; U9 cuts off at 2.93 V, where the duty is about 86%. Nav battery current rises 7–8%, to 330 mA at 3.7 V, so nav runtime on 1800 mAh falls from 5.5 to about 5.1 h.
-- **Light:** total red flux rises by 8 × 40 / (6 × 46.5) = 1.15. `review/sidelight_cylinder_model.py` with the new positions gives exactly that ratio in every direction and wall: dead ahead 5.7 cd with the 65% wall and 4.9 cd with the 50% wall. Red now meets 2 nm dead ahead with a fully diffusing wall of about 42% or more (was 52%).
-- **Checks:** ERC 0. DRC 0 violations, 0 unconnected. The new footprints have their LCSC, MPN and Sim.Pins fields, their reference texts sit beside the LEDs, and the library's `REF**` text is on B.Fab as on the other red LEDs. Both vendors' files were re-exported; both have 90 parts. `fab/parts.csv`, the cost model and the cost report were updated.
+- **Driver (`common/sim/drivers.py`, rerun):** the red string holds 40.0 mA from 4.2 V down to 2.6 V. The boost output is 15.7 V typical and 18.9 V with high-Vf LEDs, well under the 38 V OVP. The worst case, 2.6 V with high-Vf LEDs (a new case), needs 88.7% duty against the 90% maximum; U9 cuts off at 2.93 V, where the duty is about 86%. Nav battery current rises 7–8%, to 330 mA at 3.7 V, so nav runtime on 1800 mAh falls from 5.5 to about 5.1 h.
+- **Light:** total red flux rises by 8 × 40 / (6 × 46.5) = 1.15. `common/optics/sidelight_cylinder_model.py` with the new positions gives exactly that ratio in every direction and wall: dead ahead 5.7 cd with the 65% wall and 4.9 cd with the 50% wall. Red now meets 2 nm dead ahead with a fully diffusing wall of about 42% or more (was 52%).
+- **Checks:** ERC 0. DRC 0 violations, 0 unconnected. The new footprints have their LCSC, MPN and Sim.Pins fields, their reference texts sit beside the LEDs, and the library's `REF**` text is on B.Fab as on the other red LEDs. Both vendors' files were re-exported; both have 90 parts. `combined/fab/parts.csv`, the cost model and the cost report were updated.
 - **Assembly note (S9):** D32 and D33 are the same part and footprint, so the note now lists eight LEDs.
 
 ### Found in the final check
@@ -66,15 +67,15 @@ JLCPCB's placement file still has KiCad's rotations with only the bottom-side mi
 | F3 | `sim/README.md` said the 3.1 V turn-on dip falsely trips U9 without R24/C22. With R26/C23 there is no dip and no trip either way | Corrected |
 | F4 | The board renders in the cost report showed the board before the LED and J1 moves, without fiducials or test pads | Re-rendered from the final board |
 | F5 | Cost report: a table row had come loose, green LED power read 0.53 W against the simulated 0.48 W, and the white flux note quoted an old current | Corrected, PDF rebuilt |
-| F6 | `fab/export_pcbway.py` did not reproduce the committed PCBWay files: it kept the comments layer and six fiducial rows | Script fixed. Its output now matches the committed files |
-| F7 | JLCPCB charged for 16 Extended part-sides. `fab/parts.csv` and the placement file give 15 | Open. Ask JLCPCB which line it counts twice when re-quoting |
+| F6 | `common/fab/export_pcbway.py` did not reproduce the committed PCBWay files: it kept the comments layer and six fiducial rows | Script fixed. Its output now matches the committed files |
+| F7 | JLCPCB charged for 16 Extended part-sides. `combined/fab/parts.csv` and the placement file give 15 | Open. Ask JLCPCB which line it counts twice when re-quoting |
 | F8 | Title block date (2026-12-03) and revision (2.0) are unchanged since before the Dec 8 changes | Open. Cosmetic. Needs a decision on the revision number |
 | F9 | Silkscreen, cosmetic: the "b" of "Austin Rowing Club" on the front runs under SW2, and the reference texts of D25/D9 and D26/D11 on the back sit close together | Open. DRC is clean; nothing is printed on a pad |
-| F10 | No file records how `fab/jlcpcb/bom.csv` and `cpl.csv` were exported on Dec 8. The plugin's own output folder held an older export | Open. The files match the board. The stale folder was removed |
+| F10 | No file records how `combined/fab/jlcpcb/bom.csv` and `cpl.csv` were exported on Dec 8. The plugin's own output folder held an older export | Open. The files match the board. The stale folder was removed |
 
 ### Open before ordering
 
-1. Re-upload the current `fab/` files to both vendors and re-quote (F1, F7). PCBWay's parts price is still "after review".
+1. Re-upload the current `combined/fab/` files to both vendors and re-quote (F1, F7). PCBWay's parts price is still "after review".
 2. JLCPCB: check rotations in the placement preview and ask for placement confirmation (M1).
 3. Send the red LED assembly note with the order (S9).
 4. Decide on F8 (revision number). S2 is fixed.
@@ -104,8 +105,8 @@ There are 12 should-fix items in all, including M3. The first (R21) is a value-o
 | DRC | Konnect `run_drc`, zones refilled, severity info | 0 violations, 0 unconnected, 0 schematic-parity items |
 | Design audits | Konnect `run_design_review`, `audit_manufacturing` (JLCPCB and PCBWay), `check_bom_health` | 8 findings, all false positives (see "Tool findings that are not problems") |
 | Netlist | Konnect `generate_netlist`, parsed per net | 55 nets, 85 parts |
-| Fab files | Fresh Konnect gerber and position exports, compared with `fab/` | Identical (see section 7) |
-| Part data | Konnect JLCPCB database lookups | Stock and type as in `fab/parts.csv` |
+| Fab files | Fresh Konnect gerber and position exports, compared with `combined/fab/` | Identical (see section 7) |
+| Part data | Konnect JLCPCB database lookups | Stock and type as in `combined/fab/parts.csv` |
 
 Datasheets read: TPS61165 (TI SLVS790E), TP4056 (Top Power rev 2.4), TPV803 (3PEAK rev 1.1), AiP74LVC1G74 (i-core 2022-03-A5), S2-2835SRTA-60MA (TUOZHAN), LV CRBP.01 (ams-OSRAM v1.2), LM301H EVO (Samsung rev 2.1), SWPA4020S (Sunlord), TYPE-C 6PFS 4J-H7.5 IPX8 (SHOU HAN drawing 8040466-0014). AO3401A, AO3400A and SN74LVC1G14 figures are from memory of their datasheets and are marked "typical" where used.
 
@@ -119,9 +120,9 @@ Datasheets read: TPS61165 (TI SLVS790E), TP4056 (Top Power rev 2.4), TPV803 (3PE
 
 **Evidence**
 
-- `fab/jlcpcb/cpl.csv` was compared part by part with a fresh KiCad position export. Top-side rotations are identical to KiCad's. Bottom-side rotations differ only by the standard mirror (180° − angle). The only corrections present are position offsets for J1, J3 (+2.69 mm) and J2 (+1.0 mm).
+- `combined/fab/jlcpcb/cpl.csv` was compared part by part with a fresh KiCad position export. Top-side rotations are identical to KiCad's. Bottom-side rotations differ only by the standard mirror (180° − angle). The only corrections present are position offsets for J1, J3 (+2.69 mm) and J2 (+1.0 mm).
 - The JLCPCB plugin had no corrections database when the file was made: there is no `jlcpcb/project.db` in the project and no `corrections.db` in the plugin folder.
-- `fab/README.md` said "JLCPCB's file carries JLCPCB's rotation corrections". For rotations, it does not. (The sentence has since been corrected.)
+- `combined/fab/README.md` said "JLCPCB's file carries JLCPCB's rotation corrections". For rotations, it does not. (The sentence has since been corrected.)
 - JLCPCB measures rotation from its own library footprint, which often differs from KiCad's. The corrections the plugin normally ships are 180° for SOT-23 family parts and 270° for SOP and VSSOP parts.
 
 **Why it matters**
@@ -140,7 +141,7 @@ The three custom LED footprints (OSLON, 2835_REV, LM301H) are the least predicta
 
 - In JLCPCB's order page, open the placement preview and check pin 1 or the cathode of every part in the first four rows above, on both sides.
 - Select "Confirm Parts Placement" so JLCPCB sends its own placement drawing for approval.
-- Record any corrections in the plugin's corrections table, re-export, and fix the sentence in `fab/README.md`.
+- Record any corrections in the plugin's corrections table, re-export, and fix the sentence in `combined/fab/README.md`.
 
 ### M2. A pack with a tripped protection circuit cannot be recharged through USB (fixed: R25)
 
@@ -177,7 +178,7 @@ M3 was "Sidelights have a null dead ahead". It was revised once the diffusing en
 **Enclosure and model**
 
 - White translucent cylinder, wall about 1 mm, just wider than the 55 mm board. The board stands vertically on the fore-aft line, red face to port and green face to starboard.
-- Model: Monte Carlo ray trace, `review/sidelight_cylinder_model.py` (numpy only; run with `validate`, `grid`, `sens`, `place` or `compare`).
+- Model: Monte Carlo ray trace, `common/optics/sidelight_cylinder_model.py` (numpy only; run with `validate`, `grid`, `sens`, `place` or `compare`).
   - Cylinder 57 mm inside diameter and 115 mm tall. The board reflects 75% diffusely.
   - The wall transmits a fraction T, reflects diffusely and absorbs 3–10%.
   - Transmitted light leaves either fully diffused, or in a forward lobe 42°, 30° or 18° wide about the ray.
@@ -252,7 +253,7 @@ Only the position across the board width matters. Position along the length chan
 - The red and green LEDs are therefore no longer back to back.
 - The LED string tracks were re-routed on their own layers, 0.4 mm wide as before, with no new vias. Nothing else moved.
 - Checked with Konnect after saving: DRC 0 violations, 0 unconnected, 0 schematic-parity items (zones refilled); ERC 0. A comparison with the saved copy from before shows only those nine positions and their tracks differ.
-- `fab/` was out of date after this change. It was re-exported in commit `f5460bb`.
+- `combined/fab/` was out of date after this change. It was re-exported in commit `f5460bb`.
 
 Before and after, in cd, at 0° / 10° / 30° / 90° from the bow:
 
@@ -320,7 +321,7 @@ Before and after, in cd, at 0° / 10° / 30° / 90° from the bow:
 
 - Mount the light with the LED edge forward, and mark the enclosure so it cannot go in the other way round.
 - Measure the real cylinder. The wall's transmission and diffusion change the answer threefold. Put the assembled light 1 m from a lux meter and read at 0°, 10°, 30° and 90°: 1 lux at 1 m is 1 cd.
-- Done: `fab/` re-exported.
+- Done: `combined/fab/` re-exported.
 - Done: Appendix B in `report/cost_report.md` now gives dead-ahead figures from the cylinder model, with the green flux from the datasheet curve. Its 1 nm option and Appendix D still use the earlier basis of 56° off axis, and say so.
 
 *Not covered:* unevenness in the real wall cannot be modelled and is another reason to measure.
@@ -397,7 +398,7 @@ Before and after, in cd, at 0° / 10° / 30° / 90° from the bow:
 
 ### S11. Simulation notes and title block are out of date (fixed)
 
-- R3 is 5.1 Ω (39.2 mA white) since commit `f235aba`; `sim/drivers.py` and `sim/README.md` still use 4.7 Ω (42.5 mA). The cost report already uses 39.2 mA.
+- R3 is 5.1 Ω (39.2 mA white) since commit `f235aba`; `common/sim/drivers.py` and `sim/README.md` still use 4.7 Ω (42.5 mA). The cost report already uses 39.2 mA.
 - The schematic title block says "3x red OSLON LJ CRBP 625nm" on B.Cu; the board has six S2-2835 red LEDs.
 - The `BOARD_DIM` text variable says 55.8 × 109.2 × 1.75 mm; the outline is 55.0 × 109.0 mm, 1.6 mm thick.
 
@@ -477,13 +478,13 @@ N6, N7, N8 and N9 are fixed. The others are unchanged.
 
 | File | Compared with | Result |
 | --- | --- | --- |
-| `fab/jlcpcb/gerbers.zip`: copper, mask, silkscreen, outline, both drill files | Fresh Konnect export | Identical |
-| `fab/pcbway/gerbers.zip`: copper, mask, paste, outline | JLCPCB set | Identical |
+| `combined/fab/jlcpcb/gerbers.zip`: copper, mask, silkscreen, outline, both drill files | Fresh Konnect export | Identical |
+| `combined/fab/pcbway/gerbers.zip`: copper, mask, paste, outline | JLCPCB set | Identical |
 | PCBWay silkscreen | JLCPCB silkscreen | Differs only by silkscreen removed over pads |
 | PCBWay drill files | JLCPCB drill files | Same holes; inch units, slots as routed paths |
-| `fab/jlcpcb/cpl.csv` | Fresh position export | 85 parts, positions match (see M1 for rotations) |
-| `fab/pcbway/positions.csv` | Fresh position export | 85 parts, positions and rotations match KiCad |
-| `fab/jlcpcb/bom.csv`, `fab/pcbway/bom.csv` | Schematic fields | 85 parts, values, LCSC numbers and MPNs match |
+| `combined/fab/jlcpcb/cpl.csv` | Fresh position export | 85 parts, positions match (see M1 for rotations) |
+| `combined/fab/pcbway/positions.csv` | Fresh position export | 85 parts, positions and rotations match KiCad |
+| `combined/fab/jlcpcb/bom.csv`, `combined/fab/pcbway/bom.csv` | Schematic fields | 85 parts, values, LCSC numbers and MPNs match |
 
 ### 8. Manufacturability
 
@@ -507,4 +508,4 @@ N6, N7, N8 and N9 are fixed. The others are unchanged.
 | M1 | JLCPCB CPL has no rotation corrections for ICs and LEDs | Check every IC, diode and LED in JLCPCB's placement preview; request placement confirmation | Open, at order time |
 | M2 | Tripped battery protection cannot be recharged through USB | R25 47 kΩ from `/VBAT` to `/BAT_RAW`, simulated | Fixed |
 
-M3 is no longer a must-fix (see "Should fix"): 1 nm is met dead ahead, and the sidelight LEDs have been moved toward the forward edge. S1, S3, S6 and S10 were made in the same pass as M2, and `fab/` was re-exported afterwards.
+M3 is no longer a must-fix (see "Should fix"): 1 nm is met dead ahead, and the sidelight LEDs have been moved toward the forward edge. S1, S3, S6 and S10 were made in the same pass as M2, and `combined/fab/` was re-exported afterwards.

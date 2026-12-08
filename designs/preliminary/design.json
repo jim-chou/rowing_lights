@@ -1,0 +1,49 @@
+{
+  "name": "preliminary",
+  "title": "Preliminary design",
+  "label": "Preliminary",
+  "description": "TPS61165 boost drivers on an 1800 mAh LiPo pouch cell, TP4056 USB-C charging. Nav light: 8 red LEDs at 40 mA and 3 green at 62.6 mA. Stern light: 6 white LEDs at 39.2 mA.",
+  "boards": ["combined", "nav", "stern"],
+  "sim": "sim/README.md",
+  "review": "review/design_review_2026-12-08.md",
+  "key_figures": {
+    "nav": {"led_power_W": 1.10, "battery_draw_mA": 333, "runtime_h": 5.1},
+    "stern": {"led_power_W": 0.63, "battery_draw_mA": 186, "runtime_h": 9.2},
+    "source": "report/cost_report.md, Appendix B"
+  },
+  "battery": {
+    "part": "YDL 113442, 1800 mAh LiPo with JST-PH plug",
+    "price": 5.50,
+    "shipping_each": 0.40,
+    "shipping_base": 15.00
+  },
+  "quote": {
+    "source": "combined/fab/jlcpcb/quote.md",
+    "note": "JLCPCB online quote of 2026-12-08 for 10 combined boards (85 parts, 236 SMD joints). The prices of all three boards are built from its lines.",
+    "boards": 10,
+    "parts": 114.79,
+    "smt": 5.04,
+    "smt_joints": 236,
+    "per_board_fees": {"hand_soldering_J2": 3.61, "manual_assembly": 0.33, "packaging": 0.52, "usb_c_fee": 0.60},
+    "setup": 51.50,
+    "stencil": 16.54,
+    "fixture": 16.54,
+    "extended_fee": 3.10
+  },
+  "added_after_quote": {
+    "note": "Parts added to the design after the quote, at JLCPCB catalogue prices. D32 and D33 are the 7th and 8th red LEDs (design review S2). The same change made R2 and R4 10 ohm (C17415): R2 drops $0.001 and R4 gains $0.001, both Basic, so the quote's parts price stands for them.",
+    "parts": {
+      "R25": {"jlcpcb": "C17713", "price": 0.004, "joints": 2},
+      "R26": {"jlcpcb": "C17713", "price": 0.004, "joints": 2},
+      "C23": {"jlcpcb": "C49678", "price": 0.014, "joints": 2},
+      "D32": {"jlcpcb": "C2827311", "price": 0.020, "joints": 2},
+      "D33": {"jlcpcb": "C2827311", "price": 0.020, "joints": 2}
+    }
+  },
+  "drivers": {
+    "note": "LED strings as common/sim/drivers.py simulates them: LEDs in series and the sense resistors in parallel (ohm).",
+    "g": {"leds": 3, "sense_ohm": [4.7, 10]},
+    "r": {"leds": 8, "sense_ohm": [10, 10]},
+    "w": {"leds": 6, "sense_ohm": [5.1]}
+  }
+}

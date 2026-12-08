@@ -17,7 +17,7 @@ a master-slave pair clocked at VCC/2; outputs drive through 25 ohm.
 """
 import os, sys, json
 import numpy as np
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # so that "python -I" finds ngs.py
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "common", "sim"))  # ngs.py
 import ngs
 
 

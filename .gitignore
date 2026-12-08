@@ -11,18 +11,18 @@ _autosave-*
 
 # Downloaded plugin packages
 *.kicad-jlcpcb-tools_*.zip
-kicad_project/com.github.*.zip
+designs/*/*/kicad/com.github.*.zip
 
 # Simulation outputs and caches
-sim/lg_*.npz
-sim/lg_*.txt
+designs/*/sim/lg_*.npz
+designs/*/sim/lg_*.txt
 __pycache__/
 report/build/
 
-# JLCPCB and PCBWay plugin output; the kept copies are in fab/jlcpcb/ and fab/pcbway/
-kicad_project/jlcpcb/
-kicad_project/pcbway_production/
+# JLCPCB and PCBWay plugin output; the kept copies are in each board's fab/jlcpcb/ and fab/pcbway/
+designs/*/*/kicad/jlcpcb/
+designs/*/*/kicad/pcbway_production/
 
 # Local Python environment; recreate with:
-#   python -m venv sim/venv && sim/venv/Scripts/python -m pip install -r sim/requirements.txt
-sim/venv/
+#   python -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt
+.venv/

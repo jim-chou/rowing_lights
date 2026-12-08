@@ -1,0 +1,7 @@
+{
+  "alternatives": ["preliminary"],
+  "options": ["combined", "split"],
+  "references": {
+    "RowKraft": {"price_per_pair": 70.0, "shipping_per_order": 10.0}
+  }
+}

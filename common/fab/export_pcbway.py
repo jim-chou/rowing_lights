@@ -1,4 +1,4 @@
-"""Export PCBWay files (gerbers.zip, bom.csv, positions.csv, netlist.ipc) to fab/pcbway/.
+"""Export a board's PCBWay files (gerbers.zip, bom.csv, positions.csv, netlist.ipc) for its fab/pcbway/ folder.
 
 Runs the PCBWay Fabrication Toolkit plugin's own export code with KiCad's Python,
 without the GUI. It reads the board and never saves it.
@@ -8,10 +8,10 @@ Two things differ from the plugin's own output:
   - positions.csv keeps only the parts that are in bom.csv, so the fiducials are dropped
     (the test pads are already excluded from position files in the board).
 
-Usage:  "C:/Program Files/KiCad/10.0/bin/python.exe" -I fab/export_pcbway.py PLUGIN_DIR BOARD OUT_DIR
+Usage:  "C:/Program Files/KiCad/10.0/bin/python.exe" -I common/fab/export_pcbway.py PLUGIN_DIR BOARD OUT_DIR
   PLUGIN_DIR  .../KiCad/10.0/3rdparty/plugins/com_github_pcbway_PCBWay-Fabrication-Toolkit-for-KiCad
-  BOARD       kicad_project/boatlight.kicad_pcb
-  OUT_DIR     a scratch folder (it is deleted first); copy the four files into fab/pcbway/
+  BOARD       for example designs/preliminary/combined/kicad/boatlight.kicad_pcb
+  OUT_DIR     a scratch folder (it is deleted first); copy the four files into the board's fab/pcbway/
 """
 import csv, importlib.util, os, shutil, sys, types
 plug, board_path, out = sys.argv[1:4]

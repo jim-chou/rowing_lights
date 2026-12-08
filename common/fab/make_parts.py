@@ -1,6 +1,7 @@
-"""Rebuild fab/parts.csv from fab/jlcpcb/bom.csv and the JLCPCB parts database.
+"""Rebuild a board's fab/parts.csv from its fab/jlcpcb/bom.csv and the JLCPCB parts database.
 
-Usage:  python fab/make_parts.py [path to jlcpcb.db]
+Usage:  python common/fab/make_parts.py FAB_DIR [path to jlcpcb.db]
+  FAB_DIR  the board's fab folder, for example designs/preliminary/combined/fab
 
 JLCPCB columns are refreshed from the database. The PCBWay and Notes columns
 are filled in by hand and are kept (matched by MPN) when the file is rebuilt.
@@ -11,10 +12,12 @@ import sqlite3
 import sys
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-BOM = HERE / "jlcpcb" / "bom.csv"
-OUT = HERE / "parts.csv"
-DB = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(os.environ["APPDATA"]) / "konnect" / "jlcpcb.db"
+if len(sys.argv) < 2:
+    sys.exit(__doc__)
+FAB = Path(sys.argv[1])
+BOM = FAB / "jlcpcb" / "bom.csv"
+OUT = FAB / "parts.csv"
+DB = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(os.environ["APPDATA"]) / "konnect" / "jlcpcb.db"
 KEPT = ["PCBWay source", "PCBWay unit price USD", "Notes"]
 COLS = ["Designators", "Qty", "Value", "Footprint", "Manufacturer", "MPN", "JLCPCB part",
         "JLCPCB type", "JLCPCB unit price USD", "JLCPCB stock"] + KEPT

@@ -11,23 +11,38 @@ Differences from the first model (cyl.py):
 
 Coordinates (mm): X fore-aft along the board width, Y athwartships, Z up the cylinder axis.
 Board = plane Y=0, |X|<=27.5, |Z|<=54.5. Red on the -Y face (port), green on +Y (starboard).
+
+The board's size, LED positions and fluxes come from designs/<alternative>/<board>/board.json
+("optics" block), so the same model serves every design. The cylinder (R, H) is set in trace().
 """
+import json
+import sys
+from pathlib import Path
+
 import numpy as np
 
-HALF_W, HALF_L = 27.5, 54.5
-XC = 28.3  # board centre in board x (outline 0.8..55.8)
-# LED positions (board x, board y). *_V1 = before the 2026-12-08 move; RED/GREEN = after it.
-# RED_6 = the six red LEDs at 46.5 mA; RED = eight at 40 mA, D32 and D33 added for design review S2.
-RED_V1 = [(15.0, 34.7), (28.0, 44.4), (15.0, 54.2), (15.0, 38.3), (28.0, 48.0), (15.0, 57.8)]
-GREEN_V1 = [(15.0, 36.5), (28.0, 46.2), (15.0, 56.0)]
-RED_6 = [(8.0, 34.7), (8.0, 44.4), (8.0, 54.2), (8.0, 38.3), (8.0, 48.0), (8.0, 57.8)]
-RED = RED_6 + [(8.0, 61.4), (8.0, 65.0)]
-GREEN = [(12.5, 36.5), (12.5, 46.2), (12.5, 56.0)]
-WHITE = [(27.0, 36.5), (36.0, 46.2), (28.0, 56.0)]   # per face, back to back on both faces
-FLUX_WHITE_FACE = 72.0   # lm per face at 39.2 mA, typical grade (cost report basis)
-# battery keepout on F.Cu (green face): board x 5.9..49.9, y 72..106, 11 mm thick
-BAT_LO = np.array([5.9 - XC, 0.0, HALF_L - 106.0])
-BAT_HI = np.array([49.9 - XC, 11.0, HALF_L - 72.0])
+DESIGNS = Path(__file__).resolve().parents[2] / "designs"
+DEFAULT_BOARD = "preliminary/combined"   # designs/<alternative>/<board>/board.json
+
+
+def load(board=DEFAULT_BOARD):
+    """Read the board's geometry, LED positions (board x, board y) and fluxes from its board.json "optics" block."""
+    global HALF_W, HALF_L, XC, RED, GREEN, WHITE, RED_V1, GREEN_V1, RED_6, BAT_LO, BAT_HI
+    global FLUX_RED_REPORT, FLUX_GREEN_DS, FLUX_GREEN_REPORT, FLUX_WHITE_FACE, FLUX_RED_6
+    o = json.loads((DESIGNS / board / "board.json").read_text(encoding="utf-8"))["optics"]
+    pairs = lambda rows: [tuple(r) for r in rows]
+    HALF_W, HALF_L, XC = o["half_width"], o["half_length"], o["centre_x"]
+    RED, GREEN, WHITE = (pairs(o["leds"][k]) for k in ("red", "green", "white"))
+    f = o["flux_lm"]
+    FLUX_RED_REPORT, FLUX_GREEN_DS, FLUX_WHITE_FACE = f["red"], f["green"], f["white_per_face"]
+    FLUX_GREEN_REPORT = f.get("green_report_basis", f["green"])
+    # earlier layouts, used only by the validate, place and compare modes
+    e = o.get("earlier", {})
+    RED_V1, GREEN_V1, RED_6 = (pairs(e[k]) if k in e else None for k in ("red_v1", "green_v1", "red_6"))
+    FLUX_RED_6 = e.get("flux_red_6")
+    bat = o["battery_block"]   # on the green face
+    BAT_LO = np.array([bat["x"][0] - XC, 0.0, HALF_L - bat["y"][1]])
+    BAT_HI = np.array([bat["x"][1] - XC, bat["thickness"], HALF_L - bat["y"][0]])
 
 
 def basis(normal):
@@ -186,11 +201,6 @@ def view_dirs(side, bow, angles, elev=0.0):
     return np.stack([bow * np.cos(a) * np.cos(e), side * np.sin(a) * np.cos(e), np.full(len(a), np.sin(e))], axis=1)
 
 
-# Flux (lm) at the design currents, dimmest brightness grade
-FLUX_RED_6 = np.pi * 4.5 / 0.7 / np.cos(np.radians(56))           # 36 lm: six LEDs at 46.5 mA, cost report basis
-FLUX_RED_REPORT = FLUX_RED_6 * (8 * 40.0) / (6 * 46.5)             # 41 lm: eight LEDs at 40 mA, flux taken as linear in current
-FLUX_GREEN_REPORT = np.pi * 4.7 / 0.7 / np.cos(np.radians(56))    # 38 lm: cost report basis (linear in current)
-FLUX_GREEN_DS = 3 * 71 * 0.265                                    # 56 lm: OSRAM flux-vs-current curve at 62.6 mA
 ANG = [0, 5, 10, 30, 90, -5, -10]
 
 
@@ -202,10 +212,13 @@ def run(col, T, Rw, s, sigma, v1=False, **kw):
     return I[:len(ANG)], I[len(ANG):], esc
 
 
-# Usage: python sidelight_cylinder_model.py [validate|grid|sens|place|compare]   (needs numpy only)
+# Usage: python common/optics/sidelight_cylinder_model.py [validate|grid|sens|place|compare] [alternative/board]
+# The board defaults to preliminary/combined. Needs numpy only.
 if __name__ == "__main__":
-    import sys
     mode = sys.argv[1] if len(sys.argv) > 1 else 'grid'
+    load(sys.argv[2] if len(sys.argv) > 2 else DEFAULT_BOARD)
+    if mode in ('validate', 'place', 'compare') and RED_V1 is None:
+        sys.exit(f"{mode} compares earlier LED layouts; this board's board.json has no \"earlier\" block")
     fl = {'red': FLUX_RED_REPORT, 'green': FLUX_GREEN_DS}
     print(f"flux: red {FLUX_RED_REPORT:.1f} lm (report basis), green {FLUX_GREEN_DS:.1f} lm (datasheet curve; report basis {FLUX_GREEN_REPORT:.1f} lm)")
     if mode == 'validate':

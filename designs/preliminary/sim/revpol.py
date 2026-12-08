@@ -4,7 +4,7 @@ R25 (rj) is the jump-start resistor from VBAT to BAT_RAW, across Q1. It lets the
 raise BAT_RAW on a pack whose protection circuit has tripped, so that Q2 and Q1 turn on.
 """
 import os, re, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # so that "python -I" finds ngs.py
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "common", "sim"))  # ngs.py
 import ngs
 
 def op(label, vbat_cell, load_ma, charger, rj=None, rpack=0.12, vload=None, q2_vto=1.05, quiet=False, start_off=False):

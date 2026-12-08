@@ -2,57 +2,86 @@
 
 Usage:  python report/cost_model.py            print the tables and check the report's text
         python report/cost_model.py --write    also rewrite the tables in cost_report.md and
-                                               the rows in chart_landed_cost.json
+                                               the series and rows in chart_landed_cost.json
 
-The base is JLCPCB's online quote of 2026-12-08 for 10 combined boards (fab/jlcpcb/quote.md).
-Parts added to the board after that quote are listed in ADDED and priced from JLCPCB's catalogue.
-The sentences in the report that quote figures are not rewritten: the script lists each one it
-expects and says which are missing, so they can be edited by hand. Then run report/build.py.
+report/report.json says what the report covers:
+  "alternatives"  folders under designs/ to include, in order
+  "options"       "combined" (two combined boards per boat) and/or "split" (a nav and a stern board)
+  "references"    bought lights to compare with, priced per pair
+
+Each alternative's prices come from designs/<alternative>/design.json (the JLCPCB quote it is based on,
+the parts added after that quote, the battery) and from the board.json of each of its boards (parts
+price, joints, Extended parts, boards per boat). Every selected alternative and option becomes one
+lettered option: A, B, C and so on.
+
+The tables between "<!-- model: NAME -->" and "<!-- end model -->" in cost_report.md are generated.
+The sentences that quote figures are not rewritten. They are written for one alternative with both
+options and the RowKraft reference: for that selection the script lists each sentence it expects and
+says which are missing, so they can be edited by hand. Then run report/build.py.
 """
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+DESIGNS = HERE.parent / "designs"
 REPORT = HERE / "cost_report.md"
 CHART = HERE / "chart_landed_cost.json"
+CONFIG = json.loads((HERE / "report.json").read_text(encoding="utf-8"))
 
-# ---- JLCPCB quote, 10 combined boards (85 parts, 236 SMD joints) ----
-QUOTE_BOARDS = 10
-QUOTE_PARTS = 114.79                       # components, with JLCPCB's spares
-QUOTE_SMT, QUOTE_JOINTS = 5.04, 236        # machine placement
-QUOTE_PER_BOARD_FEES = 3.61 + 0.33 + 0.52 + 0.60   # hand-soldering J2, manual assembly, packaging, USB-C fee
-SETUP, STENCIL, FIXTURE, EXTENDED_FEE = 51.50, 16.54, 16.54, 3.10
-
-# ---- parts added after the quote: (reference, JLCPCB part, catalogue price, SMD joints, boards it is on) ----
-# D32 and D33 are the 7th and 8th red LEDs (design review S2). The same change made R2 and R4 10 ohm (C17415):
-# R2 drops $0.001 and R4 gains $0.001, both Basic, so the quote's parts price stands for them.
-ADDED = [("R25", "C17713", 0.004, 2, "ANS"), ("R26", "C17713", 0.004, 2, "ANS"), ("C23", "C49678", 0.014, 2, "ANS"),
-         ("D32", "C2827311", 0.020, 2, "AN"), ("D33", "C2827311", 0.020, 2, "AN")]
-
-
-def added(key):
-    """(parts added after the quote, their price, their SMD joints) on board `key`."""
-    a = [x for x in ADDED if key in x[4]]
-    return len(a), sum(x[2] for x in a), sum(x[3] for x in a)
-
-# ---- boards: parts price per board from the quote lines, SMD joints and Extended part-sides at the quote ----
-BOARDS = {
-    "A": dict(key="A", name="Combined", parts=QUOTE_PARTS / QUOTE_BOARDS, joints=236, extended=16, count=85),
-    "N": dict(key="N", name="Nav", parts=7.86, joints=165, extended=11, count=63),
-    "S": dict(key="S", name="Stern", parts=5.36, joints=146, extended=11, count=51),
-}
-
-# ---- other assumptions (see "Assumptions and caveats" in the report) ----
+# ---- assumptions that do not depend on the design (see "Assumptions and caveats" in the report) ----
 PCB_PRICE = {5: 8, 10: 10, 20: 16, 50: 30, 100: 50, 200: 80}   # bare boards, per batch
-BATTERY, BATTERY_SHIP, BATTERY_SHIP_BASE = 5.50, 0.40, 15.00
 TARIFF_BOARDS, TARIFF_BATTERY, TARIFF_STENCIL = 0.375, 0.35, 0.90
 JLC_SHIP_BASE, JLC_SHIP_PER_BOARD, BROKERAGE = 30.0, 1.0, 40.0
 SALES_TAX = 0.0825
-ROWKRAFT_PAIR, ROWKRAFT_SHIP = 70.0, 10.0
 BOATS = (5, 10, 15, 20, 25, 30, 50, 100)
 PER_BOARD_SIZES = (5, 10, 20, 50, 100)
+OPTION_BOARDS = {"combined": ("combined",), "split": ("nav", "stern")}
+PALETTE = ("#e8663d", "#2f6fd6", "#8a5cc7", "#c79a1e", "#3aa6b9", "#b8477a")
+
+
+def load_alternative(name):
+    """designs/<name>/design.json and the board.json of each of its boards, as the model uses them."""
+    folder = DESIGNS / name
+    d = json.loads((folder / "design.json").read_text(encoding="utf-8"))
+    q, extra = d["quote"], d["added_after_quote"]["parts"]
+    alt = dict(name=name, title=d["title"], label=d.get("label", d["title"]), quote=q, battery=d["battery"],
+               per_board_fees=sum(q["per_board_fees"].values()), boards={})
+    for b in d["boards"]:
+        j = json.loads((folder / b / "board.json").read_text(encoding="utf-8"))
+        c = j["cost"]
+        added = [(ref, extra[ref]) for ref in c["added_after_quote"]]
+        alt["boards"][b] = dict(
+            alt=alt, key=b, name=j["title"], per_boat=j["per_boat"],
+            parts=q["parts"] / q["boards"] if c["parts_at_quote"] == "quote" else c["parts_at_quote"],
+            joints=c["smd_joints_at_quote"], extended=c["extended_part_sides"], count=c["parts_count_at_quote"],
+            added=[ref for ref, _ in added], added_price=sum(p["price"] for _, p in added),
+            added_joints=sum(p["joints"] for _, p in added))
+    return alt
+
+
+ALTS = [load_alternative(n) for n in CONFIG["alternatives"]]
+REFS = CONFIG.get("references", {})
+
+
+def options():
+    """One lettered option per selected alternative and option: (letter, alternative, 'combined' or 'split')."""
+    out = []
+    for alt in ALTS:
+        for opt in CONFIG["options"]:
+            out.append((chr(ord("A") + len(out)), alt, opt))
+    return out
+
+
+def option_name(alt, opt):
+    """'Combined' and 'Split' while one alternative is selected; with more, the alternative's label comes first."""
+    return opt.capitalize() if len(ALTS) == 1 else f"{alt['label']}, {opt}"
+
+
+def board_name(b):
+    return b["name"] if len(ALTS) == 1 else f"{b['alt']['label']}, {b['name'].lower()}"
 
 
 def pcb(n):
@@ -66,11 +95,12 @@ def pcb(n):
 
 
 def parts(b):
-    return b["parts"] + added(b["key"])[1]
+    return b["parts"] + b["added_price"]
 
 
 def assembly(b):
-    return (b["joints"] + added(b["key"])[2]) * QUOTE_SMT / QUOTE_BOARDS / QUOTE_JOINTS + QUOTE_PER_BOARD_FEES / QUOTE_BOARDS
+    q = b["alt"]["quote"]
+    return (b["joints"] + b["added_joints"]) * q["smt"] / q["boards"] / q["smt_joints"] + b["alt"]["per_board_fees"] / q["boards"]
 
 
 def per_board(b):
@@ -79,23 +109,27 @@ def per_board(b):
 
 
 def fixed(b):
-    return SETUP + STENCIL + FIXTURE + EXTENDED_FEE * b["extended"]
+    q = b["alt"]["quote"]
+    return q["setup"] + q["stencil"] + q["fixture"] + q["extended_fee"] * b["extended"]
 
 
 def design(b, n):
     """One board design, n boards. Returns its JLCPCB price and the costs that follow that price."""
+    stencil = b["alt"]["quote"]["stencil"]
     jlc = pcb(n) + n * per_board(b) + fixed(b)
-    batt = n * BATTERY
-    tariff = (jlc - STENCIL) * TARIFF_BOARDS + STENCIL * TARIFF_STENCIL + batt * TARIFF_BATTERY
+    batt = n * b["alt"]["battery"]["price"]
+    tariff = (jlc - stencil) * TARIFF_BOARDS + stencil * TARIFF_STENCIL + batt * TARIFF_BATTERY
     tax = SALES_TAX * (jlc + batt * (1 + TARIFF_BATTERY))
     return dict(n=n, jlc=jlc, factory=jlc + batt, tariff=tariff, tax=tax)
 
 
 def order(designs):
-    """designs: [(board, n), ...] shipped together. Shared costs are shipping, brokerage and the tax on shipping."""
+    """designs: [(board, n), ...] of one alternative, shipped together.
+    Shared costs are shipping, brokerage and the tax on shipping."""
+    bat = designs[0][0]["alt"]["battery"]
     ds = [design(b, n) for b, n in designs]
     boards = sum(d["n"] for d in ds)
-    shipping = JLC_SHIP_BASE + JLC_SHIP_PER_BOARD * boards + BATTERY_SHIP_BASE + BATTERY_SHIP * boards
+    shipping = JLC_SHIP_BASE + JLC_SHIP_PER_BOARD * boards + bat["shipping_base"] + bat["shipping_each"] * boards
     factory = sum(d["factory"] for d in ds)
     tariffs = sum(d["tariff"] for d in ds)
     tax = sum(d["tax"] for d in ds) + SALES_TAX * shipping
@@ -106,26 +140,19 @@ def order(designs):
                 total=factory + shipping + BROKERAGE + tariffs + tax, per_board=[e / d["n"] for e, d in zip(each, ds)])
 
 
-def option_a(boats):
-    return order([(BOARDS["A"], 2 * boats)])
+def option_order(alt, opt, boats):
+    return order([(alt["boards"][k], alt["boards"][k]["per_boat"] * boats) for k in OPTION_BOARDS[opt]])
 
 
-def option_b(boats):
-    return order([(BOARDS["N"], boats), (BOARDS["S"], boats)])
-
-
-def rowkraft(boats):
-    return (ROWKRAFT_PAIR * boats + ROWKRAFT_SHIP) * (1 + SALES_TAX) / boats
-
-
-def per_boat(boats):
-    return option_a(boats)["total"] / boats, option_b(boats)["total"] / boats, rowkraft(boats)
+def reference(name, boats):
+    r = REFS[name]
+    return (r["price_per_pair"] * boats + r["shipping_per_order"]) * (1 + SALES_TAX) / boats
 
 
 def under_35_factory(b):
     """Smallest order that brings the factory price with battery under $35 per board."""
     for n in range(1, 200):
-        total = pcb(n) + n * (per_board(b) + BATTERY) + fixed(b)
+        total = pcb(n) + n * (per_board(b) + b["alt"]["battery"]["price"]) + fixed(b)
         if total / n < 35:
             return n, total / n, total, 5 * math.ceil(n / 5)
 
@@ -138,42 +165,78 @@ d0 = lambda v: f"${v:,.0f}"
 d2 = lambda v: f"${v:,.2f}"
 
 
-def tables():
-    t = {"per_board": [], "a": [], "b": [], "both": [], "boat": []}
-    chart = []
-    for n in PER_BOARD_SIZES:
-        t["per_board"].append(f"| {n} | " + " | ".join(d2(pcb(n) / n + per_board(BOARDS[k])) for k in "ANS") + " |")
+def table(head, rows):
+    return "\n".join(["| " + " | ".join(head) + " |", "| " + " | ".join("---" for _ in head) + " |"] + rows)
+
+
+def blocks():
+    """The generated blocks of cost_report.md by name, and the chart's series names and rows."""
+    opts = options()
+    out = {}
+
+    # cost per board without setup fees: one column per board of each selected option
+    cols = [(f"{letter}: {board_name(alt['boards'][k])}", alt["boards"][k])
+            for letter, alt, opt in opts for k in OPTION_BOARDS[opt]]
+    out["per_board"] = table(["Boards per order"] + [c for c, _ in cols],
+                             [f"| {n} | " + " | ".join(d2(pcb(n) / n + per_board(b)) for _, b in cols) + " |"
+                              for n in PER_BOARD_SIZES])
+
+    # cost breakdown per order for each option, then all options side by side
+    orders = {(letter, boats): option_order(alt, opt, boats) for letter, alt, opt in opts for boats in BOATS}
+    parts_ = []
+    for letter, alt, opt in opts:
+        what = f"{opt} board" + ("s" if opt == "split" else "")
+        what = what if len(ALTS) == 1 else f"{alt['label']}, {what}"
+        rows = []
+        for boats in BOATS:
+            o = orders[letter, boats]
+            rows.append(f"| {boats} | {o['boards']} | {d0(o['factory'])} | {d0(o['shipping'])} | {d0(BROKERAGE)} | "
+                        f"{d0(o['tariffs'])} | {d0(o['tax'])} | **{d0(o['total'])}** |")
+        parts_.append(f"**Option {letter} ({what}): cost breakdown per order**\n\n" + table(
+            ["Boats", "Boards", "Factory price", "Shipping", "Brokerage", "Tariffs", "Sales tax", "**Total**"], rows))
+    head = ["Boats"]
+    for letter, alt, opt in opts:
+        if opt == "combined":
+            head += [f"{letter}: per board", f"{letter}: order total"]
+        else:
+            head += [f"{letter}: {k} board" for k in OPTION_BOARDS[opt]] + [f"{letter}: order total"]
+    if len(opts) > 1:
+        head.append("Lower-cost option" if len(opts) == 2 else "Lowest-cost option")
+    rows = []
     for boats in BOATS:
-        a, b = option_a(boats), option_b(boats)
-        for key, o in (("a", a), ("b", b)):
-            t[key].append(f"| {boats} | {o['boards']} | {d0(o['factory'])} | {d0(o['shipping'])} | {d0(BROKERAGE)} | "
-                          f"{d0(o['tariffs'])} | {d0(o['tax'])} | **{d0(o['total'])}** |")
-        diff = round(a["total"]) - round(b["total"])
-        lower = f"A, by ${-diff:,}" if diff < 0 else f"B, by ${diff:,}"
-        t["both"].append(f"| {boats} | {d2(a['per_board'][0])} | {d0(a['total'])} | {d2(b['per_board'][0])} | "
-                         f"{d2(b['per_board'][1])} | {d0(b['total'])} | {lower} |")
-        row = {"boats": boats, "A: Combined": round(a["total"] / boats, 2), "B: Split": round(b["total"] / boats, 2),
-               "RowKraft": round(rowkraft(boats), 2)}
-        chart.append(row)
-        low = min(row[k] for k in ("A: Combined", "B: Split", "RowKraft"))
-        t["boat"].append(f"| {boats} | " + " | ".join(f"**{d2(row[k])}**" if row[k] == low else d2(row[k])
-                                                     for k in ("A: Combined", "B: Split", "RowKraft")) + " |")
-    return t, chart
+        cells = [str(boats)]
+        for letter, alt, opt in opts:
+            o = orders[letter, boats]
+            cells += [d2(v) for v in o["per_board"]] + [d0(o["total"])]
+        if len(opts) > 1:
+            ranked = sorted(opts, key=lambda x: round(orders[x[0], boats]["total"]))
+            gap = round(orders[ranked[1][0], boats]["total"]) - round(orders[ranked[0][0], boats]["total"])
+            cells.append(f"{ranked[0][0]}, by ${gap:,}")
+        rows.append("| " + " | ".join(cells) + " |")
+    caption = {1: f"Option {opts[0][0]}, delivered", 2: "Both options, delivered"}.get(len(opts), "All options, delivered")
+    parts_.append(f"**{caption}**\n\n" + table(head, rows))
+    out["breakdown"] = "\n\n".join(parts_)
+
+    # delivered cost per boat, with the references; the lowest in each row is bold
+    names = [f"{letter}: {option_name(alt, opt)}" for letter, alt, opt in opts] + list(REFS)
+    chart, rows = [], []
+    for boats in BOATS:
+        vals = [round(orders[letter, boats]["total"] / boats, 2) for letter, _, _ in opts]
+        vals += [round(reference(r, boats), 2) for r in REFS]
+        chart.append({"boats": boats, **dict(zip(names, vals))})
+        rows.append(f"| {boats} | " + " | ".join(f"**{d2(v)}**" if v == min(vals) else d2(v) for v in vals) + " |")
+    out["per_boat"] = table(["Boats"] + names, rows)
+    return out, names, chart
 
 
-# first line of each table's block in cost_report.md
-ANCHORS = {
-    "per_board": "| Boards per order | A: Combined board | B: Nav board | B: Stern board |",
-    "a": "**Option A (combined board): cost breakdown per order**",
-    "b": "**Option B (split boards): cost breakdown per order**",
-    "both": "**Both options, delivered**",
-    "boat": "| Boats | A: Combined | B: Split | RowKraft |",
-}
-
-
-def text_figures():
+def text_figures(alt):
     """Sentences and cells of the report that quote model figures, as they should read."""
-    A, N, S = BOARDS["A"], BOARDS["N"], BOARDS["S"]
+    A, N, S = (alt["boards"][k] for k in ("combined", "nav", "stern"))
+    count = lambda b: b["count"] + len(b["added"])
+    joints = lambda b: b["joints"] + b["added_joints"]
+    option_a = lambda boats: option_order(alt, "combined", boats)
+    option_b = lambda boats: option_order(alt, "split", boats)
+    per_boat = lambda boats: (option_a(boats)["total"] / boats, option_b(boats)["total"] / boats, reference("RowKraft", boats))
     pb = {n: per_boat(n) for n in (10, 15, 16, 18, 20, 50, 100)}
     fa, fn, fs = under_35_factory(A), under_35_factory(N), under_35_factory(S)
     a35 = first(lambda n: n % 2 == 0 and order([(A, n)])["per_board"][0] < 35)   # two boards per boat
@@ -184,7 +247,7 @@ def text_figures():
     a_beats_rk = first(lambda n: per_boat(n)[0] < per_boat(n)[2])
     a10, b10, a50, b50 = option_a(10), option_b(10), option_a(50), option_b(50)
     return [
-        f"The combined board has {A['count'] + added('A')[0]} parts, the nav board {N['count'] + added('N')[0]} and the stern board {S['count'] + added('S')[0]}.",
+        f"The combined board has {count(A)} parts, the nav board {count(N)} and the stern board {count(S)}.",
         f"{d2(pb[10][0])} vs {d2(pb[10][1])} per boat at 10 boats",
         f"From about {b_beats_a} boats up, Option B costs less: {d2(pb[20][1])} vs {d2(pb[20][0])} per boat at 20 boats, and {d2(pb[50][1])} vs {d2(pb[50][0])} at 50.",
         f"{d2(pb[20][2] - pb[20][1])} per boat less than RowKraft at 20 boats and {d2(pb[100][2] - pb[100][1])} less at 100",
@@ -205,55 +268,73 @@ def text_figures():
         f"| Assembly per board | ~{d2(assembly(A))} | ~{d2((assembly(N) + assembly(S)) / 2)} |",
         f"| **Total for 10 boats** | **~{d0(a10['total'])}** | **~{d0(b10['total'])}** |",
         f"{d2(parts(A))}, {d2(parts(N))} and {d2(parts(S))}",
-        f"| A: Combined | 2 | {A['count'] + added('A')[0]} | {A['extended']} | {A['joints'] + added('A')[2]} + 10 |",
-        f"| B: Nav (red, green) | 1 | {N['count'] + added('N')[0]} | {N['extended']} | {N['joints'] + added('N')[2]} + 10 |",
-        f"| B: Stern (white) | 1 | {S['count'] + added('S')[0]} | {S['extended']} | {S['joints'] + added('S')[2]} + 10 |",
+        f"| A: Combined | 2 | {count(A)} | {A['extended']} | {joints(A)} + 10 |",
+        f"| B: Nav (red, green) | 1 | {count(N)} | {N['extended']} | {joints(N)} + 10 |",
+        f"| B: Stern (white) | 1 | {count(S)} | {S['extended']} | {joints(S)} + 10 |",
     ]
 
 
-def replace_rows(text, anchor, rows):
-    """Swap the data rows of the first table at or after `anchor`; the first column must stay the same."""
-    if text.count(anchor) != 1:
-        raise SystemExit(f"cost_report.md: expected one '{anchor}', found {text.count(anchor)}")
-    sep = text.index("\n| ---", text.index(anchor))
-    start = text.index("\n", sep + 1) + 1
-    end = start
-    for _ in rows:
-        end = text.index("\n", end) + 1
-    old = text[start:end].rstrip("\n").split("\n")
-    key = lambda line: line.split("|")[1].strip()
-    if [key(l) for l in old] != [key(l) for l in rows]:
-        raise SystemExit(f"cost_report.md: the table after '{anchor}' no longer has the expected rows")
-    return text[:start] + "\n".join(rows) + "\n" + text[end:]
+BLOCK = re.compile(r"(<!-- model: (\w+) -->\n)(.*?)(\n<!-- end model -->)", re.S)
+
+
+def fill(text, new):
+    """Replace what is between each pair of model markers in the report."""
+    seen = []
+
+    def sub(m):
+        seen.append(m.group(2))
+        if m.group(2) not in new:
+            raise SystemExit(f"cost_report.md: no generated block is called '{m.group(2)}'")
+        return m.group(1) + new[m.group(2)] + m.group(4)
+
+    out = BLOCK.sub(sub, text)
+    if sorted(seen) != sorted(new):
+        raise SystemExit(f"cost_report.md: expected one '<!-- model: NAME -->' block for each of {sorted(new)}, found {sorted(seen)}")
+    return out
+
+
+def chart_series(old, names):
+    """Keep the look of the series that stay; new options get the next free colour, references a dashed line."""
+    by_name = {s["name"]: s for s in old}
+    used = {s["color"] for s in old if s["name"] in names}
+    free = (c for c in PALETTE if c not in used)
+    return [by_name.get(n) or {"name": n, "color": "#1aa36f" if n in REFS else next(free), "dashed": n in REFS,
+                               "label_start": n not in REFS} for n in names]
 
 
 def main():
     write = "--write" in sys.argv[1:]
-    t, chart = tables()
+    print("Report covers: " + "; ".join(f"{letter} = {alt['title']}, {opt}" for letter, alt, opt in options())
+          + ("; compared with " + ", ".join(REFS) if REFS else "") + "\n")
+    new_blocks, names, chart = blocks()
     raw = REPORT.read_bytes().decode("utf-8")
     crlf = "\r\n" in raw
     text = raw.replace("\r\n", "\n")
-    new = text
-    for key, anchor in ANCHORS.items():
-        new = replace_rows(new, anchor, t[key])
-        print(anchor)
-        print("\n".join(t[key]) + "\n")
-    for k in "ANS":
-        n, price, joints = added(k)
-        print(f"Added after the quote, {BOARDS[k]['name']}: {', '.join(a[0] for a in ADDED if k in a[4])}: "
-              f"${price:.3f} parts and {joints} joints, ${price + joints * QUOTE_SMT / QUOTE_BOARDS / QUOTE_JOINTS:.4f} per board")
+    new = fill(text, new_blocks)
+    for name, block in new_blocks.items():
+        print(block + "\n")
+    for alt in ALTS:
+        q = alt["quote"]
+        for b in alt["boards"].values():
+            print(f"Added after the quote, {board_name(b)}: {', '.join(b['added'])}: ${b['added_price']:.3f} parts and "
+                  f"{b['added_joints']} joints, ${b['added_price'] + b['added_joints'] * q['smt'] / q['boards'] / q['smt_joints']:.4f} per board")
     chart_raw = CHART.read_bytes().decode("utf-8")
     c = json.loads(chart_raw)
-    stale = new != text or c["rows"] != chart
+    series = chart_series(c["series"], names)
+    stale = new != text or c["rows"] != chart or c["series"] != series
     if write and stale:
         REPORT.write_bytes((new.replace("\n", "\r\n") if crlf else new).encode("utf-8"))
-        c["rows"] = chart
+        c["series"], c["rows"] = series, chart
         out = json.dumps(c, indent=2, ensure_ascii=False) + ("\n" if chart_raw.endswith("\n") else "")
         CHART.write_bytes((out.replace("\n", "\r\n") if "\r\n" in chart_raw else out).encode("utf-8"))
-        print("Tables and chart rows rewritten.")
+        print("Tables and chart rewritten.")
     else:
-        print("Tables and chart rows " + ("differ from the model; run with --write." if stale else "match the model."))
-    missing = [f for f in text_figures() if f not in new]
+        print("Tables and chart " + ("differ from the model; run with --write." if stale else "match the model."))
+    if len(ALTS) != 1 or CONFIG["options"] != ["combined", "split"] or "RowKraft" not in REFS:
+        print("\nText figures not checked: the report's sentences are written for one alternative with the combined\n"
+              "and split options and RowKraft. Edit the sentences by hand for this selection.")
+        return
+    missing = [f for f in text_figures(ALTS[0]) if f not in new]
     if missing:
         print("\nText in cost_report.md that does not match the model. It should contain:")
         for f in missing:

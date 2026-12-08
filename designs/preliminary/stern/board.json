@@ -1,0 +1,14 @@
+{
+  "name": "stern",
+  "title": "Stern board",
+  "description": "Dedicated stern light (white). The combined board without the mode switch and the red and green channels.",
+  "status": "Cost estimate only. No schematic or layout yet.",
+  "per_boat": 1,
+  "cost": {
+    "parts_at_quote": 5.36,
+    "parts_count_at_quote": 51,
+    "smd_joints_at_quote": 146,
+    "extended_part_sides": 11,
+    "added_after_quote": ["R25", "R26", "C23"]
+  }
+}
