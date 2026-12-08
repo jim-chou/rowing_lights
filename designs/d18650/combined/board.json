@@ -1,0 +1,8 @@
+{
+  "name": "combined",
+  "title": "Combined board",
+  "description": "One board that works as either the nav or the stern light, run from an 18650 cell. Two per boat.",
+  "status": "Started from an empty board. Kept from preliminary: the outline, design rules and stackup, SW1 at (9.4, 4) on F.Cu and the two USB-C sockets J1 at (45.5, 7.795) and J2 (was J3) at (32.3, 7.795) on B.Cu, all locked. Added BT1, a MYOUNG BH-18650-B1BA002 18650 holder on F.Cu at (41.22, 64), rotated 90 (- spring toward the bottom edge), footprint in bow_light_fp. No nets or tracks yet. No fab files. Added SW2 (KSC641JLFS, mode switch from preliminary) on F.Cu at (41.22, 16.3), centred above the holder's + end, courtyard 0.55 mm from BT1; reference text moved above the switch. Silkscreen + and - beside the holder at x 53.75.",
+  "per_boat": 2,
+  "kicad": "kicad/boatlight.kicad_pro"
+}

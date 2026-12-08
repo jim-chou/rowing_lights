@@ -1,0 +1,63 @@
+(footprint "LED_2835_3528Metric"
+  (version 20240108)
+  (generator "konnect")
+  (layer "F.Cu")
+  (descr "2835 (3.5x2.8 mm) SMD LED. Pad 1 = cathode (1.1x2.4), pad 2 = anode / thermal pad (1.9x2.4). Land pattern carried over from the boat_light board for the JE2835 series LEDs.")
+  (attr smd)
+  (pad "1" smd rect (at -1.35 0) (size 1.1 2.4) (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "2" smd rect (at 0.95 0) (size 1.9 2.4) (layers "F.Cu" "F.Mask" "F.Paste"))
+  (fp_rect
+    (start -2.1 -1.7)
+    (end 2.1 1.7)
+    (stroke
+      (width 0.05)
+      (type solid)
+    )
+    (fill no)
+    (layer "F.CrtYd")
+    (uuid "9ec94a26-1871-4002-b489-590ab26a5d57")
+  )
+  (fp_line
+    (start -2.2 -1)
+    (end -2.2 1)
+    (stroke
+      (width 0.12)
+      (type solid)
+    )
+    (layer "F.SilkS")
+    (uuid "a83f11ed-70cb-4dc0-98fd-ba47ac631331")
+  )
+  (fp_line
+    (start -1.75 -1.4)
+    (end 1.75 -1.4)
+    (stroke
+      (width 0.12)
+      (type solid)
+    )
+    (layer "F.SilkS")
+    (uuid "a40cc8af-561f-4f57-ba58-20adf304dd7d")
+  )
+  (fp_line
+    (start -1.75 1.4)
+    (end 1.75 1.4)
+    (stroke
+      (width 0.12)
+      (type solid)
+    )
+    (layer "F.SilkS")
+    (uuid "3c7a8061-cf9a-4463-8106-30ec364f6915")
+  )
+  (fp_rect
+    (start -1.75 -1.4)
+    (end 1.75 1.4)
+    (stroke
+      (width 0.1)
+      (type solid)
+    )
+    (fill no)
+    (layer "F.Fab")
+    (uuid "6992a428-2c78-443d-8d5e-722b0021b7af")
+  )
+  (fp_text reference "REF**" (at -0.0000 -2.4500 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
+  (fp_text value "LED_2835_3528Metric" (at -0.0000 2.4500 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+)

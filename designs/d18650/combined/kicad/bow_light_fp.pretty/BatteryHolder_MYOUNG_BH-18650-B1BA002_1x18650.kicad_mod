@@ -1,0 +1,180 @@
+(footprint "BatteryHolder_MYOUNG_BH-18650-B1BA002_1x18650"
+  (version 20240108)
+  (generator "konnect")
+  (layer "F.Cu")
+  (descr "18650 SMT battery holder, MYOUNG BH-18650-B1BA002 (LCSC C2988620). Body 77.05 x 20.65 x 14.86 mm, 86.03 mm over the tabs. Pads and locating hole from the datasheet PCB layout (drawing WD-CP-0088). Pad 1 is +.")
+  (attr smd)
+  (pad "1" smd rect (at 39.63 0) (size 7.77 7.35) (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "2" smd rect (at -39.63 0) (size 7.77 7.35) (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "" np_thru_hole circle (at 35.84 8) (size 2.4 2.4) (drill 2.4) (layers "*.Cu" "*.Mask"))
+  (fp_poly
+    (pts
+      (xy -38.78 -10.58) (xy 38.78 -10.58) (xy 38.78 -3.93) (xy 43.77 -3.93) (xy 43.77 3.93) (xy 38.78 3.93)
+      (xy 38.78 10.58) (xy -38.78 10.58) (xy -38.78 3.93) (xy -43.77 3.93) (xy -43.77 -3.93) (xy -38.78 -3.93)
+    )
+    (stroke
+      (width 0.05)
+      (type solid)
+    )
+    (fill no)
+    (layer "F.CrtYd")
+    (uuid "d30a472b-3722-4975-8ae6-0a750ba93346")
+  )
+  (fp_line
+    (start -38.645 -10.445)
+    (end 38.645 -10.445)
+    (stroke
+      (width 0.12)
+      (type solid)
+    )
+    (layer "F.SilkS")
+    (uuid "a8b58349-7040-4a80-bbc0-a1ea1682edbd")
+  )
+  (fp_line
+    (start -38.645 10.445)
+    (end 38.645 10.445)
+    (stroke
+      (width 0.12)
+      (type solid)
+    )
+    (layer "F.SilkS")
+    (uuid "a4f0af74-57fe-4cf7-85b4-2633bb944d8b")
+  )
+  (fp_line
+    (start 38.645 -10.445)
+    (end 38.645 -3.95)
+    (stroke
+      (width 0.12)
+      (type solid)
+    )
+    (layer "F.SilkS")
+    (uuid "f5b66db8-03f7-4ad6-90ea-40e28406ace5")
+  )
+  (fp_line
+    (start 38.645 10.445)
+    (end 38.645 3.95)
+    (stroke
+      (width 0.12)
+      (type solid)
+    )
+    (layer "F.SilkS")
+    (uuid "7bf222a4-827e-45bf-8c34-eb5510776680")
+  )
+  (fp_line
+    (start -38.645 -10.445)
+    (end -38.645 -3.95)
+    (stroke
+      (width 0.12)
+      (type solid)
+    )
+    (layer "F.SilkS")
+    (uuid "2db11269-f71d-4bd8-8ffd-23f93c405ef4")
+  )
+  (fp_line
+    (start -38.645 10.445)
+    (end -38.645 3.95)
+    (stroke
+      (width 0.12)
+      (type solid)
+    )
+    (layer "F.SilkS")
+    (uuid "def4f6e3-adae-4722-a29f-1c7336b896e0")
+  )
+  (fp_line
+    (start 30 -6)
+    (end 33 -6)
+    (stroke
+      (width 0.2)
+      (type solid)
+    )
+    (layer "F.SilkS")
+    (uuid "640a7519-3862-4249-a2b1-0363681b6349")
+  )
+  (fp_line
+    (start 31.5 -7.5)
+    (end 31.5 -4.5)
+    (stroke
+      (width 0.2)
+      (type solid)
+    )
+    (layer "F.SilkS")
+    (uuid "3ecd819a-c77d-4a8e-80ea-9c99456b1487")
+  )
+  (fp_rect
+    (start -38.525 -10.325)
+    (end 38.525 10.325)
+    (stroke
+      (width 0.1)
+      (type solid)
+    )
+    (fill no)
+    (layer "F.Fab")
+    (uuid "0e24306e-d316-459a-ac83-58014041a802")
+  )
+  (fp_rect
+    (start 38.525 -3.175)
+    (end 43.015 3.175)
+    (stroke
+      (width 0.1)
+      (type solid)
+    )
+    (fill no)
+    (layer "F.Fab")
+    (uuid "29899a52-2084-45a0-8317-9e32dd658bf5")
+  )
+  (fp_rect
+    (start -43.015 -3.175)
+    (end -38.525 3.175)
+    (stroke
+      (width 0.1)
+      (type solid)
+    )
+    (fill no)
+    (layer "F.Fab")
+    (uuid "33f5f615-4c23-4425-949b-425e69bd9dc7")
+  )
+  (fp_rect
+    (start -32.5 -9.25)
+    (end 32.5 9.25)
+    (stroke
+      (width 0.1)
+      (type solid)
+    )
+    (fill no)
+    (layer "F.Fab")
+    (uuid "5e7bb4e9-c2ce-454d-8dbb-5abf0cbb71b0")
+  )
+  (fp_line
+    (start 30 -6)
+    (end 33 -6)
+    (stroke
+      (width 0.15)
+      (type solid)
+    )
+    (layer "F.Fab")
+    (uuid "576c14f5-e793-4a37-9321-3d99f71737cf")
+  )
+  (fp_line
+    (start 31.5 -7.5)
+    (end 31.5 -4.5)
+    (stroke
+      (width 0.15)
+      (type solid)
+    )
+    (layer "F.Fab")
+    (uuid "4539c5d6-3d2a-40e5-adb5-4c8ef0f02b81")
+  )
+  (fp_text reference "REF**" (at 0.0000 -4.9250 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
+  (fp_text value "BatteryHolder_MYOUNG_BH-18650-B1BA002_1x18650" (at 0.0000 10.4500 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+  (model "${KICAD10_3DMODEL_DIR}/Battery.3dshapes/BatteryHolder_Keystone_1042_1x18650.step"
+    (offset
+      (xyz 0 0 0)
+    )
+    (scale
+      (xyz 1 1 1)
+    )
+    (rotate
+      (xyz 0 0 180)
+    )
+  )
+)

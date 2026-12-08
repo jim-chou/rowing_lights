@@ -1,0 +1,7 @@
+{
+  "name": "nav",
+  "title": "Nav board",
+  "description": "Dedicated nav light (red and green) run from an 18650 cell.",
+  "status": "Not started. No cost estimate, schematic or layout yet.",
+  "per_boat": 1
+}

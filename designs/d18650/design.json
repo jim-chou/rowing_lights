@@ -1,0 +1,74 @@
+{
+  "name": "d18650",
+  "title": "18650 cell design",
+  "label": "18650",
+  "description": "Alternative to the preliminary design that runs from one 18650 Li-ion cell in a holder instead of the 1800 mAh LiPo pouch. Same board size, edges and enclosure as the preliminary design. Started from a copy of the preliminary combined board; no 18650 changes made yet.",
+  "status": "Started 2026-12-08. combined board: SW1, J1 and J2 (USB-C) at their preliminary positions, and the 18650 holder BT1 on the green face; nothing wired.",
+  "based_on": "preliminary",
+  "boards": [
+    "combined",
+    "nav",
+    "stern"
+  ],
+  "sim": "sim/README.md",
+  "constraints": {
+    "note": "Fixed for this design: the same board and enclosure as the preliminary design.",
+    "board": {
+      "size_mm": [
+        55,
+        109
+      ],
+      "outline_x_mm": [
+        0.8,
+        55.8
+      ],
+      "edges": "front = x 0 (LED edge, faces the bow), rear = x 55, top = y 0 (USB-C and SW1 end), bottom = y -109 in the fab position files",
+      "faces": "port (red) on B.Cu, starboard (green) on F.Cu, white on both",
+      "edge_keepout": "No component within 4 mm of the front or rear edge: courtyards must stay in x 4.8 to 51.8 mm (outline x 0.8 to 55.8)."
+    },
+    "enclosure": {
+      "type": "white translucent cylinder, board on the fore-aft line, LED edge forward",
+      "inner_radius_mm": 28.5,
+      "inner_length_mm": 115,
+      "source": "common/optics/sidelight_cylinder_model.py defaults (R 28.5, H 115)",
+      "fit_assumption": "For holder placement, the cylinder's inner diameter is taken as exactly the board's short edge, 55 mm (radius 27.5), with the board on a diameter."
+    }
+  },
+  "battery": {
+    "part": "18650 Li-ion cell, 2500-3500 mAh, protected or unprotected, button or flat top (cell not chosen), in a MYOUNG BH-18650-B1BA002 SMT holder (LCSC C2988620, $1.47 each at qty 1, 3493 in stock when checked)",
+    "price": null,
+    "shipping_each": null,
+    "shipping_base": null,
+    "holder_placement": "BT1 on F.Cu (green face), footprint bow_light_fp:BatteryHolder_MYOUNG_BH-18650-B1BA002_1x18650 (made from the datasheet: pads 7.77 x 7.35 at 79.26 centres, 2.40 locating hole 35.84 from centre and 8 off the axis by the + end) at (41.22, 64), rotated 90; + pad toward the top edge (y 24.4) and the - spring toward the bottom edge (y 103.6). Courtyard x 30.64-51.80, y 20.23-107.77. The 4 mm rear-edge keepout (x 51.8) sets the position. Holder: body 77.05 x 20.65 x 14.86, 86.03 over the tabs, end profile full width to about 8.1 high then chamfered to about 15.6 wide at the top. The datasheet gives no cell height; it is taken from the Keystone 1042 it copies (cell axis 9.85, bottom about 0.6 above the board) with 0.45 mm allowance. In the 55 mm cylinder: wall clearance 1.2-1.5 mm for the cell and 1.5 mm for the holder. 3D model: the KiCad Keystone 1042 STEP, rotated 180 degrees, used as a stand-in (MYOUNG supplies none; same body and pad spacing).",
+    "holder_datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2204021730_MYOUNG-BH-18650-B1BA002_C2988620.pdf (drawing WD-CP-0088)",
+    "holder_alternatives": "Checked 2026-12-08 against datasheets: Keystone 1042 ($4.90) and clones MYOUNG A6AJ012 ($1.34, through-hole) and HanElectricity BH-18650-4 ($1.31, 70 in stock) fit the same way. Coil-spring boxes (HanElectricity BH-18650-1 $0.27, MYOUNG A1AJ005/006 $0.70) and the 21.5 mm tall boxes (HanElectricity BH-18650-3, MYOUNG A5BJ001-2D) hit the wall unless moved 3-7 mm toward the board centre. All of the 1042-type holders have a 68.9 mm inside length between the end walls, with a leaf spring at each end projecting into it, so the actual contact gap is shorter. Unprotected 65 mm cells, button or flat top, are what the style is made for; protected cells of 69-70 mm will be tight. Both contacts are flat leaf springs with no rib or recess at the + end, so a flat top makes contact. The symmetrical ends also accept a reversed cell, so the circuit needs reverse-polarity protection. An unprotected cell needs over-discharge, overcurrent and short-circuit protection on the board."
+  },
+  "open_decisions": [
+    "LED drive: keep the TPS61165 boost drivers, or series resistors straight off the cell",
+    "Cell and holder parts, and whether the cell ships installed",
+    "White LED D19 moved about 5 mm toward the front to clear the holder (studied position)",
+    "Confirm the B1BA002 cell height with a sample or MYOUNG, and the fit of the chosen cell (68.9 mm inside length; 65 mm unprotected cells fit, 69-70 mm protected cells are tight)",
+    "If an unprotected cell is used: add reverse-polarity and cell protection (undervoltage cutoff, overcurrent and short-circuit) on the board"
+  ],
+  "studies": {
+    "note": "Estimates made on 2026-12-08 in the preliminary design's session, before this folder existed. Not yet reproduced from files in this design.",
+    "cell_position": "Superseded by BT1 (MYOUNG BH-18650-B1BA002) at (41.22, 64), rot 90: cell axis 12.92 mm toward the rear edge from the board centre line (x 28.3), along board y 25.5 to 102.5 (holder body). Fit check 2026-12-08 against a 55 mm bore (radius 27.5, board on a diameter, 1.6 mm thick): holder top outer corner clears the wall by 1.48 mm; cell clears by 1.17-1.46 mm (18.6 mm cell) or 0.97-1.26 mm (19.0 mm cell) for an axis 9.85-10.3 mm above the green face, or about 2.0-2.2 mm if the axis is 8.7-9.0 mm as the Keystone 1042 drawing suggests; the cell would touch at an axis height of 12.0 mm (18.6) or 11.7 mm (19.0). SW1 3.6 mm, SW2 9.4 mm, J1 4.5 mm, J2 16.7 mm. Margins assume the board centred in the bore; any offset toward the rear wall reduces them about one for one.",
+    "optics": "sternlight 35-40% dimmer from dead astern to 30 deg toward starboard, worst case 5.9 cd against the 4.3 cd 2 nm minimum; green 6-13% dimmer aft of the beam",
+    "resistor_drive_runtime_h": {
+      "2500 mAh": {
+        "nav": 6.4,
+        "stern": 13.5
+      },
+      "3000 mAh": {
+        "nav": 7.7,
+        "stern": 16.2
+      },
+      "3500 mAh": {
+        "nav": 9.0,
+        "stern": 18.9
+      }
+    },
+    "resistor_drive_note": "Series resistors sized for full design current at 4.2 V; brightness falls as the cell discharges. These runtimes used the six-red-LED string at 46.5 mA.",
+    "cost_vs_preliminary": "18650 with holder and resistor drive: about $4.90-7.60 less per board at 10 boards, $2.80-5.50 less at 100"
+  }
+}

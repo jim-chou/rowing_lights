@@ -1,0 +1,7 @@
+{
+  "name": "stern",
+  "title": "Stern board",
+  "description": "Dedicated stern light (white) run from an 18650 cell.",
+  "status": "Not started. No cost estimate, schematic or layout yet.",
+  "per_boat": 1
+}
