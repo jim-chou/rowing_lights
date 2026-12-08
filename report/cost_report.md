@@ -27,7 +27,7 @@ Tariffs are the largest uncertainty. This report uses 37.5% on the assembled boa
 
 RowKraft sells a complete nav or stern light for $35, battery included, shipped from within the US. With shipping and sales tax that comes to about $76–78 per boat. It is the cheapest choice below about 14 boats. From about 14 boats up, Option B is cheapest: $10.57 per boat less than RowKraft at 20 boats and $29.09 less at 100. Option A beats RowKraft from about 16 boats, but by under $2.50 per boat until about 18, which is within the uncertainty of these estimates. It is clearly cheaper from about 20 boats, by $4.31 per boat.
 
-The lights are not equally bright. As built, this board's sidelights are about 3 times brighter in red and 2.5–4 times in green than RowKraft's estimated output, and hold the 2 nm range for the whole charge; RowKraft's reach about 1 nm and dim as the battery runs down. The cost of that brightness is runtime: 4.7 hours in nav mode on this board's 1800 mAh cell, against RowKraft's 8 hours on 1200 mAh. Set to 1 nm, this board runs about 21 hours on its cell, or about 14 on RowKraft's. The stern light gives about 9 cd per face for 7.9 hours, about twice RowKraft's brightness on a full charge. RowKraft's 8 hours at 1 nm probably also depends on a green outside the COLREG colour limit. Appendix D has the details; the RowKraft figures are estimates, not measurements.
+The lights are not equally bright. As built, this board's sidelights are about 3 times brighter in red and 2.5–4 times in green than RowKraft's estimated output, and hold the 2 nm range for the whole charge; RowKraft's reach about 1 nm and dim as the battery runs down. The cost of that brightness is runtime: 5.5 hours in nav mode on this board's 1800 mAh cell, against RowKraft's 8 hours on 1200 mAh. Set to 1 nm, this board runs about 21 hours on its cell, or about 14 on RowKraft's. The stern light gives about 9 cd per face for 9.2 hours, about twice RowKraft's brightness on a full charge. RowKraft's 8 hours at 1 nm probably also depends on a green outside the COLREG colour limit. Appendix D has the details; the RowKraft figures are estimates, not measurements.
 
 ## Design options
 
@@ -284,17 +284,17 @@ The sidelights meet 1 nm dead ahead with any wall modelled. 2 nm dead ahead need
 
 | Mode | LED power | Battery draw | Runtime on 1800 mAh |
 | --- | --- | --- | --- |
-| Nav (red and green) | 1.08 W | about 366 mA | **4.7 h** (4.4–5.0) |
-| Stern (white) | 0.64 W | about 217 mA | **7.9 h** (7.4–8.4) |
+| Nav (red and green) | 1.03 W | about 311 mA | **5.5 h** (4.6–6.1) |
+| Stern (white) | 0.63 W | about 186 mA | **9.2 h** (8.7–9.7) |
 
 With a larger cell:
 
 | Cell | Nav | Stern |
 | --- | --- | --- |
-| 1800 mAh (current) | 4.7 h | 7.9 h |
-| 2500 mAh | 6.5 h | 10.9 h |
-| 3000 mAh | 7.8 h | 13.1 h |
-| 3600 mAh | 9.4 h | 15.7 h |
+| 1800 mAh (current) | 5.5 h | 9.2 h |
+| 2500 mAh | 7.6 h | 12.7 h |
+| 3000 mAh | 9.2 h | 15.3 h |
+| 3600 mAh | 11.0 h | 18.3 h |
 
 ### Sidelights reduced to 1 nm
 
@@ -312,7 +312,7 @@ These 1 nm figures still use the earlier basis (30% enclosure loss, 56° off axi
 | Mode | LED power | Battery draw | Runtime on 1800 mAh |
 | --- | --- | --- | --- |
 | Nav at 1 nm | 0.21 W | about 80 mA | **about 21 h** (19–23) |
-| Stern (must stay 2 nm) | 0.64 W | about 217 mA | 7.9 h |
+| Stern (must stay 2 nm) | 0.63 W | about 186 mA | 9.2 h |
 
 A board built this way would not be legal as a sidelight on an eight. Supporting both ratings on one board would need a brightness setting, for example a PWM signal on the drivers' CTRL pin from a small timer or microcontroller.
 
@@ -323,7 +323,7 @@ The drivers hold the LED current constant, so the lights keep full brightness un
 ### Basis of these figures
 
 - **Battery:** 95% of the rated 1800 mAh at 3.7 V is usable.
-- **Driver efficiency:** 80% (75–85%) at full brightness; 75% (65–80%) at 1 nm, plus about 1.5 mA per driver chip.
+- **Driver efficiency:** at full brightness, the `sim/drivers.py` results at 3.7 V (90–95%), plus about 1.5 mA per driver chip. The ranges in brackets cover the LEDs' forward-voltage spread. The simulation leaves out switching losses, so real efficiency may be a few points lower. At 1 nm, not simulated: 75% (65–80%) plus about 1.5 mA per driver chip.
 - **Brightness:** red and green from the datasheet brightness grades scaled to these currents (about ±15%). White is the typical grade only, scaled from about 30 lm per LED at 46.5 mA, so it is less certain.
 - **Direction:** dead ahead for the sidelights and dead astern for the sternlight, from a ray-trace model of the board in a 57 mm white cylinder (about ±10% for a given wall; the wall itself is the larger unknown). The 1 nm option and Appendix D still use the earlier basis of 56° off axis with 30% enclosure loss.
 - **Low-current colour shift:** at 1 nm currents the red may move 1–2 nm toward orange and the green 2–3 nm toward yellow-green. Check both against the COLREG colour limits (red at least 616 nm, green at most about 510 nm) before switching.
@@ -352,14 +352,14 @@ The RowKraft KraftLight Beacon uses the same cylindrical white enclosure. Both l
 | Red, port | 1.7 → 1.3 cd, then 0.9 at the end | 0.97 cd, constant | 4.5 cd, constant |
 | Green, starboard | 1.9 → 1.1 cd, then 0.55 at the end | 1.0 cd, constant | 4.7 cd, constant |
 | White, stern (per face) | 4.9 → 2.9 cd, then 1.4 at the end | — | about 9 cd, constant |
-| Nav runtime on 1200 mAh | about 8 h | about 14 h | about 3.1 h |
-| Nav runtime on 1800 mAh | about 12 h | about 21 h | 4.7 h |
+| Nav runtime on 1200 mAh | about 8 h | about 14 h | about 3.7 h |
+| Nav runtime on 1800 mAh | about 12 h | about 21 h | 5.5 h |
 
 1 nm needs 0.9 cd at the arc edge and 2 nm needs 4.3 cd.
 
-- **As built, this board is about 3 times brighter in red and 2.5–4 times in green.** It holds 2 nm all run, and RowKraft never reaches 2 nm. That brightness costs runtime: 3.1 hours on RowKraft's 1200 mAh cell, against about 8.
+- **As built, this board is about 3 times brighter in red and 2.5–4 times in green.** It holds 2 nm all run, and RowKraft never reaches 2 nm. That brightness costs runtime: 3.7 hours on RowKraft's 1200 mAh cell, against about 8.
 - **At the 1 nm setting, RowKraft is about 1.5–1.8 times brighter on a full charge.** The gap narrows to about 1.1–1.3 times by 7 hours. In the last few percent of charge, RowKraft's green falls below 1 nm while this board's stays put. This board also runs about 75% longer on the same cell.
-- **Stern light:** this board gives about twice RowKraft's start-of-charge brightness and three times its brightness late in the run. It holds 2 nm for its full 7.9 hours. RowKraft's meets 2 nm for only about the first hour, then holds 1 nm for the rest.
+- **Stern light:** this board gives about twice RowKraft's start-of-charge brightness and three times its brightness late in the run. It holds 2 nm for its full 9.2 hours. RowKraft's meets 2 nm for only about the first hour, then holds 1 nm for the rest.
 - **RowKraft's green is probably not a legal colour.** Reaching 8 hours at 1 nm needs a 525 nm green, which is outside the COLREG green limit of about 510 nm. With a compliant 505 nm green, RowKraft's green stays at 1 nm for only about 3.4 hours with typical LEDs.
 
 ### Details
@@ -409,6 +409,6 @@ The RowKraft KraftLight Beacon uses the same cylindrical white enclosure. Both l
 
 - **Beam:** axis brightness equals total light output divided by 2.2, taken from the OptoSupply OSW44L56A1A white straw hat. At 56° off axis the LEDs give half their axis brightness.
 - **Battery:** a typical LiPo discharge curve, 4.18 V full to 3.0 V empty.
-- **This board:** Appendix B figures: dimmest brightness grade for red and green, typical grade for white, 80% driver efficiency and 95% of the cell usable. The 1 nm setting is Appendix B's two resistor changes.
+- **This board:** Appendix B figures: dimmest brightness grade for red and green, typical grade for white, simulated driver efficiency (75% at the 1 nm setting) and 95% of the cell usable. The 1 nm setting is Appendix B's two resistor changes.
 - **Both lights:** brightness taken at 56° off axis, the edge of the sidelight arc; 30% lost in the enclosure; the COLREG minimums of 0.9 cd for 1 nm and 4.3 cd for 2 nm.
 - **Accuracy:** the RowKraft figures could be off by about a factor of 2 either way, because its LEDs, resistors and green wavelength are guesses. To replace them with measurements, measure both lights with a lux meter, 1 m away at 56° off the LED face; lux at 1 m equals candela. Measure once on a full charge and again near the end of the run.
