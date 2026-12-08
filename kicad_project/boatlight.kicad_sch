@@ -10436,7 +10436,7 @@
 				)
 			)
 		)
-		(property "Value" "SN74LVC1G74DCUR"
+		(property "Value" "AiP74LVC1G74YA8"
 			(at 60.96 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10457,7 +10457,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C7425509.pdf"
 			(at 55.88 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -10479,7 +10479,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C70285"
+		(property "LCSC" "C7425509"
 			(at 55.88 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -10490,7 +10490,7 @@
 				)
 			)
 		)
-		(property "MPN" "SN74LVC1G74DCUR"
+		(property "MPN" "AiP74LVC1G74YA8.TR"
 			(at 55.88 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -14584,7 +14584,7 @@
 				)
 			)
 		)
-		(property "Value" "SN74LVC1G74DCUR"
+		(property "Value" "AiP74LVC1G74YA8"
 			(at 346.71 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14605,7 +14605,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C7425509.pdf"
 			(at 370.84 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -14627,7 +14627,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C70285"
+		(property "LCSC" "C7425509"
 			(at 370.84 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -14638,7 +14638,7 @@
 				)
 			)
 		)
-		(property "MPN" "SN74LVC1G74DCUR"
+		(property "MPN" "AiP74LVC1G74YA8.TR"
 			(at 370.84 40.64 0)
 			(hide yes)
 			(show_name no)

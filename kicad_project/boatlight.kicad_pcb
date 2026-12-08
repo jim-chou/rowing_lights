@@ -9277,7 +9277,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "SN74LVC1G74DCUR"
+		(property "Value" "AiP74LVC1G74YA8"
 			(at 0 -1.95 180)
 			(unlocked yes)
 			(layer "B.SilkS")
@@ -9291,7 +9291,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C7425509.pdf"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -9315,7 +9315,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C70285"
+		(property "LCSC" "C7425509"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -9329,7 +9329,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "SN74LVC1G74DCUR"
+		(property "MPN" "AiP74LVC1G74YA8.TR"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -15415,7 +15415,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "SN74LVC1G74DCUR"
+		(property "Value" "AiP74LVC1G74YA8"
 			(at 0 -1.95 0)
 			(unlocked yes)
 			(layer "B.SilkS")
@@ -15429,7 +15429,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C7425509.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -15453,7 +15453,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C70285"
+		(property "LCSC" "C7425509"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -15467,7 +15467,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "SN74LVC1G74DCUR"
+		(property "MPN" "AiP74LVC1G74YA8.TR"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
