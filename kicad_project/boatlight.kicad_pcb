@@ -12,8 +12,8 @@
 		(date "2026-12-03")
 		(rev "2.0")
 		(comment 1 "55mm x 109mm x 1.6mm 2-Layer FR-4")
-		(comment 2 "F.Cu (STBD): 3x green OSLON LV CRBP 505nm, SW1 D2HW, J2 LiPo")
-		(comment 3 "B.Cu (PORT): 3x red OSLON LJ CRBP 625nm, 2x USB-C IPX8, TP4056, 2x TPS61165")
+		(comment 2 "F.Cu (STBD): 3x green OSLON LV CRBP 505nm, 3x white LM301H, SW1/SW2 KSC641J, J2 LiPo")
+		(comment 3 "B.Cu (PORT): 6x red S2-2835 625nm, 3x white LM301H, 2x USB-C IPX8, TP4056, 2x TPS61165")
 	)
 	(layers
 		(0 "F.Cu" signal)
@@ -134,7 +134,7 @@
 			(outputdirectory "gerbers/")
 		)
 	)
-	(property "BOARD_DIM" "55.8mm x 109.2mm x 1.75mm")
+	(property "BOARD_DIM" "55.0mm x 109.0mm x 1.6mm")
 	(property "PROJECT_NAME" "Boat Light Dual-Side Beacon Rev2")
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "F.Cu")
@@ -2234,48 +2234,49 @@
 		(tags "test point SMD pad")
 		(property "Reference" "TP4"
 			(at 0 -1.648 0)
-			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "c7b5dc36-1a9e-4527-94a4-cf2d8e9831f1")
 			(effects
 				(font
 					(size 1 1)
-					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
 		(property "Value" "GND"
 			(at 0 1.75 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(hide yes)
+			(layer "F.Fab")
 			(uuid "2a7f5a2f-4d42-455b-9040-97aacb7be67f")
 			(effects
 				(font
 					(size 1 1)
-					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
 		(property "Datasheet" ""
 			(at 0 0 0)
+			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "a0854f80-8a1e-470b-bcb4-643386ed54b0")
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
 		(property "Description" ""
 			(at 0 0 0)
+			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "2150215f-9ba8-4559-a350-8527bf0b6bc3")
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2284,10 +2285,10 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
-			(end 0.95 0)
+			(end 0 0.95)
 			(stroke
 				(width 0.12)
-				(type default)
+				(type solid)
 			)
 			(fill no)
 			(layer "F.SilkS")
@@ -2298,7 +2299,7 @@
 			(end 1.25 0)
 			(stroke
 				(width 0.05)
-				(type default)
+				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
@@ -2306,7 +2307,6 @@
 		)
 		(fp_text user "${REFERENCE}"
 			(at 0 -1.65 0)
-			(unlocked yes)
 			(layer "F.Fab")
 			(uuid "ca43a4cc-86eb-4ae9-ba41-13b32c0b8bb0")
 			(effects
@@ -2698,48 +2698,49 @@
 		(tags "test point SMD pad")
 		(property "Reference" "TP1"
 			(at 0 -1.648 0)
-			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "a1020319-b0fb-4437-a893-d7442be29ff0")
 			(effects
 				(font
 					(size 1 1)
-					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
 		(property "Value" "VBAT"
 			(at 0 1.75 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(hide yes)
+			(layer "F.Fab")
 			(uuid "704c8254-3a29-4ab7-a382-9402d0ee5388")
 			(effects
 				(font
 					(size 1 1)
-					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
 		(property "Datasheet" ""
 			(at 0 0 0)
+			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "2042aa3b-29c8-4c46-b3d8-af028cd6c988")
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
 		(property "Description" ""
 			(at 0 0 0)
+			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "fb8de1a6-b2e1-4e39-9267-4da4752d7878")
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2748,10 +2749,10 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
-			(end 0.95 0)
+			(end 0 0.95)
 			(stroke
 				(width 0.12)
-				(type default)
+				(type solid)
 			)
 			(fill no)
 			(layer "F.SilkS")
@@ -2762,7 +2763,7 @@
 			(end 1.25 0)
 			(stroke
 				(width 0.05)
-				(type default)
+				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
@@ -2770,7 +2771,6 @@
 		)
 		(fp_text user "${REFERENCE}"
 			(at 0 -1.65 0)
-			(unlocked yes)
 			(layer "F.Fab")
 			(uuid "c18cabd6-0d6e-4991-9f15-dff96ffe670f")
 			(effects
@@ -4706,48 +4706,49 @@
 		(tags "test point SMD pad")
 		(property "Reference" "TP3"
 			(at 0 -1.648 0)
-			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "db043380-a3d6-40eb-b00c-0b2819cdb432")
 			(effects
 				(font
 					(size 1 1)
-					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
 		(property "Value" "VBUS"
 			(at 0 1.75 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(hide yes)
+			(layer "F.Fab")
 			(uuid "2463bcdf-e060-4185-80a7-f0565218e68c")
 			(effects
 				(font
 					(size 1 1)
-					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
 		(property "Datasheet" ""
 			(at 0 0 0)
+			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "a7102daa-c1bc-4671-b72a-24967cb7b435")
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
 		(property "Description" ""
 			(at 0 0 0)
+			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e2b16634-e149-4108-8f5b-3816ac2915e6")
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4756,10 +4757,10 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
-			(end 0.95 0)
+			(end 0 0.95)
 			(stroke
 				(width 0.12)
-				(type default)
+				(type solid)
 			)
 			(fill no)
 			(layer "F.SilkS")
@@ -4770,7 +4771,7 @@
 			(end 1.25 0)
 			(stroke
 				(width 0.05)
-				(type default)
+				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
@@ -4778,7 +4779,6 @@
 		)
 		(fp_text user "${REFERENCE}"
 			(at 0 -1.65 0)
-			(unlocked yes)
 			(layer "F.Fab")
 			(uuid "d37f7742-975f-446b-b67e-2eea799257b2")
 			(effects
@@ -4918,48 +4918,49 @@
 		(tags "test point SMD pad")
 		(property "Reference" "TP2"
 			(at 0 -1.648 0)
-			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "a882e110-02eb-428f-80c7-6b874ca4d6ee")
 			(effects
 				(font
 					(size 1 1)
-					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
 		(property "Value" "VLED"
 			(at 0 1.75 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(hide yes)
+			(layer "F.Fab")
 			(uuid "0d2a10ae-670b-467e-8dac-4bc8856ae345")
 			(effects
 				(font
 					(size 1 1)
-					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
 		(property "Datasheet" ""
 			(at 0 0 0)
+			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d4ed155c-3e90-403f-8979-a1bec26beff4")
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
 		(property "Description" ""
 			(at 0 0 0)
+			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "47d8e95a-199d-47cc-83f9-d82ef08cd3fa")
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4968,10 +4969,10 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
-			(end 0.95 0)
+			(end 0 0.95)
 			(stroke
 				(width 0.12)
-				(type default)
+				(type solid)
 			)
 			(fill no)
 			(layer "F.SilkS")
@@ -4982,7 +4983,7 @@
 			(end 1.25 0)
 			(stroke
 				(width 0.05)
-				(type default)
+				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
@@ -4990,7 +4991,6 @@
 		)
 		(fp_text user "${REFERENCE}"
 			(at 0 -1.65 0)
-			(unlocked yes)
 			(layer "F.Fab")
 			(uuid "1800ddac-efa3-4e81-b093-7c2fc7cfd7d3")
 			(effects

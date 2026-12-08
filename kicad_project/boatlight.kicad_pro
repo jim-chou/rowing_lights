@@ -732,7 +732,7 @@
     ]
   ],
   "text_variables": {
-    "BOARD_DIM": "55.8mm x 109.2mm x 1.75mm",
+    "BOARD_DIM": "55.0mm x 109.0mm x 1.6mm",
     "PROJECT_NAME": "Boat Light Dual-Side Beacon Rev2"
   },
   "tuning_profiles": {
