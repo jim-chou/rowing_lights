@@ -28732,17 +28732,6 @@
 		(layer "Edge.Cuts")
 		(uuid "15555e44-5126-48d3-b4f8-a3bb2077fddb")
 	)
-	(gr_text "Starboard 492-512 nm"
-		(at 28.3 12 0)
-		(layer "F.SilkS")
-		(uuid "acf7dd17-1047-4233-a062-60c0334cdd10")
-		(effects
-			(font
-				(size 1.5 1.5)
-				(thickness 0.225)
-			)
-		)
-	)
 	(gr_text "Wrong polarity!"
 		(at 28.7 34.078 90)
 		(layer "F.SilkS")
@@ -28751,6 +28740,17 @@
 			(font
 				(size 1.5 1.5)
 				(thickness 0.225)
+			)
+		)
+	)
+	(gr_text "Starboard 492-512 nm"
+		(at 28.3 10.15 0)
+		(layer "F.SilkS")
+		(uuid "acf7dd17-1047-4233-a062-60c0334cdd10")
+		(effects
+			(font
+				(size 1.8 1.8)
+				(thickness 0.27)
 			)
 		)
 	)
@@ -28776,14 +28776,26 @@
 			)
 		)
 	)
-	(gr_text "Port 625-632 nm"
-		(at 28.3 12 0)
+	(gr_text "Charging"
+		(at 12.5 3.4 0)
 		(layer "B.SilkS")
-		(uuid "6d3641a3-8274-4169-813f-3f3309d297e5")
+		(uuid "c7399935-3922-46d2-8ff7-8e85eff207f8")
 		(effects
 			(font
-				(size 1.5 1.5)
-				(thickness 0.225)
+				(size 1.2 1.2)
+				(thickness 0.18)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "Full"
+		(at 14.78 6.65 0)
+		(layer "B.SilkS")
+		(uuid "b1f0c521-17d8-4230-a6f9-1aab8d520bb6")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.18)
 			)
 			(justify mirror)
 		)
@@ -28796,6 +28808,18 @@
 			(font
 				(size 1.5 1.5)
 				(thickness 0.225)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "Port 625-632 nm"
+		(at 28.3 12 0)
+		(layer "B.SilkS")
+		(uuid "6d3641a3-8274-4169-813f-3f3309d297e5")
+		(effects
+			(font
+				(size 1.8 1.8)
+				(thickness 0.27)
 			)
 			(justify mirror)
 		)
