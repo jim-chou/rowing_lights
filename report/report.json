@@ -1,5 +1,7 @@
 {
-  "alternatives": ["preliminary"],
+  "title": "Boat Light Design Report",
+  "pdf": "Boat Light Design Report.pdf",
+  "designs": ["preliminary", "d18650"],
   "options": ["combined", "split"],
   "references": {
     "RowKraft": {"price_per_pair": 70.0, "shipping_per_order": 10.0}

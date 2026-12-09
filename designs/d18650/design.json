@@ -11,6 +11,80 @@
     "stern"
   ],
   "sim": "sim/README.md",
+  "key_figures": {
+    "note": "Headline figures for the report, copied on 2026-12-09 from the notes named in each source, which hold the basis. Update them with those notes.",
+    "cell": {
+      "reference": "Panasonic/Sanyo NCR18650GA, unprotected, 65 mm",
+      "rated_mAh": 3300,
+      "typical_mAh": 3450,
+      "energy_to_3V0_Wh": {
+        "nav": 11.6,
+        "stern": 11.7
+      },
+      "source": "studies.runtime_ncr18650ga"
+    },
+    "nav": {
+      "cell_power_W": 2.6,
+      "cell_current_mA": 730,
+      "runtime_h": 4.5,
+      "runtime_range_h": [
+        4.2,
+        4.6
+      ],
+      "runtime_cold_h": 4.0,
+      "target_h": 6,
+      "source": "studies.runtime_ncr18650ga"
+    },
+    "stern": {
+      "cell_power_W": 1.9,
+      "cell_current_mA": 550,
+      "runtime_h": 6.0,
+      "runtime_range_h": [
+        5.7,
+        6.3
+      ],
+      "runtime_cold_h": 5.4,
+      "source": "studies.runtime_ncr18650ga (update for 129 mA)"
+    },
+    "red": {
+      "leds": 12,
+      "strings": 2,
+      "string_mA": 55.5,
+      "total_mA": 111,
+      "sense_ohm": 1.8,
+      "dead_ahead_cd": 4.43,
+      "source": "drivers.red, drivers.check"
+    },
+    "green": {
+      "leds": 3,
+      "total_mA": 78,
+      "sense_ohm": 2.55,
+      "dead_ahead_cd": 4.7,
+      "dead_ahead_mA": 74,
+      "source": "drivers.green_white; intensity from studies.sidelight_2nm at 74 mA"
+    },
+    "white": {
+      "leds": 8,
+      "per_face": 4,
+      "strings": 2,
+      "string_mA": 65,
+      "total_mA": 129,
+      "sense_ohm": 1.55,
+      "dead_astern_cd": 18,
+      "source": "drivers.green_white; intensity from studies.stern_white_leds, scaled by 1.6 from the 39 mA model run, not re-modelled"
+    },
+    "intensity_basis": "Worst case considered: 75% wall that scatters mostly forward; red at its dimmest grade, linear in current, taken warm (-15%)",
+    "charge": {
+      "current_A": 1.5,
+      "hours_to_full": [
+        2.2,
+        2.6
+      ],
+      "usb_current_A": 1.25,
+      "source": "power.charger"
+    },
+    "cutoff_V": 3.0
+  },
   "constraints": {
     "note": "Fixed for this design: the same board and enclosure as the preliminary design.",
     "board": {

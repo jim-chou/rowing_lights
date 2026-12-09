@@ -10,13 +10,17 @@ designs/<alternative>/
   stern/            dedicated stern board (white), one per boat
   sim/              simulations of the alternative's circuit, shared by its three boards
   review/           design reviews
+  report/           the alternative's section of the design report
+    section.md          its text (Markdown, see report/mdconv.py)
+    build_section.py    builds the section and supplies its row of the report's overview
+    build/              built section, summary.json and renders (not in git)
 ```
 
 Each board folder holds:
 
 | Path | Holds |
 | --- | --- |
-| `board.json` | Title, status, boards per boat, cost data for the report, and for a laid-out board the paths to its files and the LED positions for the optics model |
+| `board.json` | Title, status, boards per boat, cost data for the report, and for a laid-out board the paths to its files and the `optics` block (LED positions, flux, battery) for the optics model and the renders |
 | `kicad/` | The KiCad project with its own libraries and renders. Only once the board has a schematic or layout |
 | `fab/` | Fab outputs per vendor, the parts list and vendor quotes. Only once the board is laid out |
 
@@ -32,4 +36,5 @@ A board can start as a `board.json` alone, with a cost estimate and no layout.
 1. Copy an existing alternative's folder, or create `design.json` and a `board.json` for each board.
 2. To start a KiCad project from an existing one, copy its `kicad/` folder. The library tables use `${KIPRJMOD}`, so they follow the copy.
 3. Put the simulation cases and results in `sim/`. `common/sim/drivers.py` reads the LED strings from the `drivers` block of `design.json`.
-4. Add the folder's name to `alternatives` in `report/report.json` to include it in the cost report.
+4. Add the folder's name to `designs` in `report/report.json` to include it in the report.
+5. Give it a `report/section.md` (start from another design's) and a `report/build_section.py` with a `summary()` for the overview, then run `python report/build.py --design <alternative>`. The cost tables need a `quote` and `battery` price in `design.json` and a `cost` block in each `board.json`; the renders need an `optics` block in the combined board's `board.json`.

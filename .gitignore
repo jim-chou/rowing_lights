@@ -18,6 +18,7 @@ designs/*/sim/lg_*.npz
 designs/*/sim/lg_*.txt
 __pycache__/
 report/build/
+designs/*/report/build/
 
 # JLCPCB and PCBWay plugin output; the kept copies are in each board's fab/jlcpcb/ and fab/pcbway/
 designs/*/*/kicad/jlcpcb/

@@ -1,0 +1,108 @@
+"""One design's light as the renders see it: board, LEDs, fluxes, battery and tube.
+
+Everything comes from the design's files:
+  designs/<design>/<board>/board.json "optics" block  board size, LED positions (board x, y in mm),
+                                                       luminous flux per colour, battery shape
+  designs/<design>/design.json "constraints.enclosure" tube inner radius and length, if given
+                                                       (otherwise the optics model's 28.5 mm and 115 mm)
+If the optics block has "refs" (reference designators per colour) and the board has a KiCad layout,
+the LED positions are read from the .kicad_pcb instead (read only), so the renders follow the layout.
+
+Render coordinates (mm): X forward (toward the board's x = 0 LED edge), Y to port, Z up the tube.
+Board plane Y = 0: board x -> X = centre_x - x, board y -> Z = half_length - y.
+Red is on the port face (B.Cu, +Y), green on the starboard face (F.Cu, -Y), white on both faces.
+The battery sits on the green face.
+"""
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DESIGNS = ROOT / "designs"
+BOARD_T = 1.6                      # board thickness, mm; LEDs emit from the face at +-0.8
+
+# The tube wall used by every render: 50% transmitted, 45% reflected, fully diffusing.
+# This is the "T50 R45" wall of common/optics/sidelight_cylinder_model.py (the "50% fully
+# diffusing wall" of the preliminary design's Appendix B). The real tube has not been measured.
+WALL = {"transmit": 0.50, "reflect": 0.45, "thickness_mm": 1.5,
+        "note": "T50 R45 fully diffusing wall of common/optics/sidelight_cylinder_model.py; not measured"}
+
+COLOURS = {   # display colour only (linear RGB, relative); brightness comes from the flux
+    "red": [1.0, 0.08, 0.03],     # about 625 nm
+    "green": [0.05, 1.0, 0.62],   # about 505 nm
+    "white": [1.0, 0.88, 0.74],   # about 4000 K
+}
+
+
+def pcb_positions(pcb, refs):
+    """Board x, y (mm) of each reference designator, read from a .kicad_pcb file."""
+    text = pcb.read_text(encoding="utf-8")
+    pos = {}
+    for m in re.finditer(r'\(footprint "[^"]+"(.*?)\(at ([-\d.]+) ([-\d.]+)(?: [-\d.]+)?\)', text, re.S):
+        tail = text[m.end():m.end() + 4000]
+        r = re.search(r'\(property "Reference" "([^"]+)"', tail)
+        if r and r.group(1) in refs:
+            pos[r.group(1)] = (float(m.group(2)), float(m.group(3)))
+    missing = [r for r in refs if r not in pos]
+    if missing:
+        raise SystemExit(f"{pcb}: no footprint {', '.join(missing)}")
+    return [pos[r] for r in refs]
+
+
+def load(design, board="combined"):
+    folder = DESIGNS / design
+    d = json.loads((folder / "design.json").read_text(encoding="utf-8"))
+    bj = json.loads((folder / board / "board.json").read_text(encoding="utf-8"))
+    o = bj.get("optics")
+    if not o:
+        raise SystemExit(f"designs/{design}/{board}/board.json has no \"optics\" block; the renders need one")
+    xc, hl = o["centre_x"], o["half_length"]
+    leds = {k: [tuple(p) for p in o["leds"][k]] for k in ("red", "green", "white")}
+    source = "board.json optics.leds"
+    if o.get("refs") and bj.get("kicad"):
+        pcb = (folder / board / bj["kicad"]).with_suffix(".kicad_pcb")
+        if pcb.exists():
+            front = {k: pcb_positions(pcb, o["refs"][k]) for k in ("red", "green")}
+            front["white"] = pcb_positions(pcb, o["refs"]["white_starboard"])
+            back = pcb_positions(pcb, o["refs"]["white_port"])
+            if sorted(back) != sorted(front["white"]):
+                raise SystemExit(f"{pcb}: the port and starboard white LEDs are not back to back")
+            leds = front
+            source = f"{pcb.relative_to(ROOT).as_posix()} ({', '.join(o['refs']['red'][:1])} etc.)"
+    f = o["flux_lm"]
+    flux = {"red": f["red"], "green": f["green"], "white": f["white_per_face"]}
+    enc = d.get("constraints", {}).get("enclosure", {})
+    spec = {
+        "design": design, "board": board, "title": d.get("title", design), "label": d.get("label", design),
+        "centre_x": xc, "half_width": o["half_width"], "half_length": hl,
+        "tube": {"radius": enc.get("inner_radius_mm", 28.5), "length": enc.get("inner_length_mm", 115.0),
+                 "source": "design.json constraints.enclosure" if enc else "optics model defaults"},
+        "wall": WALL,
+        "led_source": source,
+        "leds": [],
+        "flux_lm": flux,
+        "flux_notes": {k: f.get(f"{k}_note", "") for k in ("red", "green", "white")},
+    }
+    # LEDs as (X, Z, face side, colour, flux per LED); flux is split evenly over each colour's LEDs
+    for colour, side in (("red", +1), ("green", -1)):
+        n = len(leds[colour])
+        spec["leds"] += [dict(X=xc - x, Z=hl - y, side=side, colour=colour, mode="nav", flux=flux[colour] / n)
+                         for x, y in leds[colour]]
+    n = len(leds["white"])
+    for side in (+1, -1):
+        spec["leds"] += [dict(X=xc - x, Z=hl - y, side=side, colour="white", mode="stern", flux=flux["white"] / n)
+                         for x, y in leds["white"]]
+    if "battery_cylinder" in o:
+        b = o["battery_cylinder"]
+        spec["battery"] = {"shape": "cylinder", "X": xc - b["x"], "Y": -(BOARD_T / 2 + b["axis_height"]),
+                           "r": b["radius"], "Z": [hl - b["y"][1], hl - b["y"][0]], "note": b.get("note", "")}
+    else:
+        b = o["battery_block"]
+        spec["battery"] = {"shape": "box", "lo": [xc - b["x"][1], -(BOARD_T / 2 + b["thickness"]), hl - b["y"][1]],
+                           "hi": [xc - b["x"][0], -BOARD_T / 2, hl - b["y"][0]], "note": b.get("note", "")}
+    return spec
+
+
+if __name__ == "__main__":
+    import sys
+    print(json.dumps(load(sys.argv[1]), indent=1))

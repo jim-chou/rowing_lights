@@ -1,13 +1,13 @@
 # Boatlight
 
-Navigation and stern lights for rowing shells: design files, simulations, fab outputs and the production cost report.
+Navigation and stern lights for rowing shells: design files, simulations, fab outputs and the design report.
 
 | Path | Holds |
 | --- | --- |
 | `designs/` | One folder per alternative design. See `designs/README.md` |
-| `common/` | Code shared by every design: `sim/` (ngspice loader, TPS61165 driver model), `optics/` (light output inside the enclosure cylinder), `fab/` (PCBWay export, parts list) |
-| `report/` | The cost report's source, its cost model and build script, and `report.json`, which lists the designs the report covers |
-| `Boat Light Production Cost Report.pdf` | The built report |
+| `common/` | Code shared by every design: `sim/` (ngspice loader, TPS61165 driver model), `optics/` (light output inside the enclosure cylinder), `render/` (renders of the light in its tube and on a racing eight), `fab/` (PCBWay export, parts list) |
+| `report/` | The report compiler, its front matter and overview, the cost model, and `report.json`, which lists the designs the report covers. Each design's own section is in `designs/<design>/report/` |
+| `Boat Light Design Report.pdf` | The built report (until Dec 9, 2026 it was the cost-only "Boat Light Production Cost Report.pdf") |
 | `requirements.txt` | Python packages for the simulations (numpy, matplotlib) |
 
 ## Python
@@ -17,20 +17,40 @@ The scripts use a local environment in `.venv/`, which git ignores. To create it
     python -m venv .venv
     .venv/Scripts/python -m pip install -r requirements.txt
 
-Run scripts with `.venv/Scripts/python.exe -I`. The report scripts need no packages.
+Run scripts with `.venv/Scripts/python.exe -I`. The report scripts need no packages. The renders (`common/render`) need numpy and Pillow; the report build runs them with KiCad's bundled Python (`C:/Program Files/KiCad/10.0/bin/python.exe`, or set `KICAD_PYTHON`).
 
 ## Building the report
 
-    .venv/Scripts/python.exe -I report/cost_model.py --write
-    .venv/Scripts/python.exe -I report/build.py
+The report is compiled from one section per design. Each design builds its own section into `designs/<design>/report/build/`; `report/build.py` puts the front matter, an overview written from every section's summary, and the sections together into `Boat Light Design Report.pdf`.
+
+    python report/build.py                     recompile from each design's last built section
+    python report/build.py --design d18650     rebuild that design's section, then recompile
+    python designs/d18650/report/build_section.py    the same, run from the design
+    python report/build.py --all               rebuild every section, then recompile
+    python report/build.py --design d18650 --renders   also redo that design's renders
+
+A section build updates the design's cost tables from `report/cost_model.py` (if the design has cost data), runs its renders (cached; they only rerun when the light's data or the render scripts change, about 5 minutes per design), converts `designs/<design>/report/section.md` and writes `build/summary.json`, which the overview reads. `report/build.py` warns when a section's inputs have changed since it was built.
 
 `report/report.json` selects what the report covers:
 
-- `alternatives`: folders under `designs/`, in order.
+- `designs`: folders under `designs/`, in report order.
 - `options`: `combined` (two combined boards per boat), `split` (one nav and one stern board per boat), or both.
 - `references`: bought lights to compare with, priced per pair.
+- `title` and `pdf`: the report's title and the PDF's file name.
 
-`cost_model.py` regenerates the cost tables and the chart from the selected designs' `design.json` and `board.json` files. `build.py` leaves out the sections marked for a design, option or reference that is not selected. The sentences that compare options are written by hand for one alternative with both options and RowKraft; edit them when the selection changes.
+| Path | Holds |
+| --- | --- |
+| `report/front.md` | Title, contents, the overview's hand-written text; the overview table is generated |
+| `report/build.py` | The compiler and the command line |
+| `report/section.py` | The steps of a section build, shared by every design |
+| `report/mdconv.py` | The Markdown subset the report uses, and the charts |
+| `report/cost_model.py` | The landed-cost model; `python report/cost_model.py --design NAME` prints a design's tables |
+| `designs/<design>/report/section.md` | The design's section |
+| `designs/<design>/report/build_section.py` | Builds the section; supplies the design's row of the overview |
+| `designs/<design>/report/build/` | Built section, summary and renders (not in git) |
+| `common/render/` | Renders of the light in its tube and on an eight, from the board's `optics` block in `board.json` |
+
+The sentences in a cost section that quote figures are written for one design with both options and RowKraft; the cost model lists any that no longer match.
 
 ## KiCad
 

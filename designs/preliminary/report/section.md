@@ -1,28 +1,25 @@
 <!--
-Source of "Boat Light Production Cost Report.pdf". Edit this file, then run:
-    python report/build.py
-report/report.json lists the designs (folders under designs/) and options the report covers.
-The tables between "model:" and "end model" comments and the chart rows come from
-report/cost_model.py, which reads each design's design.json and board.json. After changing a
-price or a part count there, or the selection, run "python report/cost_model.py --write"; it
-rewrites those tables and lists any sentence whose figures no longer match.
+The preliminary design's section of "Boat Light Design Report.pdf". It was the whole
+"Boat Light Production Cost Report" until Dec 9, 2026. Edit this file, then run:
+    python designs/preliminary/report/build_section.py     (this section, then the whole report)
+or  python report/build.py --design preliminary            (the same)
+The tables between "model:" and "end model" comments and the chart rows in chart_landed_cost.json
+come from report/cost_model.py, which reads design.json and each board.json. The section build
+runs it with --write; it lists any sentence whose figures no longer match.
 Text between "if: NAME" and "endif" comments is left out when NAME (a design, an option or a
-reference in report.json) is not selected.
-Supported Markdown: # / ## / ### headings, paragraphs, "- " bullets, pipe tables,
-**bold**, *italic*, [links](url), ![images](path). [TOC] lists the ## headings.
-An image whose path ends in .json is drawn as a chart from that file
-(see chart_landed_cost.json). Images on one line sit side by side.
+reference in report/report.json) is not selected.
+"include:" comments pull in Markdown written by the build: the render appendices come from
+common/render (run with KiCad's Python; cached in build/renders/ until their inputs change).
+Supported Markdown: see report/mdconv.py. # starts this design's major section; ## and ###
+are its sections. Images on one line sit side by side; an image whose path ends in .json is
+drawn as a chart from that file.
 -->
 
-# Boat Light Production Cost Report
+# Preliminary design
 
-Dec 8, 2026 · Jim
+TPS61165 boost LED drivers on an 1800 mAh LiPo pouch cell with TP4056 USB-C charging. The combined board is laid out and its fab files were exported on Dec 8, 2026; the nav and stern boards are cost estimates. This section is the production cost report of Dec 8, 2026 for this design, with two rendering appendices added.
 
 Prices: JLCPCB parts and assembly fees from its online quote of Dec 8, 2026 for 10 combined boards; PCBWay prices from its online quote of the same day. Battery, shipping and tariff figures were not rechecked. Both quotes were taken before five parts were added to the board later on Dec 8: R25, R26 and C23, and two more red LEDs (D32, D33) that let the red string run cooler (design review S2). The same change made R2 and R4 10 Ω, which leaves the parts price unchanged. The JLCPCB quote is still the base of every JLCPCB figure below; the added parts go on top of it at JLCPCB's catalogue prices with their machine placements: about $0.08 per combined or nav board and $0.03 per stern board. The quote itself has not been rerun.
-
-**Contents**
-
-[TOC]
 
 ## Summary
 
@@ -352,7 +349,7 @@ The drivers hold the LED current constant, so the lights keep full brightness un
 
 KiCad 3D renders of the combined board (Option A) as of Dec 8, 2026, white mask and black silkscreen as quoted.
 
-![Port face](../designs/preliminary/combined/kicad/boatlight_port.png) ![Starboard face](../designs/preliminary/combined/kicad/boatlight_starboard.png)
+![Port face](../combined/kicad/boatlight_port.png) ![Starboard face](../combined/kicad/boatlight_starboard.png)
 
 **Left, port face:** eight red LEDs and three white. **Right, starboard face:** three green LEDs and three white.
 
@@ -434,3 +431,13 @@ The RowKraft KraftLight Beacon uses the same cylindrical white enclosure. Both l
 - **Both lights:** brightness taken at 56° off axis, the edge of the sidelight arc; 30% lost in the enclosure; the COLREG minimums of 0.9 cd for 1 nm and 4.3 cd for 2 nm.
 - **Accuracy:** the RowKraft figures could be off by about a factor of 2 either way, because its LEDs, resistors and green wavelength are guesses. To replace them with measurements, measure both lights with a lux meter, 1 m away at 56° off the LED face; lux at 1 m equals candela. Measure once on a full charge and again near the end of the run.
 <!-- endif -->
+
+## Appendix E: The light in its enclosure
+
+<!-- include: build/renders/enclosure.md -->
+
+For this design, Appendix B's cylinder model gives 4.9 cd red, 5.6 cd green and 10.0 cd white with the same 50% fully diffusing wall, dead ahead for the sidelights and dead astern for the stern light. The render model gives less, mostly because it keeps only one reflection inside the tube, and the white least of all, because the white LEDs sit near the middle of the board and reach the LED edge mainly by reflection. The images show where the light leaves the tube, not its exact intensity.
+
+## Appendix F: On a racing eight at night
+
+<!-- include: build/renders/eight.md -->

@@ -1,21 +1,27 @@
-"""Landed-cost model behind report/cost_report.md.
+"""Landed-cost model behind each design's cost tables.
 
-Usage:  python report/cost_model.py            print the tables and check the report's text
-        python report/cost_model.py --write    also rewrite the tables in cost_report.md and
-                                               the series and rows in chart_landed_cost.json
+Usage:  python report/cost_model.py [--design NAME]            print the tables and check the text
+        python report/cost_model.py [--design NAME] --write    also rewrite the tables in
+                                       designs/NAME/report/section.md and the series and rows in
+                                       designs/NAME/report/chart_landed_cost.json
+
+Without --design, every design in report/report.json that has cost data is done. Each design's
+section build (designs/NAME/report/build_section.py, or report/build.py --design NAME) runs this
+with --write, so it rarely needs running by hand.
 
 report/report.json says what the report covers:
-  "alternatives"  folders under designs/ to include, in order
-  "options"       "combined" (two combined boards per boat) and/or "split" (a nav and a stern board)
-  "references"    bought lights to compare with, priced per pair
+  "designs"     folders under designs/ to include, in order
+  "options"     "combined" (two combined boards per boat) and/or "split" (a nav and a stern board)
+  "references"  bought lights to compare with, priced per pair
 
-Each alternative's prices come from designs/<alternative>/design.json (the JLCPCB quote it is based on,
-the parts added after that quote, the battery) and from the board.json of each of its boards (parts
-price, joints, Extended parts, boards per boat). Every selected alternative and option becomes one
-lettered option: A, B, C and so on.
+A design's prices come from designs/<design>/design.json (the JLCPCB quote it is based on, the parts
+added after that quote, the battery) and from the board.json of each of its boards (parts price,
+joints, Extended parts, boards per boat). A design without a quote, a battery price or a "cost"
+block in every board.json has no cost data yet: cost_status() lists what is missing. Each selected
+option of a design becomes one lettered option: A, B and so on, lettered within the design.
 
-The tables between "<!-- model: NAME -->" and "<!-- end model -->" in cost_report.md are generated.
-The sentences that quote figures are not rewritten. They are written for one alternative with both
+The tables between "<!-- model: NAME -->" and "<!-- end model -->" in section.md are generated.
+The sentences that quote figures are not rewritten. They are written for one design with both
 options and the RowKraft reference: for that selection the script lists each sentence it expects and
 says which are missing, so they can be edited by hand. Then run report/build.py.
 """
@@ -27,9 +33,16 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DESIGNS = HERE.parent / "designs"
-REPORT = HERE / "cost_report.md"
-CHART = HERE / "chart_landed_cost.json"
 CONFIG = json.loads((HERE / "report.json").read_text(encoding="utf-8"))
+DESIGN_NAMES = CONFIG.get("designs") or CONFIG["alternatives"]
+
+
+def report_file(name):
+    return DESIGNS / name / "report" / "section.md"
+
+
+def chart_file(name):
+    return DESIGNS / name / "report" / "chart_landed_cost.json"
 
 # ---- assumptions that do not depend on the design (see "Assumptions and caveats" in the report) ----
 PCB_PRICE = {5: 8, 10: 10, 20: 16, 50: 30, 100: 50, 200: 80}   # bare boards, per batch
@@ -40,6 +53,22 @@ BOATS = (5, 10, 15, 20, 25, 30, 50, 100)
 PER_BOARD_SIZES = (5, 10, 20, 50, 100)
 OPTION_BOARDS = {"combined": ("combined",), "split": ("nav", "stern")}
 PALETTE = ("#e8663d", "#2f6fd6", "#8a5cc7", "#c79a1e", "#3aa6b9", "#b8477a")
+
+
+def cost_status(name):
+    """What the model still needs for this design: an empty list when it can price it."""
+    folder = DESIGNS / name
+    d = json.loads((folder / "design.json").read_text(encoding="utf-8"))
+    missing = []
+    if not d.get("quote"):
+        missing.append("an assembly quote (design.json \"quote\")")
+    if not (d.get("battery") or {}).get("price"):
+        missing.append("a battery price and shipping (design.json \"battery\")")
+    for b in d["boards"]:
+        j = json.loads((folder / b / "board.json").read_text(encoding="utf-8"))
+        if not j.get("cost"):
+            missing.append(f"parts, joints and Extended parts for the {j['title'].lower()} ({b}/board.json \"cost\")")
+    return missing
 
 
 def load_alternative(name):
@@ -62,8 +91,13 @@ def load_alternative(name):
     return alt
 
 
-ALTS = [load_alternative(n) for n in CONFIG["alternatives"]]
+ALTS = []   # the design being priced, set by use()
 REFS = CONFIG.get("references", {})
+
+
+def use(name):
+    """Price this design from here on."""
+    ALTS[:] = [load_alternative(name)]
 
 
 def options():
@@ -170,7 +204,7 @@ def table(head, rows):
 
 
 def blocks():
-    """The generated blocks of cost_report.md by name, and the chart's series names and rows."""
+    """The generated blocks of section.md by name, and the chart's series names and rows."""
     opts = options()
     out = {}
 
@@ -277,19 +311,19 @@ def text_figures(alt):
 BLOCK = re.compile(r"(<!-- model: (\w+) -->\n)(.*?)(\n<!-- end model -->)", re.S)
 
 
-def fill(text, new):
+def fill(text, new, where="section.md"):
     """Replace what is between each pair of model markers in the report."""
     seen = []
 
     def sub(m):
         seen.append(m.group(2))
         if m.group(2) not in new:
-            raise SystemExit(f"cost_report.md: no generated block is called '{m.group(2)}'")
+            raise SystemExit(f"{where}: no generated block is called '{m.group(2)}'")
         return m.group(1) + new[m.group(2)] + m.group(4)
 
     out = BLOCK.sub(sub, text)
     if sorted(seen) != sorted(new):
-        raise SystemExit(f"cost_report.md: expected one '<!-- model: NAME -->' block for each of {sorted(new)}, found {sorted(seen)}")
+        raise SystemExit(f"{where}: expected one '<!-- model: NAME -->' block for each of {sorted(new)}, found {sorted(seen)}")
     return out
 
 
@@ -302,45 +336,77 @@ def chart_series(old, names):
                                "label_start": n not in REFS} for n in names]
 
 
-def main():
-    write = "--write" in sys.argv[1:]
-    print("Report covers: " + "; ".join(f"{letter} = {alt['title']}, {opt}" for letter, alt, opt in options())
-          + ("; compared with " + ", ".join(REFS) if REFS else "") + "\n")
+def summary():
+    """Delivered cost per boat for each option of the design in use, and for the references."""
+    out = {"options": [], "references": {}}
+    for letter, alt, opt in options():
+        out["options"].append({"letter": letter, "option": opt, "per_boat": {
+            str(n): round(option_order(alt, opt, n)["total"] / n, 2) for n in BOATS}})
+    for r in REFS:
+        out["references"][r] = {str(n): round(reference(r, n), 2) for n in BOATS}
+    return out
+
+
+def update(name, write=True, quiet=False):
+    """Check (and with write, rewrite) the generated tables and chart of one design.
+    Returns the list of sentences that no longer match the model (empty when all match)."""
+    say = (lambda *a: None) if quiet else print
+    use(name)
+    report, chart_path = report_file(name), chart_file(name)
+    say(f"{name}: " + "; ".join(f"{letter} = {alt['title']}, {opt}" for letter, alt, opt in options())
+        + ("; compared with " + ", ".join(REFS) if REFS else ""))
     new_blocks, names, chart = blocks()
-    raw = REPORT.read_bytes().decode("utf-8")
+    raw = report.read_bytes().decode("utf-8")
     crlf = "\r\n" in raw
     text = raw.replace("\r\n", "\n")
-    new = fill(text, new_blocks)
-    for name, block in new_blocks.items():
-        print(block + "\n")
+    new = fill(text, new_blocks, str(report.relative_to(HERE.parent)))
+    if not quiet:
+        for block in new_blocks.values():
+            print(block + "\n")
     for alt in ALTS:
         q = alt["quote"]
         for b in alt["boards"].values():
-            print(f"Added after the quote, {board_name(b)}: {', '.join(b['added'])}: ${b['added_price']:.3f} parts and "
-                  f"{b['added_joints']} joints, ${b['added_price'] + b['added_joints'] * q['smt'] / q['boards'] / q['smt_joints']:.4f} per board")
-    chart_raw = CHART.read_bytes().decode("utf-8")
+            say(f"Added after the quote, {board_name(b)}: {', '.join(b['added'])}: ${b['added_price']:.3f} parts and "
+                f"{b['added_joints']} joints, ${b['added_price'] + b['added_joints'] * q['smt'] / q['boards'] / q['smt_joints']:.4f} per board")
+    chart_raw = chart_path.read_bytes().decode("utf-8")
     c = json.loads(chart_raw)
     series = chart_series(c["series"], names)
     stale = new != text or c["rows"] != chart or c["series"] != series
     if write and stale:
-        REPORT.write_bytes((new.replace("\n", "\r\n") if crlf else new).encode("utf-8"))
+        report.write_bytes((new.replace("\n", "\r\n") if crlf else new).encode("utf-8"))
         c["series"], c["rows"] = series, chart
         out = json.dumps(c, indent=2, ensure_ascii=False) + ("\n" if chart_raw.endswith("\n") else "")
-        CHART.write_bytes((out.replace("\n", "\r\n") if "\r\n" in chart_raw else out).encode("utf-8"))
-        print("Tables and chart rewritten.")
+        chart_path.write_bytes((out.replace("\n", "\r\n") if "\r\n" in chart_raw else out).encode("utf-8"))
+        print(f"{name}: tables and chart rewritten.")
     else:
-        print("Tables and chart " + ("differ from the model; run with --write." if stale else "match the model."))
-    if len(ALTS) != 1 or CONFIG["options"] != ["combined", "split"] or "RowKraft" not in REFS:
-        print("\nText figures not checked: the report's sentences are written for one alternative with the combined\n"
-              "and split options and RowKraft. Edit the sentences by hand for this selection.")
-        return
+        say(f"{name}: tables and chart " + ("differ from the model; run with --write." if stale else "match the model."))
+    if CONFIG["options"] != ["combined", "split"] or "RowKraft" not in REFS:
+        say("Text figures not checked: the sentences are written for the combined and split options and\n"
+            "RowKraft. Edit the sentences by hand for this selection.")
+        return []
     missing = [f for f in text_figures(ALTS[0]) if f not in new]
     if missing:
-        print("\nText in cost_report.md that does not match the model. It should contain:")
+        print(f"\nText in {report.relative_to(HERE.parent)} that does not match the model. It should contain:")
         for f in missing:
             print("  " + f)
-        sys.exit(1)
-    print("Text figures match the model.")
+    else:
+        say(f"{name}: text figures match the model.")
+    return missing
+
+
+def main():
+    args = sys.argv[1:]
+    write = "--write" in args
+    names = [args[i + 1] for i, a in enumerate(args) if a == "--design"] or DESIGN_NAMES
+    bad = False
+    for name in names:
+        missing = cost_status(name)
+        if missing:
+            print(f"{name}: no cost data yet; missing " + "; ".join(missing) + "\n")
+            continue
+        bad |= bool(update(name, write))
+        print()
+    sys.exit(1 if bad else 0)
 
 
 if __name__ == "__main__":

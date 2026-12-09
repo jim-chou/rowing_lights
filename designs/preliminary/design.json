@@ -7,9 +7,15 @@
   "sim": "sim/README.md",
   "review": "review/design_review_2026-12-08.md",
   "key_figures": {
-    "nav": {"led_power_W": 1.10, "battery_draw_mA": 333, "runtime_h": 5.1},
-    "stern": {"led_power_W": 0.63, "battery_draw_mA": 186, "runtime_h": 9.2},
-    "source": "report/cost_report.md, Appendix B"
+    "nav": {"led_power_W": 1.10, "battery_draw_mA": 333, "runtime_h": 5.1, "runtime_range_h": [4.3, 5.7]},
+    "stern": {"led_power_W": 0.63, "battery_draw_mA": 186, "runtime_h": 9.2, "runtime_range_h": [8.7, 9.7]},
+    "intensity_cd": {
+      "note": "Dead ahead for red and green, dead astern for white (each face, typical grade), from the cylinder model: dimmest grade for red, datasheet flux curve for green",
+      "red": {"wall_65_diffusing": 5.7, "wall_50_diffusing": 4.9, "wall_75_forward": 3.1},
+      "green": {"wall_65_diffusing": 6.6, "wall_50_diffusing": 5.6, "wall_75_forward": 4.0},
+      "white": {"wall_65_diffusing": 10.9, "wall_50_diffusing": 10.0, "wall_75_forward": 9.5}
+    },
+    "source": "designs/preliminary/report/section.md, Appendix B (until 2026-12-09 report/cost_report.md)"
   },
   "battery": {
     "part": "YDL 113442, 1800 mAh LiPo with JST-PH plug",
