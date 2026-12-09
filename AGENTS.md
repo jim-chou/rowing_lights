@@ -1,0 +1,113 @@
+# Notes for agents
+
+How to do the recurring jobs in this repository, and the things that went wrong before. Read this before you touch a KiCad file, a fab file or a vendor quote. `REVIEWS.md` has the rules for the review summaries; `README.md` has the layout and the report build.
+
+## Ground rules
+
+- **Never text-edit KiCad files** (`.kicad_sch`, `.kicad_pcb`, `.kicad_pro`, `.kicad_sym`, `.kicad_mod`, `fp-lib-table`, `sym-lib-table`). Change them through the Konnect MCP tools, or the KiCad GUI where Konnect cannot. Reading them, `kicad-cli`, and `pcbnew.LoadBoard` on a **copy** outside the repository are fine. If Konnect or KiCad's IPC is unavailable, stop and tell the user.
+- **Never pay, check out, save to cart or order** at JLCPCB or PCBWay. Quotes only.
+- **Ask before any download.**
+- **Commit only when asked.** Stage files by name, write the message to a file, `git commit -q -F <file>`, then `git push -q origin main`.
+- Stop only processes you started, by their PID. Never kill every python or java process.
+
+## Words the user uses
+
+- Board edges (d18650 and preliminary): **front** x = 0.8 (LEDs, toward the bow), **rear** x = 55.8, **top** y = 0 (USB-C and SW1 end), **bottom** y = 109.
+- "visa" in a PCB request means **vias** (autocorrect).
+- The boards are drop-in replacements for the RowKraft light's board, in RowKraft's enclosure. The $35 target is for the board alone.
+
+## JLCPCB quotes
+
+Use the built-in browser pane (the `mcp__Claude_Browser__*` tools). The user is signed in to JLCPCB there. Record every quote in the board's `fab/jlcpcb/quote.md`, then update the costs (below).
+
+**Files** (`designs/<design>/combined/fab/jlcpcb/`):
+
+| File | Source | Notes |
+| --- | --- | --- |
+| `gerbers.zip` | `kicad-cli` (below) | Names inside the zip: `boatlight-F_Cu.gbr`, ..., `boatlight-PTH.drl`, `boatlight-NPTH.drl`, `boatlight-job.gbrjob` |
+| `bom.csv` | Built from the schematic | Columns `Comment, Designator, Footprint, JLCPCB Part #, MPN`. Part numbers and MPNs must match the schematic's `LCSC` and `MPN` fields. The Comment column is plain descriptive text kept in this file (for example "Red LED, cell reversed", "10 ohm resistor"); keep it when you rebuild the file |
+| `cpl.csv` | Hand-corrected | Rotations were corrected by hand against JLCPCB's preview. **Never re-export it from KiCad.** If a part moves, edit only that row |
+| `quote.md` | Hand-written | Date and time, options, every line item, and what changed since |
+| `quote_lines.json` | Hand-written | Per-BOM-line cost behind the quote, for the split-board estimates in the cost model |
+
+**Gerbers and drill files** (from a copy of the saved board, after the zones are refilled):
+
+    kicad-cli pcb export gerbers --no-protel-ext -o OUT/ boatlight.kicad_pcb
+    kicad-cli pcb export drill --excellon-separate-th -o OUT/ boatlight.kicad_pcb
+
+`kicad-cli` is `C:/Program Files/KiCad/10.0/bin/kicad-cli.exe`. Zip the files flat, with the names above. To see what changed, compare with the old zip after dropping the date and generator lines.
+
+**Uploading.** The page has file inputs only. Serve the three files locally and hand them to the inputs from inside the page:
+
+1. Start `common/fab/serve_fab.py <fab/jlcpcb folder>` in the background. It serves only those three files, on 127.0.0.1:8765, and only to `https://cart.jlcpcb.com`.
+2. Open `https://cart.jlcpcb.com/quote` and upload the gerbers with the JavaScript tool:
+
+       const b=await (await fetch('http://127.0.0.1:8765/gerbers.zip')).blob();
+       const inp=document.querySelector('input[type=file]');
+       const dt=new DataTransfer(); dt.items.add(new File([b],'boatlight_d18650_gerbers.zip',{type:'application/zip'}));
+       inp.files=dt.files; inp.dispatchEvent(new Event('change',{bubbles:true}));
+
+   Wait for "Detected 2 layer" in the page text. Check "My Account" is shown (signed in).
+3. Options used so far: **PCB Qty 10**, **PCB Color White** (silkscreen switches to black by itself), **Surface Finish LeadFree HASL**, 1.6 mm, 1 oz, tented vias, everything else default. Clicking the option text with JavaScript did not stick for the finish; click the button (find it with `find "LeadFree HASL"`) and check the screenshot.
+4. Turn on **PCB Assembly** (the switch at the bottom of the PCB options), choose **Standard**, **Assembly Side: Both Sides**, PCBA Qty 10. Read the PCB price from "Charge Details", then click **NEXT** (goes to the assembly-file step, not the cart).
+5. On the next page click **NEXT** again to reach the Bill of Materials step. Put `bom.csv` in the first file input and `cpl.csv` in the last one, the same way as the gerbers, then click **Process BOM**. Wait about 15 s.
+6. Every BOM line should be matched. Three lines come up unticked with quantity 0 every time: **BT1** (C2988620, cell holder, flagged "difficult"), **D31/D33** (C440441) and **J1/J2** (C3020034). Tick them. All 44 lines ticked means none is left out.
+7. **NEXT** to Component Placements. Zoom on the LEDs and ICs and compare with the last check (the cathode marks). **NEXT** to Quote & Order and read "Charge Details": setup, stencil, components, feeders loading ($1.55 per part number), SMT assembly, packaging, special components fee, total. **Do not press SAVE TO CART.**
+8. Stop the file server. Reset the viewport if you resized it (`resize_window` preset desktop).
+
+Previous totals (d18650 combined, 10 boards): $278.52 on 2026-12-09 11:25, $278.79 after the 3000 K LED change.
+
+## After a quote: costs and the report
+
+1. `quote.md`: the new quote first, the older ones kept below.
+2. `quote_lines.json`: set the lines JLCPCB showed as totals; scale the others so all lines add to the quote's component total. Say which lines are which in its `note`.
+3. `designs/<design>/design.json` `quote` block: `parts`, `smt`, fees, and its `note`.
+4. `.venv/Scripts/python.exe report/cost_model.py --design <design>` shows the tables and flags tables that are out of date; add `--write` to rewrite them. The sentences in `report/section.md` that quote figures are **not** checked for d18650: compute the figures with the model's functions (`load_alternative`, `option_order`, `reference`, `first`) and edit the text by hand. Also the CM rows in `common/REVIEWS.md` and the cost row in the design's `review/REVIEWS.md`.
+5. `python report/build.py --design <design>`, then `python report/review_summary.py`.
+
+## KiCad
+
+**Konnect.** Call `load_toolset` for what you need. Useful facts:
+
+- `batch_edit_schematic_components` sets values and fields in the schematic. With `create_missing` it adds fields (hidden), but **Konnect cannot delete a field**, and setting one to "" leaves it. Don't add a schematic field the board does not have: DRC then reports `footprint_symbol_field_mismatch` for every footprint, and Konnect cannot add fields to footprints.
+- `update_pcb_from_schematic` (dry run, then apply with the plan revision) syncs values and nets but **not** custom fields such as LCSC or MPN. It skips U5 (the 74HC14, a multi-unit part): set its value with `edit_component`. It also regenerates the teardrops, which changes the copper slightly: refill the zones and regenerate the gerbers afterwards.
+- `refill_zones`, then `save_project`. Both can fail with `AS_BUSY`; try again, or press B and Ctrl+S in the PCB Editor.
+- `delete_trace` deletes tracks only, not vias. Select vias with `mutate_editor_selection` and press Delete in the editor.
+- `run_drc` with the live board often returns `AS_BUSY`. Instead save, copy the board, schematic and project to a scratch folder and run `kicad-cli pcb drc --schematic-parity --severity-all` there.
+
+**Checks to run after any design change** (on copies outside the repository):
+
+    kicad-cli sch erc --severity-error -o erc.rpt boatlight.kicad_sch
+    kicad-cli pcb drc --schematic-parity --severity-all -o drc.rpt boatlight.kicad_pcb
+
+The d18650 board's baseline: ERC 0; DRC 0 errors, 0 unconnected, 0 parity, and 41 warnings (22 lib_footprint_issues, 10 lib_footprint_mismatch, 6 silk_overlap, 3 silk_over_copper). Anything else is new.
+
+**The GUI.** The PCB Editor runs standalone (`pcbnew.exe`), so F8 (Update PCB from Schematic) refuses to run.
+
+- Keep one PCB Editor. Never call `open_application` for KiCad: it opens a second, empty editor. Bring the existing window forward with PowerShell user32 `SetForegroundWindow`.
+- For what Konnect cannot do in the schematic (title block, deleting fields), start the standalone Schematic Editor: `Start-Process "C:\Program Files\KiCad\10.0\bin\eeschema.exe" '"<path>\boatlight.kicad_sch"'`. The title block is File > Page Settings. Save, check `git diff` shows only what you meant, compare the netlist (`kicad-cli sch export netlist`) and run ERC, then close the editor by its PID.
+- To set LCSC or MPN fields on the board: select the footprints, then edit the field in the Properties panel.
+- Dialogs can open behind other windows: Alt+Space, M, then the arrow keys moves them. Click to Do and 1Password take focus; never interact with 1Password. The E key needs the canvas focused.
+
+**Schematic values.** Values are short so they fit beside the symbols: resistors as `10R`, `2R2`, `0R5`, `5.1k`; capacitors as `100nF`, with the voltage only where it is the point (`2.2uF 50V`); transistors by part number; LEDs and ICs by what they do ("Red LED, port", "TPS61165 LED driver"). Render the sheet (`render_schematic_png`, width 4096) and look for overlapping text after changing values. The longer descriptions are in `bom.csv`'s Comment column.
+
+## Simulations
+
+d18650: `designs/d18650/sim/README.md` lists the scripts and commands. Run from that folder:
+
+    "C:/Program Files/KiCad/10.0/bin/python.exe" paths_dump.py        (needs KiCad's Python: reads the board)
+    ../../../.venv/Scripts/python.exe -I paths.py
+    ../../../.venv/Scripts/python.exe -I ringing.py
+    ../../../.venv/Scripts/python.exe -I swap.py cases_swap.json
+    ../../../.venv/Scripts/python.exe -I swap.py cases_swap_c22.json
+    ../../../.venv/Scripts/python.exe -I drivers.py cases_drv.json results_drivers.json   (about 10 minutes)
+
+Run the set in the background. Then `git diff --stat sim/results_*.json`: only the files that changed need checking against `sim/README.md` and the review notes (`review/power_paths_2026-12-09.md` quotes the paths results). A routing change moves `paths`; the others depend on the circuit, not the copper.
+
+## Looking things up
+
+- **JLCPCB parts:** Konnect `get_jlcpcb_part` (by LCSC number) and `search_jlcpcb_parts` use a local copy of JLCPCB's database (`%APPDATA%/konnect/jlcpcb.db`, also read by `common/fab/make_parts.py`). The description line gives ratings, such as the DSK16's "1A 60V".
+- **Datasheets:** the LCSC product page `https://www.lcsc.com/product-detail/<LCSC>.html` links the PDF. Direct PDF fetches often fail; LCSC's own viewer (`static.lcsc.com/.../pdfjs/web/viewer.html?file=...`) lets the JavaScript tool read the text with `PDFViewerApplication`. If a datasheet won't load, a web search for the part number and the rating usually finds a distributor listing (Mouser listed the 60 mA rating that ruled out C5210949).
+- **Samsung capacitor codes** (CL21A106KAYNNNE): 21 = 0805, A = X5R / B = X7R, 106 = 10 uF, K/M tolerance, then voltage: A = 25 V, B = 50 V, O = 16 V, P = 10 V, Q = 6.3 V.
+- **18650 cell prices:** 18650batterystore.com and liionwholesale.com, in the browser pane.
+- **JLCPCB's white solder mask:** minimum mask dam 0.13 mm. The 0.5 mm pitch VSSOP pads (U6, U8) need mask expansion 0 to keep a 0.15 mm dam.
