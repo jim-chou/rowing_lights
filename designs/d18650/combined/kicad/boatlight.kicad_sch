@@ -16531,7 +16531,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+		(property "Footprint" "bow_light_fp:TestPoint_Pad_D1.5mm"
 			(at 33.02 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -19792,7 +19792,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+		(property "Footprint" "bow_light_fp:TestPoint_Pad_D1.5mm"
 			(at 17.78 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -20242,7 +20242,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+		(property "Footprint" "bow_light_fp:TestPoint_Pad_D1.5mm"
 			(at 63.5 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -21950,7 +21950,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+		(property "Footprint" "bow_light_fp:TestPoint_Pad_D1.5mm"
 			(at 48.26 139.7 0)
 			(hide yes)
 			(show_name no)

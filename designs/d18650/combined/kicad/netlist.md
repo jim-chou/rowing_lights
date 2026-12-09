@@ -348,16 +348,16 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **TH1** · NTC 100k B3950 · LCSC C49247664 · MPN HNTC0805-104F3950FB · Manufacturer hongjiacheng · `Resistor_SMD:R_0805_2012Metric`
   - NTC 100k 1% B3950, 0805; place at the cell holder
   - pins: 1 → NTC; 2 → GND
-- **TP1** · VBAT · `TestPoint:TestPoint_Pad_D1.5mm`
+- **TP1** · VBAT · `bow_light_fp:TestPoint_Pad_D1.5mm`
   - test point
   - pins: 1 1 → VBAT
-- **TP2** · VLED · `TestPoint:TestPoint_Pad_D1.5mm`
+- **TP2** · VLED · `bow_light_fp:TestPoint_Pad_D1.5mm`
   - test point
   - pins: 1 1 → VLED
-- **TP3** · VBUS · `TestPoint:TestPoint_Pad_D1.5mm`
+- **TP3** · VBUS · `bow_light_fp:TestPoint_Pad_D1.5mm`
   - test point
   - pins: 1 1 → VBUS
-- **TP4** · GND · `TestPoint:TestPoint_Pad_D1.5mm`
+- **TP4** · GND · `bow_light_fp:TestPoint_Pad_D1.5mm`
   - test point
   - pins: 1 1 → GND
 - **U1** · IP2312U charger · LCSC C605432 · MPN IP2312U_VSET · Manufacturer INJOINIC · `bow_light_fp:SOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.4x3.2mm`
