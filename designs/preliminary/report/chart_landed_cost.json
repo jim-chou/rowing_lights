@@ -1,5 +1,5 @@
 {
-  "title": "RowKraft is cheapest below about 14 boats, Option B from there up",
+  "title": "RowKraft is cheapest below about 15 boats, Option B from there up",
   "subtitle": "Delivered cost per boat (USD): lights, batteries, shipping, tariffs and sales tax",
   "x_label": "Boats ordered (each boat gets one nav light and one stern light)",
   "caption": "Landed-cost model in this report · 5–100 boats",
@@ -43,50 +43,50 @@
   "rows": [
     {
       "boats": 5,
-      "A: Combined": 117.26,
-      "B: Split": 136.06,
+      "A: Combined": 116.81,
+      "B: Split": 140.58,
       "RowKraft": 77.94
     },
     {
       "boats": 10,
-      "A: Combined": 87.38,
-      "B: Split": 89.11,
+      "A: Combined": 87.16,
+      "B: Split": 91.37,
       "RowKraft": 76.86
     },
     {
       "boats": 15,
-      "A: Combined": 77.29,
-      "B: Split": 73.65,
+      "A: Combined": 77.14,
+      "B: Split": 75.16,
       "RowKraft": 76.5
     },
     {
       "boats": 20,
-      "A: Combined": 72.25,
-      "B: Split": 65.92,
+      "A: Combined": 72.14,
+      "B: Split": 67.05,
       "RowKraft": 76.32
     },
     {
       "boats": 25,
-      "A: Combined": 69.22,
-      "B: Split": 61.21,
+      "A: Combined": 69.13,
+      "B: Split": 62.11,
       "RowKraft": 76.21
     },
     {
       "boats": 30,
-      "A: Combined": 67.17,
-      "B: Split": 58.07,
+      "A: Combined": 67.1,
+      "B: Split": 58.82,
       "RowKraft": 76.14
     },
     {
       "boats": 50,
-      "A: Combined": 63.07,
-      "B: Split": 51.78,
+      "A: Combined": 63.03,
+      "B: Split": 52.23,
       "RowKraft": 75.99
     },
     {
       "boats": 100,
-      "A: Combined": 59.85,
-      "B: Split": 46.97,
+      "A: Combined": 59.83,
+      "B: Split": 47.19,
       "RowKraft": 75.88
     }
   ],

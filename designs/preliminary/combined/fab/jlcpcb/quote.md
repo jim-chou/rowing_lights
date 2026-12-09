@@ -18,7 +18,7 @@ All 34 BOM lines matched to the listed JLCPCB parts. D13 and D24 share NCD0805R1
 | Setup fee | $51.50 |
 | Stencil | $16.54 |
 | Components (33 items, with JLCPCB's spares) | $114.79 |
-| Feeders loading fee (Extended parts) | $49.60 |
+| Feeders loading fee (32 part numbers × $1.55; J2 is hand-soldered) | $49.60 |
 | SMT assembly | $5.04 |
 | Hand-soldering labor (J2) | $3.61 |
 | Manual assembly | $0.33 |
@@ -31,7 +31,7 @@ Build time: PCB 3 days, assembly 4–5 days. Weight 1.26 kg. Shipping is shown a
 
 Bare boards alone with these options: $11.20 for 10.
 
-The cost report uses these parts prices and fees as of 2026-12-08. For the split boards it applies $3.10 per Extended part per board side (11 on each) and prices parts from the same quote lines.
+The cost report uses these parts prices and fees as of 2026-12-08. The feeder-loading fee is $1.55 per part number loaded on a feeder, Basic or Extended (JLCPCB's Standard PCBA rule, confirmed by the d18650 quote of 2026-12-09: 43 × $1.55 = $66.65). Until 2026-12-09 the report read it as $3.10 per Extended part per board side (16 × $3.10 also makes $49.60). On the current BOM the combined board has 31 feeder part numbers (C17738 left after the quote), the nav board 28 and the stern board 26.
 
 ## Earlier estimate, before this quote
 

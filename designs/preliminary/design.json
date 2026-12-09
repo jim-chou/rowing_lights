@@ -3,25 +3,57 @@
   "title": "Preliminary design",
   "label": "Preliminary",
   "description": "TPS61165 boost drivers on an 1800 mAh LiPo pouch cell, TP4056 USB-C charging. Nav light: 8 red LEDs at 40 mA and 3 green at 62.6 mA. Stern light: 6 white LEDs at 39.2 mA.",
-  "boards": ["combined", "nav", "stern"],
+  "boards": [
+    "combined",
+    "nav",
+    "stern"
+  ],
   "sim": "sim/README.md",
   "review": "review/design_review_2026-12-08.md",
   "key_figures": {
-    "nav": {"led_power_W": 1.10, "battery_draw_mA": 333, "runtime_h": 5.1, "runtime_range_h": [4.3, 5.7]},
-    "stern": {"led_power_W": 0.63, "battery_draw_mA": 186, "runtime_h": 9.2, "runtime_range_h": [8.7, 9.7]},
+    "nav": {
+      "led_power_W": 1.1,
+      "battery_draw_mA": 333,
+      "runtime_h": 5.1,
+      "runtime_range_h": [
+        4.3,
+        5.7
+      ]
+    },
+    "stern": {
+      "led_power_W": 0.63,
+      "battery_draw_mA": 186,
+      "runtime_h": 9.2,
+      "runtime_range_h": [
+        8.7,
+        9.7
+      ]
+    },
     "intensity_cd": {
       "note": "Dead ahead for red and green, dead astern for white (each face, typical grade), from the cylinder model: dimmest grade for red, datasheet flux curve for green",
-      "red": {"wall_65_diffusing": 5.7, "wall_50_diffusing": 4.9, "wall_75_forward": 3.1},
-      "green": {"wall_65_diffusing": 6.6, "wall_50_diffusing": 5.6, "wall_75_forward": 4.0},
-      "white": {"wall_65_diffusing": 10.9, "wall_50_diffusing": 10.0, "wall_75_forward": 9.5}
+      "red": {
+        "wall_65_diffusing": 5.7,
+        "wall_50_diffusing": 4.9,
+        "wall_75_forward": 3.1
+      },
+      "green": {
+        "wall_65_diffusing": 6.6,
+        "wall_50_diffusing": 5.6,
+        "wall_75_forward": 4.0
+      },
+      "white": {
+        "wall_65_diffusing": 10.9,
+        "wall_50_diffusing": 10.0,
+        "wall_75_forward": 9.5
+      }
     },
     "source": "designs/preliminary/report/section.md, Appendix B (until 2026-12-09 report/cost_report.md)"
   },
   "battery": {
     "part": "YDL 113442, 1800 mAh LiPo with JST-PH plug",
-    "price": 5.50,
-    "shipping_each": 0.40,
-    "shipping_base": 15.00
+    "price": 5.5,
+    "shipping_each": 0.4,
+    "shipping_base": 15.0
   },
   "quote": {
     "source": "combined/fab/jlcpcb/quote.md",
@@ -30,26 +62,69 @@
     "parts": 114.79,
     "smt": 5.04,
     "smt_joints": 236,
-    "per_board_fees": {"hand_soldering_J2": 3.61, "manual_assembly": 0.33, "packaging": 0.52, "usb_c_fee": 0.60},
-    "setup": 51.50,
+    "per_board_fees": {
+      "hand_soldering_J2": 3.61,
+      "manual_assembly": 0.33,
+      "packaging": 0.52,
+      "usb_c_fee": 0.6
+    },
+    "setup": 51.5,
     "stencil": 16.54,
     "fixture": 16.54,
-    "extended_fee": 3.10
+    "extended_fee": 1.55,
+    "extended_fee_note": "Feeder-loading fee, $1.55 per SMT part number per order and board design: JLCPCB's Standard PCBA loads every part number, Basic or Extended, on a feeder. The quote's $49.60 is 32 x $1.55 (33 part numbers less J2, which is hand-soldered). Read until 2026-12-09 as $3.10 per Extended part per board side (16), which gave the same total by coincidence; the d18650 quote's $66.65 = 43 x $1.55 settled it. Each board.json extended_part_sides is now its feeder count on the current BOM: 31 combined (C17738 left the BOM after the quote), 28 nav, 26 stern."
   },
   "added_after_quote": {
     "note": "Parts added to the design after the quote, at JLCPCB catalogue prices. D32 and D33 are the 7th and 8th red LEDs (design review S2). The same change made R2 and R4 10 ohm (C17415): R2 drops $0.001 and R4 gains $0.001, both Basic, so the quote's parts price stands for them.",
     "parts": {
-      "R25": {"jlcpcb": "C17713", "price": 0.004, "joints": 2},
-      "R26": {"jlcpcb": "C17713", "price": 0.004, "joints": 2},
-      "C23": {"jlcpcb": "C49678", "price": 0.014, "joints": 2},
-      "D32": {"jlcpcb": "C2827311", "price": 0.020, "joints": 2},
-      "D33": {"jlcpcb": "C2827311", "price": 0.020, "joints": 2}
+      "R25": {
+        "jlcpcb": "C17713",
+        "price": 0.004,
+        "joints": 2
+      },
+      "R26": {
+        "jlcpcb": "C17713",
+        "price": 0.004,
+        "joints": 2
+      },
+      "C23": {
+        "jlcpcb": "C49678",
+        "price": 0.014,
+        "joints": 2
+      },
+      "D32": {
+        "jlcpcb": "C2827311",
+        "price": 0.02,
+        "joints": 2
+      },
+      "D33": {
+        "jlcpcb": "C2827311",
+        "price": 0.02,
+        "joints": 2
+      }
     }
   },
   "drivers": {
     "note": "LED strings as common/sim/drivers.py simulates them: LEDs in series and the sense resistors in parallel (ohm).",
-    "g": {"leds": 3, "sense_ohm": [4.7, 10]},
-    "r": {"leds": 8, "sense_ohm": [10, 10]},
-    "w": {"leds": 6, "sense_ohm": [5.1]}
+    "g": {
+      "leds": 3,
+      "sense_ohm": [
+        4.7,
+        10
+      ]
+    },
+    "r": {
+      "leds": 8,
+      "sense_ohm": [
+        10,
+        10
+      ]
+    },
+    "w": {
+      "leds": 6,
+      "sense_ohm": [
+        5.1
+      ]
+    }
   }
 }
