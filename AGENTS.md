@@ -82,7 +82,7 @@ Previous totals (d18650 combined, 10 boards): $278.52 on 2026-12-09 11:25, $278.
     kicad-cli sch erc --severity-error -o erc.rpt boatlight.kicad_sch
     kicad-cli pcb drc --schematic-parity --severity-all -o drc.rpt boatlight.kicad_pcb
 
-The d18650 board's baseline: ERC 0; DRC 0 errors, 0 unconnected, 0 parity, and 41 warnings (22 lib_footprint_issues, 10 lib_footprint_mismatch, 6 silk_overlap, 3 silk_over_copper). Anything else is new.
+The d18650 board's baseline: ERC 0; DRC 0 errors, 0 unconnected, 0 parity, and 10 warnings, all lib_footprint_mismatch: FID1–FID6 (the library pad has a 2 mm mask opening and 0.6 mm clearance, the board's does not; updating changes the mask) and TP1–TP4 (cosmetic only, but Update Footprints from Library drops their teardrops). Run DRC on a copy that includes fp-lib-table and the .pretty folders, or kicad-cli adds 22 lib_footprint_issues. Anything else is new.
 
 **The GUI.** The PCB Editor runs standalone (`pcbnew.exe`), so F8 (Update PCB from Schematic) refuses to run.
 

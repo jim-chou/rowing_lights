@@ -8616,7 +8616,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C5"
-			(at 0 1.68 270)
+			(at 0 -1.82 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "620d4b3e-f54c-459e-9f2c-0b1ca1605d9e")
@@ -14950,7 +14950,7 @@
 		(descr "Inductor, Changjiang, FNR5040S, 5.0x5.0x4.0mm, (https://datasheet.lcsc.com/lcsc/1806131217_cjiang-Changjiang-Microelectronics-Tech-FNR5040S3R3NT_C167960.pdf)")
 		(tags "wirewound power shielded")
 		(property "Reference" "L2"
-			(at 0 2.95 270)
+			(at -3.25 3.7 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "b58517d7-d127-45cc-a87a-029c07aee6b5")
@@ -16456,7 +16456,7 @@
 		(descr "Diode SMA (DO-214AC)")
 		(tags "Diode SMA (DO-214AC)")
 		(property "Reference" "D29"
-			(at 0 2 270)
+			(at 0 -2.75 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "3d362dea-dec6-4f98-b458-1a896d60cbd6")
@@ -17297,7 +17297,7 @@
 		(descr "Diode SMA (DO-214AC)")
 		(tags "Diode SMA (DO-214AC)")
 		(property "Reference" "D28"
-			(at 0 2 0)
+			(at 0.75 2.75 0)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "8ba9da59-b9ca-4fe1-abbf-08a2103cb42d")
@@ -18264,7 +18264,7 @@
 		(descr "Inductor, Changjiang, FNR5040S, 5.0x5.0x4.0mm, (https://datasheet.lcsc.com/lcsc/1806131217_cjiang-Changjiang-Microelectronics-Tech-FNR5040S3R3NT_C167960.pdf)")
 		(tags "wirewound power shielded")
 		(property "Reference" "L1"
-			(at 0 2.95 0)
+			(at -0.25 3.7 0)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "9d42ddcc-330b-4662-8df0-66418b226ddc")
@@ -23234,7 +23234,7 @@
 		(at 43.5 44.25 90)
 		(descr "ESOP-8 / SOP-8 with exposed pad, 3.9x4.9 mm body, 1.27 mm pitch, EP 2.4x3.2 mm (TP4056-42-ESOP8). Land pattern carried over from the boat_light board.")
 		(property "Reference" "U1"
-			(at 0 1 270)
+			(at -4.5 -1.25 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "fbcf4b81-145c-48a8-ab46-8f42e5fe926e")
@@ -24495,7 +24495,7 @@
 		(descr "D_SOD-123F")
 		(tags "D_SOD-123F")
 		(property "Reference" "D35"
-			(at 0 2 0)
+			(at -2.25 2 0)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "41ab34d6-d815-49b2-b8d7-476a0a53d248")
