@@ -11275,6 +11275,38 @@
 		)
 		(uuid "ffdf2e7d-b9ae-441a-aafa-eb69dfce88a8")
 	)
+	(wire
+		(pts
+			(xy 383.54 123.19)
+			(xy 383.54 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "40cb3c78-c984-4db8-883a-d728723d38bc")
+	)
+	(wire
+		(pts
+			(xy 383.54 115.57)
+			(xy 383.54 113.03)
+		)
+		(uuid "621fde98-f286-4463-ba53-d23e4dc33e9e")
+	)
+	(wire
+		(pts
+			(xy 383.54 138.43)
+			(xy 383.54 140.97)
+		)
+		(uuid "8ba153f4-8dde-49b6-9017-d92c9a7df6e3")
+	)
+	(wire
+		(pts
+			(xy 375.92 133.35)
+			(xy 373.38 133.35)
+		)
+		(uuid "c6e04386-ec60-46c4-b131-7661657cebdd")
+	)
 	(text "RED SIDELIGHT (PORT)"
 		(at 15.24 154.94 0)
 		(effects
@@ -11448,6 +11480,17 @@
 			(justify left bottom)
 		)
 		(uuid "f68a8b8f-2c58-44a1-be4e-f92a8a3e4f7f")
+	)
+	(text "Red driver: TPS61165, 2 strings of 6 (150 mA LEDs), 10 ohm ballast each\nR14 2.2 || R15 10 = 1.80 ohm sense = 111 mA (55 mA per string; one string open: 111 mA, LED rated 150 mA).\nCTRL (RED_CTRL) from VLED via R27, pulled low by Q7 in stern: no CTRL current while the light is off"
+		(at 134.62 165.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "379f4db9-571e-49ac-b2d2-74933ada3c5a")
 	)
 	(label "VOUT_RED"
 		(at 25.4 173.99 0)
@@ -13729,13 +13772,37 @@
 		)
 		(uuid "fc50ceb2-53a8-4a27-8ab3-5097084b39ed")
 	)
-	
-  
-  (text "Red driver: TPS61165, 2 strings of 6 (150 mA LEDs), 10 ohm ballast each\nR14 2.2 || R15 10 = 1.80 ohm sense = 111 mA (55 mA per string; one string open: 111 mA, LED rated 150 mA).\nCTRL (RED_CTRL) from VLED via R27, pulled low by Q7 in stern: no CTRL current while the light is off"
-    (at 134.62 165.1 0)
-    (effects (font (size 1.27 1.27) (italic yes)) (justify left bottom))
-    (uuid "379f4db9-571e-49ac-b2d2-74933ada3c5a")
-  )(symbol
+	(label "FB_GW"
+		(at 383.54 113.03 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8c3cd3d4-e291-49ad-82f6-b8102035937b")
+	)
+	(label "GND"
+		(at 383.54 140.97 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b444c13d-3195-47c4-af1e-4eafa05898d8")
+	)
+	(label "STERN_EN"
+		(at 373.38 133.35 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bd704e76-dccc-4cdd-aa5e-91ce3809e7ad")
+	)
+	(symbol
 		(lib_id "Device:LED")
 		(at 88.9 213.36 90)
 		(unit 1)
@@ -28824,6 +28891,182 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "Device:R")
+		(at 383.54 119.38 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a720df52-900f-4091-b68b-0b174b6fc0a1")
+		(property "Reference" "R9"
+			(at 385.572 119.38 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3.9"
+			(at 383.54 119.38 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 383.54 119.38 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 383.54 119.38 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 383.54 119.38 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "R9")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "LCSC" "C137529"
+			(at 383.54 119.38 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-073R9L"
+			(at 383.54 119.38 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 383.54 119.38 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
+	(symbol
+		(lib_id "Transistor_FET:AO3400A")
+		(at 381 133.35 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9629f5dd-ff68-470f-b811-028b1dfb0372")
+		(property "Reference" "Q1"
+			(at 386.08 131.445 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "AO3400A"
+			(at 386.08 133.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 381 133.35 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf"
+			(at 381 133.35 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23"
+			(at 381 133.35 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "Q1")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "LCSC" "C20917"
+			(at 381 133.35 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AO3400A"
+			(at 381 133.35 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Alpha & Omega Semicon"
+			(at 381 133.35 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(embedded_fonts no)
 	(sheet_instances
 		(path "/"
