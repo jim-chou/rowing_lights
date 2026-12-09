@@ -28,6 +28,6 @@ JLCPCB's note on the feeder fee: for Standard PCBA, every component, Basic or Ex
 
 ## Before ordering
 
-- **BT1 rotation:** JLCPCB's placement preview draws the holder turned 90° from its outline on the board. Fix BT1's rotation in `cpl.csv` and check the other parts' rotations and polarity in the preview.
+- **BT1 rotation (fixed 2026-12-09):** at the board's 90° JLCPCB's model lay across the outline. `cpl.csv` now gives BT1 0°, and a second upload showed it along the outline with its + end, tab and pin-1 mark at the top, at the board's + silkscreen. JLCPCB's model for C2988620 is 90° off KiCad's footprint, so re-exporting the CPL from KiCad brings back 90°: set BT1 to 0° again. Check the other parts' rotations and polarity in the preview.
 - Add an assembly note on diode and LED polarity, as for the preliminary board.
 - Customs description: JLCPCB asks for one before the cart.

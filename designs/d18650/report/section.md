@@ -193,7 +193,7 @@ All three lines cross at about 17 boats: Option B $75.33, Option A $75.57 and Ro
 | Bare boards, tariffs, JLCPCB shipping, brokerage, sales tax, RowKraft | As for the preliminary design |
 | Battery | Reference cell Panasonic/Sanyo NCR18650GA, unprotected flat top, $7.00 each from US retailers (web listings of $6.99–7.50, checked 2026-12-09; the cell is not chosen). Shipping $15 per order plus $0.40 a cell, the preliminary design's assumption, not a quote. No tariff: bought in the US |
 
-- **Quote files:** the BOM and placement files were uploaded as they stood on Dec 9. JLCPCB's placement preview draws the cell holder BT1 turned 90° from its outline; correct its rotation in cpl.csv and check the other parts before ordering.
+- **Quote files:** the BOM and placement files were uploaded as they stood on Dec 9. JLCPCB's model of the cell holder BT1 is turned 90° from KiCad's footprint, so cpl.csv gives BT1 0° instead of the board's 90° (checked in JLCPCB's placement preview); check the other parts before ordering.
 - **Firm totals:** for other quantities, get a JLCPCB quote with delivered-duty-paid shipping, and a cell quote with shipping.
 
 ## Sources and basis
