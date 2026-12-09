@@ -5991,6 +5991,7 @@
 		)
 	)
 	(footprint "LED_SMD:LED_PLCC_2835"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "480329b6-1b4e-4881-bf90-1f5c80aa2bfc")
 		(at 13 79.3)
@@ -11775,6 +11776,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "bow_light_fp:LED_OSRAM_OSLON_Signal_CRBP_3x3mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "805e3862-90ba-451d-8d96-3e8b69fee8e5")
 		(at 8 49.325)
@@ -12381,6 +12383,7 @@
 		)
 	)
 	(footprint "LED_SMD:LED_PLCC_2835"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "8311842b-7787-43b1-8342-34225cf10d82")
 		(at 13 39.3)
@@ -13640,6 +13643,7 @@
 		)
 	)
 	(footprint "bow_light_fp:LED_OSRAM_OSLON_Signal_CRBP_3x3mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "9223adce-a8b7-4827-b588-c091a5cd72e6")
 		(at 8 29.325)
@@ -13868,6 +13872,7 @@
 		)
 	)
 	(footprint "bow_light_fp:LED_OSRAM_OSLON_Signal_CRBP_3x3mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "928f35ad-1e9e-470b-8d08-61a4a326b95a")
 		(at 8 69.325)
@@ -16070,6 +16075,7 @@
 		)
 	)
 	(footprint "bow_light_fp:LED_PLCC-2_3528_TOGIALED"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "ab711702-9823-40f0-9209-aebad720d3b6")
 		(at 28.7 22.7)
@@ -17092,6 +17098,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "bow_light_fp:BatteryHolder_MYOUNG_BH-18650-B1BA002_1x18650"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "b486ea31-8bdb-449c-9147-2ff9aaa1ddbb")
 		(at 41.22 64 90)
@@ -21055,6 +21062,7 @@
 		)
 	)
 	(footprint "LED_SMD:LED_PLCC_2835"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "e271175a-789e-4e5d-b4de-a8351ea2553c")
 		(at 13 19.3)
@@ -23200,6 +23208,7 @@
 		)
 	)
 	(footprint "LED_SMD:LED_PLCC_2835"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "fae66d4d-fe64-43e5-a59c-7c9a8fcd3f73")
 		(at 13 59.3)
@@ -24151,6 +24160,7 @@
 		)
 	)
 	(footprint "bow_light_fp:LED_PLCC_2835_REV"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "1e104103-fc0b-4650-8bfc-70fc4e7542f2")
 		(at 8 61.325)
@@ -24374,6 +24384,7 @@
 		)
 	)
 	(footprint "bow_light_fp:LED_PLCC_2835_REV"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "2c0c1b29-4d4a-4ba9-976e-bff971b85b41")
 		(at 8 41.325 180)
@@ -24597,6 +24608,7 @@
 		)
 	)
 	(footprint "bow_light_fp:LED_PLCC_2835_REV"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "30a88e2a-532a-43d4-bc68-8a167e2ebdd2")
 		(at 13 49.325 180)
@@ -24820,6 +24832,7 @@
 		)
 	)
 	(footprint "bow_light_fp:LED_PLCC_2835_REV"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "4cfa18ce-9505-45c8-bfb3-9e0752443f28")
 		(at 8 49.325 180)
@@ -25349,6 +25362,7 @@
 		)
 	)
 	(footprint "bow_light_fp:LED_PLCC-2_3528_TOGIALED"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "5851a1c4-7636-4504-a3d4-618fcfb156fd")
 		(at 20.075 6.65)
@@ -25551,6 +25565,7 @@
 		)
 	)
 	(footprint "bow_light_fp:LED_PLCC_2835_REV"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "62ffdf70-bb32-40a9-b7d8-cfa4268c86cb")
 		(at 8 29.325)
@@ -25774,6 +25789,7 @@
 		)
 	)
 	(footprint "LED_SMD:LED_PLCC_2835"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "6e58d282-c504-4d2e-b982-a241b88ae353")
 		(at 13 59.3)
@@ -26063,6 +26079,7 @@
 		)
 	)
 	(footprint "bow_light_fp:LED_PLCC_2835_REV"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "70cb33a5-449c-4571-8cd0-33009aaa6bc6")
 		(at 8 65.325 180)
@@ -26286,6 +26303,7 @@
 		)
 	)
 	(footprint "bow_light_fp:LED_PLCC_2835_REV"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "87e3e050-92cd-4570-bd6e-ad606b8a2a8e")
 		(at 8 53.325)
@@ -26509,6 +26527,7 @@
 		)
 	)
 	(footprint "bow_light_fp:LED_PLCC-2_3528_TOGIALED"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "90a636fd-de18-4ab2-8711-6de1fa1cb044")
 		(at 20.075 3.4)
@@ -26711,6 +26730,7 @@
 		)
 	)
 	(footprint "LED_SMD:LED_PLCC_2835"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "99ce0bf7-b6ad-45da-b0d8-645b885ef948")
 		(at 13 79.3)
@@ -27000,6 +27020,7 @@
 		)
 	)
 	(footprint "bow_light_fp:LED_PLCC_2835_REV"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "abf56b7b-988c-4a44-a831-331648e1aec6")
 		(at 8 45.325)
@@ -27223,6 +27244,7 @@
 		)
 	)
 	(footprint "bow_light_fp:LED_PLCC_2835_REV"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "adc2f4c5-08e6-4fb9-b26a-f96b85192c2d")
 		(at 8 69.325)
@@ -27446,6 +27468,7 @@
 		)
 	)
 	(footprint "bow_light_fp:LED_PLCC_2835_REV"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "c3da6022-54e1-4c13-8e59-f09d5f014371")
 		(at 8 37.325)
@@ -27669,6 +27692,7 @@
 		)
 	)
 	(footprint "LED_SMD:LED_PLCC_2835"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "c9e958d8-7405-4f4f-bf64-cd9b115992c0")
 		(at 13 19.3)
@@ -27958,6 +27982,7 @@
 		)
 	)
 	(footprint "bow_light_fp:LED_PLCC_2835_REV"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "d078ef98-5c37-4d7d-a64c-ebdd0c73c812")
 		(at 8 57.325 180)
@@ -28181,6 +28206,7 @@
 		)
 	)
 	(footprint "LED_SMD:LED_PLCC_2835"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "d5da2599-8155-4879-9cbb-b513c03fdb17")
 		(at 13 39.3)
@@ -28470,6 +28496,7 @@
 		)
 	)
 	(footprint "bow_light_fp:LED_PLCC_2835_REV"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "dee6e7dc-485a-4331-ba8f-18811f4057d5")
 		(at 8 33.325 180)
