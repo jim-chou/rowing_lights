@@ -75,7 +75,7 @@ Reviews: `designs/d18650/review/routing_2026-12-09.md`, `designs/d18650/review/p
 | DO-1 | Open | 2026-12-09 | Nav runtime misses the 6 h target | About 4.5 h (4.2–4.6) on the reference cell at 2 nm; 6 h needs about 3500 mAh. Stern mode about 6 h | `design.json` `key_figures`, `open_decisions` |
 | DO-2 | Open | 2026-12-09 | Cell choice, holder fit, and whether cells ship installed | 65 mm unprotected cells fit the 68.9 mm holder; 69–70 mm protected cells are tight. Confirm the holder's cell height with a sample | `design.json` `open_decisions` |
 | DO-3 | Open | 2026-12-09 | Tube wall transmission | Decides whether 2 nm is met dead ahead; 1 nm has 4× margin either way. Measure a real tube | `common/enclosure/enclosure_test_plan.md` |
-| DO-4 | Decided | 2026-12-09 | White LED chromaticity through the tube | D20–D27 changed from 4000 K (C5220767, margin 0.0012 to the COLREG green-side line) to 3000 K C5220765 (margin 0.0074; same series, footprint and 150 mA rating; may reach about 2870 K). The 3500 K C5210949 was rejected: JTLMS1 series rated 60 mA, below the 65 mA per string. Colour through the tube still to check on the first boards | `design.json` `studies.stern_white_leds` |
+| DO-4 | Decided | 2026-12-09 | White LED chromaticity through the tube | D20–D27 changed from 4000 K (C5220767, margin 0.0012 to the COLREG green-side line) to 3000 K C5220765 (margin 0.0074; same series, footprint and 150 mA rating; may reach about 2870 K). Its lowest brightness group is 64 lm at 150 mA against 68 lm (datasheet v1.8; typical unchanged), so the worst case dead astern falls from about 18 cd to about 17 cd, still about 4 times the 4.3 cd needed. The 3500 K C5210949 was rejected: JTLMS1 series rated 60 mA, below the 65 mA per string. Colour through the tube still to check on the first boards | `design.json` `studies.stern_white_leds` |
 | DO-5 | Open | 2026-12-09 | Bench checks on the first boards | Mode-change transient, cell insertion without USB, driver regulation at low cell voltage (DL-15), sense-resistor trim after measuring light output | `design.json` `open_decisions` |
 
 ## Before ordering
@@ -109,7 +109,7 @@ Most of these are notes in `designs/d18650/design.json` (key in brackets).
 | --- | --- | --- |
 | Cell position and holder fit in a 55 mm bore | `studies.cell_position` | BT1 at (41.22, 64): holder clears the wall by 1.48 mm, cell by about 1.0–1.5 mm |
 | Sidelight LEDs for 1 nm, then 2 nm | `studies.sidelight_leds`, `studies.sidelight_2nm` | Sized for 2 nm with 10 % margin in the worst wall considered (DA-5) |
-| Stern white LEDs: part, placement, runtime, intensity, chromaticity | `studies.stern_white_leds` | DURIS E 2835 (4000 K, then 3000 K from 2026-12-09, DO-4), about 18 cd dead astern worst case; colour margin per bin (DO-4) |
+| Stern white LEDs: part, placement, runtime, intensity, chromaticity | `studies.stern_white_leds` | DURIS E 2835 (4000 K, then 3000 K from 2026-12-09, DO-4), about 17 cd dead astern worst case at 3000 K (18 cd at 4000 K); colour margin per bin (DO-4) |
 | Multichannel driver against one TPS61165 per colour | `studies.multichannel_drivers` | Rejected: a shared boost wastes the voltage difference in the current sinks, about 25 % nav runtime (DA-6) |
 | Green and white sharing one driver | `studies.shared_white_driver` | Adopted: green and white on U4, switched by Q4/Q5 (DA-6) |
 | Charger for a 3000–3500 mAh cell | `studies.charger_18650`, `power.charger` | IP2312U buck at 1.5 A instead of the TP4056 at 580 mA (DA-2) |

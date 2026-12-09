@@ -48,7 +48,7 @@ def enclosure_md(spec, rel, figs):
     stern = " ".join(f"![{v[4]}]({rel}/enclosure_stern_{v[0]}.png)" for v in VIEWS)
     caps = "; ".join(v[4] for v in VIEWS)
     i = figs["intensity_cd"]
-    return f"""The combined board in its white translucent tube at night, rendered by common/render from this design's own data: the LED positions from {s['led_source']}, the battery from board.json, and the luminous flux per colour from board.json (red {fl['red']:.0f} lm, green {fl['green']:.0f} lm, white {fl['white']:.0f} lm per face). The tube is {2 * t['radius']:.0f} mm across inside and {t['length']:.0f} mm long ({t['source']}), with opaque end caps. Its wall is taken as passing 50% and reflecting 45%, fully diffusing: the "T50 R45" wall of the optics model, not a measurement.
+    return f"""The combined board in its white translucent tube at night, rendered by common/render from this design's own data: the LED positions from {s['led_source']}, the battery from board.json, and the luminous flux per colour from board.json (red {fl['red']:.0f} lm, green {fl['green']:.0f} lm, white {fl['white']:.0f} lm per face, shown at {s.get('white_cct_K', 4000)} K). The tube is {2 * t['radius']:.0f} mm across inside and {t['length']:.0f} mm long ({t['source']}), with opaque end caps. Its wall is taken as passing 50% and reflecting 45%, fully diffusing: the "T50 R45" wall of the optics model, not a measurement.
 
 The exposure is the same in every close-up of every design, so brightness compares between designs and between modes. It shows relative brightness only, not what the eye sees.
 

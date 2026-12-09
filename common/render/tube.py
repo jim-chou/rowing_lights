@@ -85,7 +85,7 @@ def maps(spec):
         if led["side"] < 0:                       # the battery is on the starboard (green) face
             e[battery_block(spec, np.broadcast_to(L, P.shape), P)] = 0
         k = 3 * COLOUR_ORDER.index(led["colour"])
-        col = np.array(COLOURS[led["colour"]])
+        col = np.array(spec.get("colours", COLOURS)[led["colour"]])
         E1[:, k:k + 3] += e[:, None] * col / (col @ Y_LUM)
     # one inter-reflection: the wall reflects diffusely, seen past the board and battery
     rho = spec["wall"]["reflect"]

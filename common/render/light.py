@@ -30,8 +30,11 @@ WALL = {"transmit": 0.50, "reflect": 0.45, "thickness_mm": 1.5,
 COLOURS = {   # display colour only (linear RGB, relative); brightness comes from the flux
     "red": [1.0, 0.08, 0.03],     # about 625 nm
     "green": [0.05, 1.0, 0.62],   # about 505 nm
-    "white": [1.0, 0.88, 0.74],   # about 4000 K
+    "white": [1.0, 0.88, 0.74],   # about 4000 K; see WHITE_TINTS
 }
+# White tint by colour temperature, chosen by the optics block's "white_cct_K" (default 4000).
+# 3000 K is the 4000 K tint times the ratio of the two black-body colours in linear sRGB.
+WHITE_TINTS = {4000: [1.0, 0.88, 0.74], 3000: [1.0, 0.65, 0.30]}
 
 
 def pcb_positions(pcb, refs):
@@ -82,7 +85,11 @@ def load(design, board="combined"):
         "leds": [],
         "flux_lm": flux,
         "flux_notes": {k: f.get(f"{k}_note", "") for k in ("red", "green", "white")},
+        "white_cct_K": o.get("white_cct_K", 4000),
     }
+    if spec["white_cct_K"] not in WHITE_TINTS:
+        raise SystemExit(f"optics.white_cct_K {spec['white_cct_K']}: no tint in common/render/light.py WHITE_TINTS")
+    spec["colours"] = dict(COLOURS, white=WHITE_TINTS[spec["white_cct_K"]])
     # LEDs as (X, Z, face side, colour, flux per LED); flux is split evenly over each colour's LEDs
     for colour, side in (("red", +1), ("green", -1)):
         n = len(leds[colour])

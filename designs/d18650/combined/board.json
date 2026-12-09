@@ -150,6 +150,8 @@
         ]
       ]
     },
+    "white_cct_K": 3000,
+    "white_cct_note": "D20-D27 are 3000 K (C5220765, bin XX57) since 2026-12-09 (DO-4); sets the white tint in common/render",
     "flux_lm": {
       "red": 71.0,
       "red_note": "71 lm: 12 x S2-2835SRTA-150mA, dimmest grade 16 lm at 150 mA, linear in current at 55.5 mA per string (design.json drivers.check)",
