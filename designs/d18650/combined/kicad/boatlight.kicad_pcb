@@ -5940,124 +5940,6 @@
 			)
 		)
 	)
-	(footprint "bow_light_fp:LED_PLCC-2_3528_TOGIALED"
-		(layer "F.Cu")
-		(uuid "5851a1c4-7636-4504-a3d4-618fcfb156fd")
-		(at 62.664643 54.43)
-		(descr "3.5x2.8 mm PLCC-2 indicator LED, TOGIALED TJ-S3528UG6W9TLC2x-A5 recommended land pattern (pads 1.5x2.6 mm, 3.0 mm pitch). Pad 1 = cathode (symbol K). Datasheets disagree on which end is the cathode for red vs green; check orientation at assembly.")
-		(property "Reference" "D32"
-			(at 0 -1.65 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(uuid "131b9f62-8a1a-4027-8be3-d7b49142f8e8")
-			(effects
-				(font
-					(size 1 1)
-					(line_spacing 0)
-				)
-			)
-		)
-		(property "Value" "Green FULL"
-			(at 0 1.65 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "d28d0079-bfa3-4a6b-a040-f308eca24aa2")
-			(effects
-				(font
-					(size 1 1)
-					(line_spacing 0)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "784bf8bc-1e14-433c-b6e1-57c1b66b14db")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3c61a08b-3d9a-4210-b93b-01dade084fdb")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/16dc4c11-cf43-40fd-9f03-ec48ce52cbc6")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_rect
-			(start -2.4 -1.45)
-			(end 2.4 1.45)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "db2164d4-5706-4701-807c-bc800468f127")
-		)
-		(fp_circle
-			(center -2.8 0)
-			(end -2.65 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill yes)
-			(layer "F.SilkS")
-			(uuid "12421a9a-57bc-41e2-b1e4-33a5100a37a4")
-		)
-		(fp_rect
-			(start -2.5 -1.55)
-			(end 2.5 1.55)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "d168fa90-a506-4737-8264-06a9f7253ba9")
-		)
-		(fp_poly
-			(pts
-				(xy -1.75 -0.7) (xy -1.05 -1.4) (xy 1.75 -1.4) (xy 1.75 1.4) (xy -1.75 1.4)
-			)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "f7050236-0e6f-40e7-b5f6-3ad203c481a7")
-		)
-		(pad "1" smd roundrect
-			(at -1.5 0)
-			(size 1.5 2.6)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.1)
-			(net "/GRN_FULL_K")
-			(uuid "36acc0ef-2f20-498f-aaec-9a0c77973207")
-		)
-		(pad "2" smd roundrect
-			(at 1.5 0)
-			(size 1.5 2.6)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.1)
-			(net "Net-(D32-A)")
-			(uuid "026c6c8f-1ef4-4a7a-8dcf-2fc312b718ea")
-		)
-		(embedded_fonts no)
-	)
 	(footprint "Inductor_SMD:L_Changjiang_FNR5040S"
 		(layer "F.Cu")
 		(uuid "5c918806-315e-45ae-9290-dc9df3cad025")
@@ -11227,124 +11109,6 @@
 			)
 		)
 	)
-	(footprint "bow_light_fp:LED_PLCC-2_3528_TOGIALED"
-		(layer "F.Cu")
-		(uuid "90a636fd-de18-4ab2-8711-6de1fa1cb044")
-		(at 62.664643 47.51)
-		(descr "3.5x2.8 mm PLCC-2 indicator LED, TOGIALED TJ-S3528UG6W9TLC2x-A5 recommended land pattern (pads 1.5x2.6 mm, 3.0 mm pitch). Pad 1 = cathode (symbol K). Datasheets disagree on which end is the cathode for red vs green; check orientation at assembly.")
-		(property "Reference" "D31"
-			(at 0 -1.65 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(uuid "6ade82f7-71aa-405d-acf9-9f58a6aec88f")
-			(effects
-				(font
-					(size 1 1)
-					(line_spacing 0)
-				)
-			)
-		)
-		(property "Value" "Red CHRG"
-			(at 0 1.65 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "63c1ff75-3452-49c3-b63a-0e5757566455")
-			(effects
-				(font
-					(size 1 1)
-					(line_spacing 0)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "1e6b37cf-fbc0-4452-83a6-3da22f9c21ca")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6333866f-6cb4-45e7-a819-167d29f2eb7d")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/36a9d5a7-9b80-4842-a3a8-1b02fdbf480d")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_rect
-			(start -2.4 -1.45)
-			(end 2.4 1.45)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "61cbfdd7-172c-4350-8436-510c3260ad8c")
-		)
-		(fp_circle
-			(center -2.8 0)
-			(end -2.65 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill yes)
-			(layer "F.SilkS")
-			(uuid "1dd82823-e89b-4e54-b122-15bb29fbb70d")
-		)
-		(fp_rect
-			(start -2.5 -1.55)
-			(end 2.5 1.55)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "28a7fe76-07f3-4404-9f3c-b9684a23dae6")
-		)
-		(fp_poly
-			(pts
-				(xy -1.75 -0.7) (xy -1.05 -1.4) (xy 1.75 -1.4) (xy 1.75 1.4) (xy -1.75 1.4)
-			)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "e7e15ae9-755e-4494-b67e-7250386cae26")
-		)
-		(pad "1" smd roundrect
-			(at -1.5 0)
-			(size 1.5 2.6)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.1)
-			(net "/GND")
-			(uuid "5e446e74-6036-4d3f-afe4-9fd4e52f313f")
-		)
-		(pad "2" smd roundrect
-			(at 1.5 0)
-			(size 1.5 2.6)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.1)
-			(net "Net-(D31-A)")
-			(uuid "7ef1a0b6-e2a5-4673-8f3d-d88a1f9e7a77")
-		)
-		(embedded_fonts no)
-	)
 	(footprint "bow_light_fp:LED_OSRAM_OSLON_Signal_CRBP_3x3mm"
 		(layer "F.Cu")
 		(uuid "9223adce-a8b7-4827-b588-c091a5cd72e6")
@@ -13306,10 +13070,10 @@
 	(footprint "bow_light_fp:LED_PLCC-2_3528_TOGIALED"
 		(layer "F.Cu")
 		(uuid "ab711702-9823-40f0-9209-aebad720d3b6")
-		(at 62.664643 61.35)
+		(at 28.7 22.7)
 		(descr "3.5x2.8 mm PLCC-2 indicator LED, TOGIALED TJ-S3528UG6W9TLC2x-A5 recommended land pattern (pads 1.5x2.6 mm, 3.0 mm pitch). Pad 1 = cathode (symbol K). Datasheets disagree on which end is the cathode for red vs green; check orientation at assembly.")
 		(property "Reference" "D33"
-			(at 0 -1.65 0)
+			(at 4.7 0 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "eb1413ef-c9a1-4234-bcb4-f4e5a638dfd6")
@@ -13420,6 +13184,17 @@
 			(uuid "e24b7fee-83af-4379-8fe9-30ce46f76af9")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/3dmodels/LED_PLCC-2_3528_red.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
@@ -20978,6 +20753,139 @@
 			)
 		)
 	)
+	(footprint "bow_light_fp:LED_PLCC-2_3528_TOGIALED"
+		(layer "B.Cu")
+		(uuid "5851a1c4-7636-4504-a3d4-618fcfb156fd")
+		(at 21.5 3.4)
+		(descr "3.5x2.8 mm PLCC-2 indicator LED, TOGIALED TJ-S3528UG6W9TLC2x-A5 recommended land pattern (pads 1.5x2.6 mm, 3.0 mm pitch). Pad 1 = cathode (symbol K). Datasheets disagree on which end is the cathode for red vs green; check orientation at assembly.")
+		(property "Reference" "D32"
+			(at 0 2.9 0)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(uuid "131b9f62-8a1a-4027-8be3-d7b49142f8e8")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "Green FULL"
+			(at 0 -1.65 180)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "d28d0079-bfa3-4a6b-a040-f308eca24aa2")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "784bf8bc-1e14-433c-b6e1-57c1b66b14db")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3c61a08b-3d9a-4210-b93b-01dade084fdb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/16dc4c11-cf43-40fd-9f03-ec48ce52cbc6")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -2.4 1.45)
+			(end 2.4 -1.45)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "db2164d4-5706-4701-807c-bc800468f127")
+		)
+		(fp_circle
+			(center -2.8 0)
+			(end -2.65 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill yes)
+			(layer "B.SilkS")
+			(uuid "12421a9a-57bc-41e2-b1e4-33a5100a37a4")
+		)
+		(fp_rect
+			(start -2.5 1.55)
+			(end 2.5 -1.55)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "d168fa90-a506-4737-8264-06a9f7253ba9")
+		)
+		(fp_poly
+			(pts
+				(xy -1.75 0.7) (xy -1.05 1.4) (xy 1.75 1.4) (xy 1.75 -1.4) (xy -1.75 -1.4)
+			)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "f7050236-0e6f-40e7-b5f6-3ad203c481a7")
+		)
+		(pad "1" smd roundrect
+			(at -1.5 0)
+			(size 1.5 2.6)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.1)
+			(net "/GRN_FULL_K")
+			(uuid "36acc0ef-2f20-498f-aaec-9a0c77973207")
+		)
+		(pad "2" smd roundrect
+			(at 1.5 0)
+			(size 1.5 2.6)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.1)
+			(net "Net-(D32-A)")
+			(uuid "026c6c8f-1ef4-4a7a-8dcf-2fc312b718ea")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/3dmodels/LED_PLCC-2_3528_green.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "bow_light_fp:LED_PLCC_2835_REV"
 		(layer "B.Cu")
 		(uuid "62ffdf70-bb32-40a9-b7d8-cfa4268c86cb")
@@ -21195,7 +21103,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D26"
-			(at 0 2.4 180)
+			(at 0 2.4 0)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "eee3a597-8e94-4ab9-955d-ef47faa0126a")
@@ -21884,6 +21792,139 @@
 			)
 		)
 	)
+	(footprint "bow_light_fp:LED_PLCC-2_3528_TOGIALED"
+		(layer "B.Cu")
+		(uuid "90a636fd-de18-4ab2-8711-6de1fa1cb044")
+		(at 16 3.4)
+		(descr "3.5x2.8 mm PLCC-2 indicator LED, TOGIALED TJ-S3528UG6W9TLC2x-A5 recommended land pattern (pads 1.5x2.6 mm, 3.0 mm pitch). Pad 1 = cathode (symbol K). Datasheets disagree on which end is the cathode for red vs green; check orientation at assembly.")
+		(property "Reference" "D31"
+			(at 0 2.9 0)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(uuid "6ade82f7-71aa-405d-acf9-9f58a6aec88f")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "Red CHRG"
+			(at 0 -1.65 180)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "63c1ff75-3452-49c3-b63a-0e5757566455")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1e6b37cf-fbc0-4452-83a6-3da22f9c21ca")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6333866f-6cb4-45e7-a819-167d29f2eb7d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/36a9d5a7-9b80-4842-a3a8-1b02fdbf480d")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -2.4 1.45)
+			(end 2.4 -1.45)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "61cbfdd7-172c-4350-8436-510c3260ad8c")
+		)
+		(fp_circle
+			(center -2.8 0)
+			(end -2.65 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill yes)
+			(layer "B.SilkS")
+			(uuid "1dd82823-e89b-4e54-b122-15bb29fbb70d")
+		)
+		(fp_rect
+			(start -2.5 1.55)
+			(end 2.5 -1.55)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "28a7fe76-07f3-4404-9f3c-b9684a23dae6")
+		)
+		(fp_poly
+			(pts
+				(xy -1.75 0.7) (xy -1.05 1.4) (xy 1.75 1.4) (xy 1.75 -1.4) (xy -1.75 -1.4)
+			)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "e7e15ae9-755e-4494-b67e-7250386cae26")
+		)
+		(pad "1" smd roundrect
+			(at -1.5 0)
+			(size 1.5 2.6)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.1)
+			(net "/GND")
+			(uuid "5e446e74-6036-4d3f-afe4-9fd4e52f313f")
+		)
+		(pad "2" smd roundrect
+			(at 1.5 0)
+			(size 1.5 2.6)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.1)
+			(net "Net-(D31-A)")
+			(uuid "7ef1a0b6-e2a5-4673-8f3d-d88a1f9e7a77")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/3dmodels/LED_PLCC-2_3528_red.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "LED_SMD:LED_PLCC_2835"
 		(layer "B.Cu")
 		(uuid "99ce0bf7-b6ad-45da-b0d8-645b885ef948")
@@ -21891,7 +21932,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D27"
-			(at 0 2.4 180)
+			(at 0 2.4 0)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "659a8909-85f4-4b14-8ef4-f7cd8499def4")
@@ -22797,7 +22838,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D24"
-			(at 0 2.4 180)
+			(at 0 2.4 0)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "acef04e8-7b74-4920-a294-a659957620f0")
@@ -23283,7 +23324,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D25"
-			(at 0 2.4 180)
+			(at 0 2.4 0)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "5e7b7591-55de-4893-8231-38f967a2e0f9")
@@ -23802,6 +23843,17 @@
 		(layer "Edge.Cuts")
 		(uuid "15555e44-5126-48d3-b4f8-a3bb2077fddb")
 	)
+	(gr_text "Wrong polarity!"
+		(at 28.7 34.078 90)
+		(layer "F.SilkS")
+		(uuid "a56229ba-9a65-40cb-b694-711d74df0b92")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.225)
+			)
+		)
+	)
 	(gr_text "+"
 		(at 53.75 28.5 0)
 		(layer "F.SilkS")
@@ -23825,7 +23877,7 @@
 		)
 	)
 	(gr_text "D4-D9, D12-D17"
-		(at 17.5 49.325 90)
+		(at 3.1 49.325 90)
 		(layer "B.SilkS")
 		(uuid "72eaa8fe-c5b5-48ea-af0c-37711925a31e")
 		(effects
