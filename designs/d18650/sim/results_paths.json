@@ -15,7 +15,7 @@
   "input_A": {
    "red": 0.557,
    "green_nav": 0.245,
-   "white_stern": 0.627
+   "white_stern": 0.564
   }
  },
  "supply": {
@@ -149,19 +149,19 @@
    "copper_loss_mW": 36.0
   },
   "stern": {
-   "total_A": 0.629,
+   "total_A": 0.566,
    "paths": [
     {
      "path": "cell + (BT1) -> Q2",
      "net": "/BAT_RAW",
-     "current_A": 0.6293,
+     "current_A": 0.5664,
      "sinks": {
       "Q2.3": {
-       "I_A": 0.6292941176470589,
-       "drop_mV": 7.97
+       "I_A": 0.5663529411764707,
+       "drop_mV": 7.17
       }
      },
-     "loss_mW": 5.01,
+     "loss_mW": 4.06,
      "main_path_mm": 19.8,
      "main_widths_mm": [
       0.8
@@ -169,12 +169,12 @@
      "min_width_carrying_mm": 0.6,
      "vias": 8,
      "vias_main_path": 0,
-     "max_via_A": 0.162,
+     "max_via_A": 0.146,
      "hottest_segment": {
       "width_mm": 0.8,
-      "I_A": 0.629,
-      "J_A_per_mm2": 22.5,
-      "dT_C": 0.69,
+      "I_A": 0.566,
+      "J_A_per_mm2": 20.2,
+      "dT_C": 0.55,
       "layer": "B.Cu"
      },
      "L_series_nH": 10.9
@@ -182,14 +182,14 @@
     {
      "path": "Q2 -> Q6 (VBAT)",
      "net": "/VBAT",
-     "current_A": 0.6293,
+     "current_A": 0.5664,
      "sinks": {
       "Q6.2": {
-       "I_A": 0.6292941176470589,
-       "drop_mV": 3.48
+       "I_A": 0.5663529411764707,
+       "drop_mV": 3.13
       }
      },
-     "loss_mW": 2.19,
+     "loss_mW": 1.77,
      "main_path_mm": 6.6,
      "main_widths_mm": [
       0.8
@@ -197,12 +197,12 @@
      "min_width_carrying_mm": 0.6,
      "vias": 16,
      "vias_main_path": 0,
-     "max_via_A": 0.175,
+     "max_via_A": 0.158,
      "hottest_segment": {
       "width_mm": 0.8,
-      "I_A": 0.629,
-      "J_A_per_mm2": 22.5,
-      "dT_C": 0.69,
+      "I_A": 0.566,
+      "J_A_per_mm2": 20.2,
+      "dT_C": 0.55,
       "layer": "B.Cu"
      },
      "L_series_nH": 3.6
@@ -210,14 +210,14 @@
     {
      "path": "Q6 -> L1 / L2 (VLED)",
      "net": "/VLED",
-     "current_A": 0.6273,
+     "current_A": 0.5644,
      "sinks": {
       "L2.1": {
-       "I_A": 0.6272941176470589,
-       "drop_mV": 35.52
+       "I_A": 0.5643529411764707,
+       "drop_mV": 31.95
       }
      },
-     "loss_mW": 22.28,
+     "loss_mW": 18.03,
      "main_path_mm": 83.1,
      "main_widths_mm": [
       0.6,
@@ -226,12 +226,12 @@
      "min_width_carrying_mm": 0.5,
      "vias": 10,
      "vias_main_path": 0,
-     "max_via_A": 0.189,
+     "max_via_A": 0.17,
      "hottest_segment": {
       "width_mm": 0.6,
-      "I_A": 0.627,
-      "J_A_per_mm2": 29.9,
-      "dT_C": 1.11,
+      "I_A": 0.564,
+      "J_A_per_mm2": 26.9,
+      "dT_C": 0.87,
       "layer": "F.Cu"
      },
      "L_series_nH": 47.0
@@ -239,14 +239,14 @@
     {
      "path": "U2 -> cell - (BAT_N)",
      "net": "/BAT_N",
-     "current_A": 0.6293,
+     "current_A": 0.5664,
      "sinks": {
       "BT1.2": {
-       "I_A": 0.6292941176470589,
-       "drop_mV": 3.98
+       "I_A": 0.5663529411764707,
+       "drop_mV": 3.58
       }
      },
-     "loss_mW": 2.5,
+     "loss_mW": 2.03,
      "main_path_mm": 10.3,
      "main_widths_mm": [
       0.7,
@@ -259,19 +259,19 @@
      "max_via_A": 0.0,
      "hottest_segment": {
       "width_mm": 0.7,
-      "I_A": 0.629,
-      "J_A_per_mm2": 25.7,
-      "dT_C": 0.87,
+      "I_A": 0.566,
+      "J_A_per_mm2": 23.1,
+      "dT_C": 0.68,
       "layer": "F.Cu"
      },
      "L_series_nH": 5.6
     }
    ],
-   "copper_drop_mV": 53.3,
-   "gnd_return_mV": 2.4,
-   "parts_drop_mV": 147.9,
-   "driver_vin_at_cell_3V0": 2.799,
-   "copper_loss_mW": 32.0
+   "copper_drop_mV": 48.0,
+   "gnd_return_mV": 2.1,
+   "parts_drop_mV": 133.1,
+   "driver_vin_at_cell_3V0": 2.819,
+   "copper_loss_mW": 25.9
   }
  },
  "gnd": {
@@ -303,22 +303,22 @@
   "stern": {
    "grid": {
     "cells": 195766,
-    "iterations": 7445,
+    "iterations": 7452,
     "pitch_mm": 0.2
    },
    "pad_mV": {
-    "U4.4": 2.36,
-    "R16.2": 1.18,
-    "R17.2": 1.17,
-    "Q1.2": 0.62,
+    "U4.4": 2.12,
+    "R16.2": 1.1,
+    "R17.2": 1.08,
+    "Q1.2": 0.55,
     "U2.4": 0.0,
     "U2.5": 0.0
    },
    "sense_gnd_offset_mV": {
-    "gw": -1.175
+    "gw": -1.023
    },
    "sense_error_pct": {
-    "gw": -0.59
+    "gw": -0.51
    }
   }
  },

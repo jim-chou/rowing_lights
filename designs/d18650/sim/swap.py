@@ -5,8 +5,8 @@ Usage, from this folder:  python swap.py [cases.json]   (default: the built-in s
 U4 (TPS61165, same behavioural model as common/sim/drivers.py) runs whenever the light is on.
 VOUT_GW feeds the green string (3x OSRAM LV CRBP.01) and two white strings (4x GW JTLPS1.EM,
 each with a 10 ohm ballast). Q4 (AO3422) switches the green cathode and Q5 the white cathodes onto
-FB_GW, sensed by R16 || R17 = 2.55 ohm, and in stern also R9 3.9 ohm through Q1 (AO3400A,
-gate STERN_EN; added 2026-12-08, 129 mA white). Switch-node snubber R35/C26 (10 ohm + 220 pF, added 2026-12-09). Output capacitor C8: 2.2 uF 50 V 0805 X7R since 2026-12-08
+FB_GW, sensed by R16 || R17 = 2.55 ohm, and in stern also R9 5.1 ohm (3.9 ohm until 2026-12-09) through Q1 (AO3400A,
+gate STERN_EN; added 2026-12-08, 129 mA white). Switch-node snubber R35/C26 (10 ohm + 220 pF, added 2026-12-09). Output capacitor C8: 2.2 uF 50 V 0805 since 2026-12-08 (X7R, X5R C377773 from 2026-12-09)
 (about 1.2-1.5 uF at 12 V DC bias; was 1 uF, about 0.8 uF). U8 drives Q4 from ~Q (NAV_EN) and Q5 from Q (STERN_EN),
 both from VBAT. The case's gate resistors (rg4, rg5) sit between U8 and each gate.
 Q4/Q5 default to the AO3422 fit (vth 1.5 V, kp 2, Cgs 290 pF, Cgd 12.6 pF); cases_swap_ao3400a.json
@@ -26,7 +26,7 @@ from drivers import led
 TSW, TSTOP, TSAVE = 8e-3, 8.8e-3, 7.95e-3
 
 
-def netlist(start, vbat, vf_g=2.85, vf_w=3.0, rg4=0, rg5=0, cout="0.8u", vth=1.5, r9=3.9, kp=2, cgs="290p", cgd="12.6p"):
+def netlist(start, vbat, vf_g=2.85, vf_w=3.0, rg4=0, rg5=0, cout="0.8u", vth=1.5, r9=5.1, kp=2, cgs="290p", cgd="12.6p"):
     nav0 = start == "nav"
     vn0, vn1 = (vbat, 0) if nav0 else (0, vbat)          # NAV_EN before/after the swap
     vs0, vs1 = vn1, vn0                                   # STERN_EN is the complement
@@ -136,12 +136,12 @@ def run(label, plot=False, **kw):
     errs = [l for l in ngs.LOG if "rror" in l or "abort" in l.lower() or "too small" in l]
     ngs.cmd("destroy all"); ngs.cmd("remcirc")
     r = dict(case=kw,
-             before=dict(VOUT_V=round(vals["out0"], 2), I_LED_mA=round(vals["fb0"] / rsense(kw['start'], kw.get('r9', 3.9)) * 1e3, 1)),
+             before=dict(VOUT_V=round(vals["out0"], 2), I_LED_mA=round(vals["fb0"] / rsense(kw['start'], kw.get('r9', 5.1)) * 1e3, 1)),
              peak=dict(I_green_A=round(vals["ig_pk"], 3), I_white_A=round(vals["iw_pk"], 3),
                        FB_V=round(vals["fb_pk"], 2), VOUT_V=round(vals["out_pk"], 2)),
              FB_above_1V_until_us=round((vals["t_fb1"] - TSW) * 1e6, 1) if "t_fb1" in vals else None,
              end=dict(I_green_mA=round(vals["ig_end"] * 1e3, 1), I_white_mA=round(vals["iw_end"] * 1e3, 1),
-                      I_LED_mA=round(vals["fb_end"] / rsense('stern' if kw['start'] == 'nav' else 'nav', kw.get('r9', 3.9)) * 1e3, 1), VOUT_V=round(vals["out_end"], 2)),
+                      I_LED_mA=round(vals["fb_end"] / rsense('stern' if kw['start'] == 'nav' else 'nav', kw.get('r9', 5.1)) * 1e3, 1), VOUT_V=round(vals["out_end"], 2)),
              errors=errs[:3])
     return r
 

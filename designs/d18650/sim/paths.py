@@ -261,7 +261,7 @@ VCELL = 3.0
 EFF = 0.85
 RED = dict(i_led=0.111, vout=12.8)                    # drivers.red
 GREEN = dict(i_led=0.078, vout=8.0)                   # nav, green string
-WHITE = dict(i_led=0.129, vout=12.4)                  # stern, two white strings
+WHITE = dict(i_led=0.117, vout=12.3)                  # stern, two white strings (R9 5.1 ohm; was 0.129 A with 3.9 ohm)
 iin = lambda d: d['i_led'] * d['vout'] / EFF / VCELL
 I_RED, I_GRN, I_WHT = iin(RED), iin(GREEN), iin(WHITE)
 MODES = {'nav': dict(red=I_RED, gw=I_GRN, gw_led=GREEN['i_led'], red_led=RED['i_led']),
@@ -298,7 +298,7 @@ for mode, m in MODES.items():
     if mode == 'nav':
         inj += [(('U4', '4'), m['gw'] - m['gw_led']), (('R16', '2'), m['gw_led'] / 2), (('R17', '2'), m['gw_led'] / 2)]
     else:
-        f = np.array([1 / 5.1, 1 / 5.1, 1 / 3.94]); f /= f.sum()
+        f = np.array([1 / 5.1, 1 / 5.1, 1 / 5.14]); f /= f.sum()
         inj += [(('U4', '4'), m['gw'] - m['gw_led']), (('R16', '2'), m['gw_led'] * f[0]), (('R17', '2'), m['gw_led'] * f[1]),
                 (('Q1', '2'), m['gw_led'] * f[2])]
     gv, info = gnd_solve(inj, [('U2', '4'), ('U2', '5')])

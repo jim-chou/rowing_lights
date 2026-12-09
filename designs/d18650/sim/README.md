@@ -20,22 +20,22 @@ TPS61165 data used (SLVS790E, 7.4): switch on-resistance 0.3 typ / 0.6 max at VI
 - **Typical cases:** switch 0.3 Ω above 3.7 V, 0.4–0.5 Ω below; 1.2 A limit; typical LED Vf; cell 60 mΩ; holder, XB5352A and copper 0.135 Ω; AO3401A about 55 mΩ.
 - **Worst cases:** switch 0.7 Ω at a 3.3 V cell rising to 1.0 Ω at 3.0 V (extrapolated); 0.96 A limit; high Vf (red 2.3 V at 55 mA, green 3.05 V at 350 mA, white 3.3 V at 150 mA); cell 0.1 Ω; path 0.16 Ω; AO3401A at its maximum. Every limit at once, so this is a bound, not an expected part.
 
-| Cell | Driver VIN, nav | Red per string | Green | White per string | Red duty | Red IL peak | Cell current, nav / stern |
+| Cell | Driver VIN, nav | Red per string | Green | White per string (R9 5.1 Ω, 2026-12-09) | Red duty | Red IL peak | Cell current, nav / stern |
 |---|---|---|---|---|---|---|---|
-| 4.2 V | 4.04 V | 55.4 mA | 78.4 mA | 64.5 mA | 70 % | 0.44 A | 0.55 / 0.44 A |
-| 3.7 V | 3.50 V | 55.4 | 78.4 | 64.5 | 75 % | 0.50 A | 0.65 / 0.51 A |
-| 3.3 V | 3.08 V | 55.4 | 78.4 | 64.5 | 79 % | 0.58 A | 0.76 / 0.60 A |
-| 3.0 V (cutoff) | 2.72 V | 55.4 | 78.4 | 64.5 | 82 % | 0.67 A | 0.89 / 0.72 A |
-| 2.8 V | 2.45 V | 55.4 | 78.4 | 64.5 | 85 % | 0.79 A | 1.04 / 0.85 A |
-| 3.3 V, worst | 2.87 V | 55.4 | 78.4 | 64.5 | 85 % | 0.79 A | 1.01 / 0.77 A |
-| 3.2 V, worst | 2.67 V | 55.2 | 78.3 | 64.4 | 88 % | 0.95 A | 1.21 / 0.91 A |
-| 3.1 V, worst | 2.54 V | 49.3 (89 %) | 78.4 | 58.6 (91 %) | 89 % | 0.96 A (limit) | 1.24 / 0.91 A |
-| 3.0 V, worst | 2.43 V | 43.1 (78 %) | 78.4 | 52.6 (82 %) | 90 % (limit) | 0.93 A | 1.23 / 0.92 A |
+| 4.2 V | 4.04 V | 55.4 mA | 78.4 mA | 58.6 mA | 70 % | 0.44 A | 0.55 / 0.39 A |
+| 3.7 V | 3.50 V | 55.4 | 78.4 | 58.6 | 75 % | 0.50 A | 0.65 / 0.46 A |
+| 3.3 V | 3.08 V | 55.4 | 78.4 | 58.6 | 79 % | 0.58 A | 0.76 / 0.54 A |
+| 3.0 V (cutoff) | 2.72 V | 55.4 | 78.4 | 58.6 | 82 % | 0.67 A | 0.89 / 0.63 A |
+| 2.8 V | 2.45 V | 55.4 | 78.4 | 58.6 | 85 % | 0.79 A | 1.04 / 0.72 A |
+| 3.3 V, worst | 2.87 V | 55.4 | 78.4 | 58.6 | 85 % | 0.79 A | 1.01 / 0.66 A |
+| 3.2 V, worst | 2.67 V | 55.2 | 78.3 | 58.6 | 88 % | 0.95 A | 1.21 / 0.74 A |
+| 3.1 V, worst | 2.54 V | 49.3 (89 %) | 78.4 | 58.4 (100 %) | 89 % | 0.96 A (limit) | 1.24 / 0.90 A |
+| 3.0 V, worst | 2.43 V | 43.1 (78 %) | 78.4 | 52.5 (90 %) | 90 % (limit) | 0.93 A | 1.23 / 0.92 A |
 
 The table includes the switch-node snubbers (about 45 mW each), which add a few percent to each driver's input current, so the worst cases fall a little further than in the first run without them (red 81 %, white 84 % at 3.0 V). Cin at 10 uF instead of 4.7 uF changes the results by under 0.5 %.
 
 - **Typical parts hold full current to the 3.0 V cutoff and beyond,** even 0.25 V under the rated input: duty and inductor peak stay well inside the limits.
-- **In the stacked worst case,** red and white hold to a 3.2 V cell and then fall: red to 89 % at 3.1 V and 78 % at 3.0 V (current limit, then duty limit), white to 91 % and 82 % (current limit). Green is unaffected. On the NCR18650GA the last 0.2 V before cutoff is about 4.5 % of the run, about 12 min in nav. At 78 %, red's worst-case 4.43 cd dead ahead becomes about 3.5 cd: under the 2 nm minimum (4.3 cd), far above 1 nm (0.9 cd).
+- **In the stacked worst case,** red holds to a 3.2 V cell and then falls to 89 % at 3.1 V and 78 % at 3.0 V (current limit, then duty limit); white (117 mA total since R9 became 5.1 Ω on 2026-12-09) holds to 3.1 V and falls to 90 % at 3.0 V (current limit; with the 129 mA of R9 3.9 Ω it fell to 91 % and 82 %). Green is unaffected. On the NCR18650GA the last 0.2 V before cutoff is about 4.5 % of the run, about 12 min in nav. At 78 %, red's worst-case 4.43 cd dead ahead becomes about 3.5 cd: under the 2 nm minimum (4.3 cd), far above 1 nm (0.9 cd).
 - **Raising the cutoff to 3.2 V** would remove even the worst-case dimming; 3.3 V (the next SSP61CN part) costs about 8 % runtime (`../review/REVIEWS.md`, appendix).
 - Cell current near cutoff reaches 0.89 A typical and 1.24 A worst case, inside the XB5352A's 2.3 A minimum overcurrent trip.
 
@@ -120,3 +120,12 @@ Question: could Q4/Q5 (AO3422) become AO3400A, the part Q1 already uses, to drop
 - Without gate resistors the AO3400A turns on much faster than the AO3422, and the worst case puts 3.2 V on FB, over the pin's 3.0 V maximum (the AO3422: 0.94 A, 2.27 V).
 - 100 kOhm on both gates brings it back under the AO3422's figures but adds two resistors and slows each swap. Nav-to-stern is harmless either way (green under 0.1 A).
 - Decision: keep the AO3422 (DA-13 in `../review/REVIEWS.md`).
+
+## Update 2026-12-09: R9 5.1 ohm, stern at 117 mA
+
+R9 changed from 3.9 Ω (C137529) to 5.1 Ω on the R16/R17 line (C17724) to drop a JLCPCB part number. `drivers.py` and `swap.py` now default to 5.1 Ω, and `paths.py` takes 117 mA white. Reruns: `python drivers.py cases_drv.json results_drivers.json`, `python swap.py cases_swap_c22.json`, `python paths.py`.
+
+- **Stern:** 58.6 mA per white string, 117 mA total (was 64.5 and 129), FB sense 1.70 Ω. Cell draw 0.39–0.63 A from 4.2 V to the 3.0 V cutoff (1.60–1.78 W), about 11 % less than before. U4 inductor peak 0.67 A at a 3.0 V cell (was 0.76 A). The worst-case parts hold full white current to a 3.1 V cell (90 % at 3.0 V).
+- **Mode change:** stern to nav still peaks at 0.76 A green typical and 0.94 A worst case, FB 2.26 V worst, above 1 V for up to 21 µs; nav to stern peaks at 0.17 A white total. Within the same ratings as before.
+- **Paths:** with the lower stern current the supply-path drop through the parts in stern falls from 148 to 133 mV; nav is unchanged.
+- C5/C8/C14 moved the same day from X7R (CL21B225KBYNNNE) to X5R (CL21A225KBQNNNE, Basic), same 2.2 µF 50 V 0805. The swap cases at 1.4 µF and 2.2 µF already bracket the bias-derated capacitance.

@@ -14128,7 +14128,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2762602"
+		(property "LCSC" "C377773"
 			(at 289.56 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -14139,7 +14139,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B225KBYNNNE"
+		(property "MPN" "CL21A225KBQNNNE"
 			(at 289.56 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -14197,7 +14197,7 @@
 				)
 			)
 		)
-		(property "Value" "47k"
+		(property "Value" "100k"
 			(at 360.68 106.68 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14240,7 +14240,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17713"
+		(property "LCSC" "C149504"
 			(at 360.68 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -14251,7 +14251,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F4702T5E"
+		(property "MPN" "0805W8F1003T5E"
 			(at 360.68 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -18766,7 +18766,7 @@
 				)
 			)
 		)
-		(property "Value" "47k"
+		(property "Value" "100k"
 			(at 386.08 182.88 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18809,7 +18809,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17713"
+		(property "LCSC" "C149504"
 			(at 386.08 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -18820,7 +18820,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F4702T5E"
+		(property "MPN" "0805W8F1003T5E"
 			(at 386.08 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -20051,7 +20051,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2762602"
+		(property "LCSC" "C377773"
 			(at 198.12 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -20062,7 +20062,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B225KBYNNNE"
+		(property "MPN" "CL21A225KBQNNNE"
 			(at 198.12 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -22635,7 +22635,7 @@
 				)
 			)
 		)
-		(property "Value" "3R9"
+		(property "Value" "5R1"
 			(at 142.24 261.62 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22678,7 +22678,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C137529"
+		(property "LCSC" "C17724"
 			(at 142.24 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -22689,7 +22689,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0805FR-073R9L"
+		(property "MPN" "0805W8F510KT5E"
 			(at 142.24 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -22700,7 +22700,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
 			(at 142.24 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -25243,7 +25243,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2762602"
+		(property "LCSC" "C377773"
 			(at 269.24 259.08 0)
 			(hide yes)
 			(show_name no)
@@ -25254,7 +25254,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B225KBYNNNE"
+		(property "MPN" "CL21A225KBQNNNE"
 			(at 269.24 259.08 0)
 			(hide yes)
 			(show_name no)
@@ -25543,7 +25543,7 @@
 				)
 			)
 		)
-		(property "Value" "47k"
+		(property "Value" "100k"
 			(at 292.1 175.26 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25586,7 +25586,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17713"
+		(property "LCSC" "C149504"
 			(at 292.1 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -25597,7 +25597,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F4702T5E"
+		(property "MPN" "0805W8F1003T5E"
 			(at 292.1 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -26790,7 +26790,7 @@
 				)
 			)
 		)
-		(property "Value" "47k"
+		(property "Value" "100k"
 			(at 292.1 223.52 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26833,7 +26833,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17713"
+		(property "LCSC" "C149504"
 			(at 292.1 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -26844,7 +26844,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F4702T5E"
+		(property "MPN" "0805W8F1003T5E"
 			(at 292.1 223.52 0)
 			(hide yes)
 			(show_name no)

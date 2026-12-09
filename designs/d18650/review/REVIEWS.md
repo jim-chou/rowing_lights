@@ -16,7 +16,7 @@ Editing rules, ID prefixes and project conventions are in the repo-root [REVIEWS
 
 | Design | Folder | Summary | State on 2026-12-09 |
 | --- | --- | --- | --- |
-| d18650 | `designs/d18650/` | One 18650 cell in a holder, IP2312U 1.5 A charger, XB5352A protector. 12 red at 111 mA and 3 green at 78 mA (2 nm sidelights), 8 white at 129 mA. Green and white share one driver | Combined board placed, routed, reviewed, quoted at JLCPCB; CPL rotations verified. Nav and stern boards are priced as the combined board with parts removed |
+| d18650 | `designs/d18650/` | One 18650 cell in a holder, IP2312U 1.5 A charger, XB5352A protector. 12 red at 111 mA and 3 green at 78 mA (2 nm sidelights), 8 white at 117 mA. Green and white share one driver | Combined board placed, routed, reviewed, quoted at JLCPCB; CPL rotations verified. Nav and stern boards are priced as the combined board with parts removed |
 
 ## Architecture decisions
 
@@ -27,15 +27,16 @@ Basis: `designs/d18650/design.json` (`power`, `drivers`, `studies`, `cost_review
 | DA-1 | Decided | 2026-12-08 | Cell | One 18650 in a MYOUNG BH-18650-B1BA002 holder (BT1) on the green face; reference cell NCR18650GA (3300 mAh rated). Fits the 55 mm bore with 1.2–1.5 mm clearance | `design.json` `studies.cell_position` |
 | DA-2 | Decided | 2026-12-08 | Charger | IP2312U synchronous buck at 1.5 A replaces the TP4056 at 580 mA: 2.2–2.6 h to full; NTC on the holder stops charging below 0 °C and above about 45 °C | `design.json` `power.charger`, commit 790cf00 |
 | DA-3 | Decided | 2026-12-08 | Cell protection | XB5352A single chip replaces DW01A + S8205A + resistor: same thresholds and about 3 A overcurrent, fewer parts | `design.json` `protection_single_chip`, commit 8753103 |
-| DA-4 | Decided | 2026-12-08 | Recharging a tripped pack | R26 47 kΩ VBAT–BAT_RAW kept (from PR-M2). Accepted that a newly inserted cell may need one charger connection before the light works | `design.json` `protection_jump_start` |
+| DA-4 | Decided | 2026-12-08 | Recharging a tripped pack | R26 VBAT–BAT_RAW kept (from PR-M2); 100 kΩ since 2026-12-09 (DA-14), 47 kΩ before. Accepted that a newly inserted cell may need one charger connection before the light works | `design.json` `protection_jump_start` |
 | DA-5 | Decided | 2026-12-08 | Sidelights sized for 2 nm (eights are 12–20 m) | 12 red S2-2835SRTA-150mA in two strings at 111 mA total; 3 green OSRAM LV CRBP.01 at 78 mA. Worst case about 4.4 cd red and 4.7 cd green dead ahead (minimum 4.3 cd) | `design.json` `studies.sidelight_2nm`, `drivers` |
 | DA-6 | Decided | 2026-12-08 | Drivers | One TPS61165 per colour kept over multichannel drivers (shared-boost losses, 30 mA sink limits, cost). Then green and white share U4, since nav and stern are never on together | `design.json` `studies.multichannel_drivers`, `studies.shared_white_driver` |
-| DA-7 | Done | 2026-12-08 | Stern runtime and intensity | White raised to 129 mA (R9 + Q1 in stern) for about 6 h on the reference cell, about 18 cd dead astern worst case | commit b6b957c |
+| DA-7 | Done | 2026-12-08 | Stern runtime and intensity | White raised to 129 mA (R9 + Q1 in stern) for about 6 h on the reference cell, about 18 cd dead astern worst case. Lowered to 117 mA on 2026-12-09 (DA-14) | commit b6b957c |
 | DA-8 | Done | 2026-12-08 | Mode change while on (shared driver) | Simulated stern-to-nav swap: green peak 0.76 A typical, 0.94 A worst for about 20 µs; FB pin 2.27 V max. Inside ratings, so no gate resistors added. C5/C8 raised to 2.2 µF | `designs/d18650/sim/README.md`, commit 04134be |
 | DA-9 | Done | 2026-12-08 | Cost review | R14/R15 to Basic 5.1 Ω; two logic chips merged into one 74HC14; D36/D37, C16/C17 and a decoupling cap removed | `design.json` `cost_review` |
 | DA-10 | Decided | 2026-12-08 | Cost cuts rejected | Kept sealed IP67 switches (tube not sealed), both USB-C ports, and two single flip-flops (a dual 74HC74 saves only about $0.34 a board) | `design.json` `cost_review`, `buttons` |
 | DA-11 | Done | 2026-12-08 | Indicators | Charge LEDs D31 (red, charging) and D32 (green, full) as 3528 parts, stacked between SW1 and J2; red wrong-polarity LED D33 | commits 0fdced1, c111607 |
 | DA-12 | Done | 2026-12-09 | Part numbers merged | Three JLCPCB part numbers gone, $4.65 of feeder fees per order: C4/C7 4.7 µF → 10 µF (C1/C2/C23 line), C14 1 µF → 2.2 µF 50 V (C5/C8 line), R6/R7 100 Ω → 470 Ω (R8's line). D32 (full) keeps about 85 % of its brightness, about 16 mA, from R7 with R36–R38 in parallel (4 × 470 Ω); D31 is still set by the IP2312U pin limit. 41 part numbers on the combined board, not yet re-quoted | `design.json` `changed_after_quote`, `power.indicators` |
+| DA-14 | Done | 2026-12-09 | Low-risk cost changes (10-board cost review) | R9 3.9 → 5.1 Ω (R16/R17 line): stern 129 → 117 mA, about 6.7 h, about 15 cd dead astern worst case (4.3 cd needed); worst-case parts now hold full white current to a 3.1 V cell. R20, R21, R25, R26 47 → 100 kΩ (R5 line): button debounce and Q6 soft start about 4.7 → 10 ms; R26 still recovers a tripped pack above about 53 kΩ (`designs/preliminary/sim/revpol.py`). C5, C8, C14 X7R Extended → X5R Basic (C377773), same 2.2 µF 50 V 0805. 41 → 39 part numbers, about $5 less per 10-board order. Snubber caps C25/C26 kept. `sim/drivers.py`, `sim/swap.py` and `sim/paths.py` rerun | `sim/README.md`, `design.json` changed_after_quote |
 | DA-13 | Decided | 2026-12-09 | Q4/Q5 to AO3400A rejected | Would drop the AO3422 line, but the stern-to-nav swap then puts up to 3.2 V on FB (3.0 V maximum) unless 100 kΩ gate resistors are added to both; with them, green peak 0.70 A and FB 1.79 V worst case. Kept the AO3422 (user decision) | `sim/swap.py`, `cases_swap_ao3400a.json` |
 
 ## Layout, routing and power-path reviews
@@ -74,7 +75,7 @@ Reviews: `designs/d18650/review/routing_2026-12-09.md`, `designs/d18650/review/p
 
 | ID | Status | Date | Item | Outcome | Source |
 | --- | --- | --- | --- | --- | --- |
-| DO-1 | Open | 2026-12-09 | Nav runtime misses the 6 h target | About 4.5 h (4.2–4.6) on the chosen NCR18650GA (DO-2) at 2 nm; 6 h needs about 3500 mAh. Stern mode about 6 h | `design.json` `key_figures`, `open_decisions` |
+| DO-1 | Open | 2026-12-09 | Nav runtime misses the 6 h target | About 4.5 h (4.2–4.6) on the chosen NCR18650GA (DO-2) at 2 nm; 6 h needs about 3500 mAh. Stern mode about 6.7 h (117 mA since DA-14) | `design.json` `key_figures`, `open_decisions` |
 | DO-2 | Decided | 2026-12-09 | Cell choice, holder fit, and whether cells ship installed | Panasonic/Sanyo NCR18650GA, unprotected flat top, 65 mm: fits the 68.9 mm holder (69–70 mm protected cells would be tight). The boards ship without cells; the cells are fitted after delivery. Confirm the holder's inside length with a sample cell on the bench | `design.json` `open_decisions` |
 | DO-3 | Open | 2026-12-09 | Tube wall transmission | Decides whether 2 nm is met dead ahead; 1 nm has 4× margin either way. Measure a real tube | `common/enclosure/enclosure_test_plan.md` |
 | DO-4 | Decided | 2026-12-09 | White LED chromaticity through the tube | D20–D27 changed from 4000 K (C5220767, margin 0.0012 to the COLREG green-side line) to 3000 K C5220765 (margin 0.0074; same series, footprint and 150 mA rating; may reach about 2870 K). Its lowest brightness group is 64 lm at 150 mA against 68 lm (datasheet v1.8; typical unchanged), so the worst case dead astern falls from about 18 cd to about 17 cd, still about 4 times the 4.3 cd needed. The 3500 K C5210949 was rejected: JTLMS1 series rated 60 mA, below the 65 mA per string. Colour through the tube still to check on the first boards | `design.json` `studies.stern_white_leds` |
@@ -84,7 +85,7 @@ Reviews: `designs/d18650/review/routing_2026-12-09.md`, `designs/d18650/review/p
 
 | ID | Status | Date | Item | Outcome | Source |
 | --- | --- | --- | --- | --- | --- |
-| BO-2 | Open | 2026-12-09 | d18650 board | Accept or resolve the nav runtime (DO-1); buy the NCR18650GA cells separately (DO-2); re-check rotations if the CPL is re-exported; re-quote at JLCPCB, since parts were added and part numbers merged after the quote (DL-4, DA-12) | this file |
+| BO-2 | Open | 2026-12-09 | d18650 board | Accept or resolve the nav runtime (DO-1); buy the NCR18650GA cells separately (DO-2); re-check rotations if the CPL is re-exported. Re-quoted 2026-12-09 4:30 pm with the added and merged parts (DL-4, DA-12) | this file |
 
 ## Appendix: work done on this design
 
@@ -112,16 +113,16 @@ Most of these are notes in `designs/d18650/design.json` (key in brackets).
 | --- | --- | --- |
 | Cell position and holder fit in a 55 mm bore | `studies.cell_position` | BT1 at (41.22, 64): holder clears the wall by 1.48 mm, cell by about 1.0–1.5 mm |
 | Sidelight LEDs for 1 nm, then 2 nm | `studies.sidelight_leds`, `studies.sidelight_2nm` | Sized for 2 nm with 10 % margin in the worst wall considered (DA-5) |
-| Stern white LEDs: part, placement, runtime, intensity, chromaticity | `studies.stern_white_leds` | DURIS E 2835 (4000 K, then 3000 K from 2026-12-09, DO-4), about 17 cd dead astern worst case at 3000 K (18 cd at 4000 K); colour margin per bin (DO-4) |
+| Stern white LEDs: part, placement, runtime, intensity, chromaticity | `studies.stern_white_leds` | DURIS E 2835 (4000 K, then 3000 K from 2026-12-09, DO-4), about 15 cd dead astern worst case at 3000 K and 117 mA (17 cd at 129 mA, 18 cd at 4000 K); colour margin per bin (DO-4) |
 | Multichannel driver against one TPS61165 per colour | `studies.multichannel_drivers` | Rejected: a shared boost wastes the voltage difference in the current sinks, about 25 % nav runtime (DA-6) |
 | Green and white sharing one driver | `studies.shared_white_driver` | Adopted: green and white on U4, switched by Q4/Q5 (DA-6) |
 | Charger for a 3000–3500 mAh cell | `studies.charger_18650`, `power.charger` | IP2312U buck at 1.5 A instead of the TP4056 at 580 mA (DA-2) |
-| Runtime on the NCR18650GA | `studies.runtime_ncr18650ga`, `key_figures` | Nav 4.5 h (4.2–4.6), stern 6.0 h (5.7–6.3) at a 3.0 V cutoff (DO-1) |
+| Runtime on the NCR18650GA | `studies.runtime_ncr18650ga`, `key_figures` | Nav 4.5 h (4.2–4.6), stern 6.7 h (6.4–7.1) at 117 mA (6.0 h at 129 mA before DA-14), at a 3.0 V cutoff (DO-1) |
 | Cutoff voltage against runtime | NCR18650GA energy curves traced from lygte-info.dk (2026-12-09) | Usable energy at nav current: 11.7 Wh to 3.0 V, 11.15 Wh to 3.2 V, 10.95 Wh to 3.25 V, 10.75 Wh to 3.3 V. A 3.3 V cutoff costs about 8 % (5–10 % with ±2 % tolerance): nav 4.15 h, stern 5.55 h (DL-15) |
 | Single-chip cell protector | `protection_single_chip` | XB5352A replaces DW01A + S8205A (DA-3) |
 | Cost review of the schematic | `cost_review` | Basic-part swaps and removals done; three cuts rejected (DA-9, DA-10) |
 | Early 18650 options with resistor drive | `studies.resistor_drive_runtime_h`, `studies.cost_vs_preliminary` | Superseded by the TPS61165 design |
-| Production cost from the JLCPCB quote of 2026-12-09; cell price from two retailers | `combined/fab/jlcpcb/quote.md`, `report/cost_model.py` | At 10 boats A $79.90, B $86.82 per boat delivered, with the parts changed since the quote (CM-3, CM-4, DA-12) |
+| Production cost from the JLCPCB quote of 2026-12-09, 4:30 pm; cell price from two retailers | `combined/fab/jlcpcb/quote.md`, `report/cost_model.py` | At 10 boats A $78.77, B $85.96 per boat delivered, with the DA-14 value changes (CM-3, CM-4) |
 | JLCPCB placement-preview check of every polarised part | `combined/fab/jlcpcb/quote.md` | 18 rotations corrected in `cpl.csv` (DF-1, DF-2) |
 | Renders: light in its tube, on a racing eight | `report/section.md` Appendices A, B, `common/render/` | Built from the routed board |
 
@@ -148,3 +149,6 @@ Most of these are notes in `designs/d18650/design.json` (key in brackets).
 | 2026-12-09 | Cell chosen: NCR18650GA, unprotected, fitted after delivery (DO-2) | `designs/d18650/design.json` `battery` |
 | 2026-12-09 | RC snubbers R34/C25 (U3) and R35/C26 (U4) added (DL-4) | |
 | 2026-12-09 | Part numbers merged: C4/C7 10 µF, C14 2.2 µF, R6/R7 470 Ω with R36–R38 added beside R7 in a row between D32 and Q8; 'Port' silk label moved right (DA-12) | |
+| 2026-12-09 | Re-quoted at $276.53 (118 parts, 41 part numbers, every line cost read); cost model updated: A $79.83, B $87.13 per boat at 10 boats | `combined/fab/jlcpcb/quote.md` |
+| 2026-12-09 | R7 and R36–R38 moved as a row toward the board edge (x 44.75–53.75); R38's reference placed like the others; 'Port' silk label centred; gerbers and the four cpl.csv rows updated; DRC clean | |
+| 2026-12-09 | R9 5.1 Ω, R20/R21/R25/R26 100 kΩ, C5/C8/C14 X5R Basic (DA-14); TP1–TP4 labels turned upright on the port face; sims rerun | |

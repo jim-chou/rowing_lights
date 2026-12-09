@@ -23,7 +23,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **C4** · 10uF · LCSC C15850 · MPN CL21A106KAYNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
   - Unpolarized capacitor
   - pins: 1 → VLED; 2 → GND
-- **C5** · 2.2uF 50V · LCSC C2762602 · MPN CL21B225KBYNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+- **C5** · 2.2uF 50V · LCSC C377773 · MPN CL21A225KBQNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
   - Unpolarized capacitor
   - pins: 1 → VOUT_RED; 2 → GND
 - **C6** · 220nF · LCSC C5378 · MPN CL21B224KBFNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
@@ -32,7 +32,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **C7** · 10uF · LCSC C15850 · MPN CL21A106KAYNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
   - Unpolarized capacitor
   - pins: 1 → VLED; 2 → GND
-- **C8** · 2.2uF 50V · LCSC C2762602 · MPN CL21B225KBYNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+- **C8** · 2.2uF 50V · LCSC C377773 · MPN CL21A225KBQNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
   - Unpolarized capacitor
   - pins: 1 → VOUT_GW; 2 → GND
 - **C9** · 220nF · LCSC C5378 · MPN CL21B224KBFNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
@@ -50,7 +50,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **C13** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · Manufacturer YAGEO · `Capacitor_SMD:C_0805_2012Metric`
   - Unpolarized capacitor
   - pins: 1 → PWR_CLR; 2 → GND
-- **C14** · 2.2uF 50V · LCSC C2762602 · MPN CL21B225KBYNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+- **C14** · 2.2uF 50V · LCSC C377773 · MPN CL21A225KBQNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
   - Unpolarized capacitor
   - pins: 1 → SUPV_VDD; 2 → GND
 - **C15** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · Manufacturer YAGEO · `Capacitor_SMD:C_0805_2012Metric`
@@ -249,7 +249,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **R8** · 470R · LCSC C17710 · MPN 0805W8F4700T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
   - Resistor
   - pins: 1 → BAT_RAW; 2 → DW_VCC
-- **R9** · 3R9 · LCSC C137529 · MPN RC0805FR-073R9L · Manufacturer YAGEO · `Resistor_SMD:R_0805_2012Metric`
+- **R9** · 5R1 · LCSC C17724 · MPN 0805W8F510KT5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
   - Resistor
   - pins: 1 → FB_GW; 2 → Net-(Q1-D)
 - **R10** · 1M · LCSC C17514 · MPN 0805W8F1004T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
@@ -282,10 +282,10 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **R19** · 10R · LCSC C17415 · MPN 0805W8F100JT5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
   - Resistor
   - pins: 1 → VOUT_GW; 2 → WH2_A
-- **R20** · 47k · LCSC C17713 · MPN 0805W8F4702T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+- **R20** · 100k · LCSC C149504 · MPN 0805W8F1003T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
   - Resistor
   - pins: 1 → VBAT; 2 → PWR_BTN
-- **R21** · 47k · LCSC C17713 · MPN 0805W8F4702T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+- **R21** · 100k · LCSC C149504 · MPN 0805W8F1003T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
   - Resistor
   - pins: 1 → VBAT; 2 → MODE_BTN
 - **R22** · 100k · LCSC C149504 · MPN 0805W8F1003T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
@@ -297,10 +297,10 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **R24** · 1k · LCSC C17513 · MPN 0805W8F1001T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
   - Resistor
   - pins: 1 → BAT_RAW; 2 → SUPV_VDD
-- **R25** · 47k · LCSC C17713 · MPN 0805W8F4702T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+- **R25** · 100k · LCSC C149504 · MPN 0805W8F1003T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
   - Resistor
   - pins: 1 → PWR_N; 2 → Q6_GATE
-- **R26** · 47k · LCSC C17713 · MPN 0805W8F4702T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+- **R26** · 100k · LCSC C149504 · MPN 0805W8F1003T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
   - Resistor
   - pins: 1 → VBAT; 2 → BAT_RAW
 - **R27** · 100k · LCSC C149504 · MPN 0805W8F1003T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`

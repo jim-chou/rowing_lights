@@ -1,5 +1,30 @@
 # JLCPCB: d18650 combined board
 
+## Online quote, 2026-12-09 about 4:30 pm Austin time (third quote)
+
+**Status:** JLCPCB's own quote page, signed in, same options as before: 10 boards, white mask, black silkscreen, lead-free HASL, 1.6 mm, 1 oz, tented vias, Standard PCBA on both sides. Files: `gerbers.zip`, `bom.csv`, `cpl.csv` from this folder as committed in 1898355 (the RC snubbers R34/C25 and R35/C26, the part-number merge of C4/C7, C14 and R6/R7 with R36-R38, standard 2 mm-mask fiducials, test pads). Not saved to the cart.
+
+JLCPCB matched all 42 BOM lines (118 parts). The same three lines came up unticked as before (BT1, D31/D33, J1/J2) and were ticked; JLCPCB pools D31 and D33 under one part number, so it bills 41 items. The placement preview showed every part on its pads on both sides, polarity marks as before. Every line's cost was read from the BOM step into `quote_lines.json`; they add up to the $124.59 below.
+
+Since this quote: R7 and R36-R38 were moved as a row toward the board edge so the 'Port' label could be centred (`gerbers.zip` bottom layers and four `cpl.csv` rows updated). Part numbers, quantities and joints are unchanged, so the price is too.
+
+Also since this quote (DA-14, not yet re-quoted): R9 to 5.1 ohm on the R16/R17 line (C17724) and R20, R21, R25, R26 to 100k on the R5 line (C149504), removing C137529 and C17713; C5, C8, C14 to the Basic X5R C377773 in place of C2762602. `bom.csv` now has 40 lines on 39 part numbers; `design.json` changed_after_quote prices it at about $5 less per 10-board order.
+
+| Item | Price | Change |
+| --- | --- | --- |
+| **PCB (10 boards)** | **$13.00** | none |
+| **Assembly (10 boards)** | **$263.53** | -$2.26 |
+| Setup fee | $51.50 | |
+| Stencil | $16.54 | |
+| Components (41 items, with JLCPCB's spares) | $124.59 | +$0.57 (snubbers, R36-R38, merged lines) |
+| Feeders loading fee ($1.55 × 41) | $63.55 | -$3.10 (two fewer part numbers) |
+| SMT assembly | $6.23 | +$0.27 (319 joints, was 305) |
+| Packaging | $0.52 | |
+| Special components fee (USB-C sockets) | $0.60 | |
+| **Total before shipping** | **$276.53** ($27.65 per board) | -$2.26 |
+
+Build time PCB 24 hours at no charge, assembly 3-4 days ($49.63 more for 2-3 days). Weight 1.76 kg. Shipping estimate for the boards alone $25.08 UPS Express Saver (DDP).
+
 ## Online quote, 2026-12-09 about 1:05 pm Austin time (re-quote)
 
 **Status:** JLCPCB's own quote page, signed in, same options as the first quote below: 10 boards, white mask, black silkscreen, lead-free HASL, 1.6 mm, tented vias, Standard PCBA on both sides. Files: `gerbers.zip`, `bom.csv`, `cpl.csv` from this folder as committed in f4762a0 (in-pad vias moved, U6/U8 mask expansion 0, white LEDs 3000 K C5220765). Not saved to the cart.
