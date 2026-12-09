@@ -178,7 +178,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Fiducial Marker"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -189,7 +189,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "Fiducial*")
 		(path "/22859900-daf0-47a8-9378-abfc1a88cf67")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr smd exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -276,7 +285,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -287,7 +296,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C17514"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1449f47d-ffa8-49e9-8898-23cf2e89ea7f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1004T5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "80bc1690-d157-4d96-aee3-7b092ed402b3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9c733259-b1ee-415f-a2c6-1f04efa65432")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/94e6d9f3-8193-4cc6-b1d9-36ff80d8b4e4")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -350,6 +407,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/VBAT")
+			(pintype "passive")
 			(uuid "982117e3-fa0c-4810-acb4-2be291378324")
 		)
 		(pad "2" smd roundrect
@@ -358,6 +416,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/PWR_CLR")
+			(pintype "passive")
 			(uuid "d72ab773-829f-4940-bf9c-2afbdc548df3")
 		)
 		(embedded_fonts no)
@@ -404,7 +463,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -415,7 +474,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Single D Flip-Flop, Low-Voltage CMOS"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -426,7 +485,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C7425509"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d5d100b8-4160-4d53-9cfb-0888edc3a32b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "AiP74LVC1G74YA8.TR"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "df9ccc98-80ca-4166-83c5-be1f10517db1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Wuxi I-core Elec"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "17af9ca0-7635-41a6-9529-056e4ca64aa6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "SSOP* VSSOP*")
 		(path "/e10313d5-3da8-46c1-98af-c22f9242009c")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1" "7" "6" "8" "4" "5" "3")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -611,6 +718,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/MODE_CLK")
+			(pinfunction "C_1")
+			(pintype "input")
 			(uuid "a3c67c76-cf2f-4db3-9c69-64b5a4575051")
 		)
 		(pad "2" smd roundrect
@@ -619,6 +728,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/NAV_EN")
+			(pinfunction "D_2")
+			(pintype "input")
 			(uuid "ee336264-dc7b-4b6d-99e5-f9e4037a8872")
 		)
 		(pad "3" smd roundrect
@@ -627,6 +738,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/NAV_EN")
+			(pinfunction "~{Q}_3")
+			(pintype "output")
 			(uuid "550d6d4f-2f05-4cd7-b432-31c8389eef6e")
 		)
 		(pad "4" smd roundrect
@@ -635,6 +748,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pinfunction "GND_4")
+			(pintype "power_in")
 			(uuid "1a461e2e-0cf1-43f8-82c7-75aca80c3e5f")
 		)
 		(pad "5" smd roundrect
@@ -643,6 +758,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/STERN_EN")
+			(pinfunction "Q_5")
+			(pintype "output")
 			(uuid "967881eb-0916-4bc9-b689-c44b89f07092")
 		)
 		(pad "6" smd roundrect
@@ -651,6 +768,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/NCLR")
+			(pinfunction "~{CLR}_6")
+			(pintype "input")
 			(uuid "fdad9985-dbeb-456d-bca3-efc442ebd4f9")
 		)
 		(pad "7" smd roundrect
@@ -659,6 +778,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VBAT")
+			(pinfunction "~{PRE}_7")
+			(pintype "input")
 			(uuid "34125bd3-829f-4d27-a43b-92fb5be00868")
 		)
 		(pad "8" smd roundrect
@@ -667,6 +788,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VBAT")
+			(pinfunction "VCC_8")
+			(pintype "power_in")
 			(uuid "bb8f01f2-9c77-45b1-a2da-cac8f6687313")
 		)
 		(embedded_fonts no)
@@ -713,7 +836,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -724,7 +847,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -735,7 +858,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C20917"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "69877151-3697-4ef6-bbb7-9420761d7073")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "AO3400A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cd2cad8c-a335-44a9-9196-4bfc0eca2e49")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Alpha & Omega Semicon"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "851b1b17-f591-45a3-b151-992faf969149")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "SOT?23*")
 		(path "/6a87bc29-ac26-427a-ae63-10d48efdd588")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1010,6 +1181,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/CHG_D2")
+			(pinfunction "G_1")
+			(pintype "input")
 			(uuid "2f98e2e5-268f-4b64-8f1e-312b62a753f2")
 		)
 		(pad "2" smd roundrect
@@ -1018,6 +1191,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pinfunction "S_2")
+			(pintype "passive")
 			(uuid "d656d1bf-77bf-4ee2-9554-41e3efe56e19")
 		)
 		(pad "3" smd roundrect
@@ -1026,6 +1201,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GRN_FULL_K")
+			(pinfunction "D_3")
+			(pintype "passive")
 			(uuid "cc176fe8-bb39-4e5c-8e79-e569266d3deb")
 		)
 		(embedded_fonts no)
@@ -1083,7 +1260,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "test point"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1094,7 +1271,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "Pin* Test*")
 		(path "/a132bba7-0bcf-48b0-8c43-cbfc3b83e083")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -1136,6 +1322,8 @@
 			(size 1.5 1.5)
 			(layers "F.Cu" "F.Mask")
 			(net "/VBUS")
+			(pinfunction "1_1")
+			(pintype "passive")
 			(uuid "6b7a9a6e-50bc-431a-b6ee-f1f941bec63e")
 		)
 		(embedded_fonts no)
@@ -1171,7 +1359,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1182,7 +1370,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "-4.0A Id, -30V Vds, P-Channel MOSFET, SOT-23"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1193,7 +1381,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C15127"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7047cbd7-0bbc-4532-976f-5267e88f1e0e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "AO3401A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "69a25cbe-93a2-48ee-82c4-7c2452089a6a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Alpha & Omega Semicon"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "70e7c91d-4322-4294-b7f7-08b45228a1e8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "SOT?23*")
 		(path "/3c122fd0-7a6d-46af-9118-90200efc4aa5")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1468,6 +1704,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/Q2_GATE")
+			(pinfunction "G_1")
+			(pintype "input")
 			(uuid "2ab5b4b3-f9d6-4ba8-87f1-7510b88f46b5")
 		)
 		(pad "2" smd roundrect
@@ -1476,6 +1714,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VBAT")
+			(pinfunction "S_2")
+			(pintype "passive")
 			(uuid "348f26ea-3031-47b1-808f-95293c144924")
 		)
 		(pad "3" smd roundrect
@@ -1484,6 +1724,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/BAT_RAW")
+			(pinfunction "D_3")
+			(pintype "passive")
 			(uuid "1405b996-4746-4a4b-bc80-09a31ce7c599")
 		)
 		(embedded_fonts no)
@@ -1541,7 +1783,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "test point"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1552,7 +1794,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "Pin* Test*")
 		(path "/8666176e-ffe0-4b5d-a626-f26b63008148")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -1594,6 +1845,8 @@
 			(size 1.5 1.5)
 			(layers "F.Cu" "F.Mask")
 			(net "/GND")
+			(pinfunction "1_1")
+			(pintype "passive")
 			(uuid "ac9e07e3-815d-4b89-9378-2dc9b8233a9a")
 		)
 		(embedded_fonts no)
@@ -1640,7 +1893,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1651,7 +1904,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C17713"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "54626004-ce7d-4a39-9916-8254ac1d1ca0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F4702T5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8877bd63-ea53-4de0-a444-3253868ddcac")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fb4ac57e-734d-477c-a325-2ba363e6f053")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/1d003393-1482-4ff6-a5d6-802586676a2e")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1714,6 +2015,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/VBAT")
+			(pintype "passive")
 			(uuid "7cbe2db7-9673-4709-b9f3-17cf868a4022")
 		)
 		(pad "2" smd roundrect
@@ -1722,6 +2024,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/BAT_RAW")
+			(pintype "passive")
 			(uuid "9dfdd673-0555-4dda-9a34-a6b052714622")
 		)
 		(embedded_fonts no)
@@ -1779,7 +2082,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1790,7 +2093,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C17521"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a5a2f02f-a568-4c07-ae66-c7d02c5b9cc5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F220KT5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "35a07d20-4ca3-4a5e-a30b-37ca92420606")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "86e960b9-af05-43f4-bfc3-df7685a4576b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/5e700bb1-c1e3-47e0-9a24-3fb8e867bf13")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1853,6 +2204,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/VBUS")
+			(pintype "passive")
 			(uuid "f12c3df0-20d6-4b5e-87a7-fc2f176fba93")
 		)
 		(pad "2" smd roundrect
@@ -1861,6 +2213,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "Net-(C23-Pad1)")
+			(pintype "passive")
 			(uuid "58833a79-d2aa-44f5-b13e-3ce25a4e8282")
 		)
 		(embedded_fonts no)
@@ -1918,7 +2271,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "NTC 100k 1% B3950, 0805; place at the cell holder"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1929,7 +2282,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C49247664"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "be0e556f-135d-4e62-9114-4e861d624c12")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "HNTC0805-104F3950FB"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c6534a51-bfa5-43a1-889b-75be5cddb394")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "hongjiacheng"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fbb602e4-5f52-41d7-a45f-5fbbf724f5d4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_* RV_*")
 		(path "/c3f05a54-3249-4675-b302-3b29de9cbdc3")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1992,6 +2393,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/NTC")
+			(pintype "passive")
 			(uuid "4f5eb20b-c073-47de-9298-1a8d1eceec8f")
 		)
 		(pad "2" smd roundrect
@@ -2000,6 +2402,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "94908dea-5c04-408f-9cc3-2b37ca469f4a")
 		)
 		(embedded_fonts no)
@@ -2057,7 +2460,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2068,7 +2471,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C2762602"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5a2d7292-785d-41b7-b7af-95cd3c6a9cef")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL21B225KBYNNNE"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4629f750-3a2f-40f0-a199-43fe2220a26c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c5a0b783-c5b5-4633-b0b4-5fe9c7ee1d49")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/cfb76120-2da6-4aa3-9c32-e7610ad156fa")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2131,6 +2582,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VOUT_GW")
+			(pintype "passive")
 			(uuid "054b2865-af63-444a-9701-4bcd81fe0ce7")
 		)
 		(pad "2" smd roundrect
@@ -2139,6 +2591,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "a42c0750-a9ce-4d48-b444-84c7d263fa31")
 		)
 		(embedded_fonts no)
@@ -2196,7 +2649,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2207,7 +2660,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C2762602"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "646f52ed-0f2a-4144-af57-759a42ead223")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL21B225KBYNNNE"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "beb7717a-8122-43c4-9ccd-aae3433dfd72")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2321e40b-65b3-4602-8541-eb3f39671487")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/826d092a-d477-470c-baae-15b7f80e5d3e")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2270,6 +2771,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VOUT_RED")
+			(pintype "passive")
 			(uuid "e4fba448-5a2a-457d-8063-3e3967d129e6")
 		)
 		(pad "2" smd roundrect
@@ -2278,6 +2780,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "27f87c60-04fa-46de-a91f-1193bbd5f660")
 		)
 		(embedded_fonts no)
@@ -2335,7 +2838,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2346,7 +2849,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C27834"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4cb5ef62-ab0a-4c76-bfc9-e90be286dcba")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F5101T5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9d214450-21be-4d01-ae6d-066c07169d2f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2e1fd1f6-7af2-4451-9e2b-8d56af7e014f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/c557b230-b33a-4c86-a760-694966e25479")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2409,6 +2960,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/J1_CC2")
+			(pintype "passive")
 			(uuid "31c159a5-c450-474c-a0e8-8f8fd43fbf1c")
 		)
 		(pad "2" smd roundrect
@@ -2417,6 +2969,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "a7efc4cd-c4ba-4b01-bb34-0cb1a03e9a91")
 		)
 		(embedded_fonts no)
@@ -2474,7 +3027,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2485,7 +3038,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C49678"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "43112412-a738-4422-a071-6e918a9ef24c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CC0805KRX7R9BB104"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "74a879ee-ae98-47ce-8395-54c1ecc4b029")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d007dbe5-9073-4128-9b98-9e714662fbc8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/d3ca8078-6ec3-49b0-a1ff-fdb82457450a")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2548,6 +3149,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VBAT")
+			(pintype "passive")
 			(uuid "adb4a479-9afa-475d-99f8-47f542675c88")
 		)
 		(pad "2" smd roundrect
@@ -2556,6 +3158,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "bb769ac4-b671-4075-8ab6-549f91b44eb8")
 		)
 		(embedded_fonts no)
@@ -2613,7 +3216,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Fiducial Marker"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2624,7 +3227,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "Fiducial*")
 		(path "/4112f369-ae06-4cc1-823a-8a063079baf9")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr smd exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -2711,7 +3323,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2722,7 +3334,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C5378"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f7e69095-f2e9-4b14-a251-f3a9ff355bdd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL21B224KBFNNNE"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "40c3f01b-a813-4582-adf8-f67774c7fa5e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "652ac8dc-ef10-480e-a54d-ec04eefa2b8d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/a72151c1-c189-4572-99b4-884c73781e5c")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2785,6 +3445,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/COMP_GW")
+			(pintype "passive")
 			(uuid "ac4ef1f8-81cd-4d09-a928-7b0297c89ef7")
 		)
 		(pad "2" smd roundrect
@@ -2793,6 +3454,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "70140fcd-42bf-40e5-9e16-d6866fc30f6b")
 		)
 		(embedded_fonts no)
@@ -2839,7 +3501,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2850,7 +3512,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2861,7 +3523,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C20917"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "24a4e02a-80f5-407f-8669-ac3986fc7f8a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "AO3400A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "946736ed-444b-4020-bf98-15304455f40e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Alpha & Omega Semicon"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "afd014f3-2229-4ff0-862e-1f57b7950f23")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "SOT?23*")
 		(path "/777637ec-c518-4988-a7da-86cffe30bfc4")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3136,6 +3846,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/STERN_EN")
+			(pinfunction "G_1")
+			(pintype "input")
 			(uuid "4bdd9352-09a8-4555-b988-58b053cfb00b")
 		)
 		(pad "2" smd roundrect
@@ -3144,6 +3856,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pinfunction "S_2")
+			(pintype "passive")
 			(uuid "6b828032-9ccb-4567-9510-74ffd9b8aab0")
 		)
 		(pad "3" smd roundrect
@@ -3152,6 +3866,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/RED_CTRL")
+			(pinfunction "D_3")
+			(pintype "passive")
 			(uuid "2605668e-8c4c-4206-aed8-4141015f70d2")
 		)
 		(embedded_fonts no)
@@ -3209,7 +3925,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3220,7 +3936,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C17415"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bd6be971-e6b7-4e25-b012-195387d78278")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F100JT5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4e150ef4-66ff-4735-b1f9-dea41c8ad078")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "286cb5d1-fb94-44d6-8091-9449ade9d960")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/ed304453-1ee7-43af-9cc2-93aae0323af5")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3283,6 +4047,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/RED1_K")
+			(pintype "passive")
 			(uuid "6e06abb3-da98-45f8-a753-b837dff9330e")
 		)
 		(pad "2" smd roundrect
@@ -3291,6 +4056,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/FB_RED")
+			(pintype "passive")
 			(uuid "e82a3661-ac83-4cd6-b2cb-f05ddd85c4cf")
 		)
 		(embedded_fonts no)
@@ -3337,7 +4103,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3348,7 +4114,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3359,7 +4125,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C20917"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cd9ef886-cf72-467e-971e-db10e2ab8216")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "AO3400A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3f7d7a0d-bda3-422e-a512-0a751c17ae82")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Alpha & Omega Semicon"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "64153688-468b-45c4-8ea9-90511017fb1c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "SOT?23*")
 		(path "/d02b2d41-2278-483b-8c8e-563a7a61457c")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3634,6 +4448,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/BAT_RAW")
+			(pinfunction "G_1")
+			(pintype "input")
 			(uuid "db18fec6-1d83-4e94-b8b0-b32a392c0c13")
 		)
 		(pad "2" smd roundrect
@@ -3642,6 +4458,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pinfunction "S_2")
+			(pintype "passive")
 			(uuid "284c862b-94d9-49e4-86f8-86294b941f4c")
 		)
 		(pad "3" smd roundrect
@@ -3650,6 +4468,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/Q2_GATE")
+			(pinfunction "D_3")
+			(pintype "passive")
 			(uuid "72a67de5-f431-419b-a420-688915bbae81")
 		)
 		(embedded_fonts no)
@@ -3707,7 +4527,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3718,7 +4538,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C45783"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "06fea5d5-c560-4b7e-aecd-21961360caf5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL21A226MAQNNNE"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fc6a0a3c-2256-47b4-b399-fd00d1d773fd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "10af475f-8086-4672-a72e-427f817be864")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/e9789030-87a5-4ffc-8207-7657affcd442")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3781,6 +4649,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VBAT")
+			(pintype "passive")
 			(uuid "35f7d06b-67a9-4b6f-809d-3dba8d062731")
 		)
 		(pad "2" smd roundrect
@@ -3789,6 +4658,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "47049433-40a7-4219-abbf-0b8da5cbff91")
 		)
 		(embedded_fonts no)
@@ -3846,7 +4716,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Fiducial Marker"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3857,7 +4727,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "Fiducial*")
 		(path "/988223e3-bbd5-4fd8-aef1-100c71e291ee")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr smd exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -4202,7 +5081,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4213,7 +5092,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Single D Flip-Flop, Low-Voltage CMOS"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4224,7 +5103,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C7425509"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a204762f-717c-4f02-b739-208a39424254")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "AiP74LVC1G74YA8.TR"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4a850f8c-cab8-45d7-82b9-c7d4c9376671")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Wuxi I-core Elec"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "53e0056e-4cdf-4bf3-995c-24eca96bb511")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "SSOP* VSSOP*")
 		(path "/492ec2df-7671-41ae-bfdb-5f340f6e23df")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1" "7" "6" "8" "4" "5" "3")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4409,6 +5336,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/PWR_CLK")
+			(pinfunction "C_1")
+			(pintype "input")
 			(uuid "dc0cff66-512f-4572-9040-84dd57a5cc14")
 		)
 		(pad "2" smd roundrect
@@ -4417,6 +5346,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/PWR_N")
+			(pinfunction "D_2")
+			(pintype "input")
 			(uuid "152c5e55-b0ca-4f28-b2f3-b35412c6b47b")
 		)
 		(pad "3" smd roundrect
@@ -4425,6 +5356,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/PWR_N")
+			(pinfunction "~{Q}_3")
+			(pintype "output")
 			(uuid "dc2a662d-aa39-41a5-8918-2cf79e50eaa8")
 		)
 		(pad "4" smd roundrect
@@ -4433,6 +5366,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pinfunction "GND_4")
+			(pintype "power_in")
 			(uuid "f7e98621-e13a-4e44-9317-f32c014875b8")
 		)
 		(pad "5" smd roundrect
@@ -4441,6 +5376,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U6-Q-Pad5)")
+			(pinfunction "Q_5")
+			(pintype "output+no_connect")
 			(uuid "f01b9c3f-d729-4b70-879f-16a44f2feee0")
 		)
 		(pad "6" smd roundrect
@@ -4449,6 +5386,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/PWR_CLR")
+			(pinfunction "~{CLR}_6")
+			(pintype "input")
 			(uuid "bb0a852a-e68d-40fb-9762-4f217e00a949")
 		)
 		(pad "7" smd roundrect
@@ -4457,6 +5396,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VBAT")
+			(pinfunction "~{PRE}_7")
+			(pintype "input")
 			(uuid "468bde83-4926-412e-8e92-5474ecd6f32f")
 		)
 		(pad "8" smd roundrect
@@ -4465,6 +5406,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VBAT")
+			(pinfunction "VCC_8")
+			(pintype "power_in")
 			(uuid "ba10a91b-4944-47dc-804b-bc9dbefbc86f")
 		)
 		(embedded_fonts no)
@@ -4522,7 +5465,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4533,7 +5476,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C49678"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6713c30f-48cf-4aaa-8ddd-2525abc27db3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CC0805KRX7R9BB104"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "23e4df6f-faff-4803-81cc-4edf962ee6e2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7e8cabaf-9717-4b1a-b40f-b10a0510e0e4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/55e6dfff-3d8b-4493-814b-0a33eaeff97c")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4596,6 +5587,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VBAT")
+			(pintype "passive")
 			(uuid "28750944-35ae-4553-a81f-39bac3f2e252")
 		)
 		(pad "2" smd roundrect
@@ -4604,6 +5596,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "5a75364a-3440-4a7d-a977-7bad8a944125")
 		)
 		(embedded_fonts no)
@@ -4661,7 +5654,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4672,7 +5665,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C17415"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9ccd7de0-1d55-4625-b1a7-d66e4250cbb0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F100JT5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2c214c40-64ab-49ed-8b87-8af0b7208efb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a93d084b-ee08-4c4b-ad13-ee77e6cfbe29")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/d2c059e0-91f8-4744-972c-d90340c586ab")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4735,6 +5776,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/VOUT_GW")
+			(pintype "passive")
 			(uuid "04e981cf-fede-4604-bf98-f066fcf2b117")
 		)
 		(pad "2" smd roundrect
@@ -4743,6 +5785,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/WH1_A")
+			(pintype "passive")
 			(uuid "0febb61c-b5f2-4f4d-b4e0-24c86e45774c")
 		)
 		(embedded_fonts no)
@@ -4800,7 +5843,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4811,7 +5854,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C28323"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0f82c56e-3933-4f0a-a2ab-b3cb76f6603f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL21B105KBFNNNE"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b220fd21-30c1-455a-94b6-0fb7010bf812")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "108dceb7-c22a-4873-bda4-5687e3b57e62")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/1b8fb27a-827e-44e5-91d8-f6639265359c")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4874,6 +5965,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/SUPV_VDD")
+			(pintype "passive")
 			(uuid "ce174a7c-bc85-4141-a66d-a55807de58cb")
 		)
 		(pad "2" smd roundrect
@@ -4882,6 +5974,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "8b62e3b9-5958-40f2-8224-81eb2799cd14")
 		)
 		(embedded_fonts no)
@@ -5002,7 +6095,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/afcf6fd3-4967-40c7-a198-cacb24810e96")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5142,6 +6244,8 @@
 			(size 2.2 2.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "Net-(D23-K)")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "d8ac76da-959f-442f-b45b-eb6f6ae7be5e")
 		)
 		(pad "2" smd rect
@@ -5149,6 +6253,8 @@
 			(size 1.25 2.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "Net-(D21-K)")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "435eab08-f7ad-475f-bd24-46a8db6f591c")
 		)
 		(embedded_fonts no)
@@ -5206,7 +6312,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "N-MOSFET transistor, gate/source/drain"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5217,7 +6323,54 @@
 				)
 			)
 		)
+		(property "LCSC" "C37130"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3f3037e3-356c-47ac-aabb-059ec158a9ca")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "AO3422"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0613b648-5703-47fe-ae33-e532f4bd4d81")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Alpha & Omega Semicon"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ab618e75-2997-4401-b3c4-ab08558ad8c3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/d414ae20-4c7d-4d80-91fe-1f3a91793e57")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5492,6 +6645,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/STERN_EN")
+			(pinfunction "G_1")
+			(pintype "input")
 			(uuid "18e4e041-b3d0-46b8-801d-45921767a9dd")
 		)
 		(pad "2" smd roundrect
@@ -5500,6 +6655,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/FB_GW")
+			(pinfunction "S_2")
+			(pintype "passive")
 			(uuid "d3a56659-ab5f-4135-b9fd-fde6ddb26839")
 		)
 		(pad "3" smd roundrect
@@ -5508,6 +6665,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/WHITE_K")
+			(pinfunction "D_3")
+			(pintype "passive")
 			(uuid "acafca78-4415-482e-99b4-01abd1dedcf3")
 		)
 		(embedded_fonts no)
@@ -5565,7 +6724,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5576,7 +6735,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C17514"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8c2e859b-2148-4f98-8f3c-d8ee5d72e990")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1004T5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cb295414-a7a2-4542-aac4-9ce0cd4600f1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "65b3c5f7-69f2-49c7-bc0c-3164e5894a9e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/b3f5ccf0-ec3e-41ac-90f5-4b9e6af1118c")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5639,6 +6846,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/ICHG")
+			(pintype "passive")
 			(uuid "2dbfa673-aa61-4bc3-ab37-5b1483283321")
 		)
 		(pad "2" smd roundrect
@@ -5647,6 +6855,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "a2e19d9f-a228-48f0-bc2a-528ae75d6a21")
 		)
 		(embedded_fonts no)
@@ -5704,7 +6913,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5715,7 +6924,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C15850"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3c7b336e-372d-4489-b3e5-9b81f7583ca5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL21A106KAYNNNE"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7ec032bd-cdc0-42d1-bed4-7316fa747785")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d39f74a1-348b-4474-bb6f-9863b02212eb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/e1fce637-aefb-46db-a4a4-933b7e330c5d")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5778,6 +7035,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VBUS")
+			(pintype "passive")
 			(uuid "023900ba-b87f-459e-a262-af37036c348c")
 		)
 		(pad "2" smd roundrect
@@ -5786,6 +7044,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "320cad3d-4325-4d94-ad01-6c722ddc9491")
 		)
 		(embedded_fonts no)
@@ -5843,7 +7102,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5854,7 +7113,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C49678"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5b0480a6-c521-46cd-92b8-de9c86751c07")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CC0805KRX7R9BB104"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f31986b4-c7af-44c4-8049-c377cf8ff882")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8f3448a3-d8f6-480d-a760-4b69a7fe6375")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/969dac0f-f205-4e81-b366-ba9004fc00dc")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5917,6 +7224,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/NCLR")
+			(pintype "passive")
 			(uuid "b748faba-186e-406f-8b50-3f985d00985a")
 		)
 		(pad "2" smd roundrect
@@ -5925,6 +7233,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "fa164716-2cd4-4a0b-bb6c-42f9d11ee499")
 		)
 		(embedded_fonts no)
@@ -5982,7 +7291,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Inductor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6005,7 +7314,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C167971"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4b39f6b0-b380-4009-8c3d-77bc4b3c8812")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "FNR5040S220MT"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3fc2ede9-de60-41ee-b48e-cf6c3a14619c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "cjiang (Changjiang Microelectronics Tech)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3907185c-d9ab-426c-abb2-936a7c025b19")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "Choke_* *Coil* Inductor_* L_*")
 		(path "/2ba0975f-4e35-4571-9d22-8c2cb4346722")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6216,6 +7573,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.178571)
 			(net "/VLED")
+			(pinfunction "1_1")
+			(pintype "passive")
 			(uuid "42709650-5fe6-4e7b-933d-d8c3e470b466")
 		)
 		(pad "2" smd roundrect
@@ -6224,6 +7583,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.178571)
 			(net "/SW_GW")
+			(pinfunction "2_2")
+			(pintype "passive")
 			(uuid "0c5c2a66-cefe-4cec-90b0-b82d4e697a58")
 		)
 		(embedded_fonts no)
@@ -6281,7 +7642,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6292,7 +7653,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C149504"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "127da474-8434-487b-8be0-806d832c1d62")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1003T5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7e8b5724-e7c3-4e34-b298-80eb4044ea34")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0598a09e-b0c7-4da9-a7a8-5365fc3fea41")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/94623e76-44b2-4c13-95c1-6a90e806413c")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6355,6 +7764,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/CHG_D2")
+			(pintype "passive")
 			(uuid "a01bad27-e3b3-4206-86b9-2633579635f2")
 		)
 		(pad "2" smd roundrect
@@ -6363,6 +7773,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "8bc15a6b-c7ef-4e39-850e-38a8ca6856a7")
 		)
 		(embedded_fonts no)
@@ -6420,7 +7831,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6431,7 +7842,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C17513"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d8076aca-07a7-4236-aa24-228cffbb6967")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1001T5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "213bb7e2-f6c8-4234-a018-00317e896ffa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e6e61681-c981-406d-9260-ee000b128ac1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/a18f9a9c-bdec-42b1-b7be-f08947e1df45")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6494,6 +7953,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/BAT_RAW")
+			(pintype "passive")
 			(uuid "325e4b47-e573-448d-b2cb-20983d587149")
 		)
 		(pad "2" smd roundrect
@@ -6502,6 +7962,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/SUPV_VDD")
+			(pintype "passive")
 			(uuid "fc9fb5f7-e1c3-400e-9b24-6b80b59499b0")
 		)
 		(embedded_fonts no)
@@ -6548,7 +8009,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps61165.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6559,7 +8020,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "High-Brightness, White LED Driver, 3V to 18V input voltage range, internal switch, constant current, up to 38V/1.2A output, SOT-23-6"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6570,7 +8031,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C58756"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e0ffc92b-25c8-4623-8d18-e063e68f2d22")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "TPS61165DBVR"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6f049dd7-b348-4d01-b005-d209d171061e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bebdd51f-cfbc-439f-adf9-bfb74e54e5e4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "SOT?23*")
 		(path "/787a1cfd-f0e2-40bb-9a0c-7932766c9214")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "5" "4" "3" "6")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6795,6 +8304,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VLED")
+			(pinfunction "VIN_1")
+			(pintype "power_in")
 			(uuid "486b27a3-3e8d-4c68-8b1c-0ab748d2bbf8")
 		)
 		(pad "2" smd roundrect
@@ -6803,6 +8314,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/RED_CTRL")
+			(pinfunction "CTRL_2")
+			(pintype "input")
 			(uuid "1b521daa-42e8-4771-8df7-7b65ddfc760b")
 		)
 		(pad "3" smd roundrect
@@ -6811,6 +8324,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/SW_RED")
+			(pinfunction "SW_3")
+			(pintype "power_out")
 			(uuid "275821de-b6d7-4e09-9d8f-ec55c3c1ef41")
 		)
 		(pad "4" smd roundrect
@@ -6819,6 +8334,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pinfunction "GND_4")
+			(pintype "power_in")
 			(uuid "2abeba98-8927-4c0b-a734-36a21876a643")
 		)
 		(pad "5" smd roundrect
@@ -6827,6 +8344,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/COMP_RED")
+			(pinfunction "COMP_5")
+			(pintype "output")
 			(uuid "4f65cafd-a603-4001-8b2a-cad063ef0da6")
 		)
 		(pad "6" smd roundrect
@@ -6835,6 +8354,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/FB_RED")
+			(pinfunction "FB_6")
+			(pintype "input")
 			(uuid "e376cdec-f2f3-4d43-92ff-905ed9220ff9")
 		)
 		(embedded_fonts no)
@@ -6892,7 +8413,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6903,7 +8424,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C17513"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cd352d78-70e6-4448-866b-c0e23b58dd50")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1001T5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e1074c3b-2cf3-4260-a70f-f2732c6347c2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b0b8c2d4-f455-42c3-8efe-58246d3b2bd0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/481efc2c-7c51-4f00-a3c3-ba69645cf8fb")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6966,6 +8535,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/CHG_TEST")
+			(pintype "passive")
 			(uuid "025f75d7-70bd-45c9-8f45-ed9c6f4e6c80")
 		)
 		(pad "2" smd roundrect
@@ -6974,6 +8544,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/VBAT")
+			(pintype "passive")
 			(uuid "dcea6cb1-c3ea-4244-b7b9-ba07c6443ff6")
 		)
 		(embedded_fonts no)
@@ -7031,7 +8602,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Diode"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7042,7 +8613,81 @@
 				)
 			)
 		)
+		(property "Sim.Device" "D"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cd4242ca-2575-4206-bdac-8a8b2e74d63f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0cdbd150-cfb9-4111-9221-e8612000e9fe")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C22452"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f8272bae-c842-48bd-932c-ae67ed4e16a3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SS54"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e5f45bb2-ac97-40e4-895b-19cdaa5ee807")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "MDD(Microdiode Semiconductor)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "61d826eb-c39b-404f-9ee1-b3dcac132b72")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
 		(path "/6b87e794-d5bd-4fc0-89a8-95f88e3a84be")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7232,6 +8877,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1388888889)
 			(net "/VBUS")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "0187dcf4-171e-49e3-8cb2-5a7ba60e52d4")
 		)
 		(pad "2" smd roundrect
@@ -7240,6 +8887,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1388888889)
 			(net "/VBUS_J2")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "683990dd-dde1-4414-864f-15ce4daac4fe")
 		)
 		(embedded_fonts no)
@@ -7297,7 +8946,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7308,7 +8957,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C17521"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8942f366-c5de-4a31-92ee-4e1dfb67f0d3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F220KT5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1a543757-8d62-442b-8ae4-d8b5b519e4d8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7975dc7a-65ce-4396-ba95-962a88ebb74b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/c7463271-9e4e-4938-a840-2170e00b845a")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7371,6 +9068,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/FB_RED")
+			(pintype "passive")
 			(uuid "e7df590a-aaa1-4468-85dc-e1aca85149d3")
 		)
 		(pad "2" smd roundrect
@@ -7379,6 +9077,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "5d1c2c3b-0064-4e30-8728-ec8bc4dde4a2")
 		)
 		(embedded_fonts no)
@@ -7436,7 +9135,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Diode"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7447,7 +9146,81 @@
 				)
 			)
 		)
+		(property "Sim.Device" "D"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "85580195-68f1-4786-b136-d55abbe408d9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f92a3836-6efc-45bf-a886-1bcb796c7e8a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C22452"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9f6ac573-6f56-4177-95ba-9b0777811dc7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SS54"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d62d0735-1888-4bf1-938a-00f64da76626")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "MDD(Microdiode Semiconductor)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dd35182e-272d-4a60-9908-c1abb514e2af")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
 		(path "/4e3f2f39-426d-4a82-a17b-3610cce1ed29")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7637,6 +9410,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1388888889)
 			(net "/VBUS")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "6b2a0c7a-996f-40f6-b70a-98b351bb6c40")
 		)
 		(pad "2" smd roundrect
@@ -7645,6 +9420,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1388888889)
 			(net "/VBUS_J1")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "e760eb1e-c4d4-4caf-9f8f-8b4ca9b4b784")
 		)
 		(embedded_fonts no)
@@ -7668,7 +9445,7 @@
 		(descr "Tactile switch, 6.2x6.25 mm, H7.68 mm, J leads, https://www.ckswitches.com/media/1972/ksc6.pdf")
 		(tags "CK C&K SPST")
 		(property "Reference" "SW2"
-			(at 0 -4.24 0)
+			(at 7.28 0 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "fef89a95-b59a-4a59-ab49-5dbfd111c387")
@@ -7741,6 +9518,14 @@
 			)
 		)
 		(path "/faabd829-144a-4118-b80b-790dffa7658b")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7874,6 +9659,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/MODE_BTN")
+			(pinfunction "1_1")
+			(pintype "passive")
 			(uuid "8858959d-cdcb-4260-9fb9-db03c8f78fa9")
 		)
 		(pad "1" smd roundrect
@@ -7882,6 +9669,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/MODE_BTN")
+			(pinfunction "1_1")
+			(pintype "passive")
 			(uuid "88a19d84-7fae-4b93-b173-d1cf81219387")
 		)
 		(pad "2" smd roundrect
@@ -7890,6 +9679,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pinfunction "2_2")
+			(pintype "passive")
 			(uuid "36a9bf30-a6a1-45fb-a5a7-055533eaf976")
 		)
 		(pad "2" smd roundrect
@@ -7898,6 +9689,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pinfunction "2_2")
+			(pintype "passive")
 			(uuid "69d70a62-4f14-4f3d-8297-89ef29898029")
 		)
 		(embedded_fonts no)
@@ -7944,7 +9737,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps61165.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7955,7 +9748,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "High-Brightness, White LED Driver, 3V to 18V input voltage range, internal switch, constant current, up to 38V/1.2A output, SOT-23-6"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7966,7 +9759,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C58756"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e746d8fc-3677-46a5-93b4-804bfc183c89")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "TPS61165DBVR"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "789d9ea1-3d43-4346-b1fc-b406eff0e53d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a653d69c-33f1-4422-a2bc-be6130a3c61f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "SOT?23*")
 		(path "/06a4d7da-f777-4f72-ab61-6a35fd93d393")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "5" "4" "3" "6")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8191,6 +10032,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VLED")
+			(pinfunction "VIN_1")
+			(pintype "power_in")
 			(uuid "d3e82a46-68a6-4c47-907a-e9e6d11239bc")
 		)
 		(pad "2" smd roundrect
@@ -8199,6 +10042,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VLED")
+			(pinfunction "CTRL_2")
+			(pintype "input")
 			(uuid "a05fde25-a86f-4b81-b87a-63be90634380")
 		)
 		(pad "3" smd roundrect
@@ -8207,6 +10052,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/SW_GW")
+			(pinfunction "SW_3")
+			(pintype "power_out")
 			(uuid "568cc940-a5aa-4e48-9d18-6ce39707f0d2")
 		)
 		(pad "4" smd roundrect
@@ -8215,6 +10062,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pinfunction "GND_4")
+			(pintype "power_in")
 			(uuid "2fbf92ab-7c2e-4ff1-a37c-1c8d206bed0c")
 		)
 		(pad "5" smd roundrect
@@ -8223,6 +10072,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/COMP_GW")
+			(pinfunction "COMP_5")
+			(pintype "output")
 			(uuid "71875931-227b-4cc5-bcb6-c80d56cd231d")
 		)
 		(pad "6" smd roundrect
@@ -8231,6 +10082,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/FB_GW")
+			(pinfunction "FB_6")
+			(pintype "input")
 			(uuid "cd85fe1c-3656-42c8-909a-9ec164db2a60")
 		)
 		(embedded_fonts no)
@@ -8288,7 +10141,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Fiducial Marker"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8299,7 +10152,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "Fiducial*")
 		(path "/95253cd8-5ee2-46d5-a45f-9df960fb9e61")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr smd exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -8386,7 +10248,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Inductor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8409,7 +10271,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C167971"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "988808f0-705a-4040-a672-af37f613f905")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "FNR5040S220MT"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4d04220b-ce47-4335-9aad-fd3417512244")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "cjiang (Changjiang Microelectronics Tech)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8562f5d2-c489-4d02-b32b-ca90fc45242b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "Choke_* *Coil* Inductor_* L_*")
 		(path "/cf65625e-4cba-4d4c-8476-df58ebdf23f9")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8620,6 +10530,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.178571)
 			(net "/VLED")
+			(pinfunction "1_1")
+			(pintype "passive")
 			(uuid "a36aa30c-1a57-44f7-8e7e-3b8468315b66")
 		)
 		(pad "2" smd roundrect
@@ -8628,6 +10540,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.178571)
 			(net "/SW_RED")
+			(pinfunction "2_2")
+			(pintype "passive")
 			(uuid "0520de74-4edc-496d-94cb-6c38a822b8ec")
 		)
 		(embedded_fonts no)
@@ -8685,7 +10599,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8696,7 +10610,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C45783"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "db16efe8-cf00-4b72-96b2-748102a8c8eb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL21A226MAQNNNE"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e737c892-c98c-4178-a6e9-6b81bfc136ad")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1e2c1b5c-30e5-41bb-87e9-4ab525247a1b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/b5c31a11-53f0-44f9-861b-e74698f914f3")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8759,6 +10721,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VBUS")
+			(pintype "passive")
 			(uuid "28445dc3-8f46-490c-80f6-6e58bf4cfa22")
 		)
 		(pad "2" smd roundrect
@@ -8767,6 +10730,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "82bc51f5-e9ce-49b1-a192-9a583cff1a58")
 		)
 		(embedded_fonts no)
@@ -8824,7 +10788,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8835,7 +10799,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C17710"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "572cfcae-9927-499b-8543-26b17bb326b6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F4700T5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "70f8de55-ea42-4e59-ae4a-f93808078f05")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c90cb734-8d40-493c-9486-c18e9b7b4e6a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/14f2c477-e513-4304-9382-0032c8332eaf")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8898,6 +10910,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/BAT_RAW")
+			(pintype "passive")
 			(uuid "2fadf003-8ec5-4652-92db-cefc4065123a")
 		)
 		(pad "2" smd roundrect
@@ -8906,6 +10919,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/DW_VCC")
+			(pintype "passive")
 			(uuid "4928207e-4821-4f01-b159-418175280d30")
 		)
 		(embedded_fonts no)
@@ -8963,7 +10977,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8974,7 +10988,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C17415"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7edc6920-40d1-4eec-8c07-ed42d5024f32")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F100JT5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "de03731a-5eb6-41b3-84c8-fc33a6030bf3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a374dfb7-af78-4354-a215-57daf713687b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/3eef08fd-44df-43a6-8419-168094e1b347")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9037,6 +11099,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/VOUT_GW")
+			(pintype "passive")
 			(uuid "b58102b8-cb50-443a-ac7f-f747cd11b9b4")
 		)
 		(pad "2" smd roundrect
@@ -9045,6 +11108,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/WH2_A")
+			(pintype "passive")
 			(uuid "be3e886a-6159-4fd0-b56d-f30429063049")
 		)
 		(embedded_fonts no)
@@ -9102,7 +11166,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9113,7 +11177,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C17724"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "53a80619-608e-4a36-84d1-f63853158180")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F510KT5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "48bd96e3-63aa-475e-9211-06dc1bd99bad")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8e6be98b-b2a4-4ece-8dce-53d47314d965")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/f3692373-5122-447e-99db-be5fab8f8e7c")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9176,6 +11288,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/FB_GW")
+			(pintype "passive")
 			(uuid "48f7bc6a-e89d-4683-9e5e-4a5966751411")
 		)
 		(pad "2" smd roundrect
@@ -9184,6 +11297,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "7bf976f9-fc92-4661-90b7-59a4e0477add")
 		)
 		(embedded_fonts no)
@@ -9241,7 +11355,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Diode"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9252,7 +11366,81 @@
 				)
 			)
 		)
+		(property "Sim.Device" "D"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9051c9a8-576a-40fa-8616-c0e92441ff1a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ea6467c8-90c2-452b-8cc2-3b5ca74d48a8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C22466351"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "390567f2-1635-492d-b96c-d6026217858d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "DSK16"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8c3cfce3-7286-4441-8746-b30515a0fd3b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "hongjiacheng"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3640d4b7-094f-4b0e-b94f-bc6c3273c7b1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
 		(path "/baa7e692-6850-44b8-a51a-54d501ba1d27")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9452,6 +11640,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.2272727273)
 			(net "/VOUT_RED")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "3fff9440-471f-4660-b4fb-226fc8855802")
 		)
 		(pad "2" smd roundrect
@@ -9460,6 +11650,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.2272727273)
 			(net "/SW_RED")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "3a5939aa-fd4d-4bd0-8006-e7cbd8044b18")
 		)
 		(embedded_fonts no)
@@ -9517,7 +11709,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Fiducial Marker"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9528,7 +11720,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "Fiducial*")
 		(path "/dfbd791c-af16-42a2-8185-b981466686a4")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr smd exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -9677,7 +11878,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/6cb8fc77-7a6c-4d4f-8f6c-6d57fde01d97")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -9766,6 +11976,8 @@
 			(size 0.9 2.8)
 			(layers "F.Cu" "F.Mask")
 			(net "Net-(D2-K)")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "5ef1ab81-aed7-4a7b-be35-c510c3717a3e")
 		)
 		(pad "2" smd rect
@@ -9773,6 +11985,8 @@
 			(size 0.9 2.8)
 			(layers "F.Cu" "F.Mask")
 			(net "Net-(D1-K)")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "a1762a56-051c-4d65-8d2f-e8e7d460cb00")
 		)
 		(embedded_fonts no)
@@ -9830,7 +12044,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9841,7 +12055,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C27834"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0bed960a-404c-41da-a2ae-81dfbd610661")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F5101T5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cf634aab-8c6d-422f-86a4-84cc4e867d6f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "afcbdb81-3784-4be6-adcb-bac8ce72bccc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/a0741563-2b74-4ee7-83a2-5fbb9199e304")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9904,6 +12166,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/J2_CC2")
+			(pintype "passive")
 			(uuid "05282b58-7a3a-42b3-8efb-f09514736ff4")
 		)
 		(pad "2" smd roundrect
@@ -9912,6 +12175,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "19e5cefc-9afb-41b9-874a-5c255d759e2f")
 		)
 		(embedded_fonts no)
@@ -9969,7 +12233,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9980,7 +12244,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C17408"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6a684b40-096a-4b3e-8d5e-674f62b42a2e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1000T5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a4b31557-e123-4782-9a72-9e3756b87741")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5553319f-ef5a-4d61-8d8a-d32e9b592ec5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/ab4a70fe-f925-4387-98fb-24c836c41308")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10043,6 +12355,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/CHG_D1")
+			(pintype "passive")
 			(uuid "40ab75c7-1556-4afb-8004-311ad58391ad")
 		)
 		(pad "2" smd roundrect
@@ -10051,6 +12364,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "Net-(D31-A)")
+			(pintype "passive")
 			(uuid "41dbb6e9-0613-4a70-9c76-19a3e331bf72")
 		)
 		(embedded_fonts no)
@@ -10171,7 +12485,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/5094eaa5-3567-4cff-b6e6-7dff2ce880c5")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10311,6 +12634,8 @@
 			(size 2.2 2.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "Net-(D21-K)")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "bd2b2a17-6c37-4963-b980-99c09cd6bf83")
 		)
 		(pad "2" smd rect
@@ -10318,6 +12643,8 @@
 			(size 1.25 2.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/WH2_A")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "10f172c4-bfd3-4534-8599-f52b3c8194b5")
 		)
 		(embedded_fonts no)
@@ -10375,7 +12702,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10386,7 +12713,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C1779"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c4eac527-ffa6-4723-9348-6ba97ceb79ce")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL21A475KAQNNNE"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4482a91b-ef98-4768-96ec-3643f4c7cc8d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1bc3b92b-c9ff-4dc5-98b0-2eee8e35c962")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/12bba935-9266-48f1-aa61-e4cf51b266f6")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10449,6 +12824,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VLED")
+			(pintype "passive")
 			(uuid "9b295806-d2aa-4461-86a1-a6ea0f38fcfc")
 		)
 		(pad "2" smd roundrect
@@ -10457,6 +12833,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "412007cc-17f0-47bb-9499-7886378e4b72")
 		)
 		(embedded_fonts no)
@@ -10514,7 +12891,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "N-MOSFET transistor, gate/source/drain"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10525,7 +12902,54 @@
 				)
 			)
 		)
+		(property "LCSC" "C37130"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e8451686-2dd2-4169-ae7d-364d1f16878c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "AO3422"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d2a5cad7-76d2-4f35-930a-92d355c8a47a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Alpha & Omega Semicon"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "66c2ca2b-9f16-4357-9b6b-7cebcc3c2333")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/56743a86-663e-4b27-b0be-be3fea4b5e52")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10800,6 +13224,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/NAV_EN")
+			(pinfunction "G_1")
+			(pintype "input")
 			(uuid "da16ce07-32fd-4fc8-a600-21c817756518")
 		)
 		(pad "2" smd roundrect
@@ -10808,6 +13234,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/FB_GW")
+			(pinfunction "S_2")
+			(pintype "passive")
 			(uuid "9c7b1261-3e9a-4d03-a0c5-3722a45236fb")
 		)
 		(pad "3" smd roundrect
@@ -10816,6 +13244,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GREEN_K")
+			(pinfunction "D_3")
+			(pintype "passive")
 			(uuid "7bc32627-a7c2-47ae-bb02-c9b0e061cca1")
 		)
 		(embedded_fonts no)
@@ -10873,7 +13303,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10884,7 +13314,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C49678"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "372fbaea-3cd0-4364-abe1-d06c0f365b1e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CC0805KRX7R9BB104"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "774904da-0612-479d-a4b8-1d813c436826")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6c92d7c8-0f05-4272-9570-a6cf87357e3b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/1e36d8c1-47e3-47c6-a051-26ec3495b912")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10947,6 +13425,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/MODE_BTN")
+			(pintype "passive")
 			(uuid "a9cee61e-fc18-4283-990c-1355e29af9bb")
 		)
 		(pad "2" smd roundrect
@@ -10955,6 +13434,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "4fc9f14c-da2f-449e-a4e7-610c2735aa87")
 		)
 		(embedded_fonts no)
@@ -11012,7 +13492,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11023,7 +13503,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C45783"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3fdd69a0-7bea-4fae-ba7d-415658bf6a91")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL21A226MAQNNNE"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b29eed55-ddc1-402e-a4b8-4eb0b0a1dd6b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "15d29089-6b3f-43d5-be82-e30d8dfff87d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/cf30255c-65c9-4cbc-b541-d3a37b30c0ae")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11086,6 +13614,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/CHG_BAT")
+			(pintype "passive")
 			(uuid "21a735ed-d473-454d-9d2d-a0f1d6f78fd3")
 		)
 		(pad "2" smd roundrect
@@ -11094,6 +13623,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "d38047a8-1e38-4f79-a7a7-b0533a84840b")
 		)
 		(embedded_fonts no)
@@ -11213,7 +13743,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/9d9805f9-af78-420b-896a-678928f3d4a3")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -11302,6 +13841,8 @@
 			(size 0.9 2.8)
 			(layers "F.Cu" "F.Mask")
 			(net "Net-(D1-K)")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "ea1dc0ca-402b-4320-bb11-e8a33721b26f")
 		)
 		(pad "2" smd rect
@@ -11309,6 +13850,8 @@
 			(size 0.9 2.8)
 			(layers "F.Cu" "F.Mask")
 			(net "/VOUT_GW")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "4b0fa349-93d3-4c3c-99a3-8359deb6ab9f")
 		)
 		(embedded_fonts no)
@@ -11428,7 +13971,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/d49ebaaf-d0e0-4102-8a59-520fbe2b52f3")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -11517,6 +14069,8 @@
 			(size 0.9 2.8)
 			(layers "F.Cu" "F.Mask")
 			(net "/GREEN_K")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "a94aa9e6-a7c4-40fd-bda9-98ad98813f2f")
 		)
 		(pad "2" smd rect
@@ -11524,6 +14078,8 @@
 			(size 0.9 2.8)
 			(layers "F.Cu" "F.Mask")
 			(net "Net-(D2-K)")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "028132bd-be5a-4484-9375-421199324f28")
 		)
 		(embedded_fonts no)
@@ -11581,7 +14137,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11592,7 +14148,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C17713"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "679218bc-c710-42c6-a2ad-b3e6e0191921")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F4702T5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b1aa2ae3-824d-47db-809a-54adaee9aaa0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "407807a3-a9f1-404c-a15c-3b5bcba028b3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/d151002f-c640-4287-a06d-deca1ae37fca")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11655,6 +14259,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/VBAT")
+			(pintype "passive")
 			(uuid "c9ed4cc1-e2a4-4698-958c-d87d1ce86e50")
 		)
 		(pad "2" smd roundrect
@@ -11663,6 +14268,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/PWR_BTN")
+			(pintype "passive")
 			(uuid "94c5bdbb-eeed-4da0-be2e-2e418c664a0f")
 		)
 		(embedded_fonts no)
@@ -11720,7 +14326,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11731,7 +14337,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C49678"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6159d3ff-74d3-4d9e-a21a-d1539269c4ee")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CC0805KRX7R9BB104"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c0a2d971-2d84-40a2-932b-65be0104865c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "97ea49a1-bc72-4cf4-808f-4f11079f2761")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/4143571d-6a9f-40ea-8d29-4d42650f33c2")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11794,6 +14448,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VBAT")
+			(pintype "passive")
 			(uuid "9ef710e8-4894-468d-9029-42fa5eb97721")
 		)
 		(pad "2" smd roundrect
@@ -11802,6 +14457,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "15cca569-8b4b-40de-ac6f-b73baa5c727b")
 		)
 		(embedded_fonts no)
@@ -11859,7 +14515,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11870,7 +14526,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C17514"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "27e90e3c-dc98-4e19-81ae-b5fc71b28ddd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1004T5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3a8dc3c7-61e6-4eda-bbd1-88b3e9edfd4f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "46aa69b7-2f21-4b34-96d0-f473bd84025a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/3690337d-586a-49fe-b175-c697b7df9eff")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11933,6 +14637,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/VBAT")
+			(pintype "passive")
 			(uuid "13f5bf0d-5a53-409a-b0df-cb8e4c9472a6")
 		)
 		(pad "2" smd roundrect
@@ -11941,6 +14646,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/Q2_GATE")
+			(pintype "passive")
 			(uuid "f9b2e0b4-6860-4982-9a56-4667ae3e28a3")
 		)
 		(embedded_fonts no)
@@ -11986,7 +14692,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2009081935_INJOINIC-IP2312U-VSET_C605432.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11997,7 +14703,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "1-cell Li-ion synchronous buck charger, 4.2 V, ICC = 135000/RICHG, ESOP-8"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12008,7 +14714,54 @@
 				)
 			)
 		)
+		(property "LCSC" "C605432"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fa353e53-869f-4482-a57c-561400f06e4f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "IP2312U_VSET"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5454c5e0-ad44-4c0f-9102-b124ab1b80b7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "INJOINIC"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c7bc423d-ea31-4d12-9373-51266ef91357")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/e6603ef9-55ff-4beb-8705-cdf5310def57")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "8" "1" "3" "9" "7" "5" "2" "6" "4")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12094,6 +14847,8 @@
 			(size 1.5 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/CHG_D1")
+			(pinfunction "D1_1")
+			(pintype "bidirectional")
 			(uuid "055e7705-1e74-42b4-9f4e-521382cee368")
 		)
 		(pad "2" smd rect
@@ -12101,6 +14856,8 @@
 			(size 1.5 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/CHG_TEST")
+			(pinfunction "TEST_2")
+			(pintype "passive")
 			(uuid "c97d0fa6-768e-44f5-bea5-f4e986160032")
 		)
 		(pad "3" smd rect
@@ -12108,6 +14865,8 @@
 			(size 1.5 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/CHG_D2")
+			(pinfunction "D2_3")
+			(pintype "output")
 			(uuid "168f415c-5584-4e5a-9c6a-de5d580a31f8")
 		)
 		(pad "4" smd rect
@@ -12115,6 +14874,8 @@
 			(size 1.5 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/NTC")
+			(pinfunction "NTC_4")
+			(pintype "passive")
 			(uuid "59946c2a-4a89-48da-b9dc-1ba5f852c225")
 		)
 		(pad "5" smd rect
@@ -12122,6 +14883,8 @@
 			(size 1.5 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/CHG_BAT")
+			(pinfunction "BAT_5")
+			(pintype "power_in")
 			(uuid "5e43b6a1-4c5e-4670-ae6b-73d0aa2e6c65")
 		)
 		(pad "6" smd rect
@@ -12129,6 +14892,8 @@
 			(size 1.5 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/ICHG")
+			(pinfunction "ICHG_6")
+			(pintype "passive")
 			(uuid "89e19e60-2af6-4605-aa40-91346961286b")
 		)
 		(pad "7" smd rect
@@ -12136,6 +14901,8 @@
 			(size 1.5 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/CHG_SW")
+			(pinfunction "SW_7")
+			(pintype "power_out")
 			(uuid "dd6d75ea-069b-4d52-bdc8-1c7ebc79542b")
 		)
 		(pad "8" smd rect
@@ -12143,6 +14910,8 @@
 			(size 1.5 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/VBUS")
+			(pinfunction "VIN_8")
+			(pintype "power_in")
 			(uuid "48d8f0f6-4fb4-4324-8615-e44a7e4efa2a")
 		)
 		(pad "9" smd rect
@@ -12150,6 +14919,8 @@
 			(size 2.4 3.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/GND")
+			(pinfunction "GND_9")
+			(pintype "power_in")
 			(uuid "8724d58d-b46c-43f1-b4be-25f74c776dde")
 		)
 		(embedded_fonts no)
@@ -12185,7 +14956,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2404071515_Shanghai-Siproin-Microelectronics-SSP61CN3002MR_C277905.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12196,7 +14967,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Voltage detector, 3.0 V +-2%, N-ch open drain, 0.9 uA, SOT-23"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12207,7 +14978,54 @@
 				)
 			)
 		)
+		(property "LCSC" "C277905"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a743d75b-716b-4efe-8ed9-148ef0fb7b2b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SSP61CN3002MR"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "67e6bb33-a95a-43e1-a664-9b6c9f6f70a6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Shanghai Siproin Microelectronics"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6d47f596-8389-439b-b668-73cf05e8af6b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/15dc71a3-2be1-40d6-83c4-b83cc6a0e2d3")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "3" "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12482,6 +15300,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/PWR_CLR")
+			(pinfunction "~{VOUT}_1")
+			(pintype "open_collector")
 			(uuid "d651829e-5ab9-4102-bb39-dde9cbdb129b")
 		)
 		(pad "2" smd roundrect
@@ -12490,6 +15310,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pinfunction "VSS_2")
+			(pintype "power_in")
 			(uuid "4c246cce-e3da-4261-b93b-bcda0c00103d")
 		)
 		(pad "3" smd roundrect
@@ -12498,6 +15320,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/SUPV_VDD")
+			(pinfunction "VIN_3")
+			(pintype "power_in")
 			(uuid "f0b4fac3-5790-4c46-bf56-a19f0e00f536")
 		)
 		(embedded_fonts no)
@@ -12555,7 +15379,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12566,7 +15390,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C49678"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0a8ef823-2929-4680-8ce4-4b8a140f1fef")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CC0805KRX7R9BB104"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "619e0a2b-4177-4c45-ab05-a72e83a1d633")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6d3830ed-13c3-4a6d-b79a-cddcbece2568")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/d6da15cb-b971-48f2-8397-96b70fe8e739")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12629,6 +15501,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VBAT")
+			(pintype "passive")
 			(uuid "4b65e64e-3960-4622-a655-de5e97d90b4d")
 		)
 		(pad "2" smd roundrect
@@ -12637,6 +15510,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/Q6_GATE")
+			(pintype "passive")
 			(uuid "dacfa065-9c2e-43f7-a444-b050d79cda93")
 		)
 		(embedded_fonts no)
@@ -12694,7 +15568,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12705,7 +15579,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C15850"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ea04b853-b0b4-4707-8960-c5680f395587")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL21A106KAYNNNE"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d69e49c9-2cfa-4f12-879c-55d593cab06e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2cf75c58-a5d5-4493-8fac-81a01586bce3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/d050e73e-0102-4a68-ba7d-59a6fd8b8a64")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12768,6 +15690,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VBAT")
+			(pintype "passive")
 			(uuid "24ec7e96-09ee-40d5-a5b4-e4b83a1391f3")
 		)
 		(pad "2" smd roundrect
@@ -12776,6 +15699,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "ea27f0cc-966a-44a1-9c77-7d1ccb3a509f")
 		)
 		(embedded_fonts no)
@@ -12833,7 +15757,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Diode"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12844,7 +15768,81 @@
 				)
 			)
 		)
+		(property "Sim.Device" "D"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3b218eac-28b8-4578-bc2d-4138837b8781")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2cd3c73f-e7c0-4e3a-9cbe-1ed6e137e8a0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C22466351"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "681b6fc6-05df-42b4-9117-3edc198fbf8b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "DSK16"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "51cbae1c-5eb5-4e02-86b7-e78a50a6ad90")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "hongjiacheng"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0483fc84-2929-4550-85a6-d72a94351832")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
 		(path "/eb925dee-a8cc-44f7-903c-7308709205fb")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -13044,6 +16042,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.2272727273)
 			(net "/VOUT_GW")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "15957743-220f-4ab0-b72f-445887dff1da")
 		)
 		(pad "2" smd roundrect
@@ -13052,6 +16052,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.2272727273)
 			(net "/SW_GW")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "41eec90c-ca5b-4bbc-a6e0-6bc845d0583a")
 		)
 		(embedded_fonts no)
@@ -13108,7 +16110,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Red 3528 LED, 400/700/1000 mcd at 20 mA, 120 deg"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13119,7 +16121,68 @@
 				)
 			)
 		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "731b4e80-c9bf-4a98-8b7a-cffa94753db6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C440441"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b7c39389-577f-4bcd-847d-d24e1b5eef57")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "TJ-S3528UG6W9TLC2R-A5"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7e22b775-caec-4fa1-8317-a71d04992a8b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "TOGIALED"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "09dd92c4-3541-43f0-a388-b411a46b49b2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/b88802e1-939a-4133-88f1-7c5a46f5d8ae")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -13173,6 +16236,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1)
 			(net "/WRONG_POL_K")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "7dae638d-fa17-487a-8189-48c05d43ebef")
 		)
 		(pad "2" smd roundrect
@@ -13181,6 +16246,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1)
 			(net "/BAT_N")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "e24b7fee-83af-4379-8fe9-30ce46f76af9")
 		)
 		(embedded_fonts no)
@@ -13238,7 +16305,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13249,7 +16316,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C17415"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "732fbab9-9f35-4e07-8c0b-b196ac41ea76")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F100JT5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e6e63512-8ef5-40aa-8aaf-4a38f3fd4f3c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "12d22354-19cf-4aa1-9ec1-d373b1d54373")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/bcaa8b16-8392-4eac-a830-bfba058cc560")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -13312,6 +16427,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/FB_RED")
+			(pintype "passive")
 			(uuid "083008fa-f400-4c25-ab10-2fc35c901148")
 		)
 		(pad "2" smd roundrect
@@ -13320,6 +16436,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "d0d520df-1163-4b8f-ade9-2df2ae046813")
 		)
 		(embedded_fonts no)
@@ -13377,7 +16494,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13388,7 +16505,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C149504"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "72b53302-0773-4ab1-9276-dbe83938adcc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1003T5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0b275235-2506-4947-89c5-7a34bc2c6149")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "46fba6bf-49a4-4019-976d-8d10f9eab4d6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/52524526-2300-440e-bb4d-1607ead7f044")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -13451,6 +16616,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/ICHG")
+			(pintype "passive")
 			(uuid "506d18cb-f204-492b-8594-3c11bda46841")
 		)
 		(pad "2" smd roundrect
@@ -13459,6 +16625,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "d297c9a3-1401-4708-968d-6361061b7a59")
 		)
 		(embedded_fonts no)
@@ -13516,7 +16683,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Shielded inductor 1 uH, 12 mohm, 4.9 A, 5040"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13527,7 +16694,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C341029"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f957bd2c-e9ba-4e4e-bc8d-43b410ddc735")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "YNR5040-1R0N"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ebc47e1f-b128-46d8-bab8-cae6ed284dfb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "YJYCOIN"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "de347f24-504c-4e9d-86d1-f2f2b0dbd217")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "Choke_* *Coil* Inductor_* L_*")
 		(path "/ca677fd0-5dd7-407d-9a12-2c6ed345eda2")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -13739,6 +16954,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.178571)
 			(net "/CHG_SW")
+			(pinfunction "1_1")
+			(pintype "passive")
 			(uuid "4d77d91d-2c0f-4e7c-98b6-40c6fb800521")
 		)
 		(pad "2" smd roundrect
@@ -13747,6 +16964,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.178571)
 			(net "/VBAT")
+			(pinfunction "2_2")
+			(pintype "passive")
 			(uuid "41cfa9ab-d14b-4140-9fd6-64fcada02ca9")
 		)
 		(embedded_fonts no)
@@ -13804,7 +17023,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "test point"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13815,7 +17034,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "Pin* Test*")
 		(path "/7c3731dc-6cf9-4d24-a5be-b98b63f3be37")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -13857,6 +17085,8 @@
 			(size 1.5 1.5)
 			(layers "F.Cu" "F.Mask")
 			(net "/VBAT")
+			(pinfunction "1_1")
+			(pintype "passive")
 			(uuid "896c52a0-dc92-443f-90f0-34f1f0a71fdf")
 		)
 		(embedded_fonts no)
@@ -13992,6 +17222,14 @@
 			)
 		)
 		(path "/a6af59d6-458a-4cf1-9c19-31f95638be70")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -14163,6 +17401,8 @@
 			(size 7.77 7.35)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/BAT_RAW")
+			(pinfunction "+_1")
+			(pintype "passive")
 			(uuid "bd0c7633-7791-489d-a470-60b6c7521b0d")
 		)
 		(pad "2" smd rect
@@ -14170,6 +17410,8 @@
 			(size 7.77 7.35)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/BAT_N")
+			(pinfunction "-_2")
+			(pintype "passive")
 			(uuid "a3edc93b-6c6d-47fe-a649-e2abd2c1db47")
 		)
 		(embedded_fonts no)
@@ -14227,7 +17469,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14238,7 +17480,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C2934267"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "805c4956-93b5-4585-814f-30401199d22b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "FRL0805FR500TS"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4a0056cb-5fe2-493b-b0ce-156005288674")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "FOJAN"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e2b735a8-71e0-4a3f-9a77-f7ebbfcb7bff")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/443d96e4-5779-4ccc-a17b-736cf4a8e23f")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -14301,6 +17591,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/VBAT")
+			(pintype "passive")
 			(uuid "c8d46ed2-de27-4bf2-b310-0453eb87f221")
 		)
 		(pad "2" smd roundrect
@@ -14309,6 +17600,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/CHG_BAT")
+			(pintype "passive")
 			(uuid "c4109869-0678-4cdb-b81f-19c1d33182ed")
 		)
 		(embedded_fonts no)
@@ -14355,7 +17647,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14366,7 +17658,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14377,7 +17669,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C20917"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d97c9632-942d-4f86-a4af-4514a513be94")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "AO3400A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "31b0b5cc-7102-4fae-8fa6-8f7106daf225")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Alpha & Omega Semicon"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e771c83d-5930-42e4-9cc3-09220632fb82")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "SOT?23*")
 		(path "/9629f5dd-ff68-470f-b811-028b1dfb0372")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -14652,6 +17992,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/STERN_EN")
+			(pinfunction "G_1")
+			(pintype "input")
 			(uuid "5a824992-cd95-4347-9168-883a1536bd37")
 		)
 		(pad "2" smd roundrect
@@ -14660,6 +18002,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pinfunction "S_2")
+			(pintype "passive")
 			(uuid "e4485b13-a128-4047-8b9e-1677d6830148")
 		)
 		(pad "3" smd roundrect
@@ -14668,6 +18012,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(Q1-D)")
+			(pinfunction "D_3")
+			(pintype "passive")
 			(uuid "71959ad5-ba68-4687-9714-a35f70c5d7b1")
 		)
 		(embedded_fonts no)
@@ -14725,7 +18071,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14736,7 +18082,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C49678"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3a420e07-fb86-4009-a6bf-98cb4b7ee3d5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CC0805KRX7R9BB104"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fc902855-28f1-4030-89f6-b15a9b3d44d7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "604930ab-0d6c-4584-981b-eccb705022a4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/5e95b170-bbd9-4216-b461-ad27fa68e1cc")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -14799,6 +18193,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/DW_VCC")
+			(pintype "passive")
 			(uuid "ac9de895-3009-4ed7-a47b-86e43e051305")
 		)
 		(pad "2" smd roundrect
@@ -14807,6 +18202,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/BAT_N")
+			(pintype "passive")
 			(uuid "8534d9ef-0501-45a3-9f4f-77f16ec7519b")
 		)
 		(embedded_fonts no)
@@ -14853,7 +18249,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14864,7 +18260,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "-4.0A Id, -30V Vds, P-Channel MOSFET, SOT-23"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14875,7 +18271,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C15127"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f947aa07-e4a2-4820-b21c-2e0853b184ce")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "AO3401A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1899a432-8216-487a-93e6-c0058daabf6d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Alpha & Omega Semicon"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "84c473a5-5b5d-48cd-8b12-9e9a5560ede8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "SOT?23*")
 		(path "/59685d9d-d28e-4fd0-9983-e66f35743b09")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15150,6 +18594,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/Q6_GATE")
+			(pinfunction "G_1")
+			(pintype "input")
 			(uuid "b2fa1324-2461-4dd4-b301-5490755387e8")
 		)
 		(pad "2" smd roundrect
@@ -15158,6 +18604,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VBAT")
+			(pinfunction "S_2")
+			(pintype "passive")
 			(uuid "4229605a-22a6-4b58-8194-34691b5eddc2")
 		)
 		(pad "3" smd roundrect
@@ -15166,6 +18614,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VLED")
+			(pinfunction "D_3")
+			(pintype "passive")
 			(uuid "c11b9734-4c0f-4d3e-adf3-8ae92bcee5ba")
 		)
 		(embedded_fonts no)
@@ -15223,7 +18673,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15234,7 +18684,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C137529"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "351fab06-fc93-4c98-84ef-decdafce985f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-073R9L"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3f547bdb-b618-4620-97f4-8f33b3f20e05")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cbecfa6d-6311-4414-ba2a-9b39b789f20b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/a720df52-900f-4091-b68b-0b174b6fc0a1")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15297,6 +18795,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/FB_GW")
+			(pintype "passive")
 			(uuid "f31c96ca-e6fe-4b2b-9177-45ac16a3ee58")
 		)
 		(pad "2" smd roundrect
@@ -15305,6 +18804,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "Net-(Q1-D)")
+			(pintype "passive")
 			(uuid "ebf577d5-6e10-4660-ad3d-04397a9cbc3d")
 		)
 		(embedded_fonts no)
@@ -15362,7 +18862,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15373,7 +18873,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C15850"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8eb3fadb-d552-4d3d-bbec-dece844d70fd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL21A106KAYNNNE"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8460cd9f-3fa2-44cd-9901-e7eb6048f7ac")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "143c8d0c-f6f7-45e8-bf0e-de36ac03916a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/f8574b94-f19f-468f-9501-036f3c00f6a6")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15436,6 +18984,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C23-Pad1)")
+			(pintype "passive")
 			(uuid "7b14a666-fe92-4ef0-9d35-4839ccac0ce3")
 		)
 		(pad "2" smd roundrect
@@ -15444,6 +18993,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "6bffcb19-744a-4f6d-a79a-c6d9a2014aef")
 		)
 		(embedded_fonts no)
@@ -15501,7 +19051,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15512,7 +19062,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C49678"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0ac9651b-387b-4173-934f-db1f18583cf4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CC0805KRX7R9BB104"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "57c6e16d-e5b4-4089-b0c3-72aad6b5d24f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9ba1206b-5850-4d1b-98dc-c5a1cd595493")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/de3696f2-9b9c-4692-b4df-5cf2a98758b1")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15575,6 +19173,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/PWR_CLR")
+			(pintype "passive")
 			(uuid "a00278c6-9709-4360-8bde-52da8a8c904e")
 		)
 		(pad "2" smd roundrect
@@ -15583,6 +19182,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "b7c58e35-b138-461c-9036-6fb4b845adcc")
 		)
 		(embedded_fonts no)
@@ -15629,7 +19229,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.ti.com/lit/gpn/sn74HC14"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15640,7 +19240,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Hex inverter schmitt trigger"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15651,7 +19251,79 @@
 				)
 			)
 		)
-		(path "/9cbc6089-da2a-4e5f-b443-9ea43b856c3e")
+		(property "LCSC" "C5605"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b4d566ed-c66c-4f9f-b09a-0c289d45d8be")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "74HC14D,653"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9179e753-f8e6-434f-aa80-d92d41cdba49")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Nexperia"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e219d668-1cff-4811-bdff-2c66e1d27a74")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "DIP*W7.62mm*")
+		(path "/8c62975f-5480-44be-b486-ab2a4c7a5a43")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+			(unit
+				(name "B")
+				(pins "3" "4")
+			)
+			(unit
+				(name "C")
+				(pins "5" "6")
+			)
+			(unit
+				(name "D")
+				(pins "9" "8")
+			)
+			(unit
+				(name "E")
+				(pins "11" "10")
+			)
+			(unit
+				(name "F")
+				(pins "13" "12")
+			)
+			(unit
+				(name "G")
+				(pins "14" "7")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15876,6 +19548,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/PWR_BTN")
+			(pintype "input")
 			(uuid "3eb374c6-c2bf-4e5d-a6f7-ff70aa75225d")
 		)
 		(pad "2" smd roundrect
@@ -15884,6 +19557,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/PWR_CLK")
+			(pintype "output")
 			(uuid "a006b682-8bd0-4ce3-b0fc-35f5f5ea4455")
 		)
 		(pad "3" smd roundrect
@@ -15892,6 +19566,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/MODE_BTN")
+			(pintype "input")
 			(uuid "1dbb9f8e-e9fb-4228-89e4-cf184f4bcfdc")
 		)
 		(pad "4" smd roundrect
@@ -15900,6 +19575,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/MODE_CLK")
+			(pintype "output")
 			(uuid "cf63835a-8c39-4c2c-97f7-9f686b80d338")
 		)
 		(pad "5" smd roundrect
@@ -15908,6 +19584,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pintype "input")
 			(uuid "e161a3c8-5869-4fe2-b722-e604159eae79")
 		)
 		(pad "6" smd roundrect
@@ -15916,6 +19593,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U5-Pad6)")
+			(pintype "output+no_connect")
 			(uuid "680c4d3c-a547-4f3a-b76b-dd8c87040e45")
 		)
 		(pad "7" smd roundrect
@@ -15924,6 +19602,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pinfunction "GND_7")
+			(pintype "power_in")
 			(uuid "5f30c578-0409-44fd-9c3b-85768af03499")
 		)
 		(pad "8" smd roundrect
@@ -15932,6 +19612,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U5-Pad8)")
+			(pintype "output+no_connect")
 			(uuid "d152a57c-cfac-4568-a854-c34f0f6f1593")
 		)
 		(pad "9" smd roundrect
@@ -15940,6 +19621,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pintype "input")
 			(uuid "9996431c-79fb-4ddc-8554-6d0cd7f67f17")
 		)
 		(pad "10" smd roundrect
@@ -15948,6 +19630,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U5-Pad10)")
+			(pintype "output+no_connect")
 			(uuid "fe6e1a8c-5398-4a5f-b6c9-e88dd69f2a16")
 		)
 		(pad "11" smd roundrect
@@ -15956,6 +19639,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pintype "input")
 			(uuid "3d0fc155-1a60-4a0b-984d-a7d7e82f031f")
 		)
 		(pad "12" smd roundrect
@@ -15964,6 +19648,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U5-Pad12)")
+			(pintype "output+no_connect")
 			(uuid "53b10de4-2b6c-40fd-ae35-c2a537173040")
 		)
 		(pad "13" smd roundrect
@@ -15972,6 +19657,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pintype "input")
 			(uuid "6e1a7954-cda1-4cef-b570-da4120dab337")
 		)
 		(pad "14" smd roundrect
@@ -15980,6 +19666,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VBAT")
+			(pinfunction "VCC_14")
+			(pintype "power_in")
 			(uuid "0fff95e7-41bc-4d4c-8586-031cc08a96e6")
 		)
 		(embedded_fonts no)
@@ -16037,7 +19725,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16048,7 +19736,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C17840"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "33c419bd-ad94-48fc-a514-ef6b841dda1a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F8202T5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1c6e436e-f368-4b2a-9d3a-01b86191f9df")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "88a03b53-5a73-41f6-bc5f-208d9a5aef86")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/531b8864-93af-4c7d-bb7b-6425b8675841")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16111,6 +19847,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/NTC")
+			(pintype "passive")
 			(uuid "d3e52ddc-e8f4-4310-beb1-a26815627d9a")
 		)
 		(pad "2" smd roundrect
@@ -16119,6 +19856,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "a161e658-6655-4f3f-96e5-7c68b9841bba")
 		)
 		(embedded_fonts no)
@@ -16176,7 +19914,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16187,7 +19925,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C49678"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "610253b1-8ea8-445a-b195-221d0c8b013a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CC0805KRX7R9BB104"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d58ae049-d6b0-49d8-887e-7ddebf22c592")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "26b3b5a7-ba93-4b0b-8b1c-246468be5501")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/a590556f-c250-483d-8a6d-695f4aba56a6")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16250,6 +20036,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/PWR_BTN")
+			(pintype "passive")
 			(uuid "562133a4-aee0-44ea-a93d-d2556216970c")
 		)
 		(pad "2" smd roundrect
@@ -16258,6 +20045,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "c875d789-4713-48a6-bb1a-e0807a3fc690")
 		)
 		(embedded_fonts no)
@@ -16315,7 +20103,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Fiducial Marker"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16326,7 +20114,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "Fiducial*")
 		(path "/8cc12923-9271-4982-bc5f-b07b67215cd7")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr smd exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -16413,7 +20210,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16424,7 +20221,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C17713"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6034bd8a-70c1-48c2-b267-bf3507e5eb5c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F4702T5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2ad4251e-2996-42d6-98f1-50f0f4db9ae8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eaa03d39-7a73-462c-a5e4-a210433e6ca6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/739c6066-c6e0-4ccd-8bf9-c5e03745e782")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16487,6 +20332,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/PWR_N")
+			(pintype "passive")
 			(uuid "0b1917ed-14e0-4702-9bb7-d4ad71ef3540")
 		)
 		(pad "2" smd roundrect
@@ -16495,6 +20341,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/Q6_GATE")
+			(pintype "passive")
 			(uuid "325f1026-05a9-44a3-8aec-8b1becdc272c")
 		)
 		(embedded_fonts no)
@@ -16552,7 +20399,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16563,7 +20410,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C1779"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f262ed48-7d65-411d-b6de-5b99a97ef89a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL21A475KAQNNNE"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7d2f0b45-e4cf-478a-9908-fe3ea7f826f5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "148e9ea2-ad34-4c38-a83b-37ba8c40cb34")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/7c3134ae-efed-4ace-8a5d-8c8211a3c3ee")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16626,6 +20521,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VLED")
+			(pintype "passive")
 			(uuid "84bb976a-d1d6-444e-baaa-335bb8968047")
 		)
 		(pad "2" smd roundrect
@@ -16634,6 +20530,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "941061b9-27b9-4a27-bf12-6206b6d65038")
 		)
 		(embedded_fonts no)
@@ -16691,7 +20588,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16702,7 +20599,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C17415"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "80cb5421-ea85-4048-8887-35be328e82d3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F100JT5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "46abf11a-5035-4a2f-bbdf-be5f2356f4dc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9d728463-d705-4761-aec3-cfaa0a0f8068")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/9e032b28-be0c-4b88-8bb2-3ce99273d440")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16765,6 +20710,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/RED2_K")
+			(pintype "passive")
 			(uuid "edd134bb-d3a9-49b7-b68a-fb5bf68a3b64")
 		)
 		(pad "2" smd roundrect
@@ -16773,6 +20719,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/FB_RED")
+			(pintype "passive")
 			(uuid "3815fb16-7e03-48b2-932e-be75d97b51da")
 		)
 		(embedded_fonts no)
@@ -16819,7 +20766,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/doc?85881"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16830,7 +20777,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "200W unidirectional Transil Transient Voltage Suppressor, 5Vrwm, SMF"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16841,7 +20788,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C19077497"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ad8d0396-9008-41bf-9ba0-d2d5a8dbdff4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SMF5.0A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6a1c3ce5-b49d-4a6b-94fa-dcb2cb6c9545")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "hongjiacheng"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1e285d41-2760-47cb-b989-b8c2c4293c6a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "D*SMF*")
 		(path "/82bb89bf-9963-4327-b93d-9d3474cbb5a1")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17032,6 +21027,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1923076923)
 			(net "/VBUS")
+			(pinfunction "A1_1")
+			(pintype "passive")
 			(uuid "845e7964-21de-4e89-91fa-05757985da4d")
 		)
 		(pad "2" smd roundrect
@@ -17040,6 +21037,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1923076923)
 			(net "/GND")
+			(pinfunction "A2_2")
+			(pintype "passive")
 			(uuid "7cc1c881-b336-406e-9f00-5400290c29f5")
 		)
 		(embedded_fonts no)
@@ -17160,7 +21159,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/88938172-aaf6-4ceb-ab21-0b2a31895770")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17300,6 +21308,8 @@
 			(size 2.2 2.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "Net-(D20-K)")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "7193ba2b-f954-45a1-a75e-14afa5f6e304")
 		)
 		(pad "2" smd rect
@@ -17307,6 +21317,8 @@
 			(size 1.25 2.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/WH1_A")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "f92f0ba2-bee9-40c8-aa3e-56ee113083bb")
 		)
 		(embedded_fonts no)
@@ -17364,7 +21376,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17375,7 +21387,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C5378"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f42fcd2f-5b68-437f-a158-c0580c0aca90")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL21B224KBFNNNE"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "53d7181a-797d-4fb7-90f1-15b88e8b1c6d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "30892a3e-2939-4c57-a02a-46625f98d0ac")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/73a2315b-e6d5-41be-a57b-2a9cb3ac8007")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17438,6 +21498,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/COMP_RED")
+			(pintype "passive")
 			(uuid "730764ca-1bbf-43ea-8719-4a9cc0898c76")
 		)
 		(pad "2" smd roundrect
@@ -17446,6 +21507,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "4a50db9f-6b38-4028-9f15-4b41ba9969d4")
 		)
 		(embedded_fonts no)
@@ -17503,7 +21565,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17514,7 +21576,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C27834"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ff63ffd5-38d5-420d-9b31-a69c5d35bb0f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F5101T5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7ca2b7ca-5521-47f7-84e0-e7f662fb5a8f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "40e476b6-0f6e-41fc-a5ed-dc6f2d1c7f24")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/f94db0e0-e9ae-49ba-a824-c63a60fa1a5e")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17577,6 +21687,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/J2_CC1")
+			(pintype "passive")
 			(uuid "dc810911-d2e7-407d-8466-e53f34abc9ac")
 		)
 		(pad "2" smd roundrect
@@ -17585,6 +21696,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "4b406b46-7b5c-47ab-93f7-af87b4f9f5d8")
 		)
 		(embedded_fonts no)
@@ -17642,7 +21754,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "test point"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17653,7 +21765,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "Pin* Test*")
 		(path "/4bcede7d-e078-45a2-9c7b-2396fc84c74b")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -17695,6 +21816,8 @@
 			(size 1.5 1.5)
 			(layers "F.Cu" "F.Mask")
 			(net "/VLED")
+			(pinfunction "1_1")
+			(pintype "passive")
 			(uuid "c7ae5949-bf57-4774-a2fa-102876c68bd8")
 		)
 		(embedded_fonts no)
@@ -17741,7 +21864,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17752,7 +21875,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C27834"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4de28a1a-4ba7-492f-bc44-ab689ee871d8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F5101T5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b77eaf54-c144-434f-88fa-a31680186fef")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7de7688b-df94-4688-ae08-2898e8ebf322")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/4b6b62ad-4d21-47e4-9e39-718054d6a790")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17815,6 +21986,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/J1_CC1")
+			(pintype "passive")
 			(uuid "6a0e56a7-c61e-486b-a45f-a817f2f7f05b")
 		)
 		(pad "2" smd roundrect
@@ -17823,6 +21995,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "78afe3fe-cadd-4a30-a9b9-b83553581024")
 		)
 		(embedded_fonts no)
@@ -17880,7 +22053,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17891,7 +22064,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C17713"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c2044dc5-b50d-4de8-b54e-3099acd7b7aa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F4702T5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "00a4cc4c-b775-409e-a687-d970428cffd0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ee148ef4-95c1-49d8-954d-a68e3bad39ea")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/e244adc5-c0c9-4609-a56d-d51ed8c471a5")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17954,6 +22175,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/VBAT")
+			(pintype "passive")
 			(uuid "4929c448-83f3-481d-b874-954b4ba826fb")
 		)
 		(pad "2" smd roundrect
@@ -17962,6 +22184,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/MODE_BTN")
+			(pintype "passive")
 			(uuid "be756b2f-1850-4e2f-a272-7021e7e1ac66")
 		)
 		(embedded_fonts no)
@@ -18019,7 +22242,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18030,7 +22253,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C17513"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dc171624-f216-4653-a5df-3479485534c1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1001T5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f9041783-435b-49a0-aeb0-3f868ef42045")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cf530f96-1690-4484-b0fb-223725f51138")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/c2cf69c6-be47-4130-94f5-345595e02e19")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18093,6 +22364,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/WRONG_POL_K")
+			(pintype "passive")
 			(uuid "8a520d0a-6d52-45d6-8966-3630e7c65e0f")
 		)
 		(pad "2" smd roundrect
@@ -18101,6 +22373,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/BAT_RAW")
+			(pintype "passive")
 			(uuid "189abd00-0829-4723-a26a-63de0487b007")
 		)
 		(embedded_fonts no)
@@ -18158,7 +22431,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18169,7 +22442,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C17724"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ebdfdfab-318e-4ff5-9f5b-438b314b5e08")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F510KT5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5a2a0d9a-b80e-4c02-a62c-29c3cc2c56b9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "893fd74e-e744-4197-91f9-433b23a0803e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/fd4966c6-3d93-46e1-9ebe-01cb4a710831")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18232,6 +22553,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/FB_GW")
+			(pintype "passive")
 			(uuid "608f5453-74a6-463b-b2a9-debf748bd632")
 		)
 		(pad "2" smd roundrect
@@ -18240,6 +22562,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/GND")
+			(pintype "passive")
 			(uuid "73708bc5-0107-4940-a0e6-82d42fde5c18")
 		)
 		(embedded_fonts no)
@@ -18297,7 +22620,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18308,7 +22631,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C17408"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0da57afc-26c7-4ee6-9c81-50d5dadc388f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1000T5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0a2f9f9b-3d69-4cbb-aede-affd0e381bef")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e3214432-4189-4b28-be06-61f67f283374")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/faf43f94-f6ba-4429-9c97-f397cbc3db83")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18371,6 +22742,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/VBUS")
+			(pintype "passive")
 			(uuid "3f14b591-8e04-433f-8e27-3f3734d76fac")
 		)
 		(pad "2" smd roundrect
@@ -18379,6 +22751,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "Net-(D32-A)")
+			(pintype "passive")
 			(uuid "92711f89-4b0b-484b-9fda-2b5ad015ed0f")
 		)
 		(embedded_fonts no)
@@ -18425,7 +22798,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_1809192142_XySemi-XB5352A_C154943.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18436,7 +22809,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Single-cell Li-ion protection IC with integrated 45 mohm FETs, 3.2 A overcurrent"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18447,7 +22820,54 @@
 				)
 			)
 		)
+		(property "LCSC" "C154943"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1ea32b06-b689-4255-b798-d38923b30518")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "XB5352A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "07cfcb2c-7c49-4152-95bd-6ee879c5a007")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "XySemi"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4bd6f560-73a2-45a0-a7dc-9a41bcf6e1f7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/52f7ef08-f9de-4efd-bc27-014a38ce8b2f")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "3" "2" "4" "5" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18722,6 +23142,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U2-VT-Pad1)")
+			(pinfunction "VT_1")
+			(pintype "no_connect")
 			(uuid "d9a7ad43-f168-407c-8afd-845af11b3bc4")
 		)
 		(pad "2" smd roundrect
@@ -18730,6 +23152,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/BAT_N")
+			(pinfunction "GND_2")
+			(pintype "power_in")
 			(uuid "97ee8915-4f26-4317-9b9a-20c2a823a6ea")
 		)
 		(pad "3" smd roundrect
@@ -18738,6 +23162,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/DW_VCC")
+			(pinfunction "VDD_3")
+			(pintype "power_in")
 			(uuid "e6138469-111a-4244-804f-ad9874c414f3")
 		)
 		(pad "4" smd roundrect
@@ -18746,6 +23172,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pinfunction "VM_4")
+			(pintype "passive")
 			(uuid "134521e5-32e3-48f0-a37e-c686e59c742c")
 		)
 		(pad "5" smd roundrect
@@ -18754,6 +23182,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GND")
+			(pinfunction "VM_5")
+			(pintype "passive")
 			(uuid "ac83b4ee-8975-4d12-a7d3-9af5a0b41134")
 		)
 		(embedded_fonts no)
@@ -18874,7 +23304,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/2da057f2-072d-4808-94fb-b4f0f18bd497")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19014,6 +23453,8 @@
 			(size 2.2 2.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "Net-(D22-K)")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "695bf30f-af09-4bb2-9032-53791383a93e")
 		)
 		(pad "2" smd rect
@@ -19021,6 +23462,8 @@
 			(size 1.25 2.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "Net-(D20-K)")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "cfddd785-7ee3-4ed8-91c3-84baaaed0fdf")
 		)
 		(embedded_fonts no)
@@ -19078,7 +23521,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19089,7 +23532,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C149504"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5649e713-08d4-4e54-9c17-4dd218afa74a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1003T5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "98c50ce4-fd2a-4bd5-a983-562e507d2a36")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3e7ccbd4-1e8b-4e7d-ad20-a6a8a657e3d2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/77efff64-6373-457c-8824-5294f7d66174")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19152,6 +23643,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/VLED")
+			(pintype "passive")
 			(uuid "1705859b-7ee7-46ad-bce2-06be8b214bce")
 		)
 		(pad "2" smd roundrect
@@ -19160,6 +23652,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/RED_CTRL")
+			(pintype "passive")
 			(uuid "d1a952e8-ad36-4fb8-b39f-755334645f6a")
 		)
 		(embedded_fonts no)
@@ -19217,7 +23710,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19228,7 +23721,55 @@
 				)
 			)
 		)
+		(property "LCSC" "C149504"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d44d3e76-b0dd-4572-b5e2-49d4a4c1cdef")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1003T5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "162ade9b-9ea0-4c28-9923-858da7f5fb5e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ad2d8b6e-6991-462a-a45e-0b04f5f5511c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/a10f9299-1ec3-477a-bd01-bf5d8fc6e03a")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19291,6 +23832,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/VBAT")
+			(pintype "passive")
 			(uuid "b3362b90-9c99-4000-a56b-8c59fedbe66f")
 		)
 		(pad "2" smd roundrect
@@ -19299,6 +23841,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/NCLR")
+			(pintype "passive")
 			(uuid "d7fd1091-9022-408f-a0ad-c43a10a022c9")
 		)
 		(embedded_fonts no)
@@ -19321,7 +23864,7 @@
 		(at 32.3 7.795 180)
 		(descr "SHOU HAN TYPE-C 6PFS 4J-H7.5 IPX8 power-only USB-C receptacle (LCSC C3020034). Pads per datasheet recommended layout; origin at signal pad row, connector opening toward -Y (board edge at y=-7.795). Shell slots 0.4x1.2 approximated as 1.3 mm round plated holes.")
 		(property "Reference" "J2"
-			(at 0.2 -2.705 0)
+			(at 0.2 -1.705 0)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "0491d272-8c30-4c8a-b0bf-22086c4972a8")
@@ -19664,7 +24207,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C2827311"
+		(property "LCSC" "C2827313"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -19678,7 +24221,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "S2-2835SRTA-60MA"
+		(property "MPN" "S2-2835SRTA-150m A"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -19720,7 +24263,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/639ee3c4-bcfa-4fa0-a57f-f59427fd4e98")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19795,6 +24347,8 @@
 			(size 1.25 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(D14-K)")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "96668f78-0949-47fa-86f5-46ac9855216b")
 		)
 		(pad "2" smd rect
@@ -19802,6 +24356,8 @@
 			(size 2.2 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(D13-K)")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "2ad1632f-631f-4b15-8c3e-42991abf7b9c")
 		)
 		(embedded_fonts no)
@@ -19874,7 +24430,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C2827311"
+		(property "LCSC" "C2827313"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -19888,7 +24444,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "S2-2835SRTA-60MA"
+		(property "MPN" "S2-2835SRTA-150m A"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -19930,7 +24486,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/38d9c8eb-1808-4cb7-83d6-90311a8597e7")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20005,6 +24570,8 @@
 			(size 1.25 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(D7-K)")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "7270424d-5c0a-4efc-902d-ac27e85b7262")
 		)
 		(pad "2" smd rect
@@ -20012,6 +24579,8 @@
 			(size 2.2 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(D6-K)")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "d4a7caed-c87c-4870-926a-8252c32d62b1")
 		)
 		(embedded_fonts no)
@@ -20084,7 +24653,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C2827311"
+		(property "LCSC" "C2827313"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -20098,7 +24667,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "S2-2835SRTA-60MA"
+		(property "MPN" "S2-2835SRTA-150m A"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -20140,7 +24709,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/0103cb30-3cee-452b-8da0-021a26c59bda")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20215,6 +24793,8 @@
 			(size 1.25 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/RED2_K")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "589e7eb1-7c78-453f-83c5-a5ae046d9438")
 		)
 		(pad "2" smd rect
@@ -20222,6 +24802,8 @@
 			(size 2.2 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(D16-K)")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "33aed643-4df4-44de-964a-13f698dd6acc")
 		)
 		(embedded_fonts no)
@@ -20294,7 +24876,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C2827311"
+		(property "LCSC" "C2827313"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -20308,7 +24890,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "S2-2835SRTA-60MA"
+		(property "MPN" "S2-2835SRTA-150m A"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -20350,7 +24932,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/a713b4ab-76d7-4cca-ae1f-d8556e3ec857")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20425,6 +25016,8 @@
 			(size 1.25 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/RED1_K")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "64658aca-2dbf-4de3-ab45-01a3afbe24ba")
 		)
 		(pad "2" smd rect
@@ -20432,6 +25025,8 @@
 			(size 2.2 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(D8-K)")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "130d4809-25d2-480b-b3dd-86fe2c8fabc2")
 		)
 		(embedded_fonts no)
@@ -20454,7 +25049,7 @@
 		(at 45.5 7.795 180)
 		(descr "SHOU HAN TYPE-C 6PFS 4J-H7.5 IPX8 power-only USB-C receptacle (LCSC C3020034). Pads per datasheet recommended layout; origin at signal pad row, connector opening toward -Y (board edge at y=-7.795). Shell slots 0.4x1.2 approximated as 1.3 mm round plated holes.")
 		(property "Reference" "J1"
-			(at 0.3 -2.705 0)
+			(at 0.3 -1.705 0)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "85f64fa9-68a3-4de7-8a34-a39543840a88")
@@ -20797,7 +25392,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Green 3528 LED, 1000/1500/2000 mcd at 20 mA, 120 deg, 30 mA max"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -20809,7 +25404,72 @@
 				(justify mirror)
 			)
 		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ec537ed0-3b17-44b3-81d0-c2a7ca6d7ab2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C440443"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6ee0324b-d071-4b1b-af93-8d080a854ade")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "TJ-S3528UG6W9TLC2G-A5"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1d4a29b4-60df-493c-9900-1f788e1f8223")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "TOGIALED"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "84e24da1-46d2-4f84-ad56-b8a05ffa3e47")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/16dc4c11-cf43-40fd-9f03-ec48ce52cbc6")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -20863,6 +25523,8 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.1)
 			(net "/GRN_FULL_K")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "36acc0ef-2f20-498f-aaec-9a0c77973207")
 		)
 		(pad "2" smd roundrect
@@ -20871,6 +25533,8 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.1)
 			(net "Net-(D32-A)")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "026c6c8f-1ef4-4a7a-8dcf-2fc312b718ea")
 		)
 		(embedded_fonts no)
@@ -20943,7 +25607,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C2827311"
+		(property "LCSC" "C2827313"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -20957,7 +25621,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "S2-2835SRTA-60MA"
+		(property "MPN" "S2-2835SRTA-150m A"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -20999,7 +25663,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/b79ae450-518b-4ca8-9f90-9cd4012fa757")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -21074,6 +25747,8 @@
 			(size 1.25 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(D4-K)")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "64d9728a-b20b-45e1-8261-164c62490c48")
 		)
 		(pad "2" smd rect
@@ -21081,6 +25756,8 @@
 			(size 2.2 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/VOUT_RED")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "aad3f502-44ac-4e46-9997-f2424ac8378a")
 		)
 		(embedded_fonts no)
@@ -21209,7 +25886,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/02bf172e-3cbf-4204-a44c-97b8edc44ba1")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -21350,6 +26036,8 @@
 			(size 2.2 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/WHITE_K")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "0186df15-a7af-4d39-9ac1-7069024162db")
 		)
 		(pad "2" smd rect
@@ -21357,6 +26045,8 @@
 			(size 1.25 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(D24-K)")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "082042c9-2d34-40dd-ac9f-23f48257d519")
 		)
 		(embedded_fonts no)
@@ -21429,7 +26119,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C2827311"
+		(property "LCSC" "C2827313"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -21443,7 +26133,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "S2-2835SRTA-60MA"
+		(property "MPN" "S2-2835SRTA-150m A"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -21485,7 +26175,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/c92ce74b-4d83-4aef-9f97-eeff1d53ae72")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -21560,6 +26259,8 @@
 			(size 1.25 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(D15-K)")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "cf57dbb9-9d71-4bca-b593-d704440626d2")
 		)
 		(pad "2" smd rect
@@ -21567,6 +26268,8 @@
 			(size 2.2 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(D14-K)")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "f5b7088a-e5d1-476a-a87f-86632700bf50")
 		)
 		(embedded_fonts no)
@@ -21639,7 +26342,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C2827311"
+		(property "LCSC" "C2827313"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -21653,7 +26356,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "S2-2835SRTA-60MA"
+		(property "MPN" "S2-2835SRTA-150m A"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -21695,7 +26398,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/af42cc7e-f649-4ad0-a7eb-7b147544b18a")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -21770,6 +26482,8 @@
 			(size 1.25 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(D12-K)")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "03c5b021-b395-45b1-9820-6078e30c36dd")
 		)
 		(pad "2" smd rect
@@ -21777,6 +26491,8 @@
 			(size 2.2 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/VOUT_RED")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "23caa3c7-c482-4604-a274-c485838aa93b")
 		)
 		(embedded_fonts no)
@@ -21836,7 +26552,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Red 3528 LED, 400/700/1000 mcd at 20 mA, 120 deg"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -21848,7 +26564,72 @@
 				(justify mirror)
 			)
 		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "cd54971d-f0e3-4e39-ab17-1d11dfd5366c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C440441"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ff8b4911-c6ea-4a33-b2d5-a3366a01070a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "TJ-S3528UG6W9TLC2R-A5"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "5ed65eb2-1288-4c78-bbf7-18efaf274aaf")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "TOGIALED"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "cf0635b2-d1a1-4e1e-a444-8e25541b3a35")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/36a9d5a7-9b80-4842-a3a8-1b02fdbf480d")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -21902,6 +26683,8 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.1)
 			(net "/GND")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "5e446e74-6036-4d3f-afe4-9fd4e52f313f")
 		)
 		(pad "2" smd roundrect
@@ -21910,6 +26693,8 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.1)
 			(net "Net-(D31-A)")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "7ef1a0b6-e2a5-4673-8f3d-d88a1f9e7a77")
 		)
 		(embedded_fonts no)
@@ -22038,7 +26823,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/7a25919f-e695-4b9e-b340-54f3d0d106c6")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22179,6 +26973,8 @@
 			(size 2.2 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/WHITE_K")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "0adc0c5f-0a7d-4c7e-aca3-ce0a31cfafc6")
 		)
 		(pad "2" smd rect
@@ -22186,6 +26982,8 @@
 			(size 1.25 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(D25-K)")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "0f261a96-4894-4fc7-bce4-afff2d4f80ef")
 		)
 		(embedded_fonts no)
@@ -22258,7 +27056,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C2827311"
+		(property "LCSC" "C2827313"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -22272,7 +27070,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "S2-2835SRTA-60MA"
+		(property "MPN" "S2-2835SRTA-150m A"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -22314,7 +27112,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/384d68a5-caa0-4233-93ea-02872572a314")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22389,6 +27196,8 @@
 			(size 1.25 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(D8-K)")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "e8872362-4c2a-4747-a3e6-0916890b48c2")
 		)
 		(pad "2" smd rect
@@ -22396,6 +27205,8 @@
 			(size 2.2 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(D7-K)")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "e16ad186-5042-4299-8f58-57cafbee8aab")
 		)
 		(embedded_fonts no)
@@ -22468,7 +27279,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C2827311"
+		(property "LCSC" "C2827313"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -22482,7 +27293,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "S2-2835SRTA-60MA"
+		(property "MPN" "S2-2835SRTA-150m A"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -22524,7 +27335,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/a6f5b528-8258-4a1c-9a92-76958d77763e")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22599,6 +27419,8 @@
 			(size 1.25 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(D16-K)")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "8a786ea2-1233-4e4b-92dd-09f07c548e84")
 		)
 		(pad "2" smd rect
@@ -22606,6 +27428,8 @@
 			(size 2.2 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(D15-K)")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "af408f61-f918-4036-894b-51b113b9acfc")
 		)
 		(embedded_fonts no)
@@ -22678,7 +27502,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C2827311"
+		(property "LCSC" "C2827313"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -22692,7 +27516,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "S2-2835SRTA-60MA"
+		(property "MPN" "S2-2835SRTA-150m A"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -22734,7 +27558,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/785d201c-79d5-4950-9506-57a9e9cc7d03")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22809,6 +27642,8 @@
 			(size 1.25 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(D6-K)")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "31fc8e12-4328-47fe-9b3c-a8cacd8b98ae")
 		)
 		(pad "2" smd rect
@@ -22816,6 +27651,8 @@
 			(size 2.2 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(D5-K)")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "5312f6aa-a73e-4f9d-92f0-7eac6a62eefa")
 		)
 		(embedded_fonts no)
@@ -22944,7 +27781,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/d2cd6eca-ce27-4f99-bc24-d489764adb00")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23085,6 +27931,8 @@
 			(size 2.2 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(D24-K)")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "e94fb8af-b8a7-4ad2-829d-88aa7b1f6dc8")
 		)
 		(pad "2" smd rect
@@ -23092,6 +27940,8 @@
 			(size 1.25 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(D22-K)")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "693da244-d12f-43b2-b851-4f48f5247f8a")
 		)
 		(embedded_fonts no)
@@ -23164,7 +28014,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C2827311"
+		(property "LCSC" "C2827313"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -23178,7 +28028,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "S2-2835SRTA-60MA"
+		(property "MPN" "S2-2835SRTA-150m A"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -23220,7 +28070,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/44868f7b-7179-4dbb-adb4-406f40ea5992")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23295,6 +28154,8 @@
 			(size 1.25 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(D13-K)")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "e75e189a-64b4-4f62-9dac-4defb8810729")
 		)
 		(pad "2" smd rect
@@ -23302,6 +28163,8 @@
 			(size 2.2 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(D12-K)")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "b6300863-ecbd-4475-a89a-b277450eb639")
 		)
 		(embedded_fonts no)
@@ -23430,7 +28293,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/6a310db5-e2e2-4e5a-a5ca-b00f812fe3c2")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23571,6 +28443,8 @@
 			(size 2.2 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(D25-K)")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "9b1640c6-3ae8-43c1-ae69-871b9398cc4c")
 		)
 		(pad "2" smd rect
@@ -23578,6 +28452,8 @@
 			(size 1.25 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(D23-K)")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "9f18e962-8edc-4440-ad67-2d7b623bb99e")
 		)
 		(embedded_fonts no)
@@ -23650,7 +28526,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C2827311"
+		(property "LCSC" "C2827313"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -23664,7 +28540,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "S2-2835SRTA-60MA"
+		(property "MPN" "S2-2835SRTA-150m A"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -23706,7 +28582,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/25e2ad0f-ab8d-49ee-98ef-87b016da66d2")
+		(sheetname "/")
+		(sheetfile "boatlight.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23781,6 +28666,8 @@
 			(size 1.25 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(D5-K)")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "14b50bce-274b-4b6f-802e-f72868a75d17")
 		)
 		(pad "2" smd rect
@@ -23788,6 +28675,8 @@
 			(size 2.2 2.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(D4-K)")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "17abd0dd-2b07-4b1d-aed0-6ceba0c9b0ae")
 		)
 		(embedded_fonts no)
@@ -23843,6 +28732,17 @@
 		(layer "Edge.Cuts")
 		(uuid "15555e44-5126-48d3-b4f8-a3bb2077fddb")
 	)
+	(gr_text "Starboard 492-512 nm"
+		(at 28.3 12 0)
+		(layer "F.SilkS")
+		(uuid "acf7dd17-1047-4233-a062-60c0334cdd10")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.225)
+			)
+		)
+	)
 	(gr_text "Wrong polarity!"
 		(at 28.7 34.078 90)
 		(layer "F.SilkS")
@@ -23874,6 +28774,18 @@
 				(size 3 3)
 				(thickness 0.45)
 			)
+		)
+	)
+	(gr_text "Port 625-632 nm"
+		(at 28.3 12 0)
+		(layer "B.SilkS")
+		(uuid "6d3641a3-8274-4169-813f-3f3309d297e5")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.225)
+			)
+			(justify mirror)
 		)
 	)
 	(gr_text "D4-D9, D12-D17"
