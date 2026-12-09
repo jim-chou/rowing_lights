@@ -5,7 +5,16 @@ Measurements on a real RowKraft KraftLight Beacon. Our boards are drop-in replac
 - `common/enclosure/calc/rowkraft.py` and `rowkraft_cases.py`: the RowKraft light (enclosure report §R3);
 - `common/enclosure/calc/rowkraft_drive.py`: RowKraft resistor drive (design report Appendix D).
 
-This plan replaces the lists in `enclosure_optics_2026-12-09.md` §R6 and `rowkraft_nav_board_2026-12-09.md` §11, adding the tube measurements. Record results in the sheet at the end and date each entry.
+This plan replaces the lists in `enclosure_optics_2026-12-09.md` §R6 and `rowkraft_nav_board_2026-12-09.md` §11, adding the tube measurements. Every light reading uses an **Opple Light Master III or 4** ("the Opple") instead of a phone, with the Light Master app. Record results in the sheet at the end and date each entry.
+
+## Using the Opple with red and green light
+
+The Opple is a multi-channel colour sensor tuned for white LED lighting. It works out lux from a reconstructed spectrum, and the seller listings warn that narrowband (single-colour) light gives wrong readings. That matters here, because the sidelights are red (about 625 nm) and green (about 525 nm). How to work with it:
+- **Ratios are safe.** A ratio of two readings of the same light (with and without the wall, one angle against another, start against end of run) cancels the Opple's colour error. Most of this plan is ratios: B2–B4, C6, and the shape of D over angle and time.
+- **White is safe.** Readings of the white stern LEDs or a white torch can be taken at face value, to within the Opple's roughly ±5–10% (forum comparisons with lab meters).
+- **Absolute red and green candela need a correction factor.** Get it once for your Opple (D0): read the bare red and green LEDs with the Opple and with a V(λ)-corrected photodiode lux meter (a class B or C meter; borrow or rent one). Multiply every red or green reading by its factor. Without D0, treat absolute red and green candela as uncertain by about ±30%, and say so with the results.
+- **Ignore CCT, CRI and Duv** for red and green; they mean nothing for a single colour. The Opple's spectrum view gives only a rough peak wavelength for them, so C5 still uses a spectrometer or grating.
+- **Low light:** the D readings are around 2–20 lx. That is well within the Opple's range, but take each reading as the average of 3 and record the dark reading (light off) to subtract.
 
 Already measured: the board outline, 55 × 109 mm (each rounded down to the whole mm).
 
@@ -22,7 +31,8 @@ Already measured: the board outline, 55 × 109 mm (each rounded down to the whol
 |---|---|---|
 | Digital calipers, 0.01 mm | A, B, C | |
 | Steel rule or tape | A, D | |
-| Lux meter | B, D | A cheap calibrated meter (0.1 lx resolution) is much better than a phone, whose sensors read dim red and green poorly. If only a phone is available, check it against a known source first (D0). |
+| Opple Light Master III or 4, with the Light Master app | B, C6, D | All light readings. The sensor window is on the end of the unit; measure distances to the window, and point it straight at the light. A small tripod or clamp holds it still. |
+| V(λ)-corrected photodiode lux meter (borrowed or rented) | D0 | Only to find the Opple's correction factors for red and green. Optional, but without it absolute red and green candela are uncertain by about ±30%. |
 | Multimeter, two if possible | C, E, F | mA range for the cell current, mV for the voltage across the resistors |
 | USB power meter (inline) | F | Charge current and mAh |
 | Phone spectrometer app or a diffraction grating card | C5 | Green dominant wavelength |
@@ -56,9 +66,9 @@ Model inputs: total diffuse transmission T (model sweeps 0.35–0.65; most plaus
 | # | Measure | How | Expected |
 |---|---|---|---|
 | B1 | Wall thickness | Calipers at the open rim, at 4 points. Also A3 minus A1, divided by 2. | 1.0–1.5 mm |
-| B2 | Transmission, intact tube (non-destructive) | Put the empty tube on its side in a dark room. Shine the white torch into the open end, pointing at the inside wall about halfway along. Place the lux meter sensor flat against the outside wall directly over the bright spot and read E_through. Remove the tube, keep the torch and sensor at the same distance and angle, and read E_open. T ≈ E_through / E_open. Repeat at 3 spots. | 0.5–0.8 (it includes some light bounced around inside) |
-| B3 | Transmission, flat sample (optional, destructive) | Cut a 20 × 20 mm piece from a spare base. Under a steady lamp, read the meter with and without the piece flat over the sensor. T = E_with / E_without. | 0.5–0.75 for natural PP or HDPE |
-| B4 | Wall reflectance | Put the meter sensor facing a sheet of white paper under a lamp, then replace the paper with the wall offcut (or the tube wall, backed with black). Ratio × 0.88 is the wall's reflectance. | About 1 − T |
+| B2 | Transmission, intact tube (non-destructive) | Put the empty tube on its side in a dark room. Shine the white torch into the open end, pointing at the inside wall about halfway along. Hold the Opple's window flat against the outside wall directly over the bright spot and read E_through. Remove the tube, keep the torch and the Opple at the same distance and angle, and read E_open. T ≈ E_through / E_open. Repeat at 3 spots. Then repeat with a red and a green LED of the board as the source (lit on the bench, aimed the same way): the ratio is valid for any colour, and it shows whether the wall passes red and green differently from white. | 0.5–0.8 (it includes some light bounced around inside) |
+| B3 | Transmission, flat sample (optional, destructive) | Cut a 20 × 20 mm piece from a spare base. Under a steady lamp, read the Opple with and without the piece flat over its window. T = E_with / E_without. | 0.5–0.75 for natural PP or HDPE |
+| B4 | Wall reflectance | Under a lamp at an angle, hold the Opple's window 20 mm from a sheet of white paper, facing it, and read. Replace the paper with the wall offcut (or the tube wall, backed with black) and read again. Ratio × 0.88 is the wall's reflectance. Keep your hand and the Opple from shading the spot. | About 1 − T |
 | B5 | Diffusion | Look at a bright point source (a phone torch) through the wall from 0.5 m. Note whether the source shows as a distinct spot (weak diffuser) or the wall glows evenly (strong diffuser). A photo is enough. | Strong: hot spots blurred but visible |
 | B6 | Material | Look for a recycling mark or moulding text on the base or lid. Try a fingernail scratch and see whether it whitens (PP and PE whiten; polyurethane does not). | RowKraft says "polyurethane"; it looks like PP or HDPE |
 
@@ -73,7 +83,7 @@ Model inputs: LED current per bank, resistor values, LED type, board reflectance
 | C3 | Cell voltage | Across the "RED"/"BLACK" pads, at the same times as C2 | 4.1–4.2 V full; about 3.6 V at 7 h |
 | C4 | Cell current | Unsolder one cell lead (or use a series pad, if fitted) and put the multimeter's mA range in series. Read at full charge and at about 3.6 V. | About 150 mA full, about 120 mA average, about 100 mA late |
 | C5 | Green wavelength | Point the phone spectrometer at a green LED through the bare board (no tube). Record the dominant wavelength. | 520–525 nm expected; COLREG green needs below about 510 nm |
-| C6 | Board reflectance | Phone camera with exposure locked, white paper and the board side by side under the same light, away from LEDs and parts. Compare the brightness of the two in a photo editor. Ratio × 0.88 is the board's reflectance. | 0.6–0.8 for white mask |
+| C6 | Board reflectance | As B4: the Opple's window 20 mm from white paper, then from a clear patch of the board at least 30 mm across (away from LEDs and parts), under the same lamp. Ratio × 0.88 is the board's reflectance. | 0.6–0.8 for white mask |
 | C7 | LED forward voltage | Voltage across one LED in each bank while on | Red about 1.9 V, green about 2.7 V at the running current |
 | C8 | Charger chip | Read the marking code on the 5-pin chip | "KDxx" would mean an MCP73831 |
 | C9 | Switch wiring | Continuity across the switch with the lever pressed and released | Closed when pressed (COM–NO) |
@@ -84,13 +94,14 @@ Model inputs: LED current per bank, resistor values, LED type, board reflectance
 
 This checks the models end to end. Candela = lux × distance². COLREG limits at the arc edge: 0.9 cd for 1 nm, 4.3 cd for 2 nm, and 0.63 cd for a statute mile.
 
-**D0. Check the meter.** Before each session, read a known source: a bare 60 W-equivalent LED bulb (about 800 lm) gives roughly 50–70 lx at 1 m to its side. This only catches gross errors; a calibrated meter is better. If the phone reads far off, use the correction or a proper meter.
+**D0. Colour correction factors (once per Opple).** With the board out of the tube and the light on, put the V(λ) meter at 0.3 m straight in front of one bank (red, then green) and read it. Put the Opple's window at exactly the same spot and read it. Correction factor = V(λ) reading ÷ Opple reading, one for red and one for green. Do the same with the stern board's white LEDs as a check: that factor should be within about 0.9–1.1. Before each later session, read a fixed white source (a bare LED bulb at a marked distance) to confirm the Opple hasn't drifted.
 
 **Setup:**
-- A dark room. Stand the light upright with the lid on, at sensor height.
-- Use **d = 0.5 m** from the tube axis to the sensor. That is at least 4× the tube length; a longer distance is better if the meter reads to 0.1 lx.
+- A dark room. Stand the light upright with the lid on, with its middle at the height of the Opple's window.
+- Use **d = 0.5 m** from the tube axis to the Opple's window. That is at least 4× the tube length; 1 m is better if the readings stay above about 1 lx.
+- Turn the light, not the Opple, between angles: mark the angles on a sheet under the base.
+- Average 3 readings at each angle, subtract the dark reading (light off), then apply the D0 factor for red and green.
 - Thresholds at 0.5 m: 0.9 cd = 3.6 lx, 4.3 cd = 17.2 lx, 0.63 cd = 2.5 lx. At 1 m they are 0.9, 4.3 and 0.63 lx.
-- Take a dark reading with the light off and subtract it.
 
 | # | Angle (0° = dead ahead, along the board's edge) | When |
 |---|---|---|
@@ -98,6 +109,7 @@ This checks the models end to end. Candela = lux × distance². COLREG limits at
 | D2 | The same angles | After about 4 h |
 | D3 | The same angles | After about 7 h, and again just before the light visibly dims |
 | D4 | Stern light, if available: dead astern and at 67.5° either side | Full charge and after about 7 h |
+| D5 | Flicker, our own boards only (the Opple's flicker mode, where your model has it) | Each mode, especially if the green LEDs are PWM-dimmed. RowKraft's resistor drive does not flicker. |
 
 Model predictions for the RowKraft bow light, typical LEDs, with the wall at T = 0.6 (enclosure report §R3, shared 57 mm tube):
 
@@ -149,7 +161,9 @@ Unit: ______ (bow / stern, serial label: ______)   Date: ______   Measured by: _
 | # | Reading 1 | Reading 2 | Reading 3 | Result | Notes |
 |---|---|---|---|---|---|
 | B1 thickness (mm) | | | | | |
-| B2 E_through / E_open (lx) | | | | T = | |
+| B2 white torch: E_through / E_open (lx) | | | | T = | |
+| B2 red LED: E_through / E_open (lx) | | | | T = | |
+| B2 green LED: E_through / E_open (lx) | | | | T = | |
 | B3 flat sample E_with / E_without (lx) | | | | T = | |
 | B4 wall vs paper | | | | ρ = | |
 | B5 diffusion (spot / blurred / even) | | | | | |
@@ -172,7 +186,7 @@ Unit: ______ (bow / stern, serial label: ______)   Date: ______   Measured by: _
 | C10 dome diameter / height (mm) | | — | |
 | C11 protection board on cell? | | — | |
 
-**D. Intensity** (distance d = ____ m; dark reading ____ lx; meter check D0 ____)
+**D. Intensity** (Opple model: III / 4; distance d = ____ m; dark reading ____ lx; correction factors from D0: red ____, green ____, white ____; white-source check ____ lx)
 
 | Angle | Side | Start (lx) | About 4 h (lx) | About 7 h (lx) | Before dimming (lx) | cd = lx × d² |
 |---|---|---|---|---|---|---|
