@@ -7961,8 +7961,8 @@
 	)
 	(wire
 		(pts
-			(xy 198.12 111.76)
-			(xy 198.12 114.3)
+			(xy 63.5 139.7)
+			(xy 63.5 142.24)
 		)
 		(stroke
 			(width 0)
@@ -8588,8 +8588,8 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 111.76)
-			(xy 167.64 114.3)
+			(xy 33.02 139.7)
+			(xy 33.02 142.24)
 		)
 		(stroke
 			(width 0)
@@ -9391,8 +9391,8 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 111.76)
-			(xy 182.88 114.3)
+			(xy 48.26 139.7)
+			(xy 48.26 142.24)
 		)
 		(stroke
 			(width 0)
@@ -9512,8 +9512,8 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 111.76)
-			(xy 152.4 114.3)
+			(xy 17.78 139.7)
+			(xy 17.78 142.24)
 		)
 		(stroke
 			(width 0)
@@ -11393,6 +11393,105 @@
 		)
 		(uuid "ea99302d-87cf-4fb6-ab3e-265c4c54f1f2")
 	)
+	(text "USB INPUT & CONTROLS"
+		(at 15.24 20.32 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "ca083a7b-f0d7-4d74-93b1-fafa32ae058e")
+	)
+	(text "CHARGING & PROTECTION"
+		(at 215.9 20.32 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "66d7bb21-fb99-4d8a-a957-8ca201517adb")
+	)
+	(text "MODE LOGIC"
+		(at 281.94 146.05 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "866e6518-2f76-4ebc-bd6d-db70ea0e71f4")
+	)
+	(text "GREEN SIDELIGHT (STARBOARD)"
+		(at 15.24 237.49 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "6ea27e55-39ff-40d2-9041-42fc9c6247c2")
+	)
+	(text "Green/white driver: one TPS61165, 2.55 ohm sense = 78 mA\nQ4 switches green (NAV_EN), Q5 switches white (STERN_EN)"
+		(at 15.24 278.13 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "28ad3556-8151-4ae9-863e-41a1dbb8199e")
+	)
+	(text "Charger: IP2312U buck, 4.2 V\nRICHG = R5 100k || R30 1M = 90.9k: 1.49 A\nTH1 100k B3950 NTC at the cell || R31 82k:\n  0 C no charge, 43 C half rate, 44.5 C stop\nR32 0.5 + C24 BAT filter, R29 TEST to VBAT\nR28 2.2 + C23 10uF VBUS snubber"
+		(at 350.52 49.53 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "cc011433-b0c6-4fc2-8d8c-140b4cb8aa91")
+	)
+	(text "D31 red (charging): D1 pin,\n  R6 470 ohm (current set by IP2312U pin)\nD32 green (full): D2 pin drives Q8\n  (R33 100k pull-down); VBUS,\n  R7 || R36-R38 = 118 ohm, D32, Q8: ~16 mA"
+		(at 325.12 88.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "c3626af8-6ab2-4f83-935e-7eab94991116")
+	)
+	(text "Cell protection: XB5352A single chip (low side)"
+		(at 246.38 96.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "e35ebb0e-b98b-45a7-aa24-d4e22761522e")
+	)
+	(text "Reverse polarity: AO3401A high side, AO3400A gate pull"
+		(at 307.34 93.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "7283da6d-daf7-4a09-9f74-efec2c741f90")
+	)
 	(label "VOUT_RED"
 		(at 25.4 173.99 0)
 		(effects
@@ -11434,7 +11533,7 @@
 		(uuid "07ff272c-aa01-447e-8aaf-222cfb6474ff")
 	)
 	(label "VBUS"
-		(at 182.88 114.3 0)
+		(at 48.26 142.24 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11534,7 +11633,7 @@
 		(uuid "1b90c574-89db-4faf-b013-ae79e8777fe5")
 	)
 	(label "VBAT"
-		(at 152.4 114.3 0)
+		(at 17.78 142.24 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11774,7 +11873,7 @@
 		(uuid "5d2124e4-8831-4825-ade9-7eab6d81fbf1")
 	)
 	(label "VLED"
-		(at 167.64 114.3 0)
+		(at 33.02 142.24 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11874,7 +11973,7 @@
 		(uuid "6a5b0eab-bc81-4133-8404-2d331876a32f")
 	)
 	(label "GND"
-		(at 198.12 114.3 0)
+		(at 63.5 142.24 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12975,52 +13074,7 @@
 		)
 		(uuid "071a1884-ecf7-4a4f-b21a-bb8ae08d7745")
 	)
-	
-  (text "USB INPUT & CONTROLS"
-    (at 15.24 20.32 0)
-    (effects (font (size 2.54 2.54) (bold yes)) (justify left bottom))
-    (uuid "ca083a7b-f0d7-4d74-93b1-fafa32ae058e")
-  )
-  (text "CHARGING & PROTECTION"
-    (at 215.9 20.32 0)
-    (effects (font (size 2.54 2.54) (bold yes)) (justify left bottom))
-    (uuid "66d7bb21-fb99-4d8a-a957-8ca201517adb")
-  )
-  (text "MODE LOGIC"
-    (at 281.94 146.05 0)
-    (effects (font (size 2.54 2.54) (bold yes)) (justify left bottom))
-    (uuid "866e6518-2f76-4ebc-bd6d-db70ea0e71f4")
-  )
-  (text "GREEN SIDELIGHT (STARBOARD)"
-    (at 15.24 237.49 0)
-    (effects (font (size 2.54 2.54) (bold yes)) (justify left bottom))
-    (uuid "6ea27e55-39ff-40d2-9041-42fc9c6247c2")
-  )
-  (text "Green/white driver: one TPS61165, 2.55 ohm sense = 78 mA\nQ4 switches green (NAV_EN), Q5 switches white (STERN_EN)"
-    (at 15.24 278.13 0)
-    (effects (font (size 1.27 1.27) (italic yes)) (justify left bottom))
-    (uuid "28ad3556-8151-4ae9-863e-41a1dbb8199e")
-  )
-  (text "Charger: IP2312U buck, 4.2 V\nRICHG = R5 100k || R30 1M = 90.9k: 1.49 A\nTH1 100k B3950 NTC at the cell || R31 82k:\n  0 C no charge, 43 C half rate, 44.5 C stop\nR32 0.5 + C24 BAT filter, R29 TEST to VBAT\nR28 2.2 + C23 10uF VBUS snubber"
-    (at 350.52 49.53 0)
-    (effects (font (size 1.27 1.27) (italic yes)) (justify left bottom))
-    (uuid "cc011433-b0c6-4fc2-8d8c-140b4cb8aa91")
-  )
-  (text "D31 red (charging): D1 pin,\n  R6 470 ohm (current set by IP2312U pin)\nD32 green (full): D2 pin drives Q8\n  (R33 100k pull-down); VBUS,\n  R7 || R36-R38 = 118 ohm, D32, Q8: ~16 mA"
-    (at 325.12 88.9 0)
-    (effects (font (size 1.27 1.27) (italic yes)) (justify left bottom))
-    (uuid "c3626af8-6ab2-4f83-935e-7eab94991116")
-  )
-  (text "Cell protection: XB5352A single chip (low side)"
-    (at 246.38 96.52 0)
-    (effects (font (size 1.27 1.27) (italic yes)) (justify left bottom))
-    (uuid "e35ebb0e-b98b-45a7-aa24-d4e22761522e")
-  )
-  (text "Reverse polarity: AO3401A high side, AO3400A gate pull"
-    (at 307.34 93.98 0)
-    (effects (font (size 1.27 1.27) (italic yes)) (justify left bottom))
-    (uuid "7283da6d-daf7-4a09-9f74-efec2c741f90")
-  )(symbol
+	(symbol
 		(lib_id "Device:LED")
 		(at 88.9 213.36 90)
 		(unit 1)
@@ -14352,7 +14406,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:Fiducial")
-		(at 76.2 127 0)
+		(at 25.4 124.46 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -14360,7 +14414,7 @@
 		(dnp no)
 		(uuid "22859900-daf0-47a8-9378-abfc1a88cf67")
 		(property "Reference" "FID2"
-			(at 76.2 121.92 0)
+			(at 25.4 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14370,7 +14424,7 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 76.2 123.825 0)
+			(at 25.4 121.285 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14381,7 +14435,7 @@
 			)
 		)
 		(property "Footprint" "Fiducial:Fiducial_1mm_Mask2mm"
-			(at 76.2 127 0)
+			(at 25.4 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14392,7 +14446,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 76.2 127 0)
+			(at 25.4 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14403,7 +14457,7 @@
 			)
 		)
 		(property "Description" "Fiducial Marker"
-			(at 76.2 127 0)
+			(at 25.4 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15494,7 +15548,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:Fiducial")
-		(at 68.58 127 0)
+		(at 17.78 124.46 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -15502,7 +15556,7 @@
 		(dnp no)
 		(uuid "4112f369-ae06-4cc1-823a-8a063079baf9")
 		(property "Reference" "FID1"
-			(at 68.58 121.92 0)
+			(at 17.78 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15512,7 +15566,7 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 68.58 123.825 0)
+			(at 17.78 121.285 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15523,7 +15577,7 @@
 			)
 		)
 		(property "Footprint" "Fiducial:Fiducial_1mm_Mask2mm"
-			(at 68.58 127 0)
+			(at 17.78 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15534,7 +15588,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 127 0)
+			(at 17.78 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15545,7 +15599,7 @@
 			)
 		)
 		(property "Description" "Fiducial Marker"
-			(at 68.58 127 0)
+			(at 17.78 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16450,7 +16504,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 167.64 111.76 0)
+		(at 33.02 139.7 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -16458,7 +16512,7 @@
 		(dnp no)
 		(uuid "4bcede7d-e078-45a2-9c7b-2396fc84c74b")
 		(property "Reference" "TP2"
-			(at 167.64 104.902 0)
+			(at 33.02 132.842 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16468,7 +16522,7 @@
 			)
 		)
 		(property "Value" "VLED"
-			(at 167.64 106.68 0)
+			(at 33.02 134.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16478,7 +16532,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 167.64 111.76 0)
+			(at 33.02 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16489,7 +16543,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 167.64 111.76 0)
+			(at 33.02 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16500,7 +16554,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 167.64 111.76 0)
+			(at 33.02 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19711,7 +19765,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 152.4 111.76 0)
+		(at 17.78 139.7 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -19719,7 +19773,7 @@
 		(dnp no)
 		(uuid "7c3731dc-6cf9-4d24-a5be-b98b63f3be37")
 		(property "Reference" "TP1"
-			(at 152.4 104.902 0)
+			(at 17.78 132.842 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19729,7 +19783,7 @@
 			)
 		)
 		(property "Value" "VBAT"
-			(at 152.4 106.68 0)
+			(at 17.78 134.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19739,7 +19793,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 152.4 111.76 0)
+			(at 17.78 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19750,7 +19804,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 152.4 111.76 0)
+			(at 17.78 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19761,7 +19815,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 152.4 111.76 0)
+			(at 17.78 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20161,7 +20215,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 198.12 111.76 0)
+		(at 63.5 139.7 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -20169,7 +20223,7 @@
 		(dnp no)
 		(uuid "8666176e-ffe0-4b5d-a626-f26b63008148")
 		(property "Reference" "TP4"
-			(at 198.12 104.902 0)
+			(at 63.5 132.842 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20179,7 +20233,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 198.12 106.68 0)
+			(at 63.5 134.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20189,7 +20243,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 198.12 111.76 0)
+			(at 63.5 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20200,7 +20254,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 198.12 111.76 0)
+			(at 63.5 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20211,7 +20265,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 198.12 111.76 0)
+			(at 63.5 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20508,7 +20562,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:Fiducial")
-		(at 91.44 127 0)
+		(at 40.64 124.46 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -20516,7 +20570,7 @@
 		(dnp no)
 		(uuid "8cc12923-9271-4982-bc5f-b07b67215cd7")
 		(property "Reference" "FID4"
-			(at 91.44 121.92 0)
+			(at 40.64 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20526,7 +20580,7 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 91.44 123.825 0)
+			(at 40.64 121.285 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20537,7 +20591,7 @@
 			)
 		)
 		(property "Footprint" "Fiducial:Fiducial_1mm_Mask2mm"
-			(at 91.44 127 0)
+			(at 40.64 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20548,7 +20602,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 91.44 127 0)
+			(at 40.64 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20559,7 +20613,7 @@
 			)
 		)
 		(property "Description" "Fiducial Marker"
-			(at 91.44 127 0)
+			(at 40.64 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20806,7 +20860,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:Fiducial")
-		(at 99.06 127 0)
+		(at 48.26 124.46 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -20814,7 +20868,7 @@
 		(dnp no)
 		(uuid "95253cd8-5ee2-46d5-a45f-9df960fb9e61")
 		(property "Reference" "FID5"
-			(at 99.06 121.92 0)
+			(at 48.26 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20824,7 +20878,7 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 99.06 123.825 0)
+			(at 48.26 121.285 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20835,7 +20889,7 @@
 			)
 		)
 		(property "Footprint" "Fiducial:Fiducial_1mm_Mask2mm"
-			(at 99.06 127 0)
+			(at 48.26 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20846,7 +20900,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 99.06 127 0)
+			(at 48.26 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20857,7 +20911,7 @@
 			)
 		)
 		(property "Description" "Fiducial Marker"
-			(at 99.06 127 0)
+			(at 48.26 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21111,7 +21165,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:Fiducial")
-		(at 106.68 127 0)
+		(at 55.88 124.46 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -21119,7 +21173,7 @@
 		(dnp no)
 		(uuid "988223e3-bbd5-4fd8-aef1-100c71e291ee")
 		(property "Reference" "FID6"
-			(at 106.68 121.92 0)
+			(at 55.88 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21129,7 +21183,7 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 106.68 123.825 0)
+			(at 55.88 121.285 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21140,7 +21194,7 @@
 			)
 		)
 		(property "Footprint" "Fiducial:Fiducial_1mm_Mask2mm"
-			(at 106.68 127 0)
+			(at 55.88 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21151,7 +21205,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 106.68 127 0)
+			(at 55.88 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21162,7 +21216,7 @@
 			)
 		)
 		(property "Description" "Fiducial Marker"
-			(at 106.68 127 0)
+			(at 55.88 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21869,7 +21923,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 182.88 111.76 0)
+		(at 48.26 139.7 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -21877,7 +21931,7 @@
 		(dnp no)
 		(uuid "a132bba7-0bcf-48b0-8c43-cbfc3b83e083")
 		(property "Reference" "TP3"
-			(at 182.88 104.902 0)
+			(at 48.26 132.842 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21887,7 +21941,7 @@
 			)
 		)
 		(property "Value" "VBUS"
-			(at 182.88 106.68 0)
+			(at 48.26 134.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21897,7 +21951,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 182.88 111.76 0)
+			(at 48.26 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21908,7 +21962,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 182.88 111.76 0)
+			(at 48.26 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21919,7 +21973,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 182.88 111.76 0)
+			(at 48.26 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26401,7 +26455,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:Fiducial")
-		(at 83.82 127 0)
+		(at 33.02 124.46 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -26409,7 +26463,7 @@
 		(dnp no)
 		(uuid "dfbd791c-af16-42a2-8185-b981466686a4")
 		(property "Reference" "FID3"
-			(at 83.82 121.92 0)
+			(at 33.02 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26419,7 +26473,7 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 83.82 123.825 0)
+			(at 33.02 121.285 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26430,7 +26484,7 @@
 			)
 		)
 		(property "Footprint" "Fiducial:Fiducial_1mm_Mask2mm"
-			(at 83.82 127 0)
+			(at 33.02 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26441,7 +26495,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 83.82 127 0)
+			(at 33.02 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26452,7 +26506,7 @@
 			)
 		)
 		(property "Description" "Fiducial Marker"
-			(at 83.82 127 0)
+			(at 33.02 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
