@@ -32,7 +32,7 @@ This report complements the Rowkraft section of `enclosure_optics_2026-12-09.md`
 | Item | Finding | Conf. |
 |---|---|---|
 | Shape | Rectangle with rounded corners. One plain mounting/tie hole near the USB end. | seen |
-| Size | About **50 × 95–104 mm** (±10%). I scaled it two ways. The 603450 cell (34 × 50 mm, its label is legible in S6) gives about 54 × 104 mm. The USB-B housing (12 mm wide) gives about 41–48 mm wide. The two disagree because of perspective. | inferred |
+| Size | **Measured on a real board: 55 × 109 mm** (each rounded down to the whole mm, so 55–56 × 109–110 mm); our boards use this outline. The photo estimate below came out about 5–10% small. Photo estimate: about 50 × 95–104 mm (±10%). I scaled it two ways. The 603450 cell (34 × 50 mm, its label is legible in S6) gives about 54 × 104 mm. The USB-B housing (12 mm wide) gives about 41–48 mm wide. The two disagree because of perspective. | inferred |
 | Mounting in the tube | The board runs along a diameter, with its long axis along the tube axis. Board width is about the same as the tube ID, so the tube wall (or moulded guide ribs; faint longitudinal lines show in S10) locates the board edges. The USB end and switch sit under the lid. | inferred |
 | Colour and finish | **White solder mask, black silkscreen, gold (ENIG) pads**. Large copper pours under the mask on both faces. | seen |
 | Layers | 2 layers: plated through-holes, with tracks visible through the mask on both faces. No sign of inner layers. | inferred |
@@ -99,8 +99,8 @@ This report complements the Rowkraft section of `enclosure_optics_2026-12-09.md`
 | Drift over the run | Red current falls about 40–45 % from 4.2 V to 3.5 V. Green/white current falls about 60–80 %, so most of the brightness is lost late in the run. | Resistor drive with Vf near Vbat |
 
 **Against COLREGs 1 nm (0.9 cd per sidelight, Annex I with K = 0.8):**
-- The enclosure report (§R3, with the corrected geometry) finds that with a natural PP/HDPE wall (T ≈ 0.6) and the white board as reflector, each LED needs I0 ≥ 0.36 cd for 0.9 cd abeam.
-- Red straw-hats rated 0.8 cd at 20 mA give about 0.40–0.48 cd at 10–12 mA, and about 0.34–0.41 cd after the thermal derate (the enclosure report's end-of-run case, 9.6 mA, gives 0.33 cd and 0.81 cd abeam). That is **just enough abeam at mid-run, marginal at the end, and not enough dead ahead** (about 0.5 × abeam).
+- The enclosure report (§R3, with the corrected geometry) finds that with a natural PP/HDPE wall (T ≈ 0.6) and the white board as reflector, each LED needs I0 ≥ 0.35 cd for 0.9 cd abeam.
+- Red straw-hats rated 0.8 cd at 20 mA give about 0.40–0.48 cd at 10–12 mA, and about 0.34–0.41 cd after the thermal derate (the enclosure report's end-of-run case, 9.6 mA, gives 0.33 cd and 0.83 cd abeam). That is **just enough abeam at mid-run, marginal at the end, and not enough dead ahead** (about 0.5 × abeam).
 - Green does better early in the run, because InGaN gives more cd per mA. Late in the run green falls further than red because its Vf is close to Vbat.
 - The "1 mile" claim is best read as statute miles (0.63 cd), abeam, early in the charge. That reading agrees with the enclosure report.
 
@@ -157,7 +157,7 @@ This report complements the Rowkraft section of `enclosure_optics_2026-12-09.md`
 | SW1 | Baolian lever snap-action microswitch, SPDT, screw-mounted | 1 | seen |
 | BT1 | LiPo pouch 603450, 3.7 V 1000 mAh, with wire leads and integral PCM | 1 | seen (PCM inferred) |
 | — | Wire/cable tie for the cell; screws and nuts for J1 and SW1 | — | seen |
-| PCB | 2-layer, about 50 × 100 mm, white mask, ENIG | 1 | seen/inferred |
+| PCB | 2-layer, 55 × 109 mm (measured, rounded down), white mask, ENIG | 1 | seen/measured |
 
 ## 9. Corrections to the enclosure report (§R1–R2; applied 2026-12-09)
 
@@ -165,9 +165,9 @@ This report complements the Rowkraft section of `enclosure_optics_2026-12-09.md`
    - S10 shows the base sold on its own with a flat fin on the closed end. S13 shows the same fin on lit units.
    - The board stays fully inside the tube. §R1 ("board protrudes from the closed end as the clip blade") should be revised.
 2. **Dimensions are a little larger than assumed.**
-   - Scaling from the legible 603450 cell puts the board at about 50–54 × 95–104 mm, against about 90 × 50 mm in §R2.
+   - Scaling from the legible 603450 cell puts the board at about 50–54 × 95–104 mm, against about 90 × 50 mm in §R2. A real board measures 55 × 109 mm (rounded down to the whole mm), so even the corrected photo estimate was a little small.
    - The LED columns are about ±19 mm off axis (not ±16), with a row pitch of about 20–26 mm (not 19).
-   - The tube ID must be at least the board width, so about 50–55 mm. The optics conclusions in §R3 do not change, because intensity does not depend on the diameter (§A4).
+   - The tube ID must be at least the board width, so at least 55 mm. Since our 55 mm boards are drop-in replacements, the enclosure report now uses our own model's tube, ID 57 mm and 115 mm long. The optics conclusions in §R3 do not change, because intensity does not depend on the diameter (§A4).
 3. **Shell material.** The shop page (S2) calls it a "polyurethane shell".
    - The photos (thin wall, threaded neck, ribbed lid) look like a moulded polyolefin jar. The term may be used loosely. The §R6 transmission measurement settles it either way.
 4. **Battery.** The 1000 mAh 603450 cell is now seen on the board. The earlier 1200 mAh figure was wrong or refers to an older build. The §R2 figure of about 150 mA average becomes **about 120 mA**.

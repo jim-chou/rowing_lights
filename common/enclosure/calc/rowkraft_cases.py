@@ -4,6 +4,9 @@ Runs the model in rowkraft.py for two geometries:
   2026-12-09a  first estimate from the product photo: ID 49 mm, lit height 78 mm, LED columns +-16 mm, pitch 19 mm
   2026-12-09b  corrected from the board photos (rowkraft_nav_board_2026-12-09.md section 9):
                ID 52 mm, lit height 85 mm, LED columns +-19 mm, pitch 23 mm
+  2026-12-09c  the shared tube of common/optics/sidelight_cylinder_model.py and design.json (ID 57 mm, inner
+               length 115 mm), which our drop-in 55 x 109 mm boards fit; the teardown's photo scale grows by
+               55/50, so LED columns +-21 mm, pitch 25 mm. This is the geometry the enclosure report uses.
 and two LED-current sets: 1200 mAh (first estimate, about 150 mA average) and 1000 mAh (the cell seen
 on the board, about 120 mA average; red currents scaled by 0.8).
 Run: .venv/Scripts/python.exe -I common/enclosure/calc/rowkraft_cases.py
@@ -14,7 +17,8 @@ import rowkraft
 from rowkraft import model
 
 GEOMS = {"a: ID 49, H 78, +-16 mm, pitch 19": (24.5, 78.0, 16.0, 19.0),
-         "b: ID 52, H 85, +-19 mm, pitch 23": (26.0, 85.0, 19.0, 23.0)}
+         "b: ID 52, H 85, +-19 mm, pitch 23": (26.0, 85.0, 19.0, 23.0),
+         "c: ID 57, H 115, +-21 mm, pitch 25 (shared tube)": (28.5, 115.0, 21.0, 25.0)}
 TS = (0.40, 0.50, 0.60, 0.70, 0.80)
 D = 1609.344 / 1852
 print(f"1 statute mile = {D:.3f} nm -> {3.43e6*2e-7*D*D*0.8**(-D):.2f} cd")

@@ -377,7 +377,7 @@ Sources added for this section:
 
 Goal: a realistic model of the RowKraft KraftLight Beacon bow light, assuming it meets 1 nm (0.9 cd) as built. LEDs and driver are modelled only as far as the enclosure needs. The sector and cut-off rules are ignored except where §R4 notes what the product appears to do. Model: `calc/rowkraft.py`; the tables below come from `calc/rowkraft_cases.py`.
 
-**Updated 2026-12-09** with the board photos in `rowkraft_nav_board_2026-12-09.md` (§9 there): the cell is 1000 mAh, the board and tube are larger, and the clip fin is part of the enclosure. The tables use the corrected geometry and currents. `calc/rowkraft_cases.py` also prints the first estimate (ID 49 mm, 1200 mAh) for comparison. The main change: with typical red LEDs, the light now falls just short of 0.9 cd abeam at the end of the run (0.81 cd at T = 0.6), where the first estimate gave 1.08 cd.
+**Updated 2026-12-09** with the board photos in `rowkraft_nav_board_2026-12-09.md` (§9 there): the cell is 1000 mAh, the board and tube are larger, and the clip fin is part of the enclosure. Our boards are drop-in replacements for RowKraft's, so the model now uses the same tube as `common/optics/sidelight_cylinder_model.py` (ID 57 mm, inner length 115 mm). `calc/rowkraft_cases.py` also prints the first estimate (ID 49 mm, 1200 mAh) and the photo-only correction (ID 52 mm) for comparison. The main change: with typical red LEDs, the light now falls just short of 0.9 cd abeam at the end of the run (0.83 cd at T = 0.6), where the first estimate gave 1.08 cd.
 
 ### R1. What is known (facts, with sources)
 
@@ -397,11 +397,13 @@ Goal: a realistic model of the RowKraft KraftLight Beacon bow light, assuming it
 **Size**
 - In the product photo the body is 179 px wide, 277 px tall below the lid, and the lid is 223 px wide.
 - First estimate, scaled from the LED dome (≈ 5 mm): board about 90 × 50 mm, body OD ≈ 52 mm, ID ≈ 49 mm, lit height 75–78 mm, lid OD ≈ 64 mm.
-- **Corrected** from the legible 603450 cell in the board photos: the board is about 50–54 × 95–104 mm. The tube ID must be at least the board width, so **ID ≈ 52 mm (50–55, R ≈ 26 mm)** and the **lit height ≈ 85 mm**.
+- **Corrected** from the legible 603450 cell in the board photos: the board is about 50–54 × 95–104 mm (±10%). The tube ID must be at least the board width, so about 50–55 mm.
+- **Measured:** a real RowKraft board is 55 × 109 mm (each rounded down to the whole mm), the outline our drop-in boards use. The photo estimates above were about 5–10% small.
+- **Used in the model:** the tube must be at least 55–56 mm inside, so it is taken as the one our own model uses, **ID 57 mm (R 28.5 mm), inner length 115 mm**. The tube itself has not been measured.
 - Uncertainty is about ±15%.
 
 **LED layout**
-- Two columns of 3 per face, about **±19 mm** fore and aft of the tube axis (first estimate ±16 mm), at about **20–26 mm pitch** (23 mm used; first estimate 19 mm).
+- Two columns of 3 per face, about 6 mm in from each long edge: ±19 mm and 20–26 mm pitch on the photo scale, which becomes **±21 mm and 25 mm pitch** on the measured 55 × 109 mm board (used in the model; first estimate ±16 mm, 19 mm).
 - Each LED faces abeam (perpendicular to the board). The outer columns sit close to the wall, a few mm from the dome.
 
 **Wall material**
@@ -417,25 +419,25 @@ Goal: a realistic model of the RowKraft KraftLight Beacon bow light, assuming it
 ### R3. Model and light budget
 
 **Model**
-- Six LEDs per side, each with a 110° cosᵐ beam, placed as in R2 inside a 52 mm ID half-tube with a lit height of 85 mm.
+- Six LEDs per side, each with a 110° cosᵐ beam, placed as in R2 inside a 57 mm ID half-tube 115 mm long.
 - Inverse-square irradiance on the wall is computed point by point. The wall re-emits as a Lambertian surface: exit luminance L = T·E/π.
 - Recycling adds back light reflected by the wall (ρ = 1 − T − 0.03) via the white PCB (ρ_b) and the white lid.
 - Intensity is the sum of L·cosθ·dA over the visible lit half-tube.
-- Result: 94% of the LED flux lands on the side wall. The abeam intensity is about **0.21 cd per lumen leaving the wall**, close to the uniform-glow value of 2/π² = 0.20.
+- Result: 97% of the LED flux lands on the side wall. The abeam intensity is about **0.21 cd per lumen leaving the wall**, close to the uniform-glow value of 2/π² = 0.20.
 
 **Intensity per side, per cd of LED on-axis intensity I0** (ρ_b = 0.65, white mask with parts):
 
 | Wall T | Dead ahead 0° | 45° | Abeam 90° | 112.5° | I0 per LED for 0.9 cd abeam | I0 for 0.9 cd dead ahead |
 |---|---|---|---|---|---|---|
-| 0.40 | 1.00 | 1.65 | 1.97 | 1.86 | 0.46 cd | 0.90 cd |
-| 0.50 | 1.15 | 1.88 | 2.24 | 2.11 | 0.40 | 0.79 |
-| **0.60** | **1.27** | **2.08** | **2.49** | **2.34** | **0.36** | **0.71** |
-| 0.70 | 1.39 | 2.26 | 2.71 | 2.54 | 0.33 | 0.65 |
-| 0.80 | 1.49 | 2.43 | 2.91 | 2.72 | 0.31 | 0.60 |
+| 0.40 | 1.03 | 1.70 | 2.02 | 1.91 | 0.45 cd | 0.87 cd |
+| 0.50 | 1.17 | 1.93 | 2.30 | 2.17 | 0.39 | 0.77 |
+| **0.60** | **1.30** | **2.13** | **2.54** | **2.39** | **0.35** | **0.69** |
+| 0.70 | 1.42 | 2.31 | 2.76 | 2.59 | 0.33 | 0.64 |
+| 0.80 | 1.52 | 2.48 | 2.96 | 2.78 | 0.30 | 0.59 |
 
-The wider LED spacing puts the outer LEDs nearer the wall, so abeam falls about 5% and dead ahead rises about 5% against the first estimate.
+Against the first estimate (ID 49 mm, columns ±16 mm), abeam is about 4% lower and dead ahead about 8% higher, because the outer LEDs sit nearer the wall. The tube size itself matters little: the 52 mm tube of the photo-only correction gives abeam within 2%.
 
-The backing matters: with a non-reflective board (ρ_b = 0), the abeam factor drops about 20–35%. For example, at T = 0.6 it falls from 2.49 to about 1.96.
+The backing matters: with a non-reflective board (ρ_b = 0), the abeam factor drops about 20–35%. For example, at T = 0.6 it falls from 2.54 to about 2.01.
 
 **Light budget, most plausible case.** Red at the end of the 8 h run, typical straw-hat grade, T = 0.60, ρ_b = 0.65:
 
@@ -444,10 +446,10 @@ The backing matters: with a non-reflective board (ρ_b = 0), the abeam factor dr
 | LED on-axis intensity, 0.8 cd at 20 mA, scaled to 9.6 mA | 0.38 cd |
 | × temperature (red, warm enclosure) 0.85 | **I0 = 0.33 cd** per LED |
 | Flux of 6 LEDs (2π·I0/(m+1), m = 1.27) | 5.5 lm |
-| Reaching the side wall (94%) | 5.1 lm |
-| Leaving the wall: T = 0.60 direct, plus recycling via the white PCB and lid | ≈ 3.9 lm (effective transmission ≈ 0.76 of the wall flux) |
-| × abeam geometry factor ≈ 0.21 cd/lm | **≈ 0.81 cd abeam, just under 0.9 cd** |
-| Luminance of the lit half-tube (I / (2R·H) = 0.81 / (0.052 × 0.085)) | ≈ 180 cd/m² |
+| Reaching the side wall (97%) | 5.3 lm |
+| Leaving the wall: T = 0.60 direct, plus recycling via the white PCB and lid | ≈ 4.0 lm (effective transmission ≈ 0.76 of the wall flux) |
+| × abeam geometry factor ≈ 0.21 cd/lm | **≈ 0.83 cd abeam, just under 0.9 cd** |
+| Luminance of the lit half-tube (I / (2R·H) = 0.83 / (0.057 × 0.115)) | ≈ 130 cd/m² |
 
 With the first estimate (1200 mAh, 12 mA at the end, ID 49 mm) this budget gave 1.08 cd.
 
@@ -455,17 +457,17 @@ With the first estimate (1200 mAh, 12 mA at the end, ID 49 mm) this budget gave 
 
 | Case | I0 | Abeam at T 0.5 / 0.6 / 0.7 | Dead ahead at T 0.6 |
 |---|---|---|---|
-| Red, start of run (16.5 mA) | 0.56 cd | 1.26 / 1.39 / 1.52 cd | 0.71 cd |
-| Red at 3.7 V (13.2 mA) | 0.45 cd | 1.01 / 1.12 / 1.21 cd | 0.57 cd |
-| Red end of run, typical (9.6 mA) | 0.33 cd | 0.73 / 0.81 / 0.88 cd ✗ | 0.42 cd |
-| Red end of run, low grade (0.5 cd at 20 mA) | 0.20 cd | 0.46 / 0.51 / 0.55 cd ✗ | |
-| Green 525 nm (2 cd at 20 mA typ), 6.0 mA | 0.70 cd | 1.56 / 1.73 / 1.89 cd | 0.89 cd |
-| Green 525 nm, end of run (2.6 mA) | 0.35 cd | 0.78 / 0.86 / 0.94 cd | 0.44 cd |
+| Red, start of run (16.5 mA) | 0.56 cd | 1.29 / 1.42 / 1.55 cd | 0.73 cd |
+| Red at 3.7 V (13.2 mA) | 0.45 cd | 1.03 / 1.14 / 1.24 cd | 0.58 cd |
+| Red end of run, typical (9.6 mA) | 0.33 cd | 0.75 / 0.83 / 0.90 cd ✗ | 0.42 cd |
+| Red end of run, low grade (0.5 cd at 20 mA) | 0.20 cd | 0.47 / 0.52 / 0.56 cd ✗ | |
+| Green 525 nm (2 cd at 20 mA typ), 6.0 mA | 0.70 cd | 1.60 / 1.77 / 1.92 cd | 0.91 cd |
+| Green 525 nm, end of run (2.6 mA) | 0.35 cd | 0.80 / 0.88 / 0.96 cd | 0.45 cd |
 
 **Range of enclosure properties consistent with 0.9 cd abeam (typical LEDs):**
-- At the end of the run (I0 = 0.33 cd), **T ≥ about 0.71** with the white PCB (ρ_b ≈ 0.65). With a non-reflective board no plausible wall reaches it.
+- At the end of the run (I0 = 0.33 cd), **T ≥ about 0.70** with the white PCB (ρ_b ≈ 0.65). With a non-reflective board no plausible wall reaches it.
 - Through mid-run (3.7 V, I0 = 0.45 cd), T ≥ 0.40 is enough with the white board.
-- With low-grade red LEDs, no wall reaches 0.9 cd at the end of the run (T = 0.8 gives about 0.58 cd).
+- With low-grade red LEDs, no wall reaches 0.9 cd at the end of the run (T = 0.8 gives about 0.59 cd).
 - A statute mile (0.869 nm) needs only 0.63 cd (Annex I formula). That needs I0 ≥ 0.25 cd at T = 0.6, which typical LEDs meet for the whole run.
 
 ### R4. What the real product appears to do with angles
@@ -481,13 +483,13 @@ These are noted only, not used in the model.
 | Property | Value (most plausible) | Range consistent with 0.9 cd abeam |
 |---|---|---|
 | Material and grade | Natural (unpigmented) PP or HDPE screw-cap jar, milky translucent, not TiO₂-pigmented | Any unpigmented PP/HDPE/PE or a light opal grade. A pigmented white wall (T < 0.2) cannot work. |
-| Wall thickness | 1.0–1.5 mm | Thinner is better: T ≥ 0.71 needs a thin, lightly diffusing wall; natural HDPE at 1.5 mm (T ≈ 0.5, §A5 estimate) is not enough |
-| Total transmission (diffuse) | 0.55–0.65 | ≥ about 0.71 for 0.9 cd at the end of the run; ≥ 0.40 through mid-run (white board) |
+| Wall thickness | 1.0–1.5 mm | Thinner is better: T ≥ 0.70 needs a thin, lightly diffusing wall; natural HDPE at 1.5 mm (T ≈ 0.5, §A5 estimate) is not enough |
+| Total transmission (diffuse) | 0.55–0.65 | ≥ about 0.70 for 0.9 cd at the end of the run; ≥ 0.40 through mid-run (white board) |
 | Diffusion | Strong (hot spots blurred but visible) | Any. Lighter diffusion raises abeam intensity slightly. |
-| Diameter | ID ≈ 52 mm (50–55) | Does not set intensity (§A4). Sets luminance (≈ 180 cd/m² at the end of the run) and uniformity. |
-| Lit height | about 85 mm (6 LEDs per face as 2 × 3 at about 23 mm pitch) | Same: does not set intensity |
+| Diameter | ID 57 mm assumed (must be ≥ 55–56 mm, the measured board width) | Does not set intensity (§A4). Sets luminance (≈ 130 cd/m² at the end of the run) and uniformity. |
+| Length | 115 mm inside assumed (6 LEDs per face as 2 × 3 at about 25 mm pitch) | Same: does not set intensity |
 | Interior | White solder-mask PCB as the septum (ρ ≈ 0.6–0.8), white lid | A white board adds about 20–35%. Needed if T < 0.55. |
-| LED on-axis intensity at end of run | ≥ 0.36 cd per LED at T = 0.6; the 0.8 cd at 20 mA grade gives about 0.33 cd at 9.6 mA | 0.31–0.46 cd for T 0.8–0.4 |
+| LED on-axis intensity at end of run | ≥ 0.35 cd per LED at T = 0.6; the 0.8 cd at 20 mA grade gives about 0.33 cd at 9.6 mA | 0.30–0.45 cd for T 0.8–0.4 |
 
 ### R6. What to measure on a real unit
 
