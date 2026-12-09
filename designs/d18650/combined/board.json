@@ -158,5 +158,12 @@
       "white_per_face": 140.8,
       "white_note": "141 lm per face: 4 x 22 lm at 39.2 mA (typical grade, design.json studies.stern_white_leds) x 1.6 for the 65 mA per string set by R9/Q1 (drivers.green_white)"
     }
+  },
+  "cost": {
+    "parts_at_quote": "quote",
+    "parts_count_at_quote": 111,
+    "smd_joints_at_quote": 305,
+    "extended_part_sides": 43,
+    "added_after_quote": []
   }
 }

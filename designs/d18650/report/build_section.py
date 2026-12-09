@@ -22,7 +22,8 @@ def prepare(ctx, out):
         text = ("**Not yet estimated.** The cost model (report/cost_model.py) needs " + "; ".join(missing)
                 + ". None of these exist yet for this design, so this report gives no landed cost for it.\n")
     else:
-        text = "The cost model has this design's data; see the cost tables.\n"
+        text = ("Priced by report/cost_model.py: Option A from the combined board's JLCPCB quote, Option B's nav "
+                "and stern boards as the combined board with parts removed.\n")
     (out / "cost_status.md").write_text(text, encoding="utf-8")
 
 
@@ -31,15 +32,14 @@ def summary(ctx):
     p = ctx["pcb"].get("combined", {})
     rng = lambda k: f"{k['runtime_h']} h ({k['runtime_range_h'][0]}–{k['runtime_range_h'][1]})"
     r, g, w = kf["red"], kf["green"], kf["white"]
-    started = [k for k in ("nav", "stern") if not b[k]["status"].lower().startswith("not started")]
-    maturity = (f"Combined board: schematic drawn; layout started, {p.get('on_board', '?')} of "
-                f"{p.get('footprints', '?')} footprints placed on the board (the rest staged beside it), "
-                f"{p.get('tracks', '?')} tracks. Nav and stern boards: "
-                + ("not started." if not started else "started."))
+    started = [k for k in ("nav", "stern") if not b[k]["status"].lower().startswith(("not started", "cost estimate only"))]
+    maturity = (f"Combined board: laid out and routed, {p.get('footprints', '?')} footprints and "
+                f"{p.get('tracks', '?')} tracks; JLCPCB fab files and quote 2026-12-09. Nav and stern boards: "
+                + ("not drawn; priced as the combined board with parts removed." if not started else "started."))
     return {"overview": {
         "what": ("One 18650 Li-ion cell in an SMT holder instead of the LiPo pouch, on the same board and in the "
-                 "same tube, with its sidelights sized for 2 nm (eights) and a brighter stern light. In schematic and "
-                 "layout; no cost figures yet."),
+                 "same tube, with its sidelights sized for 2 nm (eights) and a brighter stern light. Combined board laid out, "
+                 "routed and quoted; nav and stern boards priced from it."),
         "rows": {
             "Battery": (f"One 18650 Li-ion cell (not chosen; reference cell {kf['cell']['reference'].split(',')[0]}, "
                         f"{kf['cell']['rated_mAh']} mAh rated) in a MYOUNG BH-18650-B1BA002 holder"),

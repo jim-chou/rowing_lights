@@ -64,11 +64,45 @@ def cost_status(name):
         missing.append("an assembly quote (design.json \"quote\")")
     if not (d.get("battery") or {}).get("price"):
         missing.append("a battery price and shipping (design.json \"battery\")")
-    for b in d["boards"]:
+    for b in priced_boards(d):
         j = json.loads((folder / b / "board.json").read_text(encoding="utf-8"))
         if not j.get("cost"):
             missing.append(f"parts, joints and Extended parts for the {j['title'].lower()} ({b}/board.json \"cost\")")
     return missing
+
+
+def design_options(d):
+    """The options a design is priced for: design.json "cost_options" if it has one (for a design whose
+    other boards are not started), else report.json "options"."""
+    return [o for o in CONFIG["options"] if o in d.get("cost_options", CONFIG["options"])]
+
+
+def priced_boards(d):
+    """The boards the design's priced options use, in design.json order."""
+    used = {k for o in design_options(d) for k in OPTION_BOARDS[o]}
+    return [b for b in d["boards"] if b in used]
+
+
+def derived_cost(folder, q, c):
+    """The cost block of a board that is the quoted board with parts taken off (board.json "cost":
+    {"derived_from": "combined", "remove": [refs], "added_after_quote": [...]}). Uses the quote's
+    per-line file (design.json quote.lines, relative to the design folder):
+      "lines":  {LCSC: {"refs": [refs], "cost": line cost for the quoted boards, spares included}}
+      "joints": {ref: solder joints}
+    Each line's cost is shared equally among its refs; a line with no ref left drops out, and with
+    it one feeder-loading fee (quote.extended_fee per line, the Standard PCBA rule). Ignores the spares
+    and minimum quantities JLCPCB would buy for the smaller lines."""
+    data = json.loads((folder / q["lines"]).read_text(encoding="utf-8"))
+    gone = set(c["remove"])
+    unknown = gone - {r for line in data["lines"].values() for r in line["refs"]}
+    if unknown:
+        raise SystemExit(f"{folder.name}: parts to remove that the quote does not have: {sorted(unknown)}")
+    kept_lines = [(line, [r for r in line["refs"] if r not in gone]) for line in data["lines"].values()]
+    kept_lines = [(line, refs) for line, refs in kept_lines if refs]
+    refs = [r for _, rs in kept_lines for r in rs]
+    return dict(c, parts_at_quote=sum(line["cost"] * len(rs) / len(line["refs"]) for line, rs in kept_lines) / q["boards"],
+                parts_count_at_quote=len(refs), smd_joints_at_quote=sum(data["joints"][r] for r in refs),
+                extended_part_sides=len(kept_lines))
 
 
 def load_alternative(name):
@@ -77,10 +111,13 @@ def load_alternative(name):
     d = json.loads((folder / "design.json").read_text(encoding="utf-8"))
     q, extra = d["quote"], d["added_after_quote"]["parts"]
     alt = dict(name=name, title=d["title"], label=d.get("label", d["title"]), quote=q, battery=d["battery"],
-               per_board_fees=sum(q["per_board_fees"].values()), boards={})
-    for b in d["boards"]:
+               per_board_fees=sum(q["per_board_fees"].values()), boards={}, options=design_options(d),
+               check_text=d.get("cost_text_checked", True))
+    for b in priced_boards(d):
         j = json.loads((folder / b / "board.json").read_text(encoding="utf-8"))
         c = j["cost"]
+        if "derived_from" in c:
+            c = derived_cost(folder, q, c)
         added = [(ref, extra[ref]) for ref in c["added_after_quote"]]
         alt["boards"][b] = dict(
             alt=alt, key=b, name=j["title"], per_boat=j["per_boat"],
@@ -104,7 +141,7 @@ def options():
     """One lettered option per selected alternative and option: (letter, alternative, 'combined' or 'split')."""
     out = []
     for alt in ALTS:
-        for opt in CONFIG["options"]:
+        for opt in alt["options"]:
             out.append((chr(ord("A") + len(out)), alt, opt))
     return out
 
@@ -152,8 +189,9 @@ def design(b, n):
     stencil = b["alt"]["quote"]["stencil"]
     jlc = pcb(n) + n * per_board(b) + fixed(b)
     batt = n * b["alt"]["battery"]["price"]
-    tariff = (jlc - stencil) * TARIFF_BOARDS + stencil * TARIFF_STENCIL + batt * TARIFF_BATTERY
-    tax = SALES_TAX * (jlc + batt * (1 + TARIFF_BATTERY))
+    t_batt = b["alt"]["battery"].get("tariff", TARIFF_BATTERY)   # 0 for a battery bought in the US
+    tariff = (jlc - stencil) * TARIFF_BOARDS + stencil * TARIFF_STENCIL + batt * t_batt
+    tax = SALES_TAX * (jlc + batt * (1 + t_batt))
     return dict(n=n, jlc=jlc, factory=jlc + batt, tariff=tariff, tax=tax)
 
 
@@ -380,9 +418,10 @@ def update(name, write=True, quiet=False):
         print(f"{name}: tables and chart rewritten.")
     else:
         say(f"{name}: tables and chart " + ("differ from the model; run with --write." if stale else "match the model."))
-    if CONFIG["options"] != ["combined", "split"] or "RowKraft" not in REFS:
+    if ALTS[0]["options"] != ["combined", "split"] or "RowKraft" not in REFS or not ALTS[0]["check_text"]:
         say("Text figures not checked: the sentences are written for the combined and split options and\n"
-            "RowKraft. Edit the sentences by hand for this selection.")
+            "RowKraft, as in the preliminary design (design.json \"cost_text_checked\": false turns the check\n"
+            "off for a design whose prose differs). Edit the sentences by hand.")
         return []
     missing = [f for f in text_figures(ALTS[0]) if f not in new]
     if missing:

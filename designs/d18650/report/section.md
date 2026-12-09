@@ -13,7 +13,7 @@ Supported Markdown: see report/mdconv.py. # starts this design's major section.
 
 One 18650 Li-ion cell in a surface-mount holder instead of the preliminary design's 1800 mAh LiPo pouch, on the same 55 × 109 mm board, with the same edges and the same white translucent tube. Started on Dec 8, 2026 from a copy of the preliminary combined board. Everything in this section comes from designs/d18650/design.json and the simulations in designs/d18650/sim, as of Dec 9, 2026, except the layout counts, which the build reads from the KiCad board, and the renders.
 
-The combined board's schematic is drawn and its layout has started: {{pcb.combined.on_board}} of its {{pcb.combined.footprints}} footprints are on the board and {{pcb.combined.tracks}} tracks are routed. Still beside the board: {{pcb.combined.beside_refs}}. The nav and stern boards are not started. There is no cost estimate yet.
+The combined board's schematic is drawn and its layout has started: {{pcb.combined.on_board}} of its {{pcb.combined.footprints}} footprints are on the board and {{pcb.combined.tracks}} tracks are routed. Still beside the board: {{pcb.combined.beside_refs}}. The nav and stern boards are not drawn; they are priced as the combined board with parts removed (see Cost).
 
 ## Summary
 
@@ -22,7 +22,7 @@ The combined board's schematic is drawn and its layout has started: {{pcb.combin
 - **Stern light raised to {{kf.white.total_mA}} mA** for about {{kf.stern.runtime_h}} hours on the reference cell, roughly {{kf.white.dead_astern_cd}} cd dead astern in the worst case considered.
 - **Runtime:** nav mode about {{kf.nav.runtime_h}} hours ({{kf.nav.runtime_range_h}}), which misses the {{kf.nav.target_h}}-hour target; stern mode about {{kf.stern.runtime_h}} hours ({{kf.stern.runtime_range_h}}).
 - **Charging:** an IP2312U switching charger at {{kf.charge.current_A}} A, about {{kf.charge.hours_to_full}} hours to full.
-- **Cost:** not estimated. There is no assembly quote, battery price or board cost data yet.
+- **Cost:** about $88 per boat delivered at 10 boats with two combined boards (Option A), $95 with a nav and a stern board (Option B); at 50 boats $64 and $56. Both beat RowKraft's $70 pair from about 17 boats, and Option B is the cheaper of the two from there up.
 
 ## Power and charging
 
@@ -90,25 +90,111 @@ As listed in design.json. Some entries were written before later changes on Dec 
 
 <!-- include: build/open_decisions.md -->
 
-## Cost status
+## Cost
 
 <!-- include: build/cost_status.md -->
 
-Prices already recorded in design.json, from LCSC listings checked on Dec 8, 2026, per part at small quantities. They are a start on the parts list, not an estimate:
+Option A is two combined boards per boat; Option B is one nav and one stern board per boat, ordered together. Parts and assembly fees come from JLCPCB's online quote of Dec 9, 2026 for 10 combined boards, $278.52 before shipping (recorded in designs/d18650/combined/fab/jlcpcb/quote.md). The nav and stern boards are not drawn: the model prices each as the combined board with the parts it does not need taken off (listed in each board.json), using the quote's line prices. The reference cell, an NCR18650GA, adds $7.00 a board.
 
-| Part | Reference | Price each |
-| --- | --- | --- |
-| MYOUNG BH-18650-B1BA002 cell holder | BT1 | $1.47 (1 off) |
-| OSRAM LV CRBP.01 green LED | D1–D3 | $1.61 |
-| TPS61165 LED driver | U3, U4 | $0.75 |
-| Injoinic IP2312U charger | U1 | $0.316 |
-| Siproin SSP61CN3002MR supervisor | U9 | $0.083 |
-| XySemi XB5352A protector | U2 | $0.074 |
-| TUOZHAN S2-2835SRTA-150mA red LED | D4–D9, D12–D17 | $0.057 |
-| ams OSRAM DURIS E 2835 white LED | D20–D27 | $0.025 |
-| DSK16 Schottky diode | D34, D35 | $0.020 |
+| Board | Per boat | Parts | Part numbers (feeder fees) | Joints | Parts per board |
+| --- | --- | --- | --- | --- | --- |
+| A: Combined | 2 | 111 | 43 | 305 | $12.38 |
+| B: Nav (red, green) | 1 | 88 | 40 | 247 | $10.95 |
+| B: Stern (white) | 1 | 73 | 40 | 201 | $5.69 |
 
-The cell is not chosen and has no price. An early estimate from the preliminary design's session put an 18650 with a resistor-driven LED design at about $4.90–7.60 less per board than the preliminary design at 10 boards; this design uses boost drivers instead, so that estimate does not apply.
+- **Not on either split board:** the mode switch (SW2, R21, C11, U8 and its decoupling C20, R22, C12) and the red-disable FET Q7. The light comes on in its one mode with the power button.
+- **Not on the nav board:** the white strings D20–D27 with their ballast R18 and R19, the white switch Q5, the stern current step Q1 and R9, and the green switch Q4 (the green string goes straight to the driver's sense node).
+- **Not on the stern board:** the red channel (U3, L1, D34, C4–C6, D4–D9, D12–D17, R12–R15, R27), the green LEDs D1–D3 with Q4, and the switches Q5 and Q1: both white strings go straight to the sense node and R9 straight to ground, so the stern current (129 mA) is fixed.
+
+Each split board still has 40 of the combined board's 43 part numbers, so each pays almost the full feeder-loading and setup fees. That is why Option B costs more than Option A below about 17 boats.
+
+At 10 boats Option A costs $88.03 per boat delivered, $0.65 more than the preliminary design's Option A ($87.38): the cell costs $1.50 more than the LiPo pouch and the parts about $0.83 more, but the cell is bought in the US and pays no tariff, and this quote has no fixture charge. Option B costs $95.47 at 10 boats ($89.11 for the preliminary design).
+
+All three lines cross at about 17 boats: Option B $75.33, Option A $75.57 and RowKraft $76.41 per boat. From there Option B pulls ahead: $55.50 per boat at 50 boats and $50.35 at 100, against $63.65 and $60.43 for Option A. Delivered, a stern board gets under $35 from 16 boats and a nav board from 32; a combined board from about 50 boards (25 boats).
+
+### Cost per board without setup fees
+
+<!-- model: per_board -->
+| Boards per order | A: Combined board | B: Nav board | B: Stern board |
+| --- | --- | --- | --- |
+| 5 | $14.68 | $13.14 | $7.80 |
+| 10 | $14.08 | $12.54 | $7.20 |
+| 20 | $13.88 | $12.34 | $7.00 |
+| 50 | $13.68 | $12.14 | $6.80 |
+| 100 | $13.58 | $12.04 | $6.70 |
+<!-- end model -->
+
+### Landed cost per order
+
+<!-- model: breakdown -->
+**Option A (combined board): cost breakdown per order**
+
+| Boats | Boards | Factory price | Shipping | Brokerage | Tariffs | Sales tax | **Total** |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 5 | 10 | $346 | $59 | $40 | $112 | $33 | **$590** |
+| 10 | 20 | $552 | $73 | $40 | $163 | $52 | **$880** |
+| 15 | 30 | $758 | $87 | $40 | $214 | $70 | **$1,169** |
+| 20 | 40 | $963 | $101 | $40 | $265 | $88 | **$1,457** |
+| 25 | 50 | $1,169 | $115 | $40 | $316 | $106 | **$1,746** |
+| 30 | 60 | $1,374 | $129 | $40 | $366 | $124 | **$2,033** |
+| 50 | 100 | $2,193 | $185 | $40 | $569 | $196 | **$3,183** |
+| 100 | 200 | $4,231 | $325 | $40 | $1,070 | $376 | **$6,043** |
+
+**Option B (split boards): cost breakdown per order**
+
+| Boats | Boards | Factory price | Shipping | Brokerage | Tariffs | Sales tax | **Total** |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 5 | 10 | $435 | $59 | $40 | $154 | $41 | **$729** |
+| 10 | 20 | $598 | $73 | $40 | $189 | $55 | **$955** |
+| 15 | 30 | $762 | $87 | $40 | $224 | $70 | **$1,184** |
+| 20 | 40 | $927 | $101 | $40 | $260 | $85 | **$1,413** |
+| 25 | 50 | $1,090 | $115 | $40 | $295 | $99 | **$1,640** |
+| 30 | 60 | $1,254 | $129 | $40 | $330 | $114 | **$1,867** |
+| 50 | 100 | $1,907 | $185 | $40 | $470 | $173 | **$2,775** |
+| 100 | 200 | $3,534 | $325 | $40 | $818 | $318 | **$5,035** |
+
+**Both options, delivered**
+
+| Boats | A: per board | A: order total | B: nav board | B: stern board | B: order total | Lower-cost option |
+| --- | --- | --- | --- | --- | --- | --- |
+| 5 | $58.99 | $590 | $77.40 | $68.34 | $729 | A, by $139 |
+| 10 | $44.01 | $880 | $52.17 | $43.31 | $955 | A, by $75 |
+| 15 | $38.96 | $1,169 | $43.82 | $35.09 | $1,184 | A, by $15 |
+| 20 | $36.43 | $1,457 | $39.64 | $30.99 | $1,413 | B, by $44 |
+| 25 | $34.91 | $1,746 | $37.09 | $28.50 | $1,640 | B, by $106 |
+| 30 | $33.88 | $2,033 | $35.39 | $26.83 | $1,867 | B, by $166 |
+| 50 | $31.83 | $3,183 | $31.98 | $23.52 | $2,775 | B, by $408 |
+| 100 | $30.21 | $6,043 | $29.37 | $20.99 | $5,035 | B, by $1,008 |
+<!-- end model -->
+
+### Landed cost per boat
+
+![Delivered cost per boat](chart_landed_cost.json)
+
+<!-- model: per_boat -->
+| Boats | A: Combined | B: Split | RowKraft |
+| --- | --- | --- | --- |
+| 5 | $117.98 | $145.74 | **$77.94** |
+| 10 | $88.03 | $95.47 | **$76.86** |
+| 15 | $77.91 | $78.91 | **$76.50** |
+| 20 | $72.85 | **$70.63** | $76.32 |
+| 25 | $69.82 | **$65.59** | $76.21 |
+| 30 | $67.77 | **$62.22** | $76.14 |
+| 50 | $63.65 | **$55.50** | $75.99 |
+| 100 | $60.43 | **$50.35** | $75.88 |
+<!-- end model -->
+
+### Assumptions
+
+| Item | Assumption |
+| --- | --- |
+| Parts | $123.75 for 10 boards in JLCPCB's quote of 2026-12-09, including the spares JLCPCB buys: $12.38 per board. 111 parts on 43 JLCPCB part numbers; the cell holder BT1 is $1.28 of that. Nav and stern boards: each line's cost shared equally among its parts, with lines that lose all their parts dropped; JLCPCB's spares and minimum quantities on the smaller lines are ignored, so the split boards' parts are slightly understated. Line costs not read from the quote page are JLCPCB catalogue prices scaled to the quote's total (quote_lines.json). Volume price breaks would lower larger orders |
+| Assembly | Per order and board design: $51.50 setup, $16.54 stencils, and a $1.55 feeder-loading fee for each part number (43 on the combined board, $66.65; 40 on each split board, $62.00), which Standard assembly charges on Basic and Extended parts alike. Per board: $0.60 machine placement for the combined board's 305 joints (pro rata for the others), $0.05 packaging and $0.06 for the two USB-C sockets. No fixture, hand-soldering or manual assembly charge |
+| Bare boards, tariffs, JLCPCB shipping, brokerage, sales tax, RowKraft | As for the preliminary design |
+| Battery | Reference cell Panasonic/Sanyo NCR18650GA, unprotected flat top, $7.00 each from US retailers (web listings of $6.99–7.50, checked 2026-12-09; the cell is not chosen). Shipping $15 per order plus $0.40 a cell, the preliminary design's assumption, not a quote. No tariff: bought in the US |
+
+- **Quote files:** the BOM and placement files were uploaded as they stood on Dec 9. JLCPCB's placement preview draws the cell holder BT1 turned 90° from its outline; correct its rotation in cpl.csv and check the other parts before ordering.
+- **Firm totals:** for other quantities, get a JLCPCB quote with delivered-duty-paid shipping, and a cell quote with shipping.
 
 ## Sources and basis
 

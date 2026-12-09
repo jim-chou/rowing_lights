@@ -1,7 +1,36 @@
 {
   "name": "nav",
   "title": "Nav board",
-  "description": "Dedicated nav light (red and green) run from an 18650 cell.",
-  "status": "Not started. No cost estimate, schematic or layout yet.",
-  "per_boat": 1
+  "description": "Dedicated nav light (red and green) run from an 18650 cell. The combined board without the mode switch and the white channel.",
+  "status": "Cost estimate only, derived from the combined board's JLCPCB quote by removing parts (cost.remove). No schematic or layout yet.",
+  "per_boat": 1,
+  "cost": {
+    "derived_from": "combined",
+    "remove": [
+      "C11",
+      "C12",
+      "C20",
+      "D20",
+      "D21",
+      "D22",
+      "D23",
+      "D24",
+      "D25",
+      "D26",
+      "D27",
+      "Q1",
+      "Q4",
+      "Q5",
+      "Q7",
+      "R9",
+      "R18",
+      "R19",
+      "R21",
+      "R22",
+      "SW2",
+      "U8"
+    ],
+    "note": "Mode switch gone (SW2, R21, C11, U8 and its decoupling C20, R22, C12) and the red-disable FET Q7, so U3 CTRL stays on R27 from VLED. White strings D20-D27 and their ballast R18, R19 gone, with Q5 and the stern current step Q1, R9. Q4 gone: the green cathode goes straight to FB_GW. U5 stays for the power button.",
+    "added_after_quote": []
+  }
 }
