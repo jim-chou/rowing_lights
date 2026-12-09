@@ -74,6 +74,7 @@ Previous totals (d18650 combined, 10 boards): $278.52 on 2026-12-09 11:25, $278.
 - `refill_zones`, then `save_project`. Both can fail with `AS_BUSY`; try again, or press B and Ctrl+S in the PCB Editor.
 - `update_pcb_from_schematic` will not move a routed pad to a renamed net (`routed_pad_net_change`), and on 2026-12-09 it kept refusing after the copper was deleted. To add parts to an existing auto-named net (such as `Net-(D32-A)`), join them in the schematic with wires, not a net label, so the net keeps its name. Footprints it adds land on F.Cu beside the board: `flip_component`, then `set_component_placements`.
 - `delete_trace` deletes tracks only, not vias or track arcs. Select vias with `mutate_editor_selection` and press Delete in the editor.
+- In `pcbnew` scripts, `GetWidth()` on a via needs a layer (`t.GetWidth(pcbnew.F_Cu)`): without one KiCad 10 asserts in `pcb_track.cpp` and KiCad's Python exits with code 3. Check `t.GetClass() == "PCB_VIA"` (or `isinstance(t, pcbnew.PCB_VIA)`) when looping over `GetTracks()`.
 - `run_drc` with the live board often returns `AS_BUSY`. Instead save, copy the board, schematic and project to a scratch folder and run `kicad-cli pcb drc --schematic-parity --severity-all` there.
 
 **Checks to run after any design change** (on copies outside the repository):
