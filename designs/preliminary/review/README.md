@@ -1,0 +1,8 @@
+# Preliminary reviews
+
+- [REVIEWS.md](REVIEWS.md): summary of every review finding and optimization for this design, with status (for agents); `Preliminary Design Review Summary.pdf` is its human-readable version.
+- [design_review_2026-12-08.md](design_review_2026-12-08.md): pre-fabrication review of the combined board, with the status of each finding after the fixes.
+- [mask_color_2026-12-09.md](mask_color_2026-12-09.md): white against green solder mask for the PCBWay order.
+- [pcbway_mask_bridge_2026-12-09.md](pcbway_mask_bridge_2026-12-09.md): PCBWay's solder-mask-bridge query on order W1279800AS1V1.
+
+Studies that apply to every design are summarised in [`common/REVIEWS.md`](../../../common/REVIEWS.md).

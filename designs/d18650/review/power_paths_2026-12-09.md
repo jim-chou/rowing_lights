@@ -47,7 +47,7 @@ In stern (0.63 A, red off), the VLED run to L2 is 87 mm long: Q6 is near the top
 - At a 3.0 V cell the TPS61165 sees about 2.75 V. That is below its 3.0 V rated input range but above its UVLO (2.2 V typical, 2.5 V max), so it keeps running, just outside the guaranteed specs.
 - Input current also rises as VIN falls. This is already counted above.
 - To keep the drivers inside 3.0 V, either:
-  - stop at a 3.25-3.3 V cell (about 2-4 % less runtime on an NCR18650GA), or
+  - stop at a 3.25-3.3 V cell (about 6-8 % less runtime on an NCR18650GA, from its discharge-energy curves traced on 2026-12-09; first estimated here as 2-4 %), or
   - accept it: the regulation loop does not depend on VIN, and the switch current limit (1.2 A typ) still covers about 0.85 A peaks.
 - With typical FET values (about 55 mohm) the drivers see about 2.85 V.
 

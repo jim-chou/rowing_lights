@@ -1,0 +1,132 @@
+---
+doc: design-reviews-summary
+scope: preliminary
+updated: 2026-12-09
+human_version: "Preliminary Design Review Summary.pdf"
+generator: "python report/review_summary.py"
+---
+
+# Preliminary design: reviews and optimizations
+
+<!-- agent-only -->
+Editing rules, ID prefixes and project conventions are in the repo-root [REVIEWS.md](../../../REVIEWS.md). Paths in Source columns are relative to the repository root. After an edit, run `python report/review_summary.py`.
+<!-- /agent-only -->
+
+## Design
+
+| Design | Folder | Summary | State on 2026-12-09 |
+| --- | --- | --- | --- |
+| Preliminary | `designs/preliminary/` | TPS61165 boost drivers, 1800 mAh LiPo pouch, TP4056 charger. Nav: 8 red at 40 mA, 3 green at 62.5 mA. Stern: 6 white at 39.2 mA | Combined board laid out, reviewed and fixed; fab files for JLCPCB and PCBWay; PCBWay order W1279800AS1V1 submitted 2026-12-08 (white mask, turnkey). Nav and stern boards are cost estimates only |
+
+## Pre-fabrication review (2026-12-08)
+
+Full review: `designs/preliminary/review/design_review_2026-12-08.md`. Final checks on the fixed board: ERC 0, DRC 0, fab files re-exported and identical to fresh exports.
+
+| ID | Status | Date | Item | Outcome | Source |
+| --- | --- | --- | --- | --- | --- |
+| PR-M1 | Open | 2026-12-08 | JLCPCB placement rotations uncorrected | Check every IC, diode and LED in JLCPCB's placement preview before ordering. The same check on d18650 found 18 parts wrong (DF-1, DF-2), so expect the same here | `designs/preliminary/combined/fab/README.md` |
+| PR-M2 | Fixed | 2026-12-08 | A pack whose protector has tripped could not be recharged | R25 47 kΩ from VBAT to BAT_RAW lets USB restart a 0 V pack; reverse protection still holds | `designs/preliminary/sim/revpol.py`, commit f5460bb |
+| PR-M3 | Open | 2026-12-08 | Sidelights weak dead ahead | LEDs moved toward the LED edge and fab files re-exported. Left: mount the LED edge forward, mark the enclosure, measure the real cylinder | commit dcccfe2 |
+| PR-S1 | Fixed | 2026-12-08 | R21 drained an empty cell | R21 raised to 1 MΩ; drain now 2.9 µA | commit f5460bb |
+| PR-S2 | Fixed | 2026-12-08 | Red LEDs above their derating curve when warm | Two red LEDs added (D32, D33), eight at 40 mA; safe to about 48 °C ambient (was 40 °C); red output +15 %; nav runtime 5.5 → 5.1 h | commit 8fbccd1 |
+| PR-S3 | Fixed | 2026-12-08 | VBAT dipped to 1.96 V at power-on | R26 47 kΩ and C23 100 nF on Q3's gate; simulated minimum now 2.93 V. Measure on the first board at TP1 | `designs/preliminary/sim/logic.py` |
+| PR-S4 | Fixed | 2026-12-08 | Standby drain and supervisor misstated in notes | Notes now give about 20 µA and name the TPV803S | `designs/preliminary/sim/README.md` |
+| PR-S5 | Fixed | 2026-12-08 | U9 hysteresis misstated | Notes now give about 2.94 V and 6 mV | `designs/preliminary/sim/README.md` |
+| PR-S6 | Fixed | 2026-12-08 | USB-C sockets only 12.3 mm apart | J1 moved; pitch now 13.2 mm | commit f5460bb |
+| PR-S7 | Open | 2026-12-08 | Full charge needs close to 5.0 V at the socket | No action needed; mention in user notes when written | review file |
+| PR-S8 | Open | 2026-12-08 | The 1 nm option would run green below its minimum current | Use PWM dimming if that option is built | review file |
+| PR-S9 | Open | 2026-12-08 | Red LED polarity mark is on the anode side | Send the assembly note with the order | `designs/preliminary/combined/fab/README.md` |
+| PR-S10 | Fixed | 2026-12-08 | No fiducials or test points | FID1–FID6 (three per face), TP1 VBAT, TP2 VLED, TP3 VBUS, TP4 GND. No mounting holes: enclosure not defined | commit f5460bb |
+| PR-S11 | Fixed | 2026-12-08 | Notes and title block out of date | Updated (title-block date and revision still open: PR-F8) | commit 160c4a6 |
+| PR-N6–N9 | Fixed | 2026-12-08 | Stray REF** silk, MPN with maker name, comments layer in PCBWay zip, no "+" at J2 | All corrected | commit 160c4a6 |
+| PR-N1–N5, N10–N15 | Open | 2026-12-08 | Nice-to-have items | None blocks an order | review file |
+| PR-F1 | Fixed | 2026-12-08 | Quotes predate R25, R26, C23, D32, D33 | Cost report now adds them at catalogue prices; re-quote before ordering | review file |
+| PR-F2 | Fixed | 2026-12-08 | `logic.py` drew 3 % over its stated loads | Fixed and rerun | commit 3337808 |
+| PR-F3 | Fixed | 2026-12-08 | Notes wrongly said the turn-on dip trips U9 | Corrected | `designs/preliminary/sim/README.md` |
+| PR-F4–F6 | Fixed | 2026-12-08 | Stale renders, a loose cost-table row, PCBWay export script not reproducing committed files | Re-rendered, corrected, script fixed | review file |
+| PR-F7 | Superseded | 2026-12-09 | JLCPCB charged 16 "Extended part-sides" where the files give 15 | Explained by CM-2: the fee is $1.55 per part number loaded on a feeder (32 × $1.55 = $49.60), not per Extended part | CM-2 |
+| PR-F8 | Open | 2026-12-08 | Title-block date and revision unchanged since 2026-12-03 / 2.0 | Needs a revision-number decision | review file |
+| PR-F9 | Open | 2026-12-08 | Cosmetic silkscreen crowding (club name under SW2, D25/D9 and D26/D11 labels) | DRC clean; nothing on a pad | review file |
+| PR-F10 | Open | 2026-12-08 | No record of how the JLCPCB BOM/CPL were exported | Files match the board; stale plugin output removed | review file |
+
+## Other work
+
+| ID | Status | Date | Item | Outcome | Source |
+| --- | --- | --- | --- | --- | --- |
+| PX-1 | Done | 2026-12-03 | Stern light added | White stern LEDs and a NAV/STERN mode switch | commit b2f052e |
+| PX-2 | Decided | 2026-12-05 | Switch scheme | Tried a slide switch, an IP67 pushbutton with a toggle flip-flop, and one-button control; settled on two sealed tact switches: SW1 power (soft latch), SW2 mode | commits 6936dac, 23afb5e, 9f0593b, 5e31d82 |
+| PX-3 | Done | 2026-12-05 | Red sidelights for 2 nm | OSLON red replaced by S2-2835SRTA LEDs; a trial of OSRAM DURIS E red was reverted | commits 4fa3e82, 628aef1, f361a00 |
+| PX-4 | Done | 2026-12-05 | Battery reverse-polarity protection | P-FET protection plus a red wrong-polarity warning LED | commit b2f459f |
+| PX-5 | Done | 2026-12-05 | Cost: Extended to Basic parts | Four Extended parts swapped for JLCPCB Basic equivalents (fewer loading fees) | commit 8bc3900 |
+| PX-6 | Done | 2026-12-06 | USB-C input protection | Input diodes and a TVS on the USB-C inputs | commit 0464c63 |
+| PX-7 | Done | 2026-12-06 | Low-battery cutoff | 3.0 V supervisor U9 on the power flip-flop's /CLR (later TPV803S, 2.93 V) | commits 0b50fcf, 20877d8 |
+| PX-8 | Done | 2026-12-06 | Mode memory | Nav/stern mode kept across power-off | commit 6cc7135 |
+| PX-9 | Done | 2026-12-06 | Edge keepouts | Parts at least 4 mm from the long edges and 6 mm from SW1 and the USB-C sockets; third USB-C socket J4 removed | commits 1326f1d, 763b663, cd04db1 |
+| PX-10 | Done | 2026-12-07 | Stern runtime | R3 set to 5.1 Ω (a Basic part) for about 8 h stern runtime | commits 4fdeeb6, f235aba |
+| PX-11 | Done | 2026-12-07 | Flip-flop part | U5 and U8 swapped to I-core AiP74LVC1G74 | commit 8545725 |
+| PX-12 | Decided | 2026-12-09 | Solder mask colour | Keep white mask with black silk: about 5–15 % more light out of the tube (estimate), same price; green would not rescue the VSSOP-8 mask bridges | `designs/preliminary/review/mask_color_2026-12-09.md` |
+| PX-13 | Done | 2026-12-09 | PCBWay mask-bridge query on the submitted order | Analysed: only U5/U8 (VSSOP-8, 0.05 mm bridge) truly need a gang mask opening, which is standard with stencil and reflow; USB-C and LM301H bridges (0.20 mm) are low risk | `designs/preliminary/review/pcbway_mask_bridge_2026-12-09.md` |
+
+## Before ordering
+
+| ID | Status | Date | Item | Outcome | Source |
+| --- | --- | --- | --- | --- | --- |
+| BO-1 | Open | 2026-12-09 | Preliminary board | Re-quote with current files (PR-F1), check JLCPCB rotations (PR-M1), send the red-LED assembly note (PR-S9), decide the revision (PR-F8), give JLCPCB a customs description | `designs/preliminary/review/design_review_2026-12-08.md` |
+
+## Appendix: work done on this design
+
+<!-- agent-only -->
+A record of what has been done, not a list of findings: add a line when a simulation is run or rerun, a study is made, or the design changes. Findings and decisions still go in the record tables above, and a line here may name their ID.
+<!-- /agent-only -->
+
+### Simulations
+
+ngspice transients through KiCad 10's `ngspice.dll`, run from `designs/preliminary/sim/` (see its README for commands and model limits).
+
+| Script and cases | What it checks | Main result | Last run |
+| --- | --- | --- | --- |
+| `common/sim/drivers.py`, `cases_drv.json` → `results_drivers.json` | The three TPS61165 drivers from 2.6 to 4.2 V, with high- and low-Vf LEDs: LED current, efficiency, ripple, battery current | Red 40 mA, green 62.5 mA, white 39.2 mA held down to UVLO; efficiency 88–95 %; worst-case red duty 88.7 % against the 90 % limit (2.6 V, high-Vf LEDs) | 2026-12-08, after the S2 fix (commits db2d658, 8fbccd1) |
+| `logic.py`, `cases_logic.json` (with `lg_an.py`, `plot_logic.py`) | Power and mode logic: reverse polarity, power and mode toggles, Q3 switch, button bounce, mode memory | Mode survives power-off/on from 2.7 to 4.2 V with up to 3 ms of bounce; a new battery starts in nav | 2026-12-08 (3337808, e9c9667) |
+| `dip.py` | VBAT dip at turn-on, mode retention, standby current | Turn-on minimum 2.93 V at a 3.0 V cell with R26/C23 (was 1.96 V); standby about 3.7 µA simulated, about 20 µA estimated real (PR-S3, PR-S4) | 2026-12-08 (03d7b8b) |
+| `revpol.py` | Reverse-polarity circuit, D24 indicator, charge path, R25 jump start | A 0 V pack behind 25 kΩ or more restarts on USB; a reversed pack keeps Q1 off (PR-M2) | 2026-12-08 (612a9c5) |
+| `logic.py cases_cutoff.json`, `sup_an.py` | U9 battery cutoff on U8 /CLR | Light off at 3.003 V (nav) and 2.974 V (stern) open-circuit; stays off until the cell recovers | 2026-12-08 (5764ece) |
+
+`logic.py` and `revpol.py` still use the 1.12 W nav load from before the S2 fix (now 1.20 W). Not rerun: the effect is about 5 mV on the nav cutoff.
+
+### Studies and analyses
+
+| Study | Where | Result |
+| --- | --- | --- |
+| Pre-fabrication design review: ERC, DRC, netlist, design audits, both vendors' fab files re-exported and compared | `review/design_review_2026-12-08.md` | 0 ERC and DRC errors after the fixes; findings PR-M1 to PR-F10 |
+| Runtime and visibility (cylinder optics model) | `report/section.md` Appendix B, `common/optics/sidelight_cylinder_model.py` | Nav 5.1 h (4.3–5.7), stern 9.2 h on 1800 mAh; red 5.7 cd, green 6.6 cd, white 10.9 cd with a 65 % diffusing wall |
+| Brightness against the RowKraft beacon | `report/section.md` Appendix D, `common/enclosure/calc/rowkraft_drive.py` | RowKraft's resistor drive over a discharge against this board |
+| Renders: board, light in its tube, on a racing eight | `report/section.md` Appendices C, E, F, `common/render/` | Rebuilt from the final board |
+| Production cost: Options A and B, JLCPCB and PCBWay quotes, US assembly | `report/section.md`, `report/cost_model.py` | At 10 boats A $87.16, B $91.37 per boat delivered (CM-4) |
+| Solder mask colour | `review/mask_color_2026-12-09.md` | Keep white mask (PX-12) |
+| PCBWay mask-bridge query | `review/pcbway_mask_bridge_2026-12-09.md` | Gang openings only needed on U5/U8 (PX-13) |
+
+### Design changes, in order
+
+| Date | Change | Commits |
+| --- | --- | --- |
+| 2026-12-06 | Project started from the earlier boat_light board (its 2026-12-03 fab files are archived in `combined/fab/archive/2026-12-03/`) | eaaacf2 |
+| 2026-12-06 | White stern light and nav/stern mode added; white raised to 46.5 mA | b2f052e, 0146476 |
+| 2026-12-06 | Four Extended parts swapped for Basic parts | 8bc3900 |
+| 2026-12-06 | Battery reverse-polarity protection and warning LED | b2f459f, 9223df9 |
+| 2026-12-06 | Red sidelights: OSLON replaced by S2-2835SRTA for 2 nm; a DURIS E red trial reverted | 4fa3e82, 628aef1, f361a00 |
+| 2026-12-06 to 07 | Switches: Alps IP67 tact (reverted), IP67 pushbutton with toggle flip-flop, one-button control (reverted), then two KSC641J tact switches with a soft power latch | 2ed83ce, 53c5719, 6936dac, 23afb5e, 9f0593b, 5e31d82 |
+| 2026-12-07 | Mode kept across power-off | 6cc7135 |
+| 2026-12-07 | White mask, black silkscreen set in the stackup | 689bce5 |
+| 2026-12-07 | 3.0 V battery cutoff (U9) | 0b50fcf |
+| 2026-12-07 | USB-C input diodes and TVS | 0464c63 |
+| 2026-12-07 | Third USB-C socket J4 added, then removed | 313421c, cd04db1 |
+| 2026-12-07 | Parts kept 4 mm from the long edges and 6 mm from SW1 and the USB-C sockets | 1326f1d, 763b663 |
+| 2026-12-07 | Silkscreen and DRC warning clean-up | 24359d9, 15c782c, 07fd7bc |
+| 2026-12-08 | U9 changed to TPV803S | 20877d8 |
+| 2026-12-08 | R3 set to 5.6 Ω, then 5.1 Ω (Basic) for about 8 h stern | 4fdeeb6, f235aba |
+| 2026-12-08 | Flip-flops U5/U8 changed to AiP74LVC1G74 | 8545725 |
+| 2026-12-08 | Sidelight LEDs moved forward; pre-fab review written | dcccfe2 |
+| 2026-12-08 | Review fixes (R25, R26/C23, R21, J1 move, fiducials, test pads), DRC/ERC cleared | f5460bb, 160c4a6 |
+| 2026-12-08 | Two more red LEDs, red string at 40 mA (PR-S2) | 8fbccd1 |
+| 2026-12-08 | PCBWay fab files and quote; JLCPCB quote; PCBWay order submitted (white mask, turnkey) | 58f7b64, 38c0032, 16a0b17 |
+| 2026-12-09 | Feeder-loading fee corrected in the cost model (CM-2) | 2d97034 |

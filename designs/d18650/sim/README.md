@@ -6,9 +6,38 @@ ngspice transients run through KiCad 10's bundled `ngspice.dll` (`common/sim/ngs
 |---|---|---|
 | `ringing.py` | Switch-node ringing of U3/U4 at switch turn-off with the routed boost output-loop inductance (2026-12-09 routing) | `python ringing.py` (writes `results_ringing.json`); results in `../review/routing_2026-12-09.md` |
 | `paths_dump.py`, `paths.py` | DC analysis of the routed supply path (cell -> Q2 -> Q6 -> drivers, GND pours, BAT_N) and driver-to-LED paths: network-solved drops, loss, segment heating, via currents, inductance; GND return on a 0.2 mm copper grid | `"C:/Program Files/KiCad/10.0/bin/python.exe" paths_dump.py` (board -> `paths_copper.json`), then `python paths.py` (writes `results_paths.json`); results in `../review/power_paths_2026-12-09.md` |
+| `drivers.py` | Both TPS61165 drivers (U3 red; U4 green in nav, white in stern) against cell voltage, with the supply path (cell, holder, XB5352A, copper, Q2, Q6): LED current per string, duty, inductor peak, cell current | `python drivers.py cases_drv.json results_drivers.json` (about 35 s a case) |
 | `swap.py` | Mode change while on, on the shared green/white driver U4: the output capacitor discharging into the green string when Q4 turns on, the FB pin voltage, and the effect of gate resistors on Q4/Q5 | `python swap.py cases_swap.json` (writes `results_cases_swap.json`); `python swap.py cases_swap_c22.json` for the 2.2 uF / 129 mA update |
 
-`common/sim/drivers.py` still reads the preliminary design's LED strings; it is not set up for this design's shared driver.
+`drivers.py` here is this design's own driver model; `common/sim/drivers.py` reads the preliminary design's single-string layout.
+
+## Driver results against cell voltage (2026-12-09)
+
+Question: the drivers see about 2.76 V at a 3.0 V cell, below the TPS61165's 3.0 V rated input (`../review/power_paths_2026-12-09.md`). Do the LEDs dim before the cutoff?
+
+TPS61165 data used (SLVS790E, 7.4): switch on-resistance 0.3 typ / 0.6 max at VIN 3.6 V and 0.7 max at 3.0 V (nothing given below 3.0 V); current limit 0.96 / 1.2 / 1.44 A; maximum duty 90 % min, 93 % typ; UVLO 2.2 / 2.5 V. The model uses Dmax 90 % throughout.
+
+- **Typical cases:** switch 0.3 Ω above 3.7 V, 0.4–0.5 Ω below; 1.2 A limit; typical LED Vf; cell 60 mΩ; holder, XB5352A and copper 0.135 Ω; AO3401A about 55 mΩ.
+- **Worst cases:** switch 0.7 Ω at a 3.3 V cell rising to 1.0 Ω at 3.0 V (extrapolated); 0.96 A limit; high Vf (red 2.3 V at 55 mA, green 3.05 V at 350 mA, white 3.3 V at 150 mA); cell 0.1 Ω; path 0.16 Ω; AO3401A at its maximum. Every limit at once, so this is a bound, not an expected part.
+
+| Cell | Driver VIN, nav | Red per string | Green | White per string | Red duty | Red IL peak | Cell current, nav / stern |
+|---|---|---|---|---|---|---|---|
+| 4.2 V | 4.05 V | 55.4 mA | 78.4 mA | 64.5 mA | 70 % | 0.43 A | 0.54 / 0.43 A |
+| 3.7 V | 3.51 V | 55.4 | 78.4 | 64.5 | 75 % | 0.49 A | 0.63 / 0.50 A |
+| 3.3 V | 3.08 V | 55.4 | 78.4 | 64.5 | 79 % | 0.56 A | 0.73 / 0.59 A |
+| 3.0 V (cutoff) | 2.73 V | 55.4 | 78.4 | 64.5 | 82 % | 0.65 A | 0.86 / 0.69 A |
+| 2.8 V | 2.47 V | 55.4 | 78.4 | 64.5 | 85 % | 0.75 A | 1.00 / 0.81 A |
+| 3.3 V, worst | 2.90 V | 55.4 | 78.4 | 64.5 | 84 % | 0.74 A | 0.96 / 0.74 A |
+| 3.2 V, worst | 2.72 V | 55.3 | 78.4 | 64.4 | 87 % | 0.86 A | 1.11 / 0.85 A |
+| 3.1 V, worst | 2.55 V | 51.2 (92 %) | 78.4 | 60.2 (93 %) | 89 % | 0.96 A (limit) | 1.23 / 0.91 A |
+| 3.0 V, worst | 2.43 V | 45.0 (81 %) | 78.4 | 54.2 (84 %) | 90 % (limit) | 0.93 A | 1.24 / 0.92 A |
+
+- **Typical parts hold full current to the 3.0 V cutoff and beyond,** even 0.25 V under the rated input: duty and inductor peak stay well inside the limits.
+- **In the stacked worst case,** red and white hold to a 3.2 V cell and then fall: red to 92 % at 3.1 V and 81 % at 3.0 V (duty limit, then current limit), white to 93 % and 84 % (current limit). Green is unaffected. On the NCR18650GA the last 0.2 V before cutoff is about 4.5 % of the run, about 12 min in nav. At 81 %, red's worst-case 4.43 cd dead ahead becomes about 3.6 cd: under the 2 nm minimum (4.3 cd), far above 1 nm (0.9 cd).
+- **Raising the cutoff to 3.2 V** would remove even the worst-case dimming; 3.3 V (the next SSP61CN part) costs about 8 % runtime (`../review/REVIEWS.md`, appendix).
+- Cell current near cutoff reaches 0.86 A typical and 1.24 A worst case, inside the XB5352A's 2.3 A minimum overcurrent trip.
+
+Model limits: as below for the TPS61165 (behavioural, from the datasheet), plus the switch resistance below 3.0 V is extrapolated, the LEDs are fitted to one datasheet point each, and Q4/Q5 are fixed resistors (0.25 / 0.2 Ω). Runs are 20 ms; the 9 ms used at first ended before the loop settled after soft start and read 1–3 % low.
 
 ## Mode-change results (2026-12-08)
 

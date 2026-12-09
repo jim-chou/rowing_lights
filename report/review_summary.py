@@ -1,10 +1,14 @@
-"""Build "Boatlight Design Review Summary.pdf" (for people) from REVIEWS.md (for agents).
+"""Build the review-summary PDFs (for people) from the REVIEWS.md files (for agents).
 
-    python report/review_summary.py            # HTML and PDF
-    python report/review_summary.py --html     # HTML only (report/build/review_summary.html)
+    python report/review_summary.py            # HTML and PDF for every summary
+    python report/review_summary.py --html     # HTML only (report/build/review_summary_<scope>.html)
 
-REVIEWS.md is the source: edit it, never the PDF. This script
+The repo-root REVIEWS.md is an index: its "Review summaries" table links each summary, one per design
+in designs/<design>/review/REVIEWS.md and one for shared items in common/REVIEWS.md. Each summary is
+the source of the PDF named by its front matter's human_version, written next to it: edit the
+Markdown, never the PDF. For each summary this script
   - drops the YAML front matter and every <!-- agent-only --> ... <!-- /agent-only --> block,
+  - adds the index's "Project context" section, so each PDF stands alone,
   - adds an "Open items" list gathered from every table row whose Status is Open or Optional,
   - renders the rest with report/mdconv.py and the design report's stylesheet, adding `code` spans
     and a colour for each status, and prints it to PDF with Edge or Chrome (as report/build.py does).
@@ -23,9 +27,7 @@ sys.path.insert(0, str(HERE))
 import mdconv  # noqa: E402
 from build import CSS, find_browser  # noqa: E402
 
-SRC = ROOT / "REVIEWS.md"
-HTML_OUT = HERE / "build" / "review_summary.html"
-TITLE = "Boatlight Design Review Summary"
+INDEX = ROOT / "REVIEWS.md"
 
 EXTRA_CSS = """
 code { font: 8.6pt Consolas, 'Courier New', monospace; color: #444; overflow-wrap: anywhere; }
@@ -84,38 +86,64 @@ def tally(md):
     return ", ".join(f"{counts[s]} {s.lower()}" for s in STATUSES if s in counts)
 
 
-def build(html_only=False):
+def summaries():
+    """The REVIEWS.md files linked from the index's "Review summaries" table."""
+    md = INDEX.read_text(encoding="utf-8")
+    table = md[md.index("## Review summaries"):]
+    return [ROOT / p for p in re.findall(r"\]\(([^)]*REVIEWS\.md)\)", table)]
+
+
+def context():
+    md = strip_agent_parts(INDEX.read_text(encoding="utf-8"))
+    m = re.search(r"^## Project context\n.*?(?=^## )", md, flags=re.M | re.S)
+    return m.group(0) if m else ""
+
+
+def build_one(src, browser):
     t0 = time.time()
-    raw = SRC.read_text(encoding="utf-8")
+    raw = src.read_text(encoding="utf-8")
     updated = re.search(r"^updated:\s*(\S+)", raw, flags=re.M)
+    pdf_name = re.search(r'^human_version:\s*"([^"]+)"', raw, flags=re.M).group(1)
     md = strip_agent_parts(raw)
-    intro = (f"Generated from REVIEWS.md on {time.strftime('%Y-%m-%d')} "
+    title = re.search(r"^# (.+)$", md, flags=re.M).group(1).strip()
+    rel = src.relative_to(ROOT).as_posix()
+    intro = (f"Generated from {rel} on {time.strftime('%Y-%m-%d')} "
              f"(content as of {updated.group(1) if updated else 'unknown'}). "
              f"{sum(1 for _ in rows(md))} items: {tally(md)}. "
+             "IDs are unique across the project's summaries (index: REVIEWS.md at the repository root). "
              "Paths are relative to the repository root; seven-character codes are git commits.\n")
-    # Title, intro line, then the open-items list ahead of the first section.
+    # Title, intro line, open items and project context, then the summary's own sections.
     head, _, body = md.partition("\n## ")
-    md = head.rstrip() + "\n\n" + intro + "\n" + open_items(md) + "\n## " + body
+    md = head.rstrip() + "\n\n" + intro + "\n" + open_items(md) + "\n" + context() + "\n## " + body
     out = mdconv.Converter(ROOT, title_first=True).convert(md)
     out = re.sub(r"`([^`]+)`", lambda m: f"<code>{m.group(1)}</code>", out)
     out = re.sub(r"<td>(%s)</td>" % "|".join(STATUSES),
                  lambda m: f'<td class="st st-{m.group(1).lower()}">{m.group(1)}</td>', out)
     out = out.replace("<table><thead><tr><th>ID</th>", '<table class="rec"><thead><tr><th>ID</th>')
-    HTML_OUT.parent.mkdir(exist_ok=True)
-    HTML_OUT.write_text(f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>{html.escape(TITLE)}</title>'
+    scope = src.parent.name if src.parent.name != "review" else src.parent.parent.name
+    html_out = HERE / "build" / f"review_summary_{scope}.html"
+    html_out.parent.mkdir(exist_ok=True)
+    html_out.write_text(f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>{html.escape(title)}</title>'
                         f"<style>{CSS}{EXTRA_CSS}</style></head><body>{out}</body></html>", encoding="utf-8")
-    print("wrote", HTML_OUT.relative_to(ROOT))
-    if html_only:
-        return
-    browser = find_browser()
+    print("wrote", html_out.relative_to(ROOT))
     if not browser:
-        sys.exit("No Edge or Chrome found; set BROWSER to a Chromium-based browser.")
-    pdf = ROOT / f"{TITLE}.pdf"
+        return
+    pdf = src.parent / pdf_name
     with tempfile.TemporaryDirectory() as profile:
         subprocess.run([browser, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-                        f"--user-data-dir={profile}", f"--print-to-pdf={pdf}", HTML_OUT.as_uri()],
+                        f"--user-data-dir={profile}", f"--print-to-pdf={pdf}", html_out.as_uri()],
                        check=True, capture_output=True, timeout=300)
     print(f"wrote {pdf.relative_to(ROOT)} ({time.time() - t0:.1f} s)")
+
+
+def build(html_only=False):
+    browser = None
+    if not html_only:
+        browser = find_browser()
+        if not browser:
+            sys.exit("No Edge or Chrome found; set BROWSER to a Chromium-based browser.")
+    for src in summaries():
+        build_one(src, browser)
 
 
 if __name__ == "__main__":

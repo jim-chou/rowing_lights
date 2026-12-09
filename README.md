@@ -8,8 +8,8 @@ Navigation and stern lights for rowing shells: design files, simulations, fab ou
 | `common/` | Code shared by every design: `sim/` (ngspice loader, TPS61165 driver model), `optics/` (light output inside the enclosure cylinder), `enclosure/` (design-independent enclosure and optics studies, and the RowKraft beacon teardown), `render/` (renders of the light in its tube and on a racing eight), `fab/` (PCBWay export, parts list) |
 | `report/` | The report compiler, its front matter and overview, the cost model, and `report.json`, which lists the designs the report covers. Each design's own section is in `designs/<design>/report/` |
 | `Boat Light Design Report.pdf` | The built report (until Dec 9, 2026 it was the cost-only "Boat Light Production Cost Report.pdf") |
-| `REVIEWS.md` | Index of every design review, study and optimization so far, one row per item with its status and source. Written for AI agents to read and edit; its header gives the editing rules |
-| `Boatlight Design Review Summary.pdf` | The human-readable version of `REVIEWS.md`, with the open items first. Built by `python report/review_summary.py`; never edit it by hand |
+| `REVIEWS.md` | Index of the review summaries, with the rules for editing them. Each design keeps its summary of every review, study and optimization (one row per item, with status and source) in `designs/<design>/review/REVIEWS.md`; shared items are in `common/REVIEWS.md`. Written for AI agents |
+| `designs/<design>/review/*Design Review Summary.pdf`, `common/Shared Review Summary.pdf` | Human-readable versions of the summaries, open items first. Built by `python report/review_summary.py`; never edit them by hand |
 | `requirements.txt` | Python packages for the simulations (numpy, matplotlib) |
 
 ## Python
