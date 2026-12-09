@@ -166,6 +166,14 @@
     "parts_count_at_quote": 111,
     "smd_joints_at_quote": 305,
     "extended_part_sides": 43,
-    "added_after_quote": []
+    "added_after_quote": [
+      "R34",
+      "C25",
+      "R35",
+      "C26",
+      "R36",
+      "R37",
+      "R38"
+    ]
   }
 }

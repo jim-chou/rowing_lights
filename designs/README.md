@@ -29,7 +29,7 @@ A board can start as a `board.json` alone, with a cost estimate and no layout.
 | Alternative | Description | Boards |
 | --- | --- | --- |
 | `preliminary/` | TPS61165 boost drivers on an 1800 mAh LiPo cell. 8 red and 3 green LEDs for nav, 6 white for stern | `combined` is laid out with fab files. `nav` and `stern` are cost estimates |
-| `d18650/` | One 18650 Li-ion cell in a holder instead of the LiPo pouch. Same board size, edges and enclosure as `preliminary`. LED drive not chosen yet | `combined` has only SW1, SW2, the USB-C sockets J1, J2 and the 18650 holder BT1 placed. `nav` and `stern` not started |
+| `d18650/` | One Panasonic NCR18650GA cell (unprotected, fitted after delivery) in a holder instead of the LiPo pouch, IP2312U charger, two TPS61165 drivers. Same board size, edges and enclosure as `preliminary` | `combined` is laid out, routed and quoted, with fab files. `nav` and `stern` are cost estimates |
 
 ## Adding an alternative
 

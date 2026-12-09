@@ -7,7 +7,8 @@
   "lloop_nH": 22.4,
   "sw_peak_V": 18.41,
   "overshoot_V": 5.61,
-  "ring_MHz": 211
+  "ring_MHz": 211,
+  "overshoot_after_20ns_V": 5.41
  },
  {
   "case": "red U3, routed with C5 beside D34 (8.9 mm loop, 0 vias)",
@@ -17,7 +18,8 @@
   "lloop_nH": 8.9,
   "sw_peak_V": 13.8,
   "overshoot_V": 1.0,
-  "ring_MHz": 331
+  "ring_MHz": 331,
+  "overshoot_after_20ns_V": 0.97
  },
  {
   "case": "red U3, routed, pessimistic 1.5 nH/mm",
@@ -27,7 +29,8 @@
   "lloop_nH": 13.4,
   "sw_peak_V": 16.6,
   "overshoot_V": 3.8,
-  "ring_MHz": 273
+  "ring_MHz": 273,
+  "overshoot_after_20ns_V": 3.6
  },
  {
   "case": "green/white U4, first routing (19.6 mm loop)",
@@ -37,7 +40,8 @@
   "lloop_nH": 19.6,
   "sw_peak_V": 23.22,
   "overshoot_V": 10.92,
-  "ring_MHz": 215
+  "ring_MHz": 215,
+  "overshoot_after_20ns_V": 10.46
  },
  {
   "case": "green/white U4, routed with C8 beside D35 (10.0 mm loop, 0 vias)",
@@ -47,7 +51,8 @@
   "lloop_nH": 10.0,
   "sw_peak_V": 16.18,
   "overshoot_V": 3.88,
-  "ring_MHz": 305
+  "ring_MHz": 305,
+  "overshoot_after_20ns_V": 3.63
  },
  {
   "case": "green/white U4, routed, pessimistic 1.5 nH/mm",
@@ -57,6 +62,147 @@
   "lloop_nH": 15.0,
   "sw_peak_V": 19.37,
   "overshoot_V": 7.07,
-  "ring_MHz": 250
+  "ring_MHz": 250,
+  "overshoot_after_20ns_V": 6.75
+ },
+ {
+  "case": "red U3, pessimistic, snubber 10 ohm + 100 pF",
+  "vin": 3.0,
+  "vout": 12.8,
+  "ipk": 0.6,
+  "lloop_nH": 13.4,
+  "sw_peak_V": 16.7,
+  "overshoot_V": 3.9,
+  "ring_MHz": 128,
+  "overshoot_after_20ns_V": 0.49,
+  "snubber": "10 ohm + 100 pF",
+  "snubber_loop_nH": 0.0,
+  "snubber_loss_mW": 20.9
+ },
+ {
+  "case": "red U3, pessimistic, snubber 10 ohm + 220 pF",
+  "vin": 3.0,
+  "vout": 12.8,
+  "ipk": 0.6,
+  "lloop_nH": 13.4,
+  "sw_peak_V": 15.19,
+  "overshoot_V": 2.39,
+  "ring_MHz": null,
+  "overshoot_after_20ns_V": 0.49,
+  "snubber": "10 ohm + 220 pF",
+  "snubber_loop_nH": 0.0,
+  "snubber_loss_mW": 46.0
+ },
+ {
+  "case": "red U3, pessimistic, snubber 10 ohm + 470 pF",
+  "vin": 3.0,
+  "vout": 12.8,
+  "ipk": 0.6,
+  "lloop_nH": 13.4,
+  "sw_peak_V": 14.37,
+  "overshoot_V": 1.57,
+  "ring_MHz": null,
+  "overshoot_after_20ns_V": 0.5,
+  "snubber": "10 ohm + 470 pF",
+  "snubber_loop_nH": 0.0,
+  "snubber_loss_mW": 98.3
+ },
+ {
+  "case": "green/white U4, pessimistic, snubber 10 ohm + 100 pF",
+  "vin": 3.0,
+  "vout": 12.3,
+  "ipk": 0.7,
+  "lloop_nH": 15.0,
+  "sw_peak_V": 16.3,
+  "overshoot_V": 4.0,
+  "ring_MHz": 120,
+  "overshoot_after_20ns_V": 0.53,
+  "snubber": "10 ohm + 100 pF",
+  "snubber_loop_nH": 0.0,
+  "snubber_loss_mW": 19.4
+ },
+ {
+  "case": "green/white U4, pessimistic, snubber 10 ohm + 220 pF",
+  "vin": 3.0,
+  "vout": 12.3,
+  "ipk": 0.7,
+  "lloop_nH": 15.0,
+  "sw_peak_V": 15.6,
+  "overshoot_V": 3.3,
+  "ring_MHz": null,
+  "overshoot_after_20ns_V": 0.53,
+  "snubber": "10 ohm + 220 pF",
+  "snubber_loop_nH": 0.0,
+  "snubber_loss_mW": 42.6
+ },
+ {
+  "case": "green/white U4, pessimistic, snubber 10 ohm + 470 pF",
+  "vin": 3.0,
+  "vout": 12.3,
+  "ipk": 0.7,
+  "lloop_nH": 15.0,
+  "sw_peak_V": 14.09,
+  "overshoot_V": 1.79,
+  "ring_MHz": null,
+  "overshoot_after_20ns_V": 0.53,
+  "snubber": "10 ohm + 470 pF",
+  "snubber_loop_nH": 0.0,
+  "snubber_loss_mW": 91.0
+ },
+ {
+  "case": "red U3, routed, snubber 10 ohm + 220 pF as routed (23.0 nH loop)",
+  "vin": 3.0,
+  "vout": 12.8,
+  "ipk": 0.6,
+  "lloop_nH": 8.9,
+  "sw_peak_V": 16.43,
+  "overshoot_V": 3.63,
+  "ring_MHz": 412,
+  "overshoot_after_20ns_V": 1.09,
+  "snubber": "10 ohm + 220 pF",
+  "snubber_loop_nH": 23.0,
+  "snubber_loss_mW": 46.0
+ },
+ {
+  "case": "red U3, pessimistic, snubber 10 ohm + 220 pF as routed (34.5 nH loop)",
+  "vin": 3.0,
+  "vout": 12.8,
+  "ipk": 0.6,
+  "lloop_nH": 13.4,
+  "sw_peak_V": 17.76,
+  "overshoot_V": 4.96,
+  "ring_MHz": 394,
+  "overshoot_after_20ns_V": 1.75,
+  "snubber": "10 ohm + 220 pF",
+  "snubber_loop_nH": 34.5,
+  "snubber_loss_mW": 46.0
+ },
+ {
+  "case": "green/white U4, routed, snubber 10 ohm + 220 pF as routed (18.0 nH loop)",
+  "vin": 3.0,
+  "vout": 12.3,
+  "ipk": 0.7,
+  "lloop_nH": 10.0,
+  "sw_peak_V": 16.45,
+  "overshoot_V": 4.15,
+  "ring_MHz": 413,
+  "overshoot_after_20ns_V": 0.87,
+  "snubber": "10 ohm + 220 pF",
+  "snubber_loop_nH": 18.0,
+  "snubber_loss_mW": 42.6
+ },
+ {
+  "case": "green/white U4, pessimistic, snubber 10 ohm + 220 pF as routed (26.5 nH loop)",
+  "vin": 3.0,
+  "vout": 12.3,
+  "ipk": 0.7,
+  "lloop_nH": 15.0,
+  "sw_peak_V": 18.42,
+  "overshoot_V": 6.12,
+  "ring_MHz": 361,
+  "overshoot_after_20ns_V": 1.53,
+  "snubber": "10 ohm + 220 pF",
+  "snubber_loop_nH": 26.5,
+  "snubber_loss_mW": 42.6
  }
 ]

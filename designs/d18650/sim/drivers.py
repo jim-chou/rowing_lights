@@ -15,7 +15,10 @@ TPS61165 behavioural model as common/sim/drivers.py (SLVS790E): 1.2 MHz peak-cur
 VREF 200 mV, Dmax, switch RON, current limit ILIM, UVLO 2.2 V falling / 2.27 V rising (2.5 V max).
 Datasheet (SLVS790E 7.4): RDS(on) 0.3 typ / 0.6 max at VIN 3.6 V, 0.7 max at 3.0 V, nothing below;
 ILIM 0.96 / 1.2 / 1.44 A; Dmax 90 % min, 93 % typ. L = 22 uH FNR5040S220MT (168 mohm),
-DSK16 Schottky, Cout 2.2 uF 50 V 0805 (about 1.3 uF at 12-14 V), Cin 4.7 uF.
+DSK16 Schottky, Cout 2.2 uF 50 V 0805 (about 1.3 uF at 12-14 V), Cin 10 uF 25 V X5R 0805 (C4, C7;
+C15850 since the 2026-12-09 part-line merge, was 4.7 uF; modelled at nominal, as the 4.7 uF was).
+Switch-node snubber 10 ohm + 220 pF to GND on each driver (R34/C25 on U3, R35/C26 on U4, added
+2026-12-09); case parameter csnub (0 = without).
 """
 import json
 import math
@@ -42,11 +45,13 @@ def led(name, vf, i, n, rs):
 def boost(t, rsense):
     return f"""
 * ---- boost {t} ----
-Cin_{t} vled 0 4.7u
+Cin_{t} vled 0 10u
 Vil_{t} vled l{t}a 0
 L_{t} l{t}a l{t}b 22u
 RL_{t} l{t}b sw_{t} 0.168
 S_{t} sw_{t} 0 gate_{t} 0 SWM
+Rsn_{t} sw_{t} sn_{t} 10
+Csn_{t} sn_{t} 0 {{CSNUB}}
 D_{t} sw_{t} out_{t} DSK16
 Co_{t} out_{t} 0 1.3u
 Rs_{t} fb_{t} 0 {rsense:.4f}
@@ -80,7 +85,7 @@ def string(name, out, end, n, model, ballast):
 
 
 def netlist(mode, vcell, vf_r=2.0, vf_g=2.85, vf_w=3.05, rint=0.06, rpath=0.135, kp_fet=7,
-            ron=0.3, ilim=1.2, dmax=0.90, tstop=20e-3):
+            ron=0.3, ilim=1.2, dmax=0.90, tstop=20e-3, csnub=220e-12):
     if mode == "nav":
         body = boost("r", RS_RED) + boost("g", RS_NAV_GW)
         body += string("r1", "out_r", "fb_r", N_RED, "LEDR", R_BALLAST) + "\n"
@@ -91,7 +96,7 @@ def netlist(mode, vcell, vf_r=2.0, vf_g=2.85, vf_w=3.05, rint=0.06, rpath=0.135,
         body += string("w1", "out_g", "q5d", N_WHT, "LEDW", R_BALLAST) + "\n"
         body += string("w2", "out_g", "q5d", N_WHT, "LEDW", R_BALLAST) + "\nRq5 q5d fb_g 0.2\n"
     return f"""d18650 {mode}
-.param RI=0.4 SLOPE=0.12 DMAX={dmax} TSTART_LIM=5m ILIM={ilim}
+.param RI=0.4 SLOPE=0.12 DMAX={dmax} TSTART_LIM=5m ILIM={ilim} CSNUB={max(csnub, 1e-15)}
 Vb bi 0 PWL(0 0 10u {vcell})
 Rint bi bc {rint}
 Rpath bc braw {rpath}

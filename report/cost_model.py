@@ -119,13 +119,48 @@ def load_alternative(name):
         if "derived_from" in c:
             c = derived_cost(folder, q, c)
         added = [(ref, extra[ref]) for ref in c["added_after_quote"]]
+        parts = q["parts"] / q["boards"] if c["parts_at_quote"] == "quote" else c["parts_at_quote"]
+        if "lines" in q:
+            parts_change, extended = lines_after_quote(folder, q, c, added, d.get("changed_after_quote", {}).get("parts", {}))
+        else:
+            # no per-line quote data: a part added after the quote on a JLCPCB part number the quote did
+            # not have ("new_line": true) brings one more feeder-loading fee per order
+            parts_change = 0.0
+            extended = c["extended_part_sides"] + len({p["jlcpcb"] for _, p in added if p.get("new_line")})
         alt["boards"][b] = dict(
             alt=alt, key=b, name=j["title"], per_boat=j["per_boat"],
-            parts=q["parts"] / q["boards"] if c["parts_at_quote"] == "quote" else c["parts_at_quote"],
-            joints=c["smd_joints_at_quote"], extended=c["extended_part_sides"], count=c["parts_count_at_quote"],
+            parts=parts + parts_change,
+            joints=c["smd_joints_at_quote"], count=c["parts_count_at_quote"],
+            extended=extended,
             added=[ref for ref, _ in added], added_price=sum(p["price"] for _, p in added),
             added_joints=sum(p["joints"] for _, p in added))
     return alt
+
+
+def lines_after_quote(folder, q, c, added, changed):
+    """Part-number lines of a board after the quote, from the quote's per-line file (quote.lines).
+    changed: {ref: {"jlcpcb": new part number, "price": new price per part}} for quoted parts moved to
+    another part number after the quote; each loses its share of its quoted line's cost (line cost /
+    refs / quoted boards) and gains the new price. Parts added after the quote join their part
+    number's line. Returns (parts cost change per board, feeder-loading lines): a line left with no
+    part drops one fee, a part number the board did not have adds one."""
+    data = json.loads((folder / q["lines"]).read_text(encoding="utf-8"))
+    gone = set(c.get("remove", []))
+    lines = {n: {r for r in line["refs"] if r not in gone} for n, line in data["lines"].items()}
+    change = 0.0
+    for ref, p in changed.items():
+        old = next((n for n, line in data["lines"].items() if ref in line["refs"]), None)
+        if old is None:
+            raise SystemExit(f"{folder.name}: changed_after_quote part {ref} is not in the quote")
+        if ref in gone:
+            continue
+        line = data["lines"][old]
+        change += p["price"] - line["cost"] / len(line["refs"]) / q["boards"]
+        lines[old].discard(ref)
+        lines.setdefault(p["jlcpcb"], set()).add(ref)
+    for ref, p in added:
+        lines.setdefault(p["jlcpcb"], set()).add(ref)
+    return change, sum(1 for refs in lines.values() if refs)
 
 
 ALTS = []   # the design being priced, set by use()

@@ -6,9 +6,11 @@ U4 (TPS61165, same behavioural model as common/sim/drivers.py) runs whenever the
 VOUT_GW feeds the green string (3x OSRAM LV CRBP.01) and two white strings (4x GW JTLPS1.EM,
 each with a 10 ohm ballast). Q4 (AO3422) switches the green cathode and Q5 the white cathodes onto
 FB_GW, sensed by R16 || R17 = 2.55 ohm, and in stern also R9 3.9 ohm through Q1 (AO3400A,
-gate STERN_EN; added 2026-12-08, 129 mA white). Output capacitor C8: 2.2 uF 50 V 0805 X7R since 2026-12-08
+gate STERN_EN; added 2026-12-08, 129 mA white). Switch-node snubber R35/C26 (10 ohm + 220 pF, added 2026-12-09). Output capacitor C8: 2.2 uF 50 V 0805 X7R since 2026-12-08
 (about 1.2-1.5 uF at 12 V DC bias; was 1 uF, about 0.8 uF). U8 drives Q4 from ~Q (NAV_EN) and Q5 from Q (STERN_EN),
 both from VBAT. The case's gate resistors (rg4, rg5) sit between U8 and each gate.
+Q4/Q5 default to the AO3422 fit (vth 1.5 V, kp 2, Cgs 290 pF, Cgd 12.6 pF); cases_swap_ao3400a.json
+sets the AO3400A (vth 0.65/1.05/1.45 V, about 28 mohm at 4.5 V: kp about 11-20, Ciss 630-1050 pF).
 
 Each case settles in one mode for 8 ms (the 6.8 ms soft start plus margin), swaps the mode at
 8 ms and runs to 8.8 ms. It reports the peak green and white current, the peak FB voltage (TPS61165
@@ -24,7 +26,7 @@ from drivers import led
 TSW, TSTOP, TSAVE = 8e-3, 8.8e-3, 7.95e-3
 
 
-def netlist(start, vbat, vf_g=2.85, vf_w=3.0, rg4=0, rg5=0, cout="0.8u", vth=1.5, r9=3.9):
+def netlist(start, vbat, vf_g=2.85, vf_w=3.0, rg4=0, rg5=0, cout="0.8u", vth=1.5, r9=3.9, kp=2, cgs="290p", cgd="12.6p"):
     nav0 = start == "nav"
     vn0, vn1 = (vbat, 0) if nav0 else (0, vbat)          # NAV_EN before/after the swap
     vs0, vs1 = vn1, vn0                                   # STERN_EN is the complement
@@ -45,6 +47,8 @@ Vil vled la 0
 L1 la lb 22u
 RL lb sw {{RDCR}}
 S1 sw 0 gate 0 SWM
+Rsn sw sn 10
+Csn sn 0 220p
 D1 sw out B5819W
 Co out 0 {cout}
 Bref ref 0 V = 0.2*min(1, floor(time/213u + 1)/32)
@@ -65,8 +69,8 @@ Dg1 ga g1 LEDG
 Dg2 g1 g2 LEDG
 Dg3 g2 gk LEDG
 M4 gk g4 fb fb NM
-Cgs4 g4 fb 290p
-Cgd4 g4 gk 12.6p
+Cgs4 g4 fb {cgs}
+Cgd4 g4 gk {cgd}
 * ---- white strings, Q5 ----
 Viw out wa 0
 Dwa1 wa a1 LEDW
@@ -80,8 +84,8 @@ Dwb3 b2 b3 LEDW
 Dwb4 b3 b4 LEDW
 Rbb b4 wk 10
 M5 wk g5 fb fb NM
-Cgs5 g5 fb 290p
-Cgd5 g5 wk 12.6p
+Cgs5 g5 fb {cgs}
+Cgd5 g5 wk {cgd}
 Rs fb 0 2.55
 * ---- stern sense boost: R9 + Q1 (AO3400A) from FB to GND, gate = STERN_EN ----
 R9 fb q1d {r9 if r9 else 1e9}
@@ -94,7 +98,7 @@ Rg4 n4 g4 {max(rg4, 1e-3)}
 Vstern stern 0 {pwl(vs0, vs1)}
 Ron5 stern n5 30
 Rg5 n5 g5 {max(rg5, 1e-3)}
-.model NM NMOS(LEVEL=1 VTO={vth} KP=2)
+.model NM NMOS(LEVEL=1 VTO={vth} KP={kp})
 .model NMA NMOS(LEVEL=1 VTO=1.0 KP=20)
 .model SWM SW(RON=0.3 ROFF=1e7 VT=0.5 VH=0.1)
 .model B5819W D(IS=3e-6 N=1.05 RS=0.1 CJO=50p BV=40 IBV=1e-4)

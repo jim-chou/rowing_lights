@@ -89,14 +89,14 @@ In stern (0.63 A, red off), the VLED run to L2 is 87 mm long: Q6 is near the top
 
    The via count stays at 132: 36 removed and 36 added. DRC is unchanged.
 2. **The VLED piece necked to 0.3 mm is widened; fixed 2026-12-09.** The 5.3 mm F.Cu piece from (32.83, 34.43) to (32.83, 39.74), left by Freerouting's neck-down, was replaced by a jog 0.35 mm to the right: 0.5 mm for the first 0.5 mm (next to a BAT_N track) and 0.8 mm for the rest. Its heating fell from +6.1 °C to about +1.2 °C. The 0.6 mm run that follows, at +1.9 °C, is now the warmest VLED copper.
-3. **The GND return is negligible.** The pours bring each driver's GND within 3 mV of U2. The sense resistors' GND pads sit within 1 mV of their IC's GND pin, so the LED current error from GND offset is about 0.5 % or less (rerun 2026-12-09 after the in-pad vias were moved):
+3. **The GND return is negligible.** The pours bring each driver's GND within 3 mV of U2. The sense resistors' GND pads sit within 1 mV of their IC's GND pin, so the LED current error from GND offset is about 0.6 % or less (rerun 2026-12-09 after the in-pad vias were moved, and again after the snubbers R34/C25 and R35/C26 were added; the second run moved the green/white figures by under 0.1 %):
 
    | Mode | Red | Green/white |
    |---|---|---|
-   | Nav | -0.21 % | +0.47 % |
-   | Stern | | -0.53 % |
+   | Nav | -0.21 % | +0.43 % |
+   | Stern | | -0.59 % |
 
-4. **Supply-path inductance**, about 28 nH (nav, to L1) and 53 nH (stern, to L2), is decoupled by C4/C7 (4.7 uF) at each driver. The trunk carries only the DC input current, and the switching ripple stays in the local loop (see `routing_2026-12-09.md`).
+4. **Supply-path inductance**, about 28 nH (nav, to L1) and 53 nH (stern, to L2), is decoupled by C4/C7 (10 uF since the 2026-12-09 part-number merge, was 4.7 uF) at each driver. The trunk carries only the DC input current, and the switching ripple stays in the local loop (see `routing_2026-12-09.md`).
 5. **Charging (1.5 A):**
 
    | Path | Drop | Loss | Heating |

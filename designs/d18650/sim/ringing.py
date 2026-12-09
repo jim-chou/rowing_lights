@@ -7,6 +7,14 @@ and the diode junction capacitance. Loop inductances come from the routed paths
 measured on the board (2026-12-09, Freerouting result with GND pours on both
 layers): about 1 nH per mm of path plus about 0.5 nH per via.
 
+The snubber cases add a series RC from SW to GND (R34/C25 on U3, R35/C26 on U4, 10 ohm +
+220 pF, added 2026-12-09) and report the ringing left 20 ns after turn-off and the snubber's
+loss, C * (VOUT + 0.4 V)^2 * 1.2 MHz. The ideal cases put the RC right at the switch; the
+routed cases add the inductance of the snubber's own loop as placed and routed (U3 pin 3 ->
+L1 pad 2 -> R34 -> C25 -> GND pour -> U3 pin 4, about 23 mm, all on B.Cu; U4 pin 3 -> via ->
+R35 -> C26 on F.Cu -> F.Cu GND pour -> via -> U4 pin 4, about 17 mm and 2 vias), at 1 and
+1.5 nH/mm.
+
 Usage: python ringing.py  (writes results_ringing.json)
 """
 import os, sys, json, re
@@ -18,8 +26,13 @@ T_OFF = 200e-9
 TSTOP = 600e-9
 
 
-def netlist(vin, vout, ipk, lloop, coss=30e-12):
+FSW = 1.2e6   # TPS61165 switching frequency
+
+
+def netlist(vin, vout, ipk, lloop, coss=30e-12, rs=None, cs=None, lsn=None):
+    snub = f"RSN sw sn {rs}\nLSN sn sn2 {lsn or 1e-12}\nCSN sn2 0 {cs}\n" if rs else ""
     return f"""* boost switch-off commutation
+{snub}
 VIN in 0 {vin}
 L1 in sw 22u ic={ipk}
 S1 sw 0 ctl 0 SW1
@@ -47,6 +60,7 @@ def run(label, **kw):
     ngs.cmd(f"meas tran out_avg avg v(out) from={T_OFF} to={TSTOP}")
     ngs.cmd(f"meas tran t1 when v(sw)={kw['vout']} rise=1 from={T_OFF}")
     ngs.cmd(f"meas tran t2 when v(sw)={kw['vout']} rise=2 from={T_OFF}")
+    ngs.cmd(f"meas tran late_pk max v(sw) from={T_OFF + 20e-9} to={TSTOP}")
     vals = {}
     for l in ngs.LOG:
         m = re.match(r"\s*(?:stdout )?(\w+)\s*=\s*([-+0-9.eE]+)", l)
@@ -54,9 +68,15 @@ def run(label, **kw):
             vals[m.group(1)] = float(m.group(2))
     ngs.cmd("destroy all"); ngs.cmd("remcirc")
     f = 1 / (vals['t2'] - vals['t1']) / 1e6 if 't1' in vals and 't2' in vals else None
-    return dict(case=label, **{k: (round(v * 1e9, 1) if k == 'lloop' else v) for k, v in kw.items() if k != 'lloop'},
-                lloop_nH=round(kw['lloop'] * 1e9, 1), sw_peak_V=round(vals['sw_pk'], 2),
-                overshoot_V=round(vals['sw_pk'] - kw['vout'], 2), ring_MHz=round(f) if f else None)
+    r = dict(case=label, **{k: v for k, v in kw.items() if k not in ('lloop', 'rs', 'cs', 'lsn')},
+             lloop_nH=round(kw['lloop'] * 1e9, 1), sw_peak_V=round(vals['sw_pk'], 2),
+             overshoot_V=round(vals['sw_pk'] - kw['vout'], 2), ring_MHz=round(f) if f else None,
+             overshoot_after_20ns_V=round(vals['late_pk'] - kw['vout'], 2))
+    if kw.get('rs'):
+        r.update(snubber=f"{kw['rs']:g} ohm + {kw['cs'] * 1e12:g} pF",
+                 snubber_loop_nH=round((kw.get('lsn') or 0) * 1e9, 1),
+                 snubber_loss_mW=round(kw['cs'] * (kw['vout'] + 0.4) ** 2 * FSW * 1e3, 1))
+    return r
 
 
 CASES = [
@@ -69,6 +89,22 @@ CASES = [
     ('green/white U4, routed with C8 beside D35 (10.0 mm loop, 0 vias)', dict(vin=3.0, vout=12.3, ipk=0.7, lloop=10.0e-9)),
     ('green/white U4, routed, pessimistic 1.5 nH/mm', dict(vin=3.0, vout=12.3, ipk=0.7, lloop=15.0e-9)),
 ]
+# the RC snubber on the routed loops at the pessimistic 1.5 nH/mm (compare the cases above); 100 and 470 pF for comparison.
+# The overshoot left 20 ns after turn-off is about 0.5 V once the ringing is damped: the diode's forward drop.
+SNUB = []
+for name, base in (('red U3', dict(vin=3.0, vout=12.8, ipk=0.6, lloop=13.4e-9)),
+                   ('green/white U4', dict(vin=3.0, vout=12.3, ipk=0.7, lloop=15.0e-9))):
+    SNUB += [(f'{name}, pessimistic, snubber {r:g} ohm + {c * 1e12:g} pF', dict(base, rs=r, cs=c))
+             for r, c in ((10, 100e-12), (10, 220e-12), (10, 470e-12))]
+# as placed and routed: snubber loop about 23 mm (U3) and 17 mm + 2 vias (U4), on the routed and pessimistic main loops
+for name, base, mm, vias in (('red U3', dict(vin=3.0, vout=12.8, ipk=0.6), 23, 0),
+                             ('green/white U4', dict(vin=3.0, vout=12.3, ipk=0.7), 17, 2)):
+    loops = (8.9e-9, 13.4e-9) if name == 'red U3' else (10.0e-9, 15.0e-9)
+    for lloop, nhmm, tag in ((loops[0], 1.0, 'routed'), (loops[1], 1.5, 'pessimistic')):
+        lsn = (mm * nhmm + 0.5 * vias) * 1e-9
+        SNUB.append((f'{name}, {tag}, snubber 10 ohm + 220 pF as routed ({lsn * 1e9:.1f} nH loop)',
+                     dict(base, lloop=lloop, rs=10, cs=220e-12, lsn=lsn)))
+CASES += SNUB
 
 if __name__ == '__main__':
     res = [run(label, **kw) for label, kw in CASES]

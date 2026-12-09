@@ -41,8 +41,8 @@ def summary(ctx):
                  "same tube, with its sidelights sized for 2 nm (eights) and a brighter stern light. Combined board laid out, "
                  "routed and quoted; nav and stern boards priced from it."),
         "rows": {
-            "Battery": (f"One 18650 Li-ion cell (not chosen; reference cell {kf['cell']['reference'].split(',')[0]}, "
-                        f"{kf['cell']['rated_mAh']} mAh rated) in a MYOUNG BH-18650-B1BA002 holder"),
+            "Battery": (f"One 18650 Li-ion cell ({kf['cell']['reference'].split(',')[0]}, unprotected, "
+                        f"{kf['cell']['rated_mAh']} mAh rated) in a MYOUNG BH-18650-B1BA002 holder, fitted after delivery"),
             "Charger": (f"IP2312U switching charger at {kf['charge']['current_A']} A, USB-C: "
                         f"{kf['charge']['hours_to_full'][0]}–{kf['charge']['hours_to_full'][1]} h to full"),
             "LED drivers": "2 TPS61165 boost drivers: one for red, one shared by green (nav) and white (stern)",
