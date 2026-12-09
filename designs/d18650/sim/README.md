@@ -1,3 +1,38 @@
 # d18650 simulations
 
-None yet. `common/sim/drivers.py` reads the LED strings from the `drivers` block of `../design.json`, which this design does not have until the LED drive is chosen (see `open_decisions` in `design.json`).
+ngspice transients run through KiCad 10's bundled `ngspice.dll` (`common/sim/ngs.py`), with Python 3, numpy and matplotlib (`requirements.txt` at the top of the repository). Run them from this folder; `python` below stands for `../../../.venv/Scripts/python.exe -I`.
+
+| Script | What it checks | Run |
+|---|---|---|
+| `swap.py` | Mode change while on, on the shared green/white driver U4: the output capacitor discharging into the green string when Q4 turns on, the FB pin voltage, and the effect of gate resistors on Q4/Q5 | `python swap.py cases_swap.json` (writes `results_cases_swap.json`) |
+
+`common/sim/drivers.py` still reads the preliminary design's LED strings; it is not set up for this design's shared driver.
+
+## Mode-change results (2026-12-08)
+
+U4 regulates 78 mA in both modes: white at VOUT 11.8 V (12.6 V with high-Vf white LEDs), green at 6.4-8.6 V depending on the green VF bin (2.30-3.05 V at 350 mA). Cell 4.2 V unless noted.
+
+**Stern to nav** (the 1 uF output capacitor, charged for white, discharges into the green string when Q4 turns on):
+
+| Case | Peak green current | Peak FB voltage | FB above 1 V for |
+|---|---|---|---|
+| No gate resistors, green VF 2.30 / 2.85 / 3.05 V | 0.76 / 0.74 / 0.65 A | 1.85 / 1.82 / 1.64 V | 3-6 us |
+| Worst case: VF 2.30 V, white 3.2 V, Q4 Vth 1.0 V, full 1 uF | 0.93 A | 2.26 V | 8 us |
+| Cell at 3.0 V (weaker gate drive), VF 2.30 V | 0.37 A | 0.92 V | - |
+| 47k on Q4 only (typical / worst) | 0.49 / 0.68 A | 1.25 / 1.73 V | 17-19 us |
+| 47k on Q4 and Q5 (typical / worst) | 0.44 / 0.66 A | 1.12 / 1.68 V | 16-19 us |
+
+- Without any change the peak stays inside the green LED's ratings (1.2 A continuous, 2 A surge for 10 us) and the FB pin stays below its 3.0 V absolute maximum (2.26 V worst case). Q4's on-resistance limits the current more than the hand estimate (about 1 A, FB up to 3.1 V) assumed.
+- A gate resistor on Q4 alone lets Q5 turn off before Q4 is on, so for a few microseconds no string conducts and U4 pumps VOUT up (to 12.6 V with 47k, 13.5 V with 100k), which eats part of the benefit. Resistors on both gates avoid that.
+- The green current settles to 81 mA within the 0.8 ms run.
+
+**Nav to stern:** the white strings start from the green voltage and ramp up; the white peak is 155 mA total (about 78 mA per string, LEDs rated 150 mA) without resistors, 76 mA with 47k on both gates. FB stays below 0.6 V.
+
+**Conclusion:** no gate resistor is needed. 47k on both Q4 and Q5 would add margin (worst FB 1.68 V instead of 2.26 V) at the cost of two Basic resistors; decided 2026-12-08 to leave Q4/Q5 as drawn.
+
+## Model limits
+
+- The TPS61165 is the behavioural model from `common/sim/drivers.py` (SLVS790 datasheet: peak-current mode, soft start, current limit, UVLO), not a vendor model. The FB pin is an ideal input with no internal clamp.
+- Q4/Q5 are level-1 MOSFETs fitted to the AO3422 (Vth 1.5 V, about 0.16 ohm at 4.5 V, Ciss 300 pF, Crss 12.6 pF). U8's outputs are ideal 3 ns steps through 30 ohm.
+- The LED models are fitted to one datasheet point (green 2.85 V at 350 mA, white 3.0 V at 150 mA) with a series resistance; the VF cases shift that point.
+- The red driver U3, which NAV_EN also switches, is not modelled; VLED is the cell behind 0.15 ohm.
