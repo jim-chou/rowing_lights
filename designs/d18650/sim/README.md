@@ -54,3 +54,22 @@ U4 regulates 78 mA in both modes: white at VOUT 11.8 V (12.6 V with high-Vf whit
 - The bigger capacitor does not raise the peak (Q4's on-resistance sets it); it only stretches the pulse, about 2x. The worst case, 0.94 A for about 20 us, is inside the green LED's 1.2 A continuous rating, though longer than the 10 us of the 2 A surge figure; the FB pin stays below its 3.0 V absolute maximum.
 - The higher stern current does not raise the green peak either: VOUT before the swap rises only from about 11.8 to 12.3 V.
 - Nav to stern: the white strings ramp up without overshoot beyond about 80 mA per string (LEDs rated 150 mA).
+
+## Rerun 2026-12-09: the first sweep with the current script
+
+`results_cases_swap.json` was regenerated with the current `swap.py`, so the first sweep (`cases_swap.json`) now includes R9 3.9 ohm through Q1 and runs stern at about 127 mA. The output capacitor is still that sweep's old one: 0.8 uF effective (1 uF in the worst cases). The table at the top of this file is the earlier run, at 78 mA white; the file no longer matches it.
+
+| Case (cell 4.2 V unless noted) | Peak green | Peak FB | FB above 1 V for | Peak VOUT |
+|---|---|---|---|---|
+| Stern to nav, no gate resistors, green VF 2.30 / 2.85 / 3.05 V | 0.76 / 0.77 / 0.73 A | 1.85 / 1.86 / 1.80 V | 8 / 5 / 4 us | 12.3 V |
+| Worst case (VF 2.30 V, white 3.2 V, Q4 Vth 1.0 V, 1 uF) | 0.94 A | 2.26 V | 10 us | 13.1 V |
+| Cell 3.0 V, VF 2.30 V | 0.38 A | 0.92 V | - | 12.3 V |
+| 47k on Q4 only (VF 2.85 V / worst) | 0.55 / 0.72 A | 1.41 / 1.84 V | 20 / 23 us | 13.7 / 13.9 V |
+| 47k on Q4 and Q5 (VF 2.85 V / worst) | 0.50 / 0.70 A | 1.28 / 1.78 V | 19 / 22 us | 12.4 / 13.2 V |
+| 100k on Q4 only (VF 2.30 V) | 0.51 A | 1.30 V | 41 us | 14.9 V |
+| Nav to stern, no resistors / 47k on both (white total peak) | 0.16 / 0.11 A | 0.30 / 0.21 V | - | 12.1 V |
+
+- The unresisted peaks barely move: the worst case is still 0.94 A green and 2.26 V on FB, under the pin's 3.0 V maximum.
+- With gate resistors the peaks are 2-18% higher than at 78 mA, because more charge sits on the output capacitor at the higher stern voltage. FB also stays above 1 V about 15-30% longer.
+- A resistor on Q4 alone now lets VOUT rise to 13.7 V with 47k and 14.9 V with 100k while neither string conducts (was 12.6 V and 13.5 V). That is still well within C8's 50 V rating.
+- The conclusion stands: no gate resistor is needed.
