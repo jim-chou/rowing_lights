@@ -29,9 +29,9 @@ Shipping, tariffs and sales tax add about 55–80% to the factory price. US cont
 
 Tariffs are the largest uncertainty. This report uses 37.5% on the assembled boards, the rate for parts of marine navigation lights (HTS 8531.90.30.00). If the rate were 27.5%, landed costs would fall by about $100–140 at 50 boats.
 
-RowKraft sells a complete nav or stern light for $35, battery included, shipped from within the US. With shipping and sales tax that comes to about $76–78 per boat. It is the cheapest choice below about 14 boats. From about 14 boats up, Option B is cheapest: $10.39 per boat less than RowKraft at 20 boats and $28.92 less at 100. Option A beats RowKraft from about 16 boats, but by under $2.50 per boat until about 18, which is within the uncertainty of these estimates. It is clearly cheaper from about 20 boats, by $4.07 per boat.
+RowKraft sells a replacement nav or stern board for $35, battery included, shipped from within the US. With shipping and sales tax that comes to about $76–78 per boat. It is the cheapest choice below about 14 boats. From about 14 boats up, Option B is cheapest: $10.39 per boat less than RowKraft at 20 boats and $28.92 less at 100. Option A beats RowKraft from about 16 boats, but by under $2.50 per boat until about 18, which is within the uncertainty of these estimates. It is clearly cheaper from about 20 boats, by $4.07 per boat.
 
-The lights are not equally bright. As built, this board's sidelights are about 3 times brighter in red and 2.5–4 times in green than RowKraft's estimated output, and hold that brightness for the whole charge; RowKraft's reach about 1 nm and dim as the battery runs down. Whether this board reaches 2 nm dead ahead depends on the enclosure wall (Appendix B). The cost of that brightness is runtime: 5.1 hours in nav mode on this board's 1800 mAh cell, against RowKraft's 8 hours on 1200 mAh. Set to 1 nm, this board runs about 21 hours on its cell, or about 14 on RowKraft's. The stern light gives about 9 cd per face for 9.2 hours, about twice RowKraft's brightness on a full charge. RowKraft's 8 hours at 1 nm probably also depends on a green outside the COLREG colour limit. Appendix D has the details; the RowKraft figures are estimates, not measurements.
+The lights are not equally bright. As built, this board's sidelights are about 4–6 times brighter in red and 3–5 times in green than RowKraft's estimated output, and hold that brightness for the whole charge; RowKraft's reach about 1 nm and dim as the battery runs down. Whether this board reaches 2 nm dead ahead depends on the enclosure wall (Appendix B). The cost of that brightness is runtime: 5.1 hours in nav mode on this board's 1800 mAh cell, against RowKraft's 8 hours on 1200 mAh. Set to 1 nm, this board runs about 21 hours on its cell, or about 14 on RowKraft's. The stern light gives about 9 cd per face for 9.2 hours, about twice RowKraft's brightness on a full charge. RowKraft's 8 hours at 1 nm probably also depends on a green outside the COLREG colour limit. Appendix D has the details; the RowKraft figures are estimates, not measurements.
 
 ## Design options
 
@@ -73,7 +73,7 @@ Spread over the order, that is $10.09 per board at 10 batteries, $9.28 at 20, $8
 
 ## Order size needed to reach a price target
 
-The target here is $35 per board, RowKraft's price for a complete light. At factory prices with one battery per board, every board gets under $35 on a small order of 6–9 boards. These are factory prices before shipping, tariffs and tax. Each order also pays fixed fees, whatever its size:
+The target here is $35 per board, RowKraft's price for a replacement board (the complete light, board in its enclosure, is $55). Our boards are drop-in replacements that reuse RowKraft's enclosure. At factory prices with one battery per board, every board gets under $35 on a small order of 6–9 boards. These are factory prices before shipping, tariffs and tax. Each order also pays fixed fees, whatever its size:
 
 | Fixed cost per order | A: Combined board | B: Nav board | B: Stern board |
 | --- | --- | --- | --- |
@@ -156,7 +156,7 @@ Option A keeps one design to stock, test and repair; Option B means two designs,
 <!-- if: RowKraft -->
 ## Compared with RowKraft at $35 per board
 
-RowKraft sells a complete nav light or stern light for $35 each, battery included, so a boat's pair costs $70. It ships from within the US, so there are no tariffs, but shipping and sales tax are extra.
+RowKraft sells a replacement nav or stern board for $35 each, battery included, so a boat's pair costs $70. It ships from within the US, so there are no tariffs, but shipping and sales tax are extra.
 
 <!-- model: per_boat -->
 | Boats | A: Combined | B: Split | RowKraft |
@@ -226,7 +226,7 @@ All figures are estimates for ordering from JLCPCB to Austin, Texas. JLCPCB's pa
 | Brokerage | $40 per shipment for DHL DDP customs clearance |
 | Option B, cost per nav and stern board | Shipping, brokerage and the sales tax on shipping are shared between the two designs in proportion to their factory prices |
 | Sales tax | 8.25% (Austin, Texas) on goods plus shipping |
-| RowKraft | $35 per complete light, battery included, shipped within the US (no tariffs); $10 shipping per order |
+| RowKraft | $35 per replacement board, battery included, shipped within the US (no tariffs); $10 shipping per order |
 
 - **Tariff rate:** rates on goods from China have changed several times since 2025 and may change again. Each 10-point change in the board rate moves the landed cost by about $100–140 at 50 boats.
 - **Battery price:** taken from one sale listing; a bulk discount would lower every total.
@@ -363,58 +363,60 @@ KiCad 3D renders of the combined board (Option A) as of Dec 8, 2026, white mask 
 <!-- if: RowKraft -->
 ## Appendix D: Brightness: Comparison to RowKraft Beacon
 
-The RowKraft KraftLight Beacon uses the same cylindrical white enclosure. Both lights are compared on the same simple basis, 56° off the LED axis with 30% lost in the enclosure, rather than the dead-ahead model in Appendix B. Board figures use the dimmest LED grade; RowKraft figures are estimates for 8 hours on 1200 mAh at 1 nm with typical straw-hat LEDs.
+This board is a drop-in replacement for the RowKraft KraftLight Beacon's board, in RowKraft's own cylindrical white enclosure; the one deliberate change is a sealed manual switch in place of RowKraft's lid-pressed lever switch. Both lights are compared on the same simple basis, 56° off the LED axis with 30% lost in the enclosure, rather than the dead-ahead model in Appendix B. Board figures use the dimmest LED grade; RowKraft figures are estimates for its 1000 mAh cell with typical straw-hat LEDs, with resistors chosen to last 8 hours.
 
-| Light | RowKraft over 8 h | This board, 1 nm setting | This board as built (2 nm) |
+| Light | RowKraft over its run | This board, 1 nm setting | This board as built (2 nm) |
 | --- | --- | --- | --- |
-| Red, port | 1.7 → 1.3 cd, then 0.9 at the end | 0.96 cd, constant | 5.2 cd, constant |
-| Green, starboard | 1.9 → 1.1 cd, then 0.55 at the end | 1.0 cd, constant | 4.7 cd, constant |
-| White, stern (per face) | 4.9 → 2.9 cd, then 1.4 at the end | — | about 9 cd, constant |
-| Nav runtime on 1200 mAh | about 8 h | about 14 h | about 3.4 h |
-| Nav runtime on 1800 mAh | about 12 h | about 21 h | 5.1 h |
+| Red, port | 1.24 → 1.0 cd, below 0.9 after 7.7 h | 0.96 cd, constant | 5.2 cd, constant |
+| Green, starboard | 1.5 → 1.1 cd, below 0.9 after 7.7 h | 1.0 cd, constant | 4.7 cd, constant |
+| White, stern (per face) | 4.1 → 2.3 cd, then 0.9 at the end | — | about 9 cd, constant |
+| Nav runtime on 1000 mAh (RowKraft's cell) | about 8.8 h to 3.0 V | about 11.7 h | about 2.8 h |
+| Nav runtime on 1800 mAh | about 16 h | about 21 h | 5.1 h |
 
 1 nm needs 0.9 cd at the arc edge and 2 nm needs 4.3 cd.
 
-- **As built, this board is about 3 times brighter in red and 2.5–4 times in green.** It holds 2 nm all run, and RowKraft never reaches 2 nm. That brightness costs runtime: 3.4 hours on RowKraft's 1200 mAh cell, against about 8.
-- **At the 1 nm setting, RowKraft is about 1.5–1.8 times brighter on a full charge.** The gap narrows to about 1.1–1.3 times by 7 hours. In the last few percent of charge, RowKraft's green falls below 1 nm while this board's stays put. This board also runs about 75% longer on the same cell.
-- **Stern light:** this board gives about twice RowKraft's start-of-charge brightness and three times its brightness late in the run. It holds 2 nm for its full 9.2 hours. RowKraft's meets 2 nm for only about the first hour, then holds 1 nm for the rest.
-- **RowKraft's green is probably not a legal colour.** Reaching 8 hours at 1 nm needs a 525 nm green, which is outside the COLREG green limit of about 510 nm. With a compliant 505 nm green, RowKraft's green stays at 1 nm for only about 3.4 hours with typical LEDs.
+- **As built, this board is about 4–6 times brighter in red and 3–5 times in green.** It holds 2 nm all run, and RowKraft never reaches 2 nm. That brightness costs runtime: 2.8 hours on RowKraft's 1000 mAh cell, against about 8.8.
+- **At the 1 nm setting, RowKraft is about 1.3–1.5 times brighter on a full charge.** The two are about equal by 7 hours. RowKraft drops below 1 nm after about 7.7 hours, in both colours, while this board stays put. This board also runs about a third longer on the same cell.
+- **With low-grade LEDs RowKraft's red never reaches 1 nm** at the arc edge, and its green holds it for only about 1.4 hours.
+- **Stern light:** this board gives about twice RowKraft's start-of-charge brightness and four times its brightness late in the run. It holds 2 nm for its full 9.2 hours. RowKraft's never quite reaches 2 nm (4.1 cd at the start) and holds 1 nm for about 8 hours.
+- **RowKraft's green is probably not a legal colour.** Reaching 1 nm for most of the run needs a 525 nm green, which is outside the COLREG green limit of about 510 nm. A compliant 505 nm green on the same resistor never reaches 1 nm; with the resistors re-chosen for it, both colours hold 1 nm for only about 3.5 hours with typical LEDs.
 
 ### Details
 
-**Why RowKraft dims and this board doesn't.** Each RowKraft LED runs from the battery through a resistor, so its current falls with the battery voltage. This board's drivers hold the current constant until U9 cuts off at 2.93 V. To still meet 1 nm near the end of the run, a resistor-driven light has to start brighter than it needs.
+**Why RowKraft dims and this board doesn't.** RowKraft's six LEDs of each colour run in parallel from the battery through one shared resistor, so their current falls with the battery voltage. This board's drivers hold the current constant until U9 cuts off at 2.93 V. To still meet 1 nm near the end of the run, a resistor-driven light has to start brighter than it needs, and on a 1000 mAh cell over 8 hours there is not enough charge to do both.
 
-**Why this board runs longer at the same brightness.** On a 3.7 V battery, about half of each red LED's share of battery power is lost in its resistor, since the LED needs only about 1.9 V. This board's boost drivers lose about 20%. Starting brighter than needed also costs RowKraft power.
+**Why this board runs longer at the same brightness.** On a 3.7 V battery, about half of the red bank's share of battery power is lost in its resistor, since the LEDs need only about 1.9 V. This board's boost drivers lose about 20%. Starting brighter than needed also costs RowKraft power.
 
 **How long RowKraft stays at 1 nm, by LED quality and green wavelength:**
 
-| Green used | LEDs | Red | Green |
-| --- | --- | --- | --- |
-| 525 nm | typical | 8.0 h | 7.7 h |
-| 525 nm | low-grade | 5.5 h | 4.5 h |
-| 505 nm (COLREG) | typical | 7.8 h | 3.4 h |
-| 505 nm (COLREG) | low-grade | 1.7 h | none |
+| Green used | Resistors | LEDs | Red | Green |
+| --- | --- | --- | --- | --- |
+| 525 nm | chosen for 525 nm | typical | 7.7 h | 7.7 h |
+| 525 nm | chosen for 525 nm | low-grade | none | 1.4 h |
+| 505 nm (COLREG) | same as 525 nm | typical | 7.7 h | none |
+| 505 nm (COLREG) | re-chosen for 505 nm | typical | 3.5 h | 3.6 h |
+| 505 nm (COLREG) | either | low-grade | none | none |
 
 **RowKraft bow light hour by hour, typical LEDs, 525 nm green:**
 
 | Time | Battery | Red current | Red | Green current | Green |
 | --- | --- | --- | --- | --- | --- |
-| Start | 4.18 V | 20.6 mA | 1.73 cd | 10.8 mA | 1.85 cd |
-| 3.7 h | 3.76 V | 17.0 mA | 1.40 cd | 7.9 mA | 1.34 cd |
-| 7.0 h | 3.58 V | 15.5 mA | 1.27 cd | 6.7 mA | 1.12 cd |
-| 8.0 h | 3.09 V | 11.3 mA | 0.91 cd | 3.3 mA | 0.55 cd |
+| Start | 4.18 V | 15.1 mA | 1.24 cd | 9.0 mA | 1.52 cd |
+| 4.1 h | 3.76 V | 12.5 mA | 1.01 cd | 6.6 mA | 1.10 cd |
+| 7.7 h | 3.55 V | 11.2 mA | 0.90 cd | 5.4 mA | 0.89 cd |
+| 8.8 h | 3.00 V | 7.7 mA | 0.61 cd | 2.2 mA | 0.36 cd |
 
 ### Assumptions
 
-**RowKraft, as published:** 12 LEDs, 6 per side, in the same cylindrical enclosure as this board; a 1200 mAh LiPo; at least 8 hours per charge; visible to 1 mile.
+**RowKraft, as published and seen:** 12 straw-hat LEDs, 6 per side, in the cylindrical enclosure this board drops into; at least 8 hours per charge; visible to 1 mile. RowKraft's parts photos show a 1000 mAh LiPo pouch (603450), one resistor per colour with no driver parts, and a lid-pressed lever switch (see `common/enclosure/rowkraft_nav_board_2026-12-09.md`).
 
-**RowKraft, guessed:** 4.8 mm straw-hat LEDs, each with its own series resistor straight off the battery. The resistors are chosen to last 8 hours to 3.0 V, and the red/green split keeps both colours above 1 nm for the longest:
+**RowKraft, guessed:** 5 mm straw-hat LEDs, the six of each colour in parallel on one resistor straight off the battery. The resistor values are not readable in the photos. Here they are chosen so the light lasts 8 hours to 3.0 V and the red/green split keeps both colours above 1 nm for the longest:
 
-| Light | Resistor | Current per LED at 3.7 V |
+| Light | Resistor (one per bank of 6) | Current per LED at 3.7 V |
 | --- | --- | --- |
-| Red | 108 Ω | 16.5 mA |
-| Green, 525 nm | 132 Ω | 7.5 mA |
-| White | 78 Ω | 11.8 mA |
+| Red | 25 Ω | 12.1 mA |
+| Green, 525 nm | 27 Ω | 6.2 mA |
+| White (each face) | 16 Ω | 10.0 mA |
 
 **LED efficiency** of straw-hat LEDs at 10–20 mA, in lumens per watt. The figures above use the typical column:
 
@@ -429,7 +431,8 @@ The RowKraft KraftLight Beacon uses the same cylindrical white enclosure. Both l
 - **Battery:** a typical LiPo discharge curve, 4.18 V full to 3.0 V empty.
 - **This board:** Appendix B figures: dimmest brightness grade for red and green, typical grade for white, simulated driver efficiency (75% at the 1 nm setting) and 95% of the cell usable. The 1 nm setting is Appendix B's two resistor changes.
 - **Both lights:** brightness taken at 56° off axis, the edge of the sidelight arc; 30% lost in the enclosure; the COLREG minimums of 0.9 cd for 1 nm and 4.3 cd for 2 nm.
-- **Accuracy:** the RowKraft figures could be off by about a factor of 2 either way, because its LEDs, resistors and green wavelength are guesses. To replace them with measurements, measure both lights with a lux meter, 1 m away at 56° off the LED face; lux at 1 m equals candela. Measure once on a full charge and again near the end of the run.
+- **Model:** `common/enclosure/calc/rowkraft_drive.py` (`--check` reproduces this appendix's earlier 1200 mAh version).
+- **Accuracy:** the RowKraft figures could be off by about a factor of 2 either way, because its LEDs, resistor values and green wavelength are guesses. To replace them with measurements, measure both lights with a lux meter, 1 m away at 56° off the LED face; lux at 1 m equals candela. Measure once on a full charge and again near the end of the run.
 <!-- endif -->
 
 ## Appendix E: The light in its enclosure

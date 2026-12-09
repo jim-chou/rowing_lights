@@ -1,0 +1,24 @@
+# Enclosure and optics studies
+
+Studies that are not tied to one design: what the enclosure and LEDs need for COLREGs sidelights, and the RowKraft KraftLight Beacon we compare against. The per-design optics model used by the report and renders is `common/optics/sidelight_cylinder_model.py`.
+
+| File | Holds |
+| --- | --- |
+| [enclosure_optics_2026-12-09.md](enclosure_optics_2026-12-09.md) | What the enclosure and LEDs need for 1 nm sidelights in nav mode (6 straw-hat LEDs per side): COLREGs requirements, LED choice, light budget, a white translucent cylinder with resistor drive, and a model of the RowKraft beacon's enclosure (§R1–R6) |
+| [rowkraft_nav_board_2026-12-09.md](rowkraft_nav_board_2026-12-09.md) | The RowKraft beacon's board reverse-engineered from photos on rowkraft.com: LEDs, resistor drive, 1000 mAh LiPo, USB-B charging, lid switch, best-guess schematic, ideas to borrow and weaknesses |
+| `calc/` | The scripts behind the enclosure report (pure Python, no packages) |
+
+## Scripts
+
+Run from the repo root with `.venv/Scripts/python.exe -I common/enclosure/calc/<script>.py`. Each prints its tables.
+
+| Script | Feeds |
+| --- | --- |
+| `budget.py` | §3–4: power budget, string currents and intensity at the COLREGs check points, with and without a vertical lens |
+| `plaus.py` | §2: LED flux and the wall-plug efficiency each datasheet figure implies |
+| `chroma.py` | §2: dominant wavelength against the Annex I red and green chromaticity boxes |
+| `resistor.py` | §A2: resistor drive over an 8 h discharge, resistor choice for equal end-of-run flux |
+| `diffuser.py` | §A4–A7: wall materials, transmission against thickness, light budget at hour 8 |
+| `rowkraft.py` | §R3: the RowKraft half-tube model (wall irradiance, Lambertian re-emission, recycling via the board) |
+| `rowkraft_cases.py` | §R3 tables: intensity factors and cases, for the first-estimate and the corrected geometry |
+| `rowkraft_drive.py` | Design report (preliminary), Appendix D: RowKraft resistor drive over a discharge on its 1000 mAh cell, against this project's boards. `--check` reproduces the earlier 1200 mAh version |

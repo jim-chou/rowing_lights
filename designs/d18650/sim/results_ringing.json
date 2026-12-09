@@ -1,0 +1,62 @@
+[
+ {
+  "case": "red U3, first routing (C5 11 mm away: 21.4 mm loop, 2 vias)",
+  "vin": 3.0,
+  "vout": 12.8,
+  "ipk": 0.6,
+  "lloop_nH": 22.4,
+  "sw_peak_V": 18.41,
+  "overshoot_V": 5.61,
+  "ring_MHz": 211
+ },
+ {
+  "case": "red U3, routed with C5 beside D34 (8.9 mm loop, 0 vias)",
+  "vin": 3.0,
+  "vout": 12.8,
+  "ipk": 0.6,
+  "lloop_nH": 8.9,
+  "sw_peak_V": 13.8,
+  "overshoot_V": 1.0,
+  "ring_MHz": 331
+ },
+ {
+  "case": "red U3, routed, pessimistic 1.5 nH/mm",
+  "vin": 3.0,
+  "vout": 12.8,
+  "ipk": 0.6,
+  "lloop_nH": 13.4,
+  "sw_peak_V": 16.6,
+  "overshoot_V": 3.8,
+  "ring_MHz": 273
+ },
+ {
+  "case": "green/white U4, first routing (19.6 mm loop)",
+  "vin": 3.0,
+  "vout": 12.3,
+  "ipk": 0.7,
+  "lloop_nH": 19.6,
+  "sw_peak_V": 23.22,
+  "overshoot_V": 10.92,
+  "ring_MHz": 215
+ },
+ {
+  "case": "green/white U4, routed with C8 beside D35 (10.0 mm loop, 0 vias)",
+  "vin": 3.0,
+  "vout": 12.3,
+  "ipk": 0.7,
+  "lloop_nH": 10.0,
+  "sw_peak_V": 16.18,
+  "overshoot_V": 3.88,
+  "ring_MHz": 305
+ },
+ {
+  "case": "green/white U4, routed, pessimistic 1.5 nH/mm",
+  "vin": 3.0,
+  "vout": 12.3,
+  "ipk": 0.7,
+  "lloop_nH": 15.0,
+  "sw_peak_V": 19.37,
+  "overshoot_V": 7.07,
+  "ring_MHz": 250
+ }
+]

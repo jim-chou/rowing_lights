@@ -4,6 +4,8 @@ ngspice transients run through KiCad 10's bundled `ngspice.dll` (`common/sim/ngs
 
 | Script | What it checks | Run |
 |---|---|---|
+| `ringing.py` | Switch-node ringing of U3/U4 at switch turn-off with the routed boost output-loop inductance (2026-12-09 routing) | `python ringing.py` (writes `results_ringing.json`); results in `../review/routing_2026-12-09.md` |
+| `paths_dump.py`, `paths.py` | DC analysis of the routed supply path (cell -> Q2 -> Q6 -> drivers, GND pours, BAT_N) and driver-to-LED paths: network-solved drops, loss, segment heating, via currents, inductance; GND return on a 0.2 mm copper grid | `"C:/Program Files/KiCad/10.0/bin/python.exe" paths_dump.py` (board -> `paths_copper.json`), then `python paths.py` (writes `results_paths.json`); results in `../review/power_paths_2026-12-09.md` |
 | `swap.py` | Mode change while on, on the shared green/white driver U4: the output capacitor discharging into the green string when Q4 turns on, the FB pin voltage, and the effect of gate resistors on Q4/Q5 | `python swap.py cases_swap.json` (writes `results_cases_swap.json`); `python swap.py cases_swap_c22.json` for the 2.2 uF / 129 mA update |
 
 `common/sim/drivers.py` still reads the preliminary design's LED strings; it is not set up for this design's shared driver.

@@ -5,7 +5,7 @@ Navigation and stern lights for rowing shells: design files, simulations, fab ou
 | Path | Holds |
 | --- | --- |
 | `designs/` | One folder per alternative design. See `designs/README.md` |
-| `common/` | Code shared by every design: `sim/` (ngspice loader, TPS61165 driver model), `optics/` (light output inside the enclosure cylinder), `render/` (renders of the light in its tube and on a racing eight), `fab/` (PCBWay export, parts list) |
+| `common/` | Code shared by every design: `sim/` (ngspice loader, TPS61165 driver model), `optics/` (light output inside the enclosure cylinder), `enclosure/` (design-independent enclosure and optics studies, and the RowKraft beacon teardown), `render/` (renders of the light in its tube and on a racing eight), `fab/` (PCBWay export, parts list) |
 | `report/` | The report compiler, its front matter and overview, the cost model, and `report.json`, which lists the designs the report covers. Each design's own section is in `designs/<design>/report/` |
 | `Boat Light Design Report.pdf` | The built report (until Dec 9, 2026 it was the cost-only "Boat Light Production Cost Report.pdf") |
 | `requirements.txt` | Python packages for the simulations (numpy, matplotlib) |
