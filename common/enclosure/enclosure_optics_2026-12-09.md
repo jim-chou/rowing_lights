@@ -493,6 +493,8 @@ These are noted only, not used in the model.
 
 ### R6. What to measure on a real unit
 
+Superseded by [`enclosure_test_plan.md`](enclosure_test_plan.md), which adds the tube measurements and a record sheet. Kept here as first written.
+
 1. **Wall thickness:** callipers at the open rim and on an offcut from the closed end (cylinder wall).
 2. **Wall transmission:** with the board out of the tube, set a phone lux meter about 50 mm from one lit face and read E_bare. Slide the tube back on and read E_tube at the same spot, with the sensor against the outside wall. E_tube / E_bare (≈ T × recycling) should come out at 0.5–0.8. For the bare wall, hold an offcut flat over the sensor under a steady lamp: T = E_with / E_without.
 3. **Intensity:** in a dark room, measure illuminance at d = 0.5 m (at least 10× the tube diameter) abeam, at 45° and dead ahead. I = E·d²: 0.9 cd at 0.5 m is 3.6 lx. Repeat at full charge and after 7–8 h.

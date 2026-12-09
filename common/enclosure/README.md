@@ -6,6 +6,7 @@ Studies that are not tied to one design: what the enclosure and LEDs need for CO
 | --- | --- |
 | [enclosure_optics_2026-12-09.md](enclosure_optics_2026-12-09.md) | What the enclosure and LEDs need for 1 nm sidelights in nav mode (6 straw-hat LEDs per side): COLREGs requirements, LED choice, light budget, a white translucent cylinder with resistor drive, and a model of the RowKraft beacon's enclosure (§R1–R6) |
 | [rowkraft_nav_board_2026-12-09.md](rowkraft_nav_board_2026-12-09.md) | The RowKraft beacon's board reverse-engineered from photos on rowkraft.com: LEDs, resistor drive, 1000 mAh LiPo, USB-B charging, lid switch, best-guess schematic, ideas to borrow and weaknesses |
+| [enclosure_test_plan.md](enclosure_test_plan.md) | Measurements to make on a real RowKraft beacon (tube, wall, board, intensity, runtime, charging), what each feeds in the models, and a record sheet |
 | `calc/` | The scripts behind the enclosure report (pure Python, no packages) |
 
 ## Scripts

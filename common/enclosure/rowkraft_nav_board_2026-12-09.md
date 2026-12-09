@@ -206,7 +206,7 @@ So the two parts that wear and corrode, the charge port and the switch, matter f
 
 ## 11. What to check on a real unit
 
-These add to enclosure report §R6:
+These add to enclosure report §R6. Both lists are now merged into [`enclosure_test_plan.md`](enclosure_test_plan.md), with the tube measurements added.
 1. Read the bands, or measure, R_RED, R_GRN, PROG and STAT.
 2. Read the SOT-23-5 marking code. Expected "KDxx" for MCP73831 or similar.
 3. Check whether SW1 is wired COM–NO or COM–NC.
