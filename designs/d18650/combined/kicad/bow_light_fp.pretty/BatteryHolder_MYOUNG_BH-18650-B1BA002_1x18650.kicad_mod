@@ -166,7 +166,7 @@
   )
   (fp_text reference "REF**" (at 0.0000 -4.9250 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
   (fp_text value "BatteryHolder_MYOUNG_BH-18650-B1BA002_1x18650" (at 0.0000 10.4500 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
-  (model "${KICAD10_3DMODEL_DIR}/Battery.3dshapes/BatteryHolder_Keystone_1042_1x18650.step"
+  (model "${KIPRJMOD}/3dmodels/BatteryHolder_MYOUNG_BH-18650-B1BA002.wrl"
     (offset
       (xyz 0 0 0)
     )
@@ -174,7 +174,7 @@
       (xyz 1 1 1)
     )
     (rotate
-      (xyz 0 0 180)
+      (xyz 0 0 0)
     )
   )
 )
