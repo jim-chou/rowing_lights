@@ -67,6 +67,8 @@ Previous totals (d18650 combined, 10 boards): $278.52 on 2026-12-09 11:25, $278.
 
 ## KiCad
 
+**Reading a schematic.** Read `netlist.md` next to the schematic (for d18650, `designs/d18650/combined/kicad/netlist.md`), not the `.kicad_sch`: it lists every part (value, LCSC, MPN, footprint, each pin and its net) and every net with its pins. It is generated, so never edit it. After any schematic change, run `python common/fab/netlist_md.py <path to .kicad_sch>` and commit `netlist.md` with the schematic. The pre-commit hook in `.githooks/` refuses a commit where they disagree (enable it once per clone with `git config core.hooksPath .githooks`). The schematic is wired within each block, with one net label per wired group; keep it that way when adding parts.
+
 **Konnect.** Call `load_toolset` for what you need. Useful facts:
 
 - `batch_edit_schematic_components` sets values and fields in the schematic. With `create_missing` it adds fields (hidden), but **Konnect cannot delete a field**, and setting one to "" leaves it. Don't add a schematic field the board does not have: DRC then reports `footprint_symbol_field_mismatch` for every footprint, and Konnect cannot add fields to footprints.

@@ -1,0 +1,462 @@
+# Netlist: Bow Light Dual-Side Navigation Beacon (rev 2.0)
+
+Generated from `boatlight.kicad_sch` by `common/fab/netlist_md.py`. Do not edit by hand: change the schematic, then rerun the script. `--check` fails if this file is out of date.
+
+Net names are as KiCad gives them, without the leading `/` of local labels. A pin is written `REF.PIN` and, where the symbol names it, `REF.PIN (NAME)`. Auto-named nets (`Net-(...)`) are wired connections with no label.
+
+128 parts, 73 nets.
+
+## Parts
+
+- **BT1** · 18650 holder · LCSC C2988620 · MPN BH-18650-B1BA002 · Manufacturer MYOUNG · `bow_light_fp:BatteryHolder_MYOUNG_BH-18650-B1BA002_1x18650`
+  - 18650 cell in MYOUNG BH-18650-B1BA002 SMT holder
+  - pins: 1 + → BAT_RAW; 2 - → BAT_N
+- **C1** · 10uF · LCSC C15850 · MPN CL21A106KAYNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VBUS; 2 → GND
+- **C2** · 10uF · LCSC C15850 · MPN CL21A106KAYNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VBAT; 2 → GND
+- **C3** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · Manufacturer YAGEO · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → DW_VCC; 2 → BAT_N
+- **C4** · 10uF · LCSC C15850 · MPN CL21A106KAYNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VLED; 2 → GND
+- **C5** · 2.2uF 50V · LCSC C2762602 · MPN CL21B225KBYNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VOUT_RED; 2 → GND
+- **C6** · 220nF · LCSC C5378 · MPN CL21B224KBFNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → COMP_RED; 2 → GND
+- **C7** · 10uF · LCSC C15850 · MPN CL21A106KAYNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VLED; 2 → GND
+- **C8** · 2.2uF 50V · LCSC C2762602 · MPN CL21B225KBYNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VOUT_GW; 2 → GND
+- **C9** · 220nF · LCSC C5378 · MPN CL21B224KBFNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → COMP_GW; 2 → GND
+- **C10** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · Manufacturer YAGEO · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → PWR_BTN; 2 → GND
+- **C11** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · Manufacturer YAGEO · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → MODE_BTN; 2 → GND
+- **C12** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · Manufacturer YAGEO · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → NCLR; 2 → GND
+- **C13** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · Manufacturer YAGEO · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → PWR_CLR; 2 → GND
+- **C14** · 2.2uF 50V · LCSC C2762602 · MPN CL21B225KBYNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → SUPV_VDD; 2 → GND
+- **C15** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · Manufacturer YAGEO · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VBAT; 2 → Q6_GATE
+- **C18** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · Manufacturer YAGEO · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VBAT; 2 → GND
+- **C19** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · Manufacturer YAGEO · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VBAT; 2 → GND
+- **C20** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · Manufacturer YAGEO · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VBAT; 2 → GND
+- **C21** · 22uF · LCSC C45783 · MPN CL21A226MAQNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VBUS; 2 → GND
+- **C22** · 22uF · LCSC C45783 · MPN CL21A226MAQNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VBAT; 2 → GND
+- **C23** · 10uF · LCSC C15850 · MPN CL21A106KAYNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → Net-(C23-Pad1); 2 → GND
+- **C24** · 22uF · LCSC C45783 · MPN CL21A226MAQNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → CHG_BAT; 2 → GND
+- **C25** · 220pF · LCSC C107145 · MPN CC0805KRX7R9BB221 · Manufacturer YAGEO · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → Net-(C25-Pad1); 2 → GND
+- **C26** · 220pF · LCSC C107145 · MPN CC0805KRX7R9BB221 · Manufacturer YAGEO · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → Net-(C26-Pad1); 2 → GND
+- **D1** · Green LED, starboard · LCSC C17387904 · MPN LV CRBP.01-KXLY-AD-Q525-350-R18 · Manufacturer ams OSRAM · `bow_light_fp:LED_OSRAM_OSLON_Signal_CRBP_3x3mm`
+  - Light emitting diode
+  - pins: 1 K → Net-(D1-K); 2 A → VOUT_GW
+- **D2** · Green LED, starboard · LCSC C17387904 · MPN LV CRBP.01-KXLY-AD-Q525-350-R18 · Manufacturer ams OSRAM · `bow_light_fp:LED_OSRAM_OSLON_Signal_CRBP_3x3mm`
+  - Light emitting diode
+  - pins: 1 K → Net-(D2-K); 2 A → Net-(D1-K)
+- **D3** · Green LED, starboard · LCSC C17387904 · MPN LV CRBP.01-KXLY-AD-Q525-350-R18 · Manufacturer ams OSRAM · `bow_light_fp:LED_OSRAM_OSLON_Signal_CRBP_3x3mm`
+  - Light emitting diode
+  - pins: 1 K → GREEN_K; 2 A → Net-(D2-K)
+- **D4** · Red LED, port · LCSC C2827313 · MPN S2-2835SRTA-150m A · Manufacturer TUOZHAN · `bow_light_fp:LED_PLCC_2835_REV`
+  - Light emitting diode
+  - pins: 1 K → Net-(D4-K); 2 A → VOUT_RED
+- **D5** · Red LED, port · LCSC C2827313 · MPN S2-2835SRTA-150m A · Manufacturer TUOZHAN · `bow_light_fp:LED_PLCC_2835_REV`
+  - Light emitting diode
+  - pins: 1 K → Net-(D5-K); 2 A → Net-(D4-K)
+- **D6** · Red LED, port · LCSC C2827313 · MPN S2-2835SRTA-150m A · Manufacturer TUOZHAN · `bow_light_fp:LED_PLCC_2835_REV`
+  - Light emitting diode
+  - pins: 1 K → Net-(D6-K); 2 A → Net-(D5-K)
+- **D7** · Red LED, port · LCSC C2827313 · MPN S2-2835SRTA-150m A · Manufacturer TUOZHAN · `bow_light_fp:LED_PLCC_2835_REV`
+  - Light emitting diode
+  - pins: 1 K → Net-(D7-K); 2 A → Net-(D6-K)
+- **D8** · Red LED, port · LCSC C2827313 · MPN S2-2835SRTA-150m A · Manufacturer TUOZHAN · `bow_light_fp:LED_PLCC_2835_REV`
+  - Light emitting diode
+  - pins: 1 K → Net-(D8-K); 2 A → Net-(D7-K)
+- **D9** · Red LED, port · LCSC C2827313 · MPN S2-2835SRTA-150m A · Manufacturer TUOZHAN · `bow_light_fp:LED_PLCC_2835_REV`
+  - Light emitting diode
+  - pins: 1 K → RED1_K; 2 A → Net-(D8-K)
+- **D12** · Red LED, port · LCSC C2827313 · MPN S2-2835SRTA-150m A · Manufacturer TUOZHAN · `bow_light_fp:LED_PLCC_2835_REV`
+  - Light emitting diode
+  - pins: 1 K → Net-(D12-K); 2 A → VOUT_RED
+- **D13** · Red LED, port · LCSC C2827313 · MPN S2-2835SRTA-150m A · Manufacturer TUOZHAN · `bow_light_fp:LED_PLCC_2835_REV`
+  - Light emitting diode
+  - pins: 1 K → Net-(D13-K); 2 A → Net-(D12-K)
+- **D14** · Red LED, port · LCSC C2827313 · MPN S2-2835SRTA-150m A · Manufacturer TUOZHAN · `bow_light_fp:LED_PLCC_2835_REV`
+  - Light emitting diode
+  - pins: 1 K → Net-(D14-K); 2 A → Net-(D13-K)
+- **D15** · Red LED, port · LCSC C2827313 · MPN S2-2835SRTA-150m A · Manufacturer TUOZHAN · `bow_light_fp:LED_PLCC_2835_REV`
+  - Light emitting diode
+  - pins: 1 K → Net-(D15-K); 2 A → Net-(D14-K)
+- **D16** · Red LED, port · LCSC C2827313 · MPN S2-2835SRTA-150m A · Manufacturer TUOZHAN · `bow_light_fp:LED_PLCC_2835_REV`
+  - Light emitting diode
+  - pins: 1 K → Net-(D16-K); 2 A → Net-(D15-K)
+- **D17** · Red LED, port · LCSC C2827313 · MPN S2-2835SRTA-150m A · Manufacturer TUOZHAN · `bow_light_fp:LED_PLCC_2835_REV`
+  - Light emitting diode
+  - pins: 1 K → RED2_K; 2 A → Net-(D16-K)
+- **D20** · White LED 3000K, stern · LCSC C5220765 · MPN GW JTLPS1.EM-KKLL-XX57-1 · Manufacturer ams OSRAM · `LED_SMD:LED_PLCC_2835`
+  - Light emitting diode
+  - pins: 1 K → Net-(D20-K); 2 A → WH1_A
+- **D21** · White LED 3000K, stern · LCSC C5220765 · MPN GW JTLPS1.EM-KKLL-XX57-1 · Manufacturer ams OSRAM · `LED_SMD:LED_PLCC_2835`
+  - Light emitting diode
+  - pins: 1 K → Net-(D21-K); 2 A → WH2_A
+- **D22** · White LED 3000K, stern · LCSC C5220765 · MPN GW JTLPS1.EM-KKLL-XX57-1 · Manufacturer ams OSRAM · `LED_SMD:LED_PLCC_2835`
+  - Light emitting diode
+  - pins: 1 K → Net-(D22-K); 2 A → Net-(D20-K)
+- **D23** · White LED 3000K, stern · LCSC C5220765 · MPN GW JTLPS1.EM-KKLL-XX57-1 · Manufacturer ams OSRAM · `LED_SMD:LED_PLCC_2835`
+  - Light emitting diode
+  - pins: 1 K → Net-(D23-K); 2 A → Net-(D21-K)
+- **D24** · White LED 3000K, stern · LCSC C5220765 · MPN GW JTLPS1.EM-KKLL-XX57-1 · Manufacturer ams OSRAM · `LED_SMD:LED_PLCC_2835`
+  - Light emitting diode
+  - pins: 1 K → Net-(D24-K); 2 A → Net-(D22-K)
+- **D25** · White LED 3000K, stern · LCSC C5220765 · MPN GW JTLPS1.EM-KKLL-XX57-1 · Manufacturer ams OSRAM · `LED_SMD:LED_PLCC_2835`
+  - Light emitting diode
+  - pins: 1 K → Net-(D25-K); 2 A → Net-(D23-K)
+- **D26** · White LED 3000K, stern · LCSC C5220765 · MPN GW JTLPS1.EM-KKLL-XX57-1 · Manufacturer ams OSRAM · `LED_SMD:LED_PLCC_2835`
+  - Light emitting diode
+  - pins: 1 K → WHITE_K; 2 A → Net-(D24-K)
+- **D27** · White LED 3000K, stern · LCSC C5220765 · MPN GW JTLPS1.EM-KKLL-XX57-1 · Manufacturer ams OSRAM · `LED_SMD:LED_PLCC_2835`
+  - Light emitting diode
+  - pins: 1 K → WHITE_K; 2 A → Net-(D25-K)
+- **D28** · Schottky 40V 5A · LCSC C22452 · MPN SS54 · Manufacturer MDD(Microdiode Semiconductor) · `Diode_SMD:D_SMA`
+  - Diode
+  - pins: 1 K → VBUS; 2 A → VBUS_J1
+- **D29** · Schottky 40V 5A · LCSC C22452 · MPN SS54 · Manufacturer MDD(Microdiode Semiconductor) · `Diode_SMD:D_SMA`
+  - Diode
+  - pins: 1 K → VBUS; 2 A → VBUS_J2
+- **D30** · TVS 5V · LCSC C19077497 · MPN SMF5.0A · Manufacturer hongjiacheng · `Diode_SMD:D_SMF`
+  - 200W unidirectional Transil Transient Voltage Suppressor, 5Vrwm, SMF
+  - pins: 1 A1 → VBUS; 2 A2 → GND
+- **D31** · Red LED, charging · LCSC C440441 · MPN TJ-S3528UG6W9TLC2R-A5 · Manufacturer TOGIALED · `bow_light_fp:LED_PLCC-2_3528_TOGIALED`
+  - Red 3528 LED, 400/700/1000 mcd at 20 mA, 120 deg
+  - pins: 1 K → GND; 2 A → Net-(D31-A)
+- **D32** · Green LED, charged · LCSC C440443 · MPN TJ-S3528UG6W9TLC2G-A5 · Manufacturer TOGIALED · `bow_light_fp:LED_PLCC-2_3528_TOGIALED`
+  - Green 3528 LED, 1000/1500/2000 mcd at 20 mA, 120 deg, 30 mA max
+  - pins: 1 K → GRN_FULL_K; 2 A → Net-(D32-A)
+- **D33** · Red LED, reversed · LCSC C440441 · MPN TJ-S3528UG6W9TLC2R-A5 · Manufacturer TOGIALED · `bow_light_fp:LED_PLCC-2_3528_TOGIALED`
+  - Red 3528 LED, 400/700/1000 mcd at 20 mA, 120 deg
+  - pins: 1 K → WRONG_POL_K; 2 A → BAT_N
+- **D34** · Schottky 60V 1A · LCSC C22466351 · MPN DSK16 · Manufacturer hongjiacheng · `Diode_SMD:D_SOD-123F`
+  - Diode
+  - pins: 1 K → VOUT_RED; 2 A → SW_RED
+- **D35** · Schottky 60V 1A · LCSC C22466351 · MPN DSK16 · Manufacturer hongjiacheng · `Diode_SMD:D_SOD-123F`
+  - Diode
+  - pins: 1 K → VOUT_GW; 2 A → SW_GW
+- **FID1** · Fiducial · `Fiducial:Fiducial_1mm_Mask2mm`
+  - Fiducial Marker
+- **FID2** · Fiducial · `Fiducial:Fiducial_1mm_Mask2mm`
+  - Fiducial Marker
+- **FID3** · Fiducial · `Fiducial:Fiducial_1mm_Mask2mm`
+  - Fiducial Marker
+- **FID4** · Fiducial · `Fiducial:Fiducial_1mm_Mask2mm`
+  - Fiducial Marker
+- **FID5** · Fiducial · `Fiducial:Fiducial_1mm_Mask2mm`
+  - Fiducial Marker
+- **FID6** · Fiducial · `Fiducial:Fiducial_1mm_Mask2mm`
+  - Fiducial Marker
+- **J1** · USB-C receptacle · LCSC C3020034 · MPN TYPE-C 6PFS 4J-H7.5 IPX8 · Manufacturer SHOU HAN · `bow_light_fp:USB_C_Receptacle_SHOUHAN_TYPE-C-6PFS-4J-H7.5-IPX8`
+  - pins: A5 CC1 → J1_CC1; A9 VBUS → VBUS_J1; A12 GND → GND; B5 CC2 → J1_CC2; B9 VBUS → VBUS_J1; B12 GND → GND; SH SHIELD → GND
+- **J2** · USB-C receptacle · LCSC C3020034 · MPN TYPE-C 6PFS 4J-H7.5 IPX8 · Manufacturer SHOU HAN · `bow_light_fp:USB_C_Receptacle_SHOUHAN_TYPE-C-6PFS-4J-H7.5-IPX8`
+  - pins: A5 CC1 → J2_CC1; A9 VBUS → VBUS_J2; A12 GND → GND; B5 CC2 → J2_CC2; B9 VBUS → VBUS_J2; B12 GND → GND; SH SHIELD → GND
+- **L1** · 22uH · LCSC C167971 · MPN FNR5040S220MT · Manufacturer cjiang (Changjiang Microelectronics Tech) · `Inductor_SMD:L_Changjiang_FNR5040S`
+  - Inductor
+  - pins: 1 1 → VLED; 2 2 → SW_RED
+- **L2** · 22uH · LCSC C167971 · MPN FNR5040S220MT · Manufacturer cjiang (Changjiang Microelectronics Tech) · `Inductor_SMD:L_Changjiang_FNR5040S`
+  - Inductor
+  - pins: 1 1 → VLED; 2 2 → SW_GW
+- **L3** · 1uH · LCSC C341029 · MPN YNR5040-1R0N · Manufacturer YJYCOIN · `Inductor_SMD:L_Changjiang_FNR5040S`
+  - Shielded inductor 1 uH, 12 mohm, 4.9 A, 5040
+  - pins: 1 1 → CHG_SW; 2 2 → VBAT
+- **Q1** · AO3400A · LCSC C20917 · MPN AO3400A · Manufacturer Alpha & Omega Semicon · `Package_TO_SOT_SMD:SOT-23`
+  - 30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23
+  - pins: 1 G → STERN_EN; 2 S → GND; 3 D → Net-(Q1-D)
+- **Q2** · AO3401A · LCSC C15127 · MPN AO3401A · Manufacturer Alpha & Omega Semicon · `Package_TO_SOT_SMD:SOT-23`
+  - -4.0A Id, -30V Vds, P-Channel MOSFET, SOT-23
+  - pins: 1 G → Q2_GATE; 2 S → VBAT; 3 D → BAT_RAW
+- **Q3** · AO3400A · LCSC C20917 · MPN AO3400A · Manufacturer Alpha & Omega Semicon · `Package_TO_SOT_SMD:SOT-23`
+  - 30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23
+  - pins: 1 G → BAT_RAW; 2 S → GND; 3 D → Q2_GATE
+- **Q4** · AO3422 · LCSC C37130 · MPN AO3422 · Manufacturer Alpha & Omega Semicon · `Package_TO_SOT_SMD:SOT-23`
+  - N-MOSFET transistor, gate/source/drain
+  - pins: 1 G → NAV_EN; 2 S → FB_GW; 3 D → GREEN_K
+- **Q5** · AO3422 · LCSC C37130 · MPN AO3422 · Manufacturer Alpha & Omega Semicon · `Package_TO_SOT_SMD:SOT-23`
+  - N-MOSFET transistor, gate/source/drain
+  - pins: 1 G → STERN_EN; 2 S → FB_GW; 3 D → WHITE_K
+- **Q6** · AO3401A · LCSC C15127 · MPN AO3401A · Manufacturer Alpha & Omega Semicon · `Package_TO_SOT_SMD:SOT-23`
+  - -4.0A Id, -30V Vds, P-Channel MOSFET, SOT-23
+  - pins: 1 G → Q6_GATE; 2 S → VBAT; 3 D → VLED
+- **Q7** · AO3400A · LCSC C20917 · MPN AO3400A · Manufacturer Alpha & Omega Semicon · `Package_TO_SOT_SMD:SOT-23`
+  - 30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23
+  - pins: 1 G → STERN_EN; 2 S → GND; 3 D → RED_CTRL
+- **Q8** · AO3400A · LCSC C20917 · MPN AO3400A · Manufacturer Alpha & Omega Semicon · `Package_TO_SOT_SMD:SOT-23`
+  - 30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23
+  - pins: 1 G → CHG_D2; 2 S → GND; 3 D → GRN_FULL_K
+- **R1** · 5.1k · LCSC C27834 · MPN 0805W8F5101T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → J1_CC1; 2 → GND
+- **R2** · 5.1k · LCSC C27834 · MPN 0805W8F5101T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → J1_CC2; 2 → GND
+- **R3** · 5.1k · LCSC C27834 · MPN 0805W8F5101T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → J2_CC1; 2 → GND
+- **R4** · 5.1k · LCSC C27834 · MPN 0805W8F5101T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → J2_CC2; 2 → GND
+- **R5** · 100k · LCSC C149504 · MPN 0805W8F1003T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → ICHG; 2 → GND
+- **R6** · 470R · LCSC C17710 · MPN 0805W8F4700T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → CHG_D1; 2 → Net-(D31-A)
+- **R7** · 470R · LCSC C17710 · MPN 0805W8F4700T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBUS; 2 → Net-(D32-A)
+- **R8** · 470R · LCSC C17710 · MPN 0805W8F4700T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → BAT_RAW; 2 → DW_VCC
+- **R9** · 3R9 · LCSC C137529 · MPN RC0805FR-073R9L · Manufacturer YAGEO · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → FB_GW; 2 → Net-(Q1-D)
+- **R10** · 1M · LCSC C17514 · MPN 0805W8F1004T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBAT; 2 → Q2_GATE
+- **R11** · 1k · LCSC C17513 · MPN 0805W8F1001T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → WRONG_POL_K; 2 → BAT_RAW
+- **R12** · 10R · LCSC C17415 · MPN 0805W8F100JT5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → RED1_K; 2 → FB_RED
+- **R13** · 10R · LCSC C17415 · MPN 0805W8F100JT5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → RED2_K; 2 → FB_RED
+- **R14** · 2R2 · LCSC C17521 · MPN 0805W8F220KT5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → FB_RED; 2 → GND
+- **R15** · 10R · LCSC C17415 · MPN 0805W8F100JT5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → FB_RED; 2 → GND
+- **R16** · 5R1 · LCSC C17724 · MPN 0805W8F510KT5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → FB_GW; 2 → GND
+- **R17** · 5R1 · LCSC C17724 · MPN 0805W8F510KT5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → FB_GW; 2 → GND
+- **R18** · 10R · LCSC C17415 · MPN 0805W8F100JT5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VOUT_GW; 2 → WH1_A
+- **R19** · 10R · LCSC C17415 · MPN 0805W8F100JT5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VOUT_GW; 2 → WH2_A
+- **R20** · 47k · LCSC C17713 · MPN 0805W8F4702T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBAT; 2 → PWR_BTN
+- **R21** · 47k · LCSC C17713 · MPN 0805W8F4702T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBAT; 2 → MODE_BTN
+- **R22** · 100k · LCSC C149504 · MPN 0805W8F1003T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBAT; 2 → NCLR
+- **R23** · 1M · LCSC C17514 · MPN 0805W8F1004T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBAT; 2 → PWR_CLR
+- **R24** · 1k · LCSC C17513 · MPN 0805W8F1001T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → BAT_RAW; 2 → SUPV_VDD
+- **R25** · 47k · LCSC C17713 · MPN 0805W8F4702T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → PWR_N; 2 → Q6_GATE
+- **R26** · 47k · LCSC C17713 · MPN 0805W8F4702T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBAT; 2 → BAT_RAW
+- **R27** · 100k · LCSC C149504 · MPN 0805W8F1003T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VLED; 2 → RED_CTRL
+- **R28** · 2R2 · LCSC C17521 · MPN 0805W8F220KT5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBUS; 2 → Net-(C23-Pad1)
+- **R29** · 1k · LCSC C17513 · MPN 0805W8F1001T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → CHG_TEST; 2 → VBAT
+- **R30** · 1M · LCSC C17514 · MPN 0805W8F1004T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → ICHG; 2 → GND
+- **R31** · 82k · LCSC C17840 · MPN 0805W8F8202T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → NTC; 2 → GND
+- **R32** · 0R5 · LCSC C2934267 · MPN FRL0805FR500TS · Manufacturer FOJAN · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBAT; 2 → CHG_BAT
+- **R33** · 100k · LCSC C149504 · MPN 0805W8F1003T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → CHG_D2; 2 → GND
+- **R34** · 10R · LCSC C17415 · MPN 0805W8F100JT5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → SW_RED; 2 → Net-(C25-Pad1)
+- **R35** · 10R · LCSC C17415 · MPN 0805W8F100JT5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → SW_GW; 2 → Net-(C26-Pad1)
+- **R36** · 470R · LCSC C17710 · MPN 0805W8F4700T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBUS; 2 → Net-(D32-A)
+- **R37** · 470R · LCSC C17710 · MPN 0805W8F4700T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBUS; 2 → Net-(D32-A)
+- **R38** · 470R · LCSC C17710 · MPN 0805W8F4700T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBUS; 2 → Net-(D32-A)
+- **SW1** · Push button · LCSC C226344 · MPN KSC641JLFS · `Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC6xxJ`
+  - Push button switch, generic, two pins
+  - pins: 1 1 → GND; 2 2 → PWR_BTN
+- **SW2** · Push button · LCSC C226344 · MPN KSC641JLFS · `Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC6xxJ`
+  - Push button switch, generic, two pins
+  - pins: 1 1 → MODE_BTN; 2 2 → GND
+- **TH1** · NTC 100k B3950 · LCSC C49247664 · MPN HNTC0805-104F3950FB · Manufacturer hongjiacheng · `Resistor_SMD:R_0805_2012Metric`
+  - NTC 100k 1% B3950, 0805; place at the cell holder
+  - pins: 1 → NTC; 2 → GND
+- **TP1** · VBAT · `TestPoint:TestPoint_Pad_D1.5mm`
+  - test point
+  - pins: 1 1 → VBAT
+- **TP2** · VLED · `TestPoint:TestPoint_Pad_D1.5mm`
+  - test point
+  - pins: 1 1 → VLED
+- **TP3** · VBUS · `TestPoint:TestPoint_Pad_D1.5mm`
+  - test point
+  - pins: 1 1 → VBUS
+- **TP4** · GND · `TestPoint:TestPoint_Pad_D1.5mm`
+  - test point
+  - pins: 1 1 → GND
+- **U1** · IP2312U charger · LCSC C605432 · MPN IP2312U_VSET · Manufacturer INJOINIC · `bow_light_fp:SOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.4x3.2mm`
+  - 1-cell Li-ion synchronous buck charger, 4.2 V, ICC = 135000/RICHG, ESOP-8
+  - pins: 1 D1 → CHG_D1; 2 TEST → CHG_TEST; 3 D2 → CHG_D2; 4 NTC → NTC; 5 BAT → CHG_BAT; 6 ICHG → ICHG; 7 SW → CHG_SW; 8 VIN → VBUS; 9 GND → GND
+- **U2** · XB5352A cell protection · LCSC C154943 · MPN XB5352A · Manufacturer XySemi · `Package_TO_SOT_SMD:SOT-23-5`
+  - Single-cell Li-ion protection IC with integrated 45 mohm FETs, 3.2 A overcurrent
+  - pins: 1 VT → not connected; 2 GND → BAT_N; 3 VDD → DW_VCC; 4 VM → GND; 5 VM → GND
+- **U3** · TPS61165 LED driver · LCSC C58756 · MPN TPS61165DBVR · Manufacturer Texas Instruments · `Package_TO_SOT_SMD:SOT-23-6`
+  - High-Brightness, White LED Driver, 3V to 18V input voltage range, internal switch, constant current, up to 38V/1.2A output, SOT-23-6
+  - pins: 1 VIN → VLED; 2 CTRL → RED_CTRL; 3 SW → SW_RED; 4 GND → GND; 5 COMP → COMP_RED; 6 FB → FB_RED
+- **U4** · TPS61165 LED driver · LCSC C58756 · MPN TPS61165DBVR · Manufacturer Texas Instruments · `Package_TO_SOT_SMD:SOT-23-6`
+  - High-Brightness, White LED Driver, 3V to 18V input voltage range, internal switch, constant current, up to 38V/1.2A output, SOT-23-6
+  - pins: 1 VIN → VLED; 2 CTRL → VLED; 3 SW → SW_GW; 4 GND → GND; 5 COMP → COMP_GW; 6 FB → FB_GW
+- **U5** · 74HC14 · LCSC C5605 · MPN 74HC14D,653 · Manufacturer Nexperia · `Package_SO:SOIC-14_3.9x8.7mm_P1.27mm`
+  - Hex inverter schmitt trigger
+  - pins: 1 → PWR_BTN; 2 → PWR_CLK; 3 → MODE_BTN; 4 → MODE_CLK; 5 → GND; 6 → not connected; 7 GND → GND; 8 → not connected; 9 → GND; 10 → not connected; 11 → GND; 12 → not connected; 13 → GND; 14 VCC → VBAT
+- **U6** · 74LVC1G74 flip-flop · LCSC C7425509 · MPN AiP74LVC1G74YA8.TR · Manufacturer Wuxi I-core Elec · `Package_SO:VSSOP-8_2.3x2mm_P0.5mm`
+  - Single D Flip-Flop, Low-Voltage CMOS
+  - pins: 1 C → PWR_CLK; 2 D → PWR_N; 3 ~{Q} → PWR_N; 4 GND → GND; 5 Q → not connected; 6 ~{CLR} → PWR_CLR; 7 ~{PRE} → VBAT; 8 VCC → VBAT
+- **U8** · 74LVC1G74 flip-flop · LCSC C7425509 · MPN AiP74LVC1G74YA8.TR · Manufacturer Wuxi I-core Elec · `Package_SO:VSSOP-8_2.3x2mm_P0.5mm`
+  - Single D Flip-Flop, Low-Voltage CMOS
+  - pins: 1 C → MODE_CLK; 2 D → NAV_EN; 3 ~{Q} → NAV_EN; 4 GND → GND; 5 Q → STERN_EN; 6 ~{CLR} → NCLR; 7 ~{PRE} → VBAT; 8 VCC → VBAT
+- **U9** · SSP61C 3.0V detector · LCSC C277905 · MPN SSP61CN3002MR · Manufacturer Shanghai Siproin Microelectronics · `Package_TO_SOT_SMD:SOT-23`
+  - Voltage detector, 3.0 V +-2%, N-ch open drain, 0.9 uA, SOT-23
+  - pins: 1 ~{VOUT} → PWR_CLR; 2 VSS → GND; 3 VIN → SUPV_VDD
+
+## Nets
+
+- **BAT_N** (4): BT1.2 (-), C3.2, D33.2 (A), U2.2 (GND)
+- **BAT_RAW** (7): BT1.1 (+), Q2.3 (D), Q3.1 (G), R8.1, R11.2, R24.1, R26.2
+- **CHG_BAT** (3): C24.1, R32.2, U1.5 (BAT)
+- **CHG_D1** (2): R6.1, U1.1 (D1)
+- **CHG_D2** (3): Q8.1 (G), R33.1, U1.3 (D2)
+- **CHG_SW** (2): L3.1 (1), U1.7 (SW)
+- **CHG_TEST** (2): R29.1, U1.2 (TEST)
+- **COMP_GW** (2): C9.1, U4.5 (COMP)
+- **COMP_RED** (2): C6.1, U3.5 (COMP)
+- **DW_VCC** (3): C3.1, R8.2, U2.3 (VDD)
+- **FB_GW** (6): Q4.2 (S), Q5.2 (S), R9.1, R16.1, R17.1, U4.6 (FB)
+- **FB_RED** (5): R12.2, R13.2, R14.1, R15.1, U3.6 (FB)
+- **GND** (63): C1.2, C2.2, C4.2, C5.2, C6.2, C7.2, C8.2, C9.2, C10.2, C11.2, C12.2, C13.2, C14.2, C18.2, C19.2, C20.2, C21.2, C22.2, C23.2, C24.2, C25.2, C26.2, D30.2 (A2), D31.1 (K), J1.A12 (GND), J1.B12 (GND), J1.SH (SHIELD), J2.A12 (GND), J2.B12 (GND), J2.SH (SHIELD), Q1.2 (S), Q3.2 (S), Q7.2 (S), Q8.2 (S), R1.2, R2.2, R3.2, R4.2, R5.2, R14.2, R15.2, R16.2, R17.2, R30.2, R31.2, R33.2, SW1.1 (1), SW2.2 (2), TH1.2, TP4.1 (1), U1.9 (GND), U2.4 (VM), U2.5 (VM), U3.4 (GND), U4.4 (GND), U5.5, U5.7 (GND), U5.9, U5.11, U5.13, U6.4 (GND), U8.4 (GND), U9.2 (VSS)
+- **GREEN_K** (2): D3.1 (K), Q4.3 (D)
+- **GRN_FULL_K** (2): D32.1 (K), Q8.3 (D)
+- **ICHG** (3): R5.1, R30.1, U1.6 (ICHG)
+- **J1_CC1** (2): J1.A5 (CC1), R1.1
+- **J1_CC2** (2): J1.B5 (CC2), R2.1
+- **J2_CC1** (2): J2.A5 (CC1), R3.1
+- **J2_CC2** (2): J2.B5 (CC2), R4.1
+- **MODE_BTN** (4): C11.1, R21.2, SW2.1 (1), U5.3
+- **MODE_CLK** (2): U5.4, U8.1 (C)
+- **NAV_EN** (3): Q4.1 (G), U8.2 (D), U8.3 (~{Q})
+- **NCLR** (3): C12.1, R22.2, U8.6 (~{CLR})
+- **NTC** (3): R31.1, TH1.1, U1.4 (NTC)
+- **PWR_BTN** (4): C10.1, R20.2, SW1.2 (2), U5.1
+- **PWR_CLK** (2): U5.2, U6.1 (C)
+- **PWR_CLR** (4): C13.1, R23.2, U6.6 (~{CLR}), U9.1 (~{VOUT})
+- **PWR_N** (3): R25.1, U6.2 (D), U6.3 (~{Q})
+- **Q2_GATE** (3): Q2.1 (G), Q3.3 (D), R10.2
+- **Q6_GATE** (3): C15.2, Q6.1 (G), R25.2
+- **RED1_K** (2): D9.1 (K), R12.1
+- **RED2_K** (2): D17.1 (K), R13.1
+- **RED_CTRL** (3): Q7.3 (D), R27.2, U3.2 (CTRL)
+- **STERN_EN** (4): Q1.1 (G), Q5.1 (G), Q7.1 (G), U8.5 (Q)
+- **SUPV_VDD** (3): C14.1, R24.2, U9.3 (VIN)
+- **SW_GW** (4): D35.2 (A), L2.2 (2), R35.1, U4.3 (SW)
+- **SW_RED** (4): D34.2 (A), L1.2 (2), R34.1, U3.3 (SW)
+- **VBAT** (23): C2.1, C15.1, C18.1, C19.1, C20.1, C22.1, L3.2 (2), Q2.2 (S), Q6.2 (S), R10.1, R20.1, R21.1, R22.1, R23.1, R26.1, R29.2, R32.1, TP1.1 (1), U5.14 (VCC), U6.7 (~{PRE}), U6.8 (VCC), U8.7 (~{PRE}), U8.8 (VCC)
+- **VBUS** (12): C1.1, C21.1, D28.1 (K), D29.1 (K), D30.1 (A1), R7.1, R28.1, R36.1, R37.1, R38.1, TP3.1 (1), U1.8 (VIN)
+- **VBUS_J1** (3): D28.2 (A), J1.A9 (VBUS), J1.B9 (VBUS)
+- **VBUS_J2** (3): D29.2 (A), J2.A9 (VBUS), J2.B9 (VBUS)
+- **VLED** (10): C4.1, C7.1, L1.1 (1), L2.1 (1), Q6.3 (D), R27.1, TP2.1 (1), U3.1 (VIN), U4.1 (VIN), U4.2 (CTRL)
+- **VOUT_GW** (5): C8.1, D1.2 (A), D35.1 (K), R18.1, R19.1
+- **VOUT_RED** (4): C5.1, D4.2 (A), D12.2 (A), D34.1 (K)
+- **WH1_A** (2): D20.2 (A), R18.2
+- **WH2_A** (2): D21.2 (A), R19.2
+- **WHITE_K** (3): D26.1 (K), D27.1 (K), Q5.3 (D)
+- **WRONG_POL_K** (2): D33.1 (K), R11.1
+- **Net-(C23-Pad1)** (2): C23.1, R28.2
+- **Net-(C25-Pad1)** (2): C25.1, R34.2
+- **Net-(C26-Pad1)** (2): C26.1, R35.2
+- **Net-(D1-K)** (2): D1.1 (K), D2.2 (A)
+- **Net-(D2-K)** (2): D2.1 (K), D3.2 (A)
+- **Net-(D4-K)** (2): D4.1 (K), D5.2 (A)
+- **Net-(D5-K)** (2): D5.1 (K), D6.2 (A)
+- **Net-(D6-K)** (2): D6.1 (K), D7.2 (A)
+- **Net-(D7-K)** (2): D7.1 (K), D8.2 (A)
+- **Net-(D8-K)** (2): D8.1 (K), D9.2 (A)
+- **Net-(D12-K)** (2): D12.1 (K), D13.2 (A)
+- **Net-(D13-K)** (2): D13.1 (K), D14.2 (A)
+- **Net-(D14-K)** (2): D14.1 (K), D15.2 (A)
+- **Net-(D15-K)** (2): D15.1 (K), D16.2 (A)
+- **Net-(D16-K)** (2): D16.1 (K), D17.2 (A)
+- **Net-(D20-K)** (2): D20.1 (K), D22.2 (A)
+- **Net-(D21-K)** (2): D21.1 (K), D23.2 (A)
+- **Net-(D22-K)** (2): D22.1 (K), D24.2 (A)
+- **Net-(D23-K)** (2): D23.1 (K), D25.2 (A)
+- **Net-(D24-K)** (2): D24.1 (K), D26.2 (A)
+- **Net-(D25-K)** (2): D25.1 (K), D27.2 (A)
+- **Net-(D31-A)** (2): D31.2 (A), R6.2
+- **Net-(D32-A)** (5): D32.2 (A), R7.2, R36.2, R37.2, R38.2
+- **Net-(Q1-D)** (2): Q1.3 (D), R9.2
