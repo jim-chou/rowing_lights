@@ -29376,6 +29376,28 @@
 		(layer "Edge.Cuts")
 		(uuid "15555e44-5126-48d3-b4f8-a3bb2077fddb")
 	)
+	(gr_text "On/Off"
+		(at 18.2 4 0)
+		(layer "F.SilkS")
+		(uuid "c29ffecb-7851-49be-bffb-02fe3c2b1809")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.18)
+			)
+		)
+	)
+	(gr_text "Nav/Stern Mode"
+		(at 28.3 16.3 0)
+		(layer "F.SilkS")
+		(uuid "bb17820f-737b-4cd3-aedd-1851c16927d7")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.18)
+			)
+		)
+	)
 	(gr_text "Wrong polarity!"
 		(at 28.7 34.078 90)
 		(layer "F.SilkS")
