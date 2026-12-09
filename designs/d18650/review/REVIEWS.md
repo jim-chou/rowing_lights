@@ -64,7 +64,7 @@ Reviews: `designs/d18650/review/routing_2026-12-09.md`, `designs/d18650/review/p
 | --- | --- | --- | --- | --- | --- |
 | DF-1 | Fixed | 2026-12-09 | BT1 rotation in JLCPCB's CPL | JLCPCB's holder model is 90° off KiCad's footprint; BT1 set to 0° | commit 37d784a |
 | DF-2 | Fixed | 2026-12-09 | 17 more parts wrong in JLCPCB's placement preview | Turned 180°: D20–D23, U2 (top); Q1–Q4, Q6, U9, U6, D28, D31, D32, D35 (bottom). U1 and U5 set to 0°. White-LED polarity confirmed from the OSRAM datasheet (large pad = cathode). A re-upload showed every pin-1 or "+" mark on the right pad | `designs/d18650/combined/fab/jlcpcb/quote.md`, commit 01f7778 |
-| DF-3 | Done | 2026-12-09 | JLCPCB quote | 10 combined boards, white mask, black silk, lead-free HASL, assembly on both sides: $278.52 before shipping | `designs/d18650/combined/fab/jlcpcb/quote.md` |
+| DF-3 | Done | 2026-12-09 | JLCPCB quote | 10 combined boards, white mask, black silk, lead-free HASL, assembly on both sides: $278.52 before shipping; re-quoted after the DL-9/DF-4/DO-4 changes at $278.79 ($27.88 a board, +$0.27 for the 3000 K LEDs) | `designs/d18650/combined/fab/jlcpcb/quote.md` |
 | DF-4 | Fixed | 2026-12-09 | Fine-pitch mask bridges with white mask | U6/U8 (VSSOP-8) solder-mask expansion set to 0 on the footprints, giving 0.15 mm dams (JLCPCB white-mask minimum 0.13 mm). The committed gerbers already plotted these openings at pad size, so the mask layer is unchanged; the setting makes it explicit. J1/J2 dams are 0.20 mm. PCBWay still asked for a gang opening on the preliminary board (PX-13), so expect the question there | `designs/preliminary/review/pcbway_mask_bridge_2026-12-09.md` |
 | DF-5 | Decided | 2026-12-08 | BOM source | BOM built from the schematic; footprint fields synced once with KiCad's Update PCB from Schematic (fields only) | `design.json` `manufacturing.bom_source` |
 
@@ -118,7 +118,7 @@ Most of these are notes in `designs/d18650/design.json` (key in brackets).
 | Single-chip cell protector | `protection_single_chip` | XB5352A replaces DW01A + S8205A (DA-3) |
 | Cost review of the schematic | `cost_review` | Basic-part swaps and removals done; three cuts rejected (DA-9, DA-10) |
 | Early 18650 options with resistor drive | `studies.resistor_drive_runtime_h`, `studies.cost_vs_preliminary` | Superseded by the TPS61165 design |
-| Production cost from the JLCPCB quote of 2026-12-09; cell price from two retailers | `combined/fab/jlcpcb/quote.md`, `report/cost_model.py` | At 10 boats A $79.96, B $87.41 per boat delivered (CM-3, CM-4) |
+| Production cost from the JLCPCB quote of 2026-12-09; cell price from two retailers | `combined/fab/jlcpcb/quote.md`, `report/cost_model.py` | At 10 boats A $80.04, B $87.44 per boat delivered (CM-3, CM-4) |
 | JLCPCB placement-preview check of every polarised part | `combined/fab/jlcpcb/quote.md` | 18 rotations corrected in `cpl.csv` (DF-1, DF-2) |
 | Renders: light in its tube, on a racing eight | `report/section.md` Appendices A, B, `common/render/` | Built from the routed board |
 

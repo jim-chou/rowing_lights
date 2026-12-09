@@ -267,8 +267,8 @@
      "L_series_nH": 5.6
     }
    ],
-   "copper_drop_mV": 53.0,
-   "gnd_return_mV": 2.0,
+   "copper_drop_mV": 53.1,
+   "gnd_return_mV": 2.1,
    "parts_drop_mV": 147.9,
    "driver_vin_at_cell_3V0": 2.799,
    "copper_loss_mW": 32.0
@@ -277,37 +277,37 @@
  "gnd": {
   "nav": {
    "grid": {
-    "cells": 196667,
-    "iterations": 7189,
+    "cells": 196591,
+    "iterations": 7226,
     "pitch_mm": 0.2
    },
    "pad_mV": {
-    "U3.4": 3.15,
-    "R14.2": 2.74,
-    "R15.2": 2.82,
-    "U4.4": 1.37,
-    "R16.2": 2.34,
-    "R17.2": 2.32,
+    "U3.4": 3.16,
+    "R14.2": 2.75,
+    "R15.2": 2.83,
+    "U4.4": 1.4,
+    "R16.2": 2.35,
+    "R17.2": 2.33,
     "U2.4": 0.0,
     "U2.5": 0.0
    },
    "sense_gnd_offset_mV": {
-    "red": -0.411,
-    "gw": 0.969
+    "red": -0.41,
+    "gw": 0.948
    },
    "sense_error_pct": {
     "red": -0.21,
-    "gw": 0.48
+    "gw": 0.47
    }
   },
   "stern": {
    "grid": {
-    "cells": 196667,
-    "iterations": 7215,
+    "cells": 196591,
+    "iterations": 7247,
     "pitch_mm": 0.2
    },
    "pad_mV": {
-    "U4.4": 2.04,
+    "U4.4": 2.12,
     "R16.2": 1.07,
     "R17.2": 1.05,
     "Q1.2": 0.59,
@@ -315,10 +315,10 @@
     "U2.5": 0.0
    },
    "sense_gnd_offset_mV": {
-    "gw": -0.974
+    "gw": -1.052
    },
    "sense_error_pct": {
-    "gw": -0.49
+    "gw": -0.53
    }
   }
  },
@@ -1152,7 +1152,7 @@
     "I_A": 1.5,
     "J_A_per_mm2": 53.6,
     "dT_C": 5.0,
-    "layer": "F.Cu"
+    "layer": "B.Cu"
    },
    "L_series_nH": 13.3
   },

@@ -108,20 +108,20 @@ Option A is two combined boards per boat; Option B is one nav and one stern boar
 
 Each split board still has 40 of the combined board's 43 part numbers, so each pays almost the full feeder-loading and setup fees. That is why Option B costs more than Option A below about 17 boats.
 
-At 10 boats Option A costs $79.96 per boat delivered, $7.20 less than the preliminary design's Option A ($87.16), and Option B $87.41 ($91.37 for the preliminary design). The cell is the difference: $3.94 from a US retailer with no tariff, against $5.50 plus a 35% tariff for the preliminary design's LiPo pouch from China; the parts cost about $0.83 more and this quote has no fixture charge.
+At 10 boats Option A costs $80.04 per boat delivered, $7.12 less than the preliminary design's Option A ($87.16), and Option B $87.44 ($91.37 for the preliminary design). The cell is the difference: $3.94 from a US retailer with no tariff, against $5.50 plus a 35% tariff for the preliminary design's LiPo pouch from China; the parts cost about $0.86 more and this quote has no fixture charge.
 
-Option A beats RowKraft from about 12 boats ($75.07 against $76.68 per boat) and Option B from about 13 ($76.36 against $76.61). Option B overtakes Option A at about 17 boats ($67.53 against $67.77) and pulls ahead from there: $47.95 per boat at 50 boats and $42.87 at 100, against $56.11 and $52.95 for Option A. Delivered, a stern board gets under $35 from 13 boats and a nav board from 22; a combined board from about 32 boards (16 boats).
+Option A beats RowKraft from about 12 boats ($75.15 against $76.68 per boat) and Option B from about 13 ($76.39 against $76.61). Option B overtakes Option A at about 17 boats ($67.56 against $67.85) and pulls ahead from there: $47.98 per boat at 50 boats and $42.90 at 100, against $56.19 and $53.02 for Option A. Delivered, a stern board gets under $35 from 13 boats and a nav board from 22; a combined board from about 32 boards (16 boats).
 
 ### Cost per board without setup fees
 
 <!-- model: per_board -->
 | Boards per order | A: Combined board | B: Nav board | B: Stern board |
 | --- | --- | --- | --- |
-| 5 | $14.68 | $13.14 | $7.80 |
-| 10 | $14.08 | $12.54 | $7.20 |
-| 20 | $13.88 | $12.34 | $7.00 |
-| 50 | $13.68 | $12.14 | $6.80 |
-| 100 | $13.58 | $12.04 | $6.70 |
+| 5 | $14.71 | $13.12 | $7.85 |
+| 10 | $14.11 | $12.52 | $7.25 |
+| 20 | $13.91 | $12.32 | $7.05 |
+| 50 | $13.71 | $12.12 | $6.85 |
+| 100 | $13.61 | $12.02 | $6.75 |
 <!-- end model -->
 
 ### Landed cost per order
@@ -131,40 +131,40 @@ Option A beats RowKraft from about 12 boats ($75.07 against $76.68 per boat) and
 
 | Boats | Boards | Factory price | Shipping | Brokerage | Tariffs | Sales tax | **Total** |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 5 | 10 | $315 | $49 | $40 | $112 | $30 | **$546** |
-| 10 | 20 | $491 | $60 | $40 | $163 | $45 | **$800** |
-| 15 | 30 | $666 | $70 | $40 | $214 | $61 | **$1,051** |
-| 20 | 40 | $841 | $80 | $40 | $265 | $76 | **$1,302** |
-| 25 | 50 | $1,016 | $91 | $40 | $316 | $91 | **$1,554** |
-| 30 | 60 | $1,190 | $101 | $40 | $366 | $107 | **$1,804** |
-| 50 | 100 | $1,887 | $142 | $40 | $569 | $167 | **$2,805** |
-| 100 | 200 | $3,619 | $246 | $40 | $1,070 | $319 | **$5,295** |
+| 5 | 10 | $315 | $49 | $40 | $112 | $30 | **$547** |
+| 10 | 20 | $492 | $60 | $40 | $164 | $45 | **$800** |
+| 15 | 30 | $667 | $70 | $40 | $214 | $61 | **$1,052** |
+| 20 | 40 | $842 | $80 | $40 | $265 | $76 | **$1,304** |
+| 25 | 50 | $1,017 | $91 | $40 | $316 | $91 | **$1,556** |
+| 30 | 60 | $1,192 | $101 | $40 | $367 | $107 | **$1,806** |
+| 50 | 100 | $1,890 | $142 | $40 | $570 | $168 | **$2,809** |
+| 100 | 200 | $3,625 | $246 | $40 | $1,072 | $319 | **$5,302** |
 
 **Option B (split boards): cost breakdown per order**
 
 | Boats | Boards | Factory price | Shipping | Brokerage | Tariffs | Sales tax | **Total** |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 5 | 10 | $404 | $49 | $40 | $154 | $37 | **$685** |
-| 10 | 20 | $536 | $60 | $40 | $189 | $49 | **$874** |
-| 15 | 30 | $670 | $70 | $40 | $224 | $61 | **$1,066** |
+| 10 | 20 | $537 | $60 | $40 | $189 | $49 | **$874** |
+| 15 | 30 | $671 | $70 | $40 | $225 | $61 | **$1,066** |
 | 20 | 40 | $805 | $80 | $40 | $260 | $73 | **$1,258** |
-| 25 | 50 | $937 | $91 | $40 | $295 | $85 | **$1,448** |
-| 30 | 60 | $1,070 | $101 | $40 | $330 | $97 | **$1,638** |
-| 50 | 100 | $1,601 | $142 | $40 | $470 | $144 | **$2,398** |
-| 100 | 200 | $2,922 | $246 | $40 | $818 | $261 | **$4,287** |
+| 25 | 50 | $938 | $91 | $40 | $295 | $85 | **$1,449** |
+| 30 | 60 | $1,071 | $101 | $40 | $330 | $97 | **$1,639** |
+| 50 | 100 | $1,602 | $142 | $40 | $470 | $144 | **$2,399** |
+| 100 | 200 | $2,924 | $246 | $40 | $819 | $262 | **$4,290** |
 
 **Both options, delivered**
 
 | Boats | A: per board | A: order total | B: nav board | B: stern board | B: order total | Lower-cost option |
 | --- | --- | --- | --- | --- | --- | --- |
-| 5 | $54.63 | $546 | $73.03 | $64.00 | $685 | A, by $139 |
-| 10 | $39.98 | $800 | $48.12 | $39.29 | $874 | A, by $74 |
-| 15 | $35.03 | $1,051 | $39.89 | $31.18 | $1,066 | A, by $15 |
-| 20 | $32.56 | $1,302 | $35.76 | $27.13 | $1,258 | B, by $44 |
-| 25 | $31.07 | $1,554 | $33.25 | $24.67 | $1,448 | B, by $106 |
-| 30 | $30.07 | $1,804 | $31.57 | $23.03 | $1,638 | B, by $166 |
-| 50 | $28.05 | $2,805 | $28.20 | $19.76 | $2,398 | B, by $407 |
-| 100 | $26.47 | $5,295 | $25.61 | $17.26 | $4,287 | B, by $1,008 |
+| 5 | $54.67 | $547 | $72.98 | $64.08 | $685 | A, by $138 |
+| 10 | $40.02 | $800 | $48.08 | $39.36 | $874 | A, by $74 |
+| 15 | $35.07 | $1,052 | $39.84 | $31.25 | $1,066 | A, by $14 |
+| 20 | $32.60 | $1,304 | $35.72 | $27.21 | $1,258 | B, by $46 |
+| 25 | $31.11 | $1,556 | $33.20 | $24.74 | $1,449 | B, by $107 |
+| 30 | $30.11 | $1,806 | $31.52 | $23.10 | $1,639 | B, by $167 |
+| 50 | $28.09 | $2,809 | $28.15 | $19.83 | $2,399 | B, by $410 |
+| 100 | $26.51 | $5,302 | $25.57 | $17.33 | $4,290 | B, by $1,012 |
 <!-- end model -->
 
 ### Landed cost per boat
@@ -174,21 +174,21 @@ Option A beats RowKraft from about 12 boats ($75.07 against $76.68 per boat) and
 <!-- model: per_boat -->
 | Boats | A: Combined | B: Split | RowKraft |
 | --- | --- | --- | --- |
-| 5 | $109.27 | $137.02 | **$77.94** |
-| 10 | $79.96 | $87.41 | **$76.86** |
-| 15 | **$70.06** | $71.07 | $76.50 |
-| 20 | $65.11 | **$62.89** | $76.32 |
-| 25 | $62.15 | **$57.91** | $76.21 |
-| 30 | $60.13 | **$54.59** | $76.14 |
-| 50 | $56.11 | **$47.95** | $75.99 |
-| 100 | $52.95 | **$42.87** | $75.88 |
+| 5 | $109.34 | $137.05 | **$77.94** |
+| 10 | $80.04 | $87.44 | **$76.86** |
+| 15 | **$70.14** | $71.10 | $76.50 |
+| 20 | $65.19 | **$62.92** | $76.32 |
+| 25 | $62.22 | **$57.94** | $76.21 |
+| 30 | $60.21 | **$54.62** | $76.14 |
+| 50 | $56.19 | **$47.98** | $75.99 |
+| 100 | $53.02 | **$42.90** | $75.88 |
 <!-- end model -->
 
 ### Assumptions
 
 | Item | Assumption |
 | --- | --- |
-| Parts | $123.75 for 10 boards in JLCPCB's quote of 2026-12-09, including the spares JLCPCB buys: $12.38 per board. 111 parts on 43 JLCPCB part numbers; the cell holder BT1 is $1.28 of that. Nav and stern boards: each line's cost shared equally among its parts, with lines that lose all their parts dropped; JLCPCB's spares and minimum quantities on the smaller lines are ignored, so the split boards' parts are slightly understated. Line costs not read from the quote page are JLCPCB catalogue prices scaled to the quote's total (quote_lines.json). Volume price breaks would lower larger orders |
+| Parts | $124.02 for 10 boards in JLCPCB's quote of 2026-12-09 (re-quoted after the 3000 K LED change), including the spares JLCPCB buys: $12.40 per board. 111 parts on 43 JLCPCB part numbers; the cell holder BT1 is $1.28 of that. Nav and stern boards: each line's cost shared equally among its parts, with lines that lose all their parts dropped; JLCPCB's spares and minimum quantities on the smaller lines are ignored, so the split boards' parts are slightly understated. Line costs not read from the quote page are JLCPCB catalogue prices scaled to the quote's total (quote_lines.json). Volume price breaks would lower larger orders |
 | Assembly | Per order and board design: $51.50 setup, $16.54 stencils, and a $1.55 feeder-loading fee for each part number (43 on the combined board, $66.65; 40 on each split board, $62.00), which Standard assembly charges on Basic and Extended parts alike. Per board: $0.60 machine placement for the combined board's 305 joints (pro rata for the others), $0.05 packaging and $0.06 for the two USB-C sockets. No fixture, hand-soldering or manual assembly charge |
 | Bare boards, tariffs, JLCPCB shipping, brokerage, sales tax, RowKraft | As for the preliminary design |
 | Battery | Reference cell Panasonic/Sanyo NCR18650GA, unprotected flat top (the cell is not chosen), $3.94 each from Li-ion Wholesale (marked down from $6.99, no quantity breaks, in stock for at least 100 on 2026-12-09). Shipping by UPS Ground to Austin, $9.64 for 20 cells and $12.41 for 100 at checkout, modelled as $9.00 + $0.035 a cell. No tariff: bought in the US. Fallback: 18650 Battery Store at $5.99 each, $5.50 for 12+, $5.00 for 24+, $4.75 for 50+ and $4.50 for 200+, UPS Ground $11.06 for 20 and $12.84 for 100; that adds about $0.56–1.06 a board |

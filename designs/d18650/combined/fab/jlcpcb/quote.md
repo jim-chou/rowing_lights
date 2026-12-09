@@ -1,8 +1,31 @@
 # JLCPCB: d18650 combined board
 
-## Online quote, 2026-12-09 about 11:25 am Austin time
+## Online quote, 2026-12-09 about 1:05 pm Austin time (re-quote)
 
-**Status:** JLCPCB's own quote page, signed in, with the same options as the preliminary board's quote: 10 boards, white mask, black silkscreen, lead-free HASL, Standard PCBA on both sides. Files: `gerbers.zip`, `bom.csv`, `cpl.csv` from this folder (board as committed in 0f58679). Not saved to the cart. Since the quote (2026-12-09): white LEDs changed to 3000 K C5220765 ($0.027 against $0.025, about $0.02 a board more) and in-pad vias moved; `gerbers.zip` and `bom.csv` are regenerated, not re-quoted.
+**Status:** JLCPCB's own quote page, signed in, same options as the first quote below: 10 boards, white mask, black silkscreen, lead-free HASL, 1.6 mm, tented vias, Standard PCBA on both sides. Files: `gerbers.zip`, `bom.csv`, `cpl.csv` from this folder as committed in f4762a0 (in-pad vias moved, U6/U8 mask expansion 0, white LEDs 3000 K C5220765). Not saved to the cart.
+
+JLCPCB matched all 44 BOM lines, including C5220765 for D20-D27. The same three lines came up unticked as before (BT1, D31/D33, J1/J2) and were ticked. The placement preview drew the white LEDs as before.
+
+Since this re-quote: `bom.csv`'s Comment column was rewritten to plain descriptions (for example "Red LED, cell reversed" for D33, was "Red WRONG POL"; resistors as "10 ohm resistor"). Part numbers, quantities and placements are unchanged, so the price is too. `gerbers.zip` was regenerated after the value update re-made the teardrops (copper changed only there; DRC clean).
+
+| Item | Price | Change |
+| --- | --- | --- |
+| **PCB (10 boards)** | **$13.00** | none |
+| **Assembly (10 boards)** | **$265.79** | +$0.27 |
+| Setup fee | $51.50 | |
+| Stencil | $16.54 | |
+| Components (43 items, with JLCPCB's spares) | $124.02 | +$0.27 (3000 K LEDs) |
+| Feeders loading fee ($1.55 × 43) | $66.65 | |
+| SMT assembly | $5.96 | |
+| Packaging | $0.52 | |
+| Special components fee (USB-C sockets) | $0.60 | |
+| **Total before shipping** | **$278.79** ($27.88 per board) | +$0.27 |
+
+Build time PCB 24 hours at no charge (the page offered it free this time), assembly 3-4 days. Weight 1.73 kg. Shipping estimate for the boards alone $25.08 UPS Express Saver (DDP).
+
+## First quote, 2026-12-09 about 11:25 am Austin time
+
+**Status:** JLCPCB's own quote page, signed in, with the same options as the preliminary board's quote: 10 boards, white mask, black silkscreen, lead-free HASL, Standard PCBA on both sides. Files: `gerbers.zip`, `bom.csv`, `cpl.csv` from this folder (board as committed in 0f58679). Not saved to the cart.
 
 BOM and placement come from the schematic and board: 111 parts on 44 BOM lines, 43 JLCPCB part numbers (D31 and D33 share C440441). Fiducials and test pads are left out. 96 parts are on the bottom (B.Cu) and 15 on the top. JLCPCB matched every line. Three lines came up unticked with quantity 0 until ticked: BT1 (holder, flagged "processing of this component is difficult"), D31/D33 and J1/J2. JLCPCB adds 5 mm edge rails on the short sides (71 × 109 mm for assembly).
 

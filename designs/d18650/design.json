@@ -188,9 +188,9 @@
   },
   "quote": {
     "source": "combined/fab/jlcpcb/quote.md",
-    "note": "JLCPCB online quote of 2026-12-09 for 10 combined boards (111 parts on 43 JLCPCB part numbers, 305 joints: 297 SMD pads and the 8 shell pins of J1 and J2, all machine-placed). Standard PCBA charges a feeder-loading fee of $1.55 per part number per order, Basic and Extended alike; it is entered here as extended_fee with extended_part_sides = 43. No fixture, hand-soldering or manual-assembly charges.",
+    "note": "JLCPCB online quote of 2026-12-09 for 10 combined boards (re-quoted 1:05 pm after the 3000 K LED change: parts $124.02, total $278.79) (111 parts on 43 JLCPCB part numbers, 305 joints: 297 SMD pads and the 8 shell pins of J1 and J2, all machine-placed). Standard PCBA charges a feeder-loading fee of $1.55 per part number per order, Basic and Extended alike; it is entered here as extended_fee with extended_part_sides = 43. No fixture, hand-soldering or manual-assembly charges.",
     "boards": 10,
-    "parts": 123.75,
+    "parts": 124.02,
     "smt": 5.96,
     "smt_joints": 305,
     "per_board_fees": {

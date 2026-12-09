@@ -13324,7 +13324,7 @@
 				)
 			)
 		)
-		(property "Value" "S2-2835SRTA-150mA"
+		(property "Value" "Red LED, port"
 			(at 93.345 217.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13447,7 +13447,7 @@
 				)
 			)
 		)
-		(property "Value" "GW JTLPS1.EM"
+		(property "Value" "White LED 3000K, stern"
 			(at 271.145 184.84 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13570,7 +13570,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS61165"
+		(property "Value" "TPS61165 LED driver"
 			(at 330.2 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13885,7 +13885,7 @@
 				)
 			)
 		)
-		(property "Value" "470"
+		(property "Value" "470R"
 			(at 73.66 109.22 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13998,7 +13998,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "SSP61CN3002MR"
+		(property "Value" "SSP61C 3.0V detector"
 			(at 312.42 199.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14114,7 +14114,7 @@
 				)
 			)
 		)
-		(property "Value" "Green FULL"
+		(property "Value" "Green LED, charged"
 			(at 182.245 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14728,7 +14728,7 @@
 				)
 			)
 		)
-		(property "Value" "S2-2835SRTA-150mA"
+		(property "Value" "Red LED, port"
 			(at 42.545 184.84 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14963,7 +14963,7 @@
 				)
 			)
 		)
-		(property "Value" "GW JTLPS1.EM"
+		(property "Value" "White LED 3000K, stern"
 			(at 245.745 184.84 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15198,7 +15198,7 @@
 				)
 			)
 		)
-		(property "Value" "Red CHRG"
+		(property "Value" "Red LED, charging"
 			(at 172.085 57.15 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15321,7 +15321,7 @@
 				)
 			)
 		)
-		(property "Value" "S2-2835SRTA-150mA"
+		(property "Value" "Red LED, port"
 			(at 80.645 184.84 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15444,7 +15444,7 @@
 				)
 			)
 		)
-		(property "Value" "S2-2835SRTA-150mA"
+		(property "Value" "Red LED, port"
 			(at 67.945 184.84 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15684,7 +15684,7 @@
 				)
 			)
 		)
-		(property "Value" "10"
+		(property "Value" "10R"
 			(at 317.5 109.22 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15984,7 +15984,7 @@
 				)
 			)
 		)
-		(property "Value" "0.5"
+		(property "Value" "0R5"
 			(at 139.7 66.04 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16096,7 +16096,7 @@
 				)
 			)
 		)
-		(property "Value" "S2-2835SRTA-150mA"
+		(property "Value" "Red LED, port"
 			(at 42.545 217.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16297,7 +16297,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "KSC641JLFS"
+		(property "Value" "Push button"
 			(at 33.02 100.584 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16510,7 +16510,7 @@
 				)
 			)
 		)
-		(property "Value" "74LVC1G74"
+		(property "Value" "74LVC1G74 flip-flop"
 			(at 376.2 189.23 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16828,7 +16828,7 @@
 				)
 			)
 		)
-		(property "Value" "SS54"
+		(property "Value" "Schottky 40V 5A"
 			(at 81.28 35.56 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16962,7 +16962,7 @@
 				)
 			)
 		)
-		(property "Value" "GW JTLPS1.EM"
+		(property "Value" "White LED 3000K, stern"
 			(at 233.045 217.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17197,7 +17197,7 @@
 				)
 			)
 		)
-		(property "Value" "XB5352A"
+		(property "Value" "XB5352A cell protection"
 			(at 101.6 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17778,7 +17778,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2"
+		(property "Value" "2R2"
 			(at 149.86 33.02 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18004,7 +18004,7 @@
 				)
 			)
 		)
-		(property "Value" "S2-2835SRTA-150mA"
+		(property "Value" "Red LED, port"
 			(at 55.245 217.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18500,7 +18500,7 @@
 				)
 			)
 		)
-		(property "Value" "GW JTLPS1.EM"
+		(property "Value" "White LED 3000K, stern"
 			(at 258.445 217.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18740,7 +18740,7 @@
 				)
 			)
 		)
-		(property "Value" "SS54"
+		(property "Value" "Schottky 40V 5A"
 			(at 81.28 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18874,7 +18874,7 @@
 				)
 			)
 		)
-		(property "Value" "LV CRBP.01"
+		(property "Value" "Green LED, starboard"
 			(at 263.525 45.14 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19529,7 +19529,7 @@
 				)
 			)
 		)
-		(property "Value" "S2-2835SRTA-150mA"
+		(property "Value" "Red LED, port"
 			(at 55.245 184.84 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19652,7 +19652,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS61165"
+		(property "Value" "TPS61165 LED driver"
 			(at 162.56 181.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19776,7 +19776,7 @@
 				)
 			)
 		)
-		(property "Value" "GW JTLPS1.EM"
+		(property "Value" "White LED 3000K, stern"
 			(at 271.145 217.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20351,7 +20351,7 @@
 				)
 			)
 		)
-		(property "Value" "SMF5.0A"
+		(property "Value" "TVS 5V"
 			(at 93.98 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20539,7 +20539,7 @@
 				)
 			)
 		)
-		(property "Value" "GW JTLPS1.EM"
+		(property "Value" "White LED 3000K, stern"
 			(at 233.045 184.84 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21712,7 +21712,7 @@
 				)
 			)
 		)
-		(property "Value" "LV CRBP.01"
+		(property "Value" "Green LED, starboard"
 			(at 238.125 45.14 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21835,7 +21835,7 @@
 				)
 			)
 		)
-		(property "Value" "10"
+		(property "Value" "10R"
 			(at 182.88 215.9 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22474,7 +22474,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "18650"
+		(property "Value" "18650 holder"
 			(at 35.56 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22620,7 +22620,7 @@
 				)
 			)
 		)
-		(property "Value" "S2-2835SRTA-150mA"
+		(property "Value" "Red LED, port"
 			(at 80.645 217.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22743,7 +22743,7 @@
 				)
 			)
 		)
-		(property "Value" "S2-2835SRTA-150mA"
+		(property "Value" "Red LED, port"
 			(at 93.345 184.84 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22866,7 +22866,7 @@
 				)
 			)
 		)
-		(property "Value" "3.9"
+		(property "Value" "3R9"
 			(at 383.54 119.38 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23092,7 +23092,7 @@
 				)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "100R"
 			(at 167.64 43.18 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23352,7 +23352,7 @@
 				)
 			)
 		)
-		(property "Value" "S2-2835SRTA-150mA"
+		(property "Value" "Red LED, port"
 			(at 29.845 217.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23475,7 +23475,7 @@
 				)
 			)
 		)
-		(property "Value" "GW JTLPS1.EM"
+		(property "Value" "White LED 3000K, stern"
 			(at 245.745 217.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23824,7 +23824,7 @@
 				)
 			)
 		)
-		(property "Value" "S2-2835SRTA-150mA"
+		(property "Value" "Red LED, port"
 			(at 29.845 184.84 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23947,7 +23947,7 @@
 				)
 			)
 		)
-		(property "Value" "Red WRONG POL"
+		(property "Value" "Red LED, reversed"
 			(at 201.93 58.42 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24070,7 +24070,7 @@
 				)
 			)
 		)
-		(property "Value" "DSK16"
+		(property "Value" "Schottky 60V 1A"
 			(at 182.88 170.18 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24204,7 +24204,7 @@
 				)
 			)
 		)
-		(property "Value" "10"
+		(property "Value" "10R"
 			(at 203.2 215.9 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24428,7 +24428,7 @@
 				)
 			)
 		)
-		(property "Value" "100k B3950"
+		(property "Value" "NTC 100k B3950"
 			(at 116.205 65.04 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24652,7 +24652,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2"
+		(property "Value" "2R2"
 			(at 193.04 215.9 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24764,7 +24764,7 @@
 				)
 			)
 		)
-		(property "Value" "S2-2835SRTA-150mA"
+		(property "Value" "Red LED, port"
 			(at 67.945 217.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25076,7 +25076,7 @@
 				)
 			)
 		)
-		(property "Value" "USB-C_6P_IPX8"
+		(property "Value" "USB-C receptacle"
 			(at 33.02 83.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25886,7 +25886,7 @@
 				)
 			)
 		)
-		(property "Value" "10"
+		(property "Value" "10R"
 			(at 304.8 109.22 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25998,7 +25998,7 @@
 				)
 			)
 		)
-		(property "Value" "GW JTLPS1.EM"
+		(property "Value" "White LED 3000K, stern"
 			(at 258.445 184.84 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26352,7 +26352,7 @@
 				)
 			)
 		)
-		(property "Value" "LV CRBP.01"
+		(property "Value" "Green LED, starboard"
 			(at 288.925 45.14 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26777,7 +26777,7 @@
 				)
 			)
 		)
-		(property "Value" "74LVC1G74"
+		(property "Value" "74LVC1G74 flip-flop"
 			(at 376.2 237.49 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27133,7 +27133,7 @@
 				)
 			)
 		)
-		(property "Value" "IP2312U_VSET"
+		(property "Value" "IP2312U charger"
 			(at 127 41.91 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27457,7 +27457,7 @@
 				)
 			)
 		)
-		(property "Value" "DSK16"
+		(property "Value" "Schottky 60V 1A"
 			(at 350.52 38.1 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27591,7 +27591,7 @@
 				)
 			)
 		)
-		(property "Value" "10"
+		(property "Value" "10R"
 			(at 172.72 215.9 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27851,7 +27851,7 @@
 				)
 			)
 		)
-		(property "Value" "5.1"
+		(property "Value" "5R1"
 			(at 370.84 119.38 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27963,7 +27963,7 @@
 				)
 			)
 		)
-		(property "Value" "USB-C_6P_IPX8"
+		(property "Value" "USB-C receptacle"
 			(at 33.02 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28317,7 +28317,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "KSC641JLFS"
+		(property "Value" "Push button"
 			(at 33.02 113.284 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28418,7 +28418,7 @@
 				)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "100R"
 			(at 177.8 43.18 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28530,7 +28530,7 @@
 				)
 			)
 		)
-		(property "Value" "5.1"
+		(property "Value" "5R1"
 			(at 360.68 119.38 90)
 			(show_name no)
 			(do_not_autoplace no)
