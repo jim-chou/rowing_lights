@@ -29,5 +29,6 @@ JLCPCB's note on the feeder fee: for Standard PCBA, every component, Basic or Ex
 ## Before ordering
 
 - **BT1 rotation (fixed 2026-12-09):** at the board's 90° JLCPCB's model lay across the outline. `cpl.csv` now gives BT1 0°, and a second upload showed it along the outline with its + end, tab and pin-1 mark at the top, at the board's + silkscreen. JLCPCB's model for C2988620 is 90° off KiCad's footprint, so re-exporting the CPL from KiCad brings back 90°: set BT1 to 0° again. Check the other parts' rotations and polarity in the preview.
+- **Other rotations (fixed 2026-12-09):** every polarized part was then checked in the preview against the board's pads and pin-1 marks (and, for the white LEDs, the OSRAM datasheet: large pad = cathode). 17 more differ from KiCad, so `cpl.csv` adds to the board's rotation: 180° for D20-D23 and U2 (top), and Q1, Q2, Q3, Q4, Q6, U9, U6, D28, D31, D32 and D35 (bottom); 270° for U1 and U5 (bottom, giving 0°). A third upload (white mask) showed every one with its pin-1 or + mark on the right pad. The rest already matched: BT1 (at 0°), D1-D17, D24-D27, D29, D30, D33, D34, Q5, Q7, Q8, U3, U4, U8, J1, J2. Re-exporting the CPL from KiCad undoes all of these.
 - Add an assembly note on diode and LED polarity, as for the preliminary board.
 - Customs description: JLCPCB asks for one before the cart.
