@@ -29,11 +29,11 @@
      "sinks": {
       "Q2.3": {
        "I_A": 0.8038823529411765,
-       "drop_mV": 10.24
+       "drop_mV": 10.18
       }
      },
-     "loss_mW": 8.23,
-     "main_path_mm": 19.9,
+     "loss_mW": 8.18,
+     "main_path_mm": 19.8,
      "main_widths_mm": [
       0.8
      ],
@@ -48,7 +48,7 @@
       "dT_C": 1.21,
       "layer": "B.Cu"
      },
-     "L_series_nH": 11.0
+     "L_series_nH": 10.9
     },
     {
      "path": "Q2 -> Q6 (VBAT)",
@@ -85,15 +85,15 @@
      "sinks": {
       "L1.1": {
        "I_A": 0.5571764705882353,
-       "drop_mV": 23.08
+       "drop_mV": 23.0
       },
       "L2.1": {
        "I_A": 0.2447058823529412,
-       "drop_mV": 29.91
+       "drop_mV": 29.84
       }
      },
-     "loss_mW": 20.17,
-     "main_path_mm": 37.8,
+     "loss_mW": 20.12,
+     "main_path_mm": 37.7,
      "main_widths_mm": [
       0.6,
       0.8
@@ -107,9 +107,9 @@
       "I_A": 0.802,
       "J_A_per_mm2": 38.2,
       "dT_C": 1.94,
-      "layer": "B.Cu"
+      "layer": "F.Cu"
      },
-     "L_series_nH": 22.0
+     "L_series_nH": 21.9
     },
     {
      "path": "U2 -> cell - (BAT_N)",
@@ -142,11 +142,11 @@
      "L_series_nH": 5.6
     }
    ],
-   "copper_drop_mV": 52.8,
+   "copper_drop_mV": 52.7,
    "gnd_return_mV": 3.2,
    "parts_drop_mV": 188.9,
    "driver_vin_at_cell_3V0": 2.758,
-   "copper_loss_mW": 36.1
+   "copper_loss_mW": 36.0
   },
   "stern": {
    "total_A": 0.629,
@@ -158,11 +158,11 @@
      "sinks": {
       "Q2.3": {
        "I_A": 0.6292941176470589,
-       "drop_mV": 8.01
+       "drop_mV": 7.97
       }
      },
-     "loss_mW": 5.04,
-     "main_path_mm": 19.9,
+     "loss_mW": 5.01,
+     "main_path_mm": 19.8,
      "main_widths_mm": [
       0.8
      ],
@@ -177,7 +177,7 @@
       "dT_C": 0.69,
       "layer": "B.Cu"
      },
-     "L_series_nH": 11.0
+     "L_series_nH": 10.9
     },
     {
      "path": "Q2 -> Q6 (VBAT)",
@@ -214,11 +214,11 @@
      "sinks": {
       "L2.1": {
        "I_A": 0.6272941176470589,
-       "drop_mV": 35.57
+       "drop_mV": 35.52
       }
      },
-     "loss_mW": 22.31,
-     "main_path_mm": 83.3,
+     "loss_mW": 22.28,
+     "main_path_mm": 83.1,
      "main_widths_mm": [
       0.6,
       0.8
@@ -232,9 +232,9 @@
       "I_A": 0.627,
       "J_A_per_mm2": 29.9,
       "dT_C": 1.11,
-      "layer": "B.Cu"
+      "layer": "F.Cu"
      },
-     "L_series_nH": 47.1
+     "L_series_nH": 47.0
     },
     {
      "path": "U2 -> cell - (BAT_N)",
@@ -267,7 +267,7 @@
      "L_series_nH": 5.6
     }
    ],
-   "copper_drop_mV": 53.1,
+   "copper_drop_mV": 53.0,
    "gnd_return_mV": 2.0,
    "parts_drop_mV": 147.9,
    "driver_vin_at_cell_3V0": 2.799,
@@ -277,8 +277,8 @@
  "gnd": {
   "nav": {
    "grid": {
-    "cells": 196973,
-    "iterations": 7196,
+    "cells": 196667,
+    "iterations": 7189,
     "pitch_mm": 0.2
    },
    "pad_mV": {
@@ -292,7 +292,7 @@
     "U2.5": 0.0
    },
    "sense_gnd_offset_mV": {
-    "red": -0.412,
+    "red": -0.411,
     "gw": 0.969
    },
    "sense_error_pct": {
@@ -302,8 +302,8 @@
   },
   "stern": {
    "grid": {
-    "cells": 196973,
-    "iterations": 7226,
+    "cells": 196667,
+    "iterations": 7215,
     "pitch_mm": 0.2
    },
    "pad_mV": {
@@ -330,15 +330,15 @@
    "sinks": {
     "D4.2": {
      "I_A": 0.0555,
-     "drop_mV": 6.51
+     "drop_mV": 6.49
     },
     "D12.2": {
      "I_A": 0.0555,
-     "drop_mV": 5.25
+     "drop_mV": 5.23
     }
    },
    "loss_mW": 0.65,
-   "main_path_mm": 80.3,
+   "main_path_mm": 78.5,
    "main_widths_mm": [
     0.6
    ],
@@ -353,7 +353,7 @@
     "dT_C": 0.02,
     "layer": "B.Cu"
    },
-   "L_series_nH": 54.1
+   "L_series_nH": 53.0
   },
   "Net-(D4-K) (red string 1)": {
    "path": "Net-(D4-K) (red string 1)",
@@ -502,11 +502,11 @@
    "sinks": {
     "R12.1": {
      "I_A": 0.0555,
-     "drop_mV": 2.52
+     "drop_mV": 2.5
     }
    },
    "loss_mW": 0.14,
-   "main_path_mm": 43.3,
+   "main_path_mm": 43.0,
    "main_widths_mm": [
     0.3,
     0.6
@@ -522,7 +522,7 @@
     "dT_C": 0.01,
     "layer": "F.Cu"
    },
-   "L_series_nH": 32.2
+   "L_series_nH": 32.0
   },
   "Net-(D12-K) (red string 2)": {
    "path": "Net-(D12-K) (red string 2)",
@@ -671,11 +671,11 @@
    "sinks": {
     "R13.1": {
      "I_A": 0.0555,
-     "drop_mV": 2.13
+     "drop_mV": 2.12
     }
    },
    "loss_mW": 0.12,
-   "main_path_mm": 39.3,
+   "main_path_mm": 39.1,
    "main_widths_mm": [
     0.6
    ],
@@ -690,7 +690,7 @@
     "dT_C": 0.0,
     "layer": "B.Cu"
    },
-   "L_series_nH": 29.1
+   "L_series_nH": 29.0
   },
   "FB_RED: R12/R13 -> R14/R15 (nav)": {
    "path": "FB_RED: R12/R13 -> R14/R15 (nav)",
@@ -731,11 +731,11 @@
    "sinks": {
     "D1.2": {
      "I_A": 0.078,
-     "drop_mV": 5.48
+     "drop_mV": 5.46
     }
    },
    "loss_mW": 0.43,
-   "main_path_mm": 80.0,
+   "main_path_mm": 79.7,
    "main_widths_mm": [
     0.6
    ],
@@ -750,7 +750,7 @@
     "dT_C": 0.01,
     "layer": "B.Cu"
    },
-   "L_series_nH": 52.6
+   "L_series_nH": 52.4
   },
   "VOUT_GW: D35 -> R18/R19 white (stern)": {
    "path": "VOUT_GW: D35 -> R18/R19 white (stern)",
@@ -767,7 +767,7 @@
     }
    },
    "loss_mW": 0.16,
-   "main_path_mm": 15.5,
+   "main_path_mm": 10.7,
    "main_widths_mm": [
     0.6
    ],
@@ -782,7 +782,7 @@
     "dT_C": 0.03,
     "layer": "B.Cu"
    },
-   "L_series_nH": 9.4
+   "L_series_nH": 6.5
   },
   "Net-(D1-K) (green)": {
    "path": "Net-(D1-K) (green)",
@@ -791,11 +791,11 @@
    "sinks": {
     "D2.2": {
      "I_A": 0.078,
-     "drop_mV": 1.35
+     "drop_mV": 1.33
     }
    },
-   "loss_mW": 0.11,
-   "main_path_mm": 21.1,
+   "loss_mW": 0.1,
+   "main_path_mm": 20.9,
    "main_widths_mm": [
     0.6
    ],
@@ -810,7 +810,7 @@
     "dT_C": 0.01,
     "layer": "F.Cu"
    },
-   "L_series_nH": 12.8
+   "L_series_nH": 12.7
   },
   "Net-(D2-K) (green)": {
    "path": "Net-(D2-K) (green)",
@@ -819,11 +819,11 @@
    "sinks": {
     "D3.2": {
      "I_A": 0.078,
-     "drop_mV": 1.35
+     "drop_mV": 1.33
     }
    },
-   "loss_mW": 0.11,
-   "main_path_mm": 21.1,
+   "loss_mW": 0.1,
+   "main_path_mm": 20.9,
    "main_widths_mm": [
     0.6
    ],
@@ -838,7 +838,7 @@
     "dT_C": 0.01,
     "layer": "F.Cu"
    },
-   "L_series_nH": 12.8
+   "L_series_nH": 12.7
   },
   "GREEN_K: D3 -> Q4": {
    "path": "GREEN_K: D3 -> Q4",
@@ -847,11 +847,11 @@
    "sinks": {
     "Q4.3": {
      "I_A": 0.078,
-     "drop_mV": 1.88
+     "drop_mV": 1.87
     }
    },
    "loss_mW": 0.15,
-   "main_path_mm": 23.7,
+   "main_path_mm": 23.6,
    "main_widths_mm": [
     0.6
    ],
@@ -864,9 +864,9 @@
     "I_A": 0.078,
     "J_A_per_mm2": 3.7,
     "dT_C": 0.01,
-    "layer": "B.Cu"
+    "layer": "F.Cu"
    },
-   "L_series_nH": 18.3
+   "L_series_nH": 18.2
   },
   "WH1_A: R18 -> D20": {
    "path": "WH1_A: R18 -> D20",
@@ -879,7 +879,7 @@
     }
    },
    "loss_mW": 0.28,
-   "main_path_mm": 76.6,
+   "main_path_mm": 76.5,
    "main_widths_mm": [
     0.6
    ],
@@ -892,7 +892,7 @@
     "I_A": 0.064,
     "J_A_per_mm2": 3.1,
     "dT_C": 0.01,
-    "layer": "B.Cu"
+    "layer": "F.Cu"
    },
    "L_series_nH": 50.5
   },
@@ -963,22 +963,22 @@
     }
    },
    "loss_mW": 0.16,
-   "main_path_mm": 42.1,
+   "main_path_mm": 42.0,
    "main_widths_mm": [
     0.6
    ],
    "min_width_carrying_mm": 0.6,
    "vias": 2,
    "vias_main_path": 2,
-   "max_via_A": 0.064,
+   "max_via_A": 0.065,
    "hottest_segment": {
     "width_mm": 0.6,
-    "I_A": 0.064,
+    "I_A": 0.065,
     "J_A_per_mm2": 3.1,
     "dT_C": 0.01,
-    "layer": "B.Cu"
+    "layer": "F.Cu"
    },
-   "L_series_nH": 28.2
+   "L_series_nH": 28.1
   },
   "WH2_A: R19 -> D21": {
    "path": "WH2_A: R19 -> D21",
@@ -987,11 +987,11 @@
    "sinks": {
     "D21.2": {
      "I_A": 0.0645,
-     "drop_mV": 5.45
+     "drop_mV": 5.44
     }
    },
    "loss_mW": 0.35,
-   "main_path_mm": 101.3,
+   "main_path_mm": 101.2,
    "main_widths_mm": [
     0.6
    ],
@@ -1001,7 +1001,7 @@
    "max_via_A": 0.064,
    "hottest_segment": {
     "width_mm": 0.6,
-    "I_A": 0.064,
+    "I_A": 0.065,
     "J_A_per_mm2": 3.1,
     "dT_C": 0.01,
     "layer": "F.Cu"
@@ -1073,26 +1073,26 @@
    "sinks": {
     "D27.2": {
      "I_A": 0.0645,
-     "drop_mV": 2.53
+     "drop_mV": 2.52
     }
    },
    "loss_mW": 0.16,
-   "main_path_mm": 44.1,
+   "main_path_mm": 43.9,
    "main_widths_mm": [
     0.6
    ],
    "min_width_carrying_mm": 0.6,
    "vias": 2,
    "vias_main_path": 2,
-   "max_via_A": 0.064,
+   "max_via_A": 0.065,
    "hottest_segment": {
     "width_mm": 0.6,
-    "I_A": 0.064,
+    "I_A": 0.065,
     "J_A_per_mm2": 3.1,
     "dT_C": 0.01,
-    "layer": "B.Cu"
+    "layer": "F.Cu"
    },
-   "L_series_nH": 29.5
+   "L_series_nH": 29.3
   },
   "WHITE_K: D26/D27 -> Q5": {
    "path": "WHITE_K: D26/D27 -> Q5",
@@ -1101,15 +1101,15 @@
    "sinks": {
     "D26.1": {
      "I_A": 0.0645,
-     "drop_mV": 4.12
+     "drop_mV": 4.11
     },
     "D27.1": {
      "I_A": 0.0645,
-     "drop_mV": 2.86
+     "drop_mV": 2.85
     }
    },
    "loss_mW": 0.45,
-   "main_path_mm": 43.3,
+   "main_path_mm": 43.2,
    "main_widths_mm": [
     0.6
    ],
@@ -1124,7 +1124,7 @@
     "dT_C": 0.03,
     "layer": "B.Cu"
    },
-   "L_series_nH": 31.6
+   "L_series_nH": 31.5
   }
  },
  "charge": [
@@ -1135,11 +1135,11 @@
    "sinks": {
     "Q2.2": {
      "I_A": 1.5,
-     "drop_mV": 24.95
+     "drop_mV": 24.4
     }
    },
-   "loss_mW": 37.41,
-   "main_path_mm": 24.7,
+   "loss_mW": 36.58,
+   "main_path_mm": 24.1,
    "main_widths_mm": [
     0.8
    ],
@@ -1152,9 +1152,9 @@
     "I_A": 1.5,
     "J_A_per_mm2": 53.6,
     "dT_C": 5.0,
-    "layer": "B.Cu"
+    "layer": "F.Cu"
    },
-   "L_series_nH": 13.6
+   "L_series_nH": 13.3
   },
   {
    "path": "Q2 -> cell + (BAT_RAW, charging)",
@@ -1163,11 +1163,11 @@
    "sinks": {
     "BT1.1": {
      "I_A": 1.5,
-     "drop_mV": 19.1
+     "drop_mV": 19.0
     }
    },
-   "loss_mW": 28.65,
-   "main_path_mm": 19.9,
+   "loss_mW": 28.49,
+   "main_path_mm": 19.8,
    "main_widths_mm": [
     0.8
    ],
@@ -1182,7 +1182,7 @@
     "dT_C": 5.0,
     "layer": "B.Cu"
    },
-   "L_series_nH": 11.0
+   "L_series_nH": 10.9
   },
   {
    "path": "cell - -> U2 (BAT_N, charging)",
@@ -1217,7 +1217,7 @@
  ],
  "red_string_balance": {
   "copper_ohm_string1": 0.121,
-  "copper_ohm_string2": 0.121,
+  "copper_ohm_string2": 0.12,
   "imbalance_pct_with_10ohm_ballast": 0.0
  }
 }

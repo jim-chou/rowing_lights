@@ -2,7 +2,7 @@
 
 Scripts: `sim/paths_dump.py` reads the routed board (KiCad python, read-only) and `sim/paths.py` (repo venv) solves it. Results are in `sim/results_paths.json`.
 
-After the fixes (power vias added in two rounds, VLED piece widened, BAT_N moved to F.Cu at U2), DRC on the saved board shows only the four known TP1-TP4 unconnected errors and the same 19 warnings, with schematic parity 0. All figures below are for the fixed board.
+After the fixes (power vias added in two rounds, VLED piece widened, BAT_N moved to F.Cu at U2), DRC on the saved board showed only the four known TP1-TP4 unconnected errors and the same 19 warnings, with schematic parity 0. Since then the test pads are placed and connected (0 unconnected), and 51 corners are rounded; the figures below were regenerated after both, with the arcs modelled as short chords. All figures below are for the fixed board.
 
 ## Method
 

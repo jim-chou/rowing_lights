@@ -9,6 +9,7 @@ Writes, per net of interest:
   - for /GND only: the fractured copper polygons per layer (tracks + pads + filled zones),
     so paths.py can rasterize the pours and solve the return-path resistance on a grid.
 """
+import math
 import json, os, sys
 import pcbnew
 
@@ -28,6 +29,19 @@ for t in b.GetTracks():
     elif t.Type() == pcbnew.PCB_TRACE_T:
         s, e = t.GetStart(), t.GetEnd()
         tracks.append(dict(net=t.GetNetname(), layer=t.GetLayerName(), x1=mm(s.x), y1=mm(s.y), x2=mm(e.x), y2=mm(e.y), w=mm(t.GetWidth())))
+    elif t.Type() == pcbnew.PCB_ARC_T:
+        # Filleted corners: model each arc as 4 straight chords through points on the arc.
+        c, r = t.GetCenter(), t.GetRadius()
+        a0 = math.atan2(t.GetStart().y - c.y, t.GetStart().x - c.x)
+        am = math.atan2(t.GetMid().y - c.y, t.GetMid().x - c.x)
+        a1 = math.atan2(t.GetEnd().y - c.y, t.GetEnd().x - c.x)
+        sweep = (am - a0 + math.pi) % (2 * math.pi) - math.pi
+        sweep += (a1 - am + math.pi) % (2 * math.pi) - math.pi
+        pts = [(c.x + r * math.cos(a0 + sweep * k / 4), c.y + r * math.sin(a0 + sweep * k / 4)) for k in range(5)]
+        pts[0] = (t.GetStart().x, t.GetStart().y)
+        pts[-1] = (t.GetEnd().x, t.GetEnd().y)
+        for (xa, ya), (xb, yb) in zip(pts, pts[1:]):
+            tracks.append(dict(net=t.GetNetname(), layer=t.GetLayerName(), x1=mm(xa), y1=mm(ya), x2=mm(xb), y2=mm(yb), w=mm(t.GetWidth())))
 
 pads = []
 for f in b.GetFootprints():
