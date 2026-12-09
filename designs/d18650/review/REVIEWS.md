@@ -140,4 +140,4 @@ Most of these are notes in `designs/d18650/design.json` (key in brackets).
 | 2026-12-09 | Wide-track corners rounded; fiducials and test pads placed | 0f58679 |
 | 2026-12-09 | JLCPCB quote; cost model; cell priced from two retailers | 5aa031f, 55db102 |
 | 2026-12-09 | JLCPCB placement rotations corrected (BT1, then 17 more) | 37d784a, 01f7778 |
-| 2026-12-09 | Cutoff kept at 3.0 V (DL-15); in-pad vias moved and duplicate tracks removed (DL-9); U6/U8 mask expansion 0 (DF-4); white LEDs changed to 3000 K C5220765 (DO-4) | this commit |
+| 2026-12-09 | Cutoff kept at 3.0 V (DL-15); in-pad vias moved and duplicate tracks removed (DL-9); U6/U8 mask expansion 0 (DF-4); white LEDs changed to 3000 K C5220765 (DO-4) | f4762a0 |
