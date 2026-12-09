@@ -25351,10 +25351,10 @@
 	(footprint "bow_light_fp:LED_PLCC-2_3528_TOGIALED"
 		(layer "B.Cu")
 		(uuid "5851a1c4-7636-4504-a3d4-618fcfb156fd")
-		(at 21.5 3.4)
+		(at 20.075 6.65)
 		(descr "3.5x2.8 mm PLCC-2 indicator LED, TOGIALED TJ-S3528UG6W9TLC2x-A5 recommended land pattern (pads 1.5x2.6 mm, 3.0 mm pitch). Pad 1 = cathode (symbol K). Datasheets disagree on which end is the cathode for red vs green; check orientation at assembly.")
 		(property "Reference" "D32"
-			(at 0 2.9 0)
+			(at 4.225 0 0)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "131b9f62-8a1a-4027-8be3-d7b49142f8e8")
@@ -26511,10 +26511,10 @@
 	(footprint "bow_light_fp:LED_PLCC-2_3528_TOGIALED"
 		(layer "B.Cu")
 		(uuid "90a636fd-de18-4ab2-8711-6de1fa1cb044")
-		(at 16 3.4)
+		(at 20.075 3.4)
 		(descr "3.5x2.8 mm PLCC-2 indicator LED, TOGIALED TJ-S3528UG6W9TLC2x-A5 recommended land pattern (pads 1.5x2.6 mm, 3.0 mm pitch). Pad 1 = cathode (symbol K). Datasheets disagree on which end is the cathode for red vs green; check orientation at assembly.")
 		(property "Reference" "D31"
-			(at 0 2.9 0)
+			(at 4.225 0 0)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "6ade82f7-71aa-405d-acf9-9f58a6aec88f")
