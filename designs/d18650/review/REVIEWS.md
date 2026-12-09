@@ -50,13 +50,13 @@ Reviews: `designs/d18650/review/routing_2026-12-09.md`, `designs/d18650/review/p
 | DL-6 | Fixed | 2026-12-09 | BAT_N via group at U2 overloaded (0.92 A per via charging) | BAT_N re-routed on F.Cu under U2, with no vias on its current path | `power_paths_2026-12-09.md` |
 | DL-7 | Fixed | 2026-12-09 | VLED necked to 0.3 mm by the router | Widened to 0.5/0.8 mm; heating +6.1 → +1.2 °C | `power_paths_2026-12-09.md` |
 | DL-8 | Fixed | 2026-12-09 | Vias inside SMD pads (solder wicking) | 35 of 45 moved beside their pads, 1 removed; 4 kept on purpose in BT1's large pad | `power_paths_2026-12-09.md` |
-| DL-9 | Open | 2026-12-09 | 4 vias still in pads with no room to move (U4.4, R20.1, J2.B5, R25.1) | Ask the fab to tent or plug them, or reroute their neighbours by hand | `power_paths_2026-12-09.md` |
+| DL-9 | Fixed | 2026-12-09 | Vias in pads | U4.4, R20.1, J2.B5 and R25.1 vias moved off their pads, and the R8.1 via (hole 0.08 mm into the mask opening) moved 0.23 mm. COMP_GW rerouted round the new U4.4 via; PWR_BTN dropped 0.9 mm below the new R20.1 via. 41 duplicate or redundant track segments removed. DRC 0 errors, 0 unconnected. Vias left on purpose in BT1.1 (holder pad, soldered) and TP2 | `designs/d18650/review/power_paths_2026-12-09.md` |
 | DL-10 | Done | 2026-12-09 | Red string balance | RED1_K re-routed 103 → 43 mm (6 → 4 vias), RED2_K 44 → 39 mm; both strings now 0.12 Ω of copper | commit 017a587 |
 | DL-11 | Done | 2026-12-09 | Router leftovers | Duplicate and overshooting segments removed (34 out, 23 in, 28 mm less track) | commit beeac7d |
 | DL-12 | Done | 2026-12-09 | Track corners and joints | 51 corners on ≥0.6 mm tracks rounded (2.5 mm radius); 317 teardrops on pads and vias | commits 0f58679, b36b0af |
 | DL-13 | Done | 2026-12-09 | Fiducials and test pads | FID1–FID3 on F.Cu, FID4–FID6 on B.Cu; TP1 VBAT, TP2 VLED, TP3 VBUS, TP4 GND on B.Cu | commit 0f58679 |
 | DL-14 | Done | 2026-12-09 | IR drop, heating and GND return | All copper drops small against the cell; GND return within 3 mV; LED current error from GND offset under 0.5 % | `power_paths_2026-12-09.md` |
-| DL-15 | Open | 2026-12-09 | Driver input below rated range at cutoff | With the cell at 3.0 V the TPS61165s see about 2.73 V, under their 3.0 V rated minimum but above UVLO. Simulated (`sim/drivers.py`): typical parts hold full LED current to the cutoff; with every limit stacked, red and white dim below a 3.2 V cell, to 81 % and 84 % at 3.0 V (about the last 12 min of nav). Options: keep 3.0 V and check on the bench; a 3.2 V supervisor (about 4.5 % runtime); or the 3.3 V SSP61CN3302MR (about 8 %) | `designs/d18650/review/power_paths_2026-12-09.md`, `designs/d18650/sim/README.md` |
+| DL-15 | Decided | 2026-12-09 | Driver input below rated range at cutoff | Keep the 3.0 V cutoff (SSP61CN3002MR). Typical parts hold full LED current to the cutoff (simulated, `sim/drivers.py`); with every limit stacked, red and white dim below a 3.2 V cell, to 81 % and 84 % at 3.0 V (about the last 12 min of nav). Raising the cutoff would cost about 4.5 % (3.2 V) or 8 % (3.3 V) of runtime. Check regulation at 3.0-3.3 V on the first boards (DO-5) | `designs/d18650/review/power_paths_2026-12-09.md`, `designs/d18650/sim/README.md` |
 
 ## Fabrication and assembly
 
@@ -65,7 +65,7 @@ Reviews: `designs/d18650/review/routing_2026-12-09.md`, `designs/d18650/review/p
 | DF-1 | Fixed | 2026-12-09 | BT1 rotation in JLCPCB's CPL | JLCPCB's holder model is 90° off KiCad's footprint; BT1 set to 0° | commit 37d784a |
 | DF-2 | Fixed | 2026-12-09 | 17 more parts wrong in JLCPCB's placement preview | Turned 180°: D20–D23, U2 (top); Q1–Q4, Q6, U9, U6, D28, D31, D32, D35 (bottom). U1 and U5 set to 0°. White-LED polarity confirmed from the OSRAM datasheet (large pad = cathode). A re-upload showed every pin-1 or "+" mark on the right pad | `designs/d18650/combined/fab/jlcpcb/quote.md`, commit 01f7778 |
 | DF-3 | Done | 2026-12-09 | JLCPCB quote | 10 combined boards, white mask, black silk, lead-free HASL, assembly on both sides: $278.52 before shipping | `designs/d18650/combined/fab/jlcpcb/quote.md` |
-| DF-4 | Open | 2026-12-09 | Fine-pitch mask bridges with white mask | U6/U8 (VSSOP-8) bridges 0.05 mm and J1/J2 0.20 mm are below white-mask minimums; expect the fab to ask for a gang opening, as PCBWay did on the preliminary board (PX-13) | `designs/preliminary/review/pcbway_mask_bridge_2026-12-09.md` |
+| DF-4 | Fixed | 2026-12-09 | Fine-pitch mask bridges with white mask | U6/U8 (VSSOP-8) solder-mask expansion set to 0 on the footprints, giving 0.15 mm dams (JLCPCB white-mask minimum 0.13 mm). The committed gerbers already plotted these openings at pad size, so the mask layer is unchanged; the setting makes it explicit. J1/J2 dams are 0.20 mm. PCBWay still asked for a gang opening on the preliminary board (PX-13), so expect the question there | `designs/preliminary/review/pcbway_mask_bridge_2026-12-09.md` |
 | DF-5 | Decided | 2026-12-08 | BOM source | BOM built from the schematic; footprint fields synced once with KiCad's Update PCB from Schematic (fields only) | `design.json` `manufacturing.bom_source` |
 
 ## Open questions
@@ -75,14 +75,14 @@ Reviews: `designs/d18650/review/routing_2026-12-09.md`, `designs/d18650/review/p
 | DO-1 | Open | 2026-12-09 | Nav runtime misses the 6 h target | About 4.5 h (4.2–4.6) on the reference cell at 2 nm; 6 h needs about 3500 mAh. Stern mode about 6 h | `design.json` `key_figures`, `open_decisions` |
 | DO-2 | Open | 2026-12-09 | Cell choice, holder fit, and whether cells ship installed | 65 mm unprotected cells fit the 68.9 mm holder; 69–70 mm protected cells are tight. Confirm the holder's cell height with a sample | `design.json` `open_decisions` |
 | DO-3 | Open | 2026-12-09 | Tube wall transmission | Decides whether 2 nm is met dead ahead; 1 nm has 4× margin either way. Measure a real tube | `common/enclosure/enclosure_test_plan.md` |
-| DO-4 | Open | 2026-12-09 | White LED chromaticity through the tube | 4000 K bin has little margin to the COLREG green-side line; JLCPCB cannot select the bin | `design.json` `studies.stern_white_leds` |
+| DO-4 | Decided | 2026-12-09 | White LED chromaticity through the tube | D20–D27 changed from 4000 K (C5220767, margin 0.0012 to the COLREG green-side line) to 3000 K C5220765 (margin 0.0074; same series, footprint and 150 mA rating; may reach about 2870 K). The 3500 K C5210949 was rejected: JTLMS1 series rated 60 mA, below the 65 mA per string. Colour through the tube still to check on the first boards | `design.json` `studies.stern_white_leds` |
 | DO-5 | Open | 2026-12-09 | Bench checks on the first boards | Mode-change transient, cell insertion without USB, driver regulation at low cell voltage (DL-15), sense-resistor trim after measuring light output | `design.json` `open_decisions` |
 
 ## Before ordering
 
 | ID | Status | Date | Item | Outcome | Source |
 | --- | --- | --- | --- | --- | --- |
-| BO-2 | Open | 2026-12-09 | d18650 board | Settle the cell (DO-1, DO-2), answer the mask-bridge question (DF-4), ask for the four in-pad vias to be tented or plugged (DL-9), re-check rotations if the CPL is re-exported | this file |
+| BO-2 | Open | 2026-12-09 | d18650 board | Settle the cell (DO-1, DO-2); re-check rotations if the CPL is re-exported | this file |
 
 ## Appendix: work done on this design
 
@@ -109,7 +109,7 @@ Most of these are notes in `designs/d18650/design.json` (key in brackets).
 | --- | --- | --- |
 | Cell position and holder fit in a 55 mm bore | `studies.cell_position` | BT1 at (41.22, 64): holder clears the wall by 1.48 mm, cell by about 1.0–1.5 mm |
 | Sidelight LEDs for 1 nm, then 2 nm | `studies.sidelight_leds`, `studies.sidelight_2nm` | Sized for 2 nm with 10 % margin in the worst wall considered (DA-5) |
-| Stern white LEDs: part, placement, runtime, intensity, chromaticity | `studies.stern_white_leds` | DURIS E 2835 4000 K, about 18 cd dead astern worst case; colour margin per bin (DO-4) |
+| Stern white LEDs: part, placement, runtime, intensity, chromaticity | `studies.stern_white_leds` | DURIS E 2835 (4000 K, then 3000 K from 2026-12-09, DO-4), about 18 cd dead astern worst case; colour margin per bin (DO-4) |
 | Multichannel driver against one TPS61165 per colour | `studies.multichannel_drivers` | Rejected: a shared boost wastes the voltage difference in the current sinks, about 25 % nav runtime (DA-6) |
 | Green and white sharing one driver | `studies.shared_white_driver` | Adopted: green and white on U4, switched by Q4/Q5 (DA-6) |
 | Charger for a 3000–3500 mAh cell | `studies.charger_18650`, `power.charger` | IP2312U buck at 1.5 A instead of the TP4056 at 580 mA (DA-2) |
@@ -140,3 +140,4 @@ Most of these are notes in `designs/d18650/design.json` (key in brackets).
 | 2026-12-09 | Wide-track corners rounded; fiducials and test pads placed | 0f58679 |
 | 2026-12-09 | JLCPCB quote; cost model; cell priced from two retailers | 5aa031f, 55db102 |
 | 2026-12-09 | JLCPCB placement rotations corrected (BT1, then 17 more) | 37d784a, 01f7778 |
+| 2026-12-09 | Cutoff kept at 3.0 V (DL-15); in-pad vias moved and duplicate tracks removed (DL-9); U6/U8 mask expansion 0 (DF-4); white LEDs changed to 3000 K C5220765 (DO-4) | this commit |

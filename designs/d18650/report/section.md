@@ -47,7 +47,7 @@ Two TPS61165 boost drivers. Red has its own (U3). Green and white share U4, whic
 | --- | --- | --- | --- |
 | Red, port face | {{kf.red.leds}} TUOZHAN S2-2835SRTA-150mA (C2827313), two strings of 6, 10 Ω ballast each | U3; R14 2.2 Ω ∥ R15 10 Ω = {{kf.red.sense_ohm}} Ω | {{kf.red.total_mA}} mA, about {{kf.red.string_mA}} mA per string |
 | Green, starboard face | {{kf.green.leds}} OSRAM LV CRBP.01 (C17387904), one string | U4 in nav mode; R16 ∥ R17 = {{kf.green.sense_ohm}} Ω | {{kf.green.total_mA}} mA |
-| White, both faces | {{kf.white.leds}} ams OSRAM DURIS E 2835, 4000 K (C5220767): D20–D23 starboard, D24–D27 port; two strings of 4, 10 Ω ballast each | U4 in stern mode; 2.55 Ω ∥ (R9 3.9 Ω + Q1) = {{kf.white.sense_ohm}} Ω | {{kf.white.total_mA}} mA, about {{kf.white.string_mA}} mA per string |
+| White, both faces | {{kf.white.leds}} ams OSRAM DURIS E 2835, 3000 K (C5220765): D20–D23 starboard, D24–D27 port; two strings of 4, 10 Ω ballast each | U4 in stern mode; 2.55 Ω ∥ (R9 3.9 Ω + Q1) = {{kf.white.sense_ohm}} Ω | {{kf.white.total_mA}} mA, about {{kf.white.string_mA}} mA per string |
 
 The red LEDs stand in one column 8 mm from the LED edge (eleven of them, 4 mm apart, over the same span as the three green LEDs on the other face) with the twelfth beside them; the white LEDs are in a column 13 mm from the LED edge, back to back on the two faces. If one red string fails open, the other carries the full 111 mA, 74% of its LEDs' rating: half the light, about 2.2 cd, still enough for 1 nm.
 
@@ -77,7 +77,7 @@ COLREG Annex I asks for 0.9 cd for 1 nm and 4.3 cd for 2 nm. Boats of 12–20 m,
 | Dead ahead (astern for white), worst case considered | {{kf.red.dead_ahead_cd}} cd | about {{kf.green.dead_ahead_cd}} cd, at the {{kf.green.dead_ahead_mA}} mA first studied; U4 now sets {{kf.green.total_mA}} mA | roughly {{kf.white.dead_astern_cd}} cd |
 | How it was found | Scaled linearly in flux from the preliminary design's cylinder-model results (75.4 lm gives 4.7 cd), red taken warm. A model run of this layout gave 5.35 cd for 71 lm at that wall, before the warm allowance | Scaled linearly from the preliminary design's cylinder model results; not re-run with the holder | Cylinder model with the holder as a box at 39 mA, scaled by 1.6 for 65 mA per string; not re-modelled |
 | 2 nm minimum | 4.3 cd | 4.3 cd | 4.3 cd |
-| Colour | 625–632 nm; COLREG asks for 616 nm or longer | 492–512.5 nm groups; COLREG green is about 494–510 nm, and JLCPCB cannot choose the group | 4000 K, bin XX55: inside the COLREG white region, by a small margin on its green side |
+| Colour | 625–632 nm; COLREG asks for 616 nm or longer | 492–512.5 nm groups; COLREG green is about 494–510 nm, and JLCPCB cannot choose the group | 3000 K, bin XX57: inside the COLREG white region with about 6 times the margin of the 4000 K bin on its green side; the bin can reach about 2870 K |
 
 - **The tube wall decides 2 nm dead ahead.** It has not been measured. If it turns out fully diffusing and passing 50–65%, the sidelights have more margin than shown here; with a wall that scatters mostly forward, the red has 3%.
 - **The holder shadows part of the green face.** The green dims by 6–13% aft of the beam, and the stern light by 35–40% from dead astern to 30° toward starboard (an estimate made at the earlier stern current, when its worst case was 5.9 cd).

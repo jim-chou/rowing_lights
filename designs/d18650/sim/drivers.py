@@ -9,7 +9,7 @@ Power path: cell (Rint) -> holder contacts -> XB5352A (U2) -> copper -> Q2 AO340
             -> Q6 AO3401A -> VLED. U2, contacts and copper are lumped in RPATH.
 Nav mode   : U3 red: two strings of 6 S2-2835SRTA-150mA, each with a 10 ohm ballast (R12, R13),
              into R14 || R15 = 1.80 ohm.  U4 green: 3 OSRAM LV CRBP.01 through Q4 into R16 || R17 = 2.55 ohm.
-Stern mode : U4 white: two strings of 4 DURIS E 2835 4000 K, 10 ohm ballast each (R18, R19), through Q5,
+Stern mode : U4 white: two strings of 4 DURIS E 2835 3000 K, 10 ohm ballast each (R18, R19), through Q5,
              into 2.55 ohm || (R9 3.9 ohm + Q1) = 1.55 ohm. Red off.
 TPS61165 behavioural model as common/sim/drivers.py (SLVS790E): 1.2 MHz peak-current mode, Gea 320 uS,
 VREF 200 mV, Dmax, switch RON, current limit ILIM, UVLO 2.2 V falling / 2.27 V rising (2.5 V max).

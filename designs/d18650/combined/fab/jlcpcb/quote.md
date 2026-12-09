@@ -2,7 +2,7 @@
 
 ## Online quote, 2026-12-09 about 11:25 am Austin time
 
-**Status:** JLCPCB's own quote page, signed in, with the same options as the preliminary board's quote: 10 boards, white mask, black silkscreen, lead-free HASL, Standard PCBA on both sides. Files: `gerbers.zip`, `bom.csv`, `cpl.csv` from this folder (board as committed in 0f58679). Not saved to the cart.
+**Status:** JLCPCB's own quote page, signed in, with the same options as the preliminary board's quote: 10 boards, white mask, black silkscreen, lead-free HASL, Standard PCBA on both sides. Files: `gerbers.zip`, `bom.csv`, `cpl.csv` from this folder (board as committed in 0f58679). Not saved to the cart. Since the quote (2026-12-09): white LEDs changed to 3000 K C5220765 ($0.027 against $0.025, about $0.02 a board more) and in-pad vias moved; `gerbers.zip` and `bom.csv` are regenerated, not re-quoted.
 
 BOM and placement come from the schematic and board: 111 parts on 44 BOM lines, 43 JLCPCB part numbers (D31 and D33 share C440441). Fiducials and test pads are left out. 96 parts are on the bottom (B.Cu) and 15 on the top. JLCPCB matched every line. Three lines came up unticked with quantity 0 until ticked: BT1 (holder, flagged "processing of this component is difficult"), D31/D33 and J1/J2. JLCPCB adds 5 mm edge rails on the short sides (71 × 109 mm for assembly).
 
