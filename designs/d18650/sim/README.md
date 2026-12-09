@@ -4,7 +4,7 @@ ngspice transients run through KiCad 10's bundled `ngspice.dll` (`common/sim/ngs
 
 | Script | What it checks | Run |
 |---|---|---|
-| `swap.py` | Mode change while on, on the shared green/white driver U4: the output capacitor discharging into the green string when Q4 turns on, the FB pin voltage, and the effect of gate resistors on Q4/Q5 | `python swap.py cases_swap.json` (writes `results_cases_swap.json`) |
+| `swap.py` | Mode change while on, on the shared green/white driver U4: the output capacitor discharging into the green string when Q4 turns on, the FB pin voltage, and the effect of gate resistors on Q4/Q5 | `python swap.py cases_swap.json` (writes `results_cases_swap.json`); `python swap.py cases_swap_c22.json` for the 2.2 uF / 129 mA update |
 
 `common/sim/drivers.py` still reads the preliminary design's LED strings; it is not set up for this design's shared driver.
 
@@ -36,3 +36,19 @@ U4 regulates 78 mA in both modes: white at VOUT 11.8 V (12.6 V with high-Vf whit
 - Q4/Q5 are level-1 MOSFETs fitted to the AO3422 (Vth 1.5 V, about 0.16 ohm at 4.5 V, Ciss 300 pF, Crss 12.6 pF). U8's outputs are ideal 3 ns steps through 30 ohm.
 - The LED models are fitted to one datasheet point (green 2.85 V at 350 mA, white 3.0 V at 150 mA) with a series resistance; the VF cases shift that point.
 - The red driver U3, which NAV_EN also switches, is not modelled; VLED is the cell behind 0.15 ohm.
+
+## Update 2026-12-08: C8 2.2 uF and stern at 129 mA
+
+`swap.py` now models R9 (3.9 ohm) through Q1 (AO3400A, gate STERN_EN) from FB to GND, so stern runs about 127-129 mA, and takes the output capacitor as a case parameter. C8 changed from 1 uF to 2.2 uF 50 V 0805 X7R (about 1.2-1.5 uF at 12 V bias; cases at 1.4 uF and the full 2.2 uF). Results in `results_cases_swap_c22.json`. The earlier table above used the old 1 uF and 78 mA white.
+
+| Case (cell 4.2 V unless noted) | Peak green | Peak FB | FB above 1 V for |
+|---|---|---|---|
+| Stern to nav, green VF 2.30 / 2.85 / 3.05 V, 2.2 uF | 0.76 / 0.77 / 0.72 A | 1.85 / 1.86 / 1.80 V | 21 / 13 / 11 us |
+| Same with 1.4 uF | 0.76 / 0.77 / 0.72 A | 1.85 / 1.86 / 1.80 V | 13 / 9 / 7 us |
+| Worst case (VF 2.30 V, white 3.2 V, Q4 Vth 1.0 V, 2.2 uF) | 0.94 A | 2.27 V | 22 us |
+| Cell 3.0 V, VF 2.30 V, 2.2 uF | 0.38 A | 0.92 V | - |
+| Nav to stern, 2.2 uF (white total peak) | 0.16 A (about 80 mA per string) | 0.30 V | - |
+
+- The bigger capacitor does not raise the peak (Q4's on-resistance sets it); it only stretches the pulse, about 2x. The worst case, 0.94 A for about 20 us, is inside the green LED's 1.2 A continuous rating, though longer than the 10 us of the 2 A surge figure; the FB pin stays below its 3.0 V absolute maximum.
+- The higher stern current does not raise the green peak either: VOUT before the swap rises only from about 11.8 to 12.3 V.
+- Nav to stern: the white strings ramp up without overshoot beyond about 80 mA per string (LEDs rated 150 mA).

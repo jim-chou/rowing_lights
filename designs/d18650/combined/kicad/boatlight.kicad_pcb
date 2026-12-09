@@ -2033,7 +2033,7 @@
 				)
 			)
 		)
-		(property "Value" "1uF 50V"
+		(property "Value" "2.2uF 50V"
 			(at 0 1.68 0)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -2172,7 +2172,7 @@
 				)
 			)
 		)
-		(property "Value" "1uF 50V"
+		(property "Value" "2.2uF 50V"
 			(at 0 1.68 0)
 			(unlocked yes)
 			(layer "F.SilkS")

@@ -1,0 +1,81 @@
+[
+ {
+  "label": "s2n_vf2.3_C1.4u",
+  "start": "stern",
+  "vbat": 4.2,
+  "vf_g": 2.3,
+  "cout": "1.4u"
+ },
+ {
+  "label": "s2n_vf2.3_C2.2u",
+  "start": "stern",
+  "vbat": 4.2,
+  "vf_g": 2.3,
+  "cout": "2.2u"
+ },
+ {
+  "label": "s2n_vf2.85_C1.4u",
+  "start": "stern",
+  "vbat": 4.2,
+  "vf_g": 2.85,
+  "cout": "1.4u"
+ },
+ {
+  "label": "s2n_vf2.85_C2.2u",
+  "start": "stern",
+  "vbat": 4.2,
+  "vf_g": 2.85,
+  "cout": "2.2u"
+ },
+ {
+  "label": "s2n_vf3.05_C1.4u",
+  "start": "stern",
+  "vbat": 4.2,
+  "vf_g": 3.05,
+  "cout": "1.4u"
+ },
+ {
+  "label": "s2n_vf3.05_C2.2u",
+  "start": "stern",
+  "vbat": 4.2,
+  "vf_g": 3.05,
+  "cout": "2.2u"
+ },
+ {
+  "label": "s2n_worst_C2.2u",
+  "start": "stern",
+  "vbat": 4.2,
+  "vf_g": 2.3,
+  "vf_w": 3.2,
+  "vth": 1.0,
+  "cout": "2.2u"
+ },
+ {
+  "label": "s2n_3V0_C2.2u",
+  "start": "stern",
+  "vbat": 3.0,
+  "vf_g": 2.3,
+  "cout": "2.2u"
+ },
+ {
+  "label": "n2s_vf2.85_C1.4u",
+  "start": "nav",
+  "vbat": 4.2,
+  "vf_g": 2.85,
+  "cout": "1.4u"
+ },
+ {
+  "label": "n2s_vf2.85_C2.2u",
+  "start": "nav",
+  "vbat": 4.2,
+  "vf_g": 2.85,
+  "cout": "2.2u"
+ },
+ {
+  "label": "n2s_3V0_C2.2u",
+  "start": "nav",
+  "vbat": 3.0,
+  "vf_g": 2.85,
+  "cout": "2.2u"
+ }
+]

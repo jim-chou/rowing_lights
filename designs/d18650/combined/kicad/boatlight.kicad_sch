@@ -20735,7 +20735,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF 50V"
+		(property "Value" "2.2uF 50V"
 			(at 198.755 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20779,7 +20779,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C28323"
+		(property "LCSC" "C2762602"
 			(at 198.12 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -20790,7 +20790,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B105KBFNNNE"
+		(property "MPN" "CL21B225KBYNNNE"
 			(at 198.12 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -25698,7 +25698,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF 50V"
+		(property "Value" "2.2uF 50V"
 			(at 366.395 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25742,7 +25742,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C28323"
+		(property "LCSC" "C2762602"
 			(at 365.76 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -25753,7 +25753,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B105KBFNNNE"
+		(property "MPN" "CL21B225KBYNNNE"
 			(at 365.76 58.42 0)
 			(hide yes)
 			(show_name no)
