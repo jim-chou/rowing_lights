@@ -19337,7 +19337,7 @@
 	(footprint "bow_light_fp:LED_PLCC_2835_REV"
 		(layer "B.Cu")
 		(uuid "1e104103-fc0b-4650-8bfc-70fc4e7542f2")
-		(at 8 62.28)
+		(at 8 61.325)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D14"
 			(at 0 1 180)
@@ -19547,7 +19547,7 @@
 	(footprint "bow_light_fp:LED_PLCC_2835_REV"
 		(layer "B.Cu")
 		(uuid "2c0c1b29-4d4a-4ba9-976e-bff971b85b41")
-		(at 8 36.37 180)
+		(at 8 41.325 180)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D7"
 			(at 0 1 0)
@@ -19757,7 +19757,7 @@
 	(footprint "bow_light_fp:LED_PLCC_2835_REV"
 		(layer "B.Cu")
 		(uuid "30a88e2a-532a-43d4-bc68-8a167e2ebdd2")
-		(at 8 77.825 180)
+		(at 13 49.325 180)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D17"
 			(at 0 1 0)
@@ -19967,7 +19967,7 @@
 	(footprint "bow_light_fp:LED_PLCC_2835_REV"
 		(layer "B.Cu")
 		(uuid "4cfa18ce-9505-45c8-bfb3-9e0752443f28")
-		(at 8 46.734 180)
+		(at 8 49.325 180)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D9"
 			(at 0 1 0)
@@ -20483,7 +20483,7 @@
 	(footprint "bow_light_fp:LED_PLCC_2835_REV"
 		(layer "B.Cu")
 		(uuid "62ffdf70-bb32-40a9-b7d8-cfa4268c86cb")
-		(at 8 20.825)
+		(at 8 29.325)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D4"
 			(at 0 1 180)
@@ -20969,7 +20969,7 @@
 	(footprint "bow_light_fp:LED_PLCC_2835_REV"
 		(layer "B.Cu")
 		(uuid "70cb33a5-449c-4571-8cd0-33009aaa6bc6")
-		(at 8 67.461 180)
+		(at 8 65.325 180)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D15"
 			(at 0 1 0)
@@ -21179,7 +21179,7 @@
 	(footprint "bow_light_fp:LED_PLCC_2835_REV"
 		(layer "B.Cu")
 		(uuid "87e3e050-92cd-4570-bd6e-ad606b8a2a8e")
-		(at 8 51.916)
+		(at 8 53.325)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D12"
 			(at 0 1 180)
@@ -21665,7 +21665,7 @@
 	(footprint "bow_light_fp:LED_PLCC_2835_REV"
 		(layer "B.Cu")
 		(uuid "abf56b7b-988c-4a44-a831-331648e1aec6")
-		(at 8 41.552)
+		(at 8 45.325)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D8"
 			(at 0 1 180)
@@ -21875,7 +21875,7 @@
 	(footprint "bow_light_fp:LED_PLCC_2835_REV"
 		(layer "B.Cu")
 		(uuid "adc2f4c5-08e6-4fb9-b26a-f96b85192c2d")
-		(at 8 72.643)
+		(at 8 69.325)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D16"
 			(at 0 1 180)
@@ -22085,7 +22085,7 @@
 	(footprint "bow_light_fp:LED_PLCC_2835_REV"
 		(layer "B.Cu")
 		(uuid "c3da6022-54e1-4c13-8e59-f09d5f014371")
-		(at 8 31.189)
+		(at 8 37.325)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D6"
 			(at 0 1 180)
@@ -22571,7 +22571,7 @@
 	(footprint "bow_light_fp:LED_PLCC_2835_REV"
 		(layer "B.Cu")
 		(uuid "d078ef98-5c37-4d7d-a64c-ebdd0c73c812")
-		(at 8 57.098 180)
+		(at 8 57.325 180)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D13"
 			(at 0 1 0)
@@ -23057,7 +23057,7 @@
 	(footprint "bow_light_fp:LED_PLCC_2835_REV"
 		(layer "B.Cu")
 		(uuid "dee6e7dc-485a-4331-ba8f-18811f4057d5")
-		(at 8 26.007 180)
+		(at 8 33.325 180)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D5"
 			(at 0 1 0)
@@ -23326,10 +23326,10 @@
 			)
 		)
 	)
-	(gr_text "D4-D19"
-		(at 12 50 90)
+	(gr_text "D4-D9, D12-D17"
+		(at 17.5 49.325 90)
 		(layer "B.SilkS")
-		(uuid "491e3455-dfdf-42f0-a45d-fbdd33031a1a")
+		(uuid "72eaa8fe-c5b5-48ea-af0c-37711925a31e")
 		(effects
 			(font
 				(size 1.5 1.5)

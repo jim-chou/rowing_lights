@@ -11329,17 +11329,6 @@
 		)
 		(uuid "419d7f0f-a695-4f37-9e84-1b526d505054")
 	)
-	(text "Red driver: TPS61165, 2 strings of 6 (150 mA LEDs), 10 ohm ballast each\nR14 2.2 || R15 10 = 1.80 ohm sense = 111 mA (55 mA per string; one string open: 111 mA, LED rated 150 mA).\nCTRL (RED_CTRL) from VLED via R27, pulled low by Q7 in stern: no CTRL current while the light is off"
-		(at 134.62 165.1 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(italic yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "4501dce8-b09c-4d12-86ff-7b5a7b4be751")
-	)
 	(text "String 1: D20, D22 (F.Cu), D24, D26 (B.Cu)"
 		(at 220.98 168.91 0)
 		(effects
@@ -13740,7 +13729,13 @@
 		)
 		(uuid "fc50ceb2-53a8-4a27-8ab3-5097084b39ed")
 	)
-	(symbol
+	
+  
+  (text "Red driver: TPS61165, 2 strings of 6 (150 mA LEDs), 10 ohm ballast each\nR14 2.2 || R15 10 = 1.80 ohm sense = 111 mA (55 mA per string; one string open: 111 mA, LED rated 150 mA).\nCTRL (RED_CTRL) from VLED via R27, pulled low by Q7 in stern: no CTRL current while the light is off"
+    (at 134.62 165.1 0)
+    (effects (font (size 1.27 1.27) (italic yes)) (justify left bottom))
+    (uuid "379f4db9-571e-49ac-b2d2-74933ada3c5a")
+  )(symbol
 		(lib_id "Device:LED")
 		(at 88.9 213.36 90)
 		(unit 1)
