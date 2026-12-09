@@ -115,9 +115,9 @@ All of these carry 55-130 mA. Drops are a few millivolts against 8-13 V outputs,
 |---|---|---|---|---|---|
 | VOUT_RED: D34 -> both red strings | 111 mA | 80 mm | 0.6 mm | 4 | 6.5 mV |
 | Red string 1 LED-to-LED links (D4-D9) | 55.5 mA | 4.2 mm each | 0.6 mm | 0 | 0.2 mV each |
-| RED1_K: D9 -> R12 | 55.5 mA | 103 mm | 0.25-0.6 mm | 6 | 8.4 mV |
+| RED1_K: D9 -> R12 | 55.5 mA | 43 mm | 0.3-0.6 mm | 4 | 2.5 mV |
 | Red string 2 links (D12-D17) | 55.5 mA | 4.2-26 mm | 0.6 mm | 0 | 0.2-1.2 mV |
-| RED2_K: D17 -> R13 | 55.5 mA | 44 mm | 0.6 mm | 4 | 2.4 mV |
+| RED2_K: D17 -> R13 | 55.5 mA | 39 mm | 0.6 mm | 4 | 2.1 mV |
 | FB_RED: R12/R13 -> R14/R15 | 111 mA | 5 mm | 0.6 mm | 0 | 0.4 mV |
 | VOUT_GW -> green string (nav) | 78 mA | 80 mm | 0.6 mm | 3 | 5.5 mV |
 | Green links, GREEN_K -> Q4 | 78 mA | 21-23 mm | 0.6 mm | 0-3 | 1.4-1.9 mV |
@@ -126,7 +126,8 @@ All of these carry 55-130 mA. Drops are a few millivolts against 8-13 V outputs,
 | White string 2: WH2_A ... D27 | 65 mA | 44-101 mm per link | 0.25-0.6 mm | 1-2 per link | 2.5-7.2 mV per link |
 | WHITE_K: D26/D27 -> Q5 | 129 mA | 43 mm | 0.6 mm | 4 | 4.1 mV |
 
-- **String balance:** the copper in red string 1 totals 0.23 ohm and in string 2 0.13 ohm. Against the 10 ohm ballasts (R12, R13) plus the LED dynamic resistance, that is about a 1 % current imbalance between the strings, which is invisible.
+- **String balance:** after RED1_K and RED2_K were rerouted (below), the copper in each red string totals 0.12 ohm, so the strings are balanced. Before, string 1 had 0.23 ohm against 0.13 ohm, about a 1 % imbalance against the 10 ohm ballasts (R12, R13).
+- **RED1_K and RED2_K rerouted (2026-12-09):** RED1_K ran 103 mm with 6 vias, round by the USB end of the board; RED2_K ran 44 mm with 4 vias. Both were rerouted with a small grid router on a scratch copy, then applied with Konnect: RED1_K is now 43 mm with 4 vias (0.6 mm wide except 4.4 mm at 0.3 mm, past D9 and between the RED2_K vias), RED2_K 39 mm with 4 vias at 0.6 mm. The two nets cross between the LEDs and R12/R13, so a few vias remain. No via sits in a pad. Board via count 132 -> 130; DRC unchanged.
 - **White strings:** they are balanced by their own 10 ohm ballasts (R18, R19) in the same way. Their longer copper (up to about 0.3 ohm per string) is still under 1 %.
 - **FB tap:** the FB pin taps the sense-resistor node with no current in the tap, so there is no added error there.
 - **Vias:** all LED-side vias carry 130 mA or less, about a tenth of their rating.
