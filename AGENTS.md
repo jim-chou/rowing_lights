@@ -12,7 +12,7 @@ How to do the recurring jobs in this repository, and the things that went wrong 
 
 ## Words the user uses
 
-- Board edges (d18650 and preliminary): **front** x = 0.8 (LEDs, toward the bow), **rear** x = 55.8, **top** y = 0 (USB-C and SW1 end), **bottom** y = 109.
+- Board edges (d18650 and preliminary): **front** x = 0.8 (LEDs, toward the bow), **rear** x = 55.8, **top** y = 0 (USB-C and SW1 end), **bottom** y = 109. These are measured from the drill/place origin. On the d18650 board that origin is at (40, 15), because the board sits inside the frame of a 140 x 172 mm sheet: add 40 and 15 to get KiCad's absolute coordinates, which are what Konnect's move and route tools take. cpl.csv, the gerbers and common/render all use the origin frame.
 - "visa" in a PCB request means **vias** (autocorrect).
 - The boards are drop-in replacements for the RowKraft light's board, in RowKraft's enclosure. The $35 target is for the board alone.
 
@@ -32,10 +32,10 @@ Use the built-in browser pane (the `mcp__Claude_Browser__*` tools). The user is 
 
 **Gerbers and drill files** (from a copy of the saved board, after the zones are refilled):
 
-    kicad-cli pcb export gerbers --no-protel-ext -o OUT/ boatlight.kicad_pcb
-    kicad-cli pcb export drill --excellon-separate-th -o OUT/ boatlight.kicad_pcb
+    kicad-cli pcb export gerbers --no-protel-ext --use-drill-file-origin -o OUT/ boatlight.kicad_pcb
+    kicad-cli pcb export drill --excellon-separate-th --drill-origin plot -o OUT/ boatlight.kicad_pcb
 
-`kicad-cli` is `C:/Program Files/KiCad/10.0/bin/kicad-cli.exe`. Zip the files flat, with the names above. To see what changed, compare with the old zip after dropping the date and generator lines.
+`kicad-cli` is `C:/Program Files/KiCad/10.0/bin/kicad-cli.exe`. The origin options keep the gerbers in the same frame as cpl.csv; without them the d18650 copper lands 40, 15 mm off the parts. Zip the files flat, with the names above. To see what changed, compare with the old zip after dropping the date and generator lines.
 
 **Uploading.** The page has file inputs only. Serve the three files locally and hand them to the inputs from inside the page:
 

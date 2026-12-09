@@ -38,14 +38,19 @@ WHITE_TINTS = {4000: [1.0, 0.88, 0.74], 3000: [1.0, 0.65, 0.30]}
 
 
 def pcb_positions(pcb, refs):
-    """Board x, y (mm) of each reference designator, read from a .kicad_pcb file."""
+    """Board x, y (mm) of each reference designator, read from a .kicad_pcb file.
+
+    Measured from the drill/place origin (aux_axis_origin), the same frame as cpl.csv and the gerbers,
+    so moving the board on its sheet does not move the LEDs here."""
     text = pcb.read_text(encoding="utf-8")
+    o = re.search(r'\(aux_axis_origin ([-\d.]+) ([-\d.]+)\)', text)
+    ox, oy = (float(o.group(1)), float(o.group(2))) if o else (0.0, 0.0)
     pos = {}
     for m in re.finditer(r'\(footprint "[^"]+"(.*?)\(at ([-\d.]+) ([-\d.]+)(?: [-\d.]+)?\)', text, re.S):
         tail = text[m.end():m.end() + 4000]
         r = re.search(r'\(property "Reference" "([^"]+)"', tail)
         if r and r.group(1) in refs:
-            pos[r.group(1)] = (float(m.group(2)), float(m.group(3)))
+            pos[r.group(1)] = (round(float(m.group(2)) - ox, 4), round(float(m.group(3)) - oy, 4))
     missing = [r for r in refs if r not in pos]
     if missing:
         raise SystemExit(f"{pcb}: no footprint {', '.join(missing)}")
