@@ -1,10 +1,11 @@
 #!/bin/sh
-# Refuse a commit whose staged schematic changes leave netlist.md out of date.
+# Refuse a commit whose staged schematic changes leave netlist.md, schematic.png or netlabels.png out of date.
 # Enable once per clone:  git config core.hooksPath .githooks
 top=$(git rev-parse --show-toplevel)
 py="$top/.venv/Scripts/python.exe"; [ -x "$py" ] || py="$top/.venv/bin/python"; [ -x "$py" ] || py=python
 schs=$(git diff --cached --name-only --diff-filter=ACM -- '*.kicad_sch' | grep -v '/.history/')
-[ -z "$schs" ] && exit 0
+lays=$(git diff --cached --name-only --diff-filter=ACM -- '*netlabels.json')
+[ -z "$schs$lays" ] && exit 0
 status=0
 for s in $schs; do
   d=$(dirname "$s")
@@ -16,6 +17,19 @@ for s in $schs; do
   "$py" -I "$top/common/fab/netlist_md.py" --check "$tmp/$(basename "$s")" >/dev/null 2>&1 || {
     echo "pre-commit: $d/netlist.md does not match $s."
     echo "  Run: python common/fab/netlist_md.py $s   then stage netlist.md"
+    status=1; }
+  rm -rf "$tmp"
+done
+# projects that keep a netlabels.json also keep two pictures; check the staged files, not the working copy
+for d in $(for f in $schs $lays; do dirname "$f"; done | sort -u); do
+  git cat-file -e ":$d/netlabels.json" 2>/dev/null || continue
+  s=$(git ls-files -- "$d/*.kicad_sch" | head -n 1)
+  [ -z "$s" ] && continue
+  tmp=$(mktemp -d); git show ":$s" > "$tmp/$(basename "$s")"
+  for f in netlabels.json netlabels.png schematic.png; do git show ":$d/$f" > "$tmp/$f" 2>/dev/null; done
+  out=$("$py" -I "$top/common/fab/netlabels.py" --check "$tmp/$(basename "$s")" 2>&1) || {
+    echo "pre-commit: $d: $out"
+    echo "  Run: .venv/Scripts/python.exe common/fab/netlabels.py $s   then stage schematic.png and netlabels.png"
     status=1; }
   rm -rf "$tmp"
 done

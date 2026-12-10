@@ -1,0 +1,462 @@
+{
+ "title_block": [
+  300,
+  253,
+  408,
+  285
+ ],
+ "spare": [
+  300,
+  236
+ ],
+ "source_notes": [
+  "Buttons: SW1 power (PWR_BTN), SW2 mode (MODE_BTN)",
+  "CHARGING & PROTECTION",
+  "Cell protection: XB5352A single chip (low side)",
+  "Charger: IP2312U buck, 4.2 V\nRICHG = R5 100k || R30 1M = 90.9k: 1.49 A\nTH1 100k B3950 NTC at the cell || R31 100k:\n  11 C no charge, 45 C half rate, 48 C stop\nR32 0.5 + C24 BAT filter, R29 TEST to VBAT\nR28 2.2 + C23 10uF VBUS snubber",
+  "D31 red (charging): D1 pin,\n  R6 470 ohm (current set by IP2312U pin)\nD32 green (full): D2 pin drives Q8\n  (R33 100k pull-down); VBUS,\n  R7 || R36-R38 = 118 ohm, D32, Q8: ~16 mA",
+  "GREEN SIDELIGHT (STARBOARD)",
+  "Green/white driver: one TPS61165, 2.55 ohm sense = 78 mA\nQ4 switches green (NAV_EN), Q5 switches white (STERN_EN)",
+  "MODE LOGIC",
+  "Mode control (from the preliminary design): SW1 toggles U6, which switches VLED through Q6; U9 clears it below 3.0 V at the cell\n(U9 VIN taken from BAT_RAW, ahead of Q2, so Q2's drop under load does not raise the cutoff).\nSW2 toggles U8: NAV_EN (red + green) or STERN_EN (white); U8 powers up in nav and keeps the mode while off.",
+  "R39, R40: bleed an unused port's VBUS to 0 V",
+  "R41, D36: hold U2's VM near 0 V\nwith a reversed cell and USB in",
+  "RED SIDELIGHT (PORT)",
+  "Red driver: TPS61165, 2 strings of 6 (150 mA LEDs), 10 ohm ballast each\nR14 2.2 || R15 10 = 1.80 ohm sense = 111 mA (55 mA per string; one string open: 111 mA, LED rated 150 mA).\nCTRL (RED_CTRL) from VLED via R27, pulled low by Q7 in stern: no CTRL current while the light is off",
+  "Reset squaring: U5D + U5C turn NCLR into a fast clear edge for U8,",
+  "Reverse polarity: AO3401A high side, AO3400A gate pull\n(Q3 source at the cell's -, through R11)",
+  "String 1: D20, D22 (F.Cu), D24, D26 (B.Cu)",
+  "String 2: D21, D23 (F.Cu), D25, D27 (B.Cu)",
+  "String A: D4-D9",
+  "String B: D12-D17",
+  "U5E + U5F do the same from PWR_CLR for U6.",
+  "USB INPUT & CONTROLS",
+  "USB-C in: 5.1k Rd on CC, SS54 OR, SMF5.0A TVS",
+  "WHITE STERN LIGHT"
+ ],
+ "headers": [
+  [
+   "USB INPUT & CONTROLS",
+   14,
+   20
+  ],
+  [
+   "CHARGER",
+   119.38,
+   20
+  ],
+  [
+   "MODE LOGIC",
+   246.38,
+   20
+  ],
+  [
+   "RED SIDELIGHT (PORT)",
+   14,
+   121
+  ],
+  [
+   "GREEN SIDELIGHT (STARBOARD) & WHITE STERN LIGHT",
+   142.24,
+   154
+  ],
+  [
+   "CELL PROTECTION & REVERSE POLARITY",
+   281.94,
+   154
+  ],
+  [
+   "BOARD ITEMS: fiducials and test points",
+   14,
+   252
+  ]
+ ],
+ "notes": [
+  [
+   "USB-C in: 5.1k Rd on CC, SS54 OR, SMF5.0A TVS\nR39, R40: bleed an unused port's VBUS to 0 V\nSW1 power (PWR_BTN), SW2 mode (MODE_BTN)",
+   14,
+   24
+  ],
+  [
+   "Charger: IP2312U buck, 4.2 V",
+   119.38,
+   24
+  ],
+  [
+   "SW1 toggles U6, which switches VLED through Q6; U9 clears it below 3.0 V at the cell (VIN from BAT_RAW, ahead of Q2).\nSW2 toggles U8: NAV_EN (red + green) or STERN_EN (white); U8 powers up in nav and keeps the mode while off.\nU5D + U5C turn NCLR into a fast clear edge for U8; U5E + U5F do the same from PWR_CLR for U6.",
+   246.38,
+   24
+  ],
+  [
+   "TPS61165, 2 strings of 6 (150 mA LEDs), 10 ohm ballast each; R14 || R15 = 1.80 ohm sense = 111 mA\nRED_CTRL from VLED via R27, pulled low by Q7 in stern. String A: D4-D9, string B: D12-D17",
+   14,
+   125
+  ],
+  [
+   "One TPS61165, R16 || R17 = 2.55 ohm sense = 78 mA. Q4 switches green (NAV_EN), Q5 white (STERN_EN)\nWhite string 1: D20, D22 (F.Cu), D24, D26 (B.Cu); string 2: D21, D23 (F.Cu), D25, D27 (B.Cu)",
+   142.24,
+   160
+  ],
+  [
+   "XB5352A single chip (low side); AO3401A high side, AO3400A gate pull (Q3 source at the cell's -, through R11)\nR41, D36: hold U2's VM near 0 V with a reversed cell and USB in",
+   281.94,
+   160
+  ],
+  [
+   "RICHG = R5 100k || R30 1M = 90.9k: 1.49 A\nTH1 100k B3950 NTC at the cell || R31 100k:\n  11 C no charge, 45 C half rate, 48 C stop\nR32 0.5 + C24 BAT filter, R29 TEST to VBAT\nR28 2.2 + C23 10uF VBUS snubber\nD31 red (charging): D1 pin, R6 470 ohm\nD32 green (full): D2 pin drives Q8,\n  R7 || R36-R38 = 118 ohm: ~16 mA",
+   119.38,
+   97
+  ]
+ ],
+ "blocks": {
+  "J1": [
+   33.02,
+   46
+  ],
+  "J2": [
+   33.02,
+   81
+  ],
+  "U1": [
+   140,
+   42
+  ],
+  "Q8": [
+   140,
+   78
+  ],
+  "U5:1": [
+   270,
+   45
+  ],
+  "U5:2": [
+   270,
+   60
+  ],
+  "U5:4": [
+   270,
+   75
+  ],
+  "U5:3": [
+   270,
+   90
+  ],
+  "U5:5": [
+   270,
+   105
+  ],
+  "U5:6": [
+   270,
+   120
+  ],
+  "U5:7": [
+   392.43,
+   132
+  ],
+  "U6": [
+   316,
+   52
+  ],
+  "U8": [
+   316,
+   89
+  ],
+  "U9": [
+   314,
+   122
+  ],
+  "Q6": [
+   352,
+   135
+  ],
+  "U3": [
+   36,
+   146
+  ],
+  "Q7": [
+   36,
+   176
+  ],
+  "U4": [
+   165,
+   180
+  ],
+  "Q4": [
+   165,
+   209
+  ],
+  "Q5": [
+   165,
+   233
+  ],
+  "Q1": [
+   165,
+   257
+  ],
+  "U2": [
+   304,
+   178
+  ],
+  "Q2": [
+   304,
+   202
+  ],
+  "Q3": [
+   304,
+   226
+  ],
+  "FID1": [
+   17.78,
+   264.16
+  ],
+  "FID2": [
+   38.1,
+   264.16
+  ],
+  "FID3": [
+   58.42,
+   264.16
+  ],
+  "FID4": [
+   78.74000000000001,
+   264.16
+  ],
+  "FID5": [
+   99.06,
+   264.16
+  ],
+  "FID6": [
+   119.38,
+   264.16
+  ]
+ },
+ "columns": [
+  {
+   "x": 69.85,
+   "y": 43,
+   "refs": [
+    "R1",
+    "R2",
+    "R39",
+    "D28",
+    "R3",
+    "R4",
+    "R40",
+    "D29"
+   ]
+  },
+  {
+   "x": 99.06,
+   "y": 43,
+   "refs": [
+    "D30",
+    "C1",
+    "SW1",
+    "SW2",
+    "flag:VBUS",
+    "flag:GND"
+   ]
+  },
+  {
+   "x": 185.42,
+   "y": 36,
+   "refs": [
+    "C21",
+    "R28",
+    "C23",
+    "L3",
+    "C22",
+    "C2",
+    "R29",
+    "R32",
+    "C24",
+    "R5",
+    "R30"
+   ]
+  },
+  {
+   "x": 222.25,
+   "y": 36,
+   "refs": [
+    "TH1",
+    "R31",
+    "R6",
+    "D31",
+    "R7",
+    "R36",
+    "R37",
+    "R38",
+    "D32",
+    "R33",
+    "flag:VBAT",
+    "flag:CHG_BAT"
+   ]
+  },
+  {
+   "x": 358.14,
+   "y": 44,
+   "refs": [
+    "R20",
+    "C10",
+    "R23",
+    "C13",
+    "R25",
+    "C15",
+    "R24",
+    "C14",
+    "flag:SUPV_VDD"
+   ]
+  },
+  {
+   "x": 392.43,
+   "y": 44,
+   "refs": [
+    "R21",
+    "C11",
+    "R22",
+    "C12",
+    "C18",
+    "C19",
+    "C20",
+    "flag:VLED"
+   ]
+  },
+  {
+   "x": 86.36,
+   "y": 139.7,
+   "refs": [
+    "L1",
+    "C4",
+    "D34",
+    "C5",
+    "R34",
+    "C25",
+    "C6",
+    "R27",
+    "R12",
+    "R13",
+    "R14",
+    "R15"
+   ]
+  },
+  {
+   "x": 121.92,
+   "y": 139.7,
+   "refs": [
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "D8",
+    "D9",
+    "D12",
+    "D13",
+    "D14",
+    "D15",
+    "D16",
+    "D17"
+   ]
+  },
+  {
+   "x": 209.55,
+   "y": 174,
+   "refs": [
+    "L2",
+    "C7",
+    "D35",
+    "C8",
+    "R35",
+    "C26",
+    "C9",
+    "R16",
+    "R17",
+    "R9",
+    "R18",
+    "R19"
+   ]
+  },
+  {
+   "x": 247.65,
+   "y": 174,
+   "refs": [
+    "D1",
+    "D2",
+    "D3",
+    "D20",
+    "D22",
+    "D24",
+    "D26",
+    "D21",
+    "D23",
+    "D25",
+    "D27"
+   ]
+  },
+  {
+   "x": 347.98,
+   "y": 174,
+   "refs": [
+    "BT1",
+    "R8",
+    "C3",
+    "R41",
+    "D36",
+    "R10",
+    "R26",
+    "R11"
+   ]
+  },
+  {
+   "x": 387.35,
+   "y": 174,
+   "refs": [
+    "D33",
+    "flag:DW_VCC",
+    "flag:BAT_N"
+   ]
+  },
+  {
+   "x": 21.59,
+   "y": 275.59,
+   "refs": [
+    "TP1"
+   ]
+  },
+  {
+   "x": 49.53,
+   "y": 275.59,
+   "refs": [
+    "TP2"
+   ]
+  },
+  {
+   "x": 77.47,
+   "y": 275.59,
+   "refs": [
+    "TP3"
+   ]
+  },
+  {
+   "x": 105.41000000000001,
+   "y": 275.59,
+   "refs": [
+    "TP4"
+   ]
+  }
+ ],
+ "stubs": {
+  "J1": [
+   "A12",
+   "B12",
+   "SH"
+  ],
+  "J2": [
+   "A12",
+   "B12",
+   "SH"
+  ]
+ },
+ "label_left": [
+  "U9.3"
+ ]
+}
