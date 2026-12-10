@@ -13,7 +13,13 @@ Usage:  "C:/Program Files/KiCad/10.0/bin/python.exe" -I common/fab/export_pcbway
   BOARD       for example designs/preliminary/combined/kicad/boatlight.kicad_pcb
   OUT_DIR     a scratch folder (it is deleted first); copy the four files into the board's fab/pcbway/
 """
-import csv, importlib.util, os, shutil, sys, types
+import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+
+import csv, importlib.util, os, shutil, types
 plug, board_path, out = sys.argv[1:4]
 pkg = types.ModuleType("pcbwaytk"); pkg.__path__ = [plug]; sys.modules["pcbwaytk"] = pkg
 for name in ("config", "utils", "process"):

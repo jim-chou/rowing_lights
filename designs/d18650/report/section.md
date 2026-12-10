@@ -98,9 +98,9 @@ Option A is two combined boards per boat; Option B is one nav and one stern boar
 
 | Board | Per boat | Parts | Part numbers (feeder fees) | Joints | Parts per board |
 | --- | --- | --- | --- | --- | --- |
-| A: Combined | 2 | 118 | 41 | 319 | $12.48 |
-| B: Nav (red, green) | 1 | 95 | 38 | 261 | $11.00 |
-| B: Stern (white) | 1 | 78 | 38 | 211 | $5.81 |
+| A: Combined | 2 | 120 | 39 | 323 | $12.26 |
+| B: Nav (red, green) | 1 | 98 | 37 | 267 | $10.68 |
+| B: Stern (white) | 1 | 81 | 36 | 217 | $6.02 |
 
 - **Not on either split board:** the mode switch (SW2, R21, C11, U8 and its decoupling C20, R22, C12) and the red-disable FET Q7. The light comes on in its one mode with the power button.
 - **Not on the nav board:** the white strings D20–D27 with their ballast R18 and R19, the white switch Q5, the stern current step Q1 and R9, and the green switch Q4 (the green string goes straight to the driver's sense node).
@@ -189,7 +189,7 @@ Option A beats RowKraft from about 11 boats ($76.38 against $76.76 per boat) and
 | Item | Assumption |
 | --- | --- |
 | Parts | $124.59 for 10 boards in JLCPCB's quote of 2026-12-09, 4:30 pm (the third that day, after the snubbers and the part-number merge), including the spares JLCPCB buys: $12.46 per board, 118 parts on 41 JLCPCB part numbers. The value changes since (design.json changed_after_quote: R9, R20, R21, R25, R26 onto existing lines, R23 to 100 kΩ, C5/C8/C14 to the Basic X5R part) and the two added USB bleeders R39 and R40 bring it to 120 parts on 39 part numbers and $12.26 per board; the cell holder BT1 is $1.28 of that. Nav and stern boards: each line's cost shared equally among its parts, with lines that lose all their parts dropped; JLCPCB's spares and minimum quantities on the smaller lines are ignored, so the split boards' parts are slightly understated. Every line's cost is as the quote page showed it (quote_lines.json). Volume price breaks would lower larger orders |
-| Assembly | Per order and board design: $51.50 setup, $16.54 stencils, and a $1.55 feeder-loading fee for each part number (39 on the combined board, $60.45; 37 on the nav board, $57.35; 36 on the stern board, $55.80), which Standard assembly charges on Basic and Extended parts alike. Per board: $0.62 machine placement for the combined board's 319 joints (pro rata for the others), $0.05 packaging and $0.06 for the two USB-C sockets. No fixture, hand-soldering or manual assembly charge |
+| Assembly | Per order and board design: $51.50 setup, $16.54 stencils, and a $1.55 feeder-loading fee for each part number (39 on the combined board, $60.45; 37 on the nav board, $57.35; 36 on the stern board, $55.80), which Standard assembly charges on Basic and Extended parts alike. Per board: $0.62 machine placement for the 319 joints quoted (pro rata for the 323 of today's combined board and for the others), $0.05 packaging and $0.06 for the two USB-C sockets. No fixture, hand-soldering or manual assembly charge |
 | Bare boards | $8 for 5, $10 for 10, $16 for 20, $30 for 50, $50 for 100; other sizes rounded up to a batch of 5 and estimated between those; 200 boards estimated at $0.40 each |
 | Tariffs | 37.5% on the assembled boards, classed as parts of marine navigation lights (HTS 8531.90.30.00); 90% on stencils (JLCPCB's prepaid US rate, updated 2026-03-17) |
 | JLCPCB shipping and brokerage | One combined DHL DDP shipment, $30 + $1 per board, and $40 per shipment for customs clearance |
@@ -211,7 +211,7 @@ Option A beats RowKraft from about 11 boats ($76.38 against $76.76 per boat) and
 ## Sources and basis
 
 - designs/d18650/design.json: power, drivers, studies (sidelight_leds, sidelight_2nm, stern_white_leds, shared_white_driver, multichannel_drivers, charger_18650, runtime_ncr18650ga), open_decisions and key_figures. Each entry there names its datasheets.
-- designs/d18650/sim/README.md: mode-change simulation, Dec 8, 2026.
+- designs/d18650/sim/README.md: driver, mode-change, copper-path and switch-node simulations, last run Dec 9, 2026.
 - common/optics/sidelight_cylinder_model.py: the cylinder model behind the intensity figures.
 - [MYOUNG BH-18650-B1BA002 holder datasheet](https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2204021730_MYOUNG-BH-18650-B1BA002_C2988620.pdf)
 - Panasonic NCR18650GA datasheet and lygte-info.dk discharge measurements, for the cell.

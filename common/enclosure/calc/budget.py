@@ -1,3 +1,18 @@
+"""Power budget, string currents and intensity at the COLREGs check points (enclosure report, sections 3 and 4).
+
+Six red and six green straw-hat LEDs on boost drivers from one 1200 mAh cell for 8 h, with and
+without a vertical lens. Prints the tables; writes nothing.
+
+Run: .venv/Scripts/python.exe -I common/enclosure/calc/budget.py
+"""
+import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+if __name__ == "__main__" and sys.argv[1:]:
+    sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (this script takes none; see --help)")
+
 import math
 V_CELL,I_CELL,ETA=3.7,0.150,0.85
 I_OVH=0.005

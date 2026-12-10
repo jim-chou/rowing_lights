@@ -20,11 +20,16 @@ C15850 since the 2026-12-09 part-line merge, was 4.7 uF; modelled at nominal, as
 Switch-node snubber 10 ohm + 220 pF to GND on each driver (R34/C25 on U3, R35/C26 on U4, added
 2026-12-09); case parameter csnub (0 = without).
 """
+import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+
 import json
 import math
 import os
 import re
-import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "common", "sim"))
 import ngs  # noqa: E402

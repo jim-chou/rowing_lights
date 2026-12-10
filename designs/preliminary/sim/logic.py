@@ -14,8 +14,17 @@ Modelled from the current schematic:
   threshold 1.2 V, 2.5 ms shutdown delay, 6.8 ms soft-start ramp, UVLO 2.20/2.27 V.
 Logic gates are behavioural: Schmitt thresholds are fractions of the local VCC; the D flip-flop is
 a master-slave pair clocked at VCC/2; outputs drive through 25 ohm.
+
+Usage, from this folder:  python logic.py CASES.json
+Writes lg_LABEL.npz for each case, read by dip.py, lg_an.py, sup_an.py and plot_logic.py.
 """
-import os, sys, json
+import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+
+import os, json
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "common", "sim"))  # ngs.py
 import ngs
@@ -107,7 +116,7 @@ Ssup pwr_clr 0 sgi 0 SWC
 """
 
 
-def netlist(vbat=3.7, sw1=(), sw2=(), bounce=1e-3, tstop=1.6, vtp=0.6, vtm=0.35, p_nav=1.12, p_st=0.68,
+def netlist(vbat=3.7, sw1=(), sw2=(), bounce=1e-3, tstop=1.6, vtp=0.6, vtm=0.35, p_nav=1.20, p_st=0.68,
             rbat=0.12, lbat=200e-9, vleak_ua=0, rbleed=0, memory=False, ctrl_pd=0, btn_rail=None,
             sup=False, sup_rc=True, vb_ramp="", q3_rg=47e3, q3_cgs=100e-9, r21=1e6):
     mr = "vbat" if memory else "vled"   # rail for U5, U6, R8, R9

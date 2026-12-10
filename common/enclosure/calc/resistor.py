@@ -1,3 +1,18 @@
+"""Resistor drive over an 8 h discharge of one 1200 mAh cell (enclosure report, section A2).
+
+Searches for the red and green resistors that give equal flux at hour 8, then prints the discharge
+for typical and worst-case LEDs. Writes nothing.
+
+Run: .venv/Scripts/python.exe -I common/enclosure/calc/resistor.py
+"""
+import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+if __name__ == "__main__" and sys.argv[1:]:
+    sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (this script takes none; see --help)")
+
 import math
 # OCV vs SoC (generic LCO/NMC at ~C/8)
 OCV=[(1.0,4.20),(0.9,4.06),(0.8,3.96),(0.7,3.88),(0.6,3.81),(0.5,3.76),(0.4,3.72),(0.3,3.68),(0.2,3.62),(0.1,3.48),(0.05,3.36),(0.0,3.00)]

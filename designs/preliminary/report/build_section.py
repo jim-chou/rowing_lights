@@ -7,6 +7,13 @@ See report/section.py for the steps. This file supplies the design's row of the 
 written from design.json, the board.json files, the cost model and the KiCad layout.
 """
 import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+if __name__ == "__main__" and (bad := {a for a in sys.argv[1:] if a.startswith("-")} - {"--renders", "--no-compile", "--html-only"}):
+    sys.exit(f"unknown options: {' '.join(sorted(bad))} (see --help)")
+
 from pathlib import Path
 
 DESIGN = "preliminary"

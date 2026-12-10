@@ -10,9 +10,14 @@ https://cart.jlcpcb.com to read them (CORS, including Chrome's private-network p
 Usage:  .venv/Scripts/python.exe -I common/fab/serve_fab.py designs/d18650/combined/fab/jlcpcb
 Run it in the background and stop it (by its own PID or task) when the upload is done.
 """
+import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+
 import http.server
 import os
-import sys
 
 if len(sys.argv) < 2:
     sys.exit(__doc__)

@@ -17,7 +17,15 @@ R35 -> C26 on F.Cu -> F.Cu GND pour -> via -> U4 pin 4, about 17 mm and 2 vias),
 
 Usage: python ringing.py  (writes results_ringing.json)
 """
-import os, sys, json, re
+import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+if __name__ == "__main__" and sys.argv[1:]:
+    sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (this script takes none; see --help)")
+
+import os, json, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'common', 'sim'))
 import ngs
@@ -84,7 +92,8 @@ CASES = [
     ('red U3, first routing (C5 11 mm away: 21.4 mm loop, 2 vias)', dict(vin=3.0, vout=12.8, ipk=0.6, lloop=22.4e-9)),
     ('red U3, routed with C5 beside D34 (8.9 mm loop, 0 vias)', dict(vin=3.0, vout=12.8, ipk=0.6, lloop=8.9e-9)),
     ('red U3, routed, pessimistic 1.5 nH/mm', dict(vin=3.0, vout=12.8, ipk=0.6, lloop=13.4e-9)),
-    # green/white driver U4: stern 129 mA at VOUT about 12.3 V; 3.0 V cell, about 0.7 A peak
+    # green/white driver U4: stern 117 mA at VOUT about 12.2 V; 3.0 V cell, 0.67 A peak (drivers.py).
+    # Kept at the 12.3 V and 0.7 A of the earlier 129 mA, slightly pessimistic.
     ('green/white U4, first routing (19.6 mm loop)', dict(vin=3.0, vout=12.3, ipk=0.7, lloop=19.6e-9)),
     ('green/white U4, routed with C8 beside D35 (10.0 mm loop, 0 vias)', dict(vin=3.0, vout=12.3, ipk=0.7, lloop=10.0e-9)),
     ('green/white U4, routed, pessimistic 1.5 nH/mm', dict(vin=3.0, vout=12.3, ipk=0.7, lloop=15.0e-9)),

@@ -6,10 +6,15 @@ Usage:  python common/fab/make_parts.py FAB_DIR [path to jlcpcb.db]
 JLCPCB columns are refreshed from the database. The PCBWay and Notes columns
 are filled in by hand and are kept (matched by MPN) when the file is rebuilt.
 """
+import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+
 import csv
 import os
 import sqlite3
-import sys
 from pathlib import Path
 
 if len(sys.argv) < 2:

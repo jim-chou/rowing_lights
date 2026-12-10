@@ -11,7 +11,15 @@ and two LED-current sets: 1200 mAh (first estimate, about 150 mA average) and 10
 on the board, about 120 mA average; red currents scaled by 0.8).
 Run: .venv/Scripts/python.exe -I common/enclosure/calc/rowkraft_cases.py
 """
-import sys, pathlib
+import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+if __name__ == "__main__" and sys.argv[1:]:
+    sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (this script takes none; see --help)")
+
+import pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import rowkraft
 from rowkraft import model

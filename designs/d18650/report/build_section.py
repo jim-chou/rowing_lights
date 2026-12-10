@@ -8,6 +8,13 @@ from design.json (build/open_decisions.md, build/cost_status.md) and the design'
 overview, from design.json key_figures, the board.json files and the KiCad layout.
 """
 import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+if __name__ == "__main__" and (bad := {a for a in sys.argv[1:] if a.startswith("-")} - {"--renders", "--no-compile", "--html-only"}):
+    sys.exit(f"unknown options: {' '.join(sorted(bad))} (see --help)")
+
 from pathlib import Path
 
 DESIGN = "d18650"

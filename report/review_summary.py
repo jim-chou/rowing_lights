@@ -13,9 +13,16 @@ Markdown, never the PDF. For each summary this script
   - renders the rest with report/mdconv.py and the design report's stylesheet, adding `code` spans
     and a colour for each status, and prints it to PDF with Edge or Chrome (as report/build.py does).
 """
+import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+if __name__ == "__main__" and set(sys.argv[1:]) - {"--html"}:
+    sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (see --help)")
+
 import html
 import re
-import sys
 import time
 from pathlib import Path
 

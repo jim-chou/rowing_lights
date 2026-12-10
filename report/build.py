@@ -22,13 +22,20 @@ No packages to install: the Markdown subset is converted by report/mdconv.py, ch
 SVG, and Microsoft Edge (or Chrome) prints the HTML to PDF in headless mode. Set BROWSER to use
 another Chromium. The renders need numpy and Pillow: report/section.py runs them with KiCad's Python.
 """
+import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+if __name__ == "__main__" and (bad := {a for a in sys.argv[1:] if a.startswith("-")} - {"--design", "--all", "--renders", "--html-only"}):
+    sys.exit(f"unknown options: {' '.join(sorted(bad))} (see --help)")
+
 import html
 import json
 import os
 import re
 import shutil
 import subprocess
-import sys
 import tempfile
 import time
 from pathlib import Path

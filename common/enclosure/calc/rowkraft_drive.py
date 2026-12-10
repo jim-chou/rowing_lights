@@ -18,6 +18,12 @@ Run: .venv/Scripts/python.exe -I common/enclosure/calc/rowkraft_drive.py [--chec
 """
 import sys
 
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+if __name__ == "__main__" and set(sys.argv[1:]) - {"--check"}:
+    sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (see --help)")
+
 OCV = [(1.00, 4.18), (0.90, 4.05), (0.80, 3.96), (0.70, 3.89), (0.60, 3.82), (0.50, 3.77), (0.40, 3.73),
        (0.30, 3.69), (0.20, 3.65), (0.10, 3.57), (0.05, 3.45), (0.02, 3.25), (0.00, 3.00)]
 LED = {"red": (1.767, 9.1), "green": (2.61, 13.3), "white": (2.62, 13.3)}       # V0, Rd (ohm)

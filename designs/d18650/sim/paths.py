@@ -19,6 +19,14 @@ Method
 - Inductance: microstrip over the opposite layer's pour (1.53 mm FR-4, er 4.5), summed along the
   segments carrying at least half the path current. Rough: the opposite pour is not continuous.
 """
+import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+if __name__ == "__main__" and sys.argv[1:]:
+    sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (this script takes none; see --help)")
+
 import json, math, os, heapq
 import numpy as np
 from PIL import Image, ImageDraw
@@ -327,6 +335,7 @@ results['charge'] = [
 ]
 
 R1 = 0.111 / 2
+W1 = WHITE['i_led'] / 2
 OUT = [
     ('VOUT_RED: D34 -> both red strings', '/VOUT_RED', [('D34', '1')], [(('D4', '2'), R1), (('D12', '2'), R1)]),
 ] + [(f'{n} (red string 1)', n, [(a, '1')], [((b_, '2'), R1)]) for n, a, b_ in
@@ -337,19 +346,19 @@ OUT = [
     ('RED2_K: D17 -> R13', '/RED2_K', [('D17', '1')], [(('R13', '1'), R1)]),
     ('FB_RED: R12/R13 -> R14/R15 (nav)', '/FB_RED', [('R12', '2')], [(('R14', '1'), 0.111 * 10 / 12.2), (('R15', '1'), 0.111 * 2.2 / 12.2)]),
     ('VOUT_GW: D35 -> green string (nav)', '/VOUT_GW', [('D35', '1')], [(('D1', '2'), 0.078)]),
-    ('VOUT_GW: D35 -> R18/R19 white (stern)', '/VOUT_GW', [('D35', '1')], [(('R18', '1'), 0.0645), (('R19', '1'), 0.0645)]),
+    ('VOUT_GW: D35 -> R18/R19 white (stern)', '/VOUT_GW', [('D35', '1')], [(('R18', '1'), W1), (('R19', '1'), W1)]),
     ('Net-(D1-K) (green)', 'Net-(D1-K)', [('D1', '1')], [(('D2', '2'), 0.078)]),
     ('Net-(D2-K) (green)', 'Net-(D2-K)', [('D2', '1')], [(('D3', '2'), 0.078)]),
     ('GREEN_K: D3 -> Q4', '/GREEN_K', [('D3', '1')], [(('Q4', '3'), 0.078)]),
-    ('WH1_A: R18 -> D20', '/WH1_A', [('R18', '2')], [(('D20', '2'), 0.0645)]),
-    ('Net-(D20-K) (white 1)', 'Net-(D20-K)', [('D20', '1')], [(('D22', '2'), 0.0645)]),
-    ('Net-(D22-K) (white 1)', 'Net-(D22-K)', [('D22', '1')], [(('D24', '2'), 0.0645)]),
-    ('Net-(D24-K) (white 1)', 'Net-(D24-K)', [('D24', '1')], [(('D26', '2'), 0.0645)]),
-    ('WH2_A: R19 -> D21', '/WH2_A', [('R19', '2')], [(('D21', '2'), 0.0645)]),
-    ('Net-(D21-K) (white 2)', 'Net-(D21-K)', [('D21', '1')], [(('D23', '2'), 0.0645)]),
-    ('Net-(D23-K) (white 2)', 'Net-(D23-K)', [('D23', '1')], [(('D25', '2'), 0.0645)]),
-    ('Net-(D25-K) (white 2)', 'Net-(D25-K)', [('D25', '1')], [(('D27', '2'), 0.0645)]),
-    ('WHITE_K: D26/D27 -> Q5', '/WHITE_K', [('Q5', '3')], [(('D26', '1'), 0.0645), (('D27', '1'), 0.0645)]),
+    ('WH1_A: R18 -> D20', '/WH1_A', [('R18', '2')], [(('D20', '2'), W1)]),
+    ('Net-(D20-K) (white 1)', 'Net-(D20-K)', [('D20', '1')], [(('D22', '2'), W1)]),
+    ('Net-(D22-K) (white 1)', 'Net-(D22-K)', [('D22', '1')], [(('D24', '2'), W1)]),
+    ('Net-(D24-K) (white 1)', 'Net-(D24-K)', [('D24', '1')], [(('D26', '2'), W1)]),
+    ('WH2_A: R19 -> D21', '/WH2_A', [('R19', '2')], [(('D21', '2'), W1)]),
+    ('Net-(D21-K) (white 2)', 'Net-(D21-K)', [('D21', '1')], [(('D23', '2'), W1)]),
+    ('Net-(D23-K) (white 2)', 'Net-(D23-K)', [('D23', '1')], [(('D25', '2'), W1)]),
+    ('Net-(D25-K) (white 2)', 'Net-(D25-K)', [('D25', '1')], [(('D27', '2'), W1)]),
+    ('WHITE_K: D26/D27 -> Q5', '/WHITE_K', [('Q5', '3')], [(('D26', '1'), W1), (('D27', '1'), W1)]),
 ]
 for name, net, src, sinks in OUT:
     results['outputs'][name] = analyse(name, net, src, sinks)

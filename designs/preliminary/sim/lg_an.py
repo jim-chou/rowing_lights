@@ -1,4 +1,17 @@
-import sys, numpy as np
+"""Table of node voltages, button edges and the current peaks of one logic.py case.
+
+Usage, from this folder:  python lg_an.py LABEL [TIMES] [RAIL]
+  LABEL  a case label from logic.py; reads lg_LABEL.npz
+  TIMES  comma-separated times in seconds to tabulate, for example 0.05,0.3,0.6
+  RAIL   the mode button logic's supply: vled (default) or vbat
+"""
+import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+
+import numpy as np
 lab = sys.argv[1]
 z = np.load(f"lg_{lab}.npz"); t = z["t"]
 def at(n, tt): return float(np.interp(tt, t, z[n]))

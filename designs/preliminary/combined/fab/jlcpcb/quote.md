@@ -1,6 +1,6 @@
 # JLCPCB: combined board
 
-> **Files changed after this quote (2026-12-08 afternoon):** the board now adds R25, R26 and C23 (all Basic parts), moves the sidelight LEDs and J1, and adds fiducials and test pads. Re-upload the current files in this folder before ordering; the price change should be a few cents per board.
+> **Files changed after this quote (2026-12-08 afternoon):** the board now adds R25, R26 and C23 (all Basic parts) and two red LEDs (D32, D33), moves the sidelight LEDs and J1, and adds fiducials and test pads. Re-upload the current files in this folder before ordering; the price change should be a few cents per board.
 
 ## Online quote, 2026-12-08 about 8:12 am Austin time
 

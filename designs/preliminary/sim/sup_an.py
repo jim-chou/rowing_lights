@@ -1,4 +1,15 @@
-import sys, numpy as np
+"""Cutoff results from logic.py's waveforms: when the light and U8's /CLR changed, and at what cell voltage.
+
+Usage, from this folder:  python sup_an.py LABEL [LABEL ...]
+  LABEL  a case label from logic.py; reads lg_LABEL.npz
+"""
+import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+
+import numpy as np
 for lab in sys.argv[1:]:
     z = np.load(f"lg_{lab}.npz"); t = z["t"]
     on = z["pwr_n"] < 0.5 * z["vbat"]

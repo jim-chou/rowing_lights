@@ -1,3 +1,18 @@
+"""Intensity of the RowKraft beacon bow light through its white tube (enclosure report, section R3).
+
+model() is used by rowkraft_cases.py. Run directly, it prints the first estimate's geometry for
+several wall transmissions; writes nothing.
+
+Run: .venv/Scripts/python.exe -I common/enclosure/calc/rowkraft.py
+"""
+import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+if __name__ == "__main__" and sys.argv[1:]:
+    sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (this script takes none; see --help)")
+
 import math
 # geometry (mm) estimated from RowKraft photos
 R=24.5; H=78.0          # inner radius, lit (body) height

@@ -21,9 +21,9 @@ ngspice transients of the boatlight, run through KiCad 10's bundled `ngspice.dll
 - **Drivers:** red 40 mA (eight LEDs, R2 and R4 10 Ω each), green 62.5 mA and white 39.2 mA (R3 5.1 Ω), held from 4.2 V down to UVLO. Efficiency is 88–95%. Battery current is 258–509 mA in nav mode and 152–280 mA in stern mode. The red boost needs 88.7% duty in the worst case (2.6 V, high-Vf LEDs; limit 90%). Full numbers are in `results_drivers.json`, regenerated with the eight-LED red string on 2026-12-08.
 - **Mode memory:** U5, U6, R8, R9, C14 and C15 are on VBAT, so the mode is kept while the light is off. Across the 2.7, 3.0, 3.7 and 4.2 V cases, with up to 3 ms of contact bounce, stern and nav each survive a power-off/on cycle.
   - Connecting a battery always starts in nav, because the R9/C17 power-on reset clears U5.
-  - At re-power, VBAT sags by about 0.09 V at most (to 2.61 V in the 2.7 V case, 3.65 V at 3.7 V) with no fast spike. /CLR stays high and the EN lines never flip.
-- **Inrush:** with R26/C23 there is no spike at power-on. The battery current rises to the running draw, peaking at 0.31–0.44 A (before R26/C23: a 3.4–8 A spike for about 12 µs, with VBAT down to 1.85–2.4 V).
-  - Changing from nav to stern while on overlaps the two loads for about 2.5 ms (the TPS61165 shutdown delay). The battery current peaks at 0.33–0.53 A and VBAT sags by 0.11 V at most. The mode still changes cleanly.
+  - At re-power, VBAT sags by about 0.1 V at most (to 2.60 V in the 2.7 V case, 3.64 V at 3.7 V) with no fast spike. /CLR stays high and the EN lines never flip.
+- **Inrush:** with R26/C23 there is no spike at power-on. The battery current rises to the running draw, peaking at 0.33–0.47 A (before R26/C23: a 3.4–8 A spike for about 12 µs, with VBAT down to 1.85–2.4 V).
+  - Changing from nav to stern while on overlaps the two loads for about 2.5 ms (the TPS61165 shutdown delay). The battery current peaks at 0.35–0.56 A and VBAT sags by 0.11 V at most. The mode still changes cleanly.
   - Connecting the battery charges the input capacitors with a 2.3–3.2 A pulse that lasts 14–17 µs of the model's 20 µs battery ramp. VBAT follows the ramp and does not dip afterwards.
 - **Standby:** with the light off, the simulated draw is about 3.7 µA (R5 only).
   - The model's logic outputs are ideal sources, so it leaves out two currents: the high EN line driving its TPS61165 CTRL pull-down (400 kΩ–1.6 MΩ, about 2–9 µA) and the logic chips' own supply current.
@@ -31,11 +31,11 @@ ngspice transients of the boatlight, run through KiCad 10's bundled `ngspice.dll
 
 ## Board changes (2026-12-08)
 
-R21 is now 1 MΩ, R26 47 kΩ and C23 100 nF slow Q3's gate, and R25 47 kΩ sits across Q1. `logic.py` models these by default. `revpol.py` runs the board without R25 and then with R25 at 22k, 47k, 100k and 220k; its 47k block is the board as built, with nav loads of 308 mA at 3.7 V and 392 mA at 3.0 V from `drivers.py`. The figures in this file were rerun with them on 2026-12-08, with 1.12 W nav and 0.68 W stern driver loads (308 mA and 186 mA at 3.7 V, as in `results_drivers.json`). The "was" and "before" figures are from the earlier runs.
+R21 is now 1 MΩ, R26 47 kΩ and C23 100 nF slow Q3's gate, and R25 47 kΩ sits across Q1. `logic.py` models these by default. `revpol.py` runs the board without R25 and then with R25 at 22k, 47k, 100k and 220k; its 47k block is the board as built, with nav loads of 330 mA at 3.7 V and 422 mA at 3.0 V from `drivers.py`. The figures in this file were rerun on 2026-12-09 with 1.20 W nav and 0.68 W stern driver loads (330 mA and 186 mA at 3.7 V, as in `results_drivers.json`). The "was" and "before" figures are from the earlier runs.
 
-The S2 fix (eight red LEDs at 40 mA) raised the nav load to 1.20 W, 330 mA at 3.7 V and 422 mA at 3.0 V. `logic.py` and `revpol.py` still use the 1.12 W / 308 mA nav load and were not rerun. The difference is about 22 mA through about 0.22 Ω of cell and switch resistance, so the nav cutoff moves up by about 5 mV open-circuit; the stern figures are unchanged.
+Until 2026-12-09 `logic.py` and `revpol.py` used the nav load from before the S2 fix (eight red LEDs at 40 mA), 1.12 W or 308 mA at 3.7 V. The higher load moved the nav cutoff up by 5 mV and the turn-on minima down by about 10 mV; the stern figures did not change.
 
-- **Turn-on (R26/C23, τ = 4.7 ms):** the VBAT minimum at turn-on is 3.65 V at 3.7 V (was 2.22 V), 2.93 V at 3.0 V (was 1.96 V) and 4.15 V at 4.2 V (was 2.41 V). The peak battery current at 3.7 V falls from 6.4 A to 0.31 A. VLED reaches 90% in 1.5–2.5 ms.
+- **Turn-on (R26/C23, τ = 4.7 ms):** the VBAT minimum at turn-on is 3.64 V at 3.7 V (was 2.22 V), 2.92 V at 3.0 V (was 1.96 V) and 4.15 V at 4.2 V (was 2.41 V). The peak battery current at 3.7 V falls from 6.4 A to 0.33 A. VLED reaches 90% in 1.5–2.5 ms.
 - **Turn-off:** the battery current is under 10 mA after 3.5–7 ms. The U9 cutoff still trips at 2.93 V at VBAT and the light stays off.
 - **Worst case** (Q3 Vth −0.5 V, 0.25 Ω pack, 3.0 V): about 2.88 V with R26/C23, 1.36 V without. This case is not in the case files and was not rerun.
 - **Jump start (R25):** with USB present, a tripped pack (0 V behind 300 kΩ) now turns Q1 on. Without R25 it never starts. It still starts with a pack as low as 25 kΩ at Q2's maximum threshold.
@@ -46,7 +46,7 @@ The S2 fix (eight red LEDs at 40 mA) raised the nav load to 1.20 W, 330 mA at 3.
 
 U9 (TPV803S, 2.93 V falling, open-drain) pulls U8 /CLR (PWR_CLR) low when the battery runs down. Its VDD comes from VBAT through R24 1k / C22 1 µF (τ = 1 ms).
 
-- **Cutoff point:** the light turns off at about 3.003 V open-circuit in nav mode and 2.974 V in stern mode (1.12 W and 0.68 W driver loads), which is 2.93 V at VBAT under load.
+- **Cutoff point:** the light turns off at about 3.008 V open-circuit in nav mode and 2.974 V in stern mode (1.20 W and 0.68 W driver loads), which is 2.93 V at VBAT under load.
 - **Stays off:** pressing power does nothing until the cell recovers above about 2.94 V (the TPV803S has about 6 mV of hysteresis). The 200 ms release delay holds /CLR low after that.
 - **Filter:** before R26/C23, the turn-on dip at 3.1 V falsely cleared U8 unless R24/C22 was fitted. With R26/C23 there is no dip, and the 3.1 V case no longer trips with or without the filter. R24/C22 stay as margin against other fast dips.
 - **Normal use:** the 3.7 V on/off/mode sequence is unchanged and the mode is still remembered.

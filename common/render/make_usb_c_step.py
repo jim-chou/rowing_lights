@@ -13,6 +13,14 @@ keeps the footprint's name so that the boards find it.
 Model axes: x across the socket, y toward the solder legs, z up from the board. The footprint places
 it turned 180 degrees and moved 4.045 mm, so footprint (fx, fy) is model (-fx, fy + 4.045).
 """
+import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+if __name__ == "__main__" and sys.argv[1:]:
+    sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (this script takes none; see --help)")
+
 from datetime import datetime
 from pathlib import Path
 

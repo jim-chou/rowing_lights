@@ -1,3 +1,17 @@
+"""LED flux and the wall-plug efficiency each datasheet intensity implies (enclosure report, section 2).
+
+Prints one line per LED and the recommended drive's power and runtime; writes nothing.
+
+Run: .venv/Scripts/python.exe -I common/enclosure/calc/plaus.py
+"""
+import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+if __name__ == "__main__" and sys.argv[1:]:
+    sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (this script takes none; see --help)")
+
 import math
 def m_of(f): return math.log(0.5)/math.log(math.cos(math.radians(f/2)))
 for name,I0,fw,I,Vf,V in [("OSR5MA56A1A min",3.0,100,.02,2.1,0.30),("OSR5MA56A1A typ",4.2,100,.02,2.1,0.30),("LL-483VC1C typ",0.8,120,.02,2.0,0.30),("OSG3DA56A1A min",2.18,100,.02,3.1,0.42),("OSG3DA56A1A typ",3.0,100,.02,3.1,0.42),("OSG5GP56A1A typ",3.0,100,.03,2.9,0.78)]:

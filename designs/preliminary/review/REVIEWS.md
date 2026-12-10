@@ -29,7 +29,7 @@ Full review: `designs/preliminary/review/design_review_2026-12-08.md`. Final che
 | PR-M3 | Open | 2026-12-08 | Sidelights weak dead ahead | LEDs moved toward the LED edge and fab files re-exported. Left: mount the LED edge forward, mark the enclosure, measure the real cylinder | commit 66fecf1 |
 | PR-S1 | Fixed | 2026-12-08 | R21 drained an empty cell | R21 raised to 1 MΩ; drain now 2.9 µA | commit 7f9afa8 |
 | PR-S2 | Fixed | 2026-12-08 | Red LEDs above their derating curve when warm | Two red LEDs added (D32, D33), eight at 40 mA; safe to about 48 °C ambient (was 40 °C); red output +15 %; nav runtime 5.5 → 5.1 h | commit 752566b |
-| PR-S3 | Fixed | 2026-12-08 | VBAT dipped to 1.96 V at power-on | R26 47 kΩ and C23 100 nF on Q3's gate; simulated minimum now 2.93 V. Measure on the first board at TP1 | `designs/preliminary/sim/logic.py` |
+| PR-S3 | Fixed | 2026-12-08 | VBAT dipped to 1.96 V at power-on | R26 47 kΩ and C23 100 nF on Q3's gate; simulated minimum now 2.92 V. Measure on the first board at TP1 | `designs/preliminary/sim/logic.py` |
 | PR-S4 | Fixed | 2026-12-08 | Standby drain and supervisor misstated in notes | Notes now give about 20 µA and name the TPV803S | `designs/preliminary/sim/README.md` |
 | PR-S5 | Fixed | 2026-12-08 | U9 hysteresis misstated | Notes now give about 2.94 V and 6 mV | `designs/preliminary/sim/README.md` |
 | PR-S6 | Fixed | 2026-12-08 | USB-C sockets only 12.3 mm apart | J1 moved; pitch now 13.2 mm | commit 7f9afa8 |
@@ -86,12 +86,12 @@ ngspice transients through KiCad 10's `ngspice.dll`, run from `designs/prelimina
 | Script and cases | What it checks | Main result | Last run |
 | --- | --- | --- | --- |
 | `common/sim/drivers.py`, `cases_drv.json` → `results_drivers.json` | The three TPS61165 drivers from 2.6 to 4.2 V, with high- and low-Vf LEDs: LED current, efficiency, ripple, battery current | Red 40 mA, green 62.5 mA, white 39.2 mA held down to UVLO; efficiency 88–95 %; worst-case red duty 88.7 % against the 90 % limit (2.6 V, high-Vf LEDs) | 2026-12-08, after the S2 fix (commits 6bce517, 752566b) |
-| `logic.py`, `cases_logic.json` (with `lg_an.py`, `plot_logic.py`) | Power and mode logic: reverse polarity, power and mode toggles, Q3 switch, button bounce, mode memory | Mode survives power-off/on from 2.7 to 4.2 V with up to 3 ms of bounce; a new battery starts in nav | 2026-12-08 (9d96daf, dea2752) |
-| `dip.py` | VBAT dip at turn-on, mode retention, standby current | Turn-on minimum 2.93 V at a 3.0 V cell with R26/C23 (was 1.96 V); standby about 3.7 µA simulated, about 20 µA estimated real (PR-S3, PR-S4) | 2026-12-08 (edf96bb) |
-| `revpol.py` | Reverse-polarity circuit, D24 indicator, charge path, R25 jump start | A 0 V pack behind 25 kΩ or more restarts on USB; a reversed pack keeps Q1 off (PR-M2) | 2026-12-08 (53675db) |
-| `logic.py cases_cutoff.json`, `sup_an.py` | U9 battery cutoff on U8 /CLR | Light off at 3.003 V (nav) and 2.974 V (stern) open-circuit; stays off until the cell recovers | 2026-12-08 (9a7b0a6) |
+| `logic.py`, `cases_logic.json` (with `lg_an.py`, `plot_logic.py`) | Power and mode logic: reverse polarity, power and mode toggles, Q3 switch, button bounce, mode memory | Mode survives power-off/on from 2.7 to 4.2 V with up to 3 ms of bounce; a new battery starts in nav | 2026-12-09, nav load 1.20 W |
+| `dip.py` | VBAT dip at turn-on, mode retention, standby current | Turn-on minimum 2.92 V at a 3.0 V cell with R26/C23 (was 1.96 V); standby about 3.7 µA simulated, about 20 µA estimated real (PR-S3, PR-S4) | 2026-12-09, nav load 1.20 W |
+| `revpol.py` | Reverse-polarity circuit, D24 indicator, charge path, R25 jump start | A 0 V pack behind 25 kΩ or more restarts on USB; a reversed pack keeps Q1 off (PR-M2) | 2026-12-09, nav load 1.20 W |
+| `logic.py cases_cutoff.json`, `sup_an.py` | U9 battery cutoff on U8 /CLR | Light off at 3.008 V (nav) and 2.974 V (stern) open-circuit; stays off until the cell recovers | 2026-12-09, nav load 1.20 W |
 
-`logic.py` and `revpol.py` still use the 1.12 W nav load from before the S2 fix (now 1.20 W). Not rerun: the effect is about 5 mV on the nav cutoff.
+`logic.py` and `revpol.py` were rerun on 2026-12-09 with the 1.20 W nav load of the S2 fix (1.12 W before): the nav cutoff rose by 5 mV, nothing else changed materially.
 
 ### Studies and analyses
 

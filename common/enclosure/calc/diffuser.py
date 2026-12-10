@@ -1,3 +1,18 @@
+"""Diffuser wall materials, transmission against thickness and the light budget at hour 8
+(enclosure report, sections A4 to A7).
+
+Prints the tables; writes nothing. The flux at hour 8 comes from resistor.py.
+
+Run: .venv/Scripts/python.exe -I common/enclosure/calc/diffuser.py
+"""
+import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+if __name__ == "__main__" and sys.argv[1:]:
+    sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (this script takes none; see --help)")
+
 import math
 G_UNI=2/math.pi**2; G_CONC=1/math.pi; G_FWD=1/math.pi**2
 print(f"G abeam uniform={G_UNI:.3f}  concentrated={G_CONC:.3f}  dead-ahead uniform={G_FWD:.3f}")

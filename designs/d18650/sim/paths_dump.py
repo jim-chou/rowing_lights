@@ -9,8 +9,14 @@ Writes, per net of interest:
   - for /GND only: the fractured copper polygons per layer (tracks + pads + filled zones),
     so paths.py can rasterize the pours and solve the return-path resistance on a grid.
 """
+import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+
 import math
-import json, os, sys
+import json, os
 import pcbnew
 
 HERE = os.path.dirname(os.path.abspath(__file__))

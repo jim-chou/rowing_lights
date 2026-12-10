@@ -7,7 +7,7 @@ ngspice transients run through KiCad 10's bundled `ngspice.dll` (`common/sim/ngs
 | `ringing.py` | Switch-node ringing of U3/U4 at switch turn-off with the routed boost output-loop inductance (2026-12-09 routing), with and without the RC snubbers R34/C25 and R35/C26, ideal and as routed | `python ringing.py` (writes `results_ringing.json`); results in `../review/routing_2026-12-09.md` |
 | `paths_dump.py`, `paths.py` | DC analysis of the routed supply path (cell -> Q2 -> Q6 -> drivers, GND pours, BAT_N) and driver-to-LED paths: network-solved drops, loss, segment heating, via currents, inductance; GND return on a 0.2 mm copper grid | `"C:/Program Files/KiCad/10.0/bin/python.exe" paths_dump.py` (board -> `paths_copper.json`), then `python paths.py` (writes `results_paths.json`); results in `../review/power_paths_2026-12-09.md` |
 | `drivers.py` | Both TPS61165 drivers (U3 red; U4 green in nav, white in stern) against cell voltage, with the supply path (cell, holder, XB5352A, copper, Q2, Q6) and the switch-node snubbers: LED current per string, duty, inductor peak, cell current | `python drivers.py cases_drv.json results_drivers.json` (about 35 s a case) |
-| `swap.py` | Mode change while on, on the shared green/white driver U4: the output capacitor discharging into the green string when Q4 turns on, the FB pin voltage, and the effect of gate resistors on Q4/Q5 | `python swap.py cases_swap.json` (writes `results_cases_swap.json`); `python swap.py cases_swap_c22.json` for the 2.2 uF / 129 mA update |
+| `swap.py` | Mode change while on, on the shared green/white driver U4: the output capacitor discharging into the green string when Q4 turns on, the FB pin voltage, and the effect of gate resistors on Q4/Q5 | `python swap.py cases_swap.json` (writes `results_cases_swap.json`); `python swap.py cases_swap_c22.json` for the 2.2 uF C8 as fitted; `python swap.py cases_swap_ao3400a.json` for the rejected AO3400A. All three were last run on 2026-12-09 with R9 5.1 Ω (117 mA stern) |
 
 `drivers.py` here is this design's own driver model; `common/sim/drivers.py` reads the preliminary design's single-string layout.
 
@@ -72,7 +72,7 @@ U4 regulates 78 mA in both modes: white at VOUT 11.8 V (12.6 V with high-Vf whit
 
 ## Update 2026-12-08: C8 2.2 uF and stern at 129 mA
 
-`swap.py` now models R9 (3.9 ohm) through Q1 (AO3400A, gate STERN_EN) from FB to GND, so stern runs about 127-129 mA, and takes the output capacitor as a case parameter. C8 changed from 1 uF to 2.2 uF 50 V 0805 X7R (about 1.2-1.5 uF at 12 V bias; cases at 1.4 uF and the full 2.2 uF). Results in `results_cases_swap_c22.json`. The earlier table above used the old 1 uF and 78 mA white.
+`swap.py` now models R9 (3.9 ohm) through Q1 (AO3400A, gate STERN_EN) from FB to GND, so stern runs about 127-129 mA, and takes the output capacitor as a case parameter. C8 changed from 1 uF to 2.2 uF 50 V 0805 X7R (about 1.2-1.5 uF at 12 V bias; cases at 1.4 uF and the full 2.2 uF). The table below is that 129 mA run; `results_cases_swap_c22.json` now holds the 117 mA rerun (see the last section). The earlier table above used the old 1 uF and 78 mA white.
 
 | Case (cell 4.2 V unless noted) | Peak green | Peak FB | FB above 1 V for |
 |---|---|---|---|
@@ -88,21 +88,21 @@ U4 regulates 78 mA in both modes: white at VOUT 11.8 V (12.6 V with high-Vf whit
 
 ## Rerun 2026-12-09: the first sweep with the current script
 
-`results_cases_swap.json` was regenerated with the current `swap.py`, so the first sweep (`cases_swap.json`) now includes R9 3.9 ohm through Q1 and runs stern at about 127 mA. The output capacitor is still that sweep's old one: 0.8 uF effective (1 uF in the worst cases). The table at the top of this file is the earlier run, at 78 mA white; the file no longer matches it.
+`results_cases_swap.json` was regenerated with the current `swap.py`, so the first sweep (`cases_swap.json`) now includes R9 5.1 ohm through Q1 and runs stern at about 116 mA, with 2 x 10 uF on VLED and the DSK16 diode. The output capacitor is still that sweep's old one: 0.8 uF effective (1 uF in the worst cases). The table at the top of this file is the earlier run, at 78 mA white; the file no longer matches it.
 
 | Case (cell 4.2 V unless noted) | Peak green | Peak FB | FB above 1 V for | Peak VOUT |
 |---|---|---|---|---|
-| Stern to nav, no gate resistors, green VF 2.30 / 2.85 / 3.05 V | 0.76 / 0.77 / 0.73 A | 1.85 / 1.86 / 1.80 V | 8 / 5 / 4 us | 12.3 V |
-| Worst case (VF 2.30 V, white 3.2 V, Q4 Vth 1.0 V, 1 uF) | 0.94 A | 2.26 V | 10 us | 13.1 V |
-| Cell 3.0 V, VF 2.30 V | 0.38 A | 0.92 V | - | 12.3 V |
-| 47k on Q4 only (VF 2.85 V / worst) | 0.55 / 0.72 A | 1.41 / 1.84 V | 20 / 23 us | 13.7 / 13.9 V |
-| 47k on Q4 and Q5 (VF 2.85 V / worst) | 0.50 / 0.70 A | 1.28 / 1.78 V | 19 / 22 us | 12.4 / 13.2 V |
-| 100k on Q4 only (VF 2.30 V) | 0.51 A | 1.30 V | 41 us | 14.9 V |
-| Nav to stern, no resistors / 47k on both (white total peak) | 0.16 / 0.11 A | 0.30 / 0.21 V | - | 12.1 V |
+| Stern to nav, no gate resistors, green VF 2.30 / 2.85 / 3.05 V | 0.76 / 0.77 / 0.71 A | 1.85 / 1.86 / 1.77 V | 7 / 5 / 4 us | 12.2 V |
+| Worst case (VF 2.30 V, white 3.2 V, Q4 Vth 1.0 V, 1 uF) | 0.94 A | 2.26 V | 9 us | 13.0 V |
+| Cell 3.0 V, VF 2.30 V | 0.38 A | 0.92 V | - | 12.2 V |
+| 47k on Q4 only (VF 2.85 V / worst) | 0.54 / 0.71 A | 1.37 / 1.82 V | 20 / 22 us | 13.4 / 13.7 V |
+| 47k on Q4 and Q5 (VF 2.85 V / worst) | 0.48 / 0.69 A | 1.24 / 1.75 V | 19 / 21 us | 12.3 / 13.1 V |
+| 100k on Q4 only (VF 2.30 V) | 0.50 A | 1.27 V | 40 us | 14.6 V |
+| Nav to stern, no resistors / 47k on both (white total peak) | 0.17 / 0.10 A | 0.33 / 0.21 V | - | 12.0 V |
 
 - The unresisted peaks barely move: the worst case is still 0.94 A green and 2.26 V on FB, under the pin's 3.0 V maximum.
-- With gate resistors the peaks are 2-18% higher than at 78 mA, because more charge sits on the output capacitor at the higher stern voltage. FB also stays above 1 V about 15-30% longer.
-- A resistor on Q4 alone now lets VOUT rise to 13.7 V with 47k and 14.9 V with 100k while neither string conducts (was 12.6 V and 13.5 V). That is still well within C8's 50 V rating.
+- With gate resistors the peaks are still a little higher than at 78 mA, because more charge sits on the output capacitor at the higher stern voltage, and FB stays above 1 V longer.
+- A resistor on Q4 alone now lets VOUT rise to 13.4 V with 47k and 14.6 V with 100k while neither string conducts (was 12.6 V and 13.5 V). That is still well within C8's 50 V rating.
 - The conclusion stands: no gate resistor is needed.
 
 ## AO3400A for Q4/Q5 (2026-12-09, rejected)
@@ -111,21 +111,21 @@ Question: could Q4/Q5 (AO3422) become AO3400A, the part Q1 already uses, to drop
 
 | Case (stern to nav) | Green peak | FB peak | FB above 1 V |
 |---|---|---|---|
-| Typical Vf 2.85 V, no gate resistor | 0.95 A | 2.36 V | 13 us |
-| Low Vf 2.3 V, no gate resistor | 1.13 A | 2.72 V | 18 us |
-| Worst, no gate resistor | 1.33 A | 3.20 V | 20 us |
-| Worst, 47k on both gates | 0.87 A | 2.22 V | 37 us |
-| Worst, 100k on both gates | 0.70 A | 1.79 V | 54 us |
+| Typical Vf 2.85 V, no gate resistor | 0.93 A | 2.30 V | 12 us |
+| Low Vf 2.3 V, no gate resistor | 1.13 A | 2.72 V | 17 us |
+| Worst, no gate resistor | 1.33 A | 3.20 V | 19 us |
+| Worst, 47k on both gates | 0.86 A | 2.20 V | 35 us |
+| Worst, 100k on both gates | 0.69 A | 1.76 V | 53 us |
 
-- Without gate resistors the AO3400A turns on much faster than the AO3422, and the worst case puts 3.2 V on FB, over the pin's 3.0 V maximum (the AO3422: 0.94 A, 2.27 V).
+- Without gate resistors the AO3400A turns on much faster than the AO3422, and the worst case puts 3.2 V on FB, over the pin's 3.0 V maximum (the AO3422: 0.94 A, 2.26 V).
 - 100 kOhm on both gates brings it back under the AO3422's figures but adds two resistors and slows each swap. Nav-to-stern is harmless either way (green under 0.1 A).
 - Decision: keep the AO3422 (DA-13 in `../review/REVIEWS.md`).
 
 ## Update 2026-12-09: R9 5.1 ohm, stern at 117 mA
 
-R9 changed from 3.9 Ω (C137529) to 5.1 Ω on the R16/R17 line (C17724) to drop a JLCPCB part number. `drivers.py` and `swap.py` now default to 5.1 Ω, and `paths.py` takes 117 mA white. Reruns: `python drivers.py cases_drv.json results_drivers.json`, `python swap.py cases_swap_c22.json`, `python paths.py`.
+R9 changed from 3.9 Ω (C137529) to 5.1 Ω on the R16/R17 line (C17724) to drop a JLCPCB part number. `drivers.py` and `swap.py` now default to 5.1 Ω, and `paths.py` takes 117 mA white. Reruns: `python drivers.py cases_drv.json results_drivers.json`, `python swap.py` with all three case files, `python paths.py`. The last `swap.py` rerun also put the fitted parts in the model (C4 and C7, 2 x 10 µF on VLED, and the DSK16 diode instead of 4.7 µF and a B5819W), which moved no peak by more than 1 mA or 10 mV in the as-fitted cases.
 
-- **Stern:** 58.6 mA per white string, 117 mA total (was 64.5 and 129), FB sense 1.70 Ω. Cell draw 0.39–0.63 A from 4.2 V to the 3.0 V cutoff (1.60–1.78 W), about 11 % less than before. U4 inductor peak 0.67 A at a 3.0 V cell (was 0.76 A). The worst-case parts hold full white current to a 3.1 V cell (90 % at 3.0 V).
-- **Mode change:** stern to nav still peaks at 0.76 A green typical and 0.94 A worst case, FB 2.26 V worst, above 1 V for up to 21 µs; nav to stern peaks at 0.17 A white total. Within the same ratings as before.
-- **Paths:** with the lower stern current the supply-path drop through the parts in stern falls from 148 to 133 mV; nav is unchanged.
+- **Stern:** 58.6 mA per white string, 117 mA total (was 64.5 and 129), FB sense 1.70 Ω. Cell draw 0.39–0.63 A from 4.2 V to the 3.0 V cutoff (1.64–1.88 W), about 10 % less than before. U4 inductor peak 0.67 A at a 3.0 V cell (was 0.76 A). The worst-case parts hold full white current to a 3.1 V cell (90 % at 3.0 V).
+- **Mode change:** stern to nav still peaks at 0.76 A green typical and 0.94 A worst case, FB 2.26 V worst, above 1 V for up to 21 µs; nav to stern peaks at 0.16 A white total. Within the same ratings as before.
+- **Paths:** with the lower stern current the supply-path drop through the parts in stern falls from 148 to 133 mV, and the drivers see 2.82 V at a 3.0 V cell; nav is unchanged.
 - C5/C8/C14 moved the same day from X7R (CL21B225KBYNNNE) to X5R (CL21A225KBQNNNE, Basic), same 2.2 µF 50 V 0805. The swap cases at 1.4 µF and 2.2 µF already bracket the bias-derated capacitance.

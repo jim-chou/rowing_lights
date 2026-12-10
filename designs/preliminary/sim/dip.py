@@ -1,4 +1,17 @@
-import sys, numpy as np
+"""Supply dip at switch-on and the standby current, from logic.py's waveforms.
+
+Usage, from this folder:  python dip.py LABEL [LABEL ...]
+  LABEL  a case label from logic.py; reads lg_LABEL.npz
+
+Prints the lowest VBAT at the 1.5 s and 2.8 s turn-ons and the average standby current.
+"""
+import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+
+import numpy as np
 for lab in sys.argv[1:]:
     z = np.load(f"lg_{lab}.npz"); t = z["t"]
     out = [lab]

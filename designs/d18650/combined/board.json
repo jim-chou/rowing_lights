@@ -2,7 +2,7 @@
   "name": "combined",
   "title": "Combined board",
   "description": "One board that works as either the nav or the stern light, run from an 18650 cell. Two per boat.",
-  "status": "Started from an empty board. Kept from preliminary: the outline, design rules and stackup, SW1 at (9.4, 4) on F.Cu and the two USB-C sockets J1 at (45.5, 7.795) and J2 (was J3) at (32.3, 7.795) on B.Cu, all locked. Added BT1, a MYOUNG BH-18650-B1BA002 18650 holder on F.Cu at (41.22, 64), rotated 90 (- spring toward the bottom edge), footprint in bow_light_fp. No nets or tracks yet. No fab files. Added SW2 (KSC641JLFS, mode switch from preliminary) on F.Cu at (41.22, 16.3), centred above the holder's + end, courtyard 0.55 mm from BT1; reference text moved above the switch. Silkscreen + and - beside the holder at x 53.75.",
+  "status": "Placed, routed and quoted (JLCPCB, 2026-12-09); fab files in combined/fab. How it started: an empty board. Kept from preliminary: the outline, design rules and stackup, SW1 at (9.4, 4) on F.Cu and the two USB-C sockets J1 at (45.5, 7.795) and J2 (was J3) at (32.3, 7.795) on B.Cu, all locked. Added BT1, a MYOUNG BH-18650-B1BA002 18650 holder on F.Cu at (41.22, 64), rotated 90 (- spring toward the bottom edge), footprint in bow_light_fp. Added SW2 (KSC641JLFS, mode switch from preliminary) on F.Cu at (41.22, 16.3), centred above the holder's + end, courtyard 0.55 mm from BT1; reference text moved above the switch. Silkscreen + and - beside the holder at x 53.75.",
   "per_boat": 2,
   "kicad": "kicad/boatlight.kicad_pro",
   "optics": {
@@ -157,8 +157,8 @@
       "red_note": "71 lm: 12 x S2-2835SRTA-150mA, dimmest grade 16 lm at 150 mA, linear in current at 55.5 mA per string (design.json drivers.check)",
       "green": 70.3,
       "green_note": "70 lm: the preliminary board's 56.4 lm for these 3 OSLON LEDs at 62.6 mA (OSRAM curve) scaled linearly to the 78 mA U4 sets in nav (design.json drivers.green_white); linear scaling is the basis design.json studies.sidelight_2nm uses",
-      "white_per_face": 140.8,
-      "white_note": "141 lm per face: 4 x 22 lm at 39.2 mA (typical grade, design.json studies.stern_white_leds) x 1.6 for the 65 mA per string set by R9/Q1 (drivers.green_white)"
+      "white_per_face": 132.0,
+      "white_note": "132 lm per face: 4 x 22 lm at 39.2 mA (typical grade, design.json studies.stern_white_leds) x 1.5 for the 58.6 mA per string set by R9/Q1 (drivers.green_white; 141 lm at 65 mA until R9 became 5.1 ohm on 2026-12-09)"
     }
   },
   "cost": {

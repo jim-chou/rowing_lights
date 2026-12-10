@@ -1,3 +1,16 @@
+"""Plot the power and mode logic over time from logic.py's new_3V7 case.
+
+Usage, from this folder:  python plot_logic.py
+Reads lg_new_3V7.npz and writes boatlight_logic_remember_mode.png. Needs matplotlib.
+"""
+import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+if __name__ == "__main__" and sys.argv[1:]:
+    sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (this script takes none; see --help)")
+
 import numpy as np, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt

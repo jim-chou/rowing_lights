@@ -25,10 +25,17 @@ The sentences that quote figures are not rewritten. They are written for one des
 options and the RowKraft reference: for that selection the script lists each sentence it expects and
 says which are missing, so they can be edited by hand. Then run report/build.py.
 """
+import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+if __name__ == "__main__" and (bad := {a for a in sys.argv[1:] if a.startswith("-")} - {"--design", "--write"}):
+    sys.exit(f"unknown options: {' '.join(sorted(bad))} (see --help)")
+
 import json
 import math
 import re
-import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent

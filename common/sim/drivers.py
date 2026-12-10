@@ -13,7 +13,13 @@ VREF 200 mV with 32-step soft start, Dmax 90 %, switch 0.3 ohm, current limit 1.
 UVLO 2.2 V falling / 2.27 V rising. L = 22 uH (DCR 0.38), Cin 4.7 uF, Cout 1 uF 50 V (derated), B5819W diode.
 Results come from .meas so no huge waveform files are written.
 """
-import os, sys, json, math, re
+import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+
+import os, json, math, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # so that "python -I" finds ngs.py
 import ngs
 

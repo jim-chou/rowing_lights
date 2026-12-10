@@ -8,10 +8,17 @@ The schematic is the source; netlist.md is generated from it and must not be edi
 --check regenerates into memory and exits 1 if netlist.md is missing or out of date.
 Needs kicad-cli (KiCad 10); set KICAD_CLI if it is not at the default Windows path.
 """
+import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+if __name__ == "__main__" and (bad := {a for a in sys.argv[1:] if a.startswith("-")} - {"--check"}):
+    sys.exit(f"unknown options: {' '.join(sorted(bad))} (see --help)")
+
 import os
 import re
 import subprocess
-import sys
 import tempfile
 import xml.etree.ElementTree as ET
 

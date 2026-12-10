@@ -17,9 +17,16 @@ The renders are skipped when their inputs (the light from light.py and the rende
 tube.py and eight.py) are unchanged since the last run, unless --force is given; the section text is
 still rewritten from manifest.json, so editing run.py's wording needs no re-render.
 """
+import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+if __name__ == "__main__" and (bad := {a for a in sys.argv[1:] if a.startswith("-")} - {"--force"}):
+    sys.exit(f"unknown options: {' '.join(sorted(bad))} (see --help)")
+
 import hashlib
 import json
-import sys
 import time
 from pathlib import Path
 

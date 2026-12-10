@@ -12,7 +12,15 @@ Render coordinates (mm): X forward (toward the board's x = 0 LED edge), Y to por
 Board plane Y = 0: board x -> X = centre_x - x, board y -> Z = half_length - y.
 Red is on the port face (B.Cu, +Y), green on the starboard face (F.Cu, -Y), white on both faces.
 The battery sits on the green face.
+
+Usage:  python common/render/light.py DESIGN    print the design's light as JSON; writes nothing
 """
+import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+
 import json
 import re
 from pathlib import Path
@@ -23,7 +31,7 @@ BOARD_T = 1.6                      # board thickness, mm; LEDs emit from the fac
 
 # The tube wall used by every render: 50% transmitted, 45% reflected, fully diffusing.
 # This is the "T50 R45" wall of common/optics/sidelight_cylinder_model.py (the "50% fully
-# diffusing wall" of the preliminary design's Appendix B). The real tube has not been measured.
+# diffusing wall" of the preliminary design's "Runtime and visibility"). The real tube has not been measured.
 WALL = {"transmit": 0.50, "reflect": 0.45, "thickness_mm": 1.5,
         "note": "T50 R45 fully diffusing wall of common/optics/sidelight_cylinder_model.py; not measured"}
 

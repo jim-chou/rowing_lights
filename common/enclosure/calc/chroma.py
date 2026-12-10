@@ -1,3 +1,18 @@
+"""Dominant wavelength against the Annex I red and green chromaticity boxes (enclosure report, section 2).
+
+Prints the CIE x, y of LEDs of several dominant wavelengths and whether each is inside its box;
+writes nothing.
+
+Run: .venv/Scripts/python.exe -I common/enclosure/calc/chroma.py
+"""
+import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+if __name__ == "__main__" and sys.argv[1:]:
+    sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (this script takes none; see --help)")
+
 import math
 def g(x,mu,s1,s2):
     s=s1 if x<mu else s2; return math.exp(-0.5*((x-mu)/s)**2)

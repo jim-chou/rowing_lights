@@ -14,9 +14,20 @@ Board = plane Y=0, |X|<=27.5, |Z|<=54.5. Red on the -Y face (port), green on +Y 
 
 The board's size, LED positions and fluxes come from designs/<alternative>/<board>/board.json
 ("optics" block), so the same model serves every design. The cylinder (R, H) is set in trace().
+
+Usage:  python common/optics/sidelight_cylinder_model.py [MODE] [DESIGN/BOARD]
+  MODE          grid (default; wall materials and scattering), sens (sensitivity), or, for a board
+                with earlier LED layouts in board.json, validate, place or compare
+  DESIGN/BOARD  the board, for example d18650/combined (default preliminary/combined)
+Prints the tables; writes nothing. Needs numpy only.
 """
-import json
 import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+
+import json
 from pathlib import Path
 
 import numpy as np

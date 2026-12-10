@@ -2,13 +2,13 @@
 
 Scripts: `sim/paths_dump.py` reads the routed board (KiCad python, read-only) and `sim/paths.py` (repo venv) solves it. Results are in `sim/results_paths.json`.
 
-After the fixes (power vias added in two rounds, VLED piece widened, BAT_N moved to F.Cu at U2), DRC on the saved board showed only the four known TP1-TP4 unconnected errors and the same 19 warnings, with schematic parity 0. Since then the test pads are placed and connected (0 unconnected), and 51 corners are rounded; the figures below were regenerated after both, with the arcs modelled as short chords. All figures below are for the fixed board.
+All current figures below are for the board as it stands (141 vias; DRC 0 errors, 0 warnings, 0 unconnected, parity 0) and were regenerated on 2026-12-09 after the last rerouting (DA-15 to DA-17) and with the 117 mA stern current (R9 5.1 ohm). Arcs are modelled as short chords. The findings keep the figures from the time of each fix.
 
 ## Method
 
 - **Traces:** each net is solved as a resistor network of its own tracks, vias and pads, with every load current applied at once. Shared trunks and branches are therefore handled exactly.
 - **Copper:** 1 oz (35 um), 0.491 mohm per square at 25 °C. Resistance rises about 0.4 % per °C.
-- **Vias:** all 132 are 0.3 mm drill / 0.6 mm pad. Assuming 20 um barrel plating on a 1.6 mm board:
+- **Vias:** all 141 are 0.3 mm drill / 0.6 mm pad. Assuming 20 um barrel plating on a 1.6 mm board:
   - 1.56 mohm and 1.3 nH each;
   - 1.45 A for a 10 °C rise (IPC-2221 external fit), or 0.73 A using the conservative internal-layer constant.
 - **GND return:** solved on a 0.2 mm grid of the real copper, covering both pours, tracks and pads joined by the GND vias. The return currents go in at the driver and sense-resistor pads and come out at U2's VM pins, where GND meets the cell's protection switch. A 0.4 mm grid gives 7 % less, so the true values are a few percent higher.
@@ -19,29 +19,29 @@ After the fixes (power vias added in two rounds, VLED piece widened, BAT_N moved
 | Mode | Red input | Green/white input | From the cell |
 |---|---|---|---|
 | Nav | 0.557 A (111 mA at 12.8 V) | 0.245 A (78 mA at 8.0 V) | 0.80 A |
-| Stern | off | 0.627 A (129 mA at 12.4 V) | 0.63 A |
+| Stern | off | 0.564 A (117 mA at 12.3 V) | 0.57 A |
 | Charging | | | 1.5 A into the cell |
 
 ## Battery to drivers
 
 | Path (nav, 0.80 A) | Main path | Width | Vias in series | Drop | Loss | Hottest segment | L |
 |---|---|---|---|---|---|---|---|
-| Cell + (BT1) -> Q2, BAT_RAW | 19.9 mm | 0.8 mm | 1 group of 3 | 10.4 mV | 8 mW | +1.2 °C | 11 nH |
-| Q2 -> Q6, VBAT | 9.3 mm | 0.8 mm | 2 groups of 3 | 5.8 mV | 5 mW | +1.2 °C | 5 nH |
-| Q6 -> L1 (red), VLED | 41.0 mm | 0.8 / 0.6 mm | 2 groups of 2 | 24.8 mV | 22 mW | +1.9 °C (0.6 mm piece) | 26 nH |
-| Q6 -> L2 (green/white), VLED | | | | 31.6 mV | | | |
-| U2 -> cell - (BAT_N) | 9.3 mm | 0.8 mm | 1 group of 3 + 1 of 2 | 6.1 mV | 5 mW | +1.2 °C | 6 nH |
-| GND return, drivers -> U2 (pours) | | | | 3.0 mV | | | |
+| Cell + (BT1) -> Q2, BAT_RAW | 19.9 mm | 0.8 mm | 1 group | 10.2 mV | 8 mW | +1.2 °C | 11 nH |
+| Q2 -> Q6, VBAT | 6.6 mm | 0.8 mm | 2 groups | 4.4 mV | 4 mW | +1.2 °C | 4 nH |
+| Q6 -> L1 (red), VLED | 37.7 mm | 0.8 / 0.6 mm | 2 groups | 23.0 mV | 20 mW | +1.9 °C (0.6 mm piece) | 22 nH |
+| Q6 -> L2 (green/white), VLED | | | | 29.8 mV | | | |
+| U2 -> cell - (BAT_N) | 12.3 mm | 0.7 / 0.8 / 1.0 mm | 0 | 5.1 mV | 4 mW | +1.5 °C | 7 nH |
+| GND return, drivers -> U2 (pours) | | | | 3.3 mV | | | |
 
-In stern (0.63 A, red off), the VLED run to L2 is 87 mm long: Q6 is near the top and L2 near the bottom. It drops 37 mV and has about 52 nH.
+In stern (0.57 A, red off), the VLED run to L2 is 83 mm long: Q6 is near the top and L2 near the bottom. It drops 32 mV and has about 47 nH.
 
 ### Voltage at the drivers, cell at 3.0 V
 
 | | Nav | Stern |
 |---|---|---|
-| Copper (tracks, vias, GND pours) | 53 mV | 53 mV |
-| Q2 + Q6 (AO3401A, 85 mohm max each at about -2.5 V gate drive), U2 (45 mohm), holder contacts (20 mohm, estimate) | 189 mV | 148 mV |
-| **Driver VIN** | **2.76 V** | **2.80 V** |
+| Copper (tracks, vias, GND pours) | 53 mV | 48 mV |
+| Q2 + Q6 (AO3401A, 85 mohm max each at about -2.5 V gate drive), U2 (45 mohm), holder contacts (20 mohm, estimate) | 189 mV | 133 mV |
+| **Driver VIN** | **2.76 V** | **2.82 V** |
 
 - The copper accounts for about a fifth of the drop. The two P-FETs, which get only about 3 V of gate drive at the cut-off, account for most of it.
 - At a 3.0 V cell the TPS61165 sees about 2.75 V. That is below its 3.0 V rated input range but above its UVLO (2.2 V typical, 2.5 V max), so it keeps running, just outside the guaranteed specs.
@@ -89,19 +89,19 @@ In stern (0.63 A, red off), the VLED run to L2 is 87 mm long: Q6 is near the top
 
    The via count stays at 132: 36 removed and 36 added. DRC is unchanged.
 2. **The VLED piece necked to 0.3 mm is widened; fixed 2026-12-09.** The 5.3 mm F.Cu piece from (32.83, 34.43) to (32.83, 39.74), left by Freerouting's neck-down, was replaced by a jog 0.35 mm to the right: 0.5 mm for the first 0.5 mm (next to a BAT_N track) and 0.8 mm for the rest. Its heating fell from +6.1 °C to about +1.2 °C. The 0.6 mm run that follows, at +1.9 °C, is now the warmest VLED copper.
-3. **The GND return is negligible.** The pours bring each driver's GND within 3 mV of U2. The sense resistors' GND pads sit within 1 mV of their IC's GND pin, so the LED current error from GND offset is about 0.6 % or less (rerun 2026-12-09 after the in-pad vias were moved, and again after the snubbers R34/C25 and R35/C26 were added; the second run moved the green/white figures by under 0.1 %):
+3. **The GND return is negligible.** The pours bring each driver's GND within about 3 mV of U2. The sense resistors' GND pads sit within 1 mV of their IC's GND pin, so the LED current error from GND offset is about 0.6 % or less (rerun 2026-12-09 after the in-pad vias were moved, and again after the snubbers R34/C25 and R35/C26 were added; the second run moved the green/white figures by under 0.1 %):
 
    | Mode | Red | Green/white |
    |---|---|---|
-   | Nav | -0.21 % | +0.43 % |
-   | Stern | | -0.59 % |
+   | Nav | -0.21 % | +0.42 % |
+   | Stern | | -0.52 % |
 
-4. **Supply-path inductance**, about 28 nH (nav, to L1) and 53 nH (stern, to L2), is decoupled by C4/C7 (10 uF since the 2026-12-09 part-number merge, was 4.7 uF) at each driver. The trunk carries only the DC input current, and the switching ripple stays in the local loop (see `routing_2026-12-09.md`).
+4. **Supply-path inductance**, about 22 nH (nav, to L1) and 47 nH (stern, to L2) on VLED, is decoupled by C4/C7 (10 uF since the 2026-12-09 part-number merge, was 4.7 uF) at each driver. The trunk carries only the DC input current, and the switching ripple stays in the local loop (see `routing_2026-12-09.md`).
 5. **Charging (1.5 A):**
 
    | Path | Drop | Loss | Heating |
    |---|---|---|---|
-   | L3 -> Q2, VBAT | 25 mV | 37 mW | +5 °C on 0.8 mm |
+   | L3 -> Q2, VBAT | 24 mV | 37 mW | +5 °C on 0.8 mm |
    | Q2 -> cell +, BAT_RAW | 19 mV | 29 mW | +5 °C on 0.8 mm |
    | Cell - -> U2, BAT_N | 9.5 mV | 14 mW | +6.2 °C on the 0.7 mm piece under U2 |
 
@@ -109,7 +109,7 @@ In stern (0.63 A, red off), the VLED run to L2 is 87 mm long: Q6 is near the top
 
 ## Drivers to LEDs
 
-All of these carry 55-130 mA. Drops are a few millivolts against 8-13 V outputs, and no segment warms by more than 0.03 °C.
+All of these carry 55-120 mA. Drops are a few millivolts against 8-13 V outputs, and no segment warms by more than 0.03 °C.
 
 | Path | Current | Main path | Width | Vias | Drop |
 |---|---|---|---|---|---|
@@ -120,17 +120,17 @@ All of these carry 55-130 mA. Drops are a few millivolts against 8-13 V outputs,
 | RED2_K: D17 -> R13 | 55.5 mA | 39 mm | 0.6 mm | 4 | 2.1 mV |
 | FB_RED: R12/R13 -> R14/R15 | 111 mA | 5 mm | 0.6 mm | 0 | 0.4 mV |
 | VOUT_GW -> green string (nav) | 78 mA | 80 mm | 0.6 mm | 3 | 5.5 mV |
-| Green links, GREEN_K -> Q4 | 78 mA | 21-23 mm | 0.6 mm | 0-3 | 1.4-1.9 mV |
-| VOUT_GW -> R18/R19 (stern) | 129 mA | 16 mm | 0.6 mm | 0 | 1.4 mV |
-| White string 1: WH1_A ... D26 | 65 mA | 42-77 mm per link | 0.6 mm | 2-4 per link | 2.4-4.4 mV per link |
-| White string 2: WH2_A ... D27 | 65 mA | 44-101 mm per link | 0.25-0.6 mm | 1-2 per link | 2.5-7.2 mV per link |
-| WHITE_K: D26/D27 -> Q5 | 129 mA | 43 mm | 0.6 mm | 4 | 4.1 mV |
+| Green links, GREEN_K -> Q4 | 78 mA | 21-24 mm | 0.6 mm | 0-3 | 1.3-1.9 mV |
+| VOUT_GW -> R18/R19 (stern) | 117 mA | 11 mm | 0.6 mm | 0 | 1.3 mV |
+| White string 1: WH1_A ... D26 | 58.5 mA | 42-77 mm per link | 0.6 mm | 2-4 per link | 2.2-3.9 mV per link |
+| White string 2: WH2_A ... D27 | 58.5 mA | 44-101 mm per link | 0.25-0.6 mm | 1-2 per link | 2.3-6.5 mV per link |
+| WHITE_K: D26/D27 -> Q5 | 117 mA | 30 mm | 0.6 mm | 4 | 3.7 mV |
 
 - **String balance:** after RED1_K and RED2_K were rerouted (below), the copper in each red string totals 0.12 ohm, so the strings are balanced. Before, string 1 had 0.23 ohm against 0.13 ohm, about a 1 % imbalance against the 10 ohm ballasts (R12, R13).
-- **RED1_K and RED2_K rerouted (2026-12-09):** RED1_K ran 103 mm with 6 vias, round by the USB end of the board; RED2_K ran 44 mm with 4 vias. Both were rerouted with a small grid router on a scratch copy, then applied with Konnect: RED1_K is now 43 mm with 4 vias (0.6 mm wide except 4.4 mm at 0.3 mm, past D9 and between the RED2_K vias), RED2_K 39 mm with 4 vias at 0.6 mm. The two nets cross between the LEDs and R12/R13, so a few vias remain. No via sits in a pad. Board via count 132 -> 130; DRC unchanged.
+- **RED1_K and RED2_K rerouted (2026-12-09):** RED1_K ran 103 mm with 6 vias, round by the USB end of the board; RED2_K ran 44 mm with 4 vias. Both were rerouted with a small grid router on a scratch copy, then applied with Konnect: RED1_K is now 43 mm with 4 vias (0.6 mm wide except 4.4 mm at 0.3 mm, past D9 and between the RED2_K vias), RED2_K 39 mm with 4 vias at 0.6 mm. The two nets cross between the LEDs and R12/R13, so a few vias remain. No via sits in a pad. Board via count 132 -> 130; DRC unchanged. (141 vias after the later reroutes.)
 - **White strings:** they are balanced by their own 10 ohm ballasts (R18, R19) in the same way. Their longer copper (up to about 0.3 ohm per string) is still under 1 %.
 - **FB tap:** the FB pin taps the sense-resistor node with no current in the tap, so there is no added error there.
-- **Vias:** all LED-side vias carry 130 mA or less, about a tenth of their rating.
+- **Vias:** all LED-side vias carry 120 mA or less, under a tenth of their rating.
 
 ## Recommended changes
 

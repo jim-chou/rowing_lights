@@ -2,8 +2,18 @@
 
 R25 (rj) is the jump-start resistor from VBAT to BAT_RAW, across Q1. It lets the charger
 raise BAT_RAW on a pack whose protection circuit has tripped, so that Q2 and Q1 turn on.
+
+Usage, from this folder:  python revpol.py    (prints the cases; writes nothing)
 """
-import os, re, sys
+import sys
+
+if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    sys.exit()
+if __name__ == "__main__" and sys.argv[1:]:
+    sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (this script takes none; see --help)")
+
+import os, re
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "common", "sim"))  # ngs.py
 import ngs
 
@@ -65,20 +75,20 @@ Dic 0 vbat DSUB
     return res
 
 print("--- without R25 (board before 2026-12-08) ---")
-op("forward 3.7 V, nav load 308 mA", 3.7, 308, False)
-op("forward 3.0 V, nav load 392 mA", 3.0, 392, False)
+op("forward 3.7 V, nav load 330 mA", 3.7, 330, False)
+op("forward 3.0 V, nav load 422 mA", 3.0, 422, False)
 op("forward 3.7 V, charging, light off", 3.7, 0.01, True)
-op("forward 3.7 V, charging, nav on 308 mA", 3.7, 308, True)
+op("forward 3.7 V, charging, nav on 330 mA", 3.7, 330, True)
 op("reversed 4.2 V, no USB", -4.2, 0.01, False)
 op("reversed 4.2 V, USB charger plugged", -4.2, 0.01, True)
-op("reversed 4.2 V, USB, light on 308 mA", -4.2, 308, True)
+op("reversed 4.2 V, USB, light on 330 mA", -4.2, 330, True)
 # Tripped pack: 0 V behind about 300 k (the protection IC's pull-up), 20 uA standby load.
 op("tripped pack 0 V/300k, USB, no R25", 0.0, 0.02, True, rpack=300e3, vload=3.7, start_off=True)
 
 for rj in (22e3, 47e3, 100e3, 220e3):
     k = f"R25 {rj/1e3:.0f}k"
     print(f"--- {k} from VBAT to BAT_RAW" + (" (as built)" if rj == 47e3 else "") + " ---")
-    op(f"{k}: forward 3.7 V, nav load 308 mA", 3.7, 308, False, rj=rj)
+    op(f"{k}: forward 3.7 V, nav load 330 mA", 3.7, 330, False, rj=rj)
     op(f"{k}: forward 3.7 V, charging, light off", 3.7, 0.01, True, rj=rj)
     op(f"{k}: tripped 0 V/300k, USB, Q2 held off", 0.0, 0.02, True, rj=rj, rpack=300e3, vload=3.7, q2_vto=20, start_off=True)
     op(f"{k}: tripped 0 V/300k, USB", 0.0, 0.02, True, rj=rj, rpack=300e3, vload=3.7, start_off=True)
@@ -87,7 +97,7 @@ for rj in (22e3, 47e3, 100e3, 220e3):
     op(f"{k}: reversed 4.2 V, no USB", -4.2, 0.02, False, rj=rj, vload=3.7)
     op(f"{k}: reversed 4.2 V, no USB, Q2 Vth 0.65", -4.2, 0.02, False, rj=rj, vload=3.7, q2_vto=0.65)
     op(f"{k}: reversed 4.2 V, USB plugged", -4.2, 0.02, True, rj=rj, vload=3.7)
-    op(f"{k}: reversed 4.2 V, USB, light on 308 mA", -4.2, 308, True, rj=rj, vload=3.7)
+    op(f"{k}: reversed 4.2 V, USB, light on 330 mA", -4.2, 330, True, rj=rj, vload=3.7)
     # Lowest pack resistance (0 V behind R) that still starts Q1, by bisection, at Q2 Vth max.
     lo, hi = 1e3, 1e6
     for _ in range(40):
