@@ -13166,15 +13166,20 @@
 	)
 	
   
-  (text "Reset squaring: U5D + U5C turn NCLR into a fast clear edge for U8, U5E + U5F do the same from PWR_CLR for U6."
-    (at 121.92 62.23 0)
-    (effects (font (size 1.27 1.27) (italic yes)) (justify left bottom))
-    (uuid "188817d7-dc17-4b3d-b5de-7241afc4b333")
-  )
   (text "R39, R40: bleed an unused port's VBUS to 0 V"
     (at 50.8 27.94 0)
     (effects (font (size 1.27 1.27) (italic yes)) (justify left bottom))
     (uuid "5af544dc-68fd-4fe9-936d-f058b972e236")
+  )
+  (text "Reset squaring: U5D + U5C turn NCLR into a fast clear edge for U8,"
+    (at 121.92 62.23 0)
+    (effects (font (size 1.27 1.27) (italic yes)) (justify left bottom))
+    (uuid "212573de-2ce6-4aef-9db9-2830985765c4")
+  )
+  (text "U5E + U5F do the same from PWR_CLR for U6."
+    (at 121.92 64.262 0)
+    (effects (font (size 1.27 1.27) (italic yes)) (justify left bottom))
+    (uuid "e6a49964-d0e4-4347-af79-58c31136d8bc")
   )(symbol
 		(lib_id "Device:LED")
 		(at 88.9 213.36 90)
