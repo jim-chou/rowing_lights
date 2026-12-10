@@ -27,3 +27,6 @@ designs/*/*/kicad/pcbway_production/
 # Local Python environment; recreate with:
 #   python -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt
 .venv/
+
+# CAD environment (build123d); see Python in README.md
+.venv-cad/

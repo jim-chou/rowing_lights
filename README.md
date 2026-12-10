@@ -16,6 +16,7 @@ The repo includes design files, simulations, fab outputs and the design report.
 | `designs/<design>/review/*Design Review Summary.pdf`, `common/Shared Review Summary.pdf` | Human-readable versions of the summaries, open items first. Built by `python report/review_summary.py`; never edit them by hand |
 | `AGENTS.md` | Notes for AI agents: ground rules, getting a JLCPCB quote, updating costs after a quote, KiCad through Konnect and its gaps, running the simulations, where to look parts up |
 | `requirements.txt` | Python packages for the simulations (numpy, matplotlib) |
+| `requirements-cad.txt` | build123d, for 3D parts; see Python below |
 
 ## Python
 
@@ -23,6 +24,11 @@ The scripts use a local environment in `.venv/`, which git ignores. To create it
 
     python -m venv .venv
     .venv/Scripts/python -m pip install -r requirements.txt
+
+For 3D parts (enclosure, mounts, models for KiCad) there is a second environment with [build123d](https://build123d.readthedocs.io/), a CAD library that writes STEP files. build123d 0.14 needs Python 3.11 to 3.14, so this one uses KiCad's bundled Python; recreate it if a KiCad update breaks it:
+
+    "C:/Program Files/KiCad/10.0/bin/python.exe" -m venv .venv-cad
+    .venv-cad/Scripts/python -m pip install -r requirements-cad.txt
 
 Run scripts with `.venv/Scripts/python.exe -I`. The report scripts need no packages. The renders (`common/render`) need numpy and Pillow; the report build runs them with KiCad's bundled Python (`C:/Program Files/KiCad/10.0/bin/python.exe`, or set `KICAD_PYTHON`).
 
@@ -55,7 +61,7 @@ A section build updates the design's cost tables from `report/cost_model.py` (if
 | `designs/<design>/report/section.md` | The design's section |
 | `designs/<design>/report/build_section.py` | Builds the section; supplies the design's row of the overview |
 | `designs/<design>/report/build/` | Built section, summary and renders (not in git) |
-| `common/render/` | Renders of the light in its tube and on an eight, from the board's `optics` block in `board.json` |
+| `common/render/` | Renders of the light in its tube and on an eight, from the board's `optics` block in `board.json`. `make_usb_c_step.py` writes the boards' generic USB-C socket 3D model (run it with `.venv-cad`, see Python below) |
 
 The sentences in a cost section that quote figures are written for one design with both options and RowKraft; the cost model lists any that no longer match.
 
@@ -68,5 +74,5 @@ Open a board from its own folder, for example `designs/preliminary/combined/kica
 [MIT](LICENSE). It covers everything in this repo that is ours to license: the hardware design files, fab outputs, documents and reports as well as the code.
 
 - **AI-generated content:** much of this repo was made with Claude, an AI model, under human direction. Some of it may not be protected by copyright. Where it isn't, no rights are claimed and you can use it freely; where it is, the MIT license applies.
-- **Third-party files keep their own terms:** the USB-C socket's 3D model (`USB_C_Receptacle_SHOUHAN_*.step`) comes from outside this project, and symbols and footprints taken from KiCad's libraries are under the [KiCad library license](https://www.kicad.org/libraries/license/). RowKraft and other product names belong to their owners; this project is not affiliated with RowKraft.
+- **Third-party content keeps its own terms:** symbols and footprints taken from KiCad's libraries are under the [KiCad library license](https://www.kicad.org/libraries/license/). RowKraft and other product names belong to their owners; this project is not affiliated with RowKraft.
 - **No warranty:** no board has been built or tested yet, and nothing here is certified as a navigation light.

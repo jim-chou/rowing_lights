@@ -347,16 +347,15 @@ The drivers hold the LED current constant, so the lights keep full brightness un
 <!-- if: preliminary -->
 ## Appendix C: Board renders
 
-KiCad 3D renders of the combined board (Option A) as of Dec 8, 2026, white mask and black silkscreen as quoted.
+KiCad 3D renders of the combined board (Option A), made on Dec 9, 2026, with white mask and black silkscreen as quoted. The USB-C sockets and the LEDs are simplified models, not the manufacturers'.
 
 ![Port face](../combined/kicad/boatlight_port.png) ![Starboard face](../combined/kicad/boatlight_starboard.png)
 
 **Left, port face:** eight red LEDs and three white. **Right, starboard face:** three green LEDs and three white.
 
-**Not shown in the renders.** These parts have no 3D model in the design, so only their pads appear. All of them are placed and assembled as normal.
+**Not shown in the renders:**
 
-- **All 17 LEDs:** the green OSLON LEDs (D1, D3, D5), the red 2835 LEDs (D7, D9, D11, D25–D27, D32, D33) and the white LM301H LEDs (D18–D23). The red LEDs' footprint points to a KiCad model that isn't installed.
-- **The charger chip, U1 (TP4056).**
+- **The charger chip, U1 (TP4056),** which has no 3D model in the design, so only its pads appear. It is placed and assembled as normal.
 - **The battery,** which plugs into J2 and sits in the keep-out area marked on the starboard face.
 <!-- endif -->
 
