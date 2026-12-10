@@ -1,5 +1,7 @@
 # Boatlight
 
+Full information is in the PDF report in this repo: [Boat Light Design Report.pdf](<Boat Light Design Report.pdf>).
+
 This repo holds attempts to design navigation and stern lights for rowing shells. The best light I'm aware of is the [RowKraft Beacon](https://rowkraft.com/the-kraftlight-beacon/) light; its [replacement parts page](https://rowkraft.com/shop/beacon-replacement-parts/) has pictures of the boards. This project started as just an attempt to recreate the design but replacing the USB-B with a USB-C and replacing the switch with an IPX-rated switch, since those are the parts that fail most often, but it spiraled after I started playing with Claude.
 
 The repo includes design files, simulations, fab outputs and the design report.
