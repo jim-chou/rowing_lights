@@ -7770,29 +7770,25 @@
 		(diameter 0)
 		(uuid "13ce5846-0cb5-4899-96df-f1955a4aa060")
 	)
+	(junction
+		(at 73.66 36.83)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b2ea6e5b-cb17-4a7e-8078-30a033bd973f")
+	)
+	(junction
+		(at 73.66 67.31)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d2d2a8d8-bd2d-40cc-afed-58f82e7d60ec")
+	)
 	(no_connect
 		(at 289.56 111.76)
 		(uuid "0aa57d33-f838-4a73-94fc-e3122d78fcf2")
 	)
 	(no_connect
-		(at 177.8 50.8)
-		(uuid "166157f5-2d97-4401-a1ea-88957a2ef2f8")
-	)
-	(no_connect
 		(at 373.38 175.26)
 		(uuid "263b2a3d-cf74-4982-b7b8-5ba906009171")
-	)
-	(no_connect
-		(at 149.86 38.1)
-		(uuid "4cc55074-528c-451d-838f-884f1941a60d")
-	)
-	(no_connect
-		(at 149.86 50.8)
-		(uuid "55b2995d-6eef-4453-a115-eb28ca77673a")
-	)
-	(no_connect
-		(at 177.8 38.1)
-		(uuid "d1a67a68-2b92-4429-bbb6-865494261f32")
 	)
 	(wire
 		(pts
@@ -10811,20 +10807,6 @@
 	)
 	(wire
 		(pts
-			(xy 162.56 50.8)
-			(xy 162.56 38.1)
-		)
-		(uuid "377527db-b40d-43e7-94ab-a675cedd1446")
-	)
-	(wire
-		(pts
-			(xy 134.62 38.1)
-			(xy 134.62 50.8)
-		)
-		(uuid "75c4a7ab-e6c3-4d2d-86a6-d9d26c4e16ab")
-	)
-	(wire
-		(pts
 			(xy 208.28 278.13)
 			(xy 208.28 280.67)
 		)
@@ -11284,6 +11266,104 @@
 			(xy 294.64 109.22)
 		)
 		(uuid "5cf4f1dd-6252-44ce-943a-c8d28db9cfbb")
+	)
+	(wire
+		(pts
+			(xy 73.66 44.45)
+			(xy 73.66 49.53)
+		)
+		(uuid "5d2b259b-cb82-4e47-b339-41c20d716945")
+	)
+	(wire
+		(pts
+			(xy 73.66 49.53)
+			(xy 66.04 49.53)
+		)
+		(uuid "82588aa9-840f-48a1-b26b-f7d01a900ea8")
+	)
+	(wire
+		(pts
+			(xy 73.66 74.93)
+			(xy 73.66 80.01)
+		)
+		(uuid "4cdfec48-e7f9-4f21-adac-d7a7d1fd2ccd")
+	)
+	(wire
+		(pts
+			(xy 73.66 80.01)
+			(xy 66.04 80.01)
+		)
+		(uuid "41993324-4e15-435c-9d93-72c026c69c03")
+	)
+	(wire
+		(pts
+			(xy 309.88 49.53)
+			(xy 309.88 52.07)
+		)
+		(uuid "0650cb40-a356-4169-9723-d09dc8c58d0a")
+	)
+	(wire
+		(pts
+			(xy 134.62 50.8)
+			(xy 132.08 50.8)
+		)
+		(uuid "ec9eb55b-df55-4d10-b811-2e00abfb8f19")
+	)
+	(wire
+		(pts
+			(xy 149.86 50.8)
+			(xy 149.86 44.45)
+		)
+		(uuid "ec041c06-195d-49ee-8e88-ac6d6f7d5174")
+	)
+	(wire
+		(pts
+			(xy 149.86 44.45)
+			(xy 134.62 44.45)
+		)
+		(uuid "74c216bf-11c8-4d29-b9dc-9bae848f39f6")
+	)
+	(wire
+		(pts
+			(xy 134.62 44.45)
+			(xy 134.62 38.1)
+		)
+		(uuid "a5828909-aa94-4b04-a7a6-4c3dc1cfb481")
+	)
+	(wire
+		(pts
+			(xy 162.56 38.1)
+			(xy 162.56 35.56)
+		)
+		(uuid "ff98f1da-3e90-483d-8378-1533c0736841")
+	)
+	(wire
+		(pts
+			(xy 177.8 38.1)
+			(xy 177.8 44.45)
+		)
+		(uuid "ba9c6412-0d8d-45ff-b26f-750f360db4b1")
+	)
+	(wire
+		(pts
+			(xy 177.8 44.45)
+			(xy 162.56 44.45)
+		)
+		(uuid "6304a4b6-9578-4841-980d-f11c67c2e540")
+	)
+	(wire
+		(pts
+			(xy 162.56 44.45)
+			(xy 162.56 50.8)
+		)
+		(uuid "ee071145-2a43-4a00-b6b1-5ffad35d17ea")
+	)
+	(wire
+		(pts
+			(xy 177.8 50.8)
+			(xy 180.34 50.8)
+		)
+		(uuid "5392ae84-7130-46cd-8694-823e23aa41d9")
 	)
 	(text "RED SIDELIGHT (PORT)"
 		(at 15.24 154.94 0)
@@ -12012,16 +12092,6 @@
 		)
 		(uuid "7461d3d6-d3cd-4ab6-a81f-adbcb7c9ba9b")
 	)
-	(label "NCLR"
-		(at 355.6 241.3 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "7649d2a2-f181-40bf-9e0a-5a615f8e5815")
-	)
 	(label "WHITE_K"
 		(at 266.7 186.69 270)
 		(effects
@@ -12332,16 +12402,6 @@
 		)
 		(uuid "c2e01b62-6423-4d04-be04-92732f6a4fa0")
 	)
-	(label "WRONG_POL_K"
-		(at 309.88 36.83 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c9b71389-6fd2-41ee-bee2-1da204e2a975")
-	)
 	(label "VOUT_GW"
 		(at 25.4 245.11 0)
 		(effects
@@ -12382,16 +12442,6 @@
 		)
 		(uuid "cf0bff38-a915-4b26-b037-40c3ad827481")
 	)
-	(label "PWR_CLR"
-		(at 355.6 193.04 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "cf31357a-8778-4288-8654-2039de2898d3")
-	)
 	(label "BAT_RAW"
 		(at 251.46 102.87 0)
 		(effects
@@ -12421,26 +12471,6 @@
 			(justify left bottom)
 		)
 		(uuid "d2387ba4-effb-449e-ab11-15fb1450fdac")
-	)
-	(label "WRONG_POL_K"
-		(at 309.88 64.77 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "dc9d62da-04ed-4736-8977-faf2c27ecc92")
-	)
-	(label "BAT_RAW"
-		(at 309.88 49.53 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "de90af44-9939-4167-9dbf-191fba251e11")
 	)
 	(label "VOUT_RED"
 		(at 189.23 172.72 0)
@@ -12511,16 +12541,6 @@
 			(justify left bottom)
 		)
 		(uuid "ed33e148-3f4c-4372-81c2-2b225a772bd8")
-	)
-	(label "BAT_N"
-		(at 309.88 52.07 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "efbf2805-429f-404f-9e8b-cc29813419ea")
 	)
 	(label "GREEN_K"
 		(at 76.2 257.81 270)
@@ -12835,26 +12855,6 @@
 		(uuid "00a6f38a-7a8e-4435-93d9-eeca90f85c7c")
 	)
 	(label "GND"
-		(at 162.56 44.45 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "0c17e36f-f5ed-458a-a822-c4ae4d41c4e2")
-	)
-	(label "GND"
-		(at 134.62 44.45 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "108c65ad-1af4-407d-a2ff-8a0cc2dde824")
-	)
-	(label "GND"
 		(at 146.05 214.63 0)
 		(effects
 			(font
@@ -13074,7 +13074,108 @@
 		)
 		(uuid "071a1884-ecf7-4a4f-b21a-bb8ae08d7745")
 	)
-	(symbol
+	(label "BAT_N"
+		(at 309.88 36.83 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "baaba5ea-0fbb-4181-8370-bdc6621cc4fa")
+	)
+	(label "WRONG_POL_A"
+		(at 309.88 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "506f56c5-3d3c-4413-82d1-a73f4be0422a")
+	)
+	(label "BAT_RAW"
+		(at 309.88 64.77 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "efe5e685-bd99-4691-9955-857ad098eb88")
+	)
+	(label "NCLR"
+		(at 132.08 50.8 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a8aa9821-9f76-4e0d-be2a-77db3f9f3f3f")
+	)
+	(label "MODE_CLR_S"
+		(at 149.86 38.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bea9a291-6780-4207-aaf4-8452cb41f0aa")
+	)
+	(label "PWR_CLR"
+		(at 162.56 35.56 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "12607230-7398-4896-b7ef-8c6c414a8b9e")
+	)
+	(label "PWR_CLR_S"
+		(at 180.34 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ba466834-e038-4de1-9b8c-b7c3b6b0f5f1")
+	)
+	(label "PWR_CLR_S"
+		(at 355.6 193.04 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "dc1b7461-23eb-4e23-b40a-b857eaf7b3dc")
+	)
+	(label "MODE_CLR_S"
+		(at 355.6 241.3 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c2552dbb-5ad0-4646-ae20-ec5938e0ef83")
+	)
+	
+  
+  (text "Reset squaring: U5D + U5C turn NCLR into a fast clear edge for U8, U5E + U5F do the same from PWR_CLR for U6."
+    (at 121.92 62.23 0)
+    (effects (font (size 1.27 1.27) (italic yes)) (justify left bottom))
+    (uuid "188817d7-dc17-4b3d-b5de-7241afc4b333")
+  )
+  (text "R39, R40: bleed an unused port's VBUS to 0 V"
+    (at 50.8 27.94 0)
+    (effects (font (size 1.27 1.27) (italic yes)) (justify left bottom))
+    (uuid "5af544dc-68fd-4fe9-936d-f058b972e236")
+  )(symbol
 		(lib_id "Device:LED")
 		(at 88.9 213.36 90)
 		(unit 1)
@@ -20765,7 +20866,7 @@
 				)
 			)
 		)
-		(property "Value" "1M"
+		(property "Value" "100k"
 			(at 330.2 203.2 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20808,7 +20909,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17514"
+		(property "LCSC" "C149504"
 			(at 330.2 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -20819,7 +20920,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F1004T5E"
+		(property "MPN" "0805W8F1003T5E"
 			(at 330.2 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -29000,6 +29101,180 @@
 			(project "boatlight"
 				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
 					(reference "R38")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 73.66 40.64 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2d1e03d7-2fc4-4f5e-875a-03a95767c15a")
+		(property "Reference" "R39"
+			(at 75.692 40.64 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "5.1k"
+			(at 73.66 40.64 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 73.66 40.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 73.66 40.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 73.66 40.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C27834"
+			(at 73.66 40.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F5101T5E"
+			(at 73.66 40.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 73.66 40.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "R39")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 73.66 71.12 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1f8a2078-c23a-467a-914a-2a269481b10c")
+		(property "Reference" "R40"
+			(at 75.692 71.12 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "5.1k"
+			(at 73.66 71.12 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 73.66 71.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 73.66 71.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 73.66 71.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C27834"
+			(at 73.66 71.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F5101T5E"
+			(at 73.66 71.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 73.66 71.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "R40")
 					(unit 1)
 				)
 			)

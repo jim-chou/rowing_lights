@@ -38,10 +38,13 @@ Basis: `designs/d18650/design.json` (`power`, `drivers`, `studies`, `cost_review
 | DA-12 | Done | 2026-12-09 | Part numbers merged | Three JLCPCB part numbers gone, $4.65 of feeder fees per order: C4/C7 4.7 µF → 10 µF (C1/C2/C23 line), C14 1 µF → 2.2 µF 50 V (C5/C8 line), R6/R7 100 Ω → 470 Ω (R8's line). D32 (full) keeps about 85 % of its brightness, about 16 mA, from R7 with R36–R38 in parallel (4 × 470 Ω); D31 is still set by the IP2312U pin limit. 41 part numbers on the combined board, not yet re-quoted | `design.json` `changed_after_quote`, `power.indicators` |
 | DA-14 | Done | 2026-12-09 | Low-risk cost changes (10-board cost review) | R9 3.9 → 5.1 Ω (R16/R17 line): stern 129 → 117 mA, about 6.7 h, about 15 cd dead astern worst case (4.3 cd needed); worst-case parts now hold full white current to a 3.1 V cell. R20, R21, R25, R26 47 → 100 kΩ (R5 line): button debounce and Q6 soft start about 4.7 → 10 ms; R26 still recovers a tripped pack above about 53 kΩ (`designs/preliminary/sim/revpol.py`). C5, C8, C14 X7R Extended → X5R Basic (C377773), same 2.2 µF 50 V 0805. 41 → 39 part numbers, about $5 less per 10-board order. Snubber caps C25/C26 kept. `sim/drivers.py`, `sim/swap.py` and `sim/paths.py` rerun | `sim/README.md`, `design.json` changed_after_quote |
 | DA-13 | Decided | 2026-12-09 | Q4/Q5 to AO3400A rejected | Would drop the AO3422 line, but the stern-to-nav swap then puts up to 3.2 V on FB (3.0 V maximum) unless 100 kΩ gate resistors are added to both; with them, green peak 0.70 A and FB 1.79 V worst case. Kept the AO3422 (user decision) | `sim/swap.py`, `cases_swap_ao3400a.json` |
+| DA-15 | Fixed | 2026-12-09 | Raw cell voltage on about 100 mm of signal track (schematic review) | The protector U2 sits on the low side, so a fault between BAT_RAW and BAT_N bypasses it. R8 (470 Ω, U2 supply) moved to the cell + end and R11 (1 kΩ, wrong-polarity LED) to the cell − end, so the long runs are limited to about 9 mA and 4 mA. No fuse (user decision); a short at the cell or holder contacts stays unprotected | `design.json` `power.cell_protection`, `power.indicators` |
+| DA-16 | Fixed | 2026-12-09 | Unused USB port's VBUS floats up through D28/D29 leakage (schematic review) | R39 and R40, 5.1 kΩ from VBUS_J1 and VBUS_J2 to GND, on the R1–R4 line | `design.json` `power.usb_inputs` |
+| DA-17 | Fixed | 2026-12-09 | Weak and slow resets (schematic review) | R23 1 MΩ → 100 kΩ, so about 1 µA of leakage no longer matters; costs about 30 µA below a 3.0 V cell. PWR_CLR and NCLR now reach U6 and U8 through the four spare gates of U5, since the 74LVC1G74 wants edges faster than 10 ns/V. The preliminary design still has the 1 MΩ and the slow edges | `design.json` `drivers.control` |
 
 ## Layout, routing and power-path reviews
 
-Reviews: `designs/d18650/review/routing_2026-12-09.md`, `designs/d18650/review/power_paths_2026-12-09.md`. Final state: ERC 0, DRC 0 errors, 0 unconnected, schematic parity clean; 130 vias, about 3.0 m of track.
+Reviews: `designs/d18650/review/routing_2026-12-09.md`, `designs/d18650/review/power_paths_2026-12-09.md`. Final state: ERC 0, DRC 0 errors, 0 unconnected, schematic parity clean; 141 vias.
 
 | ID | Status | Date | Item | Outcome | Source |
 | --- | --- | --- | --- | --- | --- |
@@ -103,7 +106,7 @@ ngspice transients through KiCad 10's `ngspice.dll`, and DC network solves in Py
 | `swap.py`, `cases_swap.json`, `cases_swap_c22.json` | Changing mode while on, on the shared green/white driver U4: output-capacitor discharge into the green string, FB pin voltage, gate resistors on Q4/Q5 | Green peak 0.76 A typical, 0.94 A worst for about 20 µs; FB at most 2.27 V. Inside the ratings, so no gate resistors (DA-8) | 2026-12-09, with C8 2.2 µF and stern 129 mA (7121b63, 5b085cb) |
 | `swap.py`, `cases_swap_ao3400a.json` | The same mode change with AO3400A for Q4/Q5, with and without gate resistors | Worst case 1.33 A green and 3.2 V on FB (over the 3.0 V maximum) without gate resistors; 0.70 A and 1.79 V with 100 kΩ on both. AO3422 kept (DA-13) | 2026-12-09 |
 | `ringing.py` → `results_ringing.json` | Switch-node ringing of U3/U4 at turn-off with the routed boost output-loop inductance | 250–330 MHz, clear of marine VHF; peaks 13.8–19.4 V against the 40 V switch rating (DL-3) | 2026-12-09 (f50c0e4) |
-| `paths_dump.py` (KiCad Python, reads the board) and `paths.py` → `results_paths.json` | DC network solve of the routed copper: drops, heating, via currents, inductance, GND return on a 0.2 mm grid | Driver input 2.76 V (nav) and 2.80 V (stern) at a 3.0 V cell; every power via at most 0.25 A in nav and 0.5 A charging; LED current error from GND offset under 0.6 % (DL-5 to DL-8, DL-14, DL-15) | 2026-12-09, rerun after R36–R38 were added (no change in the quoted figures) |
+| `paths_dump.py` (KiCad Python, reads the board) and `paths.py` → `results_paths.json` | DC network solve of the routed copper: drops, heating, via currents, inductance, GND return on a 0.2 mm grid | Driver input 2.76 V (nav) and 2.80 V (stern) at a 3.0 V cell; every power via at most 0.25 A in nav and 0.5 A charging; LED current error from GND offset under 0.6 % (DL-5 to DL-8, DL-14, DL-15) | 2026-12-09, rerun after the DA-15 to DA-17 rerouting (no change in the quoted figures) |
 
 ### Studies and analyses
 
@@ -122,7 +125,7 @@ Most of these are notes in `designs/d18650/design.json` (key in brackets).
 | Single-chip cell protector | `protection_single_chip` | XB5352A replaces DW01A + S8205A (DA-3) |
 | Cost review of the schematic | `cost_review` | Basic-part swaps and removals done; three cuts rejected (DA-9, DA-10) |
 | Early 18650 options with resistor drive | `studies.resistor_drive_runtime_h`, `studies.cost_vs_preliminary` | Superseded by the TPS61165 design |
-| Production cost from the JLCPCB quote of 2026-12-09, 4:30 pm; cell price from two retailers | `combined/fab/jlcpcb/quote.md`, `report/cost_model.py` | At 10 boats A $78.77, B $85.96 per boat delivered, with the DA-14 value changes (CM-3, CM-4) |
+| Production cost from the JLCPCB quote of 2026-12-09, 4:30 pm; cell price from two retailers | `combined/fab/jlcpcb/quote.md`, `report/cost_model.py` | At 10 boats A $78.81, B $86.01 per boat delivered, with the DA-14 to DA-17 changes (CM-3, CM-4) |
 | JLCPCB placement-preview check of every polarised part | `combined/fab/jlcpcb/quote.md` | 18 rotations corrected in `cpl.csv` (DF-1, DF-2) |
 | Renders: light in its tube, on a racing eight | `report/section.md` Appendices A, B, `common/render/` | Built from the routed board |
 
@@ -152,3 +155,4 @@ Most of these are notes in `designs/d18650/design.json` (key in brackets).
 | 2026-12-09 | Re-quoted at $276.53 (118 parts, 41 part numbers, every line cost read); cost model updated: A $79.83, B $87.13 per boat at 10 boats | `combined/fab/jlcpcb/quote.md` |
 | 2026-12-09 | R7 and R36–R38 moved as a row toward the board edge (x 44.75–53.75); R38's reference placed like the others; 'Port' silk label centred; gerbers and the four cpl.csv rows updated; DRC clean | |
 | 2026-12-09 | R9 5.1 Ω, R20/R21/R25/R26 100 kΩ, C5/C8/C14 X5R Basic (DA-14); TP1–TP4 labels turned upright on the port face; sims rerun | |
+| 2026-12-09 | Schematic review fixes (DA-15 to DA-17): R8, R11 moved to the cell contacts, R39/R40 added, R23 100 kΩ, resets through U5C–U5F; those nets rerouted; gerbers, BOM and CPL updated; `sim/paths.py` rerun; ERC and DRC clean | |

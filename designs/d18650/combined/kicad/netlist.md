@@ -4,7 +4,7 @@ Generated from `boatlight.kicad_sch` by `common/fab/netlist_md.py`. Do not edit 
 
 Net names are as KiCad gives them, without the leading `/` of local labels. A pin is written `REF.PIN` and, where the symbol names it, `REF.PIN (NAME)`. Auto-named nets (`Net-(...)`) are wired connections with no label.
 
-128 parts, 73 nets.
+130 parts, 77 nets.
 
 ## Parts
 
@@ -169,7 +169,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
   - pins: 1 K → GRN_FULL_K; 2 A → Net-(D32-A)
 - **D33** · Red LED, reversed · LCSC C440441 · MPN TJ-S3528UG6W9TLC2R-A5 · Manufacturer TOGIALED · `bow_light_fp:LED_PLCC-2_3528_TOGIALED`
   - Red 3528 LED, 400/700/1000 mcd at 20 mA, 120 deg
-  - pins: 1 K → WRONG_POL_K; 2 A → BAT_N
+  - pins: 1 K → BAT_RAW; 2 A → WRONG_POL_A
 - **D34** · Schottky 60V 1A · LCSC C22466351 · MPN DSK16 · Manufacturer hongjiacheng · `Diode_SMD:D_SOD-123F`
   - Diode
   - pins: 1 K → VOUT_RED; 2 A → SW_RED
@@ -257,7 +257,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
   - pins: 1 → VBAT; 2 → Q2_GATE
 - **R11** · 1k · LCSC C17513 · MPN 0805W8F1001T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
   - Resistor
-  - pins: 1 → WRONG_POL_K; 2 → BAT_RAW
+  - pins: 1 → BAT_N; 2 → WRONG_POL_A
 - **R12** · 10R · LCSC C17415 · MPN 0805W8F100JT5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
   - Resistor
   - pins: 1 → RED1_K; 2 → FB_RED
@@ -291,7 +291,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **R22** · 100k · LCSC C149504 · MPN 0805W8F1003T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
   - Resistor
   - pins: 1 → VBAT; 2 → NCLR
-- **R23** · 1M · LCSC C17514 · MPN 0805W8F1004T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+- **R23** · 100k · LCSC C149504 · MPN 0805W8F1003T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
   - Resistor
   - pins: 1 → VBAT; 2 → PWR_CLR
 - **R24** · 1k · LCSC C17513 · MPN 0805W8F1001T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
@@ -339,6 +339,12 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **R38** · 470R · LCSC C17710 · MPN 0805W8F4700T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
   - Resistor
   - pins: 1 → VBUS; 2 → Net-(D32-A)
+- **R39** · 5.1k · LCSC C27834 · MPN 0805W8F5101T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBUS_J1; 2 → GND
+- **R40** · 5.1k · LCSC C27834 · MPN 0805W8F5101T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBUS_J2; 2 → GND
 - **SW1** · Push button · LCSC C226344 · MPN KSC641JLFS · `Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC6xxJ`
   - Push button switch, generic, two pins
   - pins: 1 1 → GND; 2 2 → PWR_BTN
@@ -374,21 +380,21 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
   - pins: 1 VIN → VLED; 2 CTRL → VLED; 3 SW → SW_GW; 4 GND → GND; 5 COMP → COMP_GW; 6 FB → FB_GW
 - **U5** · 74HC14 · LCSC C5605 · MPN 74HC14D,653 · Manufacturer Nexperia · `Package_SO:SOIC-14_3.9x8.7mm_P1.27mm`
   - Hex inverter schmitt trigger
-  - pins: 1 → PWR_BTN; 2 → PWR_CLK; 3 → MODE_BTN; 4 → MODE_CLK; 5 → GND; 6 → not connected; 7 GND → GND; 8 → not connected; 9 → GND; 10 → not connected; 11 → GND; 12 → not connected; 13 → GND; 14 VCC → VBAT
+  - pins: 1 → PWR_BTN; 2 → PWR_CLK; 3 → MODE_BTN; 4 → MODE_CLK; 5 → Net-(U5-Pad5); 6 → MODE_CLR_S; 7 GND → GND; 8 → Net-(U5-Pad5); 9 → NCLR; 10 → Net-(U5-Pad10); 11 → PWR_CLR; 12 → PWR_CLR_S; 13 → Net-(U5-Pad10); 14 VCC → VBAT
 - **U6** · 74LVC1G74 flip-flop · LCSC C7425509 · MPN AiP74LVC1G74YA8.TR · Manufacturer Wuxi I-core Elec · `Package_SO:VSSOP-8_2.3x2mm_P0.5mm`
   - Single D Flip-Flop, Low-Voltage CMOS
-  - pins: 1 C → PWR_CLK; 2 D → PWR_N; 3 ~{Q} → PWR_N; 4 GND → GND; 5 Q → not connected; 6 ~{CLR} → PWR_CLR; 7 ~{PRE} → VBAT; 8 VCC → VBAT
+  - pins: 1 C → PWR_CLK; 2 D → PWR_N; 3 ~{Q} → PWR_N; 4 GND → GND; 5 Q → not connected; 6 ~{CLR} → PWR_CLR_S; 7 ~{PRE} → VBAT; 8 VCC → VBAT
 - **U8** · 74LVC1G74 flip-flop · LCSC C7425509 · MPN AiP74LVC1G74YA8.TR · Manufacturer Wuxi I-core Elec · `Package_SO:VSSOP-8_2.3x2mm_P0.5mm`
   - Single D Flip-Flop, Low-Voltage CMOS
-  - pins: 1 C → MODE_CLK; 2 D → NAV_EN; 3 ~{Q} → NAV_EN; 4 GND → GND; 5 Q → STERN_EN; 6 ~{CLR} → NCLR; 7 ~{PRE} → VBAT; 8 VCC → VBAT
+  - pins: 1 C → MODE_CLK; 2 D → NAV_EN; 3 ~{Q} → NAV_EN; 4 GND → GND; 5 Q → STERN_EN; 6 ~{CLR} → MODE_CLR_S; 7 ~{PRE} → VBAT; 8 VCC → VBAT
 - **U9** · SSP61C 3.0V detector · LCSC C277905 · MPN SSP61CN3002MR · Manufacturer Shanghai Siproin Microelectronics · `Package_TO_SOT_SMD:SOT-23`
   - Voltage detector, 3.0 V +-2%, N-ch open drain, 0.9 uA, SOT-23
   - pins: 1 ~{VOUT} → PWR_CLR; 2 VSS → GND; 3 VIN → SUPV_VDD
 
 ## Nets
 
-- **BAT_N** (4): BT1.2 (-), C3.2, D33.2 (A), U2.2 (GND)
-- **BAT_RAW** (7): BT1.1 (+), Q2.3 (D), Q3.1 (G), R8.1, R11.2, R24.1, R26.2
+- **BAT_N** (4): BT1.2 (-), C3.2, R11.1, U2.2 (GND)
+- **BAT_RAW** (7): BT1.1 (+), D33.1 (K), Q2.3 (D), Q3.1 (G), R8.1, R24.1, R26.2
 - **CHG_BAT** (3): C24.1, R32.2, U1.5 (BAT)
 - **CHG_D1** (2): R6.1, U1.1 (D1)
 - **CHG_D2** (3): Q8.1 (G), R33.1, U1.3 (D2)
@@ -399,7 +405,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **DW_VCC** (3): C3.1, R8.2, U2.3 (VDD)
 - **FB_GW** (6): Q4.2 (S), Q5.2 (S), R9.1, R16.1, R17.1, U4.6 (FB)
 - **FB_RED** (5): R12.2, R13.2, R14.1, R15.1, U3.6 (FB)
-- **GND** (63): C1.2, C2.2, C4.2, C5.2, C6.2, C7.2, C8.2, C9.2, C10.2, C11.2, C12.2, C13.2, C14.2, C18.2, C19.2, C20.2, C21.2, C22.2, C23.2, C24.2, C25.2, C26.2, D30.2 (A2), D31.1 (K), J1.A12 (GND), J1.B12 (GND), J1.SH (SHIELD), J2.A12 (GND), J2.B12 (GND), J2.SH (SHIELD), Q1.2 (S), Q3.2 (S), Q7.2 (S), Q8.2 (S), R1.2, R2.2, R3.2, R4.2, R5.2, R14.2, R15.2, R16.2, R17.2, R30.2, R31.2, R33.2, SW1.1 (1), SW2.2 (2), TH1.2, TP4.1 (1), U1.9 (GND), U2.4 (VM), U2.5 (VM), U3.4 (GND), U4.4 (GND), U5.5, U5.7 (GND), U5.9, U5.11, U5.13, U6.4 (GND), U8.4 (GND), U9.2 (VSS)
+- **GND** (61): C1.2, C2.2, C4.2, C5.2, C6.2, C7.2, C8.2, C9.2, C10.2, C11.2, C12.2, C13.2, C14.2, C18.2, C19.2, C20.2, C21.2, C22.2, C23.2, C24.2, C25.2, C26.2, D30.2 (A2), D31.1 (K), J1.A12 (GND), J1.B12 (GND), J1.SH (SHIELD), J2.A12 (GND), J2.B12 (GND), J2.SH (SHIELD), Q1.2 (S), Q3.2 (S), Q7.2 (S), Q8.2 (S), R1.2, R2.2, R3.2, R4.2, R5.2, R14.2, R15.2, R16.2, R17.2, R30.2, R31.2, R33.2, R39.2, R40.2, SW1.1 (1), SW2.2 (2), TH1.2, TP4.1 (1), U1.9 (GND), U2.4 (VM), U2.5 (VM), U3.4 (GND), U4.4 (GND), U5.7 (GND), U6.4 (GND), U8.4 (GND), U9.2 (VSS)
 - **GREEN_K** (2): D3.1 (K), Q4.3 (D)
 - **GRN_FULL_K** (2): D32.1 (K), Q8.3 (D)
 - **ICHG** (3): R5.1, R30.1, U1.6 (ICHG)
@@ -409,12 +415,14 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **J2_CC2** (2): J2.B5 (CC2), R4.1
 - **MODE_BTN** (4): C11.1, R21.2, SW2.1 (1), U5.3
 - **MODE_CLK** (2): U5.4, U8.1 (C)
+- **MODE_CLR_S** (2): U5.6, U8.6 (~{CLR})
 - **NAV_EN** (3): Q4.1 (G), U8.2 (D), U8.3 (~{Q})
-- **NCLR** (3): C12.1, R22.2, U8.6 (~{CLR})
+- **NCLR** (3): C12.1, R22.2, U5.9
 - **NTC** (3): R31.1, TH1.1, U1.4 (NTC)
 - **PWR_BTN** (4): C10.1, R20.2, SW1.2 (2), U5.1
 - **PWR_CLK** (2): U5.2, U6.1 (C)
-- **PWR_CLR** (4): C13.1, R23.2, U6.6 (~{CLR}), U9.1 (~{VOUT})
+- **PWR_CLR** (4): C13.1, R23.2, U5.11, U9.1 (~{VOUT})
+- **PWR_CLR_S** (2): U5.12, U6.6 (~{CLR})
 - **PWR_N** (3): R25.1, U6.2 (D), U6.3 (~{Q})
 - **Q2_GATE** (3): Q2.1 (G), Q3.3 (D), R10.2
 - **Q6_GATE** (3): C15.2, Q6.1 (G), R25.2
@@ -427,15 +435,15 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **SW_RED** (4): D34.2 (A), L1.2 (2), R34.1, U3.3 (SW)
 - **VBAT** (23): C2.1, C15.1, C18.1, C19.1, C20.1, C22.1, L3.2 (2), Q2.2 (S), Q6.2 (S), R10.1, R20.1, R21.1, R22.1, R23.1, R26.1, R29.2, R32.1, TP1.1 (1), U5.14 (VCC), U6.7 (~{PRE}), U6.8 (VCC), U8.7 (~{PRE}), U8.8 (VCC)
 - **VBUS** (12): C1.1, C21.1, D28.1 (K), D29.1 (K), D30.1 (A1), R7.1, R28.1, R36.1, R37.1, R38.1, TP3.1 (1), U1.8 (VIN)
-- **VBUS_J1** (3): D28.2 (A), J1.A9 (VBUS), J1.B9 (VBUS)
-- **VBUS_J2** (3): D29.2 (A), J2.A9 (VBUS), J2.B9 (VBUS)
+- **VBUS_J1** (4): D28.2 (A), J1.A9 (VBUS), J1.B9 (VBUS), R39.1
+- **VBUS_J2** (4): D29.2 (A), J2.A9 (VBUS), J2.B9 (VBUS), R40.1
 - **VLED** (10): C4.1, C7.1, L1.1 (1), L2.1 (1), Q6.3 (D), R27.1, TP2.1 (1), U3.1 (VIN), U4.1 (VIN), U4.2 (CTRL)
 - **VOUT_GW** (5): C8.1, D1.2 (A), D35.1 (K), R18.1, R19.1
 - **VOUT_RED** (4): C5.1, D4.2 (A), D12.2 (A), D34.1 (K)
 - **WH1_A** (2): D20.2 (A), R18.2
 - **WH2_A** (2): D21.2 (A), R19.2
 - **WHITE_K** (3): D26.1 (K), D27.1 (K), Q5.3 (D)
-- **WRONG_POL_K** (2): D33.1 (K), R11.1
+- **WRONG_POL_A** (2): D33.2 (A), R11.2
 - **Net-(C23-Pad1)** (2): C23.1, R28.2
 - **Net-(C25-Pad1)** (2): C25.1, R34.2
 - **Net-(C26-Pad1)** (2): C26.1, R35.2
@@ -460,3 +468,5 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **Net-(D31-A)** (2): D31.2 (A), R6.2
 - **Net-(D32-A)** (5): D32.2 (A), R7.2, R36.2, R37.2, R38.2
 - **Net-(Q1-D)** (2): Q1.3 (D), R9.2
+- **Net-(U5-Pad5)** (2): U5.5, U5.8
+- **Net-(U5-Pad10)** (2): U5.10, U5.13

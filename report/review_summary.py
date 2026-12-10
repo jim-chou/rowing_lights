@@ -129,7 +129,7 @@ def build_one(src, browser):
     if not browser:
         return
     pdf = src.parent / pdf_name
-    with tempfile.TemporaryDirectory() as profile:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
         subprocess.run([browser, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                         f"--user-data-dir={profile}", f"--print-to-pdf={pdf}", html_out.as_uri()],
                        check=True, capture_output=True, timeout=300)

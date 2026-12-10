@@ -10,6 +10,8 @@ Since this quote: R7 and R36-R38 were moved as a row toward the board edge so th
 
 Also since this quote (DA-14, not yet re-quoted): R9 to 5.1 ohm on the R16/R17 line (C17724) and R20, R21, R25, R26 to 100k on the R5 line (C149504), removing C137529 and C17713; C5, C8, C14 to the Basic X5R C377773 in place of C2762602. `bom.csv` now has 40 lines on 39 part numbers; `design.json` changed_after_quote prices it at about $5 less per 10-board order.
 
+Also since this quote (review fixes DA-15 to DA-17, not yet re-quoted): R39 and R40 added on the 5.1k line (C27834), R23 moved from the 1M to the 100k line (C149504), R8 and R11 moved to the cell contacts (R8 is now on the bottom side). `bom.csv` still has 40 lines on 39 part numbers, now 120 parts; about $0.15 more per 10-board order. Check the four changed `cpl.csv` rows (R8, R11, R39, R40) in the placement preview at the next quote.
+
 | Item | Price | Change |
 | --- | --- | --- |
 | **PCB (10 boards)** | **$13.00** | none |

@@ -175,7 +175,7 @@ def compile_report(html_only=False):
     if not browser:
         sys.exit("No Edge or Chrome found; set BROWSER to a Chromium-based browser.")
     pdf = ROOT / c.get("pdf", f"{title}.pdf")
-    with tempfile.TemporaryDirectory() as profile:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
         subprocess.run([browser, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                         "--allow-file-access-from-files", f"--user-data-dir={profile}",
                         f"--print-to-pdf={pdf}", HTML_OUT.as_uri()], check=True, capture_output=True, timeout=300)
