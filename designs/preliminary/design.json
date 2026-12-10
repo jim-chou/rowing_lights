@@ -47,7 +47,7 @@
         "wall_75_forward": 9.5
       }
     },
-    "source": "designs/preliminary/report/section.md, Appendix B (until 2026-12-09 report/cost_report.md)"
+    "source": "designs/preliminary/report/section.md, Runtime and visibility (until 2026-12-09 report/cost_report.md)"
   },
   "battery": {
     "part": "YDL 113442, 1800 mAh LiPo with JST-PH plug",

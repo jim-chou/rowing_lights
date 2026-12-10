@@ -127,7 +127,7 @@ Most of these are notes in `designs/d18650/design.json` (key in brackets).
 | Early 18650 options with resistor drive | `studies.resistor_drive_runtime_h`, `studies.cost_vs_preliminary` | Superseded by the TPS61165 design |
 | Production cost from the JLCPCB quote of 2026-12-09, 4:30 pm; cell price from two retailers | `combined/fab/jlcpcb/quote.md`, `report/cost_model.py` | At 10 boats A $78.81, B $86.01 per boat delivered, with the DA-14 to DA-17 changes (CM-3, CM-4) |
 | JLCPCB placement-preview check of every polarised part | `combined/fab/jlcpcb/quote.md` | 18 rotations corrected in `cpl.csv` (DF-1, DF-2) |
-| Renders: light in its tube, on a racing eight | `report/section.md` Appendices A, B, `common/render/` | Built from the routed board |
+| Renders: light in its tube, on a racing eight | `report/section.md` "The light in its enclosure", "On a racing eight at night", `common/render/` | Built from the routed board |
 
 ### Design changes, in order
 

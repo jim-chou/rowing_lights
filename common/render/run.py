@@ -11,10 +11,10 @@ Writes to designs/<DESIGN>/report/build/renders/:
   tube_maps.npz             wall illuminance maps (tube.py)
   enclosure_<mode>_<view>.png   the light in its tube, nav and stern mode, four views
   eight_<view>_<distance>m.png  two lights on a racing eight, four views, 10, 50 and 100 m
-  enclosure.md, eight.md    the appendix text, images and tables, included by the design's section.md
-  manifest.json             the inputs' hash, run times and the figures in the appendix text
+  enclosure.md, eight.md    the section text, images and tables, included by the design's section.md
+  manifest.json             the inputs' hash, run times and the figures in the section text
 The renders are skipped when their inputs (the light from light.py and the rendering code in light.py,
-tube.py and eight.py) are unchanged since the last run, unless --force is given; the appendix text is
+tube.py and eight.py) are unchanged since the last run, unless --force is given; the section text is
 still rewritten from manifest.json, so editing run.py's wording needs no re-render.
 """
 import hashlib
@@ -80,7 +80,7 @@ def eight_md(spec, rel, figs):
         rows.append(f"**{name}**, 10, 50 and 100 m from {ref}. Toward the eye at 100 m: "
                     f"nav light {fmt_cd(cd['nav'])} cd, stern light {fmt_cd(cd['stern'])} cd (render model).\n\n{imgs}")
     body = "\n\n".join(rows)
-    return f"""Two of these lights on a stern-coxed racing eight at night: a generic hull proportioned like a Vespoli 8+ (17.4 m long, 0.6 m wide), eight rowers in dark kit with oars squared and a cox in the stern. The nav light stands on the bow deck 0.4 m from the bow, LED edge forward; the stern light stands 2 m from the stern behind the cox, LED edge aft. Both are the tube renders of the previous appendix, lighting the hull, crew and oars. The water reflects 20% with ripples. The eye is 1.5 m above the water at the stated distance, with a 100° field of view, so the boat gets smaller with distance as it would to the eye.
+    return f"""Two of these lights on a stern-coxed racing eight at night: a generic hull proportioned like a Vespoli 8+ (17.4 m long, 0.6 m wide), eight rowers in dark kit with oars squared and a cox in the stern. The nav light stands on the bow deck 0.4 m from the bow, LED edge forward; the stern light stands 2 m from the stern behind the cox, LED edge aft. Both are the tube renders of the previous section, lighting the hull, crew and oars. The water reflects 20% with ripples. The eye is 1.5 m above the water at the stated distance, with a 100° field of view, so the boat gets smaller with distance as it would to the eye.
 
 Brightness is the scene's luminance after a simple eye blur (1 arcmin plus glare), on the same logarithmic scale in every panel and for every design. Dimmer lights look dimmer, but the images are not calibrated to what a person sees at night.
 

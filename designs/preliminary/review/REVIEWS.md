@@ -98,9 +98,9 @@ ngspice transients through KiCad 10's `ngspice.dll`, run from `designs/prelimina
 | Study | Where | Result |
 | --- | --- | --- |
 | Pre-fabrication design review: ERC, DRC, netlist, design audits, both vendors' fab files re-exported and compared | `review/design_review_2026-12-08.md` | 0 ERC and DRC errors after the fixes; findings PR-M1 to PR-F10 |
-| Runtime and visibility (cylinder optics model) | `report/section.md` Appendix B, `common/optics/sidelight_cylinder_model.py` | Nav 5.1 h (4.3–5.7), stern 9.2 h on 1800 mAh; red 5.7 cd, green 6.6 cd, white 10.9 cd with a 65 % diffusing wall |
-| Brightness against the RowKraft beacon | `report/section.md` Appendix D, `common/enclosure/calc/rowkraft_drive.py` | RowKraft's resistor drive over a discharge against this board |
-| Renders: board, light in its tube, on a racing eight | `report/section.md` Appendices C, E, F, `common/render/` | Rebuilt from the final board |
+| Runtime and visibility (cylinder optics model) | `report/section.md` "Runtime and visibility", `common/optics/sidelight_cylinder_model.py` | Nav 5.1 h (4.3–5.7), stern 9.2 h on 1800 mAh; red 5.7 cd, green 6.6 cd, white 10.9 cd with a 65 % diffusing wall |
+| Brightness against the RowKraft beacon | `report/section.md` "Brightness compared with the RowKraft beacon", `common/enclosure/calc/rowkraft_drive.py` | RowKraft's resistor drive over a discharge against this board |
+| Renders: board, light in its tube, on a racing eight | `report/section.md` "Board renders", "The light in its enclosure", "On a racing eight at night", `common/render/` | Rebuilt from the final board |
 | Production cost: Options A and B, JLCPCB and PCBWay quotes, US assembly | `report/section.md`, `report/cost_model.py` | At 10 boats A $87.16, B $91.37 per boat delivered (CM-4) |
 | Solder mask colour | `review/mask_color_2026-12-09.md` | Keep white mask (PX-12) |
 | PCBWay mask-bridge query | `review/pcbway_mask_bridge_2026-12-09.md` | Gang openings only needed on U5/U8 (PX-13) |

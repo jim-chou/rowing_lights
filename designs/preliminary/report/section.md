@@ -8,7 +8,7 @@ come from report/cost_model.py, which reads design.json and each board.json. The
 runs it with --write; it lists any sentence whose figures no longer match.
 Text between "if: NAME" and "endif" comments is left out when NAME (a design, an option or a
 reference in report/report.json) is not selected.
-"include:" comments pull in Markdown written by the build: the render appendices come from
+"include:" comments pull in Markdown written by the build: the render sections come from
 common/render (run with KiCad's Python; cached in build/renders/ until their inputs change).
 Supported Markdown: see report/mdconv.py. # starts this design's major section; ## and ###
 are its sections. Images on one line sit side by side; an image whose path ends in .json is
@@ -17,7 +17,7 @@ drawn as a chart from that file.
 
 # Preliminary design
 
-TPS61165 boost LED drivers on an 1800 mAh LiPo pouch cell with TP4056 USB-C charging. The combined board is laid out and its fab files were exported on Dec 8, 2026; the nav and stern boards are cost estimates. This section is the production cost report of Dec 8, 2026 for this design, with two rendering appendices added.
+TPS61165 boost LED drivers on an 1800 mAh LiPo pouch cell with TP4056 USB-C charging. The combined board is laid out and its fab files were exported on Dec 8, 2026; the nav and stern boards are cost estimates. This section is the production cost report of Dec 8, 2026 for this design, with two rendering sections added.
 
 Prices: JLCPCB parts and assembly fees from its online quote of Dec 8, 2026 for 10 combined boards; PCBWay prices from its online quote of the same day. Battery, shipping and tariff figures were not rechecked. Both quotes were taken before five parts were added to the board later on Dec 8: R25, R26 and C23, and two more red LEDs (D32, D33) that let the red string run cooler (design review S2). The same change made R2 and R4 10 Ω, which leaves the parts price unchanged. The JLCPCB quote is still the base of every JLCPCB figure below; the added parts go on top of it at JLCPCB's catalogue prices with their machine placements: about $0.08 per combined or nav board and $0.03 per stern board. The quote itself has not been rerun.
 
@@ -31,14 +31,14 @@ Tariffs are the largest uncertainty. This report uses 37.5% on the assembled boa
 
 RowKraft sells a replacement nav or stern board for $35, battery included, shipped from within the US. With shipping and sales tax that comes to about $76–78 per boat. It is the cheapest choice below about 15 boats. From about 15 boats up, Option B is cheapest: $9.26 per boat less than RowKraft at 20 boats and $28.69 less at 100. Option A beats RowKraft from about 16 boats, but by under $2.50 per boat until about 18, which is within the uncertainty of these estimates. It is clearly cheaper from about 20 boats, by $4.18 per boat.
 
-The lights are not equally bright. As built, this board's sidelights are about 4–6 times brighter in red and 3–5 times in green than RowKraft's estimated output, and hold that brightness for the whole charge; RowKraft's reach about 1 nm and dim as the battery runs down. Whether this board reaches 2 nm dead ahead depends on the enclosure wall (Appendix B). The cost of that brightness is runtime: 5.1 hours in nav mode on this board's 1800 mAh cell, against RowKraft's 8 hours on 1200 mAh. Set to 1 nm, this board runs about 21 hours on its cell, or about 14 on RowKraft's. The stern light gives about 9 cd per face for 9.2 hours, about twice RowKraft's brightness on a full charge. RowKraft's 8 hours at 1 nm probably also depends on a green outside the COLREG colour limit. Appendix D has the details; the RowKraft figures are estimates, not measurements.
+The lights are not equally bright. As built, this board's sidelights are about 4–6 times brighter in red and 3–5 times in green than RowKraft's estimated output, and hold that brightness for the whole charge; RowKraft's reach about 1 nm and dim as the battery runs down. Whether this board reaches 2 nm dead ahead depends on the enclosure wall (see "Runtime and visibility"). The cost of that brightness is runtime: 5.1 hours in nav mode on this board's 1800 mAh cell, against RowKraft's 8 hours on 1200 mAh. Set to 1 nm, this board runs about 21 hours on its cell, or about 14 on RowKraft's. The stern light gives about 9 cd per face for 9.2 hours, about twice RowKraft's brightness on a full charge. RowKraft's 8 hours at 1 nm probably also depends on a green outside the COLREG colour limit. "Brightness compared with the RowKraft beacon" has the details; the RowKraft figures are estimates, not measurements.
 
 ## Design options
 
 - **Option A, combined board:** one board design does both jobs. The SW2 button switches it between nav and stern mode, and each boat uses two of them. This is the board as designed today.
 - **Option B, split boards:** a dedicated nav board and a dedicated stern board, one of each per boat. Each is the combined board with the unused circuits taken out.
 
-The combined board has 90 parts, the nav board 68 and the stern board 54. Appendix A lists exactly what each board leaves out.
+The combined board has 90 parts, the nav board 68 and the stern board 54. "Board differences" lists exactly what each board leaves out.
 
 ## Cost per board without setup fees
 
@@ -177,7 +177,7 @@ All figures are delivered cost per boat, with batteries, shipping and sales tax,
 - **From about 15 boats up,** Option B is cheaper, saving $1.34 per boat at 15, $9.26 at 20, $23.76 at 50 and $28.69 at 100.
 - **From about 16 boats up,** Option A also beats RowKraft, by $4.18 per boat at 20 and $16.06 at 100.
 
-The two are not equally bright: Appendix D compares the RowKraft beacon with this board.
+The two are not equally bright: see "Brightness compared with the RowKraft beacon".
 <!-- endif -->
 
 ## PCBWay and US-based assembly compared
@@ -249,7 +249,7 @@ All figures are estimates for ordering from JLCPCB to Austin, Texas. JLCPCB's pa
 - [OptoSupply OSCR56A1A red straw-hat LED datasheet](https://elektronik.ropla.eu/pdf/stock/ops/oscr56a1a-op.pdf)
 
 <!-- if: split -->
-## Appendix A: Board differences
+## Board differences
 
 | Board | Per boat | Parts | Part numbers on feeders | Joints (SMD + through-hole) |
 | --- | --- | --- | --- | --- |
@@ -265,9 +265,9 @@ All three boards need parts on both sides. Option B's boards differ from the com
 - **On every board in both options:** the TP4056 charger with its D13 (charging) and D14 (charged) LEDs, two USB-C sockets with their input diodes and surge protector, the battery connector, reverse-battery protection with its jump-start resistor (R25), the 2.93 V battery cutoff (U9) and the SW1 on/off circuit with its soft-start parts R26 and C23 (about $1.07 per board).
 <!-- endif -->
 
-## Appendix B: Runtime and visibility
+## Runtime and visibility
 
-This appendix covers the current design, which applies equally to both options. Option B's nav and stern boards use the same LED strings and currents as the combined board in the matching mode.
+This section covers the current design, which applies equally to both options. Option B's nav and stern boards use the same LED strings and currents as the combined board in the matching mode.
 
 ### Requirements
 
@@ -340,12 +340,12 @@ The drivers hold the LED current constant, so the lights keep full brightness un
 - **Battery:** 95% of the rated 1800 mAh at 3.7 V is usable.
 - **Driver efficiency:** at full brightness, the driver simulation's results at 3.7 V (90–95%), plus about 1.5 mA per driver chip. The ranges in brackets cover the LEDs' forward-voltage spread. The simulation leaves out switching losses, so real efficiency may be a few points lower. At 1 nm, not simulated: 75% (65–80%) plus about 1.5 mA per driver chip.
 - **Brightness:** red and green from the datasheet brightness grades scaled to these currents (about ±15%). White is the typical grade only, about 24 lm per LED at 39.2 mA, so it is less certain.
-- **Direction:** dead ahead for the sidelights and dead astern for the sternlight, from a ray-trace model of the board in a 57 mm white cylinder (about ±10% for a given wall; the wall itself is the larger unknown). The 1 nm option and Appendix D still use the earlier basis of 56° off axis with 30% enclosure loss.
+- **Direction:** dead ahead for the sidelights and dead astern for the sternlight, from a ray-trace model of the board in a 57 mm white cylinder (about ±10% for a given wall; the wall itself is the larger unknown). The 1 nm option and the RowKraft brightness comparison still use the earlier basis of 56° off axis with 30% enclosure loss.
 - **Low-current colour shift:** at 1 nm currents the red may move 1–2 nm toward orange and the green 2–3 nm toward yellow-green. Check both against the COLREG colour limits (red at least 616 nm, green at most about 510 nm) before switching.
 - **Accuracy:** runtimes are about ±10% at 2 nm and ±15% at 1 nm.
 
 <!-- if: preliminary -->
-## Appendix C: Board renders
+## Board renders
 
 KiCad 3D renders of the combined board (Option A), made on Dec 9, 2026, with white mask and black silkscreen as quoted. The USB-C sockets and the LEDs are simplified models, not the manufacturers'.
 
@@ -360,9 +360,9 @@ KiCad 3D renders of the combined board (Option A), made on Dec 9, 2026, with whi
 <!-- endif -->
 
 <!-- if: RowKraft -->
-## Appendix D: Brightness: Comparison to RowKraft Beacon
+## Brightness compared with the RowKraft beacon
 
-This board is a drop-in replacement for the RowKraft KraftLight Beacon's board, in RowKraft's own cylindrical white enclosure; the one deliberate change is a sealed manual switch in place of RowKraft's lid-pressed lever switch. Both lights are compared on the same simple basis, 56° off the LED axis with 30% lost in the enclosure, rather than the dead-ahead model in Appendix B. Board figures use the dimmest LED grade; RowKraft figures are estimates for its 1000 mAh cell with typical straw-hat LEDs, with resistors chosen to last 8 hours.
+This board is a drop-in replacement for the RowKraft KraftLight Beacon's board, in RowKraft's own cylindrical white enclosure; the one deliberate change is a sealed manual switch in place of RowKraft's lid-pressed lever switch. Both lights are compared on the same simple basis, 56° off the LED axis with 30% lost in the enclosure, rather than the dead-ahead model in "Runtime and visibility". Board figures use the dimmest LED grade; RowKraft figures are estimates for its 1000 mAh cell with typical straw-hat LEDs, with resistors chosen to last 8 hours.
 
 | Light | RowKraft over its run | This board, 1 nm setting | This board as built (2 nm) |
 | --- | --- | --- | --- |
@@ -428,18 +428,18 @@ This board is a drop-in replacement for the RowKraft KraftLight Beacon's board, 
 
 - **Beam:** axis brightness equals total light output divided by 2.2, taken from the OptoSupply OSW44L56A1A white straw hat. At 56° off axis the LEDs give half their axis brightness.
 - **Battery:** a typical LiPo discharge curve, 4.18 V full to 3.0 V empty.
-- **This board:** Appendix B figures: dimmest brightness grade for red and green, typical grade for white, simulated driver efficiency (75% at the 1 nm setting) and 95% of the cell usable. The 1 nm setting is Appendix B's two resistor changes.
+- **This board:** "Runtime and visibility" figures: dimmest brightness grade for red and green, typical grade for white, simulated driver efficiency (75% at the 1 nm setting) and 95% of the cell usable. The 1 nm setting is the two resistor changes given there.
 - **Both lights:** brightness taken at 56° off axis, the edge of the sidelight arc; 30% lost in the enclosure; the COLREG minimums of 0.9 cd for 1 nm and 4.3 cd for 2 nm.
-- **Model:** `common/enclosure/calc/rowkraft_drive.py` (`--check` reproduces this appendix's earlier 1200 mAh version).
+- **Model:** `common/enclosure/calc/rowkraft_drive.py` (`--check` reproduces this section's earlier 1200 mAh version).
 - **Accuracy:** the RowKraft figures could be off by about a factor of 2 either way, because its LEDs, resistor values and green wavelength are guesses. To replace them with measurements, measure both lights with a lux meter, 1 m away at 56° off the LED face; lux at 1 m equals candela. Measure once on a full charge and again near the end of the run.
 <!-- endif -->
 
-## Appendix E: The light in its enclosure
+## The light in its enclosure
 
 <!-- include: build/renders/enclosure.md -->
 
-For this design, Appendix B's cylinder model gives 4.9 cd red, 5.6 cd green and 10.0 cd white with the same 50% fully diffusing wall, dead ahead for the sidelights and dead astern for the stern light. The render model gives less, mostly because it keeps only one reflection inside the tube, and the white least of all, because the white LEDs sit near the middle of the board and reach the LED edge mainly by reflection. The images show where the light leaves the tube, not its exact intensity.
+For this design, the cylinder model in "Runtime and visibility" gives 4.9 cd red, 5.6 cd green and 10.0 cd white with the same 50% fully diffusing wall, dead ahead for the sidelights and dead astern for the stern light. The render model gives less, mostly because it keeps only one reflection inside the tube, and the white least of all, because the white LEDs sit near the middle of the board and reach the LED edge mainly by reflection. The images show where the light leaves the tube, not its exact intensity.
 
-## Appendix F: On a racing eight at night
+## On a racing eight at night
 
 <!-- include: build/renders/eight.md -->

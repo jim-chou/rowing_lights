@@ -4,7 +4,7 @@ The d18650 design's section of "Boat Light Design Report.pdf". Edit this file, t
 or  python report/build.py --design d18650            (the same)
 {{kf.x.y}} is filled in from design.json key_figures, {{pcb.combined.x}} from the KiCad layout
 (read only). "include:" comments pull in Markdown written by the build: the open decisions and
-cost status from design.json (build_section.py), the render appendices from common/render
+cost status from design.json (build_section.py), the render sections from common/render
 (KiCad's Python; cached in build/renders/ until their inputs change).
 Supported Markdown: see report/mdconv.py. # starts this design's major section.
 -->
@@ -82,7 +82,7 @@ COLREG Annex I asks for 0.9 cd for 1 nm and 4.3 cd for 2 nm. Boats of 12–20 m,
 - **The tube wall decides 2 nm dead ahead.** It has not been measured. If it turns out fully diffusing and passing 50–65%, the sidelights have more margin than shown here; with a wall that scatters mostly forward, the red has 3%.
 - **The holder shadows part of the green face.** The green dims by 6–13% aft of the beam, and the stern light by 35–40% from dead astern to 30° toward starboard (an estimate made at the earlier stern current, when its worst case was 5.9 cd).
 - **All-round white is not met** with margin by this layout: about 4.1–4.5 cd forward on the holder side. The stern light only has to cover its 135° arc astern.
-- Renders of the light in its tube and on an eight are in Appendices A and B.
+- Renders are under "The light in its enclosure" and "On a racing eight at night" below.
 
 ## Open decisions
 
@@ -208,10 +208,10 @@ Option A beats RowKraft from about 11 boats ($76.38 against $76.76 per boat) and
 - [MYOUNG BH-18650-B1BA002 holder datasheet](https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2204021730_MYOUNG-BH-18650-B1BA002_C2988620.pdf)
 - Panasonic NCR18650GA datasheet and lygte-info.dk discharge measurements, for the cell.
 
-## Appendix A: The light in its enclosure
+## The light in its enclosure
 
 <!-- include: build/renders/enclosure.md -->
 
-## Appendix B: On a racing eight at night
+## On a racing eight at night
 
 <!-- include: build/renders/eight.md -->

@@ -22,4 +22,4 @@ Run from the repo root with `.venv/Scripts/python.exe -I common/enclosure/calc/<
 | `diffuser.py` | §A4–A7: wall materials, transmission against thickness, light budget at hour 8 |
 | `rowkraft.py` | §R3: the RowKraft half-tube model (wall irradiance, Lambertian re-emission, recycling via the board) |
 | `rowkraft_cases.py` | §R3 tables: intensity factors and cases, for the first estimate, the photo-only correction and the shared 57 mm tube the report uses |
-| `rowkraft_drive.py` | Design report (preliminary), Appendix D: RowKraft resistor drive over a discharge on its 1000 mAh cell, against this project's boards. `--check` reproduces the earlier 1200 mAh version |
+| `rowkraft_drive.py` | Design report (preliminary), "Brightness compared with the RowKraft beacon": RowKraft resistor drive over a discharge on its 1000 mAh cell, against this project's boards. `--check` reproduces the earlier 1200 mAh version |

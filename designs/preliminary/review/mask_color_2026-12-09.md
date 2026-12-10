@@ -60,7 +60,7 @@ The Taiyo numbers come from the datasheet as summarised in search results; I did
 
 ### 3.2 Does the board surface matter inside the diffuser?
 
-Yes, modestly **[E]**. The LEDs radiate away from the board, so the first pass doesn't touch the mask. A diffusing wall, though, sends a fraction of the light back inside the 57 mm cylinder [R report Appendix B, design review M3]. The board is nearly as wide as the cylinder and is the largest surface that returned light hits. A simple recycling model gives gain ≈ 1 / (1 − R_wall × f_board × R_board). Take a wall back-reflectance of 0.15–0.4, with about half of the returned light landing on the board (the rest hits parts, copper and the opposite wall):
+Yes, modestly **[E]**. The LEDs radiate away from the board, so the first pass doesn't touch the mask. A diffusing wall, though, sends a fraction of the light back inside the 57 mm cylinder [R report "Runtime and visibility", design review M3]. The board is nearly as wide as the cylinder and is the largest surface that returned light hits. A simple recycling model gives gain ≈ 1 / (1 − R_wall × f_board × R_board). Take a wall back-reflectance of 0.15–0.4, with about half of the returned light landing on the board (the rest hits parts, copper and the opposite wall):
 
 | Wall | Green (R ≈ 0.15–0.25) | White (R ≈ 0.8) | White over green |
 | --- | --- | --- | --- |

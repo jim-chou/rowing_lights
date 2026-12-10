@@ -1,18 +1,19 @@
-"""RowKraft beacon: resistor drive over a discharge (design report, preliminary, Appendix D).
+"""RowKraft beacon: resistor drive over a discharge (design report, preliminary,
+"Brightness compared with the RowKraft beacon").
 
-Model, matching Appendix D's simple comparison basis:
+Model, matching that section's simple comparison basis:
   * one LiPo cell, OCV against state of charge (typical curve, 4.18 V full, 3.0 V empty); no internal resistance
   * per colour, 6 straw-hat LEDs in parallel on ONE resistor R_bank (seen on the board, see
     common/enclosure/rowkraft_nav_board_2026-12-09.md). With matched LEDs this is the same as 6 LEDs each
-    with its own resistor of 6 * R_bank, which is how the first version of Appendix D stated it.
-  * LED Vf = V0 + I * Rd (fitted to Appendix D's first table)
+    with its own resistor of 6 * R_bank, which is how the first version of that section stated it.
+  * LED Vf = V0 + I * Rd (fitted to that section's first table)
   * light = efficacy (lm/W of LED electrical power) * Vf * I; axis cd = lm / 2.2 (OSW44L56A1A straw hat);
     the arc edge, 56 deg off axis, gets half the axis value; the enclosure loses 30%
   * 1 nm = 0.9 cd, 2 nm = 4.3 cd at the arc edge
 
---check     reproduce the first Appendix D (1200 mAh, per-LED resistors 108 / 132 / 78 ohm)
+--check     reproduce the section's first version (1200 mAh, per-LED resistors 108 / 132 / 78 ohm)
 (default)   1000 mAh (the 603450 cell seen on the board): choose bank resistors that last 8 h to 3.0 V and keep
-            red and green above 1 nm for the longest, then print Appendix D's tables
+            red and green above 1 nm for the longest, then print the section's tables
 Run: .venv/Scripts/python.exe -I common/enclosure/calc/rowkraft_drive.py [--check]
 """
 import sys

@@ -1,9 +1,9 @@
 # Enclosure and RowKraft beacon test plan
 
 Measurements on a real RowKraft KraftLight Beacon. Our boards are drop-in replacements for its board, so its tube is our enclosure. Each test below replaces an assumption in one of the models:
-- `common/optics/sidelight_cylinder_model.py`: our boards' optics, design report Appendices B and E;
+- `common/optics/sidelight_cylinder_model.py`: our boards' optics, design report (preliminary), "Runtime and visibility" and "The light in its enclosure";
 - `common/enclosure/calc/rowkraft.py` and `rowkraft_cases.py`: the RowKraft light (enclosure report §R3);
-- `common/enclosure/calc/rowkraft_drive.py`: RowKraft resistor drive (design report Appendix D).
+- `common/enclosure/calc/rowkraft_drive.py`: RowKraft resistor drive (design report, preliminary, "Brightness compared with the RowKraft beacon").
 
 This plan replaces the lists in `enclosure_optics_2026-12-09.md` §R6 and `rowkraft_nav_board_2026-12-09.md` §11, adding the tube measurements. Every light reading uses an **Opple Light Master III or 4** ("the Opple") instead of a phone, with the Light Master app. Record results in the sheet at the end and date each entry.
 
@@ -22,7 +22,7 @@ Already measured: the board outline, 55 × 109 mm (each rounded down to the whol
 
 1. **Tube geometry (A) and wall transmission (B).** They set every model's output, and neither has been measured. Wall transmission is the largest single unknown: the end-of-run result moves by about 9% for every 0.1 change in transmission, and from 0.83 cd to 0.90 cd between T = 0.6 and 0.7.
 2. **Intensity (D).** It checks all the models at once.
-3. **Electrical (C) and runtime (E).** They pin down Appendix D's resistor-drive guesses.
+3. **Electrical (C) and runtime (E).** They pin down the resistor-drive guesses in the report's RowKraft brightness comparison.
 4. **Charging (F).** This is reference only.
 
 ## Equipment
@@ -78,7 +78,7 @@ Model inputs: LED current per bank, resistor values, LED type, board reflectance
 
 | # | Measure | How | Expected |
 |---|---|---|---|
-| C1 | Resistor values | Read the colour bands on "Red", "Green", and the charger's two resistors (PROG and STAT). If the bands are unclear, measure in circuit with the cell disconnected (C4) or note the value as unread. | Appendix D guesses 25 Ω (red) and 27 Ω (green) per bank |
+| C1 | Resistor values | Read the colour bands on "Red", "Green", and the charger's two resistors (PROG and STAT). If the bands are unclear, measure in circuit with the cell disconnected (C4) or note the value as unread. | The report's RowKraft comparison guesses 25 Ω (red) and 27 Ω (green) per bank |
 | C2 | Bank current | With the light on, measure the voltage across the "Red" and "Green" resistors. I = V / R. Do it at full charge and again after about 6 h. | Red about 12 mA per LED (73 mA per bank) at 3.7 V |
 | C3 | Cell voltage | Across the "RED"/"BLACK" pads, at the same times as C2 | 4.1–4.2 V full; about 3.6 V at 7 h |
 | C4 | Cell current | Unsolder one cell lead (or use a series pad, if fitted) and put the multimeter's mA range in series. Read at full charge and at about 3.6 V. | About 150 mA full, about 120 mA average, about 100 mA late |
@@ -119,7 +119,7 @@ Model predictions for the RowKraft bow light, typical LEDs, with the wall at T =
 | Red dead ahead | 0.73 cd | 0.58 cd | 0.42 cd |
 | Green abeam (525 nm) | | 1.77 cd | 0.88 cd |
 
-Appendix D's simpler basis (56° off the LED axis, 30% enclosure loss) gives red 1.24 → 1.0 cd and green 1.5 → 1.1 cd over the run.
+The simpler basis of the report's RowKraft comparison (56° off the LED axis, 30% enclosure loss) gives red 1.24 → 1.0 cd and green 1.5 → 1.1 cd over the run.
 
 ## E. Runtime
 
@@ -128,7 +128,7 @@ Appendix D's simpler basis (56° off the LED axis, 30% enclosure loss) gives red
 | E1 | Run time | Charge fully, close the lid, note the time. Check every 30 min after 6 h. Note when the light visibly dims and when it goes out. |
 | E2 | Cell voltage over the run | With the lid off and the switch held closed (tape the lever), log the cell voltage every hour. If the run is too long to watch, log at 0, 4, 7 and 8 h and at the end. |
 
-Expected: about 8–9 h to the cell's cut-off (Appendix D model: 8.8 h to 3.0 V).
+Expected: about 8–9 h to the cell's cut-off (`rowkraft_drive.py`: 8.8 h to 3.0 V).
 
 ## F. Charging (reference)
 
