@@ -12,9 +12,11 @@ stale when a design changes. Markdown as in report/mdconv.py; # here is the titl
 
 {{date}} · Jim
 
-Navigation and stern lights for rowing shells: one light board in a white translucent tube, used as the nav light (red and green) on the bow and as the stern light (white). This report covers each design of the light that is being worked on. The overview compares them; each design then has its own major section with its design, visibility, runtime and cost, and appendices with renders of the light in its tube and of two lights on a racing eight at night.
+Navigation and stern lights for rowing shells: one light board in a white translucent tube, used as the nav light (red and green) on the bow and as the stern light (white).
 
-Each design's section is built from that design's own files, and the overview from what those builds report, so a figure that changes in a design's files changes here when its section is rebuilt.
+The best light of this kind we know of is the [RowKraft Beacon](https://rowkraft.com/the-kraftlight-beacon/); its [replacement parts page](https://rowkraft.com/shop/beacon-replacement-parts/) has pictures of the boards. This project started as an attempt to recreate it with two changes, to the parts that fail most often: a USB-C socket in place of its USB-B socket, and a switch with an IP rating against water in place of its unsealed one. It grew from there, with Claude's help, into new boards that fit the Beacon's enclosure, with their own LED drivers, chargers and batteries. RowKraft's replacement boards are the cost comparison throughout.
+
+This report covers two designs: the 18650 cell design first, then the preliminary design it was developed from. The overview compares them; each design's section then gives its design, visibility, runtime and cost, with renders of the light in its tube and on a racing eight at night.
 
 **Contents**
 
@@ -24,6 +26,6 @@ Each design's section is built from that design's own files, and the overview fr
 
 <!-- overview -->
 
-**How they differ.** Both designs use the same board outline, the same tube and the same TPS61165 boost drivers, so their LED currents stay constant as the battery runs down. The 18650 design swaps the LiPo pouch for a larger replaceable cell in a holder, which brings its own cell protection and reverse-cell handling, and a faster switching charger. It spends most of the larger cell on brightness: its sidelights are sized for 2 nm on eights and its stern light is brighter, so its runtimes come out shorter than the preliminary design's rather than longer. Its brightness figures also use a more pessimistic basis (the worst tube wall considered, red LEDs taken warm), so the two designs' intensities are not directly comparable. The preliminary design is the only one priced so far.
+**How they differ.** Both designs use the same board outline, the same tube and the same TPS61165 boost drivers, so their LED currents stay constant as the battery runs down. The 18650 design swaps the preliminary design's LiPo pouch for a larger replaceable cell in a holder, which brings its own cell protection and reverse-cell handling, and a faster switching charger. It spends most of the larger cell on brightness: its sidelights are sized for 2 nm on eights and its stern light is brighter, so its runtimes come out shorter than the preliminary design's rather than longer. Its brightness figures also use a more pessimistic basis (the worst tube wall considered, red LEDs taken warm), so the two designs' intensities are not directly comparable. Both are priced from JLCPCB quotes for their combined boards; the nav and stern boards of each are estimates worked out from those quotes.
 
 **What is not known for either design.** The tube wall has not been measured, and it decides whether the sidelights reach 2 nm dead ahead. No board has been built, so the runtimes and intensities are estimates from simulation and models, to be checked on the bench.

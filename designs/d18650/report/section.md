@@ -11,9 +11,9 @@ Supported Markdown: see report/mdconv.py. # starts this design's major section.
 
 # 18650 cell design
 
-One 18650 Li-ion cell in a surface-mount holder instead of the preliminary design's 1800 mAh LiPo pouch, on the same 55 × 109 mm board, with the same edges and the same white translucent tube. Started on Dec 8, 2026 from a copy of the preliminary combined board. Everything in this section comes from designs/d18650/design.json and the simulations in designs/d18650/sim, as of Dec 9, 2026, except the layout counts, which the build reads from the KiCad board, and the renders.
+One 18650 Li-ion cell in a surface-mount holder instead of the 1800 mAh LiPo pouch of the preliminary design (the next major section), on the same 55 × 109 mm board, with the same edges and the same white translucent tube. Started on Dec 8, 2026 from a copy of the preliminary combined board. Everything in this section comes from designs/d18650/design.json and the simulations in designs/d18650/sim, as of Dec 9, 2026, except the layout counts, which the build reads from the KiCad board, and the renders.
 
-The combined board's schematic is drawn and its layout has started: {{pcb.combined.on_board}} of its {{pcb.combined.footprints}} footprints are on the board and {{pcb.combined.tracks}} tracks are routed. Still beside the board: {{pcb.combined.beside_refs}}. The nav and stern boards are not drawn; they are priced as the combined board with parts removed (see Cost).
+The combined board is laid out and routed, with {{pcb.combined.footprints}} footprints and {{pcb.combined.tracks}} tracks, and has been quoted by JLCPCB; none has been built. The nav and stern boards are not drawn; they are priced as the combined board with parts removed (see Cost).
 
 ## Summary
 
@@ -22,7 +22,7 @@ The combined board's schematic is drawn and its layout has started: {{pcb.combin
 - **Stern light at {{kf.white.total_mA}} mA** for about {{kf.stern.runtime_h}} hours on this cell, roughly {{kf.white.dead_astern_cd}} cd dead astern in the worst case considered.
 - **Runtime:** nav mode about {{kf.nav.runtime_h}} hours ({{kf.nav.runtime_range_h}}), which misses the {{kf.nav.target_h}}-hour target; stern mode about {{kf.stern.runtime_h}} hours ({{kf.stern.runtime_range_h}}).
 - **Charging:** an IP2312U switching charger at {{kf.charge.current_A}} A, about {{kf.charge.hours_to_full}} hours to full.
-- **Cost:** about $80 per boat delivered at 10 boats with two combined boards (Option A), $88 with a nav and a stern board (Option B); at 50 boats $56 and $48. Option A beats RowKraft's $70 pair from about 12 boats and Option B from about 14; Option B is the cheaper of the two from about 17.
+- **Cost:** about $79 per boat delivered at 10 boats with two combined boards (Option A), $86 with a nav and a stern board (Option B); at 50 boats $56 and $48. RowKraft's pair of replacement boards, $70 before shipping and sales tax, comes to about $76–78 per boat: Option A beats it from about 11 boats and Option B from about 13; Option B is the cheaper of the two from about 17.
 
 ## Power and charging
 
@@ -30,7 +30,7 @@ The combined board's schematic is drawn and its layout has started: {{pcb.combin
 | --- | --- | --- |
 | Cell holder | MYOUNG BH-18650-B1BA002 (BT1, LCSC C2988620), on the green face | 68.9 mm between the end walls: 65 mm unprotected cells fit; 69–70 mm protected cells are tight. In the 55 mm bore, about 1.2–1.5 mm clear of the wall for the cell and 1.5 mm for the holder. The holder accepts a cell either way round |
 | Cell protection | XySemi XB5352A (U2), low side | 4.30 V overcharge, 2.40 V over-discharge, 3.2 A typical overcurrent, 45 mΩ switches. Replaced a DW01A and S8205A pair on Dec 8 |
-| Reverse cell | AO3401A (Q2) switched by AO3400A (Q3); red "wrong polarity" LED D33 | As in the preliminary design. R26 lets USB recharge the cell after the protector has cut off |
+| Reverse cell | AO3401A (Q2) switched by AO3400A (Q3); red "wrong polarity" LED D33 | A cell fitted backwards is blocked and D33 lights. R26 lets USB recharge the cell after the protector has cut off |
 | Charger | Injoinic IP2312U (U1), synchronous buck, {{kf.charge.current_A}} A (R5 100 kΩ ∥ R30 1 MΩ) | {{kf.charge.hours_to_full}} h to full on 3000–3500 mAh, about 0.35 W lost, about {{kf.charge.usb_current_A}} A from USB. Thermistor TH1 against the holder stops charging below 0 °C and above about 45 °C. Replaced the TP4056 at 580 mA |
 | USB-C inputs | J1 and J2, ORed through SS54 Schottky diodes (D28, D29), SMF5.0A surge diode | Full charge current needs about 4.9 V at the connector; weaker sources charge more slowly |
 | Cutoff | Siproin SSP61CN3002MR supervisor (U9), {{kf.cutoff_V}} V ±2%, measured at the cell | Turns the light off at about 3.02–3.04 V at the cell; no low-battery warning before that |
@@ -190,7 +190,11 @@ Option A beats RowKraft from about 11 boats ($76.34 against $76.76 per boat) and
 | --- | --- |
 | Parts | $124.59 for 10 boards in JLCPCB's quote of 2026-12-09, 4:30 pm (the third that day, after the snubbers and the part-number merge), including the spares JLCPCB buys: $12.46 per board, 118 parts on 41 JLCPCB part numbers. The value changes since (design.json changed_after_quote: R9, R20, R21, R25, R26 onto existing lines, C5/C8/C14 to the Basic X5R part) bring it to 39 part numbers and $12.25 per board; the cell holder BT1 is $1.28 of that. Nav and stern boards: each line's cost shared equally among its parts, with lines that lose all their parts dropped; JLCPCB's spares and minimum quantities on the smaller lines are ignored, so the split boards' parts are slightly understated. Every line's cost is as the quote page showed it (quote_lines.json). Volume price breaks would lower larger orders |
 | Assembly | Per order and board design: $51.50 setup, $16.54 stencils, and a $1.55 feeder-loading fee for each part number (39 on the combined board, $60.45; 37 on the nav board, $57.35; 36 on the stern board, $55.80), which Standard assembly charges on Basic and Extended parts alike. Per board: $0.62 machine placement for the combined board's 319 joints (pro rata for the others), $0.05 packaging and $0.06 for the two USB-C sockets. No fixture, hand-soldering or manual assembly charge |
-| Bare boards, tariffs, JLCPCB shipping, brokerage, sales tax, RowKraft | As for the preliminary design |
+| Bare boards | $8 for 5, $10 for 10, $16 for 20, $30 for 50, $50 for 100; other sizes rounded up to a batch of 5 and estimated between those; 200 boards estimated at $0.40 each |
+| Tariffs | 37.5% on the assembled boards, classed as parts of marine navigation lights (HTS 8531.90.30.00); 90% on stencils (JLCPCB's prepaid US rate, updated 2026-03-17) |
+| JLCPCB shipping and brokerage | One combined DHL DDP shipment, $30 + $1 per board, and $40 per shipment for customs clearance |
+| Sales tax | 8.25% (Austin, Texas) on goods plus shipping |
+| RowKraft | $35 per replacement board, battery included, shipped within the US (no tariffs); $10 shipping per order |
 | Battery | Panasonic/Sanyo NCR18650GA, unprotected flat top, fitted after the boards are delivered, $3.94 each from Li-ion Wholesale (marked down from $6.99, no quantity breaks, in stock for at least 100 on 2026-12-09). Shipping by UPS Ground to Austin, $9.64 for 20 cells and $12.41 for 100 at checkout, modelled as $9.00 + $0.035 a cell. No tariff: bought in the US. Fallback: 18650 Battery Store at $5.99 each, $5.50 for 12+, $5.00 for 24+, $4.75 for 50+ and $4.50 for 200+, UPS Ground $11.06 for 20 and $12.84 for 100; that adds about $0.56–1.06 a board |
 
 - **Quote files:** the BOM and placement files were uploaded as they stood on Dec 9. JLCPCB's model of the cell holder BT1 is turned 90° from KiCad's footprint, so cpl.csv gives BT1 0° instead of the board's 90° (checked in JLCPCB's placement preview). Seventeen more parts' rotations are corrected in cpl.csv: D20-D23 and U2 on top; Q1-Q4, Q6, U9, U6, D28, D31, D32 and D35 turned 180°, and U1 and U5 turned 270°, on the bottom. A re-upload showed every polarized part's pin-1 or + mark on the right pad (see quote.md).

@@ -54,7 +54,7 @@ def summary(ctx):
                 f"75% forward-scattering wall: red {r['dead_ahead_cd']} cd (red taken warm), green about "
                 f"{g['dead_ahead_cd']} cd (at {g['dead_ahead_mA']} mA), white roughly {w['dead_astern_cd']} cd "
                 f"(scaled, not modelled). Dimmest grade red, typical white"),
-            "Runtime": (f"Nav {rng(kf['nav'])}, stern {rng(kf['stern'])}, on an {kf['cell']['reference'].split(',')[0]}; "
+            "Runtime": (f"Nav {rng(kf['nav'])}, stern {rng(kf['stern'])}, on a {kf['cell']['reference'].split(',')[0]}; "
                         f"nav misses its {kf['nav']['target_h']} h target"),
             "Maturity": maturity,
         }}}

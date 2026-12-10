@@ -71,7 +71,7 @@ figcaption { font-size: 9pt; color: #666; margin-top: 2pt; }
 .images.n3 img { max-width: 32.3%; }
 .images.n4 img { max-width: 24%; }
 .missing { color: #b00; font-weight: 600; }
-.toc, .toc ul { list-style: none; padding-left: 0; font-size: 9.5pt; line-height: 1.35; }
+.toc, .toc ul { list-style: none; padding-left: 0; font-size: 9pt; line-height: 1.3; }
 .toc ul { padding-left: 16pt; margin: 1pt 0 4pt; }
 .toc > li { margin: 4pt 0 0; font-weight: 600; }
 .toc ul li { font-weight: normal; margin: 0; }
