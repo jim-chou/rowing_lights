@@ -141,6 +141,22 @@ def find_browser():
     return next((c for c in candidates if c and Path(c).exists()), None)
 
 
+def print_pdf(browser, page, pdf, timeout=300):
+    """Print an HTML file to PDF. Edge can return before it has written the file, so wait for a
+    complete PDF in a temporary folder, then move it into place; a stale PDF is never left as if new."""
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        out = Path(tmp) / "out.pdf"
+        subprocess.run([browser, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+                        "--allow-file-access-from-files", f"--user-data-dir={Path(tmp) / 'profile'}",
+                        f"--print-to-pdf={out}", page.as_uri()], check=True, capture_output=True, timeout=timeout)
+        end = time.time() + timeout
+        while not (out.exists() and out.read_bytes().rstrip().endswith(b"%%EOF")):
+            if time.time() > end:
+                sys.exit(f"The browser wrote no PDF for {page.name} in {timeout} s")
+            time.sleep(0.2)
+        shutil.copyfile(out, pdf)
+
+
 def compile_report(html_only=False):
     t0 = time.time()
     c = section.config()
@@ -175,10 +191,7 @@ def compile_report(html_only=False):
     if not browser:
         sys.exit("No Edge or Chrome found; set BROWSER to a Chromium-based browser.")
     pdf = ROOT / c.get("pdf", f"{title}.pdf")
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
-        subprocess.run([browser, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-                        "--allow-file-access-from-files", f"--user-data-dir={profile}",
-                        f"--print-to-pdf={pdf}", HTML_OUT.as_uri()], check=True, capture_output=True, timeout=300)
+    print_pdf(browser, HTML_OUT, pdf)
     print(f"wrote {pdf.relative_to(ROOT)} (compiled in {time.time() - t0:.1f} s)")
 
 

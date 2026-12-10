@@ -15,9 +15,7 @@ Markdown, never the PDF. For each summary this script
 """
 import html
 import re
-import subprocess
 import sys
-import tempfile
 import time
 from pathlib import Path
 
@@ -25,7 +23,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import mdconv  # noqa: E402
-from build import CSS, find_browser  # noqa: E402
+from build import CSS, find_browser, print_pdf  # noqa: E402
 
 INDEX = ROOT / "REVIEWS.md"
 
@@ -129,10 +127,7 @@ def build_one(src, browser):
     if not browser:
         return
     pdf = src.parent / pdf_name
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
-        subprocess.run([browser, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-                        f"--user-data-dir={profile}", f"--print-to-pdf={pdf}", html_out.as_uri()],
-                       check=True, capture_output=True, timeout=300)
+    print_pdf(browser, html_out, pdf)
     print(f"wrote {pdf.relative_to(ROOT)} ({time.time() - t0:.1f} s)")
 
 
