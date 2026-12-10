@@ -27,7 +27,7 @@ Everything the design relies on that is not a datasheet.
 
 | Source | Used for |
 | --- | --- |
-| [YDL 113442 product page](https://ydlbattery.com/products/ydlll-3-7v-1800mah-113442-rechargeable-lipo-battery) | Battery price used in the cost model ($5.50 for one; the page also lists volume discounts) |
+| [YDL 113442 product page](https://ydlbattery.com/products/ydlll-3-7v-1800mah-113442-rechargeable-lipo-battery) | Battery price used in the cost model ($5.50 for one, down to $3.30 each for 100 or more) |
 | [YDL shipping policy](https://ydlbattery.com/policies/shipping-policy) | Battery shipping cost |
 | [YDL: tariff impact for US customers](https://ydlbattery.com/pages/tariff-impact-on-your-order-for-us-customers) | Tariff on the batteries |
 

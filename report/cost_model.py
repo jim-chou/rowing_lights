@@ -219,11 +219,20 @@ def fixed(b):
     return q["setup"] + q["stencil"] + q["fixture"] + q["extended_fee"] * b["extended"]
 
 
-def design(b, n):
-    """One board design, n boards. Returns its JLCPCB price and the costs that follow that price."""
+def battery_price(alt, n):
+    """Price of one battery when n are bought together: design.json battery "price", or the price of the
+    largest quantity reached in "price_breaks" ({minimum quantity: price each}) if the seller has them."""
+    bat = alt["battery"]
+    reached = [int(q) for q in bat.get("price_breaks", {}) if int(q) <= n]
+    return bat["price_breaks"][str(max(reached))] if reached else bat["price"]
+
+
+def design(b, n, batteries=None):
+    """One board design, n boards. Returns its JLCPCB price and the costs that follow that price.
+    batteries: how many the whole order buys (one per board), which sets their price; default n."""
     stencil = b["alt"]["quote"]["stencil"]
     jlc = pcb(n) + n * per_board(b) + fixed(b)
-    batt = n * b["alt"]["battery"]["price"]
+    batt = n * battery_price(b["alt"], batteries or n)
     t_batt = b["alt"]["battery"].get("tariff", TARIFF_BATTERY)   # 0 for a battery bought in the US
     tariff = (jlc - stencil) * TARIFF_BOARDS + stencil * TARIFF_STENCIL + batt * t_batt
     tax = SALES_TAX * (jlc + batt * (1 + t_batt))
@@ -234,8 +243,8 @@ def order(designs):
     """designs: [(board, n), ...] of one alternative, shipped together.
     Shared costs are shipping, brokerage and the tax on shipping."""
     bat = designs[0][0]["alt"]["battery"]
-    ds = [design(b, n) for b, n in designs]
-    boards = sum(d["n"] for d in ds)
+    boards = sum(n for _, n in designs)
+    ds = [design(b, n, boards) for b, n in designs]
     shipping = JLC_SHIP_BASE + JLC_SHIP_PER_BOARD * boards + bat["shipping_base"] + bat["shipping_each"] * boards
     factory = sum(d["factory"] for d in ds)
     tariffs = sum(d["tariff"] for d in ds)
@@ -259,7 +268,7 @@ def reference(name, boats):
 def under_35_factory(b):
     """Smallest order that brings the factory price with battery under $35 per board."""
     for n in range(1, 200):
-        total = pcb(n) + n * (per_board(b) + b["alt"]["battery"]["price"]) + fixed(b)
+        total = pcb(n) + n * (per_board(b) + battery_price(b["alt"], n)) + fixed(b)
         if total / n < 35:
             return n, total / n, total, 5 * math.ceil(n / 5)
 
@@ -344,7 +353,7 @@ def text_figures(alt):
     option_a = lambda boats: option_order(alt, "combined", boats)
     option_b = lambda boats: option_order(alt, "split", boats)
     per_boat = lambda boats: (option_a(boats)["total"] / boats, option_b(boats)["total"] / boats, reference("RowKraft", boats))
-    pb = {n: per_boat(n) for n in (10, 15, 16, 18, 20, 50, 100)}
+    pb = {n: per_boat(n) for n in (10, 14, 15, 16, 20, 50, 100)}
     fa, fn, fs = under_35_factory(A), under_35_factory(N), under_35_factory(S)
     a35 = first(lambda n: n % 2 == 0 and order([(A, n)])["per_board"][0] < 35)   # two boards per boat
     n35 = first(lambda n: option_b(n)["per_board"][0] < 35)
@@ -358,7 +367,7 @@ def text_figures(alt):
         f"{d2(pb[10][0])} vs {d2(pb[10][1])} per boat at 10 boats",
         f"From about {b_beats_a} boats up, Option B costs less: {d2(pb[20][1])} vs {d2(pb[20][0])} per boat at 20 boats, and {d2(pb[50][1])} vs {d2(pb[50][0])} at 50.",
         f"{d2(pb[20][2] - pb[20][1])} per boat less than RowKraft at 20 boats and {d2(pb[100][2] - pb[100][1])} less at 100",
-        f"It is clearly cheaper from about 20 boats, by {d2(pb[20][2] - pb[20][0])} per boat.",
+        f"It is clearly cheaper from about 16 boats, by {d2(pb[16][2] - pb[16][0])} per boat.",
         f"{fa[0]} boards at {d2(fa[1])} each, {d2(fa[2])} total (batch of {fa[3]})",
         f"{fn[0]} boards at {d2(fn[1])} each, {d2(fn[2])} total (batch of {fn[3]})",
         f"{fs[0]} boards at {d2(fs[1])} each, {d2(fs[2])} total (batch of {fs[3]})",
@@ -367,7 +376,7 @@ def text_figures(alt):
         f"For 10 boats, Option A costs {d0(a10['total'])} delivered and Option B {d0(b10['total'])}. At 50 boats it is {d0(a50['total'])} against {d0(b50['total'])}.",
         f"**Below about {b_beats_a} boats,** Option A is cheaper than Option B",
         f"**From about {b_beats_rk} boats,** Option B is the cheapest of the three, and the gap widens to {d2(pb[100][2] - pb[100][1])} per boat under RowKraft and {d2(pb[100][0] - pb[100][1])} under Option A at 100 boats.",
-        f"**From about {a_beats_rk} boats,** Option A also beats RowKraft, but only by {d2(pb[16][2] - pb[16][0])} per boat at 16 and {d2(pb[18][2] - pb[18][0])} at 18.",
+        f"**From about {a_beats_rk} boats,** Option A also beats RowKraft, but only by {d2(pb[14][2] - pb[14][0])} per boat at 14.",
         f"by {d2(pb[20][2] - pb[20][0])} per boat at 20, {d2(pb[50][2] - pb[50][0])} at 50 and {d2(pb[100][2] - pb[100][0])} at 100.",
         f"at 10 boats it is {d2(pb[10][0] - pb[10][2])} per boat less than Option A and {d2(pb[10][1] - pb[10][2])} less than Option B.",
         f"saving {d2(pb[15][2] - pb[15][1])} per boat at 15, {d2(pb[20][2] - pb[20][1])} at 20, {d2(pb[50][2] - pb[50][1])} at 50 and {d2(pb[100][2] - pb[100][1])} at 100.",

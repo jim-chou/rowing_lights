@@ -52,6 +52,8 @@
   "battery": {
     "part": "YDL 113442, 1800 mAh LiPo with JST-PH plug",
     "price": 5.5,
+    "price_breaks": {"4": 4.68, "10": 4.13, "50": 3.85, "100": 3.30},
+    "price_note": "Checked 2026-12-09 on YDL's product page (ydlbattery.com, YDL 113442): $5.50 each, volume pricing 15% off from 4, 25% from 10, 30% from 50 and 40% from 100. The cost model prices them on the batteries in the whole order, one per board.",
     "shipping_each": 0.4,
     "shipping_base": 15.0
   },
