@@ -162,23 +162,10 @@
     }
   },
   "cost": {
-    "derived_from": "combined",
-    "remove": [
-      "C12",
-      "C20",
-      "R22",
-      "SW2",
-      "U8"
-    ],
-    "note": "The quote of 2026-12-10 covers the board with the mode switch; the mode jumper J4 replaced SW2, U8, C12, C20 and R22 later that day (DA-25).",
-    "added_after_quote": [
-      "Q9",
-      "Q10",
-      "R42",
-      "R43",
-      "R44",
-      "J3",
-      "J4"
-    ]
+    "parts_at_quote": "quote",
+    "parts_count_at_quote": 124,
+    "smd_joints_at_quote": 327,
+    "extended_part_sides": 39,
+    "added_after_quote": []
   }
 }

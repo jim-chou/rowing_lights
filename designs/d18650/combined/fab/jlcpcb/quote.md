@@ -1,5 +1,37 @@
 # JLCPCB: d18650 combined board
 
+## Online quote, 2026-12-10 about 3 pm Austin time (fifth quote)
+
+**Status:** JLCPCB's website, signed in, same options as before: 10 boards, white mask, black silkscreen, lead-free HASL, 1.6 mm, 1 oz, tented vias, Standard PCBA on both sides. Files: `gerbers.zip`, `bom.csv` and `cpl.csv` from this folder as committed in f900ac1, with every change listed under the fourth quote below. Not saved to the cart.
+
+JLCPCB matched all 41 BOM lines (124 parts, 39 part numbers), including the new C917590 (J3, J4), C347475, C98190 and C17809. Unticked at first: BT1, J1/J2 and the three red LED lines, which share C2827313 ("Multiple lines in the BOM have been matched to the same part"). All were ticked. Every line's cost was read from the BOM step into `quote_lines.json`; they add up to the $113.00 below.
+
+**Placement preview:** J3 and J4 sit on their pads with the pins toward the top edge (the USB-C end). D31 sits the same way round as D4 (same part and footprint angle), and D33 has its cathode mark in the same place relative to pad 1. Q9 and Q10 line up with their pads and pin 1 marks. No change to `cpl.csv`.
+
+| Item | Price | Change |
+| --- | --- | --- |
+| **PCB (10 boards)** | **$13.00** | none |
+| **Assembly (10 boards)** | **$248.90** | -$8.03 |
+| Setup fee | $51.50 | |
+| Stencil | $16.54 | |
+| Components (39 items, with JLCPCB's spares) | $113.00 | -$9.63 |
+| Feeders loading fee ($1.55 × 39) | $60.45 | +$1.55 (one more part number) |
+| SMT assembly | $6.29 | +$0.05 |
+| Packaging | $0.52 | |
+| Special components fee (USB-C sockets) | $0.60 | |
+| **Total before shipping** | **$261.90** ($26.19 per board) | -$8.03 |
+
+Build time PCB 24 hours at no charge, assembly 3-4 days ($49.63 more for 2-3 days). Weight 1.73 kg. The quote form shows a lower "Desktop Price" for ordering in JLCONE ("From $11.00" against $13.00 for the bare boards; JLCPCB advertises $1-20 off an order).
+
+**Conformal coating (priced, not included above): $38.07 more for 10 boards, $3.81 a board, making $299.97.**
+
+| Item | Price |
+| --- | --- |
+| Conformal coating, both sides, acrylic, 50-200 µm, cleaning included | $17.61 |
+| Flying probe test, which the form requires with coating ("Other Design", not EasyEDA) | $20.46 |
+
+It adds 3 days. The page leaves both out of its Total Price. JLCPCB sprays the whole board unless a picture marks the areas to avoid, and needs 17 × 17 mm between an avoided area and a sprayed one. It does not guarantee that every joint is covered, and takes no complaints about a board that fails after coating if the soldering is good. See DO-15 in `review/REVIEWS.md`.
+
 ## Online quote, 2026-12-10 about 8 am Austin time (fourth quote)
 
 **Status:** JLCPCB's own quote page, signed in, same options as before: 10 boards, white mask, black silkscreen, lead-free HASL, 1.6 mm, 1 oz, tented vias, Standard PCBA on both sides. Files: `gerbers.zip`, `bom.csv` and `cpl.csv` from this folder, with every change listed under the third quote below. Not saved to the cart.

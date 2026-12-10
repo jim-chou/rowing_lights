@@ -200,10 +200,10 @@
   },
   "quote": {
     "source": "combined/fab/jlcpcb/quote.md",
-    "note": "JLCPCB online quote of 2026-12-10, about 8 am, for 10 combined boards: parts $122.63, total $269.93 (122 parts on 38 JLCPCB part numbers, 327 joints: 319 SMD pads and the 8 shell pins of J1 and J2, all machine-placed). Earlier quotes, 2026-12-09: $278.52, $278.79 and $276.53. Standard PCBA charges a feeder-loading fee of $1.55 per part number per order, Basic and Extended alike; it is entered here as extended_fee with extended_part_sides = 38. No fixture, hand-soldering or manual-assembly charges.",
+    "note": "JLCPCB online quote of 2026-12-10, about 3 pm, for 10 combined boards: parts $113.00, total $261.90 (124 parts on 39 JLCPCB part numbers, 327 joints: 319 SMD pads and the 8 shell pins of J1 and J2, all machine-placed). Earlier quotes: $278.52, $278.79 and $276.53 on 2026-12-09, $269.93 on 2026-12-10 at 8 am. Standard PCBA charges a feeder-loading fee of $1.55 per part number per order, Basic and Extended alike; it is entered here as extended_fee with extended_part_sides = 39. No fixture, hand-soldering or manual-assembly charges. Conformal coating is not included: $38.07 more for 10 boards (quote.md).",
     "boards": 10,
-    "parts": 122.63,
-    "smt": 6.24,
+    "parts": 113.0,
+    "smt": 6.29,
     "smt_joints": 327,
     "per_board_fees": {
       "packaging": 0.52,
@@ -216,103 +216,12 @@
     "lines": "combined/fab/jlcpcb/quote_lines.json"
   },
   "added_after_quote": {
-    "note": "Parts added after the quote of 2026-12-10 for the 8 hour jumper (DA-22) and the mode jumper (DA-25), at the quote's line prices or JLCPCB's catalogue price (the header at $0.065 plus 10 %). Two part numbers are new: J3 and J4 (C917590) and 7.5 ohm (C17809). The parts the mode jumper replaced are in combined/board.json cost.remove. The jumper caps (2.0 mm pitch, for example C5664, about $0.01 each) are fitted by hand and not priced here.",
-    "parts": {
-      "Q9": {
-        "jlcpcb": "C347475",
-        "price": 0.0363,
-        "joints": 3
-      },
-      "Q10": {
-        "jlcpcb": "C347475",
-        "price": 0.0363,
-        "joints": 3
-      },
-      "R42": {
-        "jlcpcb": "C17809",
-        "price": 0.005,
-        "joints": 2,
-        "new_line": true
-      },
-      "R43": {
-        "jlcpcb": "C17415",
-        "price": 0.0045,
-        "joints": 2
-      },
-      "R44": {
-        "jlcpcb": "C149504",
-        "price": 0.0039,
-        "joints": 2
-      },
-      "J3": {
-        "jlcpcb": "C917590",
-        "price": 0.0715,
-        "joints": 3,
-        "new_line": true
-      },
-      "J4": {
-        "jlcpcb": "C917590",
-        "price": 0.0715,
-        "joints": 3
-      }
-    }
+    "note": "No parts added since the quote of 2026-12-10, 3 pm. The jumper caps (2.0 mm pitch, for example C5664, about $0.01 each) are fitted by hand and not priced.",
+    "parts": {}
   },
   "changed_after_quote": {
-    "note": "Quoted parts moved to another JLCPCB part number after the quote of 2026-12-10: R14 2.2 to 5.1 ohm (C17724) and R15 10 to 7.5 ohm (C17809) for the 8 hour jumper (DA-22), R17 5.1 to 7.5 ohm for the red and green match (DA-21). R28 keeps the 2.2 ohm line. Q1, Q3, Q7 and Q8 to the UMW AO3400A (C347475) and C14, C21, C22 and C24 to the 16 V CL21A226MOQNNNE (C98190), DA-23, at the catalogue price of 2026-12-08 plus 10 %. D31 and D33 to the sidelight red LED (C2827313, DA-24) at its quoted price; C440441 is gone.",
-    "parts": {
-      "Q1": {
-        "jlcpcb": "C347475",
-        "price": 0.0363
-      },
-      "Q3": {
-        "jlcpcb": "C347475",
-        "price": 0.0363
-      },
-      "Q7": {
-        "jlcpcb": "C347475",
-        "price": 0.0363
-      },
-      "Q8": {
-        "jlcpcb": "C347475",
-        "price": 0.0363
-      },
-      "C14": {
-        "jlcpcb": "C98190",
-        "price": 0.0484
-      },
-      "C21": {
-        "jlcpcb": "C98190",
-        "price": 0.0484
-      },
-      "C22": {
-        "jlcpcb": "C98190",
-        "price": 0.0484
-      },
-      "C24": {
-        "jlcpcb": "C98190",
-        "price": 0.0484
-      },
-      "D31": {
-        "jlcpcb": "C2827313",
-        "price": 0.0465
-      },
-      "D33": {
-        "jlcpcb": "C2827313",
-        "price": 0.0465
-      },
-      "R14": {
-        "jlcpcb": "C17724",
-        "price": 0.006
-      },
-      "R15": {
-        "jlcpcb": "C17809",
-        "price": 0.005
-      },
-      "R17": {
-        "jlcpcb": "C17809",
-        "price": 0.005
-      }
-    }
+    "note": "No part numbers changed since the quote of 2026-12-10, 3 pm.",
+    "parts": {}
   },
   "cost_text_checked": false
 }
