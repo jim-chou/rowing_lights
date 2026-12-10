@@ -27,7 +27,9 @@ Everything the design relies on that is not a datasheet.
 
 | Source | Used for |
 | --- | --- |
-| [YDL 113442 product page](https://ydlbattery.com/products/ydlll-3-7v-1800mah-113442-rechargeable-lipo-battery) | Battery price used in the cost model ($5.50 for one, down to $3.30 each for 100 or more) |
+| [YDL 113442 product page](https://ydlbattery.com/products/ydlll-3-7v-1800mah-113442-rechargeable-lipo-battery) | Battery price used in the cost model ($5.50 for one, down to $3.30 each for 100 or more); size, weight and current limits in the [heat study](review/heat_and_battery_2026-12-10.md) |
+| [LiPol Battery: LiPo safety precautions](https://www.lipolbattery.com/LiPo-Battery-Safety-Precautions.html) | Usual LiPo limits (charge 10–45 °C, discharge -20–60 °C), used because YDL gives none |
+| [Ufine 113942, 1800 mAh](https://www.ufinebattery.com/products/3-7-v-1800mah-lithium-ion-battery-113942/) | Internal resistance of a like pouch (under 160 mΩ), because YDL gives none; read from a search summary |
 | [YDL shipping policy](https://ydlbattery.com/policies/shipping-policy) | Battery shipping cost |
 | [YDL: tariff impact for US customers](https://ydlbattery.com/pages/tariff-impact-on-your-order-for-us-customers) | Tariff on the batteries |
 
@@ -56,7 +58,7 @@ The LCSC links use LCSC's part number, which is also the JLCPCB part number.
 
 | Ref | Part | Used for | Datasheet |
 | --- | --- | --- | --- |
-| – | YDL 113442 | The battery: 1800 mAh LiPo pouch with a JST-PH plug | No datasheet: the download link on the [product page](https://ydlbattery.com/products/ydlll-3-7v-1800mah-113442-rechargeable-lipo-battery) is empty. The page gives size, connector and current limits |
+| – | YDL 113442 | The battery: 1800 mAh LiPo pouch with a JST-PH plug | No datasheet: the download link on the [product page](https://ydlbattery.com/products/ydlll-3-7v-1800mah-113442-rechargeable-lipo-battery) is empty. The page gives size, weight, connector and current limits, but no temperature limits or internal resistance |
 | J2 | JST S2B-PH-K-S | Battery connector | [LCSC C173752](https://www.lcsc.com/datasheet/C173752.pdf) |
 | U1 | Top Power TP4056-42-ESOP8 | Linear charger, set to 580 mA | [LCSC C16581](https://www.lcsc.com/datasheet/C16581.pdf) |
 | U9 | 3PEAK TPV803S-3STR | 2.93 V low-battery cutoff | [LCSC C2842356](https://www.lcsc.com/datasheet/C2842356.pdf) |

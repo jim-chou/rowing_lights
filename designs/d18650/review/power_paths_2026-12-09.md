@@ -2,7 +2,9 @@
 
 Scripts: `sim/paths_dump.py` reads the routed board (KiCad python, read-only) and `sim/paths.py` (repo venv) solves it. Results are in `sim/results_paths.json`.
 
-All current figures below are for the board as it stands (144 vias; DRC 0 errors, 0 warnings, 0 unconnected, parity 0) and were regenerated on 2026-12-09 after the last rerouting (DA-18, after DA-15 to DA-17) and with the 117 mA stern current (R9 5.1 ohm). Arcs are modelled as short chords. The findings keep the figures from the time of each fix.
+**Update 2026-12-10 (8 hour jumper, DA-22, and R17 7.5 Ω, DA-21), from `sim/results_paths.json`:** at a 3.0 V cell nav draws 0.77 A and stern 0.50 A; the drivers see 2.77 V and 2.84 V; the GND return is at most 2.9 mV; LED current error from GND offset is at most 0.6 %. Green now runs at 66 mA and stern at 105 mA. The new tracks to Q9 and Q10 drop under 0.2 mV. The text and tables below are the run before that.
+
+All current figures below are for the board as it stood on 2026-12-09 (144 vias; DRC 0 errors, 0 warnings, 0 unconnected, parity 0) and were regenerated on 2026-12-09 after the last rerouting (DA-18, after DA-15 to DA-17) and with the 117 mA stern current (R9 5.1 ohm). Arcs are modelled as short chords. The findings keep the figures from the time of each fix.
 
 ## Method
 
@@ -89,7 +91,7 @@ In stern (0.57 A, red off), the VLED run to L2 is 83 mm long: Q6 is near the top
 
    The via count stays at 132: 36 removed and 36 added. DRC is unchanged.
 2. **The VLED piece necked to 0.3 mm is widened; fixed 2026-12-09.** The 5.3 mm F.Cu piece from (32.83, 34.43) to (32.83, 39.74), left by Freerouting's neck-down, was replaced by a jog 0.35 mm to the right: 0.5 mm for the first 0.5 mm (next to a BAT_N track) and 0.8 mm for the rest. Its heating fell from +6.1 °C to about +1.2 °C. The 0.6 mm run that follows, at +1.9 °C, is now the warmest VLED copper.
-3. **The GND return is negligible.** The pours bring each driver's GND within about 3 mV of U2. The sense resistors' GND pads sit within 1 mV of their IC's GND pin, so the LED current error from GND offset is about 0.6 % or less (rerun 2026-12-09 after the in-pad vias were moved, and again after the snubbers R34/C25 and R35/C26 were added; the second run moved the green/white figures by under 0.1 %):
+3. **The GND return is negligible.** (Since the fuller pour of 2026-12-10 the drop is 2.5 mV instead of 3.3 mV; the rest holds.) The pours bring each driver's GND within about 3 mV of U2. The sense resistors' GND pads sit within 1 mV of their IC's GND pin, so the LED current error from GND offset is about 0.6 % or less (rerun 2026-12-09 after the in-pad vias were moved, and again after the snubbers R34/C25 and R35/C26 were added; the second run moved the green/white figures by under 0.1 %):
 
    | Mode | Red | Green/white |
    |---|---|---|

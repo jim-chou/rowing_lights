@@ -34,7 +34,7 @@ JLCPCB's placement file still has KiCad's rotations with only the bottom-side mi
 | M2 | Tripped pack cannot recharge | Fixed | R25 47 kΩ from `/VBAT` to `/BAT_RAW`. `sim/revpol.py` shows it starts a pack of 0 V behind 25 kΩ or more, and reverse protection holds |
 | M3 | Sidelights dead ahead | **Open** | LEDs moved and fab files re-exported. Left: mount the LED edge forward, mark the enclosure, measure the real cylinder |
 | S1 | R21 drain on an empty cell | Fixed | R21 is 1 MΩ (C17514). The drain through it is now 2.9 µA |
-| S2 | Red LEDs above their derating curve when warm | Fixed | Two LEDs added (D32, D33), eight at 40 mA: R2 and R4 are both 10 Ω (C17415). 40 mA is within the derating curve up to about 48 °C ambient (was 40 °C), and red output rises about 15%. See "S2 fix" below |
+| S2 | Red LEDs above their derating curve when warm | Fixed | Two LEDs added (D32, D33), eight at 40 mA: R2 and R4 are both 10 Ω (C17415). 40 mA is within the derating curve up to about 48 °C in the air around the LED (was 40 °C), which the closed tube reaches at about 41 °C outside ([heat study](heat_and_battery_2026-12-10.md)), and red output rises about 15%. See "S2 fix" below |
 | S3 | Power-on inrush dip | Fixed | R26 47 kΩ and C23 100 nF on Q3's gate. Simulated `/VBAT` minimum at turn-on is 2.93 V at 3.0 V (was 1.96 V). Measure it on the first board at TP1 |
 | S4 | Standby drain and supervisor in the notes | Fixed | `sim/README.md` now gives about 20 µA typical and names the TPV803S |
 | S5 | U9 hysteresis in the notes | Fixed | `sim/README.md` now gives about 2.94 V and 6 mV |
@@ -424,7 +424,7 @@ N6, N7, N8 and N9 are fixed. The others are unchanged.
 | N12 | USB-C stock | C3020034: 306 at JLCPCB; 2 per board | Enough for 10 boards. Check before a larger run |
 | N13 | Green wavelength bin is wide | Ordered group spans 492–512.5 nm at 350 mA; silkscreen says 495–510 nm; green shifts longer at low current | Check colour on the first boards |
 | N14 | White LED is the horticulture grade | SPMWHD32AMH0XAR0PR is binned in µmol/s with CRI unspecified | Fine for a sternlight. Flux in the report is an estimate |
-| N15 | TP4056 heat near the battery | U1 is 6.5 mm from the battery keepout and dissipates up to about 0.8 W | Check pack temperature during a charge |
+| N15 | TP4056 heat near the battery | U1 is 6.5 mm from the battery keepout and dissipates up to about 0.8 W | Calculated 2026-12-10: battery about 30 °C in a 25 °C room with the board out ([heat study](heat_and_battery_2026-12-10.md)). Still check pack temperature during a charge |
 
 ---
 

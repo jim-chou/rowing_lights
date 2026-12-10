@@ -1,0 +1,729 @@
+{
+ "note": "Temperatures in C, calculated. hot case: 15 % more heat, 20 % less heat transfer; cool case: 10 % less, 25 % more.",
+ "nav": {
+  "still air": {
+   "25": {
+    "battery": 36.0,
+    "air_red_side": 32.6,
+    "air_green_side": 32.9,
+    "wall": 29.3,
+    "board_under_battery": 37.9,
+    "heat_W": 0.99,
+    "red_chip_mean": 49.8,
+    "red_chip_max": 50.6,
+    "green_chip_mean": 48.1,
+    "green_chip_max": 48.5
+   },
+   "35": {
+    "battery": 45.3,
+    "air_red_side": 42.2,
+    "air_green_side": 42.4,
+    "wall": 39.1,
+    "board_under_battery": 47.1,
+    "heat_W": 0.99,
+    "red_chip_mean": 59.0,
+    "red_chip_max": 59.8,
+    "green_chip_mean": 57.3,
+    "green_chip_max": 57.7
+   },
+   "43": {
+    "battery": 52.8,
+    "air_red_side": 49.9,
+    "air_green_side": 50.1,
+    "wall": 46.9,
+    "board_under_battery": 54.6,
+    "heat_W": 0.99,
+    "red_chip_mean": 66.3,
+    "red_chip_max": 67.1,
+    "green_chip_mean": 64.7,
+    "green_chip_max": 65.1
+   }
+  },
+  "3 m/s wind": {
+   "25": {
+    "battery": 33.4,
+    "air_red_side": 29.9,
+    "air_green_side": 30.1,
+    "wall": 26.5,
+    "board_under_battery": 35.2,
+    "heat_W": 0.99,
+    "red_chip_mean": 47.2,
+    "red_chip_max": 48.0,
+    "green_chip_mean": 45.5,
+    "green_chip_max": 45.9
+   },
+   "35": {
+    "battery": 42.8,
+    "air_red_side": 39.7,
+    "air_green_side": 39.9,
+    "wall": 36.5,
+    "board_under_battery": 44.7,
+    "heat_W": 0.99,
+    "red_chip_mean": 56.5,
+    "red_chip_max": 57.3,
+    "green_chip_mean": 54.9,
+    "green_chip_max": 55.3
+   },
+   "43": {
+    "battery": 50.5,
+    "air_red_side": 47.5,
+    "air_green_side": 47.7,
+    "wall": 44.5,
+    "board_under_battery": 52.3,
+    "heat_W": 0.99,
+    "red_chip_mean": 64.0,
+    "red_chip_max": 64.8,
+    "green_chip_mean": 62.4,
+    "green_chip_max": 62.8
+   }
+  },
+  "hot case": {
+   "25": {
+    "battery": 39.4,
+    "air_red_side": 34.3,
+    "air_green_side": 34.8,
+    "wall": 29.9,
+    "board_under_battery": 41.6,
+    "heat_W": 1.12,
+    "red_chip_mean": 55.7,
+    "red_chip_max": 56.7,
+    "green_chip_mean": 53.8,
+    "green_chip_max": 54.3
+   },
+   "35": {
+    "battery": 48.5,
+    "air_red_side": 43.8,
+    "air_green_side": 44.3,
+    "wall": 39.6,
+    "board_under_battery": 50.7,
+    "heat_W": 1.12,
+    "red_chip_mean": 64.7,
+    "red_chip_max": 65.7,
+    "green_chip_mean": 62.8,
+    "green_chip_max": 63.3
+   },
+   "43": {
+    "battery": 55.9,
+    "air_red_side": 51.4,
+    "air_green_side": 51.8,
+    "wall": 47.4,
+    "board_under_battery": 58.0,
+    "heat_W": 1.12,
+    "red_chip_mean": 71.9,
+    "red_chip_max": 72.9,
+    "green_chip_mean": 70.0,
+    "green_chip_max": 70.5
+   }
+  },
+  "cool case": {
+   "25": {
+    "battery": 33.8,
+    "air_red_side": 31.4,
+    "air_green_side": 31.6,
+    "wall": 28.9,
+    "board_under_battery": 35.3,
+    "heat_W": 0.89,
+    "red_chip_mean": 45.7,
+    "red_chip_max": 46.4,
+    "green_chip_mean": 44.2,
+    "green_chip_max": 44.6
+   },
+   "35": {
+    "battery": 43.2,
+    "air_red_side": 41.1,
+    "air_green_side": 41.2,
+    "wall": 38.7,
+    "board_under_battery": 44.7,
+    "heat_W": 0.89,
+    "red_chip_mean": 55.0,
+    "red_chip_max": 55.7,
+    "green_chip_mean": 53.6,
+    "green_chip_max": 53.9
+   },
+   "43": {
+    "battery": 50.8,
+    "air_red_side": 48.8,
+    "air_green_side": 48.9,
+    "wall": 46.6,
+    "board_under_battery": 52.3,
+    "heat_W": 0.89,
+    "red_chip_mean": 62.5,
+    "red_chip_max": 63.2,
+    "green_chip_mean": 61.0,
+    "green_chip_max": 61.4
+   }
+  },
+  "battery taped to the board": {
+   "25": {
+    "battery": 37.0,
+    "air_red_side": 32.4,
+    "air_green_side": 33.1,
+    "wall": 29.3,
+    "board_under_battery": 37.4,
+    "heat_W": 0.99,
+    "red_chip_mean": 49.3,
+    "red_chip_max": 50.1,
+    "green_chip_mean": 47.8,
+    "green_chip_max": 48.2
+   },
+   "35": {
+    "battery": 46.3,
+    "air_red_side": 42.0,
+    "air_green_side": 42.6,
+    "wall": 39.1,
+    "board_under_battery": 46.7,
+    "heat_W": 0.99,
+    "red_chip_mean": 58.5,
+    "red_chip_max": 59.3,
+    "green_chip_mean": 57.0,
+    "green_chip_max": 57.4
+   },
+   "43": {
+    "battery": 53.8,
+    "air_red_side": 49.7,
+    "air_green_side": 50.3,
+    "wall": 46.9,
+    "board_under_battery": 54.1,
+    "heat_W": 0.99,
+    "red_chip_mean": 65.9,
+    "red_chip_max": 66.7,
+    "green_chip_mean": 64.3,
+    "green_chip_max": 64.8
+   }
+  },
+  "battery 2 mm off the board": {
+   "25": {
+    "battery": 34.5,
+    "air_red_side": 32.8,
+    "air_green_side": 32.6,
+    "wall": 29.3,
+    "board_under_battery": 38.7,
+    "heat_W": 0.99,
+    "red_chip_mean": 50.2,
+    "red_chip_max": 51.0,
+    "green_chip_mean": 48.5,
+    "green_chip_max": 48.8
+   },
+   "35": {
+    "battery": 43.9,
+    "air_red_side": 42.4,
+    "air_green_side": 42.2,
+    "wall": 39.1,
+    "board_under_battery": 48.0,
+    "heat_W": 0.99,
+    "red_chip_mean": 59.3,
+    "red_chip_max": 60.1,
+    "green_chip_mean": 57.6,
+    "green_chip_max": 58.0
+   },
+   "43": {
+    "battery": 51.4,
+    "air_red_side": 50.1,
+    "air_green_side": 49.8,
+    "wall": 46.9,
+    "board_under_battery": 55.4,
+    "heat_W": 0.99,
+    "red_chip_mean": 66.7,
+    "red_chip_max": 67.5,
+    "green_chip_mean": 65.0,
+    "green_chip_max": 65.4
+   }
+  }
+ },
+ "stern": {
+  "still air": {
+   "25": {
+    "battery": 29.4,
+    "air_red_side": 28.6,
+    "air_green_side": 28.7,
+    "wall": 27.0,
+    "board_under_battery": 29.9,
+    "heat_W": 0.44,
+    "white_chip_mean": 36.1,
+    "white_chip_max": 36.8
+   },
+   "35": {
+    "battery": 39.1,
+    "air_red_side": 38.4,
+    "air_green_side": 38.5,
+    "wall": 36.9,
+    "board_under_battery": 39.6,
+    "heat_W": 0.44,
+    "white_chip_mean": 45.7,
+    "white_chip_max": 46.4
+   },
+   "43": {
+    "battery": 46.8,
+    "air_red_side": 46.2,
+    "air_green_side": 46.3,
+    "wall": 44.8,
+    "board_under_battery": 47.3,
+    "heat_W": 0.44,
+    "white_chip_mean": 53.4,
+    "white_chip_max": 54.0
+   }
+  },
+  "3 m/s wind": {
+   "25": {
+    "battery": 28.1,
+    "air_red_side": 27.2,
+    "air_green_side": 27.3,
+    "wall": 25.7,
+    "board_under_battery": 28.6,
+    "heat_W": 0.44,
+    "white_chip_mean": 34.8,
+    "white_chip_max": 35.4
+   },
+   "35": {
+    "battery": 37.8,
+    "air_red_side": 37.1,
+    "air_green_side": 37.2,
+    "wall": 35.7,
+    "board_under_battery": 38.3,
+    "heat_W": 0.44,
+    "white_chip_mean": 44.5,
+    "white_chip_max": 45.1
+   },
+   "43": {
+    "battery": 45.7,
+    "air_red_side": 45.0,
+    "air_green_side": 45.1,
+    "wall": 43.7,
+    "board_under_battery": 46.2,
+    "heat_W": 0.44,
+    "white_chip_mean": 52.3,
+    "white_chip_max": 52.9
+   }
+  },
+  "hot case": {
+   "25": {
+    "battery": 30.8,
+    "air_red_side": 29.4,
+    "air_green_side": 29.6,
+    "wall": 27.3,
+    "board_under_battery": 31.4,
+    "heat_W": 0.49,
+    "white_chip_mean": 38.8,
+    "white_chip_max": 39.6
+   },
+   "35": {
+    "battery": 40.4,
+    "air_red_side": 39.1,
+    "air_green_side": 39.3,
+    "wall": 37.2,
+    "board_under_battery": 41.0,
+    "heat_W": 0.49,
+    "white_chip_mean": 48.3,
+    "white_chip_max": 49.1
+   },
+   "43": {
+    "battery": 48.0,
+    "air_red_side": 46.9,
+    "air_green_side": 47.1,
+    "wall": 45.1,
+    "board_under_battery": 48.7,
+    "heat_W": 0.49,
+    "white_chip_mean": 55.9,
+    "white_chip_max": 56.7
+   }
+  },
+  "cool case": {
+   "25": {
+    "battery": 28.5,
+    "air_red_side": 28.0,
+    "air_green_side": 28.1,
+    "wall": 26.9,
+    "board_under_battery": 28.9,
+    "heat_W": 0.4,
+    "white_chip_mean": 34.3,
+    "white_chip_max": 34.8
+   },
+   "35": {
+    "battery": 38.3,
+    "air_red_side": 37.8,
+    "air_green_side": 37.9,
+    "wall": 36.8,
+    "board_under_battery": 38.7,
+    "heat_W": 0.4,
+    "white_chip_mean": 44.0,
+    "white_chip_max": 44.5
+   },
+   "43": {
+    "battery": 46.1,
+    "air_red_side": 45.7,
+    "air_green_side": 45.8,
+    "wall": 44.7,
+    "board_under_battery": 46.5,
+    "heat_W": 0.4,
+    "white_chip_mean": 51.7,
+    "white_chip_max": 52.2
+   }
+  },
+  "battery taped to the board": {
+   "25": {
+    "battery": 29.8,
+    "air_red_side": 28.5,
+    "air_green_side": 28.7,
+    "wall": 27.0,
+    "board_under_battery": 29.9,
+    "heat_W": 0.44,
+    "white_chip_mean": 36.0,
+    "white_chip_max": 36.7
+   },
+   "35": {
+    "battery": 39.4,
+    "air_red_side": 38.3,
+    "air_green_side": 38.5,
+    "wall": 36.9,
+    "board_under_battery": 39.5,
+    "heat_W": 0.44,
+    "white_chip_mean": 45.6,
+    "white_chip_max": 46.3
+   },
+   "43": {
+    "battery": 47.2,
+    "air_red_side": 46.2,
+    "air_green_side": 46.4,
+    "wall": 44.8,
+    "board_under_battery": 47.3,
+    "heat_W": 0.44,
+    "white_chip_mean": 53.3,
+    "white_chip_max": 53.9
+   }
+  },
+  "battery 2 mm off the board": {
+   "25": {
+    "battery": 28.9,
+    "air_red_side": 28.6,
+    "air_green_side": 28.6,
+    "wall": 27.0,
+    "board_under_battery": 30.2,
+    "heat_W": 0.44,
+    "white_chip_mean": 36.3,
+    "white_chip_max": 36.9
+   },
+   "35": {
+    "battery": 38.6,
+    "air_red_side": 38.4,
+    "air_green_side": 38.4,
+    "wall": 36.9,
+    "board_under_battery": 39.8,
+    "heat_W": 0.44,
+    "white_chip_mean": 45.8,
+    "white_chip_max": 46.4
+   },
+   "43": {
+    "battery": 46.4,
+    "air_red_side": 46.3,
+    "air_green_side": 46.3,
+    "wall": 44.8,
+    "board_under_battery": 47.5,
+    "heat_W": 0.44,
+    "white_chip_mean": 53.5,
+    "white_chip_max": 54.1
+   }
+  }
+ },
+ "charge": {
+  "open air": {
+   "25": {
+    "battery": 29.5,
+    "air_red_side": 25.0,
+    "air_green_side": 25.0,
+    "wall": 25.0,
+    "board_under_battery": 30.6,
+    "heat_W": 0.82,
+    "U1_board": 42.8,
+    "D28_board": 55.3
+   },
+   "35": {
+    "battery": 39.2,
+    "air_red_side": 35.0,
+    "air_green_side": 35.0,
+    "wall": 35.0,
+    "board_under_battery": 40.4,
+    "heat_W": 0.82,
+    "U1_board": 52.5,
+    "D28_board": 64.9
+   },
+   "45": {
+    "battery": 49.0,
+    "air_red_side": 45.0,
+    "air_green_side": 45.0,
+    "wall": 45.0,
+    "board_under_battery": 50.1,
+    "heat_W": 0.82,
+    "U1_board": 62.2,
+    "D28_board": 74.5
+   }
+  },
+  "open air, hot case": {
+   "25": {
+    "battery": 31.4,
+    "air_red_side": 25.0,
+    "air_green_side": 25.0,
+    "wall": 25.0,
+    "board_under_battery": 32.8,
+    "heat_W": 0.94,
+    "U1_board": 47.0,
+    "D28_board": 61.7
+   },
+   "35": {
+    "battery": 41.1,
+    "air_red_side": 35.0,
+    "air_green_side": 35.0,
+    "wall": 35.0,
+    "board_under_battery": 42.5,
+    "heat_W": 0.94,
+    "U1_board": 56.6,
+    "D28_board": 71.2
+   },
+   "45": {
+    "battery": 50.7,
+    "air_red_side": 45.0,
+    "air_green_side": 45.0,
+    "wall": 45.0,
+    "board_under_battery": 52.1,
+    "heat_W": 0.94,
+    "U1_board": 66.2,
+    "D28_board": 80.7
+   }
+  },
+  "open air, cool case": {
+   "25": {
+    "battery": 28.2,
+    "air_red_side": 25.0,
+    "air_green_side": 25.0,
+    "wall": 25.0,
+    "board_under_battery": 29.2,
+    "heat_W": 0.74,
+    "U1_board": 40.0,
+    "D28_board": 51.0
+   },
+   "35": {
+    "battery": 38.0,
+    "air_red_side": 35.0,
+    "air_green_side": 35.0,
+    "wall": 35.0,
+    "board_under_battery": 39.0,
+    "heat_W": 0.74,
+    "U1_board": 49.7,
+    "D28_board": 60.7
+   },
+   "45": {
+    "battery": 47.8,
+    "air_red_side": 45.0,
+    "air_green_side": 45.0,
+    "wall": 45.0,
+    "board_under_battery": 48.8,
+    "heat_W": 0.74,
+    "U1_board": 59.5,
+    "D28_board": 70.4
+   }
+  },
+  "closed tube (upper bound)": {
+   "25": {
+    "battery": 34.5,
+    "air_red_side": 31.5,
+    "air_green_side": 31.8,
+    "wall": 28.7,
+    "board_under_battery": 35.6,
+    "heat_W": 0.82,
+    "U1_board": 47.8,
+    "D28_board": 60.2
+   },
+   "35": {
+    "battery": 43.9,
+    "air_red_side": 41.1,
+    "air_green_side": 41.4,
+    "wall": 38.5,
+    "board_under_battery": 45.0,
+    "heat_W": 0.82,
+    "U1_board": 57.1,
+    "D28_board": 69.5
+   },
+   "45": {
+    "battery": 53.4,
+    "air_red_side": 50.8,
+    "air_green_side": 51.0,
+    "wall": 48.3,
+    "board_under_battery": 54.4,
+    "heat_W": 0.82,
+    "U1_board": 66.4,
+    "D28_board": 78.8
+   }
+  }
+ },
+ "charge_low_cell": {
+  "open air": {
+   "25": {
+    "battery": 31.0,
+    "air_red_side": 25.0,
+    "air_green_side": 25.0,
+    "wall": 25.0,
+    "board_under_battery": 32.9,
+    "heat_W": 1.11,
+    "U1_board": 52.1,
+    "D28_board": 56.3
+   },
+   "35": {
+    "battery": 40.7,
+    "air_red_side": 35.0,
+    "air_green_side": 35.0,
+    "wall": 35.0,
+    "board_under_battery": 42.5,
+    "heat_W": 1.11,
+    "U1_board": 61.6,
+    "D28_board": 65.8
+   },
+   "45": {
+    "battery": 50.4,
+    "air_red_side": 45.0,
+    "air_green_side": 45.0,
+    "wall": 45.0,
+    "board_under_battery": 52.2,
+    "heat_W": 1.11,
+    "U1_board": 71.2,
+    "D28_board": 75.4
+   }
+  },
+  "open air, hot case": {
+   "25": {
+    "battery": 33.6,
+    "air_red_side": 25.0,
+    "air_green_side": 25.0,
+    "wall": 25.0,
+    "board_under_battery": 35.9,
+    "heat_W": 1.28,
+    "U1_board": 58.2,
+    "D28_board": 63.1
+   },
+   "35": {
+    "battery": 43.1,
+    "air_red_side": 35.0,
+    "air_green_side": 35.0,
+    "wall": 35.0,
+    "board_under_battery": 45.4,
+    "heat_W": 1.28,
+    "U1_board": 67.6,
+    "D28_board": 72.5
+   },
+   "45": {
+    "battery": 52.7,
+    "air_red_side": 45.0,
+    "air_green_side": 45.0,
+    "wall": 45.0,
+    "board_under_battery": 54.9,
+    "heat_W": 1.28,
+    "U1_board": 77.1,
+    "D28_board": 81.9
+   }
+  },
+  "open air, cool case": {
+   "25": {
+    "battery": 29.3,
+    "air_red_side": 25.0,
+    "air_green_side": 25.0,
+    "wall": 25.0,
+    "board_under_battery": 30.9,
+    "heat_W": 1.0,
+    "U1_board": 47.9,
+    "D28_board": 51.6
+   },
+   "35": {
+    "battery": 39.1,
+    "air_red_side": 35.0,
+    "air_green_side": 35.0,
+    "wall": 35.0,
+    "board_under_battery": 40.6,
+    "heat_W": 1.0,
+    "U1_board": 57.5,
+    "D28_board": 61.3
+   },
+   "45": {
+    "battery": 48.8,
+    "air_red_side": 45.0,
+    "air_green_side": 45.0,
+    "wall": 45.0,
+    "board_under_battery": 50.3,
+    "heat_W": 1.0,
+    "U1_board": 67.2,
+    "D28_board": 70.9
+   }
+  },
+  "closed tube (upper bound)": {
+   "25": {
+    "battery": 37.7,
+    "air_red_side": 33.5,
+    "air_green_side": 33.9,
+    "wall": 29.8,
+    "board_under_battery": 39.4,
+    "heat_W": 1.11,
+    "U1_board": 58.5,
+    "D28_board": 62.7
+   },
+   "35": {
+    "battery": 46.9,
+    "air_red_side": 43.1,
+    "air_green_side": 43.4,
+    "wall": 39.6,
+    "board_under_battery": 48.6,
+    "heat_W": 1.11,
+    "U1_board": 67.6,
+    "D28_board": 71.8
+   },
+   "45": {
+    "battery": 56.2,
+    "air_red_side": 52.6,
+    "air_green_side": 52.9,
+    "wall": 49.3,
+    "board_under_battery": 57.9,
+    "heat_W": 1.11,
+    "U1_board": 76.8,
+    "D28_board": 80.9
+   }
+  }
+ },
+ "outside_limits": {
+  "battery_60C": {
+   "nav": {
+    "still air": 50.7,
+    "3 m/s wind": 53.0,
+    "hot case": 47.5,
+    "cool case": 52.8,
+    "battery taped to the board": 49.7,
+    "battery 2 mm off the board": 52.2
+   },
+   "stern": {
+    "still air": 56.6,
+    "3 m/s wind": 57.7,
+    "hot case": 55.5,
+    "cool case": 57.2,
+    "battery taped to the board": 56.3,
+    "battery 2 mm off the board": 57.0
+   }
+  },
+  "battery_45C_charging": {
+   "charge": {
+    "open air": 40.9,
+    "open air, hot case": 39.1,
+    "open air, cool case": 42.1,
+    "closed tube (upper bound)": 36.1
+   },
+   "charge_low_cell": {
+    "open air": 39.4,
+    "open air, hot case": 37.0,
+    "open air, cool case": 41.1,
+    "closed tube (upper bound)": 32.9
+   }
+  },
+  "red_derating_48C_air": {
+   "still air": 41.0,
+   "3 m/s wind": 43.5,
+   "hot case": 39.4,
+   "cool case": 42.2,
+   "battery taped to the board": 41.2,
+   "battery 2 mm off the board": 40.8
+  }
+ }
+}

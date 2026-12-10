@@ -13,6 +13,7 @@ ngspice transients of the boatlight, run through KiCad 10's bundled `ngspice.dll
 | `plot_logic.py` | Plots the `new_3V7` run to `boatlight_logic_remember_mode.png` | `python plot_logic.py` |
 | `revpol.py` | DC operating points of the reverse-polarity circuit, the D24 indicator and the charge path | `python revpol.py` |
 | `sup_an.py` | Battery cutoff (U9 TPV803S, 2.93 V, on U8 /CLR): prints the light on/off and /CLR transitions for each case | `python logic.py cases_cutoff.json` then `python sup_an.py sup_ramp_nav sup_ramp_stern sup_dip_3V1 sup_dip_nofilt sup_recover sup_3V7_seq` |
+| `thermal.py` | Battery, LED and tube-air temperatures: nav and stern in the closed tube, charging with the enclosure open (not ngspice). Reads `thermal_board.npz`, writes `results_thermal.json` | `python thermal.py` (about 5 minutes); `python thermal.py --check` for the energy balance |
 
 `logic.py` writes one `lg_<label>.npz` waveform file per case (3–10 MB each). They are git-ignored; `lg_an.py`, `dip.py`, `sup_an.py` and `plot_logic.py` read them.
 
@@ -28,6 +29,10 @@ ngspice transients of the boatlight, run through KiCad 10's bundled `ngspice.dll
 - **Standby:** with the light off, the simulated draw is about 3.7 µA (R5 only).
   - The model's logic outputs are ideal sources, so it leaves out two currents: the high EN line driving its TPS61165 CTRL pull-down (400 kΩ–1.6 MΩ, about 2–9 µA) and the logic chips' own supply current.
   - Estimated real draw is about 20 µA typical with nav stored, up to about 80 µA worst case (design review S4).
+
+## Heat (2026-12-10)
+
+Nav at 25 / 43 °C (110 °F) outside: battery 36 / 53 °C, red chips 50 / 66 °C. Stern: battery 29 / 47 °C. Charging with the board out of the tube in a 25 / 35 °C room: battery 30 / 39 °C. Assumptions and limits are in [the study](../review/heat_and_battery_2026-12-10.md). After a layout change, refresh `thermal_board.npz` with the command in the script's `--help`, on a copy of the board.
 
 ## Board changes (2026-12-08)
 

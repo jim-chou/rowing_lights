@@ -8,9 +8,11 @@ Question: does LED current hold as the cell falls toward the 3.0 V cutoff, where
 Power path: cell (Rint) -> holder contacts -> XB5352A (U2) -> copper -> Q2 AO3401A -> VBAT
             -> Q6 AO3401A -> VLED. U2, contacts and copper are lumped in RPATH.
 Nav mode   : U3 red: two strings of 6 S2-2835SRTA-150mA, each with a 10 ohm ballast (R12, R13),
-             into R14 || R15 = 1.80 ohm.  U4 green: 3 OSRAM LV CRBP.01 through Q4 into R16 || R17 = 2.55 ohm.
+             into R14 || R15 || (R42 || R43, through Q9) = 1.79 ohm.  U4 green: 3 OSRAM LV CRBP.01 through Q4 into R16 || (R17 + Q10) = 3.04 ohm.
 Stern mode : U4 white: two strings of 4 DURIS E 2835 3000 K, 10 ohm ballast each (R18, R19), through Q5,
-             into 2.55 ohm || (R9 5.1 ohm + Q1) = 1.70 ohm (R9 was 3.9 ohm, 1.55 ohm, until 2026-12-09). Red off.
+             into 3.04 ohm || (R9 5.1 ohm + Q1) = 1.91 ohm. Red off.
+8 hour jumper (J3 on 2-3, case parameter eight): Q9 and Q10 off, so red has R14 || R15 = 3.04 ohm, green R16 = 5.1 ohm
+             and white 5.1 || 5.14 = 2.56 ohm.
 TPS61165 behavioural model as common/sim/drivers.py (SLVS790E): 1.2 MHz peak-current mode, Gea 320 uS,
 VREF 200 mV, Dmax, switch RON, current limit ILIM, UVLO 2.2 V falling / 2.27 V rising (2.5 V max).
 Datasheet (SLVS790E 7.4): RDS(on) 0.3 typ / 0.6 max at VIN 3.6 V, 0.7 max at 3.0 V, nothing below;
@@ -37,9 +39,14 @@ import ngs  # noqa: E402
 VT = 0.02585
 N_RED, N_GRN, N_WHT = 6, 3, 4
 R_BALLAST = 10.0
-RS_NAV_GW = 2.55
-RS_STERN = 1 / (1 / 2.55 + 1 / (5.1 + 0.04))
-RS_RED = 1 / (1 / 2.2 + 1 / 10)
+R_FET = 0.04                             # Q1, Q9, Q10 (AO3400A)
+
+
+def sense(eight):
+    """Sense resistance, ohm: red, green, stern white. eight = the 8 hour jumper is fitted (Q9, Q10 off)."""
+    red = 1 / 5.1 + 1 / 7.5 + (0 if eight else 1 / (1 / (1 / 7.5 + 1 / 10) + R_FET))
+    green = 1 / 5.1 + (0 if eight else 1 / (7.5 + R_FET))
+    return 1 / red, 1 / green, 1 / (green + 1 / (5.1 + R_FET))
 
 
 def led(name, vf, i, n, rs):
@@ -90,14 +97,15 @@ def string(name, out, end, n, model, ballast):
 
 
 def netlist(mode, vcell, vf_r=2.0, vf_g=2.85, vf_w=3.05, rint=0.06, rpath=0.135, kp_fet=7,
-            ron=0.3, ilim=1.2, dmax=0.90, tstop=20e-3, csnub=220e-12):
+            ron=0.3, ilim=1.2, dmax=0.90, tstop=20e-3, csnub=220e-12, eight=False):
+    rs_red, rs_green, rs_stern = sense(eight)
     if mode == "nav":
-        body = boost("r", RS_RED) + boost("g", RS_NAV_GW)
+        body = boost("r", rs_red) + boost("g", rs_green)
         body += string("r1", "out_r", "fb_r", N_RED, "LEDR", R_BALLAST) + "\n"
         body += string("r2", "out_r", "fb_r", N_RED, "LEDR", R_BALLAST) + "\n"
         body += string("gr", "out_g", "q4d", N_GRN, "LEDG", 0) + "\nRq4 q4d fb_g 0.25\n"
     else:
-        body = boost("g", RS_STERN)
+        body = boost("g", rs_stern)
         body += string("w1", "out_g", "q5d", N_WHT, "LEDW", R_BALLAST) + "\n"
         body += string("w2", "out_g", "q5d", N_WHT, "LEDW", R_BALLAST) + "\nRq5 q5d fb_g 0.2\n"
     return f"""d18650 {mode}

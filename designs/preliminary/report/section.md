@@ -33,6 +33,8 @@ RowKraft sells a replacement nav or stern board for $35, battery included, shipp
 
 The lights are not equally bright. As built, this board's sidelights are about 4–6 times brighter in red and 3–5 times in green than RowKraft's estimated output, and hold that brightness for the whole charge; RowKraft's reach about 1 nm and dim as the battery runs down. Whether this board reaches 2 nm dead ahead depends on the enclosure wall (see "Runtime and visibility"). The cost of that brightness is runtime: 5.1 hours in nav mode on this board's 1800 mAh cell, against RowKraft's 8 hours on 1000 mAh. Set to 1 nm, this board runs about 21 hours on its cell, or about 12 on RowKraft's. The stern light gives about 9 cd per face for 9.2 hours, about twice RowKraft's brightness on a full charge. RowKraft's 8 hours at 1 nm probably also depends on a green outside the COLREG colour limit. "Brightness compared with the RowKraft beacon" has the details; the RowKraft figures are estimates, not measurements.
 
+**Heat.** On a 43 °C (110 °F) night, the hottest considered, the battery reaches about 53 °C in nav mode, under the 60 °C limit usual for this kind of battery (calculated; YDL gives no limit). Charge with the enclosure open, at 10–35 °C (50–95 °F). See "Heat in the tube".
+
 ## Design options
 
 - **Option A, combined board:** one board design does both jobs. The SW2 button switches it between nav and stern mode, and each boat uses two of them. This is the board as designed today.
@@ -280,7 +282,7 @@ The current design is built for 2 nm sidelights, so it covers every boat length.
 | Dead ahead, 75% wall that scatters mostly forward | 3.1 cd | 4.0 cd | 9.5 cd |
 | Abeam, range of walls | 5.0–10.8 cd | 6.7–14.6 cd | 12–14 cd |
 
-The sidelights meet 1 nm dead ahead with any wall modelled. 2 nm dead ahead needs a fully diffusing wall that passes about 42% or more (red) or 35% or more (green). The real tube has not been measured; 1 lux at 1 m from a lux meter is 1 cd. The sternlight meets 2 nm dead astern with every wall modelled.
+The sidelights meet 1 nm dead ahead with any wall modelled. 2 nm dead ahead needs a fully diffusing wall that passes about 42% or more (red) or 35% or more (green). The real tube has not been measured; 1 lux at 1 m from a lux meter is 1 cd. The sternlight meets 2 nm dead astern with every wall modelled. These are for cold LEDs: when warm, red gives about 80% of its figure at 25 °C outside and 70% at 43 °C (see "Heat in the tube").
 
 | Mode | LED power | Battery draw | Runtime on 1800 mAh |
 | --- | --- | --- | --- |
@@ -328,6 +330,24 @@ The drivers hold the LED current constant, so the lights keep full brightness un
 - **Direction:** dead ahead for the sidelights and dead astern for the sternlight, from a ray-trace model of the board in a 57 mm white cylinder (about ±10% for a given wall; the wall itself is the larger unknown). The 1 nm option and the RowKraft brightness comparison still use the earlier basis of 56° off axis with 30% enclosure loss.
 - **Low-current colour shift:** at 1 nm currents the red may move 1–2 nm toward orange and the green 2–3 nm toward yellow-green. Check both against the COLREG colour limits (red at least 616 nm, green at most about 510 nm) before switching.
 - **Accuracy:** runtimes are about ±10% at 2 nm and ±15% at 1 nm.
+
+## Heat in the tube
+
+Calculated from the board's real copper in the closed tube, in still air; nothing has been measured yet. A 3 m/s wind takes about 2 °C off.
+
+| Mode | Outside | LED chips | Battery |
+| --- | --- | --- | --- |
+| Nav | 25 °C (77 °F) | red 50 °C | 36 °C (34–39) |
+| Nav | 43 °C (110 °F) | red 66 °C | 53 °C (51–56) |
+| Stern | 25 °C (77 °F) | white 36 °C | 29 °C (29–31) |
+| Stern | 43 °C (110 °F) | white 53 °C | 47 °C (46–48) |
+| Charging, board out of the tube | 25 °C (77 °F) | – | 30 °C (28–31) |
+| Charging, board out of the tube | 35 °C (95 °F) | – | 39 °C (38–41) |
+
+- **Battery limits.** YDL's page gives no temperature limits and its datasheet link is empty. Pouches like this are usually limited to 60 °C in use and 45 °C while charging. Nav stays at least 4 °C under that on a 43 °C (110 °F) night. Ask YDL for the real limits.
+- **Charging needs the enclosure open,** because the USB-C sockets are inside the tube. Charge at 10–35 °C (50–95 °F): the board does not check the battery's temperature.
+- **Red dims with heat.** With a 65% diffusing wall, red dead ahead falls from 5.7 cd cold to about 4.6 cd at 25 °C outside and 4.0 cd at 43 °C, against the 4.3 cd that 2 nm needs. With the other walls in the table above it is under 4.3 cd even at 25 °C. 1 nm is safe in every case.
+- **Red LED rating.** Above about 41 °C (106 °F) outside, the air in the tube is too warm for the red LEDs' full 40 mA rating, which shortens their life.
 
 <!-- if: preliminary -->
 ## Board renders
@@ -435,6 +455,7 @@ For this design, the cylinder model in "Runtime and visibility" gives 4.9 cd red
 - [JLCPCB: US tariff policy FAQ](https://jlcpcb.com/help/article/us-tariff-policy-faq)
 - [EEVblog forum: JLC tariffs etc. to US](https://www.eevblog.com/forum/manufacture/jlc-tarriffs-etc-to-us/)
 - [YDL 113442 1800 mAh battery](https://ydlbattery.com/products/ydlll-3-7v-1800mah-113442-rechargeable-lipo-battery)
+- [LiPol Battery: LiPo safety precautions](https://www.lipolbattery.com/LiPo-Battery-Safety-Precautions.html), for the usual LiPo temperature limits
 - [YDL shipping policy](https://ydlbattery.com/policies/shipping-policy)
 - [YDL: Tariff impact for US customers](https://ydlbattery.com/pages/tariff-impact-on-your-order-for-us-customers)
 - [Amtech: Low-volume PCB assembly in North America](https://buildamtech.com/low-volume-pcb-assembly-services-north-america/)

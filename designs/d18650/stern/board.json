@@ -1,7 +1,7 @@
 {
   "name": "stern",
   "title": "Stern board",
-  "description": "Dedicated stern light (white) run from an 18650 cell. The combined board without the mode switch, the red driver and the green LEDs.",
+  "description": "Dedicated stern light (white) run from an 18650 cell. The combined board without the mode jumper, the red driver and the green LEDs.",
   "status": "Cost estimate only, derived from the combined board's JLCPCB quote by removing parts (cost.remove). No schematic or layout yet.",
   "per_boat": 1,
   "cost": {
@@ -47,7 +47,7 @@
       "R34",
       "C25"
     ],
-    "note": "Mode switch gone (SW2, R21, C11, U8 and its decoupling C20, R22, C12, Q7). The whole red channel gone: U3 with its snubber R34/C25, L1, D34, C4-C6, D4-D9, D12-D17, R12-R15 and R27. Green LEDs D1-D3 gone with Q4; Q5 gone, so both white strings go straight to FB_GW; Q1 gone, so R9 goes straight to GND and sets the stern current (R16 || R17 || R9 = 5.1 ohm each, 1.70 ohm, about 117 mA; 1.55 ohm and 129 mA with the 3.9 ohm R9 before 2026-12-09) all the time. U4 drives the white strings. U5 stays for the power button.",
-    "added_after_quote": ["R39", "R40", "R41", "D36"]
+    "note": "No mode setting: no mode jumper J4 with R21 and C11, and no Q7 (SW2, U8, C12, C20 and R22 in the list are the quoted board's mode switch, gone from the combined board too since DA-25). The whole red channel gone: U3 with its snubber R34/C25, L1, D34, C4-C6, D4-D9, D12-D17, R12-R15 and R27. Green LEDs D1-D3 gone with Q4; Q5 gone, so both white strings go straight to FB_GW; Q1 gone, so R9 goes straight to GND and sets the stern current (R16 5.1 || R17 7.5 || R9 5.1 = 1.90 ohm, about 105 mA) all the time. U4 drives the white strings. U5 stays for the power button. No 8 hour jumper: R17 goes to GND.",
+    "added_after_quote": []
   }
 }

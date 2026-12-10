@@ -1,7 +1,7 @@
 ---
 doc: design-reviews-summary
 scope: preliminary
-updated: 2026-12-09
+updated: 2026-12-10
 human_version: "Preliminary Design Review Summary.pdf"
 generator: "python report/review_summary.py"
 ---
@@ -14,7 +14,7 @@ Editing rules, ID prefixes and project conventions are in the repo-root [REVIEWS
 
 ## Design
 
-| Design | Folder | Summary | State on 2026-12-09 |
+| Design | Folder | Summary | State on 2026-12-10 |
 | --- | --- | --- | --- |
 | Preliminary | `designs/preliminary/` | TPS61165 boost drivers, 1800 mAh LiPo pouch, TP4056 charger. Nav: 8 red at 40 mA, 3 green at 62.5 mA. Stern: 6 white at 39.2 mA | Combined board laid out, reviewed and fixed; fab files for JLCPCB and PCBWay; PCBWay order W1279800AS1V1 submitted 2026-12-08 (white mask, turnkey). Nav and stern boards are cost estimates only |
 
@@ -28,7 +28,7 @@ Full review: `designs/preliminary/review/design_review_2026-12-08.md`. Final che
 | PR-M2 | Fixed | 2026-12-08 | A pack whose protector has tripped could not be recharged | R25 47 kΩ from VBAT to BAT_RAW lets USB restart a 0 V pack; reverse protection still holds | `designs/preliminary/sim/revpol.py`, commit 7f9afa8 |
 | PR-M3 | Open | 2026-12-08 | Sidelights weak dead ahead | LEDs moved toward the LED edge and fab files re-exported. Left: mount the LED edge forward, mark the enclosure, measure the real cylinder | commit 66fecf1 |
 | PR-S1 | Fixed | 2026-12-08 | R21 drained an empty cell | R21 raised to 1 MΩ; drain now 2.9 µA | commit 7f9afa8 |
-| PR-S2 | Fixed | 2026-12-08 | Red LEDs above their derating curve when warm | Two red LEDs added (D32, D33), eight at 40 mA; safe to about 48 °C ambient (was 40 °C); red output +15 %; nav runtime 5.5 → 5.1 h | commit 752566b |
+| PR-S2 | Fixed | 2026-12-08 | Red LEDs above their derating curve when warm | Two red LEDs added (D32, D33), eight at 40 mA; safe to about 48 °C air around the LED (was 40 °C), reached at about 41 °C outside (PX-16); red output +15 %; nav runtime 5.5 → 5.1 h | commit 752566b |
 | PR-S3 | Fixed | 2026-12-08 | VBAT dipped to 1.96 V at power-on | R26 47 kΩ and C23 100 nF on Q3's gate; simulated minimum now 2.92 V. Measure on the first board at TP1 | `designs/preliminary/sim/logic.py` |
 | PR-S4 | Fixed | 2026-12-08 | Standby drain and supervisor misstated in notes | Notes now give about 20 µA and name the TPV803S | `designs/preliminary/sim/README.md` |
 | PR-S5 | Fixed | 2026-12-08 | U9 hysteresis misstated | Notes now give about 2.94 V and 6 mV | `designs/preliminary/sim/README.md` |
@@ -66,6 +66,9 @@ Full review: `designs/preliminary/review/design_review_2026-12-08.md`. Final che
 | PX-11 | Done | 2026-12-07 | Flip-flop part | U5 and U8 swapped to I-core AiP74LVC1G74 | commit 27d98aa |
 | PX-12 | Decided | 2026-12-09 | Solder mask colour | Keep white mask with black silk: about 5–15 % more light out of the tube (estimate), same price; green would not rescue the VSSOP-8 mask bridges | `designs/preliminary/review/mask_color_2026-12-09.md` |
 | PX-13 | Done | 2026-12-09 | PCBWay mask-bridge query on the submitted order | Analysed: only U5/U8 (VSSOP-8, 0.05 mm bridge) truly need a gang mask opening, which is standard with stencil and reflow; USB-C and LM301H bridges (0.20 mm) are low risk | `designs/preliminary/review/pcbway_mask_bridge_2026-12-09.md` |
+| PX-14 | Open | 2026-12-10 | Battery temperature limits unknown | YDL gives none for the 113442. Calculated nav battery temperature is 53 °C (51–56) at 43 °C (110 °F) outside, the hottest night considered, against the usual 60 °C limit for LiPo pouches; stern 47 °C. Ask YDL for the datasheet, then measure on the first board | `designs/preliminary/review/heat_and_battery_2026-12-10.md` |
+| PX-15 | Decided | 2026-12-10 | Charger does not check battery temperature | TP4056 TEMP pin is grounded, so charging never stops for heat or cold. Charging needs the enclosure open (USB-C inside the tube). With the board out the battery passes 45 °C at about 41 °C in the room (37 °C worst case): tell users to charge at 10–35 °C. Heat while charging is not a concern with the enclosure open, so no thermistor (user decision) | `designs/preliminary/review/heat_and_battery_2026-12-10.md` |
+| PX-16 | Open | 2026-12-10 | Red LEDs on hot nights | Over their derating curve above about 41 °C outside. Warm red is about 80 % of the cold figure at 25 °C outside and 70 % at 43 °C (110 °F), so 2 nm dead ahead holds only with a 65 % diffusing wall on a mild night, and with no wall modelled at 43 °C; 1 nm is safe | `designs/preliminary/review/heat_and_battery_2026-12-10.md` |
 
 ## Before ordering
 
@@ -90,6 +93,7 @@ ngspice transients through KiCad 10's `ngspice.dll`, run from `designs/prelimina
 | `dip.py` | VBAT dip at turn-on, mode retention, standby current | Turn-on minimum 2.92 V at a 3.0 V cell with R26/C23 (was 1.96 V); standby about 3.7 µA simulated, about 20 µA estimated real (PR-S3, PR-S4) | 2026-12-09, nav load 1.20 W |
 | `revpol.py` | Reverse-polarity circuit, D24 indicator, charge path, R25 jump start | A 0 V pack behind 25 kΩ or more restarts on USB; a reversed pack keeps Q1 off (PR-M2) | 2026-12-09, nav load 1.20 W |
 | `logic.py cases_cutoff.json`, `sup_an.py` | U9 battery cutoff on U8 /CLR | Light off at 3.008 V (nav) and 2.974 V (stern) open-circuit; stays off until the cell recovers | 2026-12-09, nav load 1.20 W |
+| `thermal.py` → `results_thermal.json` (own heat model, not ngspice) | Battery, LED and tube-air temperatures: nav, stern, charging with the enclosure open | Nav at 25 / 43 °C: battery 36 / 53 °C, red chips 50 / 66 °C; charging at 25 / 35 °C: battery 30 / 39 °C (PX-14 to PX-16) | 2026-12-10 |
 
 `logic.py` and `revpol.py` were rerun on 2026-12-09 with the 1.20 W nav load of the S2 fix (1.12 W before): the nav cutoff rose by 5 mV, nothing else changed materially.
 
@@ -102,6 +106,7 @@ ngspice transients through KiCad 10's `ngspice.dll`, run from `designs/prelimina
 | Brightness against the RowKraft beacon | `report/section.md` "Brightness compared with the RowKraft beacon", `common/enclosure/calc/rowkraft_drive.py` | RowKraft's resistor drive over a discharge against this board |
 | Renders: board, light in its tube, on a racing eight | `report/section.md` "Board renders", "The light in its enclosure", "On a racing eight at night", `common/render/` | Rebuilt from the final board |
 | Production cost: Options A and B, JLCPCB and PCBWay quotes, US assembly | `report/section.md`, `report/cost_model.py` | At 10 boats A $83.15, B $87.36 per boat delivered (CM-4) |
+| Battery and LED heat | `review/heat_and_battery_2026-12-10.md` | Battery about 53 °C in nav on a 43 °C (110 °F) night; no temperature check while charging (PX-14 to PX-16) |
 | Solder mask colour | `review/mask_color_2026-12-09.md` | Keep white mask (PX-12) |
 | PCBWay mask-bridge query | `review/pcbway_mask_bridge_2026-12-09.md` | Gang openings only needed on U5/U8 (PX-13) |
 

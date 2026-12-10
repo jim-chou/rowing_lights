@@ -11,6 +11,29 @@
   "sim": "sim/README.md",
   "review": "review/design_review_2026-12-08.md",
   "key_figures": {
+    "thermal": {
+      "note": "Calculated 2026-12-10 (sim/thermal.py, review/heat_and_battery_2026-12-10.md), C, still air. Nav and stern in the closed tube; charging with the board out of the tube, because the USB-C sockets are inside and the enclosure must be open to charge.",
+      "nav": {
+        "battery_at_25C": 36,
+        "battery_at_49C": 58,
+        "battery_range_at_49C": [
+          57,
+          61
+        ],
+        "red_chip_at_25C": 50,
+        "red_chip_at_49C": 72
+      },
+      "stern": {
+        "battery_at_25C": 29,
+        "battery_at_49C": 53,
+        "white_chip_at_49C": 59
+      },
+      "charge": {
+        "battery_at_25C": 30,
+        "battery_at_35C": 39,
+        "room_at_battery_45C": 41
+      }
+    },
     "nav": {
       "led_power_W": 1.1,
       "battery_draw_mA": 333,
@@ -50,6 +73,10 @@
     "source": "designs/preliminary/report/section.md, Runtime and visibility (until 2026-12-09 report/cost_report.md)"
   },
   "battery": {
+    "weight_g": 30,
+    "max_rate": "1C (1.8 A); protection board limits to 2.5 A",
+    "temperature_limits": "Not published by YDL. Usual LiPo limits assumed: charge 10 to 45 C, discharge -20 to 60 C",
+    "temperature_check": "None: TP4056 TEMP pin grounded, no thermistor in the pack",
     "part": "YDL 113442, 1800 mAh LiPo with JST-PH plug",
     "price": 5.5,
     "price_breaks": {"4": 4.68, "10": 4.13, "50": 3.85, "100": 3.30},

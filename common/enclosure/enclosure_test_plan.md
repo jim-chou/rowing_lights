@@ -38,6 +38,7 @@ Already measured: the board outline, 55 × 109 mm (each rounded down to the whol
 | Phone spectrometer app or a diffraction grating card | C5 | Green dominant wavelength |
 | Small white LED torch | B | Light source for the wall test |
 | White printer paper | B4, C6 | Reflectance reference, about 0.85–0.9 |
+| Thermocouple thermometer, two channels if possible, and Kapton tape | G | |
 | Dark room at least 2 m long, a matt black backdrop, a protractor or printed angle sheet | D | |
 | Spare enclosure base (sold as a RowKraft replacement part) | B3, optional | Only if you want an offcut for a flat-sample measurement |
 
@@ -137,6 +138,18 @@ Expected: about 8–9 h to the cell's cut-off (`rowkraft_drive.py`: 8.8 h to 3.0
 | F1 | Charge current | Inline USB power meter, at the start of the charge | 250–500 mA |
 | F2 | Charge time and energy | From flat (end of E1) until the yellow LED goes out; note the mAh the meter shows | 2.5–4 h; about 1000 mAh in |
 | F3 | Socket condition | Look for corrosion on the USB-B socket and the plug, and check whether the plug seats firmly | The commonest field failure |
+
+## G. Temperature (our own boards)
+
+Checks `designs/d18650/sim/thermal.py`. Tape thin thermocouples down with Kapton, close the lid (leave it open for G3), and leave the light in still air for at least an hour, until the readings move by less than 0.5 °C in 10 minutes. Note the air temperature outside.
+
+| # | Measure | How | Expected at 25 °C (77 °F) |
+|---|---|---|---|
+| G1 | Cell, nav | Thermocouple on the middle of the cell | About 39 °C; about 34 °C with the 8 hour jumper |
+| G2 | Board beside the middle red LED, nav | Thermocouple on the copper next to the LED pad | About 65–70 °C |
+| G3 | TH1 and cell, charging from a low cell | Enclosure open (the USB sockets are inside), board out in still air. Thermocouple beside TH1 and on the cell | TH1 about 37 °C, cell about 33 °C; note whether the USB current halves |
+| G4 | Red light, cold and warm | Opple at a fixed spot, at switch-on and after an hour | Warm about 70–75 % of the first reading |
+| G5 | 8 hour jumper (d18650 J3, 2.0 mm cap) | Cell current, light on both sides, and run time, with the cap on FULL and on 8 HR | Cell current about 0.69 and 0.39 A; red about 69 % and green about 59 % of the FULL light; about 4.7 and 8.4 h |
 
 ## Record sheet
 

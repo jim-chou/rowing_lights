@@ -2,55 +2,55 @@
  "nav_4V2": {
   "mode": "nav",
   "vcell": 4.2,
-  "I_r1_mA": 55.4,
-  "I_r2_mA": 55.4,
-  "I_gr_mA": 78.4,
+  "I_r1_mA": 56.0,
+  "I_r2_mA": 56.0,
+  "I_gr_mA": 65.7,
   "r": {
-   "Vout_V": 12.76,
+   "Vout_V": 12.78,
    "FB_mV": 199.9,
-   "I_in_mA": 384,
-   "IL_peak_A": 0.438,
+   "I_in_mA": 388,
+   "IL_peak_A": 0.442,
    "duty_pct": 70.2,
-   "COMP_V": 0.259
+   "COMP_V": 0.261
   },
   "g": {
-   "Vout_V": 7.98,
+   "Vout_V": 7.92,
    "FB_mV": 199.9,
-   "I_in_mA": 167,
-   "IL_peak_A": 0.207,
-   "duty_pct": 51.6,
-   "COMP_V": 0.145
+   "I_in_mA": 139,
+   "IL_peak_A": 0.179,
+   "duty_pct": 50.9,
+   "COMP_V": 0.132
   },
-  "VBAT_V": 4.068,
-  "VIN_driver_V": 4.043,
-  "I_cell_mA": 551,
+  "VBAT_V": 4.074,
+  "VIN_driver_V": 4.05,
+  "I_cell_mA": 527,
   "errors": []
  },
  "nav_3V7": {
   "mode": "nav",
   "vcell": 3.7,
-  "I_r1_mA": 55.4,
-  "I_r2_mA": 55.4,
-  "I_gr_mA": 78.4,
+  "I_r1_mA": 56.0,
+  "I_r2_mA": 56.0,
+  "I_gr_mA": 65.7,
   "r": {
-   "Vout_V": 12.76,
+   "Vout_V": 12.78,
    "FB_mV": 199.9,
-   "I_in_mA": 451,
-   "IL_peak_A": 0.5,
+   "I_in_mA": 455,
+   "IL_peak_A": 0.505,
    "duty_pct": 74.6,
-   "COMP_V": 0.289
+   "COMP_V": 0.291
   },
   "g": {
-   "Vout_V": 7.98,
-   "FB_mV": 200.0,
-   "I_in_mA": 194,
-   "IL_peak_A": 0.234,
-   "duty_pct": 58.4,
-   "COMP_V": 0.163
+   "Vout_V": 7.92,
+   "FB_mV": 199.9,
+   "I_in_mA": 161,
+   "IL_peak_A": 0.2,
+   "duty_pct": 57.7,
+   "COMP_V": 0.149
   },
-  "VBAT_V": 3.54,
-  "VIN_driver_V": 3.505,
-  "I_cell_mA": 645,
+  "VBAT_V": 3.547,
+  "VIN_driver_V": 3.513,
+  "I_cell_mA": 616,
   "errors": []
  },
  "nav_3V3": {
@@ -58,28 +58,28 @@
   "vcell": 3.3,
   "ron": 0.4,
   "kp_fet": 9,
-  "I_r1_mA": 55.4,
-  "I_r2_mA": 55.4,
-  "I_gr_mA": 78.4,
+  "I_r1_mA": 56.0,
+  "I_r2_mA": 56.0,
+  "I_gr_mA": 65.7,
   "r": {
-   "Vout_V": 12.76,
+   "Vout_V": 12.78,
    "FB_mV": 199.8,
-   "I_in_mA": 533,
-   "IL_peak_A": 0.577,
-   "duty_pct": 78.6,
-   "COMP_V": 0.325
+   "I_in_mA": 538,
+   "IL_peak_A": 0.583,
+   "duty_pct": 78.5,
+   "COMP_V": 0.327
   },
   "g": {
-   "Vout_V": 7.98,
+   "Vout_V": 7.92,
    "FB_mV": 199.9,
-   "I_in_mA": 224,
-   "IL_peak_A": 0.262,
-   "duty_pct": 64.0,
-   "COMP_V": 0.181
+   "I_in_mA": 185,
+   "IL_peak_A": 0.222,
+   "duty_pct": 63.3,
+   "COMP_V": 0.165
   },
-  "VBAT_V": 3.115,
-  "VIN_driver_V": 3.076,
-  "I_cell_mA": 758,
+  "VBAT_V": 3.123,
+  "VIN_driver_V": 3.087,
+  "I_cell_mA": 723,
   "errors": []
  },
  "nav_3V0": {
@@ -87,28 +87,28 @@
   "vcell": 3.0,
   "ron": 0.45,
   "kp_fet": 9,
-  "I_r1_mA": 55.4,
-  "I_r2_mA": 55.4,
-  "I_gr_mA": 78.4,
+  "I_r1_mA": 56.0,
+  "I_r2_mA": 56.0,
+  "I_gr_mA": 65.7,
   "r": {
-   "Vout_V": 12.76,
+   "Vout_V": 12.78,
    "FB_mV": 199.8,
-   "I_in_mA": 633,
-   "IL_peak_A": 0.672,
+   "I_in_mA": 638,
+   "IL_peak_A": 0.677,
    "duty_pct": 81.9,
-   "COMP_V": 0.367
+   "COMP_V": 0.368
   },
   "g": {
-   "Vout_V": 7.98,
+   "Vout_V": 7.92,
    "FB_mV": 199.9,
-   "I_in_mA": 258,
-   "IL_peak_A": 0.293,
-   "duty_pct": 68.7,
-   "COMP_V": 0.2
+   "I_in_mA": 212,
+   "IL_peak_A": 0.248,
+   "duty_pct": 67.9,
+   "COMP_V": 0.18
   },
-  "VBAT_V": 2.774,
-  "VIN_driver_V": 2.721,
-  "I_cell_mA": 891,
+  "VBAT_V": 2.785,
+  "VIN_driver_V": 2.734,
+  "I_cell_mA": 849,
   "errors": []
  },
  "nav_2V8": {
@@ -116,28 +116,28 @@
   "vcell": 2.8,
   "ron": 0.5,
   "kp_fet": 9,
-  "I_r1_mA": 55.4,
-  "I_r2_mA": 55.4,
-  "I_gr_mA": 78.4,
+  "I_r1_mA": 56.0,
+  "I_r2_mA": 56.0,
+  "I_gr_mA": 65.7,
   "r": {
-   "Vout_V": 12.76,
+   "Vout_V": 12.77,
    "FB_mV": 199.8,
-   "I_in_mA": 750,
-   "IL_peak_A": 0.786,
-   "duty_pct": 84.8,
-   "COMP_V": 0.415
+   "I_in_mA": 753,
+   "IL_peak_A": 0.788,
+   "duty_pct": 84.7,
+   "COMP_V": 0.416
   },
   "g": {
-   "Vout_V": 7.98,
+   "Vout_V": 7.92,
    "FB_mV": 199.9,
-   "I_in_mA": 292,
-   "IL_peak_A": 0.325,
-   "duty_pct": 72.3,
-   "COMP_V": 0.216
+   "I_in_mA": 238,
+   "IL_peak_A": 0.271,
+   "duty_pct": 71.4,
+   "COMP_V": 0.194
   },
-  "VBAT_V": 2.527,
-  "VIN_driver_V": 2.454,
-  "I_cell_mA": 1042,
+  "VBAT_V": 2.541,
+  "VIN_driver_V": 2.472,
+  "I_cell_mA": 991,
   "errors": []
  },
  "nav_3V3_worst": {
@@ -150,28 +150,28 @@
   "rint": 0.1,
   "rpath": 0.16,
   "kp_fet": 6,
-  "I_r1_mA": 55.4,
-  "I_r2_mA": 55.4,
-  "I_gr_mA": 78.4,
+  "I_r1_mA": 56.0,
+  "I_r2_mA": 56.0,
+  "I_gr_mA": 65.7,
   "r": {
-   "Vout_V": 14.56,
-   "FB_mV": 199.8,
-   "I_in_mA": 748,
-   "IL_peak_A": 0.788,
-   "duty_pct": 84.7,
-   "COMP_V": 0.416
+   "Vout_V": 14.58,
+   "FB_mV": 199.7,
+   "I_in_mA": 750,
+   "IL_peak_A": 0.791,
+   "duty_pct": 84.6,
+   "COMP_V": 0.417
   },
   "g": {
-   "Vout_V": 8.58,
-   "FB_mV": 199.9,
-   "I_in_mA": 267,
-   "IL_peak_A": 0.304,
-   "duty_pct": 69.7,
-   "COMP_V": 0.205
+   "Vout_V": 8.52,
+   "FB_mV": 200.0,
+   "I_in_mA": 218,
+   "IL_peak_A": 0.255,
+   "duty_pct": 68.8,
+   "COMP_V": 0.184
   },
-  "VBAT_V": 2.955,
-  "VIN_driver_V": 2.871,
-  "I_cell_mA": 1015,
+  "VBAT_V": 2.972,
+  "VIN_driver_V": 2.892,
+  "I_cell_mA": 969,
   "errors": []
  },
  "nav_3V2_worst": {
@@ -184,28 +184,28 @@
   "rint": 0.1,
   "rpath": 0.16,
   "kp_fet": 6,
-  "I_r1_mA": 55.2,
-  "I_r2_mA": 55.2,
-  "I_gr_mA": 78.3,
+  "I_r1_mA": 55.8,
+  "I_r2_mA": 55.8,
+  "I_gr_mA": 65.7,
   "r": {
-   "Vout_V": 14.55,
-   "FB_mV": 198.9,
-   "I_in_mA": 914,
-   "IL_peak_A": 0.948,
-   "duty_pct": 87.5,
-   "COMP_V": 0.483
+   "Vout_V": 14.57,
+   "FB_mV": 199.1,
+   "I_in_mA": 908,
+   "IL_peak_A": 0.942,
+   "duty_pct": 87.3,
+   "COMP_V": 0.48
   },
   "g": {
-   "Vout_V": 8.58,
-   "FB_mV": 199.8,
-   "I_in_mA": 294,
-   "IL_peak_A": 0.327,
-   "duty_pct": 72.5,
-   "COMP_V": 0.218
+   "Vout_V": 8.52,
+   "FB_mV": 199.9,
+   "I_in_mA": 238,
+   "IL_peak_A": 0.273,
+   "duty_pct": 71.3,
+   "COMP_V": 0.195
   },
-  "VBAT_V": 2.782,
-  "VIN_driver_V": 2.672,
-  "I_cell_mA": 1208,
+  "VBAT_V": 2.804,
+  "VIN_driver_V": 2.701,
+  "I_cell_mA": 1145,
   "errors": []
  },
  "nav_3V1_worst": {
@@ -218,28 +218,28 @@
   "rint": 0.1,
   "rpath": 0.16,
   "kp_fet": 6,
-  "I_r1_mA": 49.3,
-  "I_r2_mA": 49.3,
-  "I_gr_mA": 78.4,
+  "I_r1_mA": 50.2,
+  "I_r2_mA": 50.2,
+  "I_gr_mA": 65.7,
   "r": {
-   "Vout_V": 14.37,
-   "FB_mV": 177.9,
-   "I_in_mA": 927,
+   "Vout_V": 14.39,
+   "FB_mV": 179.2,
+   "I_in_mA": 921,
    "IL_peak_A": 0.96,
-   "duty_pct": 88.9,
-   "COMP_V": 0.804
+   "duty_pct": 88.7,
+   "COMP_V": 0.785
   },
   "g": {
-   "Vout_V": 8.58,
-   "FB_mV": 199.9,
-   "I_in_mA": 317,
-   "IL_peak_A": 0.349,
-   "duty_pct": 74.5,
-   "COMP_V": 0.229
+   "Vout_V": 8.52,
+   "FB_mV": 200.0,
+   "I_in_mA": 254,
+   "IL_peak_A": 0.289,
+   "duty_pct": 73.2,
+   "COMP_V": 0.203
   },
-  "VBAT_V": 2.663,
-  "VIN_driver_V": 2.541,
-  "I_cell_mA": 1244,
+  "VBAT_V": 2.688,
+  "VIN_driver_V": 2.575,
+  "I_cell_mA": 1176,
   "errors": []
  },
  "nav_3V0_worst": {
@@ -252,64 +252,64 @@
   "rint": 0.1,
   "rpath": 0.16,
   "kp_fet": 6,
-  "I_r1_mA": 43.1,
-  "I_r2_mA": 43.1,
-  "I_gr_mA": 78.4,
+  "I_r1_mA": 44.1,
+  "I_r2_mA": 44.1,
+  "I_gr_mA": 65.7,
   "r": {
-   "Vout_V": 14.17,
-   "FB_mV": 155.5,
-   "I_in_mA": 886,
-   "IL_peak_A": 0.925,
-   "duty_pct": 89.8,
-   "COMP_V": 1.218
+   "Vout_V": 14.2,
+   "FB_mV": 157.4,
+   "I_in_mA": 911,
+   "IL_peak_A": 0.941,
+   "duty_pct": 89.9,
+   "COMP_V": 1.184
   },
   "g": {
-   "Vout_V": 8.58,
-   "FB_mV": 200.0,
-   "I_in_mA": 341,
-   "IL_peak_A": 0.373,
-   "duty_pct": 76.3,
-   "COMP_V": 0.24
+   "Vout_V": 8.52,
+   "FB_mV": 199.9,
+   "I_in_mA": 273,
+   "IL_peak_A": 0.305,
+   "duty_pct": 75.0,
+   "COMP_V": 0.212
   },
-  "VBAT_V": 2.562,
-  "VIN_driver_V": 2.434,
-  "I_cell_mA": 1228,
+  "VBAT_V": 2.578,
+  "VIN_driver_V": 2.456,
+  "I_cell_mA": 1184,
   "errors": []
  },
  "st_4V2": {
   "mode": "stern",
   "vcell": 4.2,
-  "I_w1_mA": 58.6,
-  "I_w2_mA": 58.6,
+  "I_w1_mA": 52.3,
+  "I_w2_mA": 52.3,
   "g": {
-   "Vout_V": 12.4,
+   "Vout_V": 12.28,
    "FB_mV": 199.9,
-   "I_in_mA": 390,
-   "IL_peak_A": 0.443,
-   "duty_pct": 69.0,
-   "COMP_V": 0.26
+   "I_in_mA": 342,
+   "IL_peak_A": 0.395,
+   "duty_pct": 68.4,
+   "COMP_V": 0.24
   },
-  "VBAT_V": 4.107,
-  "VIN_driver_V": 4.089,
-  "I_cell_mA": 390,
+  "VBAT_V": 4.118,
+  "VIN_driver_V": 4.103,
+  "I_cell_mA": 342,
   "errors": []
  },
  "st_3V7": {
   "mode": "stern",
   "vcell": 3.7,
-  "I_w1_mA": 58.6,
-  "I_w2_mA": 58.6,
+  "I_w1_mA": 52.3,
+  "I_w2_mA": 52.3,
   "g": {
-   "Vout_V": 12.4,
+   "Vout_V": 12.28,
    "FB_mV": 199.9,
-   "I_in_mA": 455,
-   "IL_peak_A": 0.504,
-   "duty_pct": 73.4,
-   "COMP_V": 0.289
+   "I_in_mA": 397,
+   "IL_peak_A": 0.447,
+   "duty_pct": 72.8,
+   "COMP_V": 0.266
   },
-  "VBAT_V": 3.587,
-  "VIN_driver_V": 3.563,
-  "I_cell_mA": 455,
+  "VBAT_V": 3.602,
+  "VIN_driver_V": 3.58,
+  "I_cell_mA": 397,
   "errors": []
  },
  "st_3V3": {
@@ -317,19 +317,19 @@
   "vcell": 3.3,
   "ron": 0.4,
   "kp_fet": 9,
-  "I_w1_mA": 58.6,
-  "I_w2_mA": 58.6,
+  "I_w1_mA": 52.3,
+  "I_w2_mA": 52.3,
   "g": {
-   "Vout_V": 12.4,
+   "Vout_V": 12.28,
    "FB_mV": 199.8,
-   "I_in_mA": 535,
-   "IL_peak_A": 0.579,
-   "duty_pct": 77.4,
-   "COMP_V": 0.324
+   "I_in_mA": 464,
+   "IL_peak_A": 0.507,
+   "duty_pct": 76.7,
+   "COMP_V": 0.295
   },
-  "VBAT_V": 3.17,
-  "VIN_driver_V": 3.143,
-  "I_cell_mA": 535,
+  "VBAT_V": 3.187,
+  "VIN_driver_V": 3.165,
+  "I_cell_mA": 464,
   "errors": []
  },
  "st_3V0": {
@@ -337,19 +337,19 @@
   "vcell": 3.0,
   "ron": 0.45,
   "kp_fet": 9,
-  "I_w1_mA": 58.6,
-  "I_w2_mA": 58.6,
+  "I_w1_mA": 52.3,
+  "I_w2_mA": 52.3,
   "g": {
-   "Vout_V": 12.4,
+   "Vout_V": 12.28,
    "FB_mV": 199.8,
-   "I_in_mA": 625,
-   "IL_peak_A": 0.665,
-   "duty_pct": 80.7,
-   "COMP_V": 0.362
+   "I_in_mA": 536,
+   "IL_peak_A": 0.577,
+   "duty_pct": 79.9,
+   "COMP_V": 0.326
   },
-  "VBAT_V": 2.843,
-  "VIN_driver_V": 2.807,
-  "I_cell_mA": 625,
+  "VBAT_V": 2.865,
+  "VIN_driver_V": 2.835,
+  "I_cell_mA": 536,
   "errors": []
  },
  "st_2V8": {
@@ -357,19 +357,19 @@
   "vcell": 2.8,
   "ron": 0.5,
   "kp_fet": 9,
-  "I_w1_mA": 58.6,
-  "I_w2_mA": 58.6,
+  "I_w1_mA": 52.3,
+  "I_w2_mA": 52.3,
   "g": {
-   "Vout_V": 12.4,
+   "Vout_V": 12.28,
    "FB_mV": 199.8,
-   "I_in_mA": 722,
-   "IL_peak_A": 0.758,
-   "duty_pct": 83.3,
-   "COMP_V": 0.403
+   "I_in_mA": 609,
+   "IL_peak_A": 0.646,
+   "duty_pct": 82.3,
+   "COMP_V": 0.356
   },
-  "VBAT_V": 2.613,
-  "VIN_driver_V": 2.565,
-  "I_cell_mA": 722,
+  "VBAT_V": 2.643,
+  "VIN_driver_V": 2.604,
+  "I_cell_mA": 609,
   "errors": []
  },
  "st_3V3_worst": {
@@ -381,19 +381,19 @@
   "rint": 0.1,
   "rpath": 0.16,
   "kp_fet": 6,
-  "I_w1_mA": 58.6,
-  "I_w2_mA": 58.6,
+  "I_w1_mA": 52.3,
+  "I_w2_mA": 52.3,
   "g": {
-   "Vout_V": 13.4,
+   "Vout_V": 13.28,
    "FB_mV": 199.8,
-   "I_in_mA": 658,
-   "IL_peak_A": 0.699,
-   "duty_pct": 81.6,
-   "COMP_V": 0.377
+   "I_in_mA": 555,
+   "IL_peak_A": 0.598,
+   "duty_pct": 80.5,
+   "COMP_V": 0.335
   },
-  "VBAT_V": 3.079,
-  "VIN_driver_V": 3.028,
-  "I_cell_mA": 658,
+  "VBAT_V": 3.114,
+  "VIN_driver_V": 3.072,
+  "I_cell_mA": 555,
   "errors": []
  },
  "st_3V2_worst": {
@@ -405,19 +405,19 @@
   "rint": 0.1,
   "rpath": 0.16,
   "kp_fet": 6,
-  "I_w1_mA": 58.6,
-  "I_w2_mA": 58.6,
+  "I_w1_mA": 52.3,
+  "I_w2_mA": 52.3,
   "g": {
-   "Vout_V": 13.4,
+   "Vout_V": 13.28,
    "FB_mV": 199.8,
-   "I_in_mA": 736,
-   "IL_peak_A": 0.773,
-   "duty_pct": 83.6,
-   "COMP_V": 0.409
+   "I_in_mA": 606,
+   "IL_peak_A": 0.645,
+   "duty_pct": 82.2,
+   "COMP_V": 0.356
   },
-  "VBAT_V": 2.95,
-  "VIN_driver_V": 2.889,
-  "I_cell_mA": 736,
+  "VBAT_V": 2.995,
+  "VIN_driver_V": 2.946,
+  "I_cell_mA": 606,
   "errors": []
  },
  "st_3V1_worst": {
@@ -429,19 +429,19 @@
   "rint": 0.1,
   "rpath": 0.16,
   "kp_fet": 6,
-  "I_w1_mA": 58.4,
-  "I_w2_mA": 58.4,
+  "I_w1_mA": 52.3,
+  "I_w2_mA": 52.3,
   "g": {
-   "Vout_V": 13.39,
-   "FB_mV": 198.9,
-   "I_in_mA": 898,
-   "IL_peak_A": 0.93,
-   "duty_pct": 86.6,
-   "COMP_V": 0.475
+   "Vout_V": 13.28,
+   "FB_mV": 199.8,
+   "I_in_mA": 682,
+   "IL_peak_A": 0.718,
+   "duty_pct": 84.1,
+   "COMP_V": 0.387
   },
-  "VBAT_V": 2.789,
-  "VIN_driver_V": 2.708,
-  "I_cell_mA": 898,
+  "VBAT_V": 2.866,
+  "VIN_driver_V": 2.807,
+  "I_cell_mA": 682,
   "errors": []
  },
  "st_3V0_worst": {
@@ -453,19 +453,77 @@
   "rint": 0.1,
   "rpath": 0.16,
   "kp_fet": 6,
-  "I_w1_mA": 52.5,
-  "I_w2_mA": 52.5,
+  "I_w1_mA": 52.0,
+  "I_w2_mA": 52.0,
   "g": {
-   "Vout_V": 13.26,
-   "FB_mV": 179.1,
-   "I_in_mA": 923,
-   "IL_peak_A": 0.96,
-   "duty_pct": 88.2,
-   "COMP_V": 0.78
+   "Vout_V": 13.27,
+   "FB_mV": 198.7,
+   "I_in_mA": 854,
+   "IL_peak_A": 0.885,
+   "duty_pct": 87.4,
+   "COMP_V": 0.458
   },
-  "VBAT_V": 2.676,
-  "VIN_driver_V": 2.587,
-  "I_cell_mA": 923,
+  "VBAT_V": 2.701,
+  "VIN_driver_V": 2.62,
+  "I_cell_mA": 854,
+  "errors": []
+ },
+ "nav_3V7_8h": {
+  "mode": "nav",
+  "vcell": 3.7,
+  "eight": true,
+  "I_r1_mA": 32.9,
+  "I_r2_mA": 32.9,
+  "I_gr_mA": 39.2,
+  "r": {
+   "Vout_V": 12.1,
+   "FB_mV": 199.9,
+   "I_in_mA": 243,
+   "IL_peak_A": 0.293,
+   "duty_pct": 71.5,
+   "COMP_V": 0.202
+  },
+  "g": {
+   "Vout_V": 7.76,
+   "FB_mV": 199.9,
+   "I_in_mA": 92,
+   "IL_peak_A": 0.132,
+   "duty_pct": 55.1,
+   "COMP_V": 0.118
+  },
+  "VBAT_V": 3.617,
+  "VIN_driver_V": 3.599,
+  "I_cell_mA": 335,
+  "errors": []
+ },
+ "nav_3V0_8h": {
+  "mode": "nav",
+  "vcell": 3.0,
+  "ron": 0.45,
+  "kp_fet": 9,
+  "eight": true,
+  "I_r1_mA": 32.9,
+  "I_r2_mA": 32.9,
+  "I_gr_mA": 39.2,
+  "r": {
+   "Vout_V": 12.1,
+   "FB_mV": 199.9,
+   "I_in_mA": 317,
+   "IL_peak_A": 0.359,
+   "duty_pct": 78.1,
+   "COMP_V": 0.237
+  },
+  "g": {
+   "Vout_V": 7.76,
+   "FB_mV": 199.9,
+   "I_in_mA": 117,
+   "IL_peak_A": 0.153,
+   "duty_pct": 64.6,
+   "COMP_V": 0.139
+  },
+  "VBAT_V": 2.891,
+  "VIN_driver_V": 2.867,
+  "I_cell_mA": 434,
   "errors": []
  }
 }

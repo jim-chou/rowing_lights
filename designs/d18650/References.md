@@ -27,6 +27,10 @@ Everything the design relies on that is not a datasheet.
 | Source | Used for |
 | --- | --- |
 | [NCR18650GA test, lygte-info.dk](https://lygte-info.dk/review/batteries2012/Sanyo%20NCR18650GA%203500mAh%20%28Red%29%20UK.html) | Measured discharge curves behind the runtime and cutoff-voltage estimates |
+| [NCR18650GA specification, 2024 issue, Panasonic Energy (PDF, Conrad)](https://asset.conrad.com/media10/add/160267/c1/-/gl/003367837DS00/tehnicni-podatki-3367837-panasonic-ncr18650ga-specialni-akumulatorji-18650-flat-top-litij-36-v-3300-mah.pdf) | Temperature limits: 60 °C discharging, 45 °C charging, 70 °C surface, storage |
+| [Batemo cell explorer, NCR18650GA](https://www.batemo.com/products/batemo-cell-explorer/sanyo-ncr18650-ga/) | Measured surface temperature, behind the cell's own heat in the heat model |
+| [Sandia SAND2019-7237J](https://www.osti.gov/pages/servlets/purl/1559489) | Temperatures at which full Panasonic NCA 18650 cells start to heat themselves and run away |
+| [NASA TFAWS18-IN-08](https://tfaws.nasa.gov/wp-content/uploads/TFAWS18-IN-08_Paper.pdf) | Heat conduction inside 18650 cells (Samsung 25R) |
 | [Li-ion Wholesale](https://liionwholesale.com/products/panasonic-sanyo-ncr18650ga-flat-top-1) | Cell price used in the cost model ($3.94 on 2026-12-09) |
 | [18650 Battery Store](https://www.18650batterystore.com/products/panasonic-ncr18650ga) | Fallback cell price |
 
@@ -78,16 +82,17 @@ The LCSC links use LCSC's part number, which is also the JLCPCB part number.
 | D34–D36 | DSK16 | Boost diodes, and the reversed-cell clamp with R41 (D36), 60 V 1 A Schottky | [LCSC C22466351](https://www.lcsc.com/datasheet/C22466351.pdf) |
 | C5, C8 | Samsung CL21A225KBQNNNE | Boost output capacitors, 2.2 µF 50 V | [LCSC C377773](https://www.lcsc.com/datasheet/C377773.pdf) |
 | Q4, Q5 | AOS AO3422 | Switch the green and white strings | [AOS](http://www.aosmd.com/pdfs/datasheet/AO3422.pdf), [LCSC C37130](https://www.lcsc.com/datasheet/C37130.pdf) |
-| Q1, Q3, Q7, Q8 | AOS AO3400A | Stern current step, reverse-cell gate, red disable, "Full" LED (N-channel) | [AOS](http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf), [LCSC C20917](https://www.lcsc.com/datasheet/C20917.pdf) |
+| Q1, Q3, Q7–Q10 | UMW AO3400A | Stern current step, reverse-cell gate, red disable, "Full" LED (N-channel) | [LCSC C347475](https://www.lcsc.com/datasheet/C347475.pdf) |
+| J3, J4 | XKB X4611WRS-03I-C40D28, 2.0 mm 3-pin right-angle SMD header | 8 hour and mode jumpers; lies flat, about 2 mm high, pins 4.0 mm long | [LCSC C917590](https://www.lcsc.com/datasheet/C917590.pdf) |
+| Caps for J3 and J4 (fitted by hand) | 2.0 mm open jumper cap, 4.0 x 2.0 x 3.5 mm | 8 hour and mode jumpers | [LCSC C5664](https://www.lcsc.com/datasheet/C5664.pdf) |
 
 ### LEDs
 
 | Ref | Part | Used for | Datasheet |
 | --- | --- | --- | --- |
 | D1–D3 | ams OSRAM LV CRBP.01 (OSLON Signal) | Green starboard light | [ams OSRAM](https://look.ams-osram.com/m/53c96e256a2fdc48/original/LV-CRBP-01.pdf), [LCSC C17387904](https://www.lcsc.com/datasheet/C17387904.pdf) |
-| D4–D9, D12–D17 | TUOZHAN S2-2835SRTA-150mA | Red port light | [LCSC C2827313](https://www.lcsc.com/datasheet/C2827313.pdf) |
+| D4–D9, D12–D17, D31, D33 | TUOZHAN S2-2835SRTA-150mA | Red port light; charging and wrong-polarity indicators | [LCSC C2827313](https://www.lcsc.com/datasheet/C2827313.pdf) |
 | D20–D27 | OSRAM GW JTLPS1.EM-KKLL-XX57-1 (DURIS E 2835) | White stern light, 3000 K | [LCSC C5220765](https://www.lcsc.com/datasheet/C5220765.pdf) |
-| D31, D33 | TOGIALED TJ-S3528UG6W9TLC2R-A5 | Red indicators: charging, wrong polarity | [LCSC C440441](https://www.lcsc.com/datasheet/C440441.pdf) |
 | D32 | TOGIALED TJ-S3528UG6W9TLC2G-A5 | Green indicator: fully charged | [LCSC C440443](https://www.lcsc.com/datasheet/C440443.pdf) |
 
 D32's datasheet draws pin 1 as the anode in its symbol. Its package drawing and JLCPCB's own symbol and footprint say pin 1 is the cathode, which is what the board uses (`design.json` `power.indicators`).
@@ -96,9 +101,9 @@ D32's datasheet draws pin 1 as the anode in its symbol. Its package drawing and 
 
 | Ref | Part | Used for | Datasheet |
 | --- | --- | --- | --- |
-| SW1, SW2 | C&K KSC641JLFS | Sealed (IP67) power and mode buttons | [LCSC C226344](https://www.lcsc.com/datasheet/C226344.pdf) |
+| SW1 | C&K KSC641JLFS | Sealed (IP67) power button | [LCSC C226344](https://www.lcsc.com/datasheet/C226344.pdf) |
 | U5 | Nexperia 74HC14D | Schmitt inverters: button debounce and reset shaping | [LCSC C5605](https://www.lcsc.com/datasheet/C5605.pdf) |
-| U6, U8 | Wuxi I-core AiP74LVC1G74YA8 | Flip-flops: on/off and nav/stern | [LCSC C7425509](https://www.lcsc.com/datasheet/C7425509.pdf) |
+| U6 | Wuxi I-core AiP74LVC1G74YA8 | On/off flip-flop | [LCSC C7425509](https://www.lcsc.com/datasheet/C7425509.pdf) |
 
 ### Not on the board
 

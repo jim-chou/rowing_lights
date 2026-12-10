@@ -1,5 +1,40 @@
 # JLCPCB: d18650 combined board
 
+## Online quote, 2026-12-10 about 8 am Austin time (fourth quote)
+
+**Status:** JLCPCB's own quote page, signed in, same options as before: 10 boards, white mask, black silkscreen, lead-free HASL, 1.6 mm, 1 oz, tented vias, Standard PCBA on both sides. Files: `gerbers.zip`, `bom.csv` and `cpl.csv` from this folder, with every change listed under the third quote below. Not saved to the cart.
+
+JLCPCB matched all 39 BOM lines (122 parts, 38 part numbers). The same three lines came up unticked (BT1, D31/D33, J1/J2) and were ticked. Every line's cost was read from the BOM step into `quote_lines.json`; they add up to the $122.63 below.
+
+**Placement preview, checked against the board's pads and nets:**
+
+- **D36** shows its "+" on the D36-A pad and its cathode on GND, which is right. D34 and D35 (same part) are right too.
+- **R39, R40, R41, R8, R11, R7 and R36-R38** (added or moved since the third quote) sit squarely on their pads.
+- D28-D33, the LEDs and the ICs look as before. No change to `cpl.csv`.
+
+| Item | Price | Change |
+| --- | --- | --- |
+| **PCB (10 boards)** | **$13.00** | none |
+| **Assembly (10 boards)** | **$256.93** | -$6.60 |
+| Setup fee | $51.50 | |
+| Stencil | $16.54 | |
+| Components (38 items, with JLCPCB's spares) | $122.63 | -$1.96 |
+| Feeders loading fee ($1.55 × 38) | $58.90 | -$4.65 (three fewer part numbers) |
+| SMT assembly | $6.24 | +$0.01 (327 joints, was 319) |
+| Packaging | $0.52 | |
+| Special components fee (USB-C sockets) | $0.60 | |
+| **Total before shipping** | **$269.93** ($26.99 per board) | -$6.60 |
+
+Build time PCB 24 hours at no charge, assembly 3-4 days ($49.63 more for 2-3 days). Weight 1.76 kg. Choosing 10 boards by script also clicks the 10-layer button, which switches the page to its advanced options; set 2 layers, tented vias and "Not Specified" via plating again.
+
+**Since this quote (DA-21 and DA-22, not yet re-quoted):** R17 to 7.5 ohm, and the 8 hour jumper: J3 (3-pin header, C5160786, top side), Q9 and Q10 (AO3400A line), R42 (7.5 ohm, C17809), R43 (10 ohm line), R44 (100k line), R14 to 5.1 ohm and R15 to 7.5 ohm. `bom.csv` now has 41 lines on 40 part numbers (C5160786 and C17809 are new), 128 parts, 342 joints; `cpl.csv` has six new rows, with Q9 and Q10 turned as Q1-Q4 are, and J3 at 0°; SW2's row moved 0.92 mm (DL-17). By `report/cost_model.py`, about $5.60 more for 10 boards. At the next quote check J3, Q9 and Q10 in the placement preview. The jumper cap is not in the BOM and is fitted by hand. (J3's part and cap have changed since: DA-25 below.)
+
+**Also since this quote (DA-23, not yet re-quoted):** Q1, Q3 and Q7–Q10 moved from C20917 to the UMW AO3400A (C347475, catalogue $0.033), and C14, C21, C22 and C24 from C45783 to the 16 V CL21A226MOQNNNE (C98190, catalogue $0.044). Still 41 lines on 40 part numbers; `cpl.csv` unchanged; `gerbers.zip` regenerated. By `report/cost_model.py`, about $4.20 less for 10 boards, counting Q9 and Q10. At the next quote check that both new numbers are matched.
+
+**Also since this quote (DA-24, not yet re-quoted):** D31 and D33 moved from C440441 to the sidelight red LED (C2827313) on the 2835 footprint. Now 41 lines on 39 part numbers, still 128 parts; `gerbers.zip` regenerated. In `cpl.csv` D31 is 0° (as D4, also on the bottom) and D33 180° (the same part on top). At the next quote check both cathode marks in the placement preview: D31's toward GND, D33's toward BAT_RAW.
+
+**Also since this quote (DA-25, not yet re-quoted):** the mode switch is now a jumper. SW2, U8, C12, C20 and R22 are gone, J4 is new, and J3 and J4 are both the XKB X4611WRS-03I-C40D28 (C917590, 2.0 mm right-angle header, top side, catalogue $0.065, 1,045 in stock on 2026-12-10); C5160786 is gone. Now 124 parts, 41 lines on 39 part numbers, 327 joints. `gerbers.zip` regenerated. In `cpl.csv` J3 is at (46, -18) and J4 at (32.3, -18), both 180°. By `report/cost_model.py`, about $7.30 less for 10 boards. At the next quote check in the placement preview that both headers' pins point toward the top edge (the USB-C end) and that all three legs sit on their pads. The caps are now 2.0 mm ones, two per board (for example C5664, about a cent, 134,744 in stock); they are not in the BOM and are fitted by hand.
+
 ## Online quote, 2026-12-09 about 4:30 pm Austin time (third quote)
 
 **Status:** JLCPCB's own quote page, signed in, same options as before: 10 boards, white mask, black silkscreen, lead-free HASL, 1.6 mm, 1 oz, tented vias, Standard PCBA on both sides. Files: `gerbers.zip`, `bom.csv`, `cpl.csv` from this folder as committed in 634aff3 (the RC snubbers R34/C25 and R35/C26, the part-number merge of C4/C7, C14 and R6/R7 with R36-R38, standard 2 mm-mask fiducials, test pads). Not saved to the cart.
@@ -15,6 +50,8 @@ Also since this quote (review fixes DA-15 to DA-17, not yet re-quoted): R39 and 
 Also since this quote (review fixes DA-18 to DA-20, not yet re-quoted): R31 82k to 100k on the R5 line (C149504), removing C17840; R24 1k to 5.1k on the R1 line (C27834); C14 to 22uF on the C21 line (C45783); Q3's source rerouted (`gerbers.zip` copper and plated drill files, three more vias). `bom.csv` now has 39 lines on 38 part numbers, still 120 parts. No part moved, so `cpl.csv` is unchanged. By `report/cost_model.py`, about $1 less per 10-board order (one feeder fee less, dearer C14).
 
 Also since this quote (DA-18, not yet re-quoted): R41 added on the 5.1k line (C27834) and D36 on the D34/D35 line (C22466351), both on the bottom side near R11. `bom.csv` still has 39 lines on 38 part numbers, now 122 parts; `cpl.csv` has the two new rows, with D36 at 0° like D35 (same orientation on the board); `gerbers.zip` regenerated (bottom copper, mask, paste and silkscreen changed). About $0.35 more per 10-board order at the quote's line prices. Check D36's cathode mark and R41 in the placement preview at the next quote.
+
+Also since this quote (DL-16, 2026-12-10, not yet re-quoted): 40 GND vias and a fuller ground pour around the LEDs, and part of the `DW_VCC` track moved (`gerbers.zip` copper and plated drill files). No part changed; `bom.csv` and `cpl.csv` are the same. JLCPCB's page reads the new gerbers as a 2-layer board of 109 x 55 mm. All of these changes are in the fourth quote above.
 
 | Item | Price | Change |
 | --- | --- | --- |

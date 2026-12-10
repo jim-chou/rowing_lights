@@ -268,13 +268,17 @@ def gnd_solve(injections, sink_pads, pitch=0.2, tol=1e-6, maxit=40000):
 VCELL = 3.0
 EFF = 0.85
 RED = dict(i_led=0.111, vout=12.8)                    # drivers.red
-GREEN = dict(i_led=0.078, vout=8.0)                   # nav, green string
-WHITE = dict(i_led=0.117, vout=12.3)                  # stern, two white strings (R9 5.1 ohm; was 0.129 A with 3.9 ohm)
+GREEN = dict(i_led=0.066, vout=8.0)                   # nav, green string
+WHITE = dict(i_led=0.105, vout=12.2)                  # stern, two white strings
 iin = lambda d: d['i_led'] * d['vout'] / EFF / VCELL
 I_RED, I_GRN, I_WHT = iin(RED), iin(GREEN), iin(WHITE)
+# Full brightness (8 hour jumper not fitted): share of the LED current in each sense branch, 0.2 V across all.
+G_RED = {'R14': 1 / 5.1, 'R15': 1 / 7.5, 'R42': 1 / 7.5, 'R43': 1 / 10}
+F_RED = {k: v / sum(G_RED.values()) for k, v in G_RED.items()}
+F_GRN = {'R16': 7.5 / 12.6, 'R17': 5.1 / 12.6}                  # R17 returns through Q10
 MODES = {'nav': dict(red=I_RED, gw=I_GRN, gw_led=GREEN['i_led'], red_led=RED['i_led']),
          'stern': dict(red=0.0, gw=I_WHT, gw_led=WHITE['i_led'], red_led=0.0)}
-LOGIC_mA = 2      # U5/U6/U8, U9, pull-ups: negligible next to the drivers
+LOGIC_mA = 2      # U5/U6, U9, pull-ups: negligible next to the drivers
 
 # Series parts on the supply path (datasheet maxima where given; at about 3 V of gate drive).
 PARTS = {
@@ -302,12 +306,13 @@ for mode, m in MODES.items():
     ]
     inj = []
     if m['red']:
-        inj += [(('U3', '4'), m['red'] - m['red_led']), (('R14', '2'), m['red_led'] * 10 / 12.2), (('R15', '2'), m['red_led'] * 2.2 / 12.2)]
+        inj += [(('U3', '4'), m['red'] - m['red_led']), (('R14', '2'), m['red_led'] * F_RED['R14']), (('R15', '2'), m['red_led'] * F_RED['R15']),
+                (('Q9', '2'), m['red_led'] * (F_RED['R42'] + F_RED['R43']))]
     if mode == 'nav':
-        inj += [(('U4', '4'), m['gw'] - m['gw_led']), (('R16', '2'), m['gw_led'] / 2), (('R17', '2'), m['gw_led'] / 2)]
+        inj += [(('U4', '4'), m['gw'] - m['gw_led']), (('R16', '2'), m['gw_led'] * F_GRN['R16']), (('Q10', '2'), m['gw_led'] * F_GRN['R17'])]
     else:
-        f = np.array([1 / 5.1, 1 / 5.1, 1 / 5.14]); f /= f.sum()
-        inj += [(('U4', '4'), m['gw'] - m['gw_led']), (('R16', '2'), m['gw_led'] * f[0]), (('R17', '2'), m['gw_led'] * f[1]),
+        f = np.array([1 / 5.1, 1 / 7.54, 1 / 5.14]); f /= f.sum()
+        inj += [(('U4', '4'), m['gw'] - m['gw_led']), (('R16', '2'), m['gw_led'] * f[0]), (('Q10', '2'), m['gw_led'] * f[1]),
                 (('Q1', '2'), m['gw_led'] * f[2])]
     gv, info = gnd_solve(inj, [('U2', '4'), ('U2', '5')])
     results['gnd'][mode] = dict(grid=info, pad_mV={f'{k[0]}.{k[1]}': round(v * 1e3, 2) for k, v in gv.items()})
@@ -344,12 +349,14 @@ OUT = [
 ] + [(f'{n} (red string 2)', n, [(a, '1')], [((b_, '2'), R1)]) for n, a, b_ in
      [('Net-(D12-K)', 'D12', 'D13'), ('Net-(D13-K)', 'D13', 'D14'), ('Net-(D14-K)', 'D14', 'D15'), ('Net-(D15-K)', 'D15', 'D16'), ('Net-(D16-K)', 'D16', 'D17')]] + [
     ('RED2_K: D17 -> R13', '/RED2_K', [('D17', '1')], [(('R13', '1'), R1)]),
-    ('FB_RED: R12/R13 -> R14/R15 (nav)', '/FB_RED', [('R12', '2')], [(('R14', '1'), 0.111 * 10 / 12.2), (('R15', '1'), 0.111 * 2.2 / 12.2)]),
-    ('VOUT_GW: D35 -> green string (nav)', '/VOUT_GW', [('D35', '1')], [(('D1', '2'), 0.078)]),
+    ('FB_RED: R12/R13 -> R14/R15/R42/R43 (nav)', '/FB_RED', [('R12', '2')], [((r, '1'), 0.111 * f) for r, f in F_RED.items()]),
+    ('RED_BRIGHT: R42/R43 -> Q9 (nav)', '/RED_BRIGHT', [('R42', '2')], [(('Q9', '3'), 0.111 * (F_RED['R42'] + F_RED['R43']))]),
+    ('GRN_BRIGHT: R17 -> Q10', '/GRN_BRIGHT', [('R17', '2')], [(('Q10', '3'), 0.066 * F_GRN['R17'])]),
+    ('VOUT_GW: D35 -> green string (nav)', '/VOUT_GW', [('D35', '1')], [(('D1', '2'), GREEN['i_led'])]),
     ('VOUT_GW: D35 -> R18/R19 white (stern)', '/VOUT_GW', [('D35', '1')], [(('R18', '1'), W1), (('R19', '1'), W1)]),
-    ('Net-(D1-K) (green)', 'Net-(D1-K)', [('D1', '1')], [(('D2', '2'), 0.078)]),
-    ('Net-(D2-K) (green)', 'Net-(D2-K)', [('D2', '1')], [(('D3', '2'), 0.078)]),
-    ('GREEN_K: D3 -> Q4', '/GREEN_K', [('D3', '1')], [(('Q4', '3'), 0.078)]),
+    ('Net-(D1-K) (green)', 'Net-(D1-K)', [('D1', '1')], [(('D2', '2'), GREEN['i_led'])]),
+    ('Net-(D2-K) (green)', 'Net-(D2-K)', [('D2', '1')], [(('D3', '2'), GREEN['i_led'])]),
+    ('GREEN_K: D3 -> Q4', '/GREEN_K', [('D3', '1')], [(('Q4', '3'), GREEN['i_led'])]),
     ('WH1_A: R18 -> D20', '/WH1_A', [('R18', '2')], [(('D20', '2'), W1)]),
     ('Net-(D20-K) (white 1)', 'Net-(D20-K)', [('D20', '1')], [(('D22', '2'), W1)]),
     ('Net-(D22-K) (white 1)', 'Net-(D22-K)', [('D22', '1')], [(('D24', '2'), W1)]),

@@ -7,10 +7,49 @@ ngspice transients run through KiCad 10's bundled `ngspice.dll` (`common/sim/ngs
 | `ringing.py` | Switch-node ringing of U3/U4 at switch turn-off with the routed boost output-loop inductance (2026-12-09 routing), with and without the RC snubbers R34/C25 and R35/C26, ideal and as routed | `python ringing.py` (writes `results_ringing.json`); results in `../review/routing_2026-12-09.md` |
 | `paths_dump.py`, `paths.py` | DC analysis of the routed supply path (cell -> Q2 -> Q6 -> drivers, GND pours, BAT_N) and driver-to-LED paths: network-solved drops, loss, segment heating, via currents, inductance; GND return on a 0.2 mm copper grid | `"C:/Program Files/KiCad/10.0/bin/python.exe" paths_dump.py` (board -> `paths_copper.json`), then `python paths.py` (writes `results_paths.json`); results in `../review/power_paths_2026-12-09.md` |
 | `drivers.py` | Both TPS61165 drivers (U3 red; U4 green in nav, white in stern) against cell voltage, with the supply path (cell, holder, XB5352A, copper, Q2, Q6) and the switch-node snubbers: LED current per string, duty, inductor peak, cell current | `python drivers.py cases_drv.json results_drivers.json` (about 35 s a case) |
-| `swap.py` | Mode change while on, on the shared green/white driver U4: the output capacitor discharging into the green string when Q4 turns on, the FB pin voltage, and the effect of gate resistors on Q4/Q5 | `python swap.py cases_swap.json` (writes `results_cases_swap.json`); `python swap.py cases_swap_c22.json` for the 2.2 uF C8 as fitted; `python swap.py cases_swap_ao3400a.json` for the rejected AO3400A. All three were last run on 2026-12-09 with R9 5.1 Ω (117 mA stern) |
+| `drivers.py` with `cases_drv_umw_pfet.json` | The same with the cheaper UMW AO3401A for Q2 and Q6 (120 mΩ maximum at 2.5 V against 85 mΩ), modelled by scaling `kp_fet` | Nav draws about 1 % more at 3.7 V; worst-case red falls below full at 3.2 V and is 5–7 % lower at 3.0–3.2 V. Not used (DA-23) |
+| `swap.py` | Mode change while on, on the shared green/white driver U4: the output capacitor discharging into the green string when Q4 turns on, the FB pin voltage, and the effect of gate resistors on Q4/Q5 | `python swap.py cases_swap.json` (writes `results_cases_swap.json`); `python swap.py cases_swap_c22.json` for the 2.2 uF C8 as fitted; `python swap.py cases_swap_8h.json` for the 8 hour jumper (R16 alone); `python swap.py cases_swap_ao3400a.json` for the rejected AO3400A. All four were last run on 2026-12-10 with R17 7.5 Ω (105 mA stern) |
+| `thermal_dump.py`, `thermal.py` | Temperatures of the board, LEDs and cell in the closed tube in nav and stern, and while charging with the enclosure open; 0–43 °C (110 °F) outside, still air and wind, with hot and cool cases | `"C:/Program Files/KiCad/10.0/bin/python.exe" thermal_dump.py` (board -> `thermal_board.npz`), then `python thermal.py` (about 15 minutes; writes `results_thermal.json`; `--map out.png` draws the board, `--check` tests the grid); results in `../review/heat_and_brightness_2026-12-10.md` |
+| `brightness.py` | Sidelight brightness of the laid-out board through 24 tube walls at the temperatures from `thermal.py`, with part-to-part variation | `python brightness.py` (about 5 minutes; writes `results_brightness.json`; `--reuse` keeps the traced light, `--plot out.png`); same note |
+| `range_levels.py` | Red and green brightness, chip and cell temperature and runtime at full brightness, with the 8 hour jumper and at the solder-bridge settings studied, and whether the two sides look equally bright | `python range_levels.py` (about 10 minutes; needs the two results above; writes `results_range_levels.json`); same note |
+| `match_ntc.py` | Green over red from 30 to 110 °F with a thermistor in the green driver's feedback (a study) | `python match_ntc.py` (about 7 minutes, run it in the background; needs the results above; writes `results_match_ntc.json`); same note |
 | `revpol.py` | Reverse-polarity switch Q2/Q3 with U2 and USB charging: each order of connecting the cell (right way, reversed, tripped) and USB, with Q3's source at GND and at WRONG_POL_A, without and with R41 5.1 kΩ and the Schottky D36 from BAT_N to GND (on the board), and with a plain 100 kΩ there instead (rejected) | `python revpol.py` (prints only, writes nothing). U2's off-state resistance is an assumption (300 kΩ or 10 MΩ), and so is the Schottky's leakage (1 µA) |
 
 `drivers.py` here is this design's own driver model; `common/sim/drivers.py` reads the preliminary design's single-string layout.
+
+## Update 2026-12-10: R17 7.5 ohm and the 8 hour jumper
+
+Sense resistors now: red R14 5.1 || R15 7.5, plus R42 7.5 || R43 10 through Q9; green R16 5.1, plus R17 7.5 through Q10; stern adds R9 5.1 through Q1. The jumper turns Q9 and Q10 off. The older sections below are for 78 mA green and 117 mA stern.
+
+**Drivers against cell voltage** (`results_drivers.json`):
+
+| Case | Cell | LED current | Driver input | Cell current |
+|---|---|---|---|---|
+| Nav | 4.2 V | red 2 x 56.0, green 65.7 mA | 4.05 V | 527 mA |
+| Nav | 3.7 V | red 2 x 56.0, green 65.7 mA | 3.51 V | 616 mA |
+| Nav | 3.3 V | red 2 x 56.0, green 65.7 mA | 3.09 V | 723 mA |
+| Nav | 3.0 V | red 2 x 56.0, green 65.7 mA | 2.73 V | 849 mA |
+| Nav, stacked worst-case parts | 3.2 V | red 2 x 55.8, green 65.7 mA | 2.70 V | 1145 mA |
+| Nav, stacked worst-case parts | 3.1 V | red 2 x 50.2, green 65.7 mA | 2.58 V | 1176 mA |
+| Nav, stacked worst-case parts | 3.0 V | red 2 x 44.1, green 65.7 mA | 2.46 V | 1184 mA |
+| Nav, 8 hour jumper | 3.7 V | red 2 x 32.9, green 39.2 mA | 3.60 V | 335 mA |
+| Nav, 8 hour jumper | 3.0 V | red 2 x 32.9, green 39.2 mA | 2.87 V | 434 mA |
+| Stern | 4.2 V | white 2 x 52.3 mA | 4.10 V | 342 mA |
+| Stern | 3.7 V | white 2 x 52.3 mA | 3.58 V | 397 mA |
+| Stern | 3.0 V | white 2 x 52.3 mA | 2.83 V | 536 mA |
+| Stern, stacked worst-case parts | 3.0 V | white 2 x 52.0 mA | 2.62 V | 854 mA |
+
+With typical parts every string holds its full current down to a 2.8 V cell. With every limit stacked, red holds to 3.2 V and is at 79 % at the 3.0 V cutoff; white is at 99 % there.
+
+**Mode change, stern to nav, C8 2.2 µF, 4.2 V cell** (`results_cases_swap_c22.json`, `results_cases_swap_8h.json`):
+
+| Case | Full: green peak, FB peak | 8 hour jumper: green peak, FB peak |
+|---|---|---|
+| Green VF 2.30 / 2.85 / 3.05 V | 0.67 / 0.67 / 0.63 A, 1.91 / 1.92 / 1.85 V | 0.46 / 0.46 / 0.44 A, 2.07 / 2.07 / 2.05 V |
+| Worst case (VF 2.30 V, white 3.2 V, Q4 Vth 1.0 V) | 0.82 A, 2.33 V | 0.57 A, 2.51 V |
+| Worst case with 47k on both gates | – | 0.47 A, 2.41 V |
+
+A larger sense resistor lowers the peak current but raises the FB peak. It stays 0.49 V under the pin's 3.0 V maximum, and gate resistors would help little, so none were added. FB stays above 1 V for up to 47 µs with the jumper.
 
 ## Driver results against cell voltage (2026-12-09, rerun with the snubbers and Cin 10 uF)
 
@@ -67,7 +106,7 @@ U4 regulates 78 mA in both modes: white at VOUT 11.8 V (12.6 V with high-Vf whit
 ## Model limits
 
 - The TPS61165 is the behavioural model from `common/sim/drivers.py` (SLVS790 datasheet: peak-current mode, soft start, current limit, UVLO), not a vendor model. The FB pin is an ideal input with no internal clamp.
-- Q4/Q5 are level-1 MOSFETs fitted to the AO3422 (Vth 1.5 V, about 0.16 ohm at 4.5 V, Ciss 300 pF, Crss 12.6 pF). U8's outputs are ideal 3 ns steps through 30 ohm.
+- Q4/Q5 are level-1 MOSFETs fitted to the AO3422 (Vth 1.5 V, about 0.16 ohm at 4.5 V, Ciss 300 pF, Crss 12.6 pF). The gate drive is an ideal 3 ns step through 30 ohm, as for U8, which made these signals until 2026-12-10. U5 (74HC14) drives the gates now and is weaker: with 100-200 ohm the green peak is 0.77-0.78 A (0.50-0.51 A in 8 hour mode) and FB at most 2.52 V, so the results here still hold.
 - The LED models are fitted to one datasheet point (green 2.85 V at 350 mA, white 3.0 V at 150 mA) with a series resistance; the VF cases shift that point.
 - The red driver U3, which NAV_EN also switches, is not modelled; VLED is the cell behind 0.15 ohm.
 
