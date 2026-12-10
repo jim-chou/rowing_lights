@@ -39,7 +39,7 @@ designs/<design>/
   report/        the design's section of the PDF report
 ```
 
-**The `combined/` folders hold the initial prototype designs, which have both the nav and the stern lights on one board.** A button switches the board between the two modes, so a boat carries two identical boards, one set to nav and one to stern. These are the only boards with a schematic and layout so far. The `nav/` and `stern/` folders are for later boards that each do one job.
+**The `combined/` folders hold the initial prototype designs, which have both the nav and the stern lights on one board.** A jumper (18650 design) or a button (preliminary design) sets the mode, so a boat carries two identical boards, one set to nav and one to stern. These are the only boards with a schematic and layout so far. The `nav/` and `stern/` folders are for later boards that each do one job.
 
 [designs/README.md](designs/README.md) has more detail, including how to add a design.
 
@@ -78,7 +78,7 @@ A section build updates the design's cost tables from `report/cost_model.py` (if
 
 | Path | Holds |
 | --- | --- |
-| `report/front.md` | Title, contents, the overview's hand-written text; the overview table is generated |
+| `report/front.md` | Title, contents, the overview's hand-written text; the list of designs and the comparison table are generated |
 | `report/build.py` | The compiler and the command line |
 | `report/section.py` | The steps of a section build, shared by every design |
 | `report/mdconv.py` | The Markdown subset the report uses, and the charts |

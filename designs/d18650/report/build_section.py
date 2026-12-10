@@ -41,7 +41,7 @@ def summary(ctx):
     r, g, w = kf["red"], kf["green"], kf["white"]
     started = [k for k in ("nav", "stern") if not b[k]["status"].lower().startswith(("not started", "cost estimate only"))]
     maturity = (f"Combined board: laid out and routed, {p.get('footprints', '?')} footprints and "
-                f"{p.get('tracks', '?')} tracks; JLCPCB fab files and quote 2026-12-09. Nav and stern boards: "
+                f"{p.get('tracks', '?')} tracks; JLCPCB fab files and quote 2026-12-10. Nav and stern boards: "
                 + ("not drawn; priced as the combined board with parts removed." if not started else "started."))
     return {"overview": {
         "what": ("One 18650 Li-ion cell in an SMT holder instead of the LiPo pouch, on the same board and in the "

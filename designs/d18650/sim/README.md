@@ -112,7 +112,7 @@ U4 regulates 78 mA in both modes: white at VOUT 11.8 V (12.6 V with high-Vf whit
 
 ## Update 2026-12-08: C8 2.2 uF and stern at 129 mA
 
-`swap.py` now models R9 (3.9 ohm) through Q1 (AO3400A, gate STERN_EN) from FB to GND, so stern runs about 127-129 mA, and takes the output capacitor as a case parameter. C8 changed from 1 uF to 2.2 uF 50 V 0805 X7R (about 1.2-1.5 uF at 12 V bias; cases at 1.4 uF and the full 2.2 uF). The table below is that 129 mA run; `results_cases_swap_c22.json` now holds the 117 mA rerun (see the last section). The earlier table above used the old 1 uF and 78 mA white.
+`swap.py` now models R9 (3.9 ohm) through Q1 (AO3400A, gate STERN_EN) from FB to GND, so stern runs about 127-129 mA, and takes the output capacitor as a case parameter. C8 changed from 1 uF to 2.2 uF 50 V 0805 X7R (about 1.2-1.5 uF at 12 V bias; cases at 1.4 uF and the full 2.2 uF). The table below is that 129 mA run; `results_cases_swap_c22.json` now holds the 2026-12-10 rerun at about 104 mA (see "Mode change" near the top). The earlier table above used the old 1 uF and 78 mA white.
 
 | Case (cell 4.2 V unless noted) | Peak green | Peak FB | FB above 1 V for |
 |---|---|---|---|
@@ -129,6 +129,8 @@ U4 regulates 78 mA in both modes: white at VOUT 11.8 V (12.6 V with high-Vf whit
 ## Rerun 2026-12-09: the first sweep with the current script
 
 `results_cases_swap.json` was regenerated with the current `swap.py`, so the first sweep (`cases_swap.json`) now includes R9 5.1 ohm through Q1 and runs stern at about 116 mA, with 2 x 10 uF on VLED and the DSK16 diode. The output capacitor is still that sweep's old one: 0.8 uF effective (1 uF in the worst cases). The table at the top of this file is the earlier run, at 78 mA white; the file no longer matches it.
+
+**Superseded 2026-12-10:** the file now holds a rerun at about 104 mA stern, so the table below no longer matches it either. The peaks are lower in green (worst case 0.82 A, was 0.94 A) and slightly higher on FB (2.33 V, was 2.26 V), still under the 3.0 V maximum, so the conclusion is the same.
 
 | Case (cell 4.2 V unless noted) | Peak green | Peak FB | FB above 1 V for | Peak VOUT |
 |---|---|---|---|---|
@@ -147,17 +149,17 @@ U4 regulates 78 mA in both modes: white at VOUT 11.8 V (12.6 V with high-Vf whit
 
 ## AO3400A for Q4/Q5 (2026-12-09, rejected)
 
-Question: could Q4/Q5 (AO3422) become AO3400A, the part Q1 already uses, to drop a JLCPCB part number? `python swap.py cases_swap_ao3400a.json` (writes `results_cases_swap_ao3400a.json`): the stern-to-nav and nav-to-stern swaps with the AO3400A's lower threshold and higher gain and capacitance, C8 2.2 uF.
+Question: could Q4/Q5 (AO3422) become AO3400A, the part Q1 already uses, to drop a JLCPCB part number? `python swap.py cases_swap_ao3400a.json` (writes `results_cases_swap_ao3400a.json`): the stern-to-nav and nav-to-stern swaps with the AO3400A's lower threshold and higher gain and capacitance, C8 2.2 uF. The figures are from the 2026-12-10 rerun at about 104 mA stern; the 2026-12-09 run behind the decision gave 1.33 A and 3.20 V in the worst case.
 
 | Case (stern to nav) | Green peak | FB peak | FB above 1 V |
 |---|---|---|---|
-| Typical Vf 2.85 V, no gate resistor | 0.93 A | 2.30 V | 12 us |
-| Low Vf 2.3 V, no gate resistor | 1.13 A | 2.72 V | 17 us |
-| Worst, no gate resistor | 1.33 A | 3.20 V | 19 us |
-| Worst, 47k on both gates | 0.86 A | 2.20 V | 35 us |
-| Worst, 100k on both gates | 0.69 A | 1.76 V | 53 us |
+| Typical Vf 2.85 V, no gate resistor | 0.83 A | 2.41 V | 14 us |
+| Low Vf 2.3 V, no gate resistor | 0.97 A | 2.75 V | 21 us |
+| Worst, no gate resistor | 1.15 A | 3.23 V | 23 us |
+| Worst, 47k on both gates | 0.78 A | 2.36 V | 39 us |
+| Worst, 100k on both gates | 0.63 A | 1.92 V | 56 us |
 
-- Without gate resistors the AO3400A turns on much faster than the AO3422, and the worst case puts 3.2 V on FB, over the pin's 3.0 V maximum (the AO3422: 0.94 A, 2.26 V).
+- Without gate resistors the AO3400A turns on much faster than the AO3422, and the worst case puts 3.2 V on FB, over the pin's 3.0 V maximum (the AO3422: 0.82 A, 2.33 V).
 - 100 kOhm on both gates brings it back under the AO3422's figures but adds two resistors and slows each swap. Nav-to-stern is harmless either way (green under 0.1 A).
 - Decision: keep the AO3422 (DA-13 in `../review/REVIEWS.md`).
 

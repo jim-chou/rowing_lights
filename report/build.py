@@ -13,8 +13,8 @@ designs/<design>/report/build_section.py (see report/section.py) into
 designs/<design>/report/build/: section.html, summary.json and the renders. Running a design's
 build_section.py directly does the same as --design and then recompiles.
 
-The front matter is report/front.md. Its "<!-- overview -->" is replaced by the overview, written
-from every design's build/summary.json, so rebuilding one design's section updates the overview.
+The front matter is report/front.md. Its "<!-- designs -->" is replaced by the list of designs and its
+"<!-- overview table -->" by the comparison table, both written from every design's build/summary.json, so rebuilding one design's section updates the overview.
 A section whose inputs changed since it was built is reported as out of date (and is still used);
 a design with no built section yet is built.
 
@@ -75,6 +75,7 @@ figure { margin: 8pt 0 10pt; break-inside: avoid; page-break-inside: avoid; }
 figcaption { font-size: 9pt; color: #666; margin-top: 2pt; }
 .images { text-align: center; break-inside: avoid; page-break-inside: avoid; margin-bottom: 4pt; }
 .images img { max-width: 48%; max-height: 6.2in; margin: 0 0.5%; vertical-align: top; }
+.images.n2 img { max-height: 4.8in; }
 .images.n3 img { max-width: 32.3%; }
 .images.n4 img { max-width: 24%; }
 .missing { color: #b00; font-weight: 600; }
@@ -82,7 +83,7 @@ figcaption { font-size: 9pt; color: #666; margin-top: 2pt; }
 .toc ul { padding-left: 16pt; margin: 1pt 0 4pt; }
 .toc > li { margin: 4pt 0 0; font-weight: 600; }
 .toc ul li { font-weight: normal; margin: 0; }
-.toc a { text-decoration: none; color: #1f1f1f; }
+.toc a { text-decoration: none; }
 .keep { break-inside: avoid; page-break-inside: avoid; }
 """
 
@@ -101,8 +102,14 @@ def fmt_cost(s, boats=(10, 20, 50)):
             + (f". For comparison, {refs}" if refs else ""))
 
 
+def designs_md(summaries):
+    """The overview's list of designs, from each design's build/summary.json."""
+    return "\n".join(f"- **[{s['title']}](#{s['anchor']}).** " + s.get("overview", {}).get("what", "")
+                     for s in summaries) + "\n"
+
+
 def overview_md(summaries):
-    """The overview's table and per-design paragraphs, from each design's build/summary.json."""
+    """The overview's comparison table, from each design's build/summary.json."""
     labels = []
     for s in summaries:
         for k in s.get("overview", {}).get("rows", {}):
@@ -114,11 +121,8 @@ def overview_md(summaries):
     for k in labels:
         rows.append(f"| {k} | " + " | ".join(clean(s.get("overview", {}).get("rows", {}).get(k, "—")) for s in summaries) + " |")
     rows.append("| Delivered cost | " + " | ".join(clean(fmt_cost(s)) for s in summaries) + " |")
-    paras = []
-    for s in summaries:
-        o = s.get("overview", {})
-        paras.append(f"**{s['title']}.** " + o.get("what", "") + f" Section built {s['built']}.")
-    return "\n".join(rows) + "\n\n" + "\n\n".join(paras) + "\n"
+    rows.append("| Section built | " + " | ".join(clean(s["built"]) for s in summaries) + " |")
+    return "\n".join(rows) + "\n"
 
 
 def toc(body):
@@ -181,7 +185,10 @@ def compile_report(html_only=False):
         bodies.append((out / "section.html").read_text(encoding="utf-8"))
     md = FRONT.read_text(encoding="utf-8")
     md = md.replace("{{date}}", time.strftime("%b %d, %Y").replace(" 0", " "))
-    md = md.replace("<!-- overview -->", overview_md(summaries))
+    for mark, text in (("<!-- designs -->", designs_md(summaries)), ("<!-- overview table -->", overview_md(summaries))):
+        if mark not in md:
+            sys.exit(f"{FRONT.name} has no {mark}")
+        md = md.replace(mark, text)
     md = mdconv.select(md, section.selected(c))
     front = mdconv.Converter(HERE, id_prefix="front-", title_first=True).convert(md)
     body = front + "\n" + "\n".join(bodies)

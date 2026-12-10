@@ -157,7 +157,7 @@ R17 went from 5.1 to 7.5 Ω, so green runs at 66 mA instead of 78 and the stern 
 ### Other ways studied, not used
 
 - **Solder bridges for 2, 1.5 and 1 nm** (118 / 70, 79 / 50 and 40 / 30 mA; 4.4, 6.7 and 13 h): replaced by the one jumper, which needs no iron and shows its setting. At 1 nm the clearest wall gave only 0.73–0.84 cd of red.
-- **A waterproof switch** instead of the jumper: no IP68 switch that stays in position and mounts on the board was found. The [slide](https://ph.rs-online.com/web/p/slide-switches/7347359) and [toggle](https://www.ckswitches.com/products/slide/ES/) types found are IP67 and IP57. [IP68 board switches](https://www.digikey.co.uk/en/product-highlight/c/ck-components/kmt0-series) only work while pressed, and [IP68 switches that latch](https://www.mouser.in/new/e-switch/e-switch-rp8700-pushbutton-switches) need a panel hole. SW1 and SW2 are IP67.
+- **A waterproof switch** instead of the jumper: no IP68 switch that stays in position and mounts on the board was found. The [slide](https://ph.rs-online.com/web/p/slide-switches/7347359) and [toggle](https://www.ckswitches.com/products/slide/ES/) types found are IP67 and IP57. [IP68 board switches](https://www.digikey.co.uk/en/product-highlight/c/ck-components/kmt0-series) only work while pressed, and [IP68 switches that latch](https://www.mouser.in/new/e-switch/e-switch-rp8700-pushbutton-switches) need a panel hole. SW1 is IP67 (so was SW2, until a jumper replaced it later the same day).
 
 **Limits.** Light at 33 mA per red string is a straight line down from the 150 mA datasheet point; check it on the bench. Boats under 12 m are the only legal use of the 8 HR position.
 

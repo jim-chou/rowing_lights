@@ -2,9 +2,13 @@
   "name": "combined",
   "title": "Combined board",
   "description": "One board that works as either the nav or the stern light, run from an 18650 cell. Two per boat.",
-  "status": "Placed, routed and quoted (JLCPCB, 2026-12-09); fab files in combined/fab. How it started: an empty board. Kept from preliminary: the outline, design rules and stackup, SW1 at (9.4, 4) on F.Cu and the two USB-C sockets J1 at (45.5, 7.795) and J2 (was J3) at (32.3, 7.795) on B.Cu, all locked. Added BT1, a MYOUNG BH-18650-B1BA002 18650 holder on F.Cu at (41.22, 64), rotated 90 (- spring toward the bottom edge), footprint in bow_light_fp. Added SW2 (KSC641JLFS, mode switch from preliminary) on F.Cu at (41.22, 16.3), centred above the holder's + end, courtyard 0.55 mm from BT1; reference text moved above the switch. Silkscreen + and - beside the holder at x 53.75. 2026-12-10: 8 hour jumper J3 with Q9, Q10, R42-R44 (design.json drivers.eight_hour_jumper). Later on 2026-12-10 (DA-25): SW2 and its flip-flop replaced by the mode jumper J4 at (32.3, 18), J3 changed to the same 2.0 mm right-angle header at (46, 18), both F.Cu with the pins toward the top edge (design.json drivers.mode_jumper). Update 2026-12-10 (DL-17): SW2 is now at (40.3, 16.3); J3 (48.33, 15.4) F.Cu; Q9 (23.6, 70.6), Q10 (6.55, 85.6), R42 (26, 66.5), R43 (22.6, 66.5) and R44 (33.6, 52.5) on B.Cu.",
+  "status": "Placed, routed and quoted (JLCPCB, latest 2026-12-10); fab files in combined/fab. How it started: an empty board. Kept from preliminary: the outline, design rules and stackup, SW1 at (9.4, 4) on F.Cu and the two USB-C sockets J1 at (45.5, 7.795) and J2 (was J3) at (32.3, 7.795) on B.Cu, all locked. Added BT1, a MYOUNG BH-18650-B1BA002 18650 holder on F.Cu at (41.22, 64), rotated 90 (- spring toward the bottom edge), footprint in bow_light_fp. Added SW2 (KSC641JLFS, mode switch from preliminary) on F.Cu at (41.22, 16.3), centred above the holder's + end, courtyard 0.55 mm from BT1; reference text moved above the switch. Silkscreen + and - beside the holder at x 53.75. 2026-12-10: 8 hour jumper J3 with Q9, Q10, R42-R44 (design.json drivers.eight_hour_jumper). Later on 2026-12-10 (DA-25): SW2 and its flip-flop replaced by the mode jumper J4 at (32.3, 18), J3 changed to the same 2.0 mm right-angle header at (46, 18), both F.Cu with the pins toward the top edge (design.json drivers.mode_jumper). Positions from 2026-12-10 (DL-17): Q9 (23.6, 70.6), Q10 (6.55, 85.6), R42 (26, 66.5), R43 (22.6, 66.5) and R44 (33.6, 52.5) on B.Cu.",
   "per_boat": 2,
   "kicad": "kicad/boatlight.kicad_pro",
+  "renders": {
+    "port": "kicad/boatlight_port.png",
+    "starboard": "kicad/boatlight_starboard.png"
+  },
   "optics": {
     "note": "Read by common/render (and in the same form as the preliminary board's block, by common/optics/sidelight_cylinder_model.py). Positions are board x, y in mm. Red on the port face (B.Cu), green on the starboard face (F.Cu), white on both faces back to back. When the KiCad layout exists, common/render reads the positions of the parts in refs from it; leds is the same layout as of 2026-12-09.",
     "half_width": 27.5,
@@ -164,7 +168,7 @@
   "cost": {
     "parts_at_quote": "quote",
     "parts_count_at_quote": 124,
-    "smd_joints_at_quote": 327,
+    "smd_joints_at_quote": 318,
     "extended_part_sides": 39,
     "added_after_quote": []
   }

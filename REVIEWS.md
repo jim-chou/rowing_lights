@@ -47,7 +47,7 @@ This file is the index of the review summaries. Each design keeps its own summar
 
 - **Product:** navigation lights for rowing shells. A nav light (red port and green starboard sidelights) mounts at the bow and a white stern light at the stern, each a board in a white translucent tube.
 - **Constraint:** every design is a drop-in replacement for the RowKraft KraftLight Beacon board (55 × 109 mm) in RowKraft's enclosure. The one deliberate change is a sealed manual switch in place of RowKraft's lid-pressed lever microswitch. RowKraft sells the board alone for $35.
-- **Board conventions:** the front edge (x = 0) is the LED edge and faces the bow; the rear edge is x = 55; the top edge (y = 0) is the USB-C/SW1 end. F.Cu is the green, starboard face and B.Cu the red, port face; white LEDs are on both faces.
+- **Board conventions:** the front edge (x = 0.8) is the LED edge and faces the bow; the rear edge is x = 55.8; the top edge (y = 0) is the USB-C/SW1 end. F.Cu is the green, starboard face and B.Cu the red, port face; white LEDs are on both faces.
 - **Build options priced for each design:** Option A is two combined boards per boat, each set to nav or stern. Option B is one dedicated nav board and one dedicated stern board per boat.
 - **Report:** `Boat Light Design Report.pdf`, built by `python report/build.py`. Each design's section is in `designs/<design>/report/section.md`.
 

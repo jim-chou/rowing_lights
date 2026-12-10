@@ -52,7 +52,7 @@ JLCPCB matched all 39 BOM lines (122 parts, 38 part numbers). The same three lin
 | Stencil | $16.54 | |
 | Components (38 items, with JLCPCB's spares) | $122.63 | -$1.96 |
 | Feeders loading fee ($1.55 × 38) | $58.90 | -$4.65 (three fewer part numbers) |
-| SMT assembly | $6.24 | +$0.01 (327 joints, was 319) |
+| SMT assembly | $6.24 | +$0.01 (327 joints, was 319; this count and the older ones are 9 too high, because D1-D3's paste openings were counted as pads) |
 | Packaging | $0.52 | |
 | Special components fee (USB-C sockets) | $0.60 | |
 | **Total before shipping** | **$269.93** ($26.99 per board) | -$6.60 |
@@ -152,6 +152,6 @@ JLCPCB's note on the feeder fee: for Standard PCBA, every component, Basic or Ex
 ## Before ordering
 
 - **BT1 rotation (fixed 2026-12-09):** at the board's 90° JLCPCB's model lay across the outline. `cpl.csv` now gives BT1 0°, and a second upload showed it along the outline with its + end, tab and pin-1 mark at the top, at the board's + silkscreen. JLCPCB's model for C2988620 is 90° off KiCad's footprint, so re-exporting the CPL from KiCad brings back 90°: set BT1 to 0° again. Check the other parts' rotations and polarity in the preview.
-- **Other rotations (fixed 2026-12-09):** every polarized part was then checked in the preview against the board's pads and pin-1 marks (and, for the white LEDs, the OSRAM datasheet: large pad = cathode). 17 more differ from KiCad, so `cpl.csv` adds to the board's rotation: 180° for D20-D23 and U2 (top), and Q1, Q2, Q3, Q4, Q6, U9, U6, D28, D31, D32 and D35 (bottom); 270° for U1 and U5 (bottom, giving 0°). A third upload (white mask) showed every one with its pin-1 or + mark on the right pad. The rest already matched: BT1 (at 0°), D1-D17, D24-D27, D29, D30, D33, D34, Q5, Q7, Q8, U3, U4, U8, J1, J2. Re-exporting the CPL from KiCad undoes all of these.
+- **Other rotations (as in `cpl.csv` on 2026-12-10):** 21 more parts differ from KiCad, so `cpl.csv` adds to the board's rotation: 180° for D20-D23, D33 and U2 (top), and Q1-Q4, Q6, Q9, Q10, U6, U9, D28, D32, D35 and D36 (bottom); 270° for U1 and U5 (bottom, giving 0°). Every other part keeps the board's rotation, D31 included. D31 and D33 swapped places in this list when they became the sidelight red LED (DA-24). Each was checked in JLCPCB's preview against the board's pads and pin-1 marks (for the white LEDs, the OSRAM datasheet: large pad = cathode). Re-exporting the CPL from KiCad undoes all of these.
 - Add an assembly note on diode and LED polarity, as for the preliminary board.
-- Customs description: JLCPCB asks for one before the cart.
+- Customs description: JLCPCB asks for one before the cart. "Office Appliance and Accessories / LED Board - HS Code 853190" was used on 2026-12-10.

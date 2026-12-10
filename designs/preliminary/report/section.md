@@ -21,6 +21,10 @@ TPS61165 boost LED drivers on an 1800 mAh LiPo pouch cell with TP4056 USB-C char
 
 Prices: JLCPCB parts and assembly fees from its online quote of Dec 8, 2026 for 10 combined boards; PCBWay prices from its online quote of the same day. Battery prices, with YDL's volume discounts, were checked on Dec 9, 2026; shipping and tariff figures were not rechecked. Both quotes were taken before five parts were added to the board later on Dec 8: R25, R26 and C23, and two more red LEDs (D32, D33) that let the red string run cooler (design review S2). The same change made R2 and R4 10 Ω, which leaves the parts price unchanged. The JLCPCB quote is still the base of every JLCPCB figure below; the added parts go on top of it at JLCPCB's catalogue prices with their machine placements: about $0.08 per combined or nav board and $0.03 per stern board. The quote itself has not been rerun.
 
+![Front, starboard face](../combined/kicad/boatlight_starboard.png) ![Back, port face](../combined/kicad/boatlight_port.png)
+
+**Left, front (starboard face):** three green LEDs and three white. **Right, back (port face):** eight red LEDs and three white. KiCad 3D renders of the combined board (Option A), Dec 9, 2026, in the quoted colors; some parts are simplified. Not shown: the charger chip U1, which has no 3D model, and the battery, which sits in the keep-out area on the starboard face.
+
 ## Summary
 
 There are two ways to build the light set: **Option A**, one combined board that serves as either the nav or the stern light (two per boat), and **Option B**, split boards (a dedicated nav board and a dedicated stern board, one of each per boat). Option A costs less below about 13 boats, because it needs only one order and one set of setup fees: $83.15 vs $87.36 per boat at 10 boats. From about 13 boats up, Option B costs less: $63.05 vs $68.13 per boat at 20 boats, and $45.80 vs $56.60 at 50.
@@ -348,21 +352,6 @@ Calculated from the board's real copper in the closed tube, in still air; nothin
 - **Charging needs the enclosure open,** because the USB-C sockets are inside the tube. Charge at 10–35 °C (50–95 °F): the board does not check the battery's temperature.
 - **Red dims with heat.** With a 65% diffusing wall, red dead ahead falls from 5.7 cd cold to about 4.6 cd at 25 °C outside and 4.0 cd at 43 °C, against the 4.3 cd that 2 nm needs. With the other walls in the table above it is under 4.3 cd even at 25 °C. 1 nm is safe in every case.
 - **Red LED rating.** Above about 41 °C (106 °F) outside, the air in the tube is too warm for the red LEDs' full 40 mA rating, which shortens their life.
-
-<!-- if: preliminary -->
-## Board renders
-
-KiCad 3D renders of the combined board (Option A), made on Dec 9, 2026, with white mask and black silkscreen as quoted. The USB-C sockets and the LEDs are simplified models, not the manufacturers'.
-
-![Port face](../combined/kicad/boatlight_port.png) ![Starboard face](../combined/kicad/boatlight_starboard.png)
-
-**Left, port face:** eight red LEDs and three white. **Right, starboard face:** three green LEDs and three white.
-
-**Not shown in the renders:**
-
-- **The charger chip, U1 (TP4056),** which has no 3D model in the design, so only its pads appear. It is placed and assembled as normal.
-- **The battery,** which plugs into J2 and sits in the keep-out area marked on the starboard face.
-<!-- endif -->
 
 <!-- if: RowKraft -->
 ## Brightness compared with the RowKraft beacon

@@ -104,7 +104,7 @@ ngspice transients through KiCad 10's `ngspice.dll`, run from `designs/prelimina
 | Pre-fabrication design review: ERC, DRC, netlist, design audits, both vendors' fab files re-exported and compared | `review/design_review_2026-12-08.md` | 0 ERC and DRC errors after the fixes; findings PR-M1 to PR-F10 |
 | Runtime and visibility (cylinder optics model) | `report/section.md` "Runtime and visibility", `common/optics/sidelight_cylinder_model.py` | Nav 5.1 h (4.3–5.7), stern 9.2 h on 1800 mAh; red 5.7 cd, green 6.6 cd, white 10.9 cd with a 65 % diffusing wall |
 | Brightness against the RowKraft beacon | `report/section.md` "Brightness compared with the RowKraft beacon", `common/enclosure/calc/rowkraft_drive.py` | RowKraft's resistor drive over a discharge against this board |
-| Renders: board, light in its tube, on a racing eight | `report/section.md` "Board renders", "The light in its enclosure", "On a racing eight at night", `common/render/` | Rebuilt from the final board |
+| Renders: board, light in its tube, on a racing eight | `report/section.md` (the board at its start), "The light in its enclosure", "On a racing eight at night", `common/render/` | Rebuilt from the final board |
 | Production cost: Options A and B, JLCPCB and PCBWay quotes, US assembly | `report/section.md`, `report/cost_model.py` | At 10 boats A $83.15, B $87.36 per boat delivered (CM-4) |
 | Battery and LED heat | `review/heat_and_battery_2026-12-10.md` | Battery about 53 °C in nav on a 43 °C (110 °F) night; no temperature check while charging (PX-14 to PX-16) |
 | Solder mask colour | `review/mask_color_2026-12-09.md` | Keep white mask (PX-12) |

@@ -2,9 +2,9 @@
 Front matter of "Boat Light Design Report.pdf": title, contents and overview. Build with
     python report/build.py                  (recompile from each design's last built section)
     python report/build.py --design NAME    (rebuild that design's section first)
-{{date}} becomes the build date. "overview" below is replaced by the table and paragraphs written
-from each design's designs/<design>/report/build/summary.json (see the summary() function in that
-design's build_section.py). The hand-written text here should carry no figures, so it does not go
+{{date}} becomes the build date. "designs" below is replaced by the list of designs and "overview
+table" by the comparison table, both written from each design's designs/<design>/report/build/summary.json
+(see the summary() function in that design's build_section.py). The hand-written text here should carry no figures, so it does not go
 stale when a design changes. Markdown as in report/mdconv.py; # here is the title, then # Overview.
 -->
 
@@ -12,9 +12,9 @@ stale when a design changes. Markdown as in report/mdconv.py; # here is the titl
 
 {{date}} · Jim
 
-Navigation and stern lights for rowing shells: one light board in a white translucent tube, used as the nav light (red and green) on the bow and as the stern light (white).
+This project is for designing navigation and stern lights for rowing shells.
 
-The best light of this kind we know of is the [RowKraft Beacon](https://rowkraft.com/the-kraftlight-beacon/); its [replacement parts page](https://rowkraft.com/shop/beacon-replacement-parts/) has pictures of the boards. This project started as an attempt to recreate it with two changes, to the parts that fail most often: a USB-C socket in place of its USB-B socket, and a switch with an IP rating against water in place of its unsealed one. It grew from there, with Claude's help, into new boards that fit the Beacon's enclosure, with their own LED drivers, chargers and batteries. RowKraft's replacement boards are the cost comparison throughout.
+The best light of this kind that I know of is the [RowKraft Beacon](https://rowkraft.com/the-kraftlight-beacon/); its [replacement parts page](https://rowkraft.com/shop/beacon-replacement-parts/) has pictures of the boards. This project started as an attempt to recreate it with two changes, to the parts that fail most often: a USB-C socket in place of its USB-B socket, and a switch with an IP rating against water in place of its unsealed one. It grew from there, with Claude's help, into new boards that fit the Beacon's enclosure, with their own LED drivers, chargers and batteries. RowKraft's replacement boards are the cost comparison throughout.
 
 This report covers two designs: the 18650 cell design first, then the preliminary design it was developed from. The overview compares them; each design's section then gives its design, visibility, runtime and cost, with renders of the light in its tube and on a racing eight at night.
 
@@ -24,8 +24,14 @@ This report covers two designs: the 18650 cell design first, then the preliminar
 
 # Overview
 
-<!-- overview -->
+These are the designs so far, newest first. Both are boards that fit the Beacon's enclosure.
+
+<!-- designs -->
 
 **How they differ.** Both designs use the same board outline, the same tube and the same TPS61165 boost drivers, so their LED currents stay constant as the battery runs down. The 18650 design swaps the preliminary design's LiPo pouch for a larger replaceable cell in a holder, which brings its own cell protection and reverse-cell handling, and a faster switching charger. It spends most of the larger cell on brightness: its sidelights are sized for 2 nm on eights and its stern light is brighter, so its runtimes come out shorter than the preliminary design's rather than longer. Its brightness figures also use a more pessimistic basis (the worst tube wall considered, red LEDs taken warm), so the two designs' intensities are not directly comparable. Both are priced from JLCPCB quotes for their combined boards; the nav and stern boards of each are estimates worked out from those quotes.
 
 **What is not known for either design.** The tube wall has not been measured, and it decides whether the sidelights reach 2 nm dead ahead. No board has been built, so the runtimes and intensities are estimates from simulation and models, to be checked on the bench.
+
+**Side by side.** The main figures for each design; the sections that follow explain them.
+
+<!-- overview table -->

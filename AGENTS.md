@@ -35,10 +35,10 @@ Use the website, in the built-in browser pane (the `mcp__Claude_Browser__*` tool
 
 **Gerbers and drill files** (from a copy of the saved board, after the zones are refilled):
 
-    kicad-cli pcb export gerbers --no-protel-ext --use-drill-file-origin -o OUT/ boatlight.kicad_pcb
+    kicad-cli pcb export gerbers --no-protel-ext --use-drill-file-origin -l F.Cu,B.Cu,F.Mask,B.Mask,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts -o OUT/ boatlight.kicad_pcb
     kicad-cli pcb export drill --excellon-separate-th --drill-origin plot -o OUT/ boatlight.kicad_pcb
 
-`kicad-cli` is `C:/Program Files/KiCad/10.0/bin/kicad-cli.exe`. The origin options keep the gerbers in the same frame as cpl.csv; without them the d18650 copper lands 40, 15 mm off the parts. Zip the files flat, with the names above. To see what changed, compare with the old zip after dropping the date and generator lines.
+`kicad-cli` is `C:/Program Files/KiCad/10.0/bin/kicad-cli.exe`. The origin options keep the gerbers in the same frame as cpl.csv; without them the d18650 copper lands 40, 15 mm off the parts. Zip the 12 files flat, with the names above. To see what changed, compare with the old zip after dropping the date and generator lines.
 
 **Uploading.** The page has file inputs only. Serve the three files locally and hand them to the inputs from inside the page:
 
@@ -75,6 +75,11 @@ Previous totals (d18650 combined, 10 boards): $278.52 on 2026-12-09 11:25, $278.
 **Reading a schematic.** Read `netlist.md` next to the schematic (for d18650, `designs/d18650/combined/kicad/netlist.md`), not the `.kicad_sch`: it lists every part (value, LCSC, MPN, footprint, each pin and its net) and every net with its pins. It is generated, so never edit it. After any schematic change, run `python common/fab/netlist_md.py <path to .kicad_sch>` and commit `netlist.md` with the schematic. The pre-commit hook in `.githooks/` refuses a commit where they disagree (enable it once per clone with `git config core.hooksPath .githooks`). The schematic is wired within each block, with one net label per wired group; keep it that way when adding parts.
 
 **Schematic pictures.** Next to the d18650 schematic, `schematic.png` shows it as drawn and `netlabels.png` shows the same circuit with a net name on every pin and almost no wires. Both are generated, so never edit them: after a schematic change run `.venv/Scripts/python.exe common/fab/netlabels.py <path to .kicad_sch>` (about 45 s; 3840 x 2160 unless `--size` says otherwise; `--check` only says whether they are out of date) and commit them with the schematic; the pre-commit hook refuses a commit where they disagree. For `netlabels.png` the script works on a temporary copy through Konnect, compares the result with the source (parts, settings, nets, ERC, notes, overlapping text) and replaces the picture only if everything passes. `netlabels.json` holds each part's place and the notes' text; a part missing from it goes in the spare area.
+
+**Board pictures.** `boatlight_starboard.png` (front, F.Cu) and `boatlight_port.png` (back, B.Cu) next to the board file open each design's section of the report. Nothing checks them, so after a board change render them again from a copy of the KiCad folder that includes `3dmodels` and the `.pretty` folders:
+
+    kicad-cli pcb render --side top --quality high --floor --use-board-stackup-colors --background opaque -w 1176 -h 2184 -o boatlight_starboard.png boatlight.kicad_pcb
+    (the same with --side bottom -o boatlight_port.png)
 
 **Konnect.** Call `load_toolset` for what you need. Useful facts:
 
@@ -117,6 +122,14 @@ d18650: `designs/d18650/sim/README.md` lists the scripts and commands. Run from 
     ../../../.venv/Scripts/python.exe -I swap.py cases_swap_ao3400a.json
     ../../../.venv/Scripts/python.exe -I drivers.py cases_drv.json results_drivers.json   (about 10 minutes)
     ../../../.venv/Scripts/python.exe -I revpol.py   (prints only)
+
+The heat and brightness set, in this order, when LEDs, currents or the copper change much (about 40 minutes in all):
+
+    "C:/Program Files/KiCad/10.0/bin/python.exe" thermal_dump.py      (needs KiCad's Python: reads the board)
+    ../../../.venv/Scripts/python.exe -I thermal.py
+    ../../../.venv/Scripts/python.exe -I brightness.py
+    ../../../.venv/Scripts/python.exe -I range_levels.py
+    ../../../.venv/Scripts/python.exe -I match_ntc.py
 
 Run the set in the background. Then `git diff --stat sim/results_*.json`: only the files that changed need checking against `sim/README.md` and the review notes (`review/power_paths_2026-12-09.md` quotes the paths results). A routing change moves `paths`; the others depend on the circuit, not the copper.
 
