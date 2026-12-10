@@ -5,7 +5,7 @@ How to do the recurring jobs in this repository, and the things that went wrong 
 ## Ground rules
 
 - **Never text-edit KiCad files** (`.kicad_sch`, `.kicad_pcb`, `.kicad_pro`, `.kicad_sym`, `.kicad_mod`, `fp-lib-table`, `sym-lib-table`). Change them through the Konnect MCP tools, or the KiCad GUI where Konnect cannot. Reading them, `kicad-cli`, and `pcbnew.LoadBoard` on a **copy** outside the repository are fine. If Konnect or KiCad's IPC is unavailable, stop and tell the user.
-- **Never pay, check out, save to cart or order** at JLCPCB or PCBWay. Quotes only.
+- **Never pay, check out or order** at JLCPCB or PCBWay. Quotes only. Save to the cart only when the user asks for it that time (see "Cart" below), and stop there.
 - **Ask before any download.**
 - **Every script takes `--help`** (and `-h`): it prints the usage and runs nothing. Use it before running a script you don't know. Give a new script the same guard, right after its docstring and before its other imports (copy it from `report/review_summary.py`).
 - **Commit only when asked.** Stage files by name, write the message to a file, `git commit -q -F <file>`, then `git push -q origin main`.
@@ -21,7 +21,7 @@ How to do the recurring jobs in this repository, and the things that went wrong 
 
 ## JLCPCB quotes
 
-Use the website, in the built-in browser pane (the `mcp__Claude_Browser__*` tools), with the steps below. The user asked for whichever is faster, and it is the website (compared 2026-12-10): the gerber upload takes about the same time (22 s against about 25 s), but every later step can be scripted in the background, while JLCPCB's desktop app, JLCONE (`%LOCALAPPDATA%\Programs\JLCONE\JLCONE.exe`), needs full control of the screen for its upload button and a click and a screenshot per step. JLCONE shows the same form, and the website shows a lower "Desktop Price" for orders placed in it, so mention it when the user is about to order. If you do use JLCONE, keep its window, and any dialog it opens, on the InnoView display (move them with user32 `SetWindowPos`); the user signs in. Record every quote in the board's `fab/jlcpcb/quote.md`, then update the costs (below).
+Use the website, in the built-in browser pane (the `mcp__Claude_Browser__*` tools), with the steps below. The user asked for whichever is faster, and it is the website (compared 2026-12-10): the gerber upload takes about the same time (22 s against about 25 s), but every later step can be scripted in the background, while JLCPCB's desktop app, JLCONE (`%LOCALAPPDATA%\Programs\JLCONE\JLCONE.exe`), needs full control of the screen for its upload button and a click and a screenshot per step. JLCONE shows the same form and the same cart. JLCPCB advertises $1-20 off orders placed in it, but on 2026-12-10 the cart came to the same total in both. If you do use JLCONE, keep its window, and any dialog it opens, on the InnoView display (move them with user32 `SetWindowPos`); the user signs in. Record every quote in the board's `fab/jlcpcb/quote.md`, then update the costs (below).
 
 **Files** (`designs/<design>/combined/fab/jlcpcb/`):
 
@@ -55,19 +55,25 @@ Use the website, in the built-in browser pane (the `mcp__Claude_Browser__*` tool
 4. Turn on **PCB Assembly** (the switch at the bottom of the PCB options), choose **Standard**, **Assembly Side: Both Sides**, PCBA Qty 10. Read the PCB price from "Charge Details", then click **NEXT** (goes to the assembly-file step, not the cart).
 5. On the next page click **NEXT** again to reach the Bill of Materials step. Put `bom.csv` in the first file input and `cpl.csv` in the last one, the same way as the gerbers, then click **Process BOM & CPL**. Wait about 15 s.
 6. Every BOM line should be matched. Five lines come up unticked with quantity 0: **BT1** (C2988620, cell holder, flagged "difficult"), **J1/J2** (C3020034) and the three red LED lines (**D4-D17, D31, D33**), because they share C2827313. Tick them. Every line ticked means none is left out: 41 BOM lines (124 parts, 39 part numbers) since the mode jumper replaced SW2.
-7. **NEXT** to Component Placements. Zoom on the LEDs and ICs and compare with the last check (the cathode marks). In the 2D view a right-button drag pans and the wheel zooms about the centre; a left drag in 3D turns the board. Don't press the arrow buttons: they move parts. **NEXT** to Quote & Order and read "Charge Details": setup, stencil, components, feeders loading ($1.55 per part number), SMT assembly, packaging, special components fee, total. **Do not press SAVE TO CART.**
+7. **NEXT** to Component Placements. Zoom on the LEDs and ICs and compare with the last check (the cathode marks). In the 2D view a right-button drag pans and the wheel zooms about the centre; a left drag in 3D turns the board. Don't press the arrow buttons: they move parts. **NEXT** to Quote & Order and read "Charge Details": setup, stencil, components, feeders loading ($1.55 per part number), SMT assembly, packaging, special components fee, total. **Do not press SAVE TO CART** unless the user asked for it.
 8. Stop the file server. Reset the viewport if you resized it (`resize_window` preset desktop).
 
 Previous totals (d18650 combined, 10 boards): $278.52 on 2026-12-09 11:25, $278.79 after the 3000 K LED change, $276.53 at 4:30 pm after the snubbers and the part-number merge, $269.93 on 2026-12-10 at 8 am (122 parts, 38 part numbers), $261.90 at 3 pm with both jumpers (124 parts, 39 part numbers).
 
 **Conformal coating** is under the assembly's Advanced Options. It requires a note and a flying probe test, and the page leaves both prices out of its total: add them by hand. Set it back to No afterwards, so the saved draft matches the quote.
 
+**Cart** (only when the user asks; done 2026-12-10). The saved draft reopens from its `smt-order` address; check its total and that every BOM line is still ticked.
+
+- **Customs description:** SAVE TO CART needs one under Product Description. Used: Office Appliance and Accessories / "LED Board - HS Code 853190", which matches the report's tariff heading. "DIY Hobby Circuit Board - HS Code 902300" does not fit: 9023 is for demonstration models unsuitable for other uses, and has no hobby exception.
+- **Price:** tick the item in the cart to see shipping and coupons. Click the coupon amount for the list of coupons held; only one applies per order. The shipping price seems to leave out import duty, also for the DDP options. The user saw a little under $100 of duty at checkout on the $261.90 order.
+- **Loose parts:** JLCPCB does not ship unassembled parts with the boards (customs). It can push jumper caps onto the pins by hand, from $0.03 each, if they are in the BOM with a note; the user buys the caps separately instead (2.0 mm, two per board).
+
 ## After a quote: costs and the report
 
 1. `quote.md`: the new quote first, the older ones kept below.
-2. `quote_lines.json`: set the lines JLCPCB showed as totals; scale the others so all lines add to the quote's component total. Say which lines are which in its `note`.
-3. `designs/<design>/design.json` `quote` block: `parts`, `smt`, fees, and its `note`.
-4. `.venv/Scripts/python.exe report/cost_model.py --design <design>` shows the tables and flags tables that are out of date; add `--write` to rewrite them. The sentences in `report/section.md` that quote figures are **not** checked for d18650: compute the figures with the model's functions (`load_alternative`, `option_order`, `reference`, `first`) and edit the text by hand. Also the CM rows in `common/REVIEWS.md` and the cost row in the design's `review/REVIEWS.md`.
+2. `quote_lines.json`: set the lines JLCPCB showed as totals; scale the others so all lines add to the quote's component total. Say which lines are which in its `note`. `joints` counts each part's copper pads only: paste openings are also pads in the KiCad file, and counting D1-D3's made the total 9 too high until 2026-12-10.
+3. `designs/<design>/design.json` `quote` block: `parts`, `smt`, `smt_joints`, fees, and its `note`; and its `status` line. In `combined/board.json`: `parts_count_at_quote`, `smd_joints_at_quote`, `extended_part_sides` (part numbers) and the `status` line. The quote date is also typed into `report/build_section.py` (the Maturity row). Parts now in the quote come out of `added_after_quote` and `changed_after_quote`.
+4. `.venv/Scripts/python.exe report/cost_model.py --design <design>` shows the tables and flags tables that are out of date; add `--write` to rewrite them. The sentences in `report/section.md` that quote figures are **not** checked for d18650: compute the figures with the model's functions (`load_alternative`, `option_order`, `reference`, `first`) and edit the text by hand, with the parts and joints table under Cost. Also the CM rows in `common/REVIEWS.md` and the cost row in the design's `review/REVIEWS.md`.
 5. `python report/build.py --design <design>`, then `python report/review_summary.py`.
 
 ## KiCad
@@ -123,6 +129,8 @@ d18650: `designs/d18650/sim/README.md` lists the scripts and commands. Run from 
     ../../../.venv/Scripts/python.exe -I drivers.py cases_drv.json results_drivers.json   (about 10 minutes)
     ../../../.venv/Scripts/python.exe -I revpol.py   (prints only)
 
+Run the set in the background. Then `git diff --stat sim/results_*.json`: only the files that changed need checking against `sim/README.md` and the review notes (`review/power_paths_2026-12-09.md` quotes the paths results). A routing change moves `paths`; the others depend on the circuit, not the copper.
+
 The heat and brightness set, in this order, when LEDs, currents or the copper change much (about 40 minutes in all):
 
     "C:/Program Files/KiCad/10.0/bin/python.exe" thermal_dump.py      (needs KiCad's Python: reads the board)
@@ -131,11 +139,11 @@ The heat and brightness set, in this order, when LEDs, currents or the copper ch
     ../../../.venv/Scripts/python.exe -I range_levels.py
     ../../../.venv/Scripts/python.exe -I match_ntc.py
 
-Run the set in the background. Then `git diff --stat sim/results_*.json`: only the files that changed need checking against `sim/README.md` and the review notes (`review/power_paths_2026-12-09.md` quotes the paths results). A routing change moves `paths`; the others depend on the circuit, not the copper.
+These depend on the copper too: `thermal_dump.py` reads it from the board. `review/heat_and_brightness_2026-12-10.md` quotes the results.
 
 ## Looking things up
 
-- **JLCPCB parts:** Konnect `get_jlcpcb_part` (by LCSC number) and `search_jlcpcb_parts` use a local copy of JLCPCB's database (`%APPDATA%/konnect/jlcpcb.db`, also read by `common/fab/make_parts.py`). The description line gives ratings, such as the DSK16's "1A 60V".
+- **JLCPCB parts:** Konnect `get_jlcpcb_part` (by LCSC number) and `search_jlcpcb_parts` use a local copy of JLCPCB's database (`%APPDATA%/konnect/jlcpcb.db`, also read by `common/fab/make_parts.py`). The description line gives ratings, such as the DSK16's "1A 60V". If the tools are missing, read the database directly (SQLite, read only: table `components`, key `LCSC`).
 - **Datasheets:** the LCSC product page `https://www.lcsc.com/product-detail/<LCSC>.html` links the PDF. Direct PDF fetches often fail; LCSC's own viewer (`static.lcsc.com/.../pdfjs/web/viewer.html?file=...`) lets the JavaScript tool read the text with `PDFViewerApplication`. If a datasheet won't load, a web search for the part number and the rating usually finds a distributor listing (Mouser listed the 60 mA rating that ruled out C5210949).
 - **Samsung capacitor codes** (CL21A106KAYNNNE): 21 = 0805, A = X5R / B = X7R, 106 = 10 uF, K/M tolerance, then voltage: A = 25 V, B = 50 V, O = 16 V, P = 10 V, Q = 6.3 V.
 - **18650 cell prices:** 18650batterystore.com and liionwholesale.com, in the browser pane.

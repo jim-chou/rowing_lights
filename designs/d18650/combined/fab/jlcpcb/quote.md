@@ -2,7 +2,7 @@
 
 ## Online quote, 2026-12-10 about 3 pm Austin time (fifth quote)
 
-**Status:** JLCPCB's website, signed in, same options as before: 10 boards, white mask, black silkscreen, lead-free HASL, 1.6 mm, 1 oz, tented vias, Standard PCBA on both sides. Files: `gerbers.zip`, `bom.csv` and `cpl.csv` from this folder as committed in f900ac1, with every change listed under the fourth quote below. Not saved to the cart.
+**Status:** JLCPCB's website, signed in, same options as before: 10 boards, white mask, black silkscreen, lead-free HASL, 1.6 mm, 1 oz, tented vias, Standard PCBA on both sides. Files: `gerbers.zip`, `bom.csv` and `cpl.csv` from this folder as committed in f900ac1, with every change listed under the fourth quote below. Saved to the cart later the same day at the same price, then deleted from it by the user without ordering: $261.90 + $40.72 UPS Express Saver shipping (estimate) - $20.00 coupon = $282.62. Import duty, shown at checkout, was a little under $100 (read by the user).
 
 JLCPCB matched all 41 BOM lines (124 parts, 39 part numbers), including the new C917590 (J3, J4), C347475, C98190 and C17809. Unticked at first: BT1, J1/J2 and the three red LED lines, which share C2827313 ("Multiple lines in the BOM have been matched to the same part"). All were ticked. Every line's cost was read from the BOM step into `quote_lines.json`; they add up to the $113.00 below.
 

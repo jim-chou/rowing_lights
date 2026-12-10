@@ -10,7 +10,7 @@ stale when a design changes. Markdown as in report/mdconv.py; # here is the titl
 
 # Boat Light Design Report
 
-{{date}} · Jim
+{{date}} · Jim Chou
 
 This project is for designing navigation and stern lights for rowing shells.
 
