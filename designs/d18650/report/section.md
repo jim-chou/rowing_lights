@@ -200,14 +200,6 @@ Option A beats RowKraft from about 11 boats ($76.38 against $76.76 per boat) and
 - **Quote files:** the BOM and placement files were uploaded as they stood on Dec 9. JLCPCB's model of the cell holder BT1 is turned 90° from KiCad's footprint, so cpl.csv gives BT1 0° instead of the board's 90° (checked in JLCPCB's placement preview). Seventeen more parts' rotations are corrected in cpl.csv: D20-D23 and U2 on top; Q1-Q4, Q6, U9, U6, D28, D31, D32 and D35 turned 180°, and U1 and U5 turned 270°, on the bottom. A re-upload showed every polarized part's pin-1 or + mark on the right pad (see quote.md).
 - **Firm totals:** for other quantities, get a JLCPCB quote with delivered-duty-paid shipping, and a cell quote with shipping.
 
-## Sources and basis
-
-- designs/d18650/design.json: power, drivers, studies (sidelight_leds, sidelight_2nm, stern_white_leds, shared_white_driver, multichannel_drivers, charger_18650, runtime_ncr18650ga), open_decisions and key_figures. Each entry there names its datasheets.
-- designs/d18650/sim/README.md: mode-change simulation, Dec 8, 2026.
-- common/optics/sidelight_cylinder_model.py: the cylinder model behind the intensity figures.
-- [MYOUNG BH-18650-B1BA002 holder datasheet](https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2204021730_MYOUNG-BH-18650-B1BA002_C2988620.pdf)
-- Panasonic NCR18650GA datasheet and lygte-info.dk discharge measurements, for the cell.
-
 ## The light in its enclosure
 
 <!-- include: build/renders/enclosure.md -->
@@ -215,3 +207,12 @@ Option A beats RowKraft from about 11 boats ($76.38 against $76.76 per boat) and
 ## On a racing eight at night
 
 <!-- include: build/renders/eight.md -->
+
+## Sources and basis
+
+- designs/d18650/design.json: power, drivers, studies (sidelight_leds, sidelight_2nm, stern_white_leds, shared_white_driver, multichannel_drivers, charger_18650, runtime_ncr18650ga), open_decisions and key_figures. Each entry there names its datasheets.
+- designs/d18650/sim/README.md: mode-change simulation, Dec 8, 2026.
+- common/optics/sidelight_cylinder_model.py: the cylinder model behind the intensity figures.
+- [MYOUNG BH-18650-B1BA002 holder datasheet](https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2204021730_MYOUNG-BH-18650-B1BA002_C2988620.pdf)
+- Panasonic NCR18650GA datasheet and lygte-info.dk discharge measurements, for the cell.
+- designs/d18650/References.md: links to the web sources and component datasheets.

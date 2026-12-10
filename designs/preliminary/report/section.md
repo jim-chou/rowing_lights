@@ -233,21 +233,6 @@ All figures are estimates for ordering from JLCPCB to Austin, Texas. JLCPCB's pa
 - **Not included:** the enclosure, attaching the batteries, and any rework.
 - **Firm totals:** the Dec 8 quote was for 10 combined boards with assembly on both sides. For other quantities or the split boards, get a JLCPCB quote with delivered-duty-paid (DDP) shipping and a YDL checkout quote for the batteries.
 
-## Sources
-
-- [JLCPCB: Policy adjustments due to US tariffs on China](https://jlcpcb.com/news/logistics-update-us-china-tariff)
-- [JLCPCB: US tariff policy FAQ](https://jlcpcb.com/help/article/us-tariff-policy-faq)
-- [EEVblog forum: JLC tariffs etc. to US](https://www.eevblog.com/forum/manufacture/jlc-tarriffs-etc-to-us/)
-- [YDL 113442 1800 mAh battery](https://ydlbattery.com/products/ydlll-3-7v-1800mah-113442-rechargeable-lipo-battery)
-- [YDL shipping policy](https://ydlbattery.com/policies/shipping-policy)
-- [YDL: Tariff impact for US customers](https://ydlbattery.com/pages/tariff-impact-on-your-order-for-us-customers)
-- [Amtech: Low-volume PCB assembly in North America](https://buildamtech.com/low-volume-pcb-assembly-services-north-america/)
-- [Octopart: The 2026 tariff reset](https://octopart.com/pulse/p/tariff-reset-pcb-workarounds)
-- [MacroFab platform](https://www.macrofab.com/platform)
-- [RowKraft: The KraftLight Beacon](https://rowkraft.com/the-kraftlight-beacon/)
-- [OptoSupply OSW44L56A1A white straw-hat LED datasheet](https://dtsheet.com/model/2890349)
-- [OptoSupply OSCR56A1A red straw-hat LED datasheet](https://elektronik.ropla.eu/pdf/stock/ops/oscr56a1a-op.pdf)
-
 <!-- if: split -->
 ## Board differences
 
@@ -443,3 +428,18 @@ For this design, the cylinder model in "Runtime and visibility" gives 4.9 cd red
 ## On a racing eight at night
 
 <!-- include: build/renders/eight.md -->
+
+## Sources
+
+- [JLCPCB: Policy adjustments due to US tariffs on China](https://jlcpcb.com/news/logistics-update-us-china-tariff)
+- [JLCPCB: US tariff policy FAQ](https://jlcpcb.com/help/article/us-tariff-policy-faq)
+- [EEVblog forum: JLC tariffs etc. to US](https://www.eevblog.com/forum/manufacture/jlc-tarriffs-etc-to-us/)
+- [YDL 113442 1800 mAh battery](https://ydlbattery.com/products/ydlll-3-7v-1800mah-113442-rechargeable-lipo-battery)
+- [YDL shipping policy](https://ydlbattery.com/policies/shipping-policy)
+- [YDL: Tariff impact for US customers](https://ydlbattery.com/pages/tariff-impact-on-your-order-for-us-customers)
+- [Amtech: Low-volume PCB assembly in North America](https://buildamtech.com/low-volume-pcb-assembly-services-north-america/)
+- [Octopart: The 2026 tariff reset](https://octopart.com/pulse/p/tariff-reset-pcb-workarounds)
+- [MacroFab platform](https://www.macrofab.com/platform)
+- [RowKraft: The KraftLight Beacon](https://rowkraft.com/the-kraftlight-beacon/)
+- [OptoSupply OSW44L56A1A white straw-hat LED datasheet](https://dtsheet.com/model/2890349)
+- [OptoSupply OSCR56A1A red straw-hat LED datasheet](https://elektronik.ropla.eu/pdf/stock/ops/oscr56a1a-op.pdf)
