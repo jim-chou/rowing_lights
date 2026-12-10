@@ -122,7 +122,7 @@
       }
      },
      "loss_mW": 4.1,
-     "main_path_mm": 12.3,
+     "main_path_mm": 10.3,
      "main_widths_mm": [
       0.7,
       0.8,
@@ -139,7 +139,7 @@
       "dT_C": 1.51,
       "layer": "F.Cu"
      },
-     "L_series_nH": 6.7
+     "L_series_nH": 5.6
     }
    ],
    "copper_drop_mV": 52.9,
@@ -247,7 +247,7 @@
       }
      },
      "loss_mW": 2.03,
-     "main_path_mm": 12.3,
+     "main_path_mm": 10.3,
      "main_widths_mm": [
       0.7,
       0.8,
@@ -264,7 +264,7 @@
       "dT_C": 0.68,
       "layer": "F.Cu"
      },
-     "L_series_nH": 6.7
+     "L_series_nH": 5.6
     }
    ],
    "copper_drop_mV": 48.0,
@@ -277,22 +277,22 @@
  "gnd": {
   "nav": {
    "grid": {
-    "cells": 198088,
-    "iterations": 7806,
+    "cells": 196755,
+    "iterations": 7507,
     "pitch_mm": 0.2
    },
    "pad_mV": {
-    "U3.4": 3.27,
-    "R14.2": 2.86,
-    "R15.2": 2.94,
-    "U4.4": 1.63,
-    "R16.2": 2.47,
-    "R17.2": 2.45,
+    "U3.4": 3.29,
+    "R14.2": 2.87,
+    "R15.2": 2.96,
+    "U4.4": 1.64,
+    "R16.2": 2.48,
+    "R17.2": 2.46,
     "U2.4": 0.0,
     "U2.5": 0.0
    },
    "sense_gnd_offset_mV": {
-    "red": -0.413,
+    "red": -0.412,
     "gw": 0.838
    },
    "sense_error_pct": {
@@ -302,20 +302,20 @@
   },
   "stern": {
    "grid": {
-    "cells": 198088,
-    "iterations": 7790,
+    "cells": 196755,
+    "iterations": 7782,
     "pitch_mm": 0.2
    },
    "pad_mV": {
-    "U4.4": 2.16,
-    "R16.2": 1.13,
-    "R17.2": 1.11,
-    "Q1.2": 0.57,
+    "U4.4": 2.17,
+    "R16.2": 1.14,
+    "R17.2": 1.12,
+    "Q1.2": 0.6,
     "U2.4": 0.0,
     "U2.5": 0.0
    },
    "sense_gnd_offset_mV": {
-    "gw": -1.032
+    "gw": -1.033
    },
    "sense_error_pct": {
     "gw": -0.52
@@ -1195,7 +1195,7 @@
     }
    },
    "loss_mW": 14.27,
-   "main_path_mm": 10.3,
+   "main_path_mm": 12.3,
    "main_widths_mm": [
     0.7,
     0.8,
@@ -1212,7 +1212,7 @@
     "dT_C": 6.23,
     "layer": "F.Cu"
    },
-   "L_series_nH": 5.6
+   "L_series_nH": 6.7
   }
  ],
  "red_string_balance": {

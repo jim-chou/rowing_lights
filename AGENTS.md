@@ -52,7 +52,7 @@ Use the built-in browser pane (the `mcp__Claude_Browser__*` tools). The user is 
 3. Options used so far: **PCB Qty 10**, **PCB Color White** (silkscreen switches to black by itself), **Surface Finish LeadFree HASL**, 1.6 mm, 1 oz, tented vias, everything else default. Clicking the option text with JavaScript did not stick for the finish; click the button (find it with `find "LeadFree HASL"`) and check the screenshot.
 4. Turn on **PCB Assembly** (the switch at the bottom of the PCB options), choose **Standard**, **Assembly Side: Both Sides**, PCBA Qty 10. Read the PCB price from "Charge Details", then click **NEXT** (goes to the assembly-file step, not the cart).
 5. On the next page click **NEXT** again to reach the Bill of Materials step. Put `bom.csv` in the first file input and `cpl.csv` in the last one, the same way as the gerbers, then click **Process BOM**. Wait about 15 s.
-6. Every BOM line should be matched. Three lines come up unticked with quantity 0 every time: **BT1** (C2988620, cell holder, flagged "difficult"), **D31/D33** (C440441) and **J1/J2** (C3020034). Tick them. Every line ticked means none is left out: 42 BOM lines (118 parts) at the 2026-12-09 4:30 pm quote, 40 lines (120 parts, 39 part numbers) in today's `bom.csv` (`design.json` `changed_after_quote`; D31 and D33 share a part number on two lines).
+6. Every BOM line should be matched. Three lines come up unticked with quantity 0 every time: **BT1** (C2988620, cell holder, flagged "difficult"), **D31/D33** (C440441) and **J1/J2** (C3020034). Tick them. Every line ticked means none is left out: 42 BOM lines (118 parts) at the 2026-12-09 4:30 pm quote, 39 lines (122 parts, 38 part numbers) in today's `bom.csv` (`design.json` `changed_after_quote`; D31 and D33 share a part number on two lines).
 7. **NEXT** to Component Placements. Zoom on the LEDs and ICs and compare with the last check (the cathode marks). **NEXT** to Quote & Order and read "Charge Details": setup, stencil, components, feeders loading ($1.55 per part number), SMT assembly, packaging, special components fee, total. **Do not press SAVE TO CART.**
 8. Stop the file server. Reset the viewport if you resized it (`resize_window` preset desktop).
 
@@ -108,6 +108,7 @@ d18650: `designs/d18650/sim/README.md` lists the scripts and commands. Run from 
     ../../../.venv/Scripts/python.exe -I swap.py cases_swap_c22.json
     ../../../.venv/Scripts/python.exe -I swap.py cases_swap_ao3400a.json
     ../../../.venv/Scripts/python.exe -I drivers.py cases_drv.json results_drivers.json   (about 10 minutes)
+    ../../../.venv/Scripts/python.exe -I revpol.py   (prints only)
 
 Run the set in the background. Then `git diff --stat sim/results_*.json`: only the files that changed need checking against `sim/README.md` and the review notes (`review/power_paths_2026-12-09.md` quotes the paths results). A routing change moves `paths`; the others depend on the circuit, not the copper.
 

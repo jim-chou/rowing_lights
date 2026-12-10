@@ -12,6 +12,10 @@ Also since this quote (DA-14, not yet re-quoted): R9 to 5.1 ohm on the R16/R17 l
 
 Also since this quote (review fixes DA-15 to DA-17, not yet re-quoted): R39 and R40 added on the 5.1k line (C27834), R23 moved from the 1M to the 100k line (C149504), R8 and R11 moved to the cell contacts (R8 is now on the bottom side). `bom.csv` still has 40 lines on 39 part numbers, now 120 parts; about $0.15 more per 10-board order. Check the four changed `cpl.csv` rows (R8, R11, R39, R40) in the placement preview at the next quote.
 
+Also since this quote (review fixes DA-18 to DA-20, not yet re-quoted): R31 82k to 100k on the R5 line (C149504), removing C17840; R24 1k to 5.1k on the R1 line (C27834); C14 to 22uF on the C21 line (C45783); Q3's source rerouted (`gerbers.zip` copper and plated drill files, three more vias). `bom.csv` now has 39 lines on 38 part numbers, still 120 parts. No part moved, so `cpl.csv` is unchanged. By `report/cost_model.py`, about $1 less per 10-board order (one feeder fee less, dearer C14).
+
+Also since this quote (DA-18, not yet re-quoted): R41 added on the 5.1k line (C27834) and D36 on the D34/D35 line (C22466351), both on the bottom side near R11. `bom.csv` still has 39 lines on 38 part numbers, now 122 parts; `cpl.csv` has the two new rows, with D36 at 0° like D35 (same orientation on the board); `gerbers.zip` regenerated (bottom copper, mask, paste and silkscreen changed). About $0.35 more per 10-board order at the quote's line prices. Check D36's cathode mark and R41 in the placement preview at the next quote.
+
 | Item | Price | Change |
 | --- | --- | --- |
 | **PCB (10 boards)** | **$13.00** | none |

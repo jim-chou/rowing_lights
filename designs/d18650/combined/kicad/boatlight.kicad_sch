@@ -11365,6 +11365,27 @@
 		)
 		(uuid "5392ae84-7130-46cd-8694-823e23aa41d9")
 	)
+	(wire
+		(pts
+			(xy 297.18 118.11)
+			(xy 297.18 115.57)
+		)
+		(uuid "4bfbfdfc-cbe7-4370-876f-ee4330846d8c")
+	)
+	(wire
+		(pts
+			(xy 297.18 125.73)
+			(xy 297.18 129.54)
+		)
+		(uuid "2336593c-fb39-4c0e-b741-6966a816dbdf")
+	)
+	(wire
+		(pts
+			(xy 297.18 137.16)
+			(xy 297.18 139.7)
+		)
+		(uuid "3bd65645-3f4c-418c-b2d1-7c07dffbb7c4")
+	)
 	(text "RED SIDELIGHT (PORT)"
 		(at 15.24 154.94 0)
 		(effects
@@ -11528,17 +11549,6 @@
 		)
 		(uuid "28ad3556-8151-4ae9-863e-41a1dbb8199e")
 	)
-	(text "Charger: IP2312U buck, 4.2 V\nRICHG = R5 100k || R30 1M = 90.9k: 1.49 A\nTH1 100k B3950 NTC at the cell || R31 82k:\n  0 C no charge, 43 C half rate, 44.5 C stop\nR32 0.5 + C24 BAT filter, R29 TEST to VBAT\nR28 2.2 + C23 10uF VBUS snubber"
-		(at 350.52 49.53 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(italic yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "cc011433-b0c6-4fc2-8d8c-140b4cb8aa91")
-	)
 	(text "D31 red (charging): D1 pin,\n  R6 470 ohm (current set by IP2312U pin)\nD32 green (full): D2 pin drives Q8\n  (R33 100k pull-down); VBUS,\n  R7 || R36-R38 = 118 ohm, D32, Q8: ~16 mA"
 		(at 325.12 88.9 0)
 		(effects
@@ -11561,7 +11571,51 @@
 		)
 		(uuid "e35ebb0e-b98b-45a7-aa24-d4e22761522e")
 	)
-	(text "Reverse polarity: AO3401A high side, AO3400A gate pull"
+	(text "R39, R40: bleed an unused port's VBUS to 0 V"
+		(at 50.8 27.94 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "5af544dc-68fd-4fe9-936d-f058b972e236")
+	)
+	(text "Reset squaring: U5D + U5C turn NCLR into a fast clear edge for U8,"
+		(at 121.92 62.23 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "212573de-2ce6-4aef-9db9-2830985765c4")
+	)
+	(text "U5E + U5F do the same from PWR_CLR for U6."
+		(at 121.92 64.262 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "e6a49964-d0e4-4347-af79-58c31136d8bc")
+	)
+	(text "Charger: IP2312U buck, 4.2 V\nRICHG = R5 100k || R30 1M = 90.9k: 1.49 A\nTH1 100k B3950 NTC at the cell || R31 100k:\n  11 C no charge, 45 C half rate, 48 C stop\nR32 0.5 + C24 BAT filter, R29 TEST to VBAT\nR28 2.2 + C23 10uF VBUS snubber"
+		(at 350.52 49.53 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "205f8fcb-38c5-4945-9f78-e7a4f53c315d")
+	)
+	(text "Reverse polarity: AO3401A high side, AO3400A gate pull\n(Q3 source at the cell's -, through R11)"
 		(at 307.34 93.98 0)
 		(effects
 			(font
@@ -11570,7 +11624,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "7283da6d-daf7-4a09-9f74-efec2c741f90")
+		(uuid "97d6beac-1ad8-4cf3-80f4-4eaaed9775ad")
 	)
 	(label "VOUT_RED"
 		(at 25.4 173.99 0)
@@ -11941,16 +11995,6 @@
 			(justify left bottom)
 		)
 		(uuid "5a998083-67a4-45bb-8f5e-a69b5756b755")
-	)
-	(label "GND"
-		(at 325.12 137.16 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5d2124e4-8831-4825-ade9-7eab6d81fbf1")
 	)
 	(label "VLED"
 		(at 33.02 142.24 0)
@@ -13164,22 +13208,41 @@
 		)
 		(uuid "c2552dbb-5ad0-4646-ae20-ec5938e0ef83")
 	)
+	(label "WRONG_POL_A"
+		(at 325.12 137.16 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "210ab86e-32a1-42af-a0f7-622dbe8e7c48")
+	)
+	(label "BAT_N"
+		(at 297.18 115.57 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "df883b04-58aa-4797-9f7a-e6f67c3510b3")
+	)
+	(label "GND"
+		(at 297.18 139.7 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f66d78a2-d6ba-4c7c-876a-013175617c55")
+	)
 	
-  
-  (text "R39, R40: bleed an unused port's VBUS to 0 V"
-    (at 50.8 27.94 0)
-    (effects (font (size 1.27 1.27) (italic yes)) (justify left bottom))
-    (uuid "5af544dc-68fd-4fe9-936d-f058b972e236")
-  )
-  (text "Reset squaring: U5D + U5C turn NCLR into a fast clear edge for U8,"
-    (at 121.92 62.23 0)
-    (effects (font (size 1.27 1.27) (italic yes)) (justify left bottom))
-    (uuid "212573de-2ce6-4aef-9db9-2830985765c4")
-  )
-  (text "U5E + U5F do the same from PWR_CLR for U6."
-    (at 121.92 64.262 0)
-    (effects (font (size 1.27 1.27) (italic yes)) (justify left bottom))
-    (uuid "e6a49964-d0e4-4347-af79-58c31136d8bc")
+  (text "R41, D36: hold U2's VM near 0 V\nwith a reversed cell and USB in"
+    (at 262.89 139.7 0)
+    (effects (font (size 1.27 1.27) (italic yes) (color 0 0 194 1)) (justify left bottom))
+    (uuid "741417a2-5843-4e8b-a91d-5bd381a44219")
   )(symbol
 		(lib_id "Device:LED")
 		(at 88.9 213.36 90)
@@ -14190,7 +14253,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2uF 50V"
+		(property "Value" "22uF"
 			(at 290.195 210.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14234,7 +14297,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C377773"
+		(property "LCSC" "C45783"
 			(at 289.56 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -14245,7 +14308,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21A225KBQNNNE"
+		(property "MPN" "CL21A226MAQNNNE"
 			(at 289.56 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -17193,7 +17256,7 @@
 				)
 			)
 		)
-		(property "Value" "82k"
+		(property "Value" "100k"
 			(at 238.76 66.04 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17236,7 +17299,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17840"
+		(property "LCSC" "C149504"
 			(at 238.76 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -17247,7 +17310,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F8202T5E"
+		(property "MPN" "0805W8F1003T5E"
 			(at 238.76 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -22122,7 +22185,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "5.1k"
 			(at 297.18 203.2 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22165,7 +22228,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17513"
+		(property "LCSC" "C27834"
 			(at 297.18 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -22176,7 +22239,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F1001T5E"
+		(property "MPN" "0805W8F5101T5E"
 			(at 297.18 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -29280,6 +29343,202 @@
 			(project "boatlight"
 				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
 					(reference "R40")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 297.18 121.92 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b1a99141-3e5d-405f-88fd-a3f1ee5f6076")
+		(property "Reference" "R41"
+			(at 299.212 121.92 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "5.1k"
+			(at 297.18 121.92 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 297.18 121.92 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 297.18 121.92 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 297.18 121.92 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C27834"
+			(at 297.18 121.92 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F5101T5E"
+			(at 297.18 121.92 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 297.18 121.92 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "R41")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 297.18 133.35 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ede08318-676a-49b1-9d2f-ca6f6acdd636")
+		(property "Reference" "D36"
+			(at 302.26 132.08 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Schottky 60V 1A"
+			(at 308.61 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-123F"
+			(at 297.18 133.35 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 297.18 133.35 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Diode"
+			(at 297.18 133.35 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" "D"
+			(at 297.18 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 297.18 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22466351"
+			(at 297.18 133.35 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "DSK16"
+			(at 297.18 133.35 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "hongjiacheng"
+			(at 297.18 133.35 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "D36")
 					(unit 1)
 				)
 			)

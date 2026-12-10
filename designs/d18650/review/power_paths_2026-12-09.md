@@ -2,13 +2,13 @@
 
 Scripts: `sim/paths_dump.py` reads the routed board (KiCad python, read-only) and `sim/paths.py` (repo venv) solves it. Results are in `sim/results_paths.json`.
 
-All current figures below are for the board as it stands (141 vias; DRC 0 errors, 0 warnings, 0 unconnected, parity 0) and were regenerated on 2026-12-09 after the last rerouting (DA-15 to DA-17) and with the 117 mA stern current (R9 5.1 ohm). Arcs are modelled as short chords. The findings keep the figures from the time of each fix.
+All current figures below are for the board as it stands (144 vias; DRC 0 errors, 0 warnings, 0 unconnected, parity 0) and were regenerated on 2026-12-09 after the last rerouting (DA-18, after DA-15 to DA-17) and with the 117 mA stern current (R9 5.1 ohm). Arcs are modelled as short chords. The findings keep the figures from the time of each fix.
 
 ## Method
 
 - **Traces:** each net is solved as a resistor network of its own tracks, vias and pads, with every load current applied at once. Shared trunks and branches are therefore handled exactly.
 - **Copper:** 1 oz (35 um), 0.491 mohm per square at 25 °C. Resistance rises about 0.4 % per °C.
-- **Vias:** all 141 are 0.3 mm drill / 0.6 mm pad. Assuming 20 um barrel plating on a 1.6 mm board:
+- **Vias:** all 144 are 0.3 mm drill / 0.6 mm pad. Assuming 20 um barrel plating on a 1.6 mm board:
   - 1.56 mohm and 1.3 nH each;
   - 1.45 A for a 10 °C rise (IPC-2221 external fit), or 0.73 A using the conservative internal-layer constant.
 - **GND return:** solved on a 0.2 mm grid of the real copper, covering both pours, tracks and pads joined by the GND vias. The return currents go in at the driver and sense-resistor pads and come out at U2's VM pins, where GND meets the cell's protection switch. A 0.4 mm grid gives 7 % less, so the true values are a few percent higher.
@@ -30,7 +30,7 @@ All current figures below are for the board as it stands (141 vias; DRC 0 errors
 | Q2 -> Q6, VBAT | 6.6 mm | 0.8 mm | 2 groups | 4.4 mV | 4 mW | +1.2 °C | 4 nH |
 | Q6 -> L1 (red), VLED | 37.7 mm | 0.8 / 0.6 mm | 2 groups | 23.0 mV | 20 mW | +1.9 °C (0.6 mm piece) | 22 nH |
 | Q6 -> L2 (green/white), VLED | | | | 29.8 mV | | | |
-| U2 -> cell - (BAT_N) | 12.3 mm | 0.7 / 0.8 / 1.0 mm | 0 | 5.1 mV | 4 mW | +1.5 °C | 7 nH |
+| U2 -> cell - (BAT_N) | 10.3 mm | 0.7 / 0.8 / 1.0 mm | 0 | 5.1 mV | 4 mW | +1.5 °C | 6 nH |
 | GND return, drivers -> U2 (pours) | | | | 3.3 mV | | | |
 
 In stern (0.57 A, red off), the VLED run to L2 is 83 mm long: Q6 is near the top and L2 near the bottom. It drops 32 mV and has about 47 nH.

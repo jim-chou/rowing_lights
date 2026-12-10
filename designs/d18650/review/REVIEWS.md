@@ -25,7 +25,7 @@ Basis: `designs/d18650/design.json` (`power`, `drivers`, `studies`, `cost_review
 | ID | Status | Date | Item | Outcome | Source |
 | --- | --- | --- | --- | --- | --- |
 | DA-1 | Decided | 2026-12-08 | Cell | One 18650 in a MYOUNG BH-18650-B1BA002 holder (BT1) on the green face; reference cell NCR18650GA (3300 mAh rated). Fits the 55 mm bore with 1.2–1.5 mm clearance | `design.json` `studies.cell_position` |
-| DA-2 | Decided | 2026-12-08 | Charger | IP2312U synchronous buck at 1.5 A replaces the TP4056 at 580 mA: 2.2–2.6 h to full; NTC on the holder stops charging below 0 °C and above about 45 °C | `design.json` `power.charger`, commit 97bdca8 |
+| DA-2 | Decided | 2026-12-08 | Charger | IP2312U synchronous buck at 1.5 A replaces the TP4056 at 580 mA: 2.2–2.6 h to full; NTC on the holder stops charging below 0 °C and above about 45 °C (about 11 and 48 °C since DA-19) | `design.json` `power.charger`, commit 97bdca8 |
 | DA-3 | Decided | 2026-12-08 | Cell protection | XB5352A single chip replaces DW01A + S8205A + resistor: same thresholds and about 3 A overcurrent, fewer parts | `design.json` `protection_single_chip`, commit 029b238 |
 | DA-4 | Decided | 2026-12-08 | Recharging a tripped pack | R26 VBAT–BAT_RAW kept (from PR-M2); 100 kΩ since 2026-12-09 (DA-14), 47 kΩ before. Accepted that a newly inserted cell may need one charger connection before the light works | `design.json` `protection_jump_start` |
 | DA-5 | Decided | 2026-12-08 | Sidelights sized for 2 nm (eights are 12–20 m) | 12 red S2-2835SRTA-150mA in two strings at 111 mA total; 3 green OSRAM LV CRBP.01 at 78 mA. Worst case about 4.4 cd red and 4.7 cd green dead ahead (minimum 4.3 cd) | `design.json` `studies.sidelight_2nm`, `drivers` |
@@ -41,10 +41,13 @@ Basis: `designs/d18650/design.json` (`power`, `drivers`, `studies`, `cost_review
 | DA-15 | Fixed | 2026-12-09 | Raw cell voltage on about 100 mm of signal track (schematic review) | The protector U2 sits on the low side, so a fault between BAT_RAW and BAT_N bypasses it. R8 (470 Ω, U2 supply) moved to the cell + end and R11 (1 kΩ, wrong-polarity LED) to the cell − end, so the long runs are limited to about 9 mA and 4 mA. No fuse (user decision); a short at the cell or holder contacts stays unprotected | `design.json` `power.cell_protection`, `power.indicators` |
 | DA-16 | Fixed | 2026-12-09 | Unused USB port's VBUS floats up through D28/D29 leakage (schematic review) | R39 and R40, 5.1 kΩ from VBUS_J1 and VBUS_J2 to GND, on the R1–R4 line | `design.json` `power.usb_inputs` |
 | DA-17 | Fixed | 2026-12-09 | Weak and slow resets (schematic review) | R23 1 MΩ → 100 kΩ, so about 1 µA of leakage no longer matters; costs about 30 µA below a 3.0 V cell. PWR_CLR and NCLR now reach U6 and U8 through the four spare gates of U5, since the 74LVC1G74 wants edges faster than 10 ns/V. The preliminary design still has the 1 MΩ and the slow edges | `design.json` `drivers.control` |
+| DA-18 | Fixed | 2026-12-09 | Reversed cell with USB connected (design review) | With USB in, VBAT held Q3 and Q2 on whatever the cell's polarity, and U2's VM pin saw about −8.4 V (rated −6 V) straight from the charger. Q3's source moved from GND to WRONG_POL_A, so a reversed cell always turns Q2 off. R41 (5.1 kΩ) in series with D36 (DSK16 Schottky), from BAT_N to GND, then holds VM near −0.5 V; without them it would read −6.3 to −8.4 V through R26 and, for about a second, C14 through R24. D36 blocks the other way, so U2's cutoff still holds (4 µA from the cell, assuming 1 µA of diode leakage: check on the first board). A 100 kΩ from BAT_N to GND was simulated and rejected: VM stays below −6 V for 0.6–0.9 s, and the cell loses 16 µA instead of 3 µA after the protector cuts off. A cell below Q3's threshold (0.65–1.45 V) no longer recharges; one tripped at 2.4 V still does | `sim/revpol.py`, `design.json` `power.reverse_polarity` |
+| DA-19 | Fixed | 2026-12-09 | Charging allowed down to 0 °C (design review) | The NCR18650GA is rated for charging at 10–45 °C. R31 82 → 100 kΩ: no charge below about 11 °C, half current from 45 °C, stop at 48 °C, at the thermistor (calculated). TH1 may read warmer than the cell; measure on the first board | `design.json` `power.charger` |
+| DA-20 | Fixed | 2026-12-09 | A knock that breaks the cell contact for 1–2 ms switched the light off (design review) | R24 1 → 5.1 kΩ and C14 2.2 → 22 µF at U9's input: rides through about 20 ms at a 3.2 V cell and 80 ms at 4.1 V (calculated, less with C14's derating). The light also ignores SW1 for a few tenths of a second after a cell is fitted | `design.json` `drivers.control` |
 
 ## Layout, routing and power-path reviews
 
-Reviews: `designs/d18650/review/routing_2026-12-09.md`, `designs/d18650/review/power_paths_2026-12-09.md`. Final state: ERC 0, DRC 0 errors, 0 unconnected, schematic parity clean; 141 vias.
+Reviews: `designs/d18650/review/routing_2026-12-09.md`, `designs/d18650/review/power_paths_2026-12-09.md`. Final state: ERC 0, DRC 0 errors, 0 unconnected, schematic parity clean; 144 vias.
 
 | ID | Status | Date | Item | Outcome | Source |
 | --- | --- | --- | --- | --- | --- |
@@ -107,6 +110,7 @@ ngspice transients through KiCad 10's `ngspice.dll`, and DC network solves in Py
 | `swap.py`, `cases_swap_ao3400a.json` | The same mode change with AO3400A for Q4/Q5, with and without gate resistors | Worst case 1.33 A green and 3.2 V on FB (over the 3.0 V maximum) without gate resistors; 0.69 A and 1.76 V with 100 kΩ on both. AO3422 kept (DA-13) | 2026-12-09, as above |
 | `ringing.py` → `results_ringing.json` | Switch-node ringing of U3/U4 at turn-off with the routed boost output-loop inductance | 250–330 MHz, clear of marine VHF; peaks 13.8–19.4 V against the 40 V switch rating (DL-3) | 2026-12-09 (f50c0e4) |
 | `paths_dump.py` (KiCad Python, reads the board) and `paths.py` → `results_paths.json` | DC network solve of the routed copper: drops, heating, via currents, inductance, GND return on a 0.2 mm grid | Driver input 2.76 V (nav) and 2.82 V (stern) at a 3.0 V cell; every power via at most 0.25 A in nav and 0.5 A charging; LED current error from GND offset under 0.6 % (DL-5 to DL-8, DL-14, DL-15) | 2026-12-09, rerun after the DA-15 to DA-17 rerouting and with 117 mA stern on both sides of the drivers |
+| `revpol.py` | Reverse-polarity switch, protector and USB in either order of connection, with Q3's source at GND and at WRONG_POL_A, and with and without R41 and D36 | Reversed cell with USB: Q2 on and VM −8.4 V before; Q2 off now, and R41 with D36 holds VM near −0.5 V after a spike under 0.1 ms (DA-18). 100 kΩ from BAT_N to GND rejected. Normal use and a tripped 2.3 V cell are unchanged | 2026-12-09 |
 
 ### Studies and analyses
 
@@ -125,7 +129,7 @@ Most of these are notes in `designs/d18650/design.json` (key in brackets).
 | Single-chip cell protector | `protection_single_chip` | XB5352A replaces DW01A + S8205A (DA-3) |
 | Cost review of the schematic | `cost_review` | Basic-part swaps and removals done; three cuts rejected (DA-9, DA-10) |
 | Early 18650 options with resistor drive | `studies.resistor_drive_runtime_h`, `studies.cost_vs_preliminary` | Superseded by the TPS61165 design |
-| Production cost from the JLCPCB quote of 2026-12-09, 4:30 pm; cell price from two retailers | `combined/fab/jlcpcb/quote.md`, `report/cost_model.py` | At 10 boats A $78.81, B $86.01 per boat delivered, with the DA-14 to DA-17 changes (CM-3, CM-4) |
+| Production cost from the JLCPCB quote of 2026-12-09, 4:30 pm; cell price from two retailers | `combined/fab/jlcpcb/quote.md`, `report/cost_model.py` | At 10 boats A $78.78, B $85.74 per boat delivered, with the DA-14 to DA-20 changes (CM-3, CM-4) |
 | JLCPCB placement-preview check of every polarised part | `combined/fab/jlcpcb/quote.md` | 18 rotations corrected in `cpl.csv` (DF-1, DF-2) |
 | Renders: light in its tube, on a racing eight | `report/section.md` "The light in its enclosure", "On a racing eight at night", `common/render/` | Built from the routed board |
 
@@ -156,3 +160,5 @@ Most of these are notes in `designs/d18650/design.json` (key in brackets).
 | 2026-12-09 | R7 and R36–R38 moved as a row toward the board edge (x 44.75–53.75); R38's reference placed like the others; 'Port' silk label centred; gerbers and the four cpl.csv rows updated; DRC clean | |
 | 2026-12-09 | R9 5.1 Ω, R20/R21/R25/R26 100 kΩ, C5/C8/C14 X5R Basic (DA-14); TP1–TP4 labels turned upright on the port face; sims rerun | |
 | 2026-12-09 | Schematic review fixes (DA-15 to DA-17): R8, R11 moved to the cell contacts, R39/R40 added, R23 100 kΩ, resets through U5C–U5F; those nets rerouted; gerbers, BOM and CPL updated; `sim/paths.py` rerun; ERC and DRC clean | |
+| 2026-12-09 | Design review fixes (DA-18 to DA-20): Q3 source to WRONG_POL_A, R31 100 kΩ, R24 5.1 kΩ, C14 22 µF; Q3 rerouted (3 more vias); gerbers and BOM updated; `sim/paths.py` rerun, `sim/revpol.py` added; ERC and DRC clean | |
+| 2026-12-09 | R41 and D36 added, BAT_N to GND (DA-18 closed); placed by R11 on the back, no new vias; gerbers, BOM and CPL updated; `sim/paths.py` and `sim/revpol.py` rerun; ERC and DRC clean | |

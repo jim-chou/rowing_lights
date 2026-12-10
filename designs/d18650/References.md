@@ -75,8 +75,8 @@ The LCSC links use LCSC's part number, which is also the JLCPCB part number.
 | --- | --- | --- | --- |
 | U3, U4 | TI TPS61165DBVR | Constant-current boost drivers: U3 red, U4 green and white | [TI (SLVS790)](https://www.ti.com/lit/ds/symlink/tps61165.pdf), [LCSC C58756](https://www.lcsc.com/datasheet/C58756.pdf) |
 | L1, L2 | cjiang FNR5040S220MT | Boost inductors, 22 µH | [LCSC C167971](https://www.lcsc.com/datasheet/C167971.pdf) |
-| D34, D35 | DSK16 | Boost diodes, 60 V 1 A Schottky | [LCSC C22466351](https://www.lcsc.com/datasheet/C22466351.pdf) |
-| C5, C8 (and C14) | Samsung CL21A225KBQNNNE | Boost output capacitors, 2.2 µF 50 V (C14: filter at U9's input) | [LCSC C377773](https://www.lcsc.com/datasheet/C377773.pdf) |
+| D34–D36 | DSK16 | Boost diodes, and the reversed-cell clamp with R41 (D36), 60 V 1 A Schottky | [LCSC C22466351](https://www.lcsc.com/datasheet/C22466351.pdf) |
+| C5, C8 | Samsung CL21A225KBQNNNE | Boost output capacitors, 2.2 µF 50 V | [LCSC C377773](https://www.lcsc.com/datasheet/C377773.pdf) |
 | Q4, Q5 | AOS AO3422 | Switch the green and white strings | [AOS](http://www.aosmd.com/pdfs/datasheet/AO3422.pdf), [LCSC C37130](https://www.lcsc.com/datasheet/C37130.pdf) |
 | Q1, Q3, Q7, Q8 | AOS AO3400A | Stern current step, reverse-cell gate, red disable, "Full" LED (N-channel) | [AOS](http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf), [LCSC C20917](https://www.lcsc.com/datasheet/C20917.pdf) |
 
