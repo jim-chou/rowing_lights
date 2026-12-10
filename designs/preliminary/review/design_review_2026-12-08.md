@@ -2,14 +2,14 @@
 
 **Date:** 2026-12-08
 **Paths:** relative to `designs/preliminary/`, where this review now lives, unless they start with `common/` or `report/`. The repository was rearranged after the review; only the paths in this file were changed.
-**Design reviewed:** `combined/kicad/boatlight.kicad_sch` and `boatlight.kicad_pcb` as saved (board file 2026-12-08 00:26, commit `8545725`; working tree clean).
+**Design reviewed:** `combined/kicad/boatlight.kicad_sch` and `boatlight.kicad_pcb` as saved (board file 2026-12-08 00:26, commit `27d98aa`; working tree clean).
 **Fab files reviewed:** `combined/fab/jlcpcb/` and `combined/fab/pcbway/`.
 **Scope:** the review itself was read-only. Afterwards, at the user's request, the nine sidelight LEDs were moved and re-routed on 2026-12-08 (see M3, "Change made").
-**Status updated:** 2026-12-08, after the fixes. The board, the fab files and the notes were checked again as of commit `aced7a7`. `combined/fab/` has been re-exported and matches the board.
+**Status updated:** 2026-12-08, after the fixes. The board, the fab files and the notes were checked again as of commit `e89aa12`. `combined/fab/` has been re-exported and matches the board.
 
 ## Status after the fixes (2026-12-08)
 
-The board was changed after this review (commits `f5460bb` and `160c4a6`), and the simulations and documents were brought up to date (`db2d658` to `aced7a7`, plus a final cleanup on the same day). This section records a second full check of that state. The sections below it are the original review, with each item marked fixed or open.
+The board was changed after this review (commits `7f9afa8` and `961c439`), and the simulations and documents were brought up to date (`6bce517` to `e89aa12`, plus a final cleanup on the same day). This section records a second full check of that state. The sections below it are the original review, with each item marked fixed or open.
 
 ### Checks repeated on the final board
 
@@ -253,7 +253,7 @@ Only the position across the board width matters. Position along the length chan
 - The red and green LEDs are therefore no longer back to back.
 - The LED string tracks were re-routed on their own layers, 0.4 mm wide as before, with no new vias. Nothing else moved.
 - Checked with Konnect after saving: DRC 0 violations, 0 unconnected, 0 schematic-parity items (zones refilled); ERC 0. A comparison with the saved copy from before shows only those nine positions and their tracks differ.
-- `combined/fab/` was out of date after this change. It was re-exported in commit `f5460bb`.
+- `combined/fab/` was out of date after this change. It was re-exported in commit `7f9afa8`.
 
 Before and after, in cd, at 0° / 10° / 30° / 90° from the bow:
 
@@ -398,7 +398,7 @@ Before and after, in cd, at 0° / 10° / 30° / 90° from the bow:
 
 ### S11. Simulation notes and title block are out of date (fixed)
 
-- R3 is 5.1 Ω (39.2 mA white) since commit `f235aba`; `common/sim/drivers.py` and `sim/README.md` still use 4.7 Ω (42.5 mA). The cost report already uses 39.2 mA.
+- R3 is 5.1 Ω (39.2 mA white) since commit `726f8c4`; `common/sim/drivers.py` and `sim/README.md` still use 4.7 Ω (42.5 mA). The cost report already uses 39.2 mA.
 - The schematic title block says "3x red OSLON LJ CRBP 625nm" on B.Cu; the board has six S2-2835 red LEDs.
 - The `BOARD_DIM` text variable says 55.8 × 109.2 × 1.75 mm; the outline is 55.0 × 109.0 mm, 1.6 mm thick.
 

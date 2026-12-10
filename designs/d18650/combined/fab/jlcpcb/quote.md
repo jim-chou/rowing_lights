@@ -2,7 +2,7 @@
 
 ## Online quote, 2026-12-09 about 4:30 pm Austin time (third quote)
 
-**Status:** JLCPCB's own quote page, signed in, same options as before: 10 boards, white mask, black silkscreen, lead-free HASL, 1.6 mm, 1 oz, tented vias, Standard PCBA on both sides. Files: `gerbers.zip`, `bom.csv`, `cpl.csv` from this folder as committed in 1898355 (the RC snubbers R34/C25 and R35/C26, the part-number merge of C4/C7, C14 and R6/R7 with R36-R38, standard 2 mm-mask fiducials, test pads). Not saved to the cart.
+**Status:** JLCPCB's own quote page, signed in, same options as before: 10 boards, white mask, black silkscreen, lead-free HASL, 1.6 mm, 1 oz, tented vias, Standard PCBA on both sides. Files: `gerbers.zip`, `bom.csv`, `cpl.csv` from this folder as committed in 634aff3 (the RC snubbers R34/C25 and R35/C26, the part-number merge of C4/C7, C14 and R6/R7 with R36-R38, standard 2 mm-mask fiducials, test pads). Not saved to the cart.
 
 JLCPCB matched all 42 BOM lines (118 parts). The same three lines came up unticked as before (BT1, D31/D33, J1/J2) and were ticked; JLCPCB pools D31 and D33 under one part number, so it bills 41 items. The placement preview showed every part on its pads on both sides, polarity marks as before. Every line's cost was read from the BOM step into `quote_lines.json`; they add up to the $124.59 below.
 
@@ -27,7 +27,7 @@ Build time PCB 24 hours at no charge, assembly 3-4 days ($49.63 more for 2-3 day
 
 ## Online quote, 2026-12-09 about 1:05 pm Austin time (re-quote)
 
-**Status:** JLCPCB's own quote page, signed in, same options as the first quote below: 10 boards, white mask, black silkscreen, lead-free HASL, 1.6 mm, tented vias, Standard PCBA on both sides. Files: `gerbers.zip`, `bom.csv`, `cpl.csv` from this folder as committed in f4762a0 (in-pad vias moved, U6/U8 mask expansion 0, white LEDs 3000 K C5220765). Not saved to the cart.
+**Status:** JLCPCB's own quote page, signed in, same options as the first quote below: 10 boards, white mask, black silkscreen, lead-free HASL, 1.6 mm, tented vias, Standard PCBA on both sides. Files: `gerbers.zip`, `bom.csv`, `cpl.csv` from this folder as committed in 7b8dc2d (in-pad vias moved, U6/U8 mask expansion 0, white LEDs 3000 K C5220765). Not saved to the cart.
 
 JLCPCB matched all 44 BOM lines, including C5220765 for D20-D27. The same three lines came up unticked as before (BT1, D31/D33, J1/J2) and were ticked. The placement preview drew the white LEDs as before.
 
@@ -50,7 +50,7 @@ Build time PCB 24 hours at no charge (the page offered it free this time), assem
 
 ## First quote, 2026-12-09 about 11:25 am Austin time
 
-**Status:** JLCPCB's own quote page, signed in, with the same options as the preliminary board's quote: 10 boards, white mask, black silkscreen, lead-free HASL, Standard PCBA on both sides. Files: `gerbers.zip`, `bom.csv`, `cpl.csv` from this folder (board as committed in 0f58679). Not saved to the cart.
+**Status:** JLCPCB's own quote page, signed in, with the same options as the preliminary board's quote: 10 boards, white mask, black silkscreen, lead-free HASL, Standard PCBA on both sides. Files: `gerbers.zip`, `bom.csv`, `cpl.csv` from this folder (board as committed in c464448). Not saved to the cart.
 
 BOM and placement come from the schematic and board: 111 parts on 44 BOM lines, 43 JLCPCB part numbers (D31 and D33 share C440441). Fiducials and test pads are left out. 96 parts are on the bottom (B.Cu) and 15 on the top. JLCPCB matched every line. Three lines came up unticked with quantity 0 until ticked: BT1 (holder, flagged "processing of this component is difficult"), D31/D33 and J1/J2. JLCPCB adds 5 mm edge rails on the short sides (71 × 109 mm for assembly).
 

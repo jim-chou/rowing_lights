@@ -27,9 +27,9 @@ Editing rules, ID prefixes and project conventions are in the repo-root [REVIEWS
 
 | ID | Status | Date | Item | Outcome | Source |
 | --- | --- | --- | --- | --- | --- |
-| CM-1 | Done | 2026-12-09 | Landed-cost model with split boards | `report/cost_model.py` prices Option A and Option B per boat, including shipping, tariff and tax, against RowKraft. Nav and stern boards are derived from the combined board by removing parts (`cost.derived_from` in each `board.json`) | commit 5aa031f |
-| CM-2 | Fixed | 2026-12-09 | Feeder-loading fee misread | The fee is $1.55 per part number loaded on a feeder, Basic or Extended. Preliminary feeder counts: 31 combined, 28 nav, 26 stern | commit 2d97034 |
-| CM-3 | Done | 2026-12-09 | 18650 cell price | NCR18650GA at $3.94 from Li-ion Wholesale (shipping about $9 + $0.035 a cell); 18650 Battery Store as fallback at $4.50–5.99 | commit 55db102 |
+| CM-1 | Done | 2026-12-09 | Landed-cost model with split boards | `report/cost_model.py` prices Option A and Option B per boat, including shipping, tariff and tax, against RowKraft. Nav and stern boards are derived from the combined board by removing parts (`cost.derived_from` in each `board.json`) | commit 04e9b9b |
+| CM-2 | Fixed | 2026-12-09 | Feeder-loading fee misread | The fee is $1.55 per part number loaded on a feeder, Basic or Extended. Preliminary feeder counts: 31 combined, 28 nav, 26 stern | commit ce04e1e |
+| CM-3 | Done | 2026-12-09 | 18650 cell price | NCR18650GA at $3.94 from Li-ion Wholesale (shipping about $9 + $0.035 a cell); 18650 Battery Store as fallback at $4.50–5.99 | commit 65bc758 |
 | CM-4 | Done | 2026-12-09 | Results, delivered cost per boat at 10 boats | Preliminary: A $87.16, B $91.37. d18650: A $78.77, B $85.96 (JLCPCB re-quote of 2026-12-09, 4:30 pm, $276.53 for 10 boards, plus the DA-14 value changes, not yet re-quoted). RowKraft pair about $76.86 | `report/cost_model.py`, design sections |
 | CM-5 | Done | 2026-12-09 | Results, crossovers | Preliminary: B beats A from about 13 boats and RowKraft from about 15. d18650: A beats RowKraft from about 11 boats, B from about 13; B beats A from about 17 | design sections |
 | CM-6 | Open | 2026-12-09 | Tariff rate | 37.5 % assumed (HTS 8531.90.30.00); the largest cost uncertainty | `designs/preliminary/report/section.md` |

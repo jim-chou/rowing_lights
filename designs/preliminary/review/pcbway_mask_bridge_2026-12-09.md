@@ -6,7 +6,7 @@ PCBWay's engineering question on order W1279800AS1V1 / T-1V2W1279800A:
 
 ## Which board
 
-The order is the **preliminary combined board**, not d18650. `designs/preliminary/combined/fab/pcbway/quote.md` records it: submitted 2026-12-08 08:05 with white mask, 10 boards, **PCBWay turnkey assembly on both sides**. The files sent were committed in 58f7b64 (`kicad_project/boatlight.kicad_pcb` at that commit). I analysed that board, the current preliminary board, and d18650. The affected footprints are the same in the submitted and current preliminary boards.
+The order is the **preliminary combined board**, not d18650. `designs/preliminary/combined/fab/pcbway/quote.md` records it: submitted 2026-12-08 08:05 with white mask, 10 boards, **PCBWay turnkey assembly on both sides**. The files sent were committed in 14c8fd9 (`kicad_project/boatlight.kicad_pcb` at that commit). I analysed that board, the current preliminary board, and d18650. The affected footprints are the same in the submitted and current preliminary boards.
 
 ## What a solder mask bridge is
 
@@ -52,4 +52,4 @@ For reference, d18650 has the same problem on U6, U8 (VSSOP-8, 0.05 mm) and J1, 
 
 ## Method
 
-Read-only: KiCad 10 `pcbnew.LoadBoard` on the board at commit 58f7b64, the current preliminary board and the d18650 board, with no saves. For each pair of pads in the same footprint with different pad numbers, the copper gap was taken from the pad polygons. The mask gap was taken from the same polygons grown by each pad's solder-mask expansion. Pads that share a number, such as the LM301H's two-part pads, were skipped.
+Read-only: KiCad 10 `pcbnew.LoadBoard` on the board at commit 14c8fd9, the current preliminary board and the d18650 board, with no saves. For each pair of pads in the same footprint with different pad numbers, the copper gap was taken from the pad polygons. The mask gap was taken from the same polygons grown by each pad's solder-mask expansion. Pads that share a number, such as the LM301H's two-part pads, were skipped.

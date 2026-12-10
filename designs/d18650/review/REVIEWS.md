@@ -25,16 +25,16 @@ Basis: `designs/d18650/design.json` (`power`, `drivers`, `studies`, `cost_review
 | ID | Status | Date | Item | Outcome | Source |
 | --- | --- | --- | --- | --- | --- |
 | DA-1 | Decided | 2026-12-08 | Cell | One 18650 in a MYOUNG BH-18650-B1BA002 holder (BT1) on the green face; reference cell NCR18650GA (3300 mAh rated). Fits the 55 mm bore with 1.2–1.5 mm clearance | `design.json` `studies.cell_position` |
-| DA-2 | Decided | 2026-12-08 | Charger | IP2312U synchronous buck at 1.5 A replaces the TP4056 at 580 mA: 2.2–2.6 h to full; NTC on the holder stops charging below 0 °C and above about 45 °C | `design.json` `power.charger`, commit 790cf00 |
-| DA-3 | Decided | 2026-12-08 | Cell protection | XB5352A single chip replaces DW01A + S8205A + resistor: same thresholds and about 3 A overcurrent, fewer parts | `design.json` `protection_single_chip`, commit 8753103 |
+| DA-2 | Decided | 2026-12-08 | Charger | IP2312U synchronous buck at 1.5 A replaces the TP4056 at 580 mA: 2.2–2.6 h to full; NTC on the holder stops charging below 0 °C and above about 45 °C | `design.json` `power.charger`, commit 97bdca8 |
+| DA-3 | Decided | 2026-12-08 | Cell protection | XB5352A single chip replaces DW01A + S8205A + resistor: same thresholds and about 3 A overcurrent, fewer parts | `design.json` `protection_single_chip`, commit 029b238 |
 | DA-4 | Decided | 2026-12-08 | Recharging a tripped pack | R26 VBAT–BAT_RAW kept (from PR-M2); 100 kΩ since 2026-12-09 (DA-14), 47 kΩ before. Accepted that a newly inserted cell may need one charger connection before the light works | `design.json` `protection_jump_start` |
 | DA-5 | Decided | 2026-12-08 | Sidelights sized for 2 nm (eights are 12–20 m) | 12 red S2-2835SRTA-150mA in two strings at 111 mA total; 3 green OSRAM LV CRBP.01 at 78 mA. Worst case about 4.4 cd red and 4.7 cd green dead ahead (minimum 4.3 cd) | `design.json` `studies.sidelight_2nm`, `drivers` |
 | DA-6 | Decided | 2026-12-08 | Drivers | One TPS61165 per colour kept over multichannel drivers (shared-boost losses, 30 mA sink limits, cost). Then green and white share U4, since nav and stern are never on together | `design.json` `studies.multichannel_drivers`, `studies.shared_white_driver` |
-| DA-7 | Done | 2026-12-08 | Stern runtime and intensity | White raised to 129 mA (R9 + Q1 in stern) for about 6 h on the reference cell, about 18 cd dead astern worst case. Lowered to 117 mA on 2026-12-09 (DA-14) | commit b6b957c |
-| DA-8 | Done | 2026-12-08 | Mode change while on (shared driver) | Simulated stern-to-nav swap: green peak 0.76 A typical, 0.94 A worst for about 20 µs; FB pin 2.27 V max. Inside ratings, so no gate resistors added. C5/C8 raised to 2.2 µF | `designs/d18650/sim/README.md`, commit 04134be |
+| DA-7 | Done | 2026-12-08 | Stern runtime and intensity | White raised to 129 mA (R9 + Q1 in stern) for about 6 h on the reference cell, about 18 cd dead astern worst case. Lowered to 117 mA on 2026-12-09 (DA-14) | commit 7cbaa66 |
+| DA-8 | Done | 2026-12-08 | Mode change while on (shared driver) | Simulated stern-to-nav swap: green peak 0.76 A typical, 0.94 A worst for about 20 µs; FB pin 2.27 V max. Inside ratings, so no gate resistors added. C5/C8 raised to 2.2 µF | `designs/d18650/sim/README.md`, commit 7121b63 |
 | DA-9 | Done | 2026-12-08 | Cost review | R14/R15 to Basic 5.1 Ω; two logic chips merged into one 74HC14; D36/D37, C16/C17 and a decoupling cap removed | `design.json` `cost_review` |
 | DA-10 | Decided | 2026-12-08 | Cost cuts rejected | Kept sealed IP67 switches (tube not sealed), both USB-C ports, and two single flip-flops (a dual 74HC74 saves only about $0.34 a board) | `design.json` `cost_review`, `buttons` |
-| DA-11 | Done | 2026-12-08 | Indicators | Charge LEDs D31 (red, charging) and D32 (green, full) as 3528 parts, stacked between SW1 and J2; red wrong-polarity LED D33 | commits 0fdced1, c111607 |
+| DA-11 | Done | 2026-12-08 | Indicators | Charge LEDs D31 (red, charging) and D32 (green, full) as 3528 parts, stacked between SW1 and J2; red wrong-polarity LED D33 | commits 46f7e34, dce7215 |
 | DA-12 | Done | 2026-12-09 | Part numbers merged | Three JLCPCB part numbers gone, $4.65 of feeder fees per order: C4/C7 4.7 µF → 10 µF (C1/C2/C23 line), C14 1 µF → 2.2 µF 50 V (C5/C8 line), R6/R7 100 Ω → 470 Ω (R8's line). D32 (full) keeps about 85 % of its brightness, about 16 mA, from R7 with R36–R38 in parallel (4 × 470 Ω); D31 is still set by the IP2312U pin limit. 41 part numbers on the combined board, not yet re-quoted | `design.json` `changed_after_quote`, `power.indicators` |
 | DA-14 | Done | 2026-12-09 | Low-risk cost changes (10-board cost review) | R9 3.9 → 5.1 Ω (R16/R17 line): stern 129 → 117 mA, about 6.7 h, about 15 cd dead astern worst case (4.3 cd needed); worst-case parts now hold full white current to a 3.1 V cell. R20, R21, R25, R26 47 → 100 kΩ (R5 line): button debounce and Q6 soft start about 4.7 → 10 ms; R26 still recovers a tripped pack above about 53 kΩ (`designs/preliminary/sim/revpol.py`). C5, C8, C14 X7R Extended → X5R Basic (C377773), same 2.2 µF 50 V 0805. 41 → 39 part numbers, about $5 less per 10-board order. Snubber caps C25/C26 kept. `sim/drivers.py`, `sim/swap.py` and `sim/paths.py` rerun | `sim/README.md`, `design.json` changed_after_quote |
 | DA-13 | Decided | 2026-12-09 | Q4/Q5 to AO3400A rejected | Would drop the AO3422 line, but the stern-to-nav swap then puts up to 3.2 V on FB (3.0 V maximum) unless 100 kΩ gate resistors are added to both; with them, green peak 0.70 A and FB 1.79 V worst case. Kept the AO3422 (user decision) | `sim/swap.py`, `cases_swap_ao3400a.json` |
@@ -45,8 +45,8 @@ Reviews: `designs/d18650/review/routing_2026-12-09.md`, `designs/d18650/review/p
 
 | ID | Status | Date | Item | Outcome | Source |
 | --- | --- | --- | --- | --- | --- |
-| DL-1 | Done | 2026-12-09 | Placement optimization | Each functional group re-placed around its hub IC by simulated annealing (switch nodes weighted ×30). In-group ratsnest 798 → 601 mm; switch-node pad spacing 2.2–3.8 mm | `design.json` `manufacturing.placement`, commit c9f509c |
-| DL-2 | Done | 2026-12-09 | Routing | Freerouting group by group, then between groups; widths: power 0.8 mm, LED and GND 0.6 mm, signal 0.3 mm; GND pours on both layers with solid pad connections | `routing_2026-12-09.md`, commit 354d404 |
+| DL-1 | Done | 2026-12-09 | Placement optimization | Each functional group re-placed around its hub IC by simulated annealing (switch nodes weighted ×30). In-group ratsnest 798 → 601 mm; switch-node pad spacing 2.2–3.8 mm | `design.json` `manufacturing.placement`, commit f9d1f47 |
+| DL-2 | Done | 2026-12-09 | Routing | Freerouting group by group, then between groups; widths: power 0.8 mm, LED and GND 0.6 mm, signal 0.3 mm; GND pours on both layers with solid pad connections | `routing_2026-12-09.md`, commit f50c0e4 |
 | DL-3 | Done | 2026-12-09 | Boost output loops (EMI) | C5 and C8 moved beside the boost diodes before routing: red loop 21.4 → 8.9 mm, green/white 19.6 → 10.0 mm, no vias. Simulated switch-node ringing moved from 210–215 MHz to 250–330 MHz, clear of marine VHF (156–162 MHz); overshoot down 4–7 V | `routing_2026-12-09.md`, `designs/d18650/sim/ringing.py` |
 | DL-4 | Done | 2026-12-09 | RC snubbers | Fitted 10 Ω + 220 pF on each switch node: R34/C25 on U3 (B.Cu below L1), R35/C26 on U4 (F.Cu). As routed they damp the ringing tail (3.6 → 0.9–1.1 V) but not the first spike; about 45 mW each. Mark them do-not-populate to leave them out | `routing_2026-12-09.md`, `sim/ringing.py` |
 | DL-5 | Fixed | 2026-12-09 | Single vias on power layer changes | Vias added in two rounds to at most 0.25 A per via in nav and 0.5 A while charging | `power_paths_2026-12-09.md` |
@@ -54,10 +54,10 @@ Reviews: `designs/d18650/review/routing_2026-12-09.md`, `designs/d18650/review/p
 | DL-7 | Fixed | 2026-12-09 | VLED necked to 0.3 mm by the router | Widened to 0.5/0.8 mm; heating +6.1 → +1.2 °C | `power_paths_2026-12-09.md` |
 | DL-8 | Fixed | 2026-12-09 | Vias inside SMD pads (solder wicking) | 35 of 45 moved beside their pads, 1 removed; 4 kept on purpose in BT1's large pad | `power_paths_2026-12-09.md` |
 | DL-9 | Fixed | 2026-12-09 | Vias in pads | U4.4, R20.1, J2.B5 and R25.1 vias moved off their pads, and the R8.1 via (hole 0.08 mm into the mask opening) moved 0.23 mm. COMP_GW rerouted round the new U4.4 via; PWR_BTN dropped 0.9 mm below the new R20.1 via. 41 duplicate or redundant track segments removed. DRC 0 errors, 0 unconnected. Vias left on purpose in BT1.1 (holder pad, soldered) and TP2 | `designs/d18650/review/power_paths_2026-12-09.md` |
-| DL-10 | Done | 2026-12-09 | Red string balance | RED1_K re-routed 103 → 43 mm (6 → 4 vias), RED2_K 44 → 39 mm; both strings now 0.12 Ω of copper | commit 017a587 |
-| DL-11 | Done | 2026-12-09 | Router leftovers | Duplicate and overshooting segments removed (34 out, 23 in, 28 mm less track) | commit beeac7d |
-| DL-12 | Done | 2026-12-09 | Track corners and joints | 51 corners on ≥0.6 mm tracks rounded (2.5 mm radius); 317 teardrops on pads and vias | commits 0f58679, b36b0af |
-| DL-13 | Done | 2026-12-09 | Fiducials and test pads | FID1–FID3 on F.Cu, FID4–FID6 on B.Cu; TP1 VBAT, TP2 VLED, TP3 VBUS, TP4 GND on B.Cu | commit 0f58679 |
+| DL-10 | Done | 2026-12-09 | Red string balance | RED1_K re-routed 103 → 43 mm (6 → 4 vias), RED2_K 44 → 39 mm; both strings now 0.12 Ω of copper | commit 39a0718 |
+| DL-11 | Done | 2026-12-09 | Router leftovers | Duplicate and overshooting segments removed (34 out, 23 in, 28 mm less track) | commit 4a989a4 |
+| DL-12 | Done | 2026-12-09 | Track corners and joints | 51 corners on ≥0.6 mm tracks rounded (2.5 mm radius); 317 teardrops on pads and vias | commits c464448, 012ceb2 |
+| DL-13 | Done | 2026-12-09 | Fiducials and test pads | FID1–FID3 on F.Cu, FID4–FID6 on B.Cu; TP1 VBAT, TP2 VLED, TP3 VBUS, TP4 GND on B.Cu | commit c464448 |
 | DL-14 | Done | 2026-12-09 | IR drop, heating and GND return | All copper drops small against the cell; GND return within 3 mV; LED current error from GND offset under 0.6 % | `power_paths_2026-12-09.md` |
 | DL-15 | Decided | 2026-12-09 | Driver input below rated range at cutoff | Keep the 3.0 V cutoff (SSP61CN3002MR). Typical parts hold full LED current to the cutoff (simulated, `sim/drivers.py`); with every limit stacked, red and white dim below a 3.2 V cell, to 78 % and 82 % at 3.0 V with the snubbers fitted (about the last 12 min of nav). Raising the cutoff would cost about 4.5 % (3.2 V) or 8 % (3.3 V) of runtime. Check regulation at 3.0-3.3 V on the first boards (DO-5) | `designs/d18650/review/power_paths_2026-12-09.md`, `designs/d18650/sim/README.md` |
 
@@ -65,8 +65,8 @@ Reviews: `designs/d18650/review/routing_2026-12-09.md`, `designs/d18650/review/p
 
 | ID | Status | Date | Item | Outcome | Source |
 | --- | --- | --- | --- | --- | --- |
-| DF-1 | Fixed | 2026-12-09 | BT1 rotation in JLCPCB's CPL | JLCPCB's holder model is 90° off KiCad's footprint; BT1 set to 0° | commit 37d784a |
-| DF-2 | Fixed | 2026-12-09 | 17 more parts wrong in JLCPCB's placement preview | Turned 180°: D20–D23, U2 (top); Q1–Q4, Q6, U9, U6, D28, D31, D32, D35 (bottom). U1 and U5 set to 0°. White-LED polarity confirmed from the OSRAM datasheet (large pad = cathode). A re-upload showed every pin-1 or "+" mark on the right pad | `designs/d18650/combined/fab/jlcpcb/quote.md`, commit 01f7778 |
+| DF-1 | Fixed | 2026-12-09 | BT1 rotation in JLCPCB's CPL | JLCPCB's holder model is 90° off KiCad's footprint; BT1 set to 0° | commit b339a66 |
+| DF-2 | Fixed | 2026-12-09 | 17 more parts wrong in JLCPCB's placement preview | Turned 180°: D20–D23, U2 (top); Q1–Q4, Q6, U9, U6, D28, D31, D32, D35 (bottom). U1 and U5 set to 0°. White-LED polarity confirmed from the OSRAM datasheet (large pad = cathode). A re-upload showed every pin-1 or "+" mark on the right pad | `designs/d18650/combined/fab/jlcpcb/quote.md`, commit ff08b43 |
 | DF-3 | Done | 2026-12-09 | JLCPCB quote | 10 combined boards, white mask, black silk, lead-free HASL, assembly on both sides: $278.52 before shipping; re-quoted after the DL-9/DF-4/DO-4 changes at $278.79 ($27.88 a board, +$0.27 for the 3000 K LEDs) | `designs/d18650/combined/fab/jlcpcb/quote.md` |
 | DF-4 | Fixed | 2026-12-09 | Fine-pitch mask bridges with white mask | U6/U8 (VSSOP-8) solder-mask expansion set to 0 on the footprints, giving 0.15 mm dams (JLCPCB white-mask minimum 0.13 mm). The committed gerbers already plotted these openings at pad size, so the mask layer is unchanged; the setting makes it explicit. J1/J2 dams are 0.20 mm. PCBWay still asked for a gang opening on the preliminary board (PX-13), so expect the question there | `designs/preliminary/review/pcbway_mask_bridge_2026-12-09.md` |
 | DF-5 | Decided | 2026-12-08 | BOM source | BOM built from the schematic; footprint fields synced once with KiCad's Update PCB from Schematic (fields only) | `design.json` `manufacturing.bom_source` |
@@ -100,9 +100,9 @@ ngspice transients through KiCad 10's `ngspice.dll`, and DC network solves in Py
 | Script and cases | What it checks | Main result | Last run |
 | --- | --- | --- | --- |
 | `drivers.py`, `cases_drv.json` → `results_drivers.json` | Both TPS61165 drivers against cell voltage with the real supply path, typical and stacked worst-case parts | Typical: every string at full current down to a 2.8 V cell. Worst case: full current to 3.2 V; at the 3.0 V cutoff red 78 % and white 82 %, with the snubbers, green unaffected (DL-15) | 2026-12-09, rerun with the snubbers and C4/C7 10 µF |
-| `swap.py`, `cases_swap.json`, `cases_swap_c22.json` | Changing mode while on, on the shared green/white driver U4: output-capacitor discharge into the green string, FB pin voltage, gate resistors on Q4/Q5 | Green peak 0.76 A typical, 0.94 A worst for about 20 µs; FB at most 2.27 V. Inside the ratings, so no gate resistors (DA-8) | 2026-12-09, with C8 2.2 µF and stern 129 mA (04134be, ba267e7) |
+| `swap.py`, `cases_swap.json`, `cases_swap_c22.json` | Changing mode while on, on the shared green/white driver U4: output-capacitor discharge into the green string, FB pin voltage, gate resistors on Q4/Q5 | Green peak 0.76 A typical, 0.94 A worst for about 20 µs; FB at most 2.27 V. Inside the ratings, so no gate resistors (DA-8) | 2026-12-09, with C8 2.2 µF and stern 129 mA (7121b63, 5b085cb) |
 | `swap.py`, `cases_swap_ao3400a.json` | The same mode change with AO3400A for Q4/Q5, with and without gate resistors | Worst case 1.33 A green and 3.2 V on FB (over the 3.0 V maximum) without gate resistors; 0.70 A and 1.79 V with 100 kΩ on both. AO3422 kept (DA-13) | 2026-12-09 |
-| `ringing.py` → `results_ringing.json` | Switch-node ringing of U3/U4 at turn-off with the routed boost output-loop inductance | 250–330 MHz, clear of marine VHF; peaks 13.8–19.4 V against the 40 V switch rating (DL-3) | 2026-12-09 (354d404) |
+| `ringing.py` → `results_ringing.json` | Switch-node ringing of U3/U4 at turn-off with the routed boost output-loop inductance | 250–330 MHz, clear of marine VHF; peaks 13.8–19.4 V against the 40 V switch rating (DL-3) | 2026-12-09 (f50c0e4) |
 | `paths_dump.py` (KiCad Python, reads the board) and `paths.py` → `results_paths.json` | DC network solve of the routed copper: drops, heating, via currents, inductance, GND return on a 0.2 mm grid | Driver input 2.76 V (nav) and 2.80 V (stern) at a 3.0 V cell; every power via at most 0.25 A in nav and 0.5 A charging; LED current error from GND offset under 0.6 % (DL-5 to DL-8, DL-14, DL-15) | 2026-12-09, rerun after R36–R38 were added (no change in the quoted figures) |
 
 ### Studies and analyses
@@ -130,22 +130,22 @@ Most of these are notes in `designs/d18650/design.json` (key in brackets).
 
 | Date | Change | Commits |
 | --- | --- | --- |
-| 2026-12-08 | Started from the preliminary combined board: 18650 holder, switches and USB-C sockets placed | 5d715bc, 0ffa654 |
-| 2026-12-08 | Sidelight LEDs added and spaced; red re-laid out to match the green height | ae02d06, 7d56242, 941a801, 60e160d |
-| 2026-12-08 | Protection, drivers and cutoff reworked (XB5352A, shared green/white driver, SSP61CN3002MR at the cell) | 8753103 |
-| 2026-12-08 | Charger changed to IP2312U at 1.5 A | 790cf00 |
-| 2026-12-08 | Indicators changed to 3528 LEDs; charge and wrong-polarity indicators placed and stacked | 0fdced1, 973fd30, c111607 |
-| 2026-12-08 | Stern white raised to 129 mA; C5/C8 raised to 2.2 µF | b6b957c, 04134be |
-| 2026-12-08 | Board fields synced from the schematic; fiducials and test pads excluded from the BOM; wavelength side labels | df15ac0, 500b536 |
-| 2026-12-09 | Charger, mode and driver parts placed in groups, then optimised within groups by simulated annealing | 93dec4b, c9f509c, 367471e |
-| 2026-12-09 | Routed with Freerouting, power vias reworked, GND pours on both layers | 354d404 |
-| 2026-12-09 | RED1_K and RED2_K rerouted | 017a587 |
-| 2026-12-09 | Teardrops; router leftovers tidied | b36b0af, beeac7d |
-| 2026-12-09 | Wide-track corners rounded; fiducials and test pads placed | 0f58679 |
-| 2026-12-09 | JLCPCB quote; cost model; cell priced from two retailers | 5aa031f, 55db102 |
-| 2026-12-09 | JLCPCB placement rotations corrected (BT1, then 17 more) | 37d784a, 01f7778 |
-| 2026-12-09 | Cutoff kept at 3.0 V (DL-15); in-pad vias moved and duplicate tracks removed (DL-9); U6/U8 mask expansion 0 (DF-4); white LEDs changed to 3000 K C5220765 (DO-4) | f4762a0 |
-| 2026-12-09 | Re-quoted at $278.79; part values and BOM comments made descriptive; renders at 3000 K; 3000 K flux range recorded (DO-4) | 928b9a6, b23f0c5 |
+| 2026-12-08 | Started from the preliminary combined board: 18650 holder, switches and USB-C sockets placed | 506c031, b65c6fa |
+| 2026-12-08 | Sidelight LEDs added and spaced; red re-laid out to match the green height | 8e1ed99, 128aad6, 9095257, 9b15cb5 |
+| 2026-12-08 | Protection, drivers and cutoff reworked (XB5352A, shared green/white driver, SSP61CN3002MR at the cell) | 029b238 |
+| 2026-12-08 | Charger changed to IP2312U at 1.5 A | 97bdca8 |
+| 2026-12-08 | Indicators changed to 3528 LEDs; charge and wrong-polarity indicators placed and stacked | 46f7e34, f4824c9, dce7215 |
+| 2026-12-08 | Stern white raised to 129 mA; C5/C8 raised to 2.2 µF | 7cbaa66, 7121b63 |
+| 2026-12-08 | Board fields synced from the schematic; fiducials and test pads excluded from the BOM; wavelength side labels | 8dea2ba, ae48098 |
+| 2026-12-09 | Charger, mode and driver parts placed in groups, then optimised within groups by simulated annealing | cbcee99, f9d1f47, 4810faa |
+| 2026-12-09 | Routed with Freerouting, power vias reworked, GND pours on both layers | f50c0e4 |
+| 2026-12-09 | RED1_K and RED2_K rerouted | 39a0718 |
+| 2026-12-09 | Teardrops; router leftovers tidied | 012ceb2, 4a989a4 |
+| 2026-12-09 | Wide-track corners rounded; fiducials and test pads placed | c464448 |
+| 2026-12-09 | JLCPCB quote; cost model; cell priced from two retailers | 04e9b9b, 65bc758 |
+| 2026-12-09 | JLCPCB placement rotations corrected (BT1, then 17 more) | b339a66, ff08b43 |
+| 2026-12-09 | Cutoff kept at 3.0 V (DL-15); in-pad vias moved and duplicate tracks removed (DL-9); U6/U8 mask expansion 0 (DF-4); white LEDs changed to 3000 K C5220765 (DO-4) | 7b8dc2d |
+| 2026-12-09 | Re-quoted at $278.79; part values and BOM comments made descriptive; renders at 3000 K; 3000 K flux range recorded (DO-4) | dcd0146, 485e543 |
 | 2026-12-09 | Cell chosen: NCR18650GA, unprotected, fitted after delivery (DO-2) | `designs/d18650/design.json` `battery` |
 | 2026-12-09 | RC snubbers R34/C25 (U3) and R35/C26 (U4) added (DL-4) | |
 | 2026-12-09 | Part numbers merged: C4/C7 10 µF, C14 2.2 µF, R6/R7 470 Ω with R36–R38 added beside R7 in a row between D32 and Q8; 'Port' silk label moved right (DA-12) | |
