@@ -62,3 +62,11 @@ The sentences in a cost section that quote figures are written for one design wi
 ## KiCad
 
 Open a board from its own folder, for example `designs/preliminary/combined/kicad/boatlight.kicad_pro`. Each project carries its own symbol and footprint libraries, found through `${KIPRJMOD}`.
+
+## License
+
+[MIT](LICENSE). It covers everything in this repo that is ours to license: the hardware design files, fab outputs, documents and reports as well as the code.
+
+- **AI-generated content:** much of this repo was made with Claude, an AI model, under human direction. Some of it may not be protected by copyright. Where it isn't, no rights are claimed and you can use it freely; where it is, the MIT license applies.
+- **Third-party files keep their own terms:** the USB-C socket's 3D model (`USB_C_Receptacle_SHOUHAN_*.step`) comes from outside this project, and symbols and footprints taken from KiCad's libraries are under the [KiCad library license](https://www.kicad.org/libraries/license/). RowKraft and other product names belong to their owners; this project is not affiliated with RowKraft.
+- **No warranty:** no board has been built or tested yet, and nothing here is certified as a navigation light.
