@@ -443,3 +443,4 @@ For this design, the cylinder model in "Runtime and visibility" gives 4.9 cd red
 - [RowKraft: The KraftLight Beacon](https://rowkraft.com/the-kraftlight-beacon/)
 - [OptoSupply OSW44L56A1A white straw-hat LED datasheet](https://dtsheet.com/model/2890349)
 - [OptoSupply OSCR56A1A red straw-hat LED datasheet](https://elektronik.ropla.eu/pdf/stock/ops/oscr56a1a-op.pdf)
+- designs/preliminary/References.md: links to the web sources and component datasheets.
