@@ -6,6 +6,8 @@ This repo holds attempts to design navigation and stern lights for rowing shells
 
 The repo includes design files, simulations, fab outputs and the design report.
 
+## Directory structure
+
 | Path | Holds |
 | --- | --- |
 | `designs/` | One folder per alternative design. See `designs/README.md` |
@@ -17,6 +19,28 @@ The repo includes design files, simulations, fab outputs and the design report.
 | `AGENTS.md` | Notes for AI agents: ground rules, getting a JLCPCB quote, updating costs after a quote, KiCad through Konnect and its gaps, running the simulations, where to look parts up |
 | `requirements.txt` | Python packages for the simulations (numpy, matplotlib) |
 | `requirements-cad.txt` | build123d, for 3D parts; see Python below |
+
+### Inside each design
+
+Each folder in `designs/` is one complete alternative for the lights. There are two so far: `d18650/` runs from a replaceable 18650 cell, and `preliminary/` from an 1800 mAh LiPo pouch. Both have the same layout:
+
+```
+designs/<design>/
+  design.json    description, battery, key figures and the quote its prices come from
+  combined/      initial prototype: one board with both the nav and the stern lights
+    board.json     title, status, cost data and LED positions
+    kicad/         the KiCad project: schematic, board, symbol and footprint libraries, 3D models
+    fab/           files to order the board (gerbers, parts list, part positions) and quotes, by vendor
+  nav/           nav-only board (red and green); only a cost estimate in board.json so far
+  stern/         stern-only board (white); only a cost estimate in board.json so far
+  sim/           circuit simulations and their results
+  review/        design reviews and the summary of their findings
+  report/        the design's section of the PDF report
+```
+
+**The `combined/` folders hold the initial prototype designs, which have both the nav and the stern lights on one board.** A button switches the board between the two modes, so a boat carries two identical boards, one set to nav and one to stern. These are the only boards with a schematic and layout so far. The `nav/` and `stern/` folders are for later boards that each do one job.
+
+[designs/README.md](designs/README.md) has more detail, including how to add a design.
 
 ## Python
 
