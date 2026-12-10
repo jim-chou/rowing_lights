@@ -33,6 +33,7 @@ designs/<design>/
     fab/           files to order the board (gerbers, parts list, part positions) and quotes, by vendor
   nav/           nav-only board (red and green); only a cost estimate in board.json so far
   stern/         stern-only board (white); only a cost estimate in board.json so far
+  Datasheets.md  links to the main components' datasheets (d18650 only so far)
   sim/           circuit simulations and their results
   review/        design reviews and the summary of their findings
   report/        the design's section of the PDF report
