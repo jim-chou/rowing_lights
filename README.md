@@ -11,7 +11,7 @@ The repo includes design files, simulations, fab outputs and the design report.
 | Path | Holds |
 | --- | --- |
 | `designs/` | One folder per alternative design. See `designs/README.md` |
-| `common/` | Code shared by every design: `sim/` (ngspice loader, TPS61165 driver model), `optics/` (light output inside the enclosure cylinder), `enclosure/` (design-independent enclosure and optics studies, and the RowKraft beacon teardown), `render/` (renders of the light in its tube and on a racing eight), `fab/` (PCBWay export, parts list, the local file server for JLCPCB uploads) |
+| `common/` | Code shared by every design: `sim/` (ngspice loader, TPS61165 driver model), `optics/` (light output inside the enclosure cylinder), `enclosure/` (design-independent enclosure and optics studies, and the RowKraft beacon teardown), `render/` (renders of the light in its tube and on a racing eight), `fab/` (PCBWay export, parts list, the local file server for JLCPCB uploads, checked board changes) |
 | `report/` | The report compiler, its front matter and overview, the cost model, and `report.json`, which lists the designs the report covers. Each design's own section is in `designs/<design>/report/` |
 | `Boat Light Design Report.pdf` | The built report (until Dec 9, 2026 it was the cost-only "Boat Light Production Cost Report.pdf") |
 | `REVIEWS.md` | Index of the review summaries, with the rules for editing them. Each design keeps its summary of every review, study and optimization (one row per item, with status and source) in `designs/<design>/review/REVIEWS.md`; shared items are in `common/SharedReviewSummary.md`. Written for AI agents |
