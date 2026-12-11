@@ -69,7 +69,7 @@ The LCSC links use LCSC's part number, which is also the JLCPCB part number.
 | U2 | XySemi XB5352A | Cell protection: overcharge, over-discharge, overcurrent | [LCSC C154943](https://www.lcsc.com/datasheet/C154943.pdf) |
 | U9 | Siproin SSP61CN3002MR | 3.0 V low-battery cutoff | [LCSC C277905](https://www.lcsc.com/datasheet/C277905.pdf) |
 | Q2, Q6 | AOS AO3401A | Reverse-cell switch and power switch (P-channel) | [AOS](http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf), [LCSC C15127](https://www.lcsc.com/datasheet/C15127.pdf) |
-| J1, J2 | SHOU HAN TYPE-C 6PFS 4J-H7.5 IPX8 | Waterproof USB-C sockets | [LCSC C3020034](https://www.lcsc.com/datasheet/C3020034.pdf) |
+| J1, J2 | Amphenol 12401598E4#2A | USB-C sockets, 30 µin gold contacts, four 2.10 mm shell legs | [LCSC C3197666](https://www.lcsc.com/datasheet/C3197666.pdf) |
 | D28, D29 | MDD SS54 | Schottky diodes joining the two USB inputs | [LCSC C22452](https://www.lcsc.com/datasheet/C22452.pdf) |
 | D30 | SMF5.0A | Surge protection (TVS) on the USB supply | [LCSC C19077497](https://www.lcsc.com/datasheet/C19077497.pdf) |
 

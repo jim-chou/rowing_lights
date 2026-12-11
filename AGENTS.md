@@ -17,7 +17,7 @@ How to do the recurring jobs in this repository, and the things that went wrong 
 - "visa" in a PCB request means **vias** (autocorrect).
 - The boards are drop-in replacements for the RowKraft light's board, in RowKraft's enclosure. The $35 target is for the board alone.
 
-- **Edge zone (d18650):** every part's courtyard stays at least 4 mm from the front and rear edges, x 4.8–51.8 (`design.json`, `edge_keepout`). DRC does not check it: check the courtyards after placing or moving a part. R36 and R39 are older exceptions.
+- **Edge zone (d18650):** every part's courtyard stays at least 4 mm from the front and rear edges, x 4.8–51.8 (`design.json`, `edge_keepout`). DRC does not check it: check the courtyards after placing or moving a part. R36 and R39 are older exceptions. The top and bottom edges have no such zone: the USB-C mouths sit flush with the top edge.
 
 ## JLCPCB quotes
 
@@ -54,11 +54,11 @@ Use the website, in the built-in browser pane (the `mcp__Claude_Browser__*` tool
 3. Options used so far: **PCB Qty 10**, **PCB Color White** (silkscreen switches to black by itself), **Surface Finish LeadFree HASL**, 1.6 mm, 1 oz, tented vias, everything else default. Clicking the `button` elements with JavaScript works for all three (2026-12-10). For the quantity take the button just before "15", because "10" is also a layer count. Check the result in "Charge Details" and a screenshot.
 4. Turn on **PCB Assembly** (the switch at the bottom of the PCB options), choose **Standard**, **Assembly Side: Both Sides**, PCBA Qty 10. Read the PCB price from "Charge Details", then click **NEXT** (goes to the assembly-file step, not the cart).
 5. On the next page click **NEXT** again to reach the Bill of Materials step. Put `bom.csv` in the first file input and `cpl.csv` in the last one, the same way as the gerbers, then click **Process BOM & CPL**. Wait about 15 s.
-6. Every BOM line should be matched. Five lines come up unticked with quantity 0: **BT1** (C2988620, cell holder, flagged "difficult"), **J1/J2** (C3020034) and the three red LED lines (**D4-D17, D31, D33**), because they share C2827313. Tick them. Every line ticked means none is left out: 41 BOM lines (124 parts, 39 part numbers) since the mode jumper replaced SW2.
-7. **NEXT** to Component Placements. Zoom on the LEDs and ICs and compare with the last check (the cathode marks). In the 2D view a right-button drag pans and the wheel zooms about the centre; a left drag in 3D turns the board. Don't press the arrow buttons: they move parts. **NEXT** to Quote & Order and read "Charge Details": setup, stencil, components, feeders loading ($1.55 per part number), SMT assembly, packaging, special components fee, total. **Do not press SAVE TO CART** unless the user asked for it.
+6. Every BOM line should be matched. Five lines come up unticked with quantity 0: **BT1** (C2988620, cell holder, flagged "difficult"), **J1/J2** (C3197666) and the three red LED lines (**D4-D17, D31, D33**), because they share C2827313. Tick them. Every line ticked means none is left out: 41 BOM lines (124 parts, 39 part numbers) since the mode jumper replaced SW2.
+7. **NEXT** to Component Placements. Zoom on the LEDs and ICs and compare with the last check (the cathode marks). In the 2D view a right-button drag pans and the wheel zooms about the centre; a left drag in 3D turns the board. Don't press the arrow buttons: they move parts. For a new connector, tilt the 3D view to see which end the contacts are on, and check its pegs against their holes: J1 and J2 came up backwards and 1.1 mm off on 2026-12-10, so their `cpl.csv` rows (180°, Y -6.33) differ from the board on purpose. **NEXT** to Quote & Order and read "Charge Details": setup, stencil, components, feeders loading ($1.55 per part number), SMT assembly, packaging, special components fee, total. **Do not press SAVE TO CART** unless the user asked for it.
 8. Stop the file server. Reset the viewport if you resized it (`resize_window` preset desktop).
 
-Previous totals (d18650 combined, 10 boards): $278.52 on 2026-12-09 11:25, $278.79 after the 3000 K LED change, $276.53 at 4:30 pm after the snubbers and the part-number merge, $269.93 on 2026-12-10 at 8 am (122 parts, 38 part numbers), $261.90 at 3 pm with both jumpers (124 parts, 39 part numbers).
+Previous totals (d18650 combined, 10 boards): $278.52 on 2026-12-09 11:25, $278.79 after the 3000 K LED change, $276.53 at 4:30 pm after the snubbers and the part-number merge, $269.93 on 2026-12-10 at 8 am (122 parts, 38 part numbers), $261.90 at 3 pm with both jumpers (124 parts, 39 part numbers), $279.61 at 10:30 pm with the Amphenol USB-C sockets.
 
 **Conformal coating** is under the assembly's Advanced Options. It requires a note and a flying probe test, and the page leaves both prices out of its total: add them by hand. Set it back to No afterwards, so the saved draft matches the quote.
 
@@ -95,8 +95,13 @@ Previous totals (d18650 combined, 10 boards): $278.52 on 2026-12-09 11:25, $278.
 - `update_pcb_from_schematic` will not move a routed pad to a renamed net (`routed_pad_net_change`), and on 2026-12-09 it kept refusing after the copper was deleted. To add parts to an existing auto-named net (such as `Net-(D32-A)`), join them in the schematic with wires, not a net label, so the net keeps its name. Footprints it adds land on F.Cu beside the board: `flip_component`, then `set_component_placements`.
 - When `update_pcb_from_schematic` refuses (`routed_pad_net_change`), import a netlist in the PCB Editor instead: `kicad-cli sch export netlist --format kicadsexpr`, then File > Import > Netlist with "Replace footprints" and "Group footprints" off. It works standalone, moves routed pads to their new nets, and syncs U5 and the LCSC/MPN fields. With "Replace footprints" ticked it swaps a part's footprint in place, fields included, and nothing hangs on the cursor. New footprints hang on the cursor until a click in the editor drops them; until then Konnect returns `AS_BUSY`. Delete the old copper on the changed nets first.
 - It can also refuse for a pad with no copper of its own (J3 and J4 pin 1, 2026-12-10). Go straight to the netlist import; don't delete and re-add the footprint, which loses its fields and text positions. Check planned vias against the tracks planned with them before drawing.
-- `delete_trace` deletes tracks only, not vias or track arcs. Edit > Undo takes back API changes one by one, in the background too, also after a save. Select vias with `mutate_editor_selection` and press Delete in the editor.
+- If a symbol was deleted and drawn again, link the netlist import by reference designator, not by UUID; otherwise it adds a second footprint instead of replacing the old one.
+- `delete_trace` deletes tracks only, not vias or track arcs. Edit > Undo takes back API changes one by one, in the background too, also after a save. Select vias with `mutate_editor_selection` and press Delete in the editor. `mutate_editor_selection` needs backslashes in `project_path` and `document_path`, and adds to what is already selected: clear first.
+- `add_board_text` cannot mirror text: for the back side, select it and tick Mirrored in the Properties panel. `save_project` straight after `refill_zones` can save the old fill: wait about 5 s, and check with DRC.
+- Ground is the net `/GND`, with the slash, like every labelled net.
 - In `pcbnew` scripts, `GetWidth()` on a via needs a layer (`t.GetWidth(pcbnew.F_Cu)`): without one KiCad 10 asserts in `pcb_track.cpp` and KiCad's Python exits with code 3. Check `t.GetClass() == "PCB_VIA"` (or `isinstance(t, pcbnew.PCB_VIA)`) when looping over `GetTracks()`.
+- Turning a footprint turns its reference text with it, and Konnect cannot move text: select the text with `mutate_editor_selection`, then type the position in the editor's Properties panel (needs full control of the screen).
+- `edit_footprint_pad` cannot change a pad's layers. To add paste to a through-hole pad, draw the shape on `F.Paste` with `set_footprint_graphics`, then `update_footprints_from_library`. The update drops teardrops on that part's pads.
 - `run_drc` with the live board often returns `AS_BUSY`. Instead save, copy the board, schematic and project to a scratch folder and run `kicad-cli pcb drc --schematic-parity --severity-all` there.
 
 **Checks to run after any design change** (on copies outside the repository):
@@ -140,6 +145,8 @@ The heat and brightness set, in this order, when LEDs, currents or the copper ch
     ../../../.venv/Scripts/python.exe -I match_ntc.py
 
 These depend on the copper too: `thermal_dump.py` reads it from the board. `review/heat_and_brightness_2026-12-10.md` quotes the results.
+
+`screens.py` (tape and fins outside the tube, about 3 minutes) is separate: it needs only the LED positions and brightness in `board.json`.
 
 ## Looking things up
 

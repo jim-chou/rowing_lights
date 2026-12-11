@@ -7,16 +7,18 @@
   (pad "1" smd rect (at -2 0) (size 0.89 2.03) (layers "F.Cu" "F.Mask" "F.Paste"))
   (pad "2" smd rect (at 0 0) (size 0.89 2.03) (layers "F.Cu" "F.Mask" "F.Paste"))
   (pad "3" smd rect (at 2 0) (size 0.89 2.03) (layers "F.Cu" "F.Mask" "F.Paste"))
-  (fp_rect
-    (start -3.25 -1.27)
-    (end 3.25 8.54)
+  (fp_poly
+    (pts
+      (xy -3.25 -1.27) (xy 3.25 -1.27) (xy 3.25 4.6) (xy 2.55 4.6) (xy 2.55 8.54) (xy -2.55 8.54) (xy -2.55 4.6)
+      (xy -3.25 4.6)
+    )
     (stroke
       (width 0.05)
       (type solid)
     )
     (fill no)
     (layer "F.CrtYd")
-    (uuid "2774182d-607b-4cbf-8eba-db1f13279352")
+    (uuid "7f71c6a6-778a-46b5-bc51-b1fc02853ac4")
   )
   (fp_rect
     (start -3.12 2.17)

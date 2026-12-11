@@ -104,6 +104,46 @@
 		(layer "F.Fab")
 		(uuid "80450eec-acac-448c-bc0d-15a5217acfb4")
 	)
+	(fp_line
+		(start -4.9 -5.355)
+		(end -4.9 -4.555)
+		(stroke
+			(width 1.1)
+			(type solid)
+		)
+		(layer "F.Paste")
+		(uuid "99023675-111b-4a73-ab60-0e3445febc7b")
+	)
+	(fp_line
+		(start -4.9 -2.355)
+		(end -4.9 -1.555)
+		(stroke
+			(width 1.1)
+			(type solid)
+		)
+		(layer "F.Paste")
+		(uuid "9e46b9c0-915c-4888-8047-eb9eed5d773a")
+	)
+	(fp_line
+		(start 4.9 -5.355)
+		(end 4.9 -4.555)
+		(stroke
+			(width 1.1)
+			(type solid)
+		)
+		(layer "F.Paste")
+		(uuid "8373e609-ee65-48a3-a68a-50535e81a584")
+	)
+	(fp_line
+		(start 4.9 -2.355)
+		(end 4.9 -1.555)
+		(stroke
+			(width 1.1)
+			(type solid)
+		)
+		(layer "F.Paste")
+		(uuid "11faa5e9-e87c-484c-bc05-4ea45c6746d0")
+	)
 	(pad "" np_thru_hole circle
 		(at -3.25 -2.495)
 		(size 1 1)

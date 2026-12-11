@@ -14,7 +14,9 @@ stale when a design changes. Markdown as in report/mdconv.py; # here is the titl
 
 This project is for designing navigation and stern lights for rowing shells.
 
-The best light of this kind that I know of is the [RowKraft Beacon](https://rowkraft.com/the-kraftlight-beacon/); its [replacement parts page](https://rowkraft.com/shop/beacon-replacement-parts/) has pictures of the boards. This project started as an attempt to recreate it with two changes, to the parts that fail most often: a USB-C socket in place of its USB-B socket, and a switch with an IP rating against water in place of its unsealed one. It grew from there, with Claude's help, into new boards that fit the Beacon's enclosure, with their own LED drivers, chargers and batteries. RowKraft's replacement boards are the cost comparison throughout.
+The best light of this kind that I know of is the [RowKraft Beacon](https://rowkraft.com/the-kraftlight-beacon/); its [replacement parts page](https://rowkraft.com/shop/beacon-replacement-parts/) has pictures of the boards. This project started as an attempt to recreate it with two changes, to the parts that fail most often: a USB-C socket in place of its USB-B socket, and a switch with an IP rating against water in place of its unsealed one. It grew from there, with Claude's help, into new boards that try to meet more of ABYC C-5 (accepted by the US Coast Guard) and ISO 19009 but still fit the Beacon's enclosure, with their own LED drivers, chargers and batteries. (The simplest solution for this is to attach a 12V USCG-approved light to the top and put a 2P 18650 board with boost converter in the enclosure, and I built one manually, but that requires compromising the enclosure to route the light wires through).
+
+RowKraft's replacement boards are the cost comparison throughout.
 
 This report covers two designs: the 18650 cell design first, then the preliminary design it was developed from. The overview compares them; each design's section then gives its design, visibility, runtime and cost, with renders of the light in its tube and on a racing eight at night.
 

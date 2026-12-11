@@ -1,12 +1,12 @@
 {
- "note": "Per-line data behind JLCPCB's online quote of 2026-12-10, about 3 pm (quote.md; $113.00 of parts on 39 part numbers, 124 parts), for pricing boards derived from the combined board (report/cost_model.py derived_cost). cost: the line's total for the 10 quoted boards, spares included, as JLCPCB showed it on the BOM step for every line (no scaling). D4-D9 with D12-D17, D31 and D33 are three BOM lines that JLCPCB pools under one part number (C2827313). joints: copper pads of each part on the board, the 8 USB-C shell pins included; 318 in all, as in quote.smt_joints (327 until D1-D3's paste openings, 3 each, were taken out on 2026-12-10).",
+ "note": "Per-line data behind JLCPCB's online quote of 2026-12-10, about 10:30 pm (quote.md; $130.10 of parts on 39 part numbers, 124 parts), for pricing boards derived from the combined board (report/cost_model.py derived_cost). cost: the line's total for the 10 quoted boards, spares included, as JLCPCB showed it on the BOM step for every line (no scaling). D4-D9 with D12-D17, D31 and D33 are three BOM lines that JLCPCB pools under one part number (C2827313). joints: copper pads of each part on the board, the 24 contacts and 4 shell legs of each USB-C socket included; 354 in all, as in quote.smt_joints (318 with the earlier sockets; 327 until D1-D3's paste openings, 3 each, were taken out on 2026-12-10).",
  "lines": {
   "C2988620": {
    "part": "BH-18650-B1BA002",
    "refs": [
     "BT1"
    ],
-   "cost": 12.805
+   "cost": 12.799
   },
   "C15850": {
    "part": "CL21A106KAYNNNE",
@@ -73,7 +73,7 @@
     "D2",
     "D3"
    ],
-   "cost": 35.079
+   "cost": 35.064
   },
   "C2827313": {
    "part": "S2-2835SRTA-150m A",
@@ -107,7 +107,7 @@
     "D26",
     "D27"
    ],
-   "cost": 2.4112
+   "cost": 2.4024
   },
   "C22452": {
    "part": "SS54",
@@ -140,13 +140,13 @@
    ],
    "cost": 0.6732
   },
-  "C3020034": {
-   "part": "TYPE-C 6PFS 4J-H7.5 IPX8",
+  "C3197666": {
+   "part": "12401598E4#2A",
    "refs": [
     "J1",
     "J2"
    ],
-   "cost": 7.164
+   "cost": 24.324
   },
   "C917590": {
    "part": "X4611WRS-03I-C40D28",
@@ -162,7 +162,7 @@
     "L1",
     "L2"
    ],
-   "cost": 1.3823
+   "cost": 1.38
   },
   "C341029": {
    "part": "YNR5040-1R0N",
@@ -227,7 +227,7 @@
     "R33",
     "R44"
    ],
-   "cost": 0.385
+   "cost": 0.374
   },
   "C17710": {
    "part": "0805W8F4700T5E",
@@ -307,21 +307,21 @@
    "refs": [
     "SW1"
    ],
-   "cost": 4.939
+   "cost": 4.937
   },
   "C49247664": {
    "part": "HNTC0805-104F3950FB",
    "refs": [
     "TH1"
    ],
-   "cost": 0.56
+   "cost": 0.5586
   },
   "C605432": {
    "part": "IP2312U_VSET",
    "refs": [
     "U1"
    ],
-   "cost": 3.153
+   "cost": 3.152
   },
   "C154943": {
    "part": "XB5352A",
@@ -336,28 +336,28 @@
     "U3",
     "U4"
    ],
-   "cost": 12.658
+   "cost": 12.652
   },
   "C5605": {
    "part": "74HC14D,653",
    "refs": [
     "U5"
    ],
-   "cost": 0.745
+   "cost": 0.744
   },
   "C7425509": {
    "part": "AiP74LVC1G74YA8.TR",
    "refs": [
     "U6"
    ],
-   "cost": 2.784
+   "cost": 2.783
   },
   "C277905": {
    "part": "SSP61CN3002MR",
    "refs": [
     "U9"
    ],
-   "cost": 1.1662
+   "cost": 1.1648
   }
  },
  "joints": {
@@ -416,8 +416,8 @@
   "D34": 2,
   "D35": 2,
   "D36": 2,
-  "J1": 10,
-  "J2": 10,
+  "J1": 28,
+  "J2": 28,
   "J3": 3,
   "J4": 3,
   "L1": 2,

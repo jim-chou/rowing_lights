@@ -15,7 +15,7 @@
 "Green LED, charged","D32","bow_light_fp:LED_PLCC-2_3528_TOGIALED","C440443","TJ-S3528UG6W9TLC2G-A5"
 "Red LED, cell reversed","D33","bow_light_fp:LED_PLCC_2835_REV","C2827313","S2-2835SRTA-150m A"
 "Schottky diode 60V 1A","D34,D35,D36","Diode_SMD:D_SOD-123F","C22466351","DSK16"
-"USB-C receptacle, waterproof","J1,J2","bow_light_fp:USB_C_Receptacle_SHOUHAN_TYPE-C-6PFS-4J-H7.5-IPX8","C3020034","TYPE-C 6PFS 4J-H7.5 IPX8"
+"USB-C receptacle, gold contacts","J1,J2","bow_light_fp:USB_C_Receptacle_Amphenol_12401598E4-2A","C3197666","12401598E4#2A"
 "3-pin right-angle header 2.0mm SMD, 8 hour and mode jumpers","J3,J4","bow_light_fp:PinHeader_1x03_XKB_P2.00_RightAngle_SMD","C917590","X4611WRS-03I-C40D28"
 "22uH inductor","L1,L2","Inductor_SMD:L_Changjiang_FNR5040S","C167971","FNR5040S220MT"
 "1uH inductor","L3","Inductor_SMD:L_Changjiang_FNR5040S","C341029","YNR5040-1R0N"

@@ -1,5 +1,38 @@
 # JLCPCB: d18650 combined board
 
+## Order notes (not sent yet)
+
+**USB-C shell legs (DF-6).** Get a yes and a price before ordering. The [price list](https://jlcpcb.com/help/article/pcb-assembly-price) read on 2026-12-10 gives $3.58 labour per order plus $0.0164 a joint, so about $5 for 80 joints on 10 boards; not in the quote below.
+
+> J1 and J2 (C3197666): after reflow, please hand-solder all 4 shell legs of each socket from the top side, so the plated slots are filled with solder. Please confirm you can do this, and the cost. The second row of contacts is under the body, so please check those joints too.
+
+**Red LED polarity (DF-7).** Still to write: the part's corner mark is its anode, the board's dot is at the cathode, and the placement file is right.
+
+## Online quote, 2026-12-10 about 10:30 pm Austin time (sixth quote)
+
+**Status:** JLCPCB's website, signed in, same options as before: 10 boards, white mask, black silkscreen, lead-free HASL, 1.6 mm, 1 oz, tented vias, Standard PCBA on both sides. Not saved to the cart. Files: `gerbers.zip`, `bom.csv` and `cpl.csv` from this folder.
+
+**Changed since the fifth quote:** J1 and J2 are the Amphenol 12401598E4#2A (C3197666, DA-26) instead of C3020034, flush with the top edge, with new copper around them; R1-R4, R39 and R40 moved; C21 turned round (90° to 270°); one via; FID2 moved and the jumper labels reworded.
+
+JLCPCB matched all 41 BOM lines (124 parts, 39 part numbers). The same five lines came up unticked and were ticked. Every line's cost is in `quote_lines.json`; they add up to the $130.10 below.
+
+**Placement preview: J1 and J2 corrected (DF-8).** With KiCad's 0° both sockets were backwards, contacts at the board edge. Their `cpl.csv` rows are now 180° and Y -6.33; the board has 0° and -5.23, because JLCPCB's model has its reference point 1.1 mm away from KiCad's. After a new upload the pegs sit on their holes, the contacts on their pads, and the mouths are flush with the edge. The other parts look as in the fifth quote.
+
+| Item | Price | Change |
+| --- | --- | --- |
+| **PCB (10 boards)** | **$13.00** | none |
+| **Assembly (10 boards)** | **$266.61** | +$17.71 |
+| Setup fee | $51.50 | |
+| Stencil | $16.54 | |
+| Components (39 items, with JLCPCB's spares) | $130.10 | +$17.10 (USB-C sockets $24.32, were $7.16) |
+| Feeders loading fee ($1.55 × 39) | $60.45 | |
+| SMT assembly | $6.90 | +$0.61 (354 joints, were 318) |
+| Packaging | $0.52 | |
+| Special components fee | $0.60 | |
+| **Total before shipping** | **$279.61** ($27.96 per board) | +$17.71 |
+
+Build time PCB 24 hours at no charge, assembly 3-4 days ($49.63 more for 2-3 days). Weight 1.73 kg. Not included: conformal coating (about $38, priced in the fifth quote) and soldering the sockets' shell legs by hand (order note above).
+
 ## Online quote, 2026-12-10 about 3 pm Austin time (fifth quote)
 
 **Status:** JLCPCB's website, signed in, same options as before: 10 boards, white mask, black silkscreen, lead-free HASL, 1.6 mm, 1 oz, tented vias, Standard PCBA on both sides. Files: `gerbers.zip`, `bom.csv` and `cpl.csv` from this folder as committed in f900ac1, with every change listed under the fourth quote below. Saved to the cart later the same day at the same price, then deleted from it by the user without ordering: $261.90 + $40.72 UPS Express Saver shipping (estimate) - $20.00 coupon = $282.62. Import duty, shown at checkout, was a little under $100 (read by the user).

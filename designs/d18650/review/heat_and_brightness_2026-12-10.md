@@ -103,10 +103,10 @@ The old estimate (4.43 cd dead ahead) allowed 15 % for warmth. The real loss is 
 
 | Tube wall | 25 °C (77 °F) | 43 °C (110 °F) | Boards that reach 2 nm, 25 / 43 °C |
 | --- | --- | --- | --- |
-| 75 %, lobe 42 (the design's reference) | 3.61 cd | 3.16 cd | 79 % / 50 % |
+| 75 %, lobe 42 (the design's reference) | 3.61 cd | 3.15 cd | 79 % / 49 % |
 | 75 %, lobe 30 | 2.78 cd | 2.43 cd | 19 % / 3 % |
 | 75 %, lobe 18 | 1.85 cd | 1.61 cd | 0 % / 0 % |
-| 75 %, fully diffusing | 7.09 cd | 6.20 cd | 100 % / 100 % |
+| 75 %, fully diffusing | 7.09 cd | 6.19 cd | 100 % / 100 % |
 | 65 %, fully diffusing | 6.53 cd | 5.71 cd | 100 % / 100 % |
 | 50 %, fully diffusing | 5.59 cd | 4.88 cd | 100 % / 100 % |
 | 35 %, fully diffusing | 4.40 cd | 3.84 cd | 99 % / 89 % |
@@ -121,7 +121,7 @@ The last column is a Monte Carlo over LED grade, current, driver tolerance, opti
 
 ## 8 hour jumper (on the board since 2026-12-10)
 
-A 3-pin right-angle header, J3, on the switch side near the top edge takes a small push-on jumper cap. The label reads FULL at one end and 8 HR at the other, with "8 HOUR: boats under 12 m".
+A 3-pin right-angle header, J3, on the switch side near the top edge takes a small push-on jumper cap. The label reads 4HR (full brightness) at one end and 8HR at the other, with "8 HOUR: Only boats under 12m". The 4HR label was FULL until the evening of 2026-12-10; FULL below means that position.
 
 | Cap position | Red / green / stern white | Runtime, nav / stern |
 | --- | --- | --- |
@@ -139,7 +139,7 @@ A 3-pin right-angle header, J3, on the switch side near the top edge takes a sma
 
 | Dead ahead, 75 % wall | Full, 25 °C | 8 hour, 25 °C | Full, 43 °C (110 °F) | 8 hour, 43 °C |
 | --- | --- | --- | --- | --- |
-| Red, reference wall | 3.61 cd | 2.50 cd | 3.16 cd | 2.17 cd |
+| Red, reference wall | 3.61 cd | 2.50 cd | 3.15 cd | 2.17 cd |
 | Green, reference wall | 4.57 cd | 2.71 cd | 4.55 cd | 2.70 cd |
 | Red, clearest wall | 1.85 cd | 1.28 cd | 1.61 cd | 1.11 cd |
 | Green, clearest wall | 2.48 cd | 1.47 cd | 2.47 cd | 1.47 cd |
@@ -168,9 +168,9 @@ R17 went from 5.1 to 7.5 Ω, so green runs at 66 mA instead of 78 and the stern 
 No published US lab procedure found says that brightness is measured hot or cold. An older rule set leaves it out; the newer standard appears to ask for it.
 
 - **US rules:** [33 CFR 183.810](https://www.law.cornell.edu/cfr/text/33/183.810), [33 CFR 84.14](https://www.law.cornell.edu/cfr/text/33/84.14) and [46 CFR 111.75-17](https://www.law.cornell.edu/cfr/text/46/111.75-17) give no air temperature for the intensity test. [UL 1104 (1981)](https://law.resource.org/pub/us/cfr/ibr/006/ul.1104.1981.pdf) has separate 40 °C and −30 °C tests, without routine brightness measurements in them.
-- **ISO 19009:2015** (LED lights, boats to 24 m) reportedly asks for full intensity from −25 to +30 °C, 1 minute after switch-on and after 120 minutes. This was read in a search extract of the standard's sample copy, not in the full standard.
+- **ISO 19009:2015** (LED lights, boats to 24 m) asks for its intensity and colour from −25 to +30 °C, 1 minute after switch-on and after 120 minutes (clause 5.10.1, read in the publisher's sample; see [the ISO 19009 check](iso_19009_2026-12-10.md)).
 - **ABYC C-5,** accepted by the USCG in June 2025, reportedly follows ISO 19009 ([ABYC](https://abycinc.org/news/navlightstandard/)). It was not read.
-- **In-service allowance:** ISO 19009 and EN 14744 reportedly count light in use as 80 % of the lab figure. That makes the lab minimum about 1.1 cd for 1 nm and 5.4 cd for 2 nm.
+- **In-service allowance:** ISO 19009 counts light in use as 80 % of the lab figure, so its lab minimum is 1.1 cd for 1 nm and 5.4 cd for 2 nm (clause 5.1). EN 14744 reportedly does the same.
 - **Labs** ([IMANNA](https://www.imanna.com/navigation-light), [Intertek](https://www.intertek.com/lighting/transportation/navigation-and-marine/)) publish no test temperature.
 - **For this board:** plan for red to pass warm, at 30 °C after two hours and at the lowest battery voltage. Ask the lab: at what air temperatures, run times and battery voltages do you measure intensity and colour?
 
@@ -182,11 +182,11 @@ Calculated at the earlier 111 / 78 mA. Not used: the drift it removes is only ab
 
 | Outside | Green current | Red / green | Green over red | Same, fixed green current |
 | --- | --- | --- | --- | --- |
-| 30 °F (-1 °C) | 80 mA | 4.39 / 5.59 cd | 1.27 | 1.07 |
-| 50 °F (10 °C) | 73 mA | 4.04 / 5.11 cd | 1.26 | 1.16 |
-| 70 °F (21 °C) | 67 mA | 3.72 / 4.67 cd | 1.25 | 1.25 |
-| 90 °F (32 °C) | 62 mA | 3.43 / 4.28 cd | 1.25 | 1.36 |
-| 110 °F (43 °C) | 57 mA | 3.15 / 3.96 cd | 1.26 | 1.47 |
+| 30 °F (-1 °C) | 80 mA | 4.38 / 5.59 cd | 1.27 | 1.07 |
+| 50 °F (10 °C) | 74 mA | 4.04 / 5.11 cd | 1.27 | 1.16 |
+| 70 °F (21 °C) | 67 mA | 3.72 / 4.66 cd | 1.25 | 1.25 |
+| 90 °F (32 °C) | 62 mA | 3.42 / 4.28 cd | 1.25 | 1.36 |
+| 110 °F (43 °C) | 57 mA | 3.15 / 3.95 cd | 1.26 | 1.47 |
 
 This is the board's present red current (111 mA). The three range settings hold 1.24–1.26 with the same divider; their green sense resistance would be about 11.7, 16.3 and 30.3 Ω.
 
@@ -195,7 +195,7 @@ This is the board's present red current (111 mA). The three range settings hold 
 - **Same thermistor type as the charger's TH1** (100 kΩ B3950, C49247664), but a second one: TH1 belongs to the charger's NTC pin, which feeds it a fixed current. A 10 kΩ type cannot replace TH1, because it changes too little in ohms to reach both the cold and hot limits.
 - **Parts:** one thermistor, five resistors and the changed sense resistors. 10 kΩ is a new part number.
 - **Place:** beside U4, on the back, which keeps the feedback trace short. A spot by the red LEDs tracks no better.
-- **Stern** goes from 148 mA at 30 °F to 105 mA at 110 °F, far above its minimum.
+- **Stern** goes from 149 mA at 30 °F to 105 mA at 110 °F, far above its minimum.
 - **If the thermistor fails,** green stays lit: 42 mA shorted, 107 mA open. Open in stern gives 193 mA, or 97 mA a string (rated 150 mA).
 - **Power:** about 0.04 W more in nav.
 

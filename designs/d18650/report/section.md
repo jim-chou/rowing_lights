@@ -27,7 +27,7 @@ The combined board is laid out and routed, with {{pcb.combined.footprints}} foot
 - **Runtime:** nav mode about {{kf.nav.runtime_h}} hours ({{kf.nav.runtime_range_h}}) at full brightness, which misses the {{kf.nav.target_h}}-hour target; stern mode about {{kf.stern.runtime_h}} hours ({{kf.stern.runtime_range_h}}). For boats under 12 m, a jumper dims the light for about {{kf.nav_8h.runtime_h}} hours of nav.
 - **Heat:** on a 43 °C (110 °F) night in still air, the hottest considered, the cell reaches about 56 °C, inside its 60 °C limit, and the red LEDs about 85 °C in nav mode (calculated; see Heat in the tube).
 - **Charging:** an IP2312U switching charger at {{kf.charge.current_A}} A, about {{kf.charge.hours_to_full}} hours to full. The USB-C sockets are inside the tube, so the enclosure has to be opened to charge.
-- **Cost:** about $76 per boat delivered at 10 boats with two combined boards (Option A), $85 with a nav and a stern board (Option B); at 50 boats $53 and $47. RowKraft's pair of replacement boards, $70 before shipping and sales tax, comes to about $76–78 per boat: Option A beats it from about 10 boats and Option B from about 13; Option B is the cheaper of the two from about 21.
+- **Cost:** about $81 per boat delivered at 10 boats with two combined boards (Option A), $91 with a nav and a stern board (Option B); at 50 boats $58 and $52. RowKraft's pair of replacement boards, $70 before shipping and sales tax, comes to about $76–78 per boat: Option A beats it from about 12 boats and Option B from about 15; Option B is the cheaper of the two from about 21.
 
 ## Power and charging
 
@@ -37,7 +37,7 @@ The combined board is laid out and routed, with {{pcb.combined.footprints}} foot
 | Cell protection | XySemi XB5352A (U2), low side | 4.30 V overcharge, 2.40 V over-discharge, 3.2 A typical overcurrent, 45 mΩ switches. Replaced a DW01A and S8205A pair on Dec 8 |
 | Reverse cell | AO3401A (Q2) switched by AO3400A (Q3); red "wrong polarity" LED D33 | A cell fitted backwards is blocked, with or without USB, and D33 lights. The resistors feeding D33 (R11) and the protector (R8) sit at the cell's own contacts, so the long tracks to them are current-limited. R41 and a Schottky diode (D36) from the cell's negative to ground keep the protector within its rating when a reversed cell meets connected USB. R26 lets USB recharge the cell after the protector has cut off |
 | Charger | Injoinic IP2312U (U1), synchronous buck, {{kf.charge.current_A}} A (R5 100 kΩ ∥ R30 1 MΩ) | {{kf.charge.hours_to_full}} h to full on 3000–3500 mAh, about 0.35 W lost, about {{kf.charge.usb_current_A}} A from USB. Thermistor TH1 against the holder stops charging below about 11 °C and above about 48 °C at the thermistor, and halves the current from 45 °C (the cell is rated for charging at 10–45 °C). Replaced the TP4056 at 580 mA |
-| USB-C inputs | J1 and J2, ORed through SS54 Schottky diodes (D28, D29), SMF5.0A surge diode | Full charge current needs about 4.9 V at the connector; weaker sources charge more slowly |
+| USB-C inputs | J1 and J2 (Amphenol, gold contacts against corrosion), ORed through SS54 Schottky diodes (D28, D29), SMF5.0A surge diode | Full charge current needs about 4.9 V at the connector; weaker sources charge more slowly |
 | Cutoff | Siproin SSP61CN3002MR supervisor (U9), {{kf.cutoff_V}} V ±2%, measured at the cell | Turns the light off at about 3.02–3.04 V at the cell; no low-battery warning before that |
 | Charge indicators | D31 red (charging), D32 green (full) | On the port face between SW1 and J2 |
 | Power button | SW1: KSC641JLFS, IP67 | The tube is not sealed, so the switch is |
@@ -57,7 +57,7 @@ Two TPS61165 boost drivers. Red has its own (U3). Green and white share U4, whic
 
 The red LEDs stand in one column 8 mm from the LED edge (eleven of them, 4 mm apart, over the same span as the three green LEDs on the other face) with the twelfth beside them; the white LEDs are in a column 13 mm from the LED edge, back to back on the two faces. If one red string fails open, the other carries the full 111 mA, 74% of its LEDs' rating: half the light, about 1.8 cd, still enough for 1 nm. The currents are for full brightness; the 8 hour jumper lowers them (below).
 
-SW1 toggles the light on and off through a flip-flop and a high-side switch; the light starts off when a cell is put in. The mode jumper J4 chooses nav or stern: the cap on STERN makes it a stern light; on NAV, or with no cap, it is a nav light. The combined boards are prototypes that stay at one end of the boat, so the mode is set once. The jumper replaced a second button, its flip-flop and three small parts on Dec 10, which saves about $1.10 a board delivered. A stern light draws an extra 0.04 mA from the cell, also while off, about 1 mAh a day.
+SW1 toggles the light on and off through a flip-flop and a high-side switch; the light starts off when a cell is put in. The mode jumper J4 chooses nav or stern: the cap on STERN makes it a stern light; on BOW, or with no cap, it is a nav light. The combined boards are prototypes that stay at one end of the boat, so the mode is set once. The jumper replaced a second button, its flip-flop and three small parts on Dec 10, which saves about $1.10 a board delivered. A stern light draws an extra 0.04 mA from the cell, also while off, about 1 mAh a day.
 
 **Keep the caps on.** In each position the cap ties the signal straight to the supply or to ground, so water on the pins cannot change the setting. With no cap only a 100 kΩ resistor holds it, and a film of salt water (about 1 kΩ, an estimate) could turn a nav light into a stern light or dim it to the 8 hour level.
 
@@ -92,13 +92,15 @@ COLREG Annex I asks for 0.9 cd for 1 nm and 4.3 cd for 2 nm. Boats of 12–20 m,
 - **1 nm is met** at every 75% wall studied, at 25 and 43 °C (110 °F).
 - **The holder shadows part of the green face.** The green dims by 6–13% aft of the beam, and the stern light by 35–40% from dead astern to 30° toward starboard (an estimate made at the earlier stern current, when its worst case was 5.9 cd).
 - **All-round white is not met** with margin by this layout: about 4.1–4.5 cd forward on the holder side. The stern light only has to cover its 135° arc astern.
+- **The light does not stop at the edge of its sector.** The tube has no screens, so red and green can both be seen well to each side of the bow (1.7 cd of red and 2.3 cd of green 30° onto the wrong side, at the 75% wall above and 30 °C), and the stern light shows all round. COLREG asks for a cut-off 1–3° across the bow. Two cheap screens outside the tube help (calculated): black tape with a 90° window on the stern light leaves nothing showing ahead, and a 40 mm black fin ahead of the bow light, on the centreline, ends the wrong colour by about 20°. Neither gives the sharp edge the rule asks for; that also needs a clearer tube.
+- **ISO 19009, the small-craft LED light standard, is not met** on a paper check, mainly because of that cut-off; also evenness over the sector, waterproofing, no sign of a failed LED string, the cell's temperature range and the LEDs' colour groups. Its 2 nm minimum is 5.4 cd, not 4.3. ABYC C-5, which is reported to follow it, has not been read. Rowed boats may show an all-round white light instead of sidelights. Details: designs/d18650/review/iso_19009_2026-12-10.md.
 - Renders are under "The light in its enclosure" and "On a racing eight at night" below.
 
 | Tube wall, light passed | Red at 25 °C (77 °F) | Red at 43 °C (110 °F) | Boards that reach 2 nm, 25 / 43 °C |
 | --- | --- | --- | --- |
-| 75%, scatters mostly forward (the table above) | 3.61 cd | 3.16 cd | 79% / 50% |
+| 75%, scatters mostly forward (the table above) | 3.61 cd | 3.15 cd | 79% / 49% |
 | 75%, clearest wall studied | 1.85 cd | 1.61 cd | 0% / 0% |
-| 75%, fully diffusing | 7.09 cd | 6.20 cd | 100% / 100% |
+| 75%, fully diffusing | 7.09 cd | 6.19 cd | 100% / 100% |
 | 50%, fully diffusing | 5.59 cd | 4.88 cd | 100% / 100% |
 | 35%, fully diffusing | 4.40 cd | 3.84 cd | 99% / 89% |
 
@@ -125,9 +127,9 @@ Calculated from the board's real copper in the closed tube, in still air; nothin
 
 ## 8 hour jumper
 
-A small push-on jumper cap on the 3-pin header J3, to the right of the mode jumper, chooses between full brightness and a run of about 8 hours. The FULL end is also where the cap is stored. **The 8 HR position is only for boats under 12 m,** which need 1 nm sidelights; longer boats, including eights, need 2 nm.
+A small push-on jumper cap on the 3-pin header J3, to the right of the mode jumper, chooses between full brightness and a run of about 8 hours. The 4HR end (full brightness) is also where the cap is stored. **The 8HR position is only for boats under 12 m,** which need 1 nm sidelights; longer boats, including eights, need 2 nm.
 
-| | FULL | 8 HR |
+| | 4HR (full) | 8HR |
 | --- | --- | --- |
 | Red / green current | 111 / 66 mA | 66 / 39 mA |
 | Stern white current | 105 mA | 78 mA |
@@ -140,7 +142,7 @@ A small push-on jumper cap on the 3-pin header J3, to the right of the mode jump
 
 - **It looks about 12–23% dimmer,** although it gives 31% less red and 41% less green light: the eye compresses brightness (an estimate). Range falls by about 15–20%.
 - **1 nm (0.9 cd) is met** with every 75% wall studied, hot or cold.
-- **Both sides dim together.** One signal switches the extra sense resistors of red (Q9) and green (Q10). Stored on FULL, the cap holds that signal directly, so water on the pins cannot dim the light. Without a cap the light runs at full brightness.
+- **Both sides dim together.** One signal switches the extra sense resistors of red (Q9) and green (Q10). Stored on 4HR, the cap holds that signal directly, so water on the pins cannot dim the light. Without a cap the light runs at full brightness.
 - **Cost:** about $0.65 a board delivered. The cap (2.0 mm pitch), about a cent, is fitted by hand.
 
 **Red and green look about equally bright.** Red looks brighter than green of the same candela, so green should be about 1.1–1.35 times red (an estimate). It is 1.26 at full brightness and 1.08 with the jumper at 25 °C. Red dims as it warms, so the ratio drifts by about ±8% to the eye between 30 and 110 °F; a thermistor to correct that, and a trimmer to dim both sides, were studied and left out.
@@ -155,13 +157,13 @@ As listed in design.json, with the review IDs that track them. Decided items are
 
 <!-- include: build/cost_status.md -->
 
-Option A is two combined boards per boat; Option B is one nav and one stern board per boat, ordered together. Parts and assembly fees come from JLCPCB's online quote of Dec 10, 2026 for 10 combined boards, $261.90 before shipping (recorded in designs/d18650/combined/fab/jlcpcb/quote.md). It covers the board as it is now, with both jumpers: 124 parts on 39 part numbers. It is $8.03 less than that morning's quote, mostly from the cheaper transistors, capacitors and indicator LEDs (DA-23, DA-24) and the mode jumper in place of the mode switch (DA-25). Conformal coating is not included; it would add $38.07 for 10 boards (DO-15). The nav and stern boards are not drawn: the model prices each as the combined board with the parts it does not need taken off (listed in each board.json), using the quote's line prices. The cell, an NCR18650GA, adds $3.94 a board (Li-ion Wholesale).
+Option A is two combined boards per boat; Option B is one nav and one stern board per boat, ordered together. Parts and assembly fees come from JLCPCB's online quote of Dec 10, 2026 for 10 combined boards, $279.61 before shipping (recorded in designs/d18650/combined/fab/jlcpcb/quote.md). It covers 124 parts on 39 part numbers, with both jumpers and the gold-contact USB-C sockets (DA-26). It is $17.71 more than that afternoon's quote, nearly all from the sockets: $1.22 each against $0.36, which adds $5.16 a boat delivered at 10 boats. Soldering the sockets' shell legs by hand is not included (DF-6). Conformal coating is not included; it would add $38.07 for 10 boards (DO-15). The nav and stern boards are not drawn: the model prices each as the combined board with the parts it does not need taken off (listed in each board.json), using the quote's line prices. The cell, an NCR18650GA, adds $3.94 a board (Li-ion Wholesale).
 
 | Board | Per boat | Parts | Part numbers (feeder fees) | Joints | Parts per board |
 | --- | --- | --- | --- | --- | --- |
-| A: Combined | 2 | 124 | 39 | 318 | $11.30 |
-| B: Nav (red, green) | 1 | 106 | 37 | 277 | $10.56 |
-| B: Stern (white) | 1 | 83 | 36 | 221 | $5.73 |
+| A: Combined | 2 | 124 | 39 | 354 | $13.01 |
+| B: Nav (red, green) | 1 | 106 | 37 | 313 | $12.27 |
+| B: Stern (white) | 1 | 83 | 36 | 257 | $7.44 |
 
 - **Not on either split board:** the mode jumper (J4, R21, C11) and the red-disable FET Q7. The light comes on in its one mode with the power button.
 - **Not on the nav board:** the white strings D20–D27 with their ballast R18 and R19, the white switch Q5, the stern current step Q1 and R9, and the green switch Q4 (the green string goes straight to the driver's sense node).
@@ -169,20 +171,20 @@ Option A is two combined boards per boat; Option B is one nav and one stern boar
 
 Each split board still has most of the combined board's 39 part numbers (37 on the nav board, 36 on the stern board), so each pays almost the full feeder-loading and setup fees. That is why Option B costs more than Option A below about 21 boats.
 
-At 10 boats Option A costs $76.02 per boat delivered, $7.13 less than the preliminary design's Option A ($83.15), and Option B $85.47 ($87.36 for the preliminary design). The cell is most of the difference: $3.94 from a US retailer with no tariff, against $4.13 plus a 35% tariff for the preliminary design's LiPo pouch from China, which also costs more to ship; the parts cost about $0.25 less and this quote has no fixture charge. The gap closes on larger orders, because the pouch has volume discounts and this cell does not: at 50 boats Option A costs $3.71 less per boat than the preliminary design's, and Option B $1.48 more.
+At 10 boats Option A costs $81.18 per boat delivered, $1.97 less than the preliminary design's Option A ($83.15), and Option B $90.64 ($87.36 for the preliminary design). The cell saves money: $3.94 from a US retailer with no tariff, against $4.13 plus a 35% tariff for the preliminary design's LiPo pouch from China, which also costs more to ship; this quote also has no fixture charge. The parts now cost about $1.45 a board more, because of the gold-contact USB-C sockets. On larger orders this design costs more, because the pouch has volume discounts and this cell does not: at 50 boats Option A costs $1.45 more per boat than the preliminary design's, and Option B $6.65 more.
 
-Option A beats RowKraft from about 10 boats ($76.02 against $76.86 per boat) and Option B from about 13 ($74.79 against $76.61). Option B overtakes Option A at about 21 boats ($60.85 against $61.04) and pulls ahead from there: $47.28 per boat at 50 boats and $42.36 at 100, against $52.89 and $49.82 for Option A. Delivered, a stern board gets under $35 from 12 boats and a nav board from 20; a combined board from about 26 boards (13 boats).
+Option A beats RowKraft from about 12 boats ($76.44 against $76.68 per boat) and Option B from about 15 ($74.83 against $76.50). Option B overtakes Option A at about 21 boats ($66.03 against $66.20) and pulls ahead from there: $52.45 per boat at 50 boats and $47.53 at 100, against $58.05 and $54.98 for Option A. Delivered, a stern board gets under $35 from 14 boats and a nav board from 26; a combined board from about 34 boards (17 boats).
 
 ### Cost per board without setup fees
 
 <!-- model: per_board -->
 | Boards per order | A: Combined board | B: Nav board | B: Stern board |
 | --- | --- | --- | --- |
-| 5 | $13.64 | $12.82 | $7.88 |
-| 10 | $13.04 | $12.22 | $7.28 |
-| 20 | $12.84 | $12.02 | $7.08 |
-| 50 | $12.64 | $11.82 | $6.88 |
-| 100 | $12.54 | $11.72 | $6.78 |
+| 5 | $15.41 | $14.59 | $9.65 |
+| 10 | $14.81 | $13.99 | $9.05 |
+| 20 | $14.61 | $13.79 | $8.85 |
+| 50 | $14.41 | $13.59 | $8.65 |
+| 100 | $14.31 | $13.49 | $8.55 |
 <!-- end model -->
 
 ### Landed cost per order
@@ -192,40 +194,40 @@ Option A beats RowKraft from about 10 boats ($76.02 against $76.86 per boat) and
 
 | Boats | Boards | Factory price | Shipping | Brokerage | Tariffs | Sales tax | **Total** |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 5 | 10 | $298 | $49 | $40 | $106 | $29 | **$522** |
-| 10 | 20 | $464 | $60 | $40 | $153 | $43 | **$760** |
-| 15 | 30 | $629 | $70 | $40 | $200 | $58 | **$996** |
-| 20 | 40 | $793 | $80 | $40 | $247 | $72 | **$1,233** |
-| 25 | 50 | $958 | $91 | $40 | $294 | $86 | **$1,469** |
-| 30 | 60 | $1,121 | $101 | $40 | $341 | $101 | **$1,704** |
-| 50 | 100 | $1,777 | $142 | $40 | $527 | $158 | **$2,645** |
-| 100 | 200 | $3,405 | $246 | $40 | $990 | $301 | **$4,982** |
+| 5 | 10 | $316 | $49 | $40 | $112 | $30 | **$548** |
+| 10 | 20 | $500 | $60 | $40 | $166 | $46 | **$812** |
+| 15 | 30 | $682 | $70 | $40 | $220 | $62 | **$1,074** |
+| 20 | 40 | $864 | $80 | $40 | $274 | $78 | **$1,336** |
+| 25 | 50 | $1,046 | $91 | $40 | $327 | $94 | **$1,598** |
+| 30 | 60 | $1,228 | $101 | $40 | $380 | $110 | **$1,859** |
+| 50 | 100 | $1,954 | $142 | $40 | $594 | $173 | **$2,903** |
+| 100 | 200 | $3,759 | $246 | $40 | $1,123 | $330 | **$5,498** |
 
 **Option B (split boards): cost breakdown per order**
 
 | Boats | Boards | Factory price | Shipping | Brokerage | Tariffs | Sales tax | **Total** |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 5 | 10 | $392 | $49 | $40 | $150 | $36 | **$668** |
-| 10 | 20 | $523 | $60 | $40 | $184 | $48 | **$855** |
-| 15 | 30 | $656 | $70 | $40 | $219 | $60 | **$1,045** |
-| 20 | 40 | $789 | $80 | $40 | $254 | $72 | **$1,235** |
-| 25 | 50 | $920 | $91 | $40 | $289 | $83 | **$1,423** |
-| 30 | 60 | $1,052 | $101 | $40 | $323 | $95 | **$1,611** |
-| 50 | 100 | $1,578 | $142 | $40 | $461 | $142 | **$2,364** |
-| 100 | 200 | $2,887 | $246 | $40 | $804 | $258 | **$4,236** |
+| 5 | 10 | $410 | $49 | $40 | $156 | $38 | **$693** |
+| 10 | 20 | $558 | $60 | $40 | $197 | $51 | **$906** |
+| 15 | 30 | $709 | $70 | $40 | $239 | $64 | **$1,122** |
+| 20 | 40 | $860 | $80 | $40 | $281 | $78 | **$1,338** |
+| 25 | 50 | $1,009 | $91 | $40 | $322 | $91 | **$1,552** |
+| 30 | 60 | $1,158 | $101 | $40 | $363 | $104 | **$1,766** |
+| 50 | 100 | $1,755 | $142 | $40 | $528 | $157 | **$2,622** |
+| 100 | 200 | $3,242 | $246 | $40 | $938 | $288 | **$4,753** |
 
 **Both options, delivered**
 
 | Boats | A: per board | A: order total | B: nav board | B: stern board | B: order total | Lower-cost option |
 | --- | --- | --- | --- | --- | --- | --- |
-| 5 | $52.21 | $522 | $71.21 | $62.30 | $668 | A, by $146 |
-| 10 | $38.01 | $760 | $46.96 | $38.51 | $855 | A, by $95 |
-| 15 | $33.21 | $996 | $38.95 | $30.70 | $1,045 | A, by $49 |
-| 20 | $30.81 | $1,233 | $34.94 | $26.81 | $1,235 | A, by $2 |
-| 25 | $29.37 | $1,469 | $32.48 | $24.44 | $1,423 | B, by $46 |
-| 30 | $28.40 | $1,704 | $30.85 | $22.86 | $1,611 | B, by $93 |
-| 50 | $26.45 | $2,645 | $27.57 | $19.71 | $2,364 | B, by $281 |
-| 100 | $24.91 | $4,982 | $25.06 | $17.30 | $4,236 | B, by $746 |
+| 5 | $54.79 | $548 | $73.76 | $64.91 | $693 | A, by $145 |
+| 10 | $40.59 | $812 | $49.51 | $41.13 | $906 | A, by $94 |
+| 15 | $35.79 | $1,074 | $41.50 | $33.33 | $1,122 | A, by $48 |
+| 20 | $33.39 | $1,336 | $37.49 | $29.43 | $1,338 | A, by $2 |
+| 25 | $31.95 | $1,598 | $35.04 | $27.06 | $1,552 | B, by $46 |
+| 30 | $30.98 | $1,859 | $33.40 | $25.48 | $1,766 | B, by $93 |
+| 50 | $29.03 | $2,903 | $30.12 | $22.33 | $2,622 | B, by $281 |
+| 100 | $27.49 | $5,498 | $27.61 | $19.92 | $4,753 | B, by $745 |
 <!-- end model -->
 
 ### Landed cost per boat
@@ -235,22 +237,22 @@ Option A beats RowKraft from about 10 boats ($76.02 against $76.86 per boat) and
 <!-- model: per_boat -->
 | Boats | A: Combined | B: Split | RowKraft |
 | --- | --- | --- | --- |
-| 5 | $104.42 | $133.50 | **$77.94** |
-| 10 | **$76.02** | $85.47 | $76.86 |
-| 15 | **$66.42** | $69.65 | $76.50 |
-| 20 | **$61.63** | $61.74 | $76.32 |
-| 25 | $58.75 | **$56.92** | $76.21 |
-| 30 | $56.79 | **$53.71** | $76.14 |
-| 50 | $52.89 | **$47.28** | $75.99 |
-| 100 | $49.82 | **$42.36** | $75.88 |
+| 5 | $109.58 | $138.68 | **$77.94** |
+| 10 | $81.18 | $90.64 | **$76.86** |
+| 15 | **$71.59** | $74.83 | $76.50 |
+| 20 | **$66.79** | $66.92 | $76.32 |
+| 25 | $63.91 | **$62.10** | $76.21 |
+| 30 | $61.96 | **$58.88** | $76.14 |
+| 50 | $58.05 | **$52.45** | $75.99 |
+| 100 | $54.98 | **$47.53** | $75.88 |
 <!-- end model -->
 
 ### Assumptions
 
 | Item | Assumption |
 | --- | --- |
-| Parts | $113.00 for 10 boards in JLCPCB's quote of 2026-12-10, including the spares JLCPCB buys: $11.30 per board, 124 parts on 39 JLCPCB part numbers; the cell holder BT1 is $1.28 of that. Nav and stern boards: each line's cost shared equally among its parts, with lines that lose all their parts dropped; JLCPCB's spares and minimum quantities on the smaller lines are ignored, so the split boards' parts are slightly understated. Every line's cost is as the quote page showed it (quote_lines.json). Volume price breaks would lower larger orders |
-| Assembly | Per order and board design: $51.50 setup, $16.54 stencils, and a $1.55 feeder-loading fee for each part number (39 on the combined board, $60.45; 37 on the nav board, $57.35; 36 on the stern board, $55.80), which Standard assembly charges on Basic and Extended parts alike. Per board: $0.63 machine placement for 318 joints, $0.05 packaging and $0.06 for the two USB-C sockets. No fixture, hand-soldering or manual assembly charge |
+| Parts | $130.10 for 10 boards in JLCPCB's quote of 2026-12-10, including the spares JLCPCB buys: $13.01 per board, 124 parts on 39 JLCPCB part numbers; the cell holder BT1 is $1.28 of that. Nav and stern boards: each line's cost shared equally among its parts, with lines that lose all their parts dropped; JLCPCB's spares and minimum quantities on the smaller lines are ignored, so the split boards' parts are slightly understated. Every line's cost is as the quote page showed it (quote_lines.json). Volume price breaks would lower larger orders |
+| Assembly | Per order and board design: $51.50 setup, $16.54 stencils, and a $1.55 feeder-loading fee for each part number (39 on the combined board, $60.45; 37 on the nav board, $57.35; 36 on the stern board, $55.80), which Standard assembly charges on Basic and Extended parts alike. Per board: $0.69 machine placement for 354 joints, $0.05 packaging and $0.06 for the two USB-C sockets. No fixture, hand-soldering or manual assembly charge |
 | Bare boards | $8 for 5, $10 for 10, $16 for 20, $30 for 50, $50 for 100; other sizes rounded up to a batch of 5 and estimated between those; 200 boards estimated at $0.40 each |
 | Tariffs | 37.5% on the assembled boards, classed as parts of marine navigation lights (HTS 8531.90.30.00); 90% on stencils (JLCPCB's prepaid US rate, updated 2026-03-17) |
 | JLCPCB shipping and brokerage | One combined DHL DDP shipment, $30 + $1 per board, and $40 per shipment for customs clearance |
@@ -258,7 +260,7 @@ Option A beats RowKraft from about 10 boats ($76.02 against $76.86 per boat) and
 | RowKraft | $35 per replacement board, battery included, shipped within the US (no tariffs); $10 shipping per order |
 | Battery | Panasonic/Sanyo NCR18650GA, unprotected flat top, fitted after the boards are delivered, $3.94 each from Li-ion Wholesale (marked down from $6.99, no quantity breaks, in stock for at least 100 on 2026-12-09). Shipping by UPS Ground to Austin, $9.64 for 20 cells and $12.41 for 100 at checkout, modelled as $9.00 + $0.035 a cell. No tariff: bought in the US. Fallback: 18650 Battery Store at $5.99 each, $5.50 for 12+, $5.00 for 24+, $4.75 for 50+ and $4.50 for 200+, UPS Ground $11.06 for 20 and $12.84 for 100; that adds about $0.56–1.06 a board |
 
-- **Quote files:** the BOM and placement files were uploaded as they stood on Dec 10. JLCPCB's model of the cell holder BT1 is turned 90° from KiCad's footprint, so cpl.csv gives BT1 0° instead of the board's 90° (checked in JLCPCB's placement preview). Twenty-one more parts' rotations are corrected in cpl.csv: D20-D23, D33 and U2 turned 180° on top; Q1-Q4, Q6, Q9, Q10, U6, U9, D28, D32, D35 and D36 turned 180°, and U1 and U5 turned 270°, on the bottom. A re-upload showed every polarized part's pin-1 or + mark on the right pad (see quote.md).
+- **Quote files:** the BOM and placement files were uploaded as they stood on Dec 10. JLCPCB's model of the cell holder BT1 is turned 90° from KiCad's footprint, so cpl.csv gives BT1 0° instead of the board's 90° (checked in JLCPCB's placement preview). Twenty-one more parts' rotations are corrected in cpl.csv: D20-D23, D33 and U2 turned 180° on top; Q1-Q4, Q6, Q9, Q10, U6, U9, D28, D32, D35 and D36 turned 180°, and U1 and U5 turned 270°, on the bottom. The USB-C sockets J1 and J2 are turned 180° and moved 1.1 mm in cpl.csv, because JLCPCB's model has its reference point elsewhere. A re-upload showed every polarized part's pin-1 or + mark on the right pad (see quote.md).
 - **Firm totals:** for other quantities, get a JLCPCB quote with delivered-duty-paid shipping, and a cell quote with shipping.
 
 ## The light in its enclosure

@@ -108,8 +108,9 @@ class Lobe:
 
 
 def trace(leds, side, T, Rw, s, sigma, omega, R=28.5, H=115.0, RB=0.75, n_per=40000, m_led=1.0,
-          battery=False, R_bat=0.3, caps_opaque=False, xshift=0.0, yb=0.0, seed=1, wmin=1e-4, max_bounce=300):
-    """Returns (per-unit-flux intensity in each omega direction [1/sr], escaped fraction)."""
+          battery=False, R_bat=0.3, caps_opaque=False, xshift=0.0, yb=0.0, seed=1, wmin=1e-4, max_bounce=300, vis=None):
+    """Returns (per-unit-flux intensity in each omega direction [1/sr], escaped fraction).
+    vis(hit points, on the side wall, omega, R) -> 0..1 per ray and direction: tape or screens outside the tube."""
     rng = np.random.default_rng(seed)
     lobe = Lobe(sigma) if s < 1 else None
     pts = [np.tile([bx - XC + xshift, 0.0, HALF_L - by], (n_per, 1)) for bx, by in leds]
@@ -187,6 +188,8 @@ def trace(leds, side, T, Rw, s, sigma, omega, R=28.5, H=115.0, RB=0.75, n_per=40
             contrib = s * np.maximum(nw, 0) / np.pi
             if lobe is not None:
                 contrib = contrib + (1 - s) * lobe.pdf(Dw, nrm, omega)
+            if vis is not None:
+                contrib = contrib * vis(hit[mw], k0, omega, R)
             I += ((ww * Tloc)[:, None] * contrib).sum(axis=0)
             newd[mw] = cos_power(rng, -nrm)
             newp[mw] = hit[mw] - nrm * 1e-6

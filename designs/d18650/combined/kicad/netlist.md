@@ -185,10 +185,10 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
   - Fiducial Marker
 - **FID6** · Fiducial · `Fiducial:Fiducial_1mm_Mask2mm`
   - Fiducial Marker
-- **J1** · USB-C receptacle · LCSC C3020034 · MPN TYPE-C 6PFS 4J-H7.5 IPX8 · Manufacturer SHOU HAN · `bow_light_fp:USB_C_Receptacle_SHOUHAN_TYPE-C-6PFS-4J-H7.5-IPX8`
-  - pins: A5 CC1 → J1_CC1; A9 VBUS → VBUS_J1; A12 GND → GND; B5 CC2 → J1_CC2; B9 VBUS → VBUS_J1; B12 GND → GND; SH SHIELD → GND
-- **J2** · USB-C receptacle · LCSC C3020034 · MPN TYPE-C 6PFS 4J-H7.5 IPX8 · Manufacturer SHOU HAN · `bow_light_fp:USB_C_Receptacle_SHOUHAN_TYPE-C-6PFS-4J-H7.5-IPX8`
-  - pins: A5 CC1 → J2_CC1; A9 VBUS → VBUS_J2; A12 GND → GND; B5 CC2 → J2_CC2; B9 VBUS → VBUS_J2; B12 GND → GND; SH SHIELD → GND
+- **J1** · USB-C receptacle · LCSC C3197666 · MPN 12401598E4#2A · Manufacturer Amphenol ICC · `bow_light_fp:USB_C_Receptacle_Amphenol_12401598E4-2A`
+  - pins: A1 GND → GND; A4 VBUS → VBUS_J1; A5 CC1 → J1_CC1; A9 VBUS → VBUS_J1; A12 GND → GND; B1 GND → GND; B4 VBUS → VBUS_J1; B5 CC2 → J1_CC2; B9 VBUS → VBUS_J1; B12 GND → GND; SH SHIELD → GND
+- **J2** · USB-C receptacle · LCSC C3197666 · MPN 12401598E4#2A · Manufacturer Amphenol ICC · `bow_light_fp:USB_C_Receptacle_Amphenol_12401598E4-2A`
+  - pins: A1 GND → GND; A4 VBUS → VBUS_J2; A5 CC1 → J2_CC1; A9 VBUS → VBUS_J2; A12 GND → GND; B1 GND → GND; B4 VBUS → VBUS_J2; B5 CC2 → J2_CC2; B9 VBUS → VBUS_J2; B12 GND → GND; SH SHIELD → GND
 - **J3** · 8 hour jumper · LCSC C917590 · MPN X4611WRS-03I-C40D28 · Manufacturer XKB Connection · `bow_light_fp:PinHeader_1x03_XKB_P2.00_RightAngle_SMD`
   - Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)
   - pins: 1 Pin_1 → VLED; 2 Pin_2 → BRIGHT_EN; 3 Pin_3 → GND
@@ -418,7 +418,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **DW_VCC** (3): C3.1, R8.2, U2.3 (VDD)
 - **FB_GW** (6): Q4.2 (S), Q5.2 (S), R9.1, R16.1, R17.1, U4.6 (FB)
 - **FB_RED** (7): R12.2, R13.2, R14.1, R15.1, R42.1, R43.1, U3.6 (FB)
-- **GND** (61): C1.2, C2.2, C4.2, C5.2, C6.2, C7.2, C8.2, C9.2, C10.2, C11.2, C13.2, C14.2, C18.2, C19.2, C21.2, C22.2, C23.2, C24.2, C25.2, C26.2, D30.2 (A2), D31.1 (K), D36.1 (K), J1.A12 (GND), J1.B12 (GND), J1.SH (SHIELD), J2.A12 (GND), J2.B12 (GND), J2.SH (SHIELD), J3.3 (Pin_3), J4.3 (Pin_3), Q1.2 (S), Q7.2 (S), Q8.2 (S), Q9.2 (S), Q10.2 (S), R1.2, R2.2, R3.2, R4.2, R5.2, R14.2, R15.2, R16.2, R30.2, R31.2, R33.2, R39.2, R40.2, SW1.1 (1), TH1.2, TP4.1 (1), U1.9 (GND), U2.4 (VM), U2.5 (VM), U3.4 (GND), U4.4 (GND), U5.7 (GND), U5.9, U6.4 (GND), U9.2 (VSS)
+- **GND** (65): C1.2, C2.2, C4.2, C5.2, C6.2, C7.2, C8.2, C9.2, C10.2, C11.2, C13.2, C14.2, C18.2, C19.2, C21.2, C22.2, C23.2, C24.2, C25.2, C26.2, D30.2 (A2), D31.1 (K), D36.1 (K), J1.A1 (GND), J1.A12 (GND), J1.B1 (GND), J1.B12 (GND), J1.SH (SHIELD), J2.A1 (GND), J2.A12 (GND), J2.B1 (GND), J2.B12 (GND), J2.SH (SHIELD), J3.3 (Pin_3), J4.3 (Pin_3), Q1.2 (S), Q7.2 (S), Q8.2 (S), Q9.2 (S), Q10.2 (S), R1.2, R2.2, R3.2, R4.2, R5.2, R14.2, R15.2, R16.2, R30.2, R31.2, R33.2, R39.2, R40.2, SW1.1 (1), TH1.2, TP4.1 (1), U1.9 (GND), U2.4 (VM), U2.5 (VM), U3.4 (GND), U4.4 (GND), U5.7 (GND), U5.9, U6.4 (GND), U9.2 (VSS)
 - **GREEN_K** (2): D3.1 (K), Q4.3 (D)
 - **GRN_BRIGHT** (2): Q10.3 (D), R17.2
 - **GRN_FULL_K** (2): D32.1 (K), Q8.3 (D)
@@ -447,8 +447,8 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **SW_RED** (4): D34.2 (A), L1.2 (2), R34.1, U3.3 (SW)
 - **VBAT** (20): C2.1, C15.1, C18.1, C19.1, C22.1, J4.1 (Pin_1), L3.2 (2), Q2.2 (S), Q6.2 (S), R10.1, R20.1, R21.1, R23.1, R26.1, R29.2, R32.1, TP1.1 (1), U5.14 (VCC), U6.7 (~{PRE}), U6.8 (VCC)
 - **VBUS** (12): C1.1, C21.1, D28.1 (K), D29.1 (K), D30.1 (A1), R7.1, R28.1, R36.1, R37.1, R38.1, TP3.1 (1), U1.8 (VIN)
-- **VBUS_J1** (4): D28.2 (A), J1.A9 (VBUS), J1.B9 (VBUS), R39.1
-- **VBUS_J2** (4): D29.2 (A), J2.A9 (VBUS), J2.B9 (VBUS), R40.1
+- **VBUS_J1** (6): D28.2 (A), J1.A4 (VBUS), J1.A9 (VBUS), J1.B4 (VBUS), J1.B9 (VBUS), R39.1
+- **VBUS_J2** (6): D29.2 (A), J2.A4 (VBUS), J2.A9 (VBUS), J2.B4 (VBUS), J2.B9 (VBUS), R40.1
 - **VLED** (12): C4.1, C7.1, J3.1 (Pin_1), L1.1 (1), L2.1 (1), Q6.3 (D), R27.1, R44.1, TP2.1 (1), U3.1 (VIN), U4.1 (VIN), U4.2 (CTRL)
 - **VOUT_GW** (5): C8.1, D1.2 (A), D35.1 (K), R18.1, R19.1
 - **VOUT_RED** (4): C5.1, D4.2 (A), D12.2 (A), D34.1 (K)
