@@ -16,6 +16,7 @@ The repo includes design files, simulations, fab outputs and the design report.
 | `Boat Light Design Report.pdf` | The built report (until Dec 9, 2026 it was the cost-only "Boat Light Production Cost Report.pdf") |
 | `REVIEWS.md` | Index of the review summaries, with the rules for editing them. Each design keeps its summary of every review, study and optimization (one row per item, with status and source) in `designs/<design>/review/REVIEWS.md`; shared items are in `common/REVIEWS.md`. Written for AI agents |
 | `designs/<design>/review/*Design Review Summary.pdf`, `common/Shared Review Summary.pdf` | Human-readable versions of the summaries, open items first. Built by `python report/review_summary.py`; never edit them by hand |
+| `common/antigravity_review.md` | Antigravity's own review of both designs, of the working tree on top of commit 4bc199d (2026-12-10). Its findings (AG-1 on) are Antigravity's and are separate from the review summaries |
 | `AGENTS.md` | Notes for AI agents: ground rules, getting a JLCPCB quote, updating costs after a quote, KiCad through Konnect and its gaps, running the simulations, where to look parts up |
 | `requirements.txt` | Python packages for the simulations (numpy, matplotlib) |
 | `requirements-cad.txt` | build123d, for 3D parts; see Python below |
