@@ -20,6 +20,8 @@ RowKraft's replacement boards are the cost comparison throughout.
 
 This report covers two designs: the 18650 cell design first, then the preliminary design it was developed from. The overview compares them; each design's section then gives its design, visibility, runtime and cost, with renders of the light in its tube and on a racing eight at night.
 
+The designs were also reviewed by several AI models. The [Shared Review Summary](https://github.com/jim-chou/rowing_lights/blob/main/common/Shared%20Review%20Summary.pdf) (common/Shared Review Summary.pdf in the project's repository) covers the findings that apply to every design, and its section [How each AI model did on reviews](https://github.com/jim-chou/rowing_lights/blob/main/common/SharedReviewSummary.md#how-each-ai-model-did-on-reviews) compares the models' results. The links need access to the repository.
+
 **Contents**
 
 [TOC]

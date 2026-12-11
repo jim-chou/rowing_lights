@@ -84,7 +84,7 @@ When another AI model has reviewed the repository:
 2. Check every finding and write the verdicts in `common/<reviewer>_review_response.md`.
 3. Update the rows in the review summaries.
 4. Update **"How each AI model did on reviews"** in `common/SharedReviewSummary.md`: a row of counts and a note on the model. The counting rules are there. The user wants this kept up to date after every review.
-5. Run `python report/review_summary.py`.
+5. Run `python report/review_summary.py` and commit the PDFs with the Markdown. It rebuilds `common/Shared Review Summary.pdf`, which the main report links to above its contents (`report/front.md`): keep that file name and the heading "How each AI model did on reviews", or fix the links.
 
 ## KiCad
 
