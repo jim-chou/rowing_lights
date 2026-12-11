@@ -141,6 +141,19 @@ def build_one(src, browser):
     print(f"wrote {pdf.relative_to(ROOT)} ({time.time() - t0:.1f} s)")
 
 
+def toc(body):
+    """Contents for a [TOC] line: each ## heading with its ### headings under it."""
+    items = []
+    for level, hid, text in re.findall(r'<h([23]) id="([^"]+)"[^>]*>(.*?)</h\1>', body):
+        link = f'<a href="#{hid}">{text}</a>'
+        if level == "2" or not items:
+            items.append([link, []])
+        else:
+            items[-1][1].append(f"<li>{link}</li>")
+    return '<ul class="toc">' + "".join(
+        f"<li>{a}" + (f"<ul>{''.join(sub)}</ul>" if sub else "") + "</li>" for a, sub in items) + "</ul>"
+
+
 def build_plain(src, browser):
     """A document with no record rows: only the front matter is dropped."""
     t0 = time.time()
@@ -149,6 +162,7 @@ def build_plain(src, browser):
     md = strip_agent_parts(raw)
     title = re.search(r"^# (.+)$", md, flags=re.M).group(1).strip()
     out = mdconv.Converter(ROOT, title_first=True).convert(md)
+    out = out.replace("<!--TOC-->", toc(out))
     html_out = HERE / "build" / f"{src.stem}.html"
     html_out.parent.mkdir(exist_ok=True)
     html_out.write_text(f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>{html.escape(title)}</title>'

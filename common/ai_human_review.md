@@ -20,6 +20,10 @@ How Jim and the AI (Claude) worked together on the two boat light boards: the ma
 | Typical AI turn / typical reply time | 36 s / 53 s |
 | Messages from Jim / AI turns | about 1,005 / 960 |
 
+**Contents**
+
+[TOC]
+
 ## Major design changes
 
 Dates and times are when each change was saved to the project.
