@@ -39,7 +39,7 @@ This file is the index of the review summaries. Each design keeps its own summar
 - **Keep this file to links.** Findings go in the design's own summary, not here.
 - Text inside `<!-- agent-only -->` blocks is left out of the PDFs.
 - **Project rules that apply to any follow-up work:**
-  - Never text-edit KiCad files (`.kicad_sch`, `.kicad_pcb`, `.kicad_pro`, libraries, lib tables). Change designs through the Konnect MCP tools or the KiCad GUI.
+  - Never text-edit KiCad files (`.kicad_sch`, `.kicad_pcb`, `.kicad_pro`, libraries, lib tables). Change designs through the Konnect MCP tools or the KiCad GUI; `AGENTS.md`, "Ground rules", has the one exception (bulk board changes with `pcbnew`).
   - The JLCPCB `cpl.csv` rotations are hand-corrected (see DF-1, DF-2). Re-exporting the CPL from KiCad undoes them.
   - Build the BOM from the schematic. Konnect does not copy LCSC/MPN fields to the board.
 <!-- /agent-only -->
