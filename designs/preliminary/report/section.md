@@ -19,7 +19,7 @@ drawn as a chart from that file.
 
 TPS61165 boost LED drivers on an 1800 mAh LiPo pouch cell with TP4056 USB-C charging. The combined board is laid out and its fab files were exported on Dec 8, 2026; the nav and stern boards are cost estimates. This section is the production cost report of Dec 8, 2026 for this design, with two rendering sections added.
 
-Prices: JLCPCB parts and assembly fees from its online quote of Dec 8, 2026 for 10 combined boards; PCBWay prices from its online quote of the same day. Battery prices, with YDL's volume discounts, were checked on Dec 9, 2026; shipping and tariff figures were not rechecked. Both quotes were taken before five parts were added to the board later on Dec 8: R25, R26 and C23, and two more red LEDs (D32, D33) that let the red string run cooler (design review S2). The same change made R2 and R4 10 Ω, which leaves the parts price unchanged. The JLCPCB quote is still the base of every JLCPCB figure below; the added parts go on top of it at JLCPCB's catalogue prices with their machine placements: about $0.08 per combined or nav board and $0.03 per stern board. The quote itself has not been rerun.
+Prices: JLCPCB parts and assembly fees from its online quote of Dec 8, 2026 for 10 combined boards; PCBWay prices from its review of the same board, submitted that day and read on Dec 10. Battery prices, with YDL's volume discounts, were checked on Dec 9, 2026; shipping and tariff figures were not rechecked. Both quotes were taken before five parts were added to the board later on Dec 8: R25, R26 and C23, and two more red LEDs (D32, D33) that let the red string run cooler (design review S2). The same change made R2 and R4 10 Ω, which leaves the parts price unchanged. The JLCPCB quote is still the base of every JLCPCB figure below; the added parts go on top of it at JLCPCB's catalogue prices with their machine placements: about $0.08 per combined or nav board and $0.03 per stern board. The quote itself has not been rerun.
 
 ![Front, starboard face](../combined/kicad/boatlight_starboard.png) ![Back, port face](../combined/kicad/boatlight_port.png)
 
@@ -29,7 +29,7 @@ Prices: JLCPCB parts and assembly fees from its online quote of Dec 8, 2026 for 
 
 There are two ways to build the light set: **Option A**, one combined board that serves as either the nav or the stern light (two per boat), and **Option B**, split boards (a dedicated nav board and a dedicated stern board, one of each per boat). Option A costs less below about 13 boats, because it needs only one order and one set of setup fees: $83.15 vs $87.36 per boat at 10 boats. From about 13 boats up, Option B costs less: $63.05 vs $68.13 per boat at 20 boats, and $45.80 vs $56.60 at 50.
 
-Shipping, tariffs and sales tax add about 60–80% to the factory price. US contract assembly would likely cost $150–400 or more per boat at these quantities. PCBWay's quote charges more than JLCPCB's for bare boards and about the same for assembly; its parts price comes after review.
+Shipping, tariffs and sales tax add about 60–80% to the factory price. US contract assembly would likely cost $150–400 or more per boat at these quantities. PCBWay's price for the same 10 boards was about 6% above JLCPCB's before shipping, tariffs and tax.
 
 Tariffs are the largest uncertainty. This report uses 37.5% on the assembled boards, the rate for parts of marine navigation lights (HTS 8531.90.30.00). If the rate were 27.5%, landed costs would fall by about $100–140 at 50 boats.
 
@@ -209,13 +209,13 @@ Both Chinese assemblers quoted the same 10 combined boards on Dec 8, 2026: white
 | 10 combined boards, one order | JLCPCB | PCBWay |
 | --- | --- | --- |
 | Bare boards | $13.00 | $33.49 |
-| Assembly fees (setup, stencil, fixture, feeder loading, labor) | $144.28 | $142.00 list; $29.00 with a current promotion |
-| Parts | $114.79 | After review |
-| **Total before shipping, tariffs and tax** | **$272.07** | **$175.49 plus parts at list price ($62.49 plus parts with the promotion)** |
-| Shipping to Austin | $25.08 by UPS, duties paid (estimate for the bare boards) | $28.95 by DHL, duties extra; waived for a first order |
-| Build time | PCB 3 days, assembly 4–5 days | PCB 3–4 days; assembly after review |
+| Assembly fees (setup, stencil, fixture, feeder loading, labor) | $144.28 | $88.00 |
+| Parts | $114.79 | $165.83 |
+| **Total before shipping, tariffs and tax** | **$272.07** | **$287.32** |
+| Shipping to Austin | $25.08 by UPS, duties paid (estimate for the bare boards) | $28.95 by DHL, duties extra; shown as waived for a first order on Dec 8 |
+| Build time | PCB 3 days, assembly 4–5 days | PCB 3–4 days; assembly time not given |
 
-PCBWay's bare boards cost about 2.5 times JLCPCB's, and its list price for assembly is about the same as JLCPCB's assembly fees. It prices the parts only after its engineers review the order, so its total isn't known yet. At list price, PCBWay comes out cheaper only if its parts for the order cost at least about $18 less than JLCPCB's $114.79. With the promotion, it is cheaper unless its parts cost more than about $95 above JLCPCB's. JLCPCB stocks every part on this board; PCBWay buys parts from distributors for each order, which tends to cost more for small quantities. The promotion applies to a first assembly order, so it would not repeat. Both quotes are recorded in fab/jlcpcb/quote.md and fab/pcbway/quote.md.
+PCBWay came out about $15 (6%) dearer before shipping, tariffs and tax. Its assembly labor was about $56 less than JLCPCB's assembly fees, but its bare boards cost about 2.5 times as much and its parts about $51 more. JLCPCB stocks every part on this board; PCBWay buys parts from distributors for each order, which tends to cost more for small quantities. PCBWay's online form had first shown assembly at $29.00 with a promotion, or $142.00 at list price; $88.00 is what it set after its review. The order was cancelled unpaid on Dec 10, 2026, because its files were from before the board fixes made later on Dec 8, so a new order would need a new quote. Both quotes are recorded in fab/jlcpcb/quote.md and fab/pcbway/quote.md.
 
 ## Assumptions and caveats
 

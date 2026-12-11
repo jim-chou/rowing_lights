@@ -6,7 +6,7 @@ Labels used below: **[S]** is sourced (URL given), **[E]** is my own estimate or
 
 ## Short answer
 
-- **Keep white and don't change the order's colour.** (Its files are out of date and must be replaced before it is paid for: see BO-1.) Changing to green would **not** save the VSSOP-8 bridges (U5, U8), which is the only place PCBWay's rule clearly bites. Green would at most keep the USB-C and LM301H bridges, and those are low-risk to gang-open anyway.
+- **Keep white and don't change the order's colour.** (The order was cancelled on 2026-12-10 because its files were out of date: see BO-1.) Changing to green would **not** save the VSSOP-8 bridges (U5, U8), which is the only place PCBWay's rule clearly bites. Green would at most keep the USB-C and LM301H bridges, and those are low-risk to gang-open anyway.
 - White suits a light inside a diffusing cylinder. I estimate 5–15 % more light out of the enclosure **[E]** (white sternlight, and red and green near the low end of that range). It costs the same at 10 boards. It takes 2–3 extra days on a turnkey order, where parts sourcing and assembly take far longer anyway.
 - The downsides of white are weaker AOI and visual contrast, possible slight yellowing, and dirt that shows. None of them matters much for 10 boards assembled with a stencil and reflow, inside a closed enclosure.
 - Before replying, ask PCBWay which pads it means. Its published rule is about **copper pad spacing**, and on that reading only U5 and U8 fail (see section 1.2).

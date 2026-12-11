@@ -1,10 +1,10 @@
 # PCBWay: combined board
 
-> **Do not pay for the submitted order as it stands:** its files are from before the fixes below. Cancel it or upload the current files first.
+> **Cancelled on 2026-12-10, unpaid** (user decision): its files were from before the fixes below. By then PCBWay had priced the parts: $33.49 for the 10 boards and $253.83 for assembly ($88.00 labor, $165.83 components), $287.32 in all before shipping and duty. That price is for the old files; PCBWay still had open questions on the boards and was reviewing the assembly. For a new quote, start again with the current files.
 >
 > **Files changed after this quote (2026-12-08 afternoon):** the board now adds R25, R26 and C23 (all Basic parts) and two red LEDs (D32, D33), moves the sidelight LEDs and J1, and adds fiducials and test pads. Re-upload the current files in this folder before ordering; the price change should be a few cents per board. The counts to enter are now 33 unique parts (the lines of `bom.csv`), 89 SMD and 1 through-hole.
 
-**Status:** submitted for PCBWay's review on 2026-12-08 at 8:05 am Austin time: 10 boards with turnkey assembly on both sides, white mask. Both items show "Subject to audit" in the cart (PCB W1279800AS1V1, assembly T-1V2W1279800A). Parts are priced after the review; until then the cart shows $0 for components.
+**Status:** cancelled (above). It was submitted for PCBWay's review on 2026-12-08 at 8:05 am Austin time: 10 boards with turnkey assembly on both sides, white mask. Both items then showed "Subject to audit" in the cart (PCB W1279800AS1V1, assembly T-1V2W1279800A). The cart showed $0 for components until PCBWay had priced them.
 
 Files were sent the way the PCBWay Plug-in for KiCad does it: gerbers, BOM, positions and IPC-356 netlist in one zip. PCBWay detected a 2-layer board, 109.05 × 55.05 mm.
 
@@ -51,7 +51,7 @@ Customs duties and VAT are not included.
 
 | Item | Figure |
 | --- | --- |
-| Parts per board | after review |
+| Parts per board | $16.58 for the old files; needs a new quote |
 | Parts PCBWay can't source | after review (watch the LV CRBP.01 green LED, C17387904) |
 | Stencil | not shown; ask whether it is included with assembly |
 | Assembly at the report's quantities without the promotion | after review |

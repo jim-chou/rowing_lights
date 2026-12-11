@@ -7,14 +7,14 @@ The checks used the repository's files and simulation results, and the datasheet
 ## Summary
 
 - **d18650: nothing found that stops an order of prototypes.** The one possible fault that could have stopped the charge lights working, reversed LED pins on the charger (AG-3), is not there: the datasheet shows them wired as they are on the board.
-- **Preliminary board: do not pay for the PCBWay order as it stands** (AG-14, W1279800AS1V1). Its files are from before the fixes made later that day. Cancel it or upload the current files. The order's present state at PCBWay was not checked.
+- **Preliminary board: the PCBWay order was out of date** (AG-14, W1279800AS1V1). Its files were from before the fixes made later that day. It was cancelled, unpaid, on 2026-12-10.
 - **The lights still do not meet the COLREG cut-off across the bow** (AG-2, AG-16). This was known for d18650 and missing from the preliminary design's records. The tube decides it, not the board.
 - **New and useful:** the charger's input margin at plug-in (AG-5), the driver's low-voltage stop (AG-9), current into U2 from a reversed cell (AG-10), the green limit (AG-28), the old battery temperatures (AG-24) and the PCBWay order.
 - **No schematic, board or fab file was changed.** The actions were records, report text, one small calculation and extra tests for the first boards.
 
 ## What to do next
 
-1. Cancel or replace the PCBWay order (AG-14).
+1. Done: the out-of-date PCBWay order is cancelled (AG-14).
 2. On the first d18650 boards, add these to the bench checks (DO-5): 4.20 V at the end of charge and both charge LEDs, VBUS when a live USB cable is plugged in, charging from weak supplies, red light near a 3.0 V cell, the green LEDs' colour, and one board with its cell put in backwards.
 3. Measure a real tube before changing LEDs or currents (DO-3, CS-3).
 
@@ -40,7 +40,7 @@ The checks used the repository's files and simulation results, and the datasheet
 
 | Finding | Verdict | Analysis | Action |
 | --- | --- | --- | --- |
-| AG-14 PCBWay order is out of date | **Right, important** | The order went in at 8:05 am on 2026-12-08. The fixes for flat packs (R25), the turn-on dip (R26, C23) and the overloaded red LEDs (D32, D33, R2, R4) came at 11:06 am and 1:40 pm. The submitted parts list has none of them. The quote file said to upload again but not plainly that the order must not go ahead. The narrow solder mask at U5 and U8 was known (PX-13) and is workable | Warnings in BO-1, the PCBWay quote file and the mask colour note |
+| AG-14 PCBWay order is out of date | **Right, important** | The order went in at 8:05 am on 2026-12-08. The fixes for flat packs (R25), the turn-on dip (R26, C23) and the overloaded red LEDs (D32, D33, R2, R4) came at 11:06 am and 1:40 pm. The submitted parts list has none of them. The quote file said to upload again but not plainly that the order must not go ahead. The narrow solder mask at U5 and U8 was known (PX-13) and is workable | Order cancelled; recorded in BO-1 and the PCBWay quote file |
 | AG-15 No battery temperature check while charging | Right, already decided | PX-15: you decided against a thermistor, with charging at 10–35 °C in the open. The 46.9 °C figure is for a closed tube, where the sockets cannot be reached. Charging below 10 °C still depends on the user | None |
 | AG-16 No sector cut-off; 2 nm fails warm | Right | 2 nm when warm was known (PX-16). The cut-off had never been recorded for this design. Calculated now: about 3 cd of each colour 30° onto the wrong side | Added PX-17 and a paragraph in the report |
 | AG-17 Slow edges into U5 and U8; capacitors on U5's outputs | Right, overstated | Both are outside the datasheet, and the earlier review gave 10 ms where one is 100 ms. A clear input that chatters only clears again, and the output surge lasts a few µs, so a prototype should work | Corrected the earlier review (N4); PX-18 |

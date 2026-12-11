@@ -16,7 +16,7 @@ Editing rules, ID prefixes and project conventions are in the repo-root [REVIEWS
 
 | Design | Folder | Summary | State on 2026-12-10 |
 | --- | --- | --- | --- |
-| Preliminary | `designs/preliminary/` | TPS61165 boost drivers, 1800 mAh LiPo pouch, TP4056 charger. Nav: 8 red at 40 mA, 3 green at 62.5 mA. Stern: 6 white at 39.2 mA | Combined board laid out, reviewed and fixed; fab files for JLCPCB and PCBWay; PCBWay order W1279800AS1V1 submitted 2026-12-08 (white mask, turnkey). Nav and stern boards are cost estimates only |
+| Preliminary | `designs/preliminary/` | TPS61165 boost drivers, 1800 mAh LiPo pouch, TP4056 charger. Nav: 8 red at 40 mA, 3 green at 62.5 mA. Stern: 6 white at 39.2 mA | Combined board laid out, reviewed and fixed; fab files for JLCPCB and PCBWay; PCBWay order W1279800AS1V1 submitted 2026-12-08, cancelled unpaid 2026-12-10. Nav and stern boards are cost estimates only |
 
 ## Pre-fabrication review (2026-12-08)
 
@@ -77,7 +77,7 @@ Full review: `designs/preliminary/review/design_review_2026-12-08.md`. Final che
 
 | ID | Status | Date | Item | Outcome | Source |
 | --- | --- | --- | --- | --- | --- |
-| BO-1 | Open | 2026-12-10 | Preliminary board | Re-quote with current files (PR-F1), check JLCPCB rotations (PR-M1), send the red-LED assembly note (PR-S9), decide the revision (PR-F8), give JLCPCB a customs description. The PCBWay order W1279800AS1V1 was submitted at 8:05 am on 2026-12-08, before the fixes of that day (PR-M2, PR-S2, PR-S3, PR-S6, PR-S10), so its files are out of date: do not pay for it as it stands; cancel it or upload the current files (AG-14). Its state at PCBWay was not checked | `designs/preliminary/review/design_review_2026-12-08.md` |
+| BO-1 | Open | 2026-12-10 | Preliminary board | Re-quote with current files (PR-F1), check JLCPCB rotations (PR-M1), send the red-LED assembly note (PR-S9), decide the revision (PR-F8), give JLCPCB a customs description. The PCBWay order W1279800AS1V1 was cancelled unpaid on 2026-12-10 (user decision): it had been submitted before the fixes of 2026-12-08, so its files were out of date (AG-14) | `designs/preliminary/review/design_review_2026-12-08.md` |
 
 ## Appendix: work done on this design
 
