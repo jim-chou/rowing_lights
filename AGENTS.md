@@ -76,6 +76,16 @@ Previous totals (d18650 combined, 10 boards): $278.52 on 2026-12-09 11:25, $278.
 4. `.venv/Scripts/python.exe report/cost_model.py --design <design>` shows the tables and flags tables that are out of date; add `--write` to rewrite them. The sentences in `report/section.md` that quote figures are **not** checked for d18650: compute the figures with the model's functions (`load_alternative`, `option_order`, `reference`, `first`) and edit the text by hand, with the parts and joints table under Cost. Also the CM rows in `common/SharedReviewSummary.md` and the cost row in the design's `review/REVIEWS.md`.
 5. `python report/build.py --design <design>`, then `python report/review_summary.py`.
 
+## Outside reviews
+
+When another AI model has reviewed the repository:
+
+1. Its review goes in its own file, `common/<reviewer>_review.md`, with finding numbers that carry on (AG for Antigravity, FR for Fable). `README.md`, "Outside reviews", has the format. Ask for the model and effort level to be written in it.
+2. Check every finding and write the verdicts in `common/<reviewer>_review_response.md`.
+3. Update the rows in the review summaries.
+4. Update **"How each AI model did on reviews"** in `common/SharedReviewSummary.md`: a row of counts and a note on the model. The counting rules are there. The user wants this kept up to date after every review.
+5. Run `python report/review_summary.py`.
+
 ## KiCad
 
 **Reading a schematic.** Read `netlist.md` next to the schematic (for d18650, `designs/d18650/combined/kicad/netlist.md`), not the `.kicad_sch`: it lists every part (value, LCSC, MPN, footprint, each pin and its net) and every net with its pins. It is generated, so never edit it. After any schematic change, run `python common/fab/netlist_md.py <path to .kicad_sch>` and commit `netlist.md` with the schematic. The pre-commit hook in `.githooks/` refuses a commit where they disagree (enable it once per clone with `git config core.hooksPath .githooks`). The schematic is wired within each block, with one net label per wired group; keep it that way when adding parts.

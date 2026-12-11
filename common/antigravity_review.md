@@ -8,8 +8,8 @@ Reviews of this repository by Antigravity, Google's AI coding agent, newest firs
 
 | Date | Review | Findings | Model | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-10 | [d18650 final review before the prototype order](#2026-12-10-d18650-final-review-before-the-prototype-order) | AG-31 to AG-44 | Antigravity (model not disclosed to agent) | `99999e4` plus uncommitted changes |
-| 2026-12-10 | [Both designs](#2026-12-10-both-designs) | AG-1 to AG-30 | Gemini 4 Hydrogen (XHigh) | `4bc199d` plus uncommitted changes |
+| 2026-12-10 | [d18650 final review before the prototype order](#2026-12-10-d18650-final-review-before-the-prototype-order) | AG-31 to AG-44 | Neon, in the Antigravity app (named by the user; not disclosed to the agent) | `99999e4` plus uncommitted changes |
+| 2026-12-10 | [Both designs](#2026-12-10-both-designs) | AG-1 to AG-30 | Gemini 4 Hydrogen (XHigh), in the Antigravity app | `4bc199d` plus uncommitted changes |
 
 ---
 

@@ -1,14 +1,14 @@
 ---
 doc: design-reviews-summary
 scope: common
-updated: 2026-12-10
+updated: 2026-12-11
 human_version: "Shared Review Summary.pdf"
 generator: "python report/review_summary.py"
 ---
 
 # Shared studies and cost model: reviews
 
-Items that apply to every design: the enclosure and optics studies, the cost model, and tests on the first boards.
+Items that apply to every design: the enclosure and optics studies, the cost model, tests on the first boards, and how each AI model did on reviews.
 
 <!-- agent-only -->
 Editing rules, ID prefixes and project conventions are in the repo-root [REVIEWS.md](../REVIEWS.md). Paths in Source columns are relative to the repository root. After an edit, run `python report/review_summary.py`.
@@ -34,6 +34,33 @@ Editing rules, ID prefixes and project conventions are in the repo-root [REVIEWS
 | CM-5 | Done | 2026-12-10 | Results, crossovers | Preliminary: A and B both beat RowKraft from about 13 boats, and B beats A from about 13. d18650: A beats RowKraft from about 12 boats, B from about 15; B beats A from about 21 | design sections |
 | CM-6 | Open | 2026-12-09 | Tariff rate | 37.5 % assumed (HTS 8531.90.30.00); the largest cost uncertainty | `designs/preliminary/report/section.md` |
 | CM-7 | Done | 2026-12-09 | Preliminary battery price | YDL's volume prices replace $5.50 at every quantity: $4.68 from 4, $4.13 from 10, $3.85 from 50, $3.30 from 100, on the batteries in the whole order. Takes $4.00 per boat off at 10 boats and $6.43 at 50 and 100 | `designs/preliminary/design.json` `battery` |
+
+## How each AI model did on reviews
+
+Every finding of an outside review is checked by Claude, with the verdict in that reviewer's response file. This section counts those verdicts. They rest on the files, datasheets and calculations, not on a built board, so a count can still change.
+
+| Review | Model | Findings | Right | Partly right | Not shown | Wrong | Findings that changed the board |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-10, both designs (AG-1 to AG-30) | Gemini 4 Hydrogen (XHigh), in the Antigravity app | 30 | 23 | 6 (AG-5, 11, 13, 17, 25, 30) | 0 | 1 (AG-3) | 0 |
+| 2026-12-10, d18650 before the order (AG-31 to AG-44) | Neon, in the Antigravity app (named by the user; not disclosed to the agent) | 14 | 9 | 4 (AG-33, 34, 35, 41) | 1 (AG-40) | 0 | 5 (AG-31, 32, 34, 36, 41) |
+| 2026-12-10, d18650 (FR-1 to FR-16) | Fable 5.2 (`claude-fable-5-2`) | 16 | 16 | 0 | 0 | 0 | 5 (FR-1, 2, 7, 9, 11) |
+
+- **Gemini 4 Hydrogen:** the widest review, covering both designs. Most of it was already known. Its most useful finding was that the preliminary board's PCBWay order was out of date (AG-14). Its one wrong finding was the charger's LED pins (AG-3). It missed that red and green were on the wrong sides of the boat.
+- **Neon:** strongest on making the board: the mask and peg holes of the new USB-C sockets (AG-31, AG-32). It also found the bare supply pins on the jumpers (AG-36) and two errors in the heat model (AG-42), which Fable did not. It tended to overstate: one voltage was about 10 times too high (AG-34), and a jumper cap it said would hit a socket leg clears it by about 0.9 mm (AG-35). It also missed the wrong sides.
+- **Fable 5.2:** found the most serious fault, red and green on the wrong sides of the boat (FR-1), which every earlier review had missed. It was also first to report the green LEDs' colour shift at low current (FR-3) and U1's oversized ground pad (FR-11). It kept proven and suspected findings apart, and said what it had not checked.
+
+**Read the comparison with care:** there are only three reviews, with different scopes and starting points. Hydrogen reviewed an earlier state of the files, before the new USB-C sockets. Claude, which gives the verdicts, is made by the same company as Fable. Claude's own earlier reviews of the two designs are not counted, because their model was not recorded; they too missed the wrong sides.
+
+<!-- agent-only -->
+**Keep this section current.** After each outside review has been checked: add one row (newest last), and update the notes on that model and the caution above. Update the counts too when a later test or check overturns a verdict. Count every finding once:
+
+- **Right:** the fault or fact is real, even if small, already known or already decided. "Likely right" counts here.
+- **Partly right:** part of it is wrong, or its severity or figures are well off.
+- **Not shown:** possible, but neither the review nor the check could show it.
+- **Wrong:** the files, a datasheet or a test contradict it.
+
+"Changed the board" means the schematic, layout or a footprint was changed because of it; two reviews can share a change. Name the model and effort level as the review gives them, and say so if it was not disclosed. Record important faults a review missed, when another review of the same files found them. If the model is Claude's own, record it the same way.
+<!-- /agent-only -->
 
 ## First boards
 

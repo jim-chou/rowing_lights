@@ -59,6 +59,7 @@ designs/<design>/
 
 - **Headings inside a section** start at `###`.
 - **Finding numbers carry on** from one review to the next, so each number (AG for Antigravity, FR for Fable) means one finding.
+- **Score kept:** after each review is checked, its results are added to "How each AI model did on reviews" in `common/SharedReviewSummary.md`.
 - **The prompt last:** each section ends with the full prompt or request that started it, in a code block.
 
 ## Python

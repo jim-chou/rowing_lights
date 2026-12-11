@@ -35,6 +35,7 @@ This file is the index of the review summaries. Each design keeps its own summar
 - **Source** gives repo paths (relative to the repo root, in backticks) and/or commit hashes. The facts live in those files. Update the source document first, then this row.
 - **After any edit**, regenerate the PDFs with `python report/review_summary.py` (it builds every summary in the index below) and commit the Markdown and PDF together.
 - **Each design's summary ends with "Appendix: work done on this design"**: every simulation (script, what it checks, main result, last run), every study or analysis, and every design change in date order with its commits. Add a line whenever a simulation is run or rerun, a study is made, or the design changes; findings still go in the record tables.
+- **After an outside review has been checked** (Antigravity, Fable or another model), update "How each AI model did on reviews" in `common/SharedReviewSummary.md`. Its counting rules are there.
 - **Keep this file to links.** Findings go in the design's own summary, not here.
 - Text inside `<!-- agent-only -->` blocks is left out of the PDFs.
 - **Project rules that apply to any follow-up work:**
@@ -58,6 +59,6 @@ This file is the index of the review summaries. Each design keeps its own summar
 | --- | --- | --- | --- |
 | Preliminary design | [designs/preliminary/review/REVIEWS.md](designs/preliminary/review/REVIEWS.md) | `designs/preliminary/review/Preliminary Design Review Summary.pdf` | Pre-fab review of the combined board (IDs PR-), other optimizations (PX-), before ordering (BO-1) |
 | d18650 design | [designs/d18650/review/REVIEWS.md](designs/d18650/review/REVIEWS.md) | `designs/d18650/review/d18650 Design Review Summary.pdf` | Architecture decisions (DA-), layout and power paths (DL-), fab and assembly (DF-), open questions (DO-), before ordering (BO-2) |
-| All designs | [common/SharedReviewSummary.md](common/SharedReviewSummary.md) | `common/Shared Review Summary.pdf` | Enclosure and optics studies (CS-), cost model (CM-), first-board tests (BO-3) |
+| All designs | [common/SharedReviewSummary.md](common/SharedReviewSummary.md) | `common/Shared Review Summary.pdf` | Enclosure and optics studies (CS-), cost model (CM-), first-board tests (BO-3), how each AI model did on reviews |
 
 The full review documents each summary draws on are in the same `review/` folders and in `common/enclosure/`.
