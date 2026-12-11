@@ -2,6 +2,8 @@
 
 **Rerun 2026-12-11** on the turned layout (DA-27), with the heat model's snubber loss, charge LED and cell holder place corrected. The tables and pictures up to "8 hour jumper" are from that run, and so is the table "How much dimmer it looks". Red runs about 1.5 °C warmer than in the first run and gives about 1 % less light; the conclusions are the same. The studies at the end keep their first figures.
 
+**Rerun again 2026-12-11** after the port side was tidied (DL-24). Red, green, cell and TH1 stay within about 1 °C and the light within about 1 %, so the tables below keep the figures of the first rerun. The green/white driver U4 is about 3 °C warmer in nav, and the white chips about 1 °C warmer in stern. The picture is of the new layout.
+
 Calculated, not measured. Scripts: `designs/d18650/sim/thermal_dump.py`, `thermal.py` and `brightness.py`. They use the combined board's real copper, with the ground pour and vias around the LEDs and the 8 hour jumper (both below). The hottest night considered is 43 °C (110 °F), a user decision; 49 °C (120 °F) was used before.
 
 ## Main results
@@ -150,11 +152,11 @@ A 3-pin right-angle header, J3, on the switch side near the top edge takes a sma
 - **About 12–23 % dimmer to the eye.** Red keeps 69 % of its light and looks about 83–88 % as bright; green keeps 59 % and looks about 77–84 % as bright. The eye compresses brightness (Stevens' power law, exponent 0.33–0.5; an estimate).
 - **Range falls by about 15–20 %:** red from about 1.9 to 1.6 nm and green from about 2.0 to 1.7 nm at the reference wall, by the COLREG formula.
 - **All of these stay above the 0.9 cd minimum,** hot or cold, also at the clearest 75 % wall. The 1.1 cd a lab may ask for (below) is just met by red at the clearest wall on a 43 °C night.
-- **Red and green stay balanced.** Green over red in candela is 1.09 at 25 °C (1.28 at full) and 1.25 at 43 °C (1.46). Both sides look about equally bright at 1.1–1.35.
+- **Red and green stay balanced.** Green over red in candela is 1.09 at 25 °C (1.27 at full) and 1.25 at 43 °C (1.45). Both sides look about equally bright at 1.1–1.35.
 
 ### Matching the two sides at full brightness
 
-R17 went from 5.1 to 7.5 Ω, so green runs at 66 mA instead of 78 and the stern light at 105 mA instead of 117. Green over red is now 1.15 / 1.28 / 1.46 at 10 / 25 / 43 °C; in the first run it was 1.14 / 1.26 / 1.44, against 1.36 / 1.51 / 1.72 before the change. Equal candela do not look equal: a saturated red looks brighter than a green, and the CIE's correction puts matching green at about 1.1 to 1.35 times red for these LEDs (an estimate). A thermistor to correct the rest was considered and dropped: the drift that can be seen is only about ±8 % (user decision).
+R17 went from 5.1 to 7.5 Ω, so green runs at 66 mA instead of 78 and the stern light at 105 mA instead of 117. Green over red is now 1.14 / 1.27 / 1.45 at 10 / 25 / 43 °C; in the first run it was 1.14 / 1.26 / 1.44, against 1.36 / 1.51 / 1.72 before the change. Equal candela do not look equal: a saturated red looks brighter than a green, and the CIE's correction puts matching green at about 1.1 to 1.35 times red for these LEDs (an estimate). A thermistor to correct the rest was considered and dropped: the drift that can be seen is only about ±8 % (user decision).
 
 ### Other ways studied, not used
 
@@ -189,6 +191,8 @@ Calculated at the earlier 111 / 78 mA. Not used: the drift it removes is only ab
 | 70 °F (21 °C) | 67 mA | 3.72 / 4.66 cd | 1.25 | 1.25 |
 | 90 °F (32 °C) | 62 mA | 3.42 / 4.28 cd | 1.25 | 1.36 |
 | 110 °F (43 °C) | 57 mA | 3.15 / 3.95 cd | 1.26 | 1.47 |
+
+**Run again on 2026-12-11** with the new layout and today's currents: 1.29–1.32 with the thermistor and these resistors, 1.11–1.53 without. At the three range settings it still holds 1.24–1.27, and stern goes from 157 mA at 30 °F to 110 mA at 110 °F. The conclusion is the same. The table and the figures below are from the first run.
 
 This is the board's present red current (111 mA). The three range settings hold 1.24–1.26 with the same divider; their green sense resistance would be about 11.7, 16.3 and 30.3 Ω.
 

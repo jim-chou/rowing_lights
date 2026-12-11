@@ -12,6 +12,8 @@ Markdown, never the PDF. For each summary this script
   - adds an "Open items" list gathered from every table row whose Status is Open or Optional,
   - renders the rest with report/mdconv.py and the design report's stylesheet, adding `code` spans
     and a colour for each status, and prints it to PDF with Edge or Chrome (as report/build.py does).
+It also prints common/ai_human_review.md (how the person and the AI worked together) as it stands, with
+none of those additions.
 """
 import sys
 
@@ -33,6 +35,7 @@ import mdconv  # noqa: E402
 from build import CSS, find_browser, print_pdf  # noqa: E402
 
 INDEX = ROOT / "REVIEWS.md"
+PLAIN = [ROOT / "common" / "ai_human_review.md"]   # printed as they stand
 
 EXTRA_CSS = """
 code { font: 8.6pt Consolas, 'Courier New', monospace; color: #444; overflow-wrap: anywhere; }
@@ -138,6 +141,24 @@ def build_one(src, browser):
     print(f"wrote {pdf.relative_to(ROOT)} ({time.time() - t0:.1f} s)")
 
 
+def build_plain(src, browser):
+    """A document with no record rows: only the front matter is dropped."""
+    t0 = time.time()
+    raw = src.read_text(encoding="utf-8")
+    pdf = src.parent / re.search(r'^human_version:\s*"([^"]+)"', raw, flags=re.M).group(1)
+    md = strip_agent_parts(raw)
+    title = re.search(r"^# (.+)$", md, flags=re.M).group(1).strip()
+    out = mdconv.Converter(ROOT, title_first=True).convert(md)
+    html_out = HERE / "build" / f"{src.stem}.html"
+    html_out.parent.mkdir(exist_ok=True)
+    html_out.write_text(f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>{html.escape(title)}</title>'
+                        f"<style>{CSS}{EXTRA_CSS}</style></head><body>{out}</body></html>", encoding="utf-8")
+    print("wrote", html_out.relative_to(ROOT))
+    if browser:
+        print_pdf(browser, html_out, pdf)
+        print(f"wrote {pdf.relative_to(ROOT)} ({time.time() - t0:.1f} s)")
+
+
 def build(html_only=False):
     browser = None
     if not html_only:
@@ -146,6 +167,8 @@ def build(html_only=False):
             sys.exit("No Edge or Chrome found; set BROWSER to a Chromium-based browser.")
     for src in summaries():
         build_one(src, browser)
+    for src in PLAIN:
+        build_plain(src, browser)
 
 
 if __name__ == "__main__":

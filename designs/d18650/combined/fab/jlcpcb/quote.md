@@ -20,6 +20,7 @@
 - R45 and R46 added: 220 ohm, C17557, on the bottom side (DA-29). Now 126 parts, 42 BOM lines, 40 part numbers.
 - R24 takes its supply from VBAT (DA-28). No part changed.
 - The USB-C footprint has no extra mask opening, a round 0.80 mm peg hole and longer rear shell pads (DF-9); U1's ground pad and paste are smaller (DF-10).
+- The port side was tidied later the same day (DL-24): 51 bottom parts moved, 49 rows of `cpl.csv` changed. No part was added or removed. D30, Q8 and U6 were also turned: look at them first in the placement preview.
 - `gerbers.zip` is new.
 
 By `report/cost_model.py`, about $1.70 more for 10 boards. At the next quote check every polarised part in the placement preview, not only the new ones: nearly all of them moved.

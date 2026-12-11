@@ -16,6 +16,7 @@ The repo includes design files, simulations, fab outputs and the design report.
 | `Boat Light Design Report.pdf` | The built report (until Dec 9, 2026 it was the cost-only "Boat Light Production Cost Report.pdf") |
 | `REVIEWS.md` | Index of the review summaries, with the rules for editing them. Each design keeps its summary of every review, study and optimization (one row per item, with status and source) in `designs/<design>/review/REVIEWS.md`; shared items are in `common/SharedReviewSummary.md`. Written for AI agents |
 | `designs/<design>/review/*Design Review Summary.pdf`, `common/Shared Review Summary.pdf` | Human-readable versions of the summaries, open items first. Built by `python report/review_summary.py`; never edit them by hand |
+| `common/AI-Human Review.pdf`, `common/ai_human_review.md` | How Jim and the AI worked together, Dec 5 to 11, 2026: the major design changes, who waited for whom, and what the messages were for. The report links to the PDF. Built from the Markdown by `python report/review_summary.py` |
 | `common/antigravity_review.md` | Antigravity's own reviews, newest first. Its findings (AG-1 on) are separate from the review summaries. See [Outside reviews](#outside-reviews) for the format |
 | `common/antigravity_review_response.md` | Claude's check of those findings: verdict, reasons and what was changed. Same format |
 | `common/fable_review.md`, `common/fable_review_response.md` | The same pair for the reviews by Fable (Claude Fable 5.2): its findings (FR-1 on) and Claude's check of them |

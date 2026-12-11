@@ -5,6 +5,7 @@ ngspice transients run through KiCad 10's bundled `ngspice.dll` (`common/sim/ngs
 | Script | What it checks | Run |
 |---|---|---|
 | `ringing.py` | Switch-node ringing of U3/U4 at switch turn-off with the routed boost output-loop inductance (2026-12-09 routing), with and without the RC snubbers R34/C25 and R35/C26, ideal and as routed | `python ringing.py` (writes `results_ringing.json`); results in `../review/routing_2026-12-09.md` |
+| `emi.py` | Radio noise of both drivers over whole switching cycles, with and without the snubbers: spectrum, radiated power and field at 2 and 3 m (2026-12-11 layout; loop corners are typed into the script) | `python emi.py` (about 20 s; writes `results_emi.json`); results in `../review/radio_noise_2026-12-11.md` |
 | `paths_dump.py`, `paths.py` | DC analysis of the routed supply path (cell -> Q2 -> Q6 -> drivers, GND pours, BAT_N) and driver-to-LED paths: network-solved drops, loss, segment heating, via currents, inductance; GND return on a 0.2 mm copper grid | `"C:/Program Files/KiCad/10.0/bin/python.exe" paths_dump.py` (board -> `paths_copper.json`), then `python paths.py` (writes `results_paths.json`); results in `../review/power_paths_2026-12-09.md` |
 | `drivers.py` | Both TPS61165 drivers (U3 red; U4 green in nav, white in stern) against cell voltage, with the supply path (cell, holder, XB5352A, copper, Q2, Q6) and the switch-node snubbers: LED current per string, duty, inductor peak, cell current | `python drivers.py cases_drv.json results_drivers.json` (about 35 s a case) |
 | `drivers.py` with `cases_drv_umw_pfet.json` | The same with the cheaper UMW AO3401A for Q2 and Q6 (120 mΩ maximum at 2.5 V against 85 mΩ), modelled by scaling `kp_fet` | Nav draws about 1 % more at 3.7 V; worst-case red falls below full at 3.2 V and is 5–7 % lower at 3.0–3.2 V. Not used (DA-23) |
@@ -18,6 +19,10 @@ ngspice transients run through KiCad 10's bundled `ngspice.dll` (`common/sim/ngs
 | `hotplug.py` | Charger input voltage (U1 VIN) when a live USB cable is plugged in, for a range of cable inductance and resistance, supply voltage and capacitor derating | `python hotplug.py` (prints only); result in `../review/REVIEWS.md` DO-18 |
 
 `drivers.py` here is this design's own driver model; `common/sim/drivers.py` reads the preliminary design's single-string layout.
+
+## Update 2026-12-11, later: port side tidied (DL-24)
+
+`paths.py`, `thermal.py`, `brightness.py`, `range_levels.py` and `match_ntc.py` were run again on the new copper, and the results files are from that run. Copper from the cell to the drivers drops 28 mV in nav (35 mV before) and 26 mV in stern (39 mV). While charging, the hottest track rises 5 °C and no via carries more than 0.50 A. Temperatures of the LEDs and the cell moved by about 1 °C or less and the light by about 1 % or less. The circuit and the LED positions did not change, so the other scripts were not rerun.
 
 ## Update 2026-12-11: layout turned round (DA-27)
 

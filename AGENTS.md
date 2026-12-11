@@ -17,7 +17,7 @@ How to do the recurring jobs in this repository, and the things that went wrong 
 - "visa" in a PCB request means **vias** (autocorrect).
 - The boards are drop-in replacements for the RowKraft light's board, in RowKraft's enclosure. The $35 target is for the board alone.
 
-- **Edge zone (d18650):** every part's courtyard stays at least 4 mm from the two long edges, x 4.8–51.8 (`design.json`, `edge_keepout`). DRC does not check it: check the courtyards after placing or moving a part. R36 and R39 are older exceptions. The top and bottom edges have no such zone: the USB-C mouths sit flush with the top edge.
+- **Edge zone (d18650):** every part's courtyard stays at least 4 mm from the two long edges, x 4.8–51.8 (`design.json`, `edge_keepout`). DRC does not check it: check the courtyards after placing or moving a part. The cell holder BT1 (x 4.76) and the flat mark FID2 are the only ones past it, both on purpose. The top and bottom edges have no such zone: the USB-C mouths sit flush with the top edge.
 
 ## JLCPCB quotes
 
@@ -29,7 +29,7 @@ Use the website, in the built-in browser pane (the `mcp__Claude_Browser__*` tool
 | --- | --- | --- |
 | `gerbers.zip` | `kicad-cli` (below) | Names inside the zip: `boatlight-F_Cu.gbr`, ..., `boatlight-PTH.drl`, `boatlight-NPTH.drl`, `boatlight-job.gbrjob` |
 | `bom.csv` | Built from the schematic | Columns `Comment, Designator, Footprint, JLCPCB Part #, MPN`. Part numbers and MPNs must match the schematic's `LCSC` and `MPN` fields. The Comment column is plain descriptive text kept in this file (for example "Red LED, cell reversed", "10 ohm resistor"); keep it when you rebuild the file |
-| `cpl.csv` | Hand-corrected | Rotations were corrected by hand against JLCPCB's preview. **Never re-export it from KiCad.** If a part moves, edit only that row |
+| `cpl.csv` | Hand-corrected | Rotations were corrected by hand against JLCPCB's preview. **Never re-export it from KiCad.** If a part moves, edit only that row. **A bottom-side part turned by +d in KiCad needs −d here**; a top-side part turns the same way in both (checked against every bottom part that JLCPCB's preview had confirmed, 2026-12-11) |
 | `quote.md` | Hand-written | Date and time, options, every line item, and what changed since |
 | `quote_lines.json` | Hand-written | Per-BOM-line cost behind the quote, for the split-board estimates in the cost model |
 
@@ -106,12 +106,12 @@ When another AI model has reviewed the repository:
 - When `update_pcb_from_schematic` refuses (`routed_pad_net_change`), import a netlist in the PCB Editor instead: `kicad-cli sch export netlist --format kicadsexpr`, then File > Import > Netlist with "Replace footprints" and "Group footprints" off. It works standalone, moves routed pads to their new nets, and syncs U5 and the LCSC/MPN fields. With "Replace footprints" ticked it swaps a part's footprint in place, fields included, and nothing hangs on the cursor. New footprints hang on the cursor until a click in the editor drops them; until then Konnect returns `AS_BUSY`. Delete the old copper on the changed nets first.
 - It can also refuse for a pad with no copper of its own (J3 and J4 pin 1, 2026-12-10). Go straight to the netlist import; don't delete and re-add the footprint, which loses its fields and text positions. Check planned vias against the tracks planned with them before drawing.
 - If a symbol was deleted and drawn again, link the netlist import by reference designator, not by UUID; otherwise it adds a second footprint instead of replacing the old one.
-- `delete_trace` deletes tracks only, not vias or track arcs. Edit > Undo takes back API changes one by one, in the background too, also after a save. Select vias with `mutate_editor_selection` and press Delete in the editor. `mutate_editor_selection` needs backslashes in `project_path` and `document_path`, and adds to what is already selected: clear first.
+- `delete_trace` deletes tracks only, not vias or track arcs. Edit > Undo takes back API changes one by one, in the background too, also after a save. Select vias with `mutate_editor_selection` and press Delete in the editor. `mutate_editor_selection` needs backslashes in `project_path` (the project's folder, not its `.kicad_pro`) and `document_path`, and adds to what is already selected: clear first.
 - `add_board_text` cannot mirror text: for the back side, select it and tick Mirrored in the Properties panel. `save_project` straight after `refill_zones` can save the old fill: wait about 5 s, and check with DRC.
 - Ground is the net `/GND`, with the slash, like every labelled net.
 - In `pcbnew` scripts, `GetWidth()` on a via needs a layer (`t.GetWidth(pcbnew.F_Cu)`): without one KiCad 10 asserts in `pcb_track.cpp` and KiCad's Python exits with code 3. Check `t.GetClass() == "PCB_VIA"` (or `isinstance(t, pcbnew.PCB_VIA)`) when looping over `GetTracks()`.
-- Turning a footprint turns its reference text with it, and Konnect cannot move text: select the text with `mutate_editor_selection`, then type the position in the editor's Properties panel (needs full control of the screen).
-- Importing a Specctra session (File > Import) replaces every track and via on the board, and turns arcs into short straight segments. Refill the zones afterwards.
+- Turning a footprint turns its reference text with it, and Konnect cannot move text: select the text with `mutate_editor_selection`, then type the position in the editor's Properties panel (needs full control of the screen). For many labels, one selection call and one batch of clicks per label works well; clear the selection by clicking empty canvas in between (40 labels, 2026-12-11).
+- Importing a Specctra session (File > Import) replaces every track and via on the board, and turns arcs into short straight segments. Refill the zones afterwards. The import also works in the background: File > Import, type the path in the dialog, then press Enter (its Open button cannot be clicked in the background).
 - If the footprint editor's library list is out of date, select the part on the board and press Ctrl+Shift+E with the mouse over the canvas: that opens its library footprint.
 - `edit_footprint_pad` cannot change a pad's layers. To add paste to a through-hole pad, draw the shape on `F.Paste` with `set_footprint_graphics`, then `update_footprints_from_library`. The update drops teardrops on that part's pads.
 - `run_drc` with the live board often returns `AS_BUSY`. Instead save, copy the board, schematic and project to a scratch folder and run `kicad-cli pcb drc --schematic-parity --severity-all` there.
