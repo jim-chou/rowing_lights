@@ -49,26 +49,28 @@ CELL_HOT_W_PER_A = 0.16
 # Heat left on the board, W per part. Electrical figures from drivers.py (3.7 V cell) with the drivers'
 # efficiency taken at 85 % (TI's curves) rather than the model's 90 %. Light leaves the LED as light:
 # red 30 %, green 50 %, white 45 % of the electrical power.
+# Snubbers R34, R35: C V^2 f with 220 pF and 1.2 MHz at about 13 V (red), 9 V (green) and 12.5 V (white).
+# Charging: D31 is lit through R6; D32 with R7 and R36-R38 lights only when the cell is full.
 def losses(mode):
     if mode == "nav":
         q = {d: 0.115 * 0.70 for d in RED}
         q |= {d: 0.169 * 0.50 for d in GREEN}        # 66 mA since R17 became 7.5 ohm (2026-12-10); was 78
-        q |= dict(U3=0.150, L1=0.030, D34=0.055, R34=0.024, R14=0.008, R15=0.005, R42=0.005, R43=0.004, R12=0.031, R13=0.031)
-        q |= dict(U4=0.055, L2=0.010, D35=0.021, R35=0.010, R16=0.008, R17=0.005)
+        q |= dict(U3=0.150, L1=0.030, D34=0.055, R34=0.045, R14=0.008, R15=0.005, R42=0.005, R43=0.004, R12=0.031, R13=0.031)
+        q |= dict(U4=0.055, L2=0.010, D35=0.021, R35=0.021, R16=0.008, R17=0.005)
         q |= dict(Q2=0.021, Q6=0.021, U2=0.017)
         light, cell = 12 * 0.115 * 0.30 + 3 * 0.169 * 0.50, 0.032
     elif mode == "stern":
         q = {d: 0.158 * 0.55 for d in WHITE}          # 105 mA; was 117
-        q |= dict(U4=0.117, L2=0.027, D35=0.045, R35=0.020, R18=0.028, R19=0.028, R9=0.008, R16=0.008, R17=0.005)
+        q |= dict(U4=0.117, L2=0.027, D35=0.045, R35=0.041, R18=0.028, R19=0.028, R9=0.008, R16=0.008, R17=0.005)
         q |= dict(Q2=0.011, Q6=0.011, U2=0.009)
         light, cell = 8 * 0.158 * 0.45, 0.014
     elif mode == "charge":
         # 1.49 A into a 3.7 V cell from 5 V USB (about 1.34 A)
-        q = dict(D28=0.54, U1=0.35, L3=0.03, Q2=0.12, U2=0.10, D31=0.04, R36=0.04)
+        q = dict(D28=0.54, U1=0.35, L3=0.03, Q2=0.12, U2=0.10, D31=0.013, R6=0.019)
         light, cell = 0.0, 0.13 + 0.07
     elif mode == "charge_half":
         # the charger's half rate from 45 C at TH1: 0.75 A into the cell, about 0.65 A from USB
-        q = dict(D28=0.24, U1=0.16, L3=0.01, Q2=0.03, U2=0.025, D31=0.04, R36=0.04)
+        q = dict(D28=0.24, U1=0.16, L3=0.01, Q2=0.03, U2=0.025, D31=0.013, R6=0.019)
         light, cell = 0.0, 0.05
     return q, light, cell
 
@@ -101,7 +103,9 @@ class Board:
         for ref, side, g in zip(d["pad_ref"], d["pad_side"], d["pad_geo"]):
             self.pads.setdefault(str(ref), []).append((0 if side == "F" else 1, *g))
         X, Y = np.meshgrid(self.x, self.y)
-        self.holder = (X > 30.9) & (X < 51.5) & (Y > 25.5) & (Y < 102.5)   # 77 x 20.6 mm body
+        bt = np.array([p[1:3] for p in self.pads["BT1"]])            # the two contacts; the body is centred between them
+        cx, cy = (bt.min(0) + bt.max(0)) / 2
+        self.holder = (abs(X - cx) < 10.3) & (abs(Y - cy) < 38.5)   # 77 x 20.6 mm body
 
     def mask(self, ref):
         m = np.zeros_like(self.cu, bool)
@@ -292,6 +296,6 @@ if __name__ == "__main__":
         for a, (mode, f, name) in zip(ax, (("nav", 1, "Nav, red face"), ("nav", 0, "Nav, green face"), ("charge", 1, "Charging in open air, port face"))):
             _, T = report(b, mode, 25.0, open_air=mode == "charge")
             im = a.imshow(T[f], extent=(b.x[0], b.x[-1], b.y[-1], b.y[0]), cmap="inferno", vmin=35, vmax=80)
-            a.set_title(name, fontsize=10); a.set_xlabel("mm from front edge datum")
+            a.set_title(name, fontsize=10); a.set_xlabel("board x, mm (LED edge on the right)")
         fig.colorbar(im, ax=ax, label="°C (25 °C still air outside)", shrink=0.8)
         fig.savefig(sys.argv[sys.argv.index("--map") + 1], dpi=130)

@@ -6,7 +6,23 @@
 
 > J1 and J2 (C3197666): after reflow, please hand-solder all 4 shell legs of each socket from the top side, so the plated slots are filled with solder. Please confirm you can do this, and the cost. The second row of contacts is under the body, so please check those joints too.
 
-**Red LED polarity (DF-7).** Still to write: the part's corner mark is its anode, the board's dot is at the cathode, and the placement file is right.
+**Red LED polarity (DF-7).**
+
+> D4-D9, D12-D17, D31 and D33 (C2827313): the corner mark on this part is its ANODE (+). The dot printed on our board marks the CATHODE (-), pin 1. The rotations in our placement file are correct. Please do not turn these LEDs to line the corner mark up with the dot.
+
+**Soldering order (DF-11).**
+
+> J1 and J2 (C3197666, bottom side) have shell legs 2.10 mm long, so they stick out about 0.5 mm on the top side, where the cell holder BT1 (C2988620) sits. Which side do you solder first? Will the legs keep the stencil off the board, and does BT1 need glue, a fixture or hand soldering? Please confirm any extra cost.
+
+## Changed since the last quote (2026-12-11, not yet re-quoted)
+
+- The layout is turned round so the sidelights face the right way (DA-27). 78 rows of `cpl.csv` changed, and R35 and C26 moved to the bottom side. The J1 and J2 rows did not change.
+- R45 and R46 added: 220 ohm, C17557, on the bottom side (DA-29). Now 126 parts, 42 BOM lines, 40 part numbers.
+- R24 takes its supply from VBAT (DA-28). No part changed.
+- The USB-C footprint has no extra mask opening, a round 0.80 mm peg hole and longer rear shell pads (DF-9); U1's ground pad and paste are smaller (DF-10).
+- `gerbers.zip` is new.
+
+By `report/cost_model.py`, about $1.70 more for 10 boards. At the next quote check every polarised part in the placement preview, not only the new ones: nearly all of them moved.
 
 ## Online quote, 2026-12-10 about 10:30 pm Austin time (sixth quote)
 

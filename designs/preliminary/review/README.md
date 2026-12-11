@@ -6,4 +6,4 @@
 - [pcbway_mask_bridge_2026-12-09.md](pcbway_mask_bridge_2026-12-09.md): PCBWay's solder-mask-bridge query on order W1279800AS1V1.
 - [heat_and_battery_2026-12-10.md](heat_and_battery_2026-12-10.md): battery and LED temperatures in the closed tube and while charging, against the battery's limits.
 
-Studies that apply to every design are summarised in [`common/REVIEWS.md`](../../../common/REVIEWS.md).
+Studies that apply to every design are summarised in [`common/SharedReviewSummary.md`](../../../common/SharedReviewSummary.md).

@@ -2,7 +2,7 @@
   (version 20240108)
   (generator "konnect")
   (layer "F.Cu")
-  (descr "ESOP-8 / SOP-8 with exposed pad, 3.9x4.9 mm body, 1.27 mm pitch, EP 2.4x3.2 mm (TP4056-42-ESOP8). Land pattern carried over from the boat_light board.")
+  (descr "ESOP-8 / SOP-8 with exposed pad, 3.9x4.9 mm body, 1.27 mm pitch. Exposed pad land and paste 2.1x2.1 mm for the IP2312U_VSET (datasheet V1.0: 2.09x2.09 mm typical); it was 2.4x3.2 mm until 2026-12-10, hence the name.")
   (attr smd)
   (pad "1" smd rect (at -2.45 -1.905) (size 1.5 0.6) (layers "F.Cu" "F.Mask" "F.Paste") (zone_connect 2))
   (pad "2" smd rect (at -2.45 -0.635) (size 1.5 0.6) (layers "F.Cu" "F.Mask" "F.Paste"))
@@ -12,7 +12,7 @@
   (pad "6" smd rect (at 2.45 0.635) (size 1.5 0.6) (layers "F.Cu" "F.Mask" "F.Paste"))
   (pad "7" smd rect (at 2.45 -0.635) (size 1.5 0.6) (layers "F.Cu" "F.Mask" "F.Paste"))
   (pad "8" smd rect (at 2.45 -1.905) (size 1.5 0.6) (layers "F.Cu" "F.Mask" "F.Paste"))
-  (pad "9" smd rect (at 0 0) (size 2.4 3.2) (layers "F.Cu" "F.Mask" "F.Paste") (zone_connect 2))
+  (pad "9" smd rect (at 0 0) (size 2.1 2.1) (layers "F.Cu" "F.Mask" "F.Paste") (zone_connect 2))
   (fp_rect
     (start -3.4 -2.7)
     (end 3.4 2.7)

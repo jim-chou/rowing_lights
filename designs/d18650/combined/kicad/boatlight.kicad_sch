@@ -8573,6 +8573,16 @@
 		(diameter 0)
 		(uuid "61a66b03-cfa1-4c09-a367-e0441d3e9a75")
 	)
+	(junction
+		(at 182.88 261.62)
+		(diameter 0)
+		(uuid "7deea486-481e-4757-9709-74e43eff7da6")
+	)
+	(junction
+		(at 182.88 261.62)
+		(diameter 0)
+		(uuid "29243a5a-43d0-4dc6-aa0d-5bf9811fac41")
+	)
 	(no_connect
 		(at 289.56 111.76)
 		(uuid "0aa57d33-f838-4a73-94fc-e3122d78fcf2")
@@ -12463,6 +12473,41 @@
 		)
 		(uuid "856044b9-3989-4e1f-9ff3-d7329745efe9")
 	)
+	(wire
+		(pts
+			(xy 287.02 224.79)
+			(xy 287.02 227.33)
+		)
+		(uuid "d3729202-fe83-4778-80e3-cbd4788b2328")
+	)
+	(wire
+		(pts
+			(xy 287.02 217.17)
+			(xy 292.1 217.17)
+		)
+		(uuid "538d1a53-a794-44ee-94c3-79310ac06f49")
+	)
+	(wire
+		(pts
+			(xy 170.18 271.78)
+			(xy 172.72 271.78)
+		)
+		(uuid "75d3bdb5-34a3-41c1-ad98-59dcb79d1527")
+	)
+	(wire
+		(pts
+			(xy 172.72 264.16)
+			(xy 172.72 261.62)
+		)
+		(uuid "bee0aa27-6c14-4426-a47e-16cfd93e454a")
+	)
+	(wire
+		(pts
+			(xy 172.72 261.62)
+			(xy 182.88 261.62)
+		)
+		(uuid "68b32416-8fc5-4ac3-bd37-10b314912fe5")
+	)
 	(text "Red driver: TPS61165, 2 strings of 6 (150 mA LEDs), 10 ohm ballast each\nR14 5.1 || R15 7.5 = 66 mA; with R42 7.5 || R43 10 through Q9: 111 mA (55 mA per string; one string open: 111 mA, LED rated 150 mA).\nCTRL (RED_CTRL) from VLED via R27, pulled low by Q7 in stern: no CTRL current while the light is off"
 		(at 134.62 165.1 0)
 		(effects
@@ -12692,17 +12737,6 @@
 			(justify left bottom)
 		)
 		(uuid "e35ebb0e-b98b-45a7-aa24-d4e22761522e")
-	)
-	(text "Mode control: SW1 toggles U6, which switches VLED through Q6; U9 clears it below 3.0 V at the cell\n(U9 VIN taken from BAT_RAW, ahead of Q2, so Q2's drop under load does not raise the cutoff).\nMODE JUMPER: cap on J4 2-3 = stern. Cap on 1-2 (VBAT) = nav; no cap = nav too, through R21.\nU5B makes STERN_EN (white), U5C inverts it to NAV_EN (red + green)."
-		(at 281.94 160.02 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(italic yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "5175a0cc-179b-4d81-9e46-77006ce76056")
 	)
 	(text "8 HOUR JUMPER: cap on J3 2-3 = 8 h, boats under 12 m only.\nCap on 1-2 (VLED) = full brightness; no cap = full too,\nthrough R44.\nQ9 and Q10 dim red and green together."
 		(at 154.94 229.23 0)
@@ -13855,16 +13889,6 @@
 		)
 		(uuid "b77dea5a-de5c-46c5-a504-4f2e9628f718")
 	)
-	(label "BAT_RAW"
-		(at 297.18 196.85 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b835055d-b38d-4512-b8c4-8503ee421229")
-	)
 	(label "FB_RED"
 		(at 198.12 212.09 0)
 		(effects
@@ -14335,27 +14359,22 @@
 		)
 		(uuid "fc50ceb2-53a8-4a27-8ab3-5097084b39ed")
 	)
-	(label "VLED"
-		(at 170.18 271.78 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5ab898ab-4c97-4f15-8113-e9a9f7cb1f84")
-	)
 	(label "VBAT"
-		(at 287.02 227.33 0)
+		(at 297.18 196.85 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "9ab671ba-dd4f-40a4-8f24-e49ac4a6d4a7")
+		(uuid "328326e2-3ad4-4e81-9173-f4de5c0a1dc3")
 	)
-	(symbol
+	
+  (text "Mode control: SW1 toggles U6, which switches VLED through Q6; U9 clears it below 3.0 V at VBAT\n(U9 VIN is taken behind Q2, so a reversed cell cannot pull it below GND).\nMODE JUMPER: cap on J4 2-3 = stern. Cap on 1-2 (VBAT) = nav; no cap = nav too, through R21.\nU5B makes STERN_EN (white), U5C inverts it to NAV_EN (red + green). R45, R46: limit a short at J4, J3 pin 1."
+    (at 281.94 160.02 0)
+    (effects (font (size 1.27 1.27) (italic yes)) (justify left bottom))
+    (uuid "ff62c28b-36d5-4d12-a96f-c4f09456f658")
+  )(symbol
 		(lib_id "Device:LED")
 		(at 88.9 213.36 90)
 		(unit 1)
@@ -14622,7 +14641,7 @@
 			)
 		)
 		(property "Value" "Mode jumper"
-			(at 281.94 223.52 0)
+			(at 278.5 223.52 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -31161,6 +31180,180 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "Device:R")
+		(at 287.02 220.98 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f440ed49-5210-423c-853d-fbba146a72e1")
+		(property "Reference" "R45"
+			(at 289.052 220.98 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "220R"
+			(at 287.02 220.98 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 287.02 220.98 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 287.02 220.98 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 287.02 220.98 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "R45")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "LCSC" "C17557"
+			(at 287.02 220.98 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F2200T5E"
+			(at 287.02 220.98 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 287.02 220.98 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
+	(symbol
+		(lib_id "Device:R")
+		(at 172.72 267.97 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "36d63914-d481-4a89-aec3-bcd1949a4fd1")
+		(property "Reference" "R46"
+			(at 174.752 267.97 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "220R"
+			(at 172.72 267.97 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 172.72 267.97 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 172.72 267.97 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 172.72 267.97 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "R46")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "LCSC" "C17557"
+			(at 172.72 267.97 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F2200T5E"
+			(at 172.72 267.97 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 172.72 267.97 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(embedded_fonts no)
 	(sheet_instances
 		(path "/"

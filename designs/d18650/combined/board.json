@@ -2,7 +2,7 @@
   "name": "combined",
   "title": "Combined board",
   "description": "One board that works as either the nav or the stern light, run from an 18650 cell. Two per boat.",
-  "status": "Placed, routed and quoted (JLCPCB, latest 2026-12-10); fab files in combined/fab. How it started: an empty board. Kept from preliminary: the outline, design rules and stackup, SW1 at (9.4, 4) on F.Cu and the two USB-C sockets J1 at (45.5, 7.795) and J2 (was J3) at (32.3, 7.795) on B.Cu, all locked (both replaced 2026-12-10 by Amphenol sockets at y 5.23, flush with the top edge; DA-26). Added BT1, a MYOUNG BH-18650-B1BA002 18650 holder on F.Cu at (41.22, 64), rotated 90 (- spring toward the bottom edge), footprint in bow_light_fp. Added SW2 (KSC641JLFS, mode switch from preliminary) on F.Cu at (41.22, 16.3), centred above the holder's + end, courtyard 0.55 mm from BT1; reference text moved above the switch. Silkscreen + and - beside the holder at x 53.75. 2026-12-10: 8 hour jumper J3 with Q9, Q10, R42-R44 (design.json drivers.eight_hour_jumper). Later on 2026-12-10 (DA-25): SW2 and its flip-flop replaced by the mode jumper J4 at (32.3, 18), J3 changed to the same 2.0 mm right-angle header at (46, 18), both F.Cu with the pins toward the top edge (design.json drivers.mode_jumper). Positions from 2026-12-10 (DL-17): Q9 (23.6, 70.6), Q10 (6.55, 85.6), R42 (26, 66.5), R43 (22.6, 66.5) and R44 (33.6, 52.5) on B.Cu.",
+  "status": "Placed and routed; layout turned round 2026-12-11 so the sidelights face the right way (DA-27), BT1 now at (15.38, 64), J3 at (14.5, 18). Last JLCPCB quote 2026-12-10, before that change; fab files in combined/fab. How it started: an empty board. Kept from preliminary: the outline, design rules and stackup, SW1 at (9.4, 4) on F.Cu and the two USB-C sockets J1 at (45.5, 7.795) and J2 (was J3) at (32.3, 7.795) on B.Cu, all locked (both replaced 2026-12-10 by Amphenol sockets at y 5.23, flush with the top edge; DA-26). Added BT1, a MYOUNG BH-18650-B1BA002 18650 holder on F.Cu at (41.22, 64), rotated 90 (- spring toward the bottom edge), footprint in bow_light_fp. Added SW2 (KSC641JLFS, mode switch from preliminary) on F.Cu at (41.22, 16.3), centred above the holder's + end, courtyard 0.55 mm from BT1; reference text moved above the switch. Silkscreen + and - beside the holder at x 53.75. 2026-12-10: 8 hour jumper J3 with Q9, Q10, R42-R44 (design.json drivers.eight_hour_jumper). Later on 2026-12-10 (DA-25): SW2 and its flip-flop replaced by the mode jumper J4 at (32.3, 18), J3 changed to the same 2.0 mm right-angle header at (46, 18), both F.Cu with the pins toward the top edge (design.json drivers.mode_jumper). Positions from 2026-12-10 (DL-17): Q9 (23.6, 70.6), Q10 (6.55, 85.6), R42 (26, 66.5), R43 (22.6, 66.5) and R44 (33.6, 52.5) on B.Cu.",
   "per_boat": 2,
   "kicad": "kicad/boatlight.kicad_pro",
   "renders": {
@@ -10,15 +10,15 @@
     "starboard": "kicad/boatlight_starboard.png"
   },
   "optics": {
-    "note": "Read by common/render (and in the same form as the preliminary board's block, by common/optics/sidelight_cylinder_model.py). Positions are board x, y in mm. Red on the port face (B.Cu), green on the starboard face (F.Cu), white on both faces back to back. When the KiCad layout exists, common/render reads the positions of the parts in refs from it; leds is the same layout as of 2026-12-09.",
+    "note": "Read by common/render (and in the same form as the preliminary board's block, by common/optics/sidelight_cylinder_model.py). Positions are board x, y in mm. Red on the port face (B.Cu), green on the starboard face (F.Cu), white on both faces back to back. When the KiCad layout exists, common/render reads the positions of the parts in refs from it; leds is the same layout as of 2026-12-11.",
     "half_width": 27.5,
     "half_length": 54.5,
     "centre_x": 28.3,
     "centre_x_note": "board outline is x = 0.8 to 55.8",
     "battery_block": {
       "x": [
-        30.64,
-        51.8
+        4.8,
+        25.96
       ],
       "y": [
         20.23,
@@ -28,14 +28,14 @@
       "note": "BT1 holder with cell as a box on the green face: holder courtyard in x and y; height = cell axis 9.85 mm above the board plus half an 18.6 mm cell (design.json battery.holder_placement)"
     },
     "battery_cylinder": {
-      "x": 41.22,
+      "x": 15.38,
       "y": [
         20.23,
         107.77
       ],
       "axis_height": 9.85,
       "radius": 10.3,
-      "note": "BT1 holder with cell as a cylinder, for common/render: axis at board x 41.22, 9.85 mm above the green face; radius half the 20.65 mm holder width (design.json battery.holder_placement)"
+      "note": "BT1 holder with cell as a cylinder, for common/render: axis at board x 15.38, 9.85 mm above the green face; radius half the 20.65 mm holder width (design.json battery.holder_placement)"
     },
     "refs": {
       "red": [
@@ -73,83 +73,83 @@
     "leds": {
       "red": [
         [
-          8.0,
+          48.6,
           29.325
         ],
         [
-          8.0,
+          48.6,
           33.325
         ],
         [
-          8.0,
+          48.6,
           37.325
         ],
         [
-          8.0,
+          48.6,
           41.325
         ],
         [
-          8.0,
+          48.6,
           45.325
         ],
         [
-          8.0,
+          48.6,
           49.325
         ],
         [
-          8.0,
+          48.6,
           53.325
         ],
         [
-          8.0,
+          48.6,
           57.325
         ],
         [
-          8.0,
+          48.6,
           61.325
         ],
         [
-          8.0,
+          48.6,
           65.325
         ],
         [
-          8.0,
+          48.6,
           69.325
         ],
         [
-          13.0,
+          43.6,
           49.325
         ]
       ],
       "green": [
         [
-          8.0,
+          48.6,
           29.325
         ],
         [
-          8.0,
+          48.6,
           49.325
         ],
         [
-          8.0,
+          48.6,
           69.325
         ]
       ],
       "white": [
         [
-          13.0,
+          43.6,
           19.3
         ],
         [
-          13.0,
+          43.6,
           39.3
         ],
         [
-          13.0,
+          43.6,
           59.3
         ],
         [
-          13.0,
+          43.6,
           79.3
         ]
       ]
@@ -163,13 +163,18 @@
       "green_note": "59 lm: the preliminary board's 56.4 lm for these 3 OSLON LEDs at 62.6 mA (OSRAM curve) scaled linearly to the 66 mA U4 sets in nav (R17 7.5 ohm since 2026-12-10; 70 lm at 78 mA before) (design.json drivers.green_white); linear scaling is the basis design.json studies.sidelight_2nm uses",
       "white_per_face": 118.0,
       "white_note": "118 lm per face: 4 x 22 lm at 39.2 mA (typical grade, design.json studies.stern_white_leds) x 1.34 for the 52.6 mA per string set by R9/Q1 (drivers.green_white; 132 lm at 58.6 mA until R17 became 7.5 ohm on 2026-12-10, 141 lm at 65 mA until R9 became 5.1 ohm on 2026-12-09)"
-    }
+    },
+    "bow_edge": "x_max",
+    "bow_edge_note": "Which long edge faces the bow (the stern on a stern light). With the USB-C end up and the green F.Cu face to starboard it is x = 55.8; before 2026-12-11 the LEDs were at the x = 0.8 edge, so the colours or the direction came out wrong (DA-27)."
   },
   "cost": {
     "parts_at_quote": "quote",
     "parts_count_at_quote": 124,
     "smd_joints_at_quote": 354,
     "extended_part_sides": 39,
-    "added_after_quote": []
+    "added_after_quote": [
+      "R45",
+      "R46"
+    ]
   }
 }

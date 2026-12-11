@@ -145,9 +145,9 @@ Checks `designs/d18650/sim/thermal.py`. Tape thin thermocouples down with Kapton
 
 | # | Measure | How | Expected at 25 °C (77 °F) |
 |---|---|---|---|
-| G1 | Cell, nav | Thermocouple on the middle of the cell | About 39 °C; about 34 °C with the 8 hour jumper |
+| G1 | Cell, nav | Thermocouple on the middle of the cell | About 40 °C; about 34 °C with the 8 hour jumper |
 | G2 | Board beside the middle red LED, nav | Thermocouple on the copper next to the LED pad | About 65–70 °C |
-| G3 | TH1 and cell, charging from a low cell | Enclosure open (the USB sockets are inside), board out in still air. Thermocouple beside TH1 and on the cell | TH1 about 37 °C, cell about 33 °C; note whether the USB current halves |
+| G3 | TH1 and cell, charging from a low cell | Enclosure open (the USB sockets are inside), board out in still air. Thermocouple beside TH1 and on the cell | TH1 about 36 °C, cell about 31 °C; note whether the USB current halves |
 | G4 | Red light, cold and warm | Opple at a fixed spot, at switch-on and after an hour | Warm about 70–75 % of the first reading |
 | G5 | 8 hour jumper (d18650 J3, 2.0 mm cap) | Cell current, light on both sides, and run time, with the cap on 4HR (full) and on 8HR | Cell current about 0.69 and 0.39 A; red about 69 % and green about 59 % of the full light; about 4.7 and 8.4 h |
 

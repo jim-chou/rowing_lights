@@ -8,8 +8,10 @@ Everything comes from the design's files:
 If the optics block has "refs" (reference designators per colour) and the board has a KiCad layout,
 the LED positions are read from the .kicad_pcb instead (read only), so the renders follow the layout.
 
-Render coordinates (mm): X forward (toward the board's x = 0 LED edge), Y to port, Z up the tube.
-Board plane Y = 0: board x -> X = centre_x - x, board y -> Z = half_length - y.
+Render coordinates (mm): X forward (toward the LED edge), Y to port, Z up the tube.
+Board plane Y = 0: board y -> Z = half_length - y, and board x -> X = x - centre_x when the optics block's
+"bow_edge" is "x_max" (USB-C end up, green F.Cu face to starboard), centre_x - x when it is "x_min"
+(the default; the preliminary board, whose real faces are mirrored: DA-27).
 Red is on the port face (B.Cu, +Y), green on the starboard face (F.Cu, -Y), white on both faces.
 The battery sits on the green face.
 
@@ -73,6 +75,8 @@ def load(design, board="combined"):
     if not o:
         raise SystemExit(f"designs/{design}/{board}/board.json has no \"optics\" block; the renders need one")
     xc, hl = o["centre_x"], o["half_length"]
+    sx = {"x_max": 1.0, "x_min": -1.0}[o.get("bow_edge", "x_min")]
+    fwd = lambda x: sx * (x - xc)
     leds = {k: [tuple(p) for p in o["leds"][k]] for k in ("red", "green", "white")}
     source = "board.json optics.leds"
     if o.get("refs") and bj.get("kicad"):
@@ -106,20 +110,20 @@ def load(design, board="combined"):
     # LEDs as (X, Z, face side, colour, flux per LED); flux is split evenly over each colour's LEDs
     for colour, side in (("red", +1), ("green", -1)):
         n = len(leds[colour])
-        spec["leds"] += [dict(X=xc - x, Z=hl - y, side=side, colour=colour, mode="nav", flux=flux[colour] / n)
+        spec["leds"] += [dict(X=fwd(x), Z=hl - y, side=side, colour=colour, mode="nav", flux=flux[colour] / n)
                          for x, y in leds[colour]]
     n = len(leds["white"])
     for side in (+1, -1):
-        spec["leds"] += [dict(X=xc - x, Z=hl - y, side=side, colour="white", mode="stern", flux=flux["white"] / n)
+        spec["leds"] += [dict(X=fwd(x), Z=hl - y, side=side, colour="white", mode="stern", flux=flux["white"] / n)
                          for x, y in leds["white"]]
     if "battery_cylinder" in o:
         b = o["battery_cylinder"]
-        spec["battery"] = {"shape": "cylinder", "X": xc - b["x"], "Y": -(BOARD_T / 2 + b["axis_height"]),
+        spec["battery"] = {"shape": "cylinder", "X": fwd(b["x"]), "Y": -(BOARD_T / 2 + b["axis_height"]),
                            "r": b["radius"], "Z": [hl - b["y"][1], hl - b["y"][0]], "note": b.get("note", "")}
     else:
         b = o["battery_block"]
-        spec["battery"] = {"shape": "box", "lo": [xc - b["x"][1], -(BOARD_T / 2 + b["thickness"]), hl - b["y"][1]],
-                           "hi": [xc - b["x"][0], -BOARD_T / 2, hl - b["y"][0]], "note": b.get("note", "")}
+        spec["battery"] = {"shape": "box", "lo": [min(map(fwd, b["x"])), -(BOARD_T / 2 + b["thickness"]), hl - b["y"][1]],
+                           "hi": [max(map(fwd, b["x"])), -BOARD_T / 2, hl - b["y"][0]], "note": b.get("note", "")}
     return spec
 
 

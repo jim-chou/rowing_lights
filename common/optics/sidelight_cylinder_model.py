@@ -9,7 +9,10 @@ Differences from the first model (cyl.py):
   * LED X positions use the real board centre (outline 0.8..55.8 mm, centre 28.3)
   * optional battery block on the green face, optional opaque caps, variable wall gap
 
-Coordinates (mm): X fore-aft along the board width, Y athwartships, Z up the cylinder axis.
+Coordinates (mm): X aft along the board width (dead ahead is -X), Y to starboard, Z up the cylinder axis.
+The optics block's "bow_edge" says which long edge faces the bow: "x_max" or "x_min" (the default).
+With the USB-C end up and the green face (F.Cu) to starboard it is x_max. The preliminary board has its
+LEDs at x_min with green on F.Cu, so as built it is the mirror image of what this model computes (DA-27).
 Board = plane Y=0, |X|<=27.5, |Z|<=54.5. Red on the -Y face (port), green on +Y (starboard).
 
 The board's size, LED positions and fluxes come from designs/<alternative>/<board>/board.json
@@ -38,9 +41,10 @@ DEFAULT_BOARD = "preliminary/combined"   # designs/<alternative>/<board>/board.j
 
 def load(board=DEFAULT_BOARD):
     """Read the board's geometry, LED positions (board x, board y) and fluxes from its board.json "optics" block."""
-    global HALF_W, HALF_L, XC, RED, GREEN, WHITE, RED_V1, GREEN_V1, RED_6, BAT_LO, BAT_HI
+    global HALF_W, HALF_L, XC, SX, RED, GREEN, WHITE, RED_V1, GREEN_V1, RED_6, BAT_LO, BAT_HI
     global FLUX_RED_REPORT, FLUX_GREEN_DS, FLUX_GREEN_REPORT, FLUX_WHITE_FACE, FLUX_RED_6
     o = json.loads((DESIGNS / board / "board.json").read_text(encoding="utf-8"))["optics"]
+    SX = {"x_min": 1.0, "x_max": -1.0}[o.get("bow_edge", "x_min")]   # board x -> X = SX * (x - XC)
     pairs = lambda rows: [tuple(r) for r in rows]
     HALF_W, HALF_L, XC = o["half_width"], o["half_length"], o["centre_x"]
     RED, GREEN, WHITE = (pairs(o["leds"][k]) for k in ("red", "green", "white"))
@@ -52,8 +56,9 @@ def load(board=DEFAULT_BOARD):
     RED_V1, GREEN_V1, RED_6 = (pairs(e[k]) if k in e else None for k in ("red_v1", "green_v1", "red_6"))
     FLUX_RED_6 = e.get("flux_red_6")
     bat = o["battery_block"]   # on the green face
-    BAT_LO = np.array([bat["x"][0] - XC, 0.0, HALF_L - bat["y"][1]])
-    BAT_HI = np.array([bat["x"][1] - XC, bat["thickness"], HALF_L - bat["y"][0]])
+    bx = sorted(SX * (x - XC) for x in bat["x"])
+    BAT_LO = np.array([bx[0], 0.0, HALF_L - bat["y"][1]])
+    BAT_HI = np.array([bx[1], bat["thickness"], HALF_L - bat["y"][0]])
 
 
 def basis(normal):
@@ -113,7 +118,7 @@ def trace(leds, side, T, Rw, s, sigma, omega, R=28.5, H=115.0, RB=0.75, n_per=40
     vis(hit points, on the side wall, omega, R) -> 0..1 per ray and direction: tape or screens outside the tube."""
     rng = np.random.default_rng(seed)
     lobe = Lobe(sigma) if s < 1 else None
-    pts = [np.tile([bx - XC + xshift, 0.0, HALF_L - by], (n_per, 1)) for bx, by in leds]
+    pts = [np.tile([SX * (bx - XC) + xshift, 0.0, HALF_L - by], (n_per, 1)) for bx, by in leds]
     p = np.vstack(pts)
     p[:, 1] = yb + side * 1e-6   # yb: board plane offset from the cylinder axis (mm, + = starboard)
     n = len(p)

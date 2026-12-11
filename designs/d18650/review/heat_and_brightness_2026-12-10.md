@@ -1,10 +1,12 @@
 # d18650: heat in the tube, sidelight brightness and lower power levels (2026-12-10)
 
+**Rerun 2026-12-11** on the turned layout (DA-27), with the heat model's snubber loss, charge LED and cell holder place corrected. The tables and pictures up to "8 hour jumper" are from that run, and so is the table "How much dimmer it looks". Red runs about 1.5 °C warmer than in the first run and gives about 1 % less light; the conclusions are the same. The studies at the end keep their first figures.
+
 Calculated, not measured. Scripts: `designs/d18650/sim/thermal_dump.py`, `thermal.py` and `brightness.py`. They use the combined board's real copper, with the ground pour and vias around the LEDs and the 8 hour jumper (both below). The hottest night considered is 43 °C (110 °F), a user decision; 49 °C (120 °F) was used before.
 
 ## Main results
 
-1. **Red dims as it warms.** In still air at 25 °C (77 °F) the red chips run at about 69 °C and give 68 % of their cold light. At 43 °C (110 °F) they run at about 85 °C and give 59 %.
+1. **Red dims as it warms.** In still air at 25 °C (77 °F) the red chips run at about 71 °C and give 67 % of their cold light. At 43 °C (110 °F) they run at about 87 °C and give 59 %.
 2. **2 nm red dead ahead depends on the tube wall.** It passes if the wall diffuses fully and fails if a 75 % wall scatters mostly forward. 1 nm passes at every 75 % wall studied, hot or cold.
 3. **At 43 °C (110 °F) outside the cell reaches about 56 °C in nav mode, inside Panasonic's 60 °C limit for use.** It passes 60 °C when the air outside is above about 47 °C (117 °F). With all the pessimistic assumptions at once it reaches 61 °C.
 4. **Heat while charging is not a concern:** the enclosure is open then (user decision).
@@ -23,22 +25,22 @@ Calculated, not measured. Scripts: `designs/d18650/sim/thermal_dump.py`, `therma
 
 | Mode | Outside | Red chips, average | Cell | TH1 |
 | --- | --- | --- | --- | --- |
-| Nav | 10 °C (50 °F) | 57 °C | 26 °C | 36 °C |
-| Nav | 25 °C (77 °F) | 69 °C | 39 °C (37–45) | 49 °C |
-| Nav | 35 °C (95 °F) | 78 °C | 49 °C | 58 °C |
-| Nav | 43 °C (110 °F) | 85 °C | 56 °C (54–61) | 65 °C |
-| Nav, 8 hour jumper | 25 °C (77 °F) | 52 °C | 34 °C | – |
-| Nav, 8 hour jumper | 43 °C (110 °F) | 68 °C | 51 °C | – |
-| Stern | 25 °C (77 °F) | white 49 °C | 34 °C | 39 °C |
-| Stern | 43 °C (110 °F) | white 66 °C | 51 °C (50–54) | 56 °C |
+| Nav | 10 °C (50 °F) | 58 °C | 26 °C | 39 °C |
+| Nav | 25 °C (77 °F) | 71 °C | 40 °C (38–45) | 52 °C |
+| Nav | 35 °C (95 °F) | 80 °C | 49 °C | 61 °C |
+| Nav | 43 °C (110 °F) | 87 °C | 56 °C (54–61) | 68 °C |
+| Nav, 8 hour jumper | 25 °C (77 °F) | 53 °C | 34 °C | – |
+| Nav, 8 hour jumper | 43 °C (110 °F) | 69 °C | 51 °C | – |
+| Stern | 25 °C (77 °F) | white 49 °C | 35 °C | 40 °C |
+| Stern | 43 °C (110 °F) | white 66 °C | 52 °C (50–55) | 57 °C |
 
-A 3 m/s wind takes about 4 °C off everything. In the hot case at 43 °C the red chips reach 95 °C.
+A 3 m/s wind takes about 4 °C off everything. In the hot case at 43 °C the red chips reach 97 °C on average and 102 °C at the hottest.
 
 ![Board temperatures](heat_map_2026-12-10.png)
 
 ### Ground pour and vias around the LEDs (done)
 
-The LED tracks ringed the area around the LEDs, so KiCad dropped the ground pour there as islands. Forty GND vias (0.3 mm holes) and a 0.8 mm shift of part of the `DW_VCC` track (B.Cu) let it fill on both faces. At 25 °C in still air the red chips dropped from 80 to 71 °C (69 °C since green went to 66 mA) and give about 8 % more light. DRC: 0 errors, 0 warnings, 0 unconnected, parity clean. The GND-return drop falls from 3.3 to 2.5 mV; LED current error from GND offset is now at most 0.6 %, as before.
+The LED tracks ringed the area around the LEDs, so KiCad dropped the ground pour there as islands. Forty GND vias (0.3 mm holes) and a 0.8 mm shift of part of the `DW_VCC` track (B.Cu) let it fill on both faces. At 25 °C in still air the red chips dropped from 80 to 71 °C (69 °C since green went to 66 mA, 71 °C on the turned layout) and give about 8 % more light. DRC: 0 errors, 0 warnings, 0 unconnected, parity clean. The GND-return drop falls from 3.3 to 2.5 mV; LED current error from GND offset is now at most 0.6 %, as before.
 
 ### The cell's own limits
 
@@ -61,13 +63,13 @@ The cell is a Panasonic/Sanyo NCR18650GA. Panasonic's specification gives:
 
 | Cell reaches 60 °C when the air outside is at | Still air | 3 m/s wind | Hot case |
 | --- | --- | --- | --- |
-| Nav | 47 °C (117 °F) | 52 °C (125 °F) | 42 °C (108 °F) |
-| Stern | 52 °C (126 °F) | 55 °C (131 °F) | 49 °C (121 °F) |
+| Nav | 47 °C (117 °F) | 51 °C (125 °F) | 42 °C (107 °F) |
+| Stern | 52 °C (125 °F) | 54 °C (130 °F) | 48 °C (119 °F) |
 
 - **The target is 60 °C,** Panasonic's limit for this cell in use (50 °C was used before). Nav adds about 13 °C to the air, so the cell is at about 56 °C: 4 °C inside the limit, or 1 °C over in the hot case, and well under the 70 °C surface limit.
 - It is about 70 °C below the point where the tested cells began to heat themselves, so the concern is faster ageing and use outside the specification, not a fire.
 - **The 8 hour jumper keeps the cell at about 51 °C.** It is only for boats under 12 m.
-- **A thermistor that dims the drivers is possible but not recommended.** TH1 is only powered by the charger when USB is connected, and it reads about 10 °C above the cell in nav, so this needs a second thermistor feeding each driver's FB node. It would dim the navigation lights on exactly the nights it acts, and at 110 °F it is not needed.
+- **A thermistor that dims the drivers is possible but not recommended.** TH1 is only powered by the charger when USB is connected, and it reads about 12 °C above the cell in nav, so this needs a second thermistor feeding each driver's FB node. It would dim the navigation lights on exactly the nights it acts, and at 110 °F it is not needed.
 
 ### Making the cell last
 
@@ -85,11 +87,11 @@ The USB-C sockets are inside the tube, so the light has to be opened to charge i
 
 | Case | Full rate up to | Stops above |
 | --- | --- | --- |
-| **Board in open air** | **33 °C (91 °F)** | **43 °C (109 °F)** |
-| Open air, hot case | 28 °C (82 °F) | 40 °C (104 °F) |
-| Closed tube, for comparison | 25 °C (77 °F) | 40 °C (103 °F) |
+| **Board in open air** | **35 °C (95 °F)** | **43 °C (110 °F)** |
+| Open air, hot case | 30 °C (86 °F) | 41 °C (107 °F) |
+| Closed tube, for comparison | 27 °C (81 °F) | 41 °C (105 °F) |
 
-At 25 °C in open air the cell is at about 33 °C and TH1 at 37 °C, so normal indoor charging runs at the full rate. TH1 reads about 4 °C above the cell at the full rate and 2 °C at half rate. The charger cuts back with the cell at about 41 °C and stops with it at about 46 °C, close to the 45 °C limit. No change to the board is needed.
+At 25 °C in open air the cell is at about 31 °C and TH1 at 36 °C, so normal indoor charging runs at the full rate. TH1 reads about 4 °C above the cell at the full rate and 2 °C at half rate. The charger cuts back with the cell at about 41 °C and stops with it at about 46 °C, close to the 45 °C limit. No change to the board is needed.
 
 ## Sidelight brightness
 
@@ -97,19 +99,19 @@ At 25 °C in open air the cell is at about 33 °C and TH1 at 37 °C, so normal i
 
 `brightness.py` traces light from the board as laid out (12 red at 55.5 mA per string, 3 green at 66 mA) through 24 possible tube walls: 20–85 % transmission, from fully diffusing to mostly forward scattering ("lobe" 42, 30 and 18: the smaller, the clearer). It then applies the chip temperature above. Red loses light as exp(−(Tj − 25)/115), fitted to the TUOZHAN datasheet curve; green hardly changes. Random error is at most 2.2 %.
 
-The old estimate (4.43 cd dead ahead) allowed 15 % for warmth. The real loss is about 32 % at 25 °C.
+The old estimate (4.43 cd dead ahead) allowed 15 % for warmth. The real loss is about 33 % at 25 °C.
 
 ### Red dead ahead, dimmest grade, still air (2 nm needs 4.3 cd, 1 nm 0.9 cd)
 
 | Tube wall | 25 °C (77 °F) | 43 °C (110 °F) | Boards that reach 2 nm, 25 / 43 °C |
 | --- | --- | --- | --- |
-| 75 %, lobe 42 (the design's reference) | 3.61 cd | 3.15 cd | 79 % / 49 % |
-| 75 %, lobe 30 | 2.78 cd | 2.43 cd | 19 % / 3 % |
-| 75 %, lobe 18 | 1.85 cd | 1.61 cd | 0 % / 0 % |
-| 75 %, fully diffusing | 7.09 cd | 6.19 cd | 100 % / 100 % |
-| 65 %, fully diffusing | 6.53 cd | 5.71 cd | 100 % / 100 % |
-| 50 %, fully diffusing | 5.59 cd | 4.88 cd | 100 % / 100 % |
-| 35 %, fully diffusing | 4.40 cd | 3.84 cd | 99 % / 89 % |
+| 75 %, lobe 42 (the design's reference) | 3.56 cd | 3.11 cd | 76 % / 46 % |
+| 75 %, lobe 30 | 2.74 cd | 2.39 cd | 17 % / 2 % |
+| 75 %, lobe 18 | 1.82 cd | 1.59 cd | 0 % / 0 % |
+| 75 %, fully diffusing | 6.99 cd | 6.11 cd | 100 % / 100 % |
+| 65 %, fully diffusing | 6.44 cd | 5.63 cd | 100 % / 100 % |
+| 50 %, fully diffusing | 5.51 cd | 4.82 cd | 100 % / 100 % |
+| 35 %, fully diffusing | 4.34 cd | 3.79 cd | 98 % / 87 % |
 
 The last column is a Monte Carlo over LED grade, current, driver tolerance, optics and temperature rise. Green dead ahead at the reference wall is about 4.6 cd at any temperature, and 2.5 cd at the clearest.
 
@@ -139,20 +141,20 @@ A 3-pin right-angle header, J3, on the switch side near the top edge takes a sma
 
 | Dead ahead, 75 % wall | Full, 25 °C | 8 hour, 25 °C | Full, 43 °C (110 °F) | 8 hour, 43 °C |
 | --- | --- | --- | --- | --- |
-| Red, reference wall | 3.61 cd | 2.50 cd | 3.15 cd | 2.17 cd |
+| Red, reference wall | 3.57 cd | 2.49 cd | 3.12 cd | 2.16 cd |
 | Green, reference wall | 4.57 cd | 2.71 cd | 4.55 cd | 2.70 cd |
-| Red, clearest wall | 1.85 cd | 1.28 cd | 1.61 cd | 1.11 cd |
+| Red, clearest wall | 1.83 cd | 1.27 cd | 1.60 cd | 1.10 cd |
 | Green, clearest wall | 2.48 cd | 1.47 cd | 2.47 cd | 1.47 cd |
-| Red chips / cell | 69 / 39 °C | 52 / 34 °C | 85 / 56 °C | 68 / 51 °C |
+| Red chips / cell | 71 / 40 °C | 53 / 34 °C | 86 / 56 °C | 69 / 51 °C |
 
 - **About 12–23 % dimmer to the eye.** Red keeps 69 % of its light and looks about 83–88 % as bright; green keeps 59 % and looks about 77–84 % as bright. The eye compresses brightness (Stevens' power law, exponent 0.33–0.5; an estimate).
 - **Range falls by about 15–20 %:** red from about 1.9 to 1.6 nm and green from about 2.0 to 1.7 nm at the reference wall, by the COLREG formula.
 - **All of these stay above the 0.9 cd minimum,** hot or cold, also at the clearest 75 % wall. The 1.1 cd a lab may ask for (below) is just met by red at the clearest wall on a 43 °C night.
-- **Red and green stay balanced.** Green over red in candela is 1.08 at 25 °C (1.26 at full) and 1.24 at 43 °C (1.44). Both sides look about equally bright at 1.1–1.35.
+- **Red and green stay balanced.** Green over red in candela is 1.09 at 25 °C (1.28 at full) and 1.25 at 43 °C (1.46). Both sides look about equally bright at 1.1–1.35.
 
 ### Matching the two sides at full brightness
 
-R17 went from 5.1 to 7.5 Ω, so green runs at 66 mA instead of 78 and the stern light at 105 mA instead of 117. Green over red is now 1.14 / 1.26 / 1.44 at 10 / 25 / 43 °C, against 1.36 / 1.51 / 1.72 before. Equal candela do not look equal: a saturated red looks brighter than a green, and the CIE's correction puts matching green at about 1.1 to 1.35 times red for these LEDs (an estimate). A thermistor to correct the rest was considered and dropped: the drift that can be seen is only about ±8 % (user decision).
+R17 went from 5.1 to 7.5 Ω, so green runs at 66 mA instead of 78 and the stern light at 105 mA instead of 117. Green over red is now 1.15 / 1.28 / 1.46 at 10 / 25 / 43 °C; in the first run it was 1.14 / 1.26 / 1.44, against 1.36 / 1.51 / 1.72 before the change. Equal candela do not look equal: a saturated red looks brighter than a green, and the CIE's correction puts matching green at about 1.1 to 1.35 times red for these LEDs (an estimate). A thermistor to correct the rest was considered and dropped: the drift that can be seen is only about ±8 % (user decision).
 
 ### Other ways studied, not used
 

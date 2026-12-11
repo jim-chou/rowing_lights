@@ -1,10 +1,10 @@
-"""Build the review-summary PDFs (for people) from the REVIEWS.md files (for agents).
+"""Build the review-summary PDFs (for people) from the review summary files (for agents).
 
     python report/review_summary.py            # HTML and PDF for every summary
     python report/review_summary.py --html     # HTML only (report/build/review_summary_<scope>.html)
 
 The repo-root REVIEWS.md is an index: its "Review summaries" table links each summary, one per design
-in designs/<design>/review/REVIEWS.md and one for shared items in common/REVIEWS.md. Each summary is
+in designs/<design>/review/REVIEWS.md and one for shared items in common/SharedReviewSummary.md. Each summary is
 the source of the PDF named by its front matter's human_version, written next to it: edit the
 Markdown, never the PDF. For each summary this script
   - drops the YAML front matter and every <!-- agent-only --> ... <!-- /agent-only --> block,
@@ -92,10 +92,10 @@ def tally(md):
 
 
 def summaries():
-    """The REVIEWS.md files linked from the index's "Review summaries" table."""
+    """The summary files linked from the index's "Review summaries" table."""
     md = INDEX.read_text(encoding="utf-8")
     table = md[md.index("## Review summaries"):]
-    return [ROOT / p for p in re.findall(r"\]\(([^)]*REVIEWS\.md)\)", table)]
+    return [ROOT / p for p in re.findall(r"\]\(([^)]*\.md)\)", table)]
 
 
 def context():

@@ -14,10 +14,19 @@ ngspice transients run through KiCad 10's bundled `ngspice.dll` (`common/sim/ngs
 | `range_levels.py` | Red and green brightness, chip and cell temperature and runtime at full brightness, with the 8 hour jumper and at the solder-bridge settings studied, and whether the two sides look equally bright | `python range_levels.py` (about 10 minutes; needs the two results above; writes `results_range_levels.json`); same note |
 | `match_ntc.py` | Green over red from 30 to 110 °F with a thermistor in the green driver's feedback (a study) | `python match_ntc.py` (about 7 minutes, run it in the background; needs the results above; writes `results_match_ntc.json`); same note |
 | `screens.py` | Black tape and fins outside the tube: how well they cut the stern light and sidelights off at the edge of their sectors, for four kinds of tube wall | `python screens.py` (about 3 minutes; writes `results_screens.json`); results in `../review/iso_19009_2026-12-10.md` |
-| `revpol.py` | Reverse-polarity switch Q2/Q3 with U2 and USB charging: each order of connecting the cell (right way, reversed, tripped) and USB, with Q3's source at GND and at WRONG_POL_A, without and with R41 5.1 kΩ and the Schottky D36 from BAT_N to GND (on the board), and with a plain 100 kΩ there instead (rejected) | `python revpol.py` (prints only, writes nothing). U2's off-state resistance is an assumption (300 kΩ or 10 MΩ), and so is the Schottky's leakage (1 µA) |
+| `revpol.py` | Reverse-polarity switch Q2/Q3 with U2 and USB charging: each order of connecting the cell (right way, reversed, tripped) and USB, with Q3's source at GND and at WRONG_POL_A, without and with R41 5.1 kΩ and the Schottky D36 from BAT_N to GND (on the board), with a plain 100 kΩ there instead (rejected), with R24 at BAT_RAW (until 2026-12-11) and at VBAT (on the board, DA-28), and without the chips' own clamp diodes | `python revpol.py` (prints only, writes nothing). U2's off-state resistance is an assumption (300 kΩ or 10 MΩ), and so is the Schottky's leakage (1 µA) |
 | `hotplug.py` | Charger input voltage (U1 VIN) when a live USB cable is plugged in, for a range of cable inductance and resistance, supply voltage and capacitor derating | `python hotplug.py` (prints only); result in `../review/REVIEWS.md` DO-18 |
 
 `drivers.py` here is this design's own driver model; `common/sim/drivers.py` reads the preliminary design's single-string layout.
+
+## Update 2026-12-11: layout turned round (DA-27)
+
+The LEDs moved to the other long edge and the cell with them, so everything that reads the board was run again: `paths.py`, `thermal.py`, `brightness.py`, `range_levels.py`, `match_ntc.py` and `screens.py`. `revpol.py` was run with R24 at VBAT. The circuit of the drivers did not change, so `drivers.py`, `swap.py` and `ringing.py` were not rerun.
+
+- **Light model:** it was a mirror image of the board (FR-14). `board.json` now names the edge that faces the bow (`bow_edge`), and the model uses it. The candela figures were right before and did not move.
+- **Heat model, three corrections:** the snubbers lose C V² f, twice what was entered (AG-42); D32's resistor R36 is off while charging, and D31 with R6 is on (AG-42); the cell holder's place was fixed in the code and is now read from the board.
+- **Copper:** 35 mV from the cell to the drivers in nav (49 mV before), driver input 2.79 V at a 3.0 V cell (2.77 V before). While charging, the hottest track rises 8 °C and no via carries more than 0.51 A.
+- **Reversed cell:** U9's input stays at −0.28 V or higher, −0.40 V before. The limit is −0.3 V.
 
 ## Update 2026-12-10: R17 7.5 ohm and the 8 hour jumper
 

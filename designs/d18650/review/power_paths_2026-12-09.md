@@ -2,6 +2,8 @@
 
 Scripts: `sim/paths_dump.py` reads the routed board (KiCad python, read-only) and `sim/paths.py` (repo venv) solves it. Results are in `sim/results_paths.json`.
 
+**Update 2026-12-11 (layout turned round, DA-27), from `sim/results_paths.json`:** at a 3.0 V cell the drivers see 2.79 V in nav and 2.84 V in stern. The copper drops 35 mV in nav and 39 mV in stern, and cell + to Q2 only 2.7 mV, because Q2 is now next to the cell's contact. While charging, the hottest track rises 8.0 °C (a 0.6 mm piece of BAT_N) and no via carries more than 0.51 A. The two red strings differ by 0.4 %, and the LED current error from the GND offset is at most 0.74 %. Positions and lengths below are from the older layouts.
+
 **Update 2026-12-10 (8 hour jumper, DA-22, and R17 7.5 Ω, DA-21), from `sim/results_paths.json`:** at a 3.0 V cell nav draws 0.77 A and stern 0.50 A; the drivers see 2.77 V and 2.84 V; the GND return is at most 2.9 mV; LED current error from GND offset is at most 0.6 %. Green now runs at 66 mA and stern at 105 mA. The new tracks to Q9 and Q10 drop under 0.2 mV. The text and tables below are the run before that.
 
 All current figures below are for the board as it stood on 2026-12-09 (144 vias; DRC 0 errors, 0 warnings, 0 unconnected, parity 0) and were regenerated on 2026-12-09 after the last rerouting (DA-18, after DA-15 to DA-17) and with the 117 mA stern current (R9 5.1 ohm). Arcs are modelled as short chords. The findings keep the figures from the time of each fix.

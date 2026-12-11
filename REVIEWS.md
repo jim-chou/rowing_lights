@@ -10,7 +10,7 @@ generator: "python report/review_summary.py"
 <!-- agent-only -->
 ## How to use and edit this file
 
-This file is the index of the review summaries. Each design keeps its own summary of every review, study and optimization, with the status of each finding, in `designs/<design>/review/REVIEWS.md`; items that apply to every design are in `common/REVIEWS.md`. They are written to be read and edited by AI agents. Each has a human-readable PDF next to it, generated from it. Never edit the PDFs by hand.
+This file is the index of the review summaries. Each design keeps its own summary of every review, study and optimization, with the status of each finding, in `designs/<design>/review/REVIEWS.md`; items that apply to every design are in `common/SharedReviewSummary.md`. They are written to be read and edited by AI agents. Each has a human-readable PDF next to it, generated from it. Never edit the PDFs by hand.
 
 - **Rows are records.** Every finding, decision or optimization is one table row: `| ID | Status | Date | Item | Outcome | Source |`. Keep one row per item, and keep all six columns in that order.
 - **IDs are stable** and unique across all the summaries, so rows can refer to each other (for example PR-F7 to CM-2). Never renumber or reuse an ID, and never move an ID to another file. Add new rows with the next free number in that table's prefix:
@@ -47,17 +47,17 @@ This file is the index of the review summaries. Each design keeps its own summar
 
 - **Product:** navigation lights for rowing shells. A nav light (red port and green starboard sidelights) mounts at the bow and a white stern light at the stern, each a board in a white translucent tube.
 - **Constraint:** every design is a drop-in replacement for the RowKraft KraftLight Beacon board (55 × 109 mm) in RowKraft's enclosure. The one deliberate change is a sealed manual switch in place of RowKraft's lid-pressed lever microswitch. RowKraft sells the board alone for $35.
-- **Board conventions:** the front edge (x = 0.8) is the LED edge and faces the bow; the rear edge is x = 55.8; the top edge (y = 0) is the USB-C/SW1 end. F.Cu is the green, starboard face and B.Cu the red, port face; white LEDs are on both faces.
+- **Board conventions:** the top edge (y = 0) is the USB-C/SW1 end and is up in the tube. The LED edge faces the bow on a nav light and aft on a stern light: x = 55.8 on d18650 since 2026-12-11 (DA-27), x = 0.8 on the preliminary board, which puts its colours on the wrong sides (PX-20). Older records call x = 0.8 the front edge and x = 55.8 the rear edge. F.Cu is the green, starboard face and B.Cu the red, port face; white LEDs are on both faces.
 - **Build options priced for each design:** Option A is two combined boards per boat, each set to nav or stern. Option B is one dedicated nav board and one dedicated stern board per boat.
 - **Report:** `Boat Light Design Report.pdf`, built by `python report/build.py`. Each design's section is in `designs/<design>/report/section.md`.
 
 ## Review summaries
 
-<!-- index: the generator builds a PDF for every REVIEWS.md linked in this table -->
+<!-- index: the generator builds a PDF for every .md file linked in this table -->
 | Scope | Summary (agents) | PDF (people) | What it covers |
 | --- | --- | --- | --- |
 | Preliminary design | [designs/preliminary/review/REVIEWS.md](designs/preliminary/review/REVIEWS.md) | `designs/preliminary/review/Preliminary Design Review Summary.pdf` | Pre-fab review of the combined board (IDs PR-), other optimizations (PX-), before ordering (BO-1) |
 | d18650 design | [designs/d18650/review/REVIEWS.md](designs/d18650/review/REVIEWS.md) | `designs/d18650/review/d18650 Design Review Summary.pdf` | Architecture decisions (DA-), layout and power paths (DL-), fab and assembly (DF-), open questions (DO-), before ordering (BO-2) |
-| All designs | [common/REVIEWS.md](common/REVIEWS.md) | `common/Shared Review Summary.pdf` | Enclosure and optics studies (CS-), cost model (CM-), first-board tests (BO-3) |
+| All designs | [common/SharedReviewSummary.md](common/SharedReviewSummary.md) | `common/Shared Review Summary.pdf` | Enclosure and optics studies (CS-), cost model (CM-), first-board tests (BO-3) |
 
 The full review documents each summary draws on are in the same `review/` folders and in `common/enclosure/`.

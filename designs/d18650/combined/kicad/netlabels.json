@@ -19,7 +19,7 @@
   "GREEN SIDELIGHT (STARBOARD)",
   "Green/white driver: one TPS61165. Green 66 mA (R16 || R17), 39 mA in 8 hour mode\nWhite 105 mA (R9 added by Q1), 78 mA in 8 hour mode\nQ4 switches green (NAV_EN), Q5 switches white (STERN_EN)",
   "MODE LOGIC",
-  "Mode control: SW1 toggles U6, which switches VLED through Q6; U9 clears it below 3.0 V at the cell\n(U9 VIN taken from BAT_RAW, ahead of Q2, so Q2's drop under load does not raise the cutoff).\nMODE JUMPER: cap on J4 2-3 = stern. Cap on 1-2 (VBAT) = nav; no cap = nav too, through R21.\nU5B makes STERN_EN (white), U5C inverts it to NAV_EN (red + green).",
+  "Mode control: SW1 toggles U6, which switches VLED through Q6; U9 clears it below 3.0 V at VBAT\n(U9 VIN is taken behind Q2, so a reversed cell cannot pull it below GND).\nMODE JUMPER: cap on J4 2-3 = stern. Cap on 1-2 (VBAT) = nav; no cap = nav too, through R21.\nU5B makes STERN_EN (white), U5C inverts it to NAV_EN (red + green). R45, R46: limit a short at J4, J3 pin 1.",
   "R39, R40: bleed an unused port's VBUS to 0 V",
   "R41, D36: hold U2's VM near 0 V\nwith a reversed cell and USB in",
   "RED SIDELIGHT (PORT)",
@@ -83,7 +83,7 @@
    24
   ],
   [
-   "SW1 toggles U6, which switches VLED through Q6; U9 clears it below 3.0 V at the cell (VIN from BAT_RAW, ahead of Q2).\nMODE JUMPER: cap on J4 2-3 = stern; on 1-2 (VBAT) or no cap (R21) = nav. U5B makes STERN_EN (white), U5C inverts it to NAV_EN\n(red + green). U5D is spare. U5E + U5F turn PWR_CLR into a fast clear edge for U6.",
+   "SW1 toggles U6, which switches VLED through Q6; U9 clears it below 3.0 V at VBAT (VIN behind Q2).\nMODE JUMPER: cap on J4 2-3 = stern; on 1-2 (VBAT through R45) or no cap (R21) = nav. U5B makes STERN_EN (white), U5C inverts it to NAV_EN\n(red + green). U5D is spare. U5E + U5F turn PWR_CLR into a fast clear edge for U6.",
    246.38,
    24
   ],
@@ -108,7 +108,7 @@
    97
   ],
   [
-   "8 HOUR JUMPER: cap on J3 2-3 = 8 h, boats\nunder 12 m only; on 1-2 (VLED) or no cap (R44) =\nfull brightness",
+   "8 HOUR JUMPER: cap on J3 2-3 = 8 h, boats\nunder 12 m only; on 1-2 (VLED, R46) or no cap (R44) =\nfull brightness",
    14,
    197
   ]
@@ -328,6 +328,8 @@
    "y": 44,
    "refs": [
     "R21",
+    "R45",
+    "R46",
     "C11",
     "C18",
     "C19",

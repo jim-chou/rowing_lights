@@ -10,8 +10,11 @@ only when the cell itself is the right way round. Each case runs both ways.
 Model: the cell sits between BAT_RAW and BAT_N; U2 is a resistor from BAT_N to GND (0.05 ohm on, or
 ROFF when tripped or unpowered: an assumption, its datasheet gives no off-state figure). The charger
 is a 4.2 V, 1.5 A source. The cell and USB are switched in at the times given, so latched states show.
-VM is U2's pin 4/5 against its pin 2, that is GND minus BAT_N. C14 (22 uF behind R24) holds BAT_RAW up
-for a while after a reversed cell goes in, so USB is connected 10 s before the cell to charge it first.
+VM is U2's pin 4/5 against its pin 2, that is GND minus BAT_N. USB is connected 10 s before the cell in
+the "USB, then" cases, so C14 (22 uF behind R24) is charged first.
+U9's supply pin (VIN) is C14's node; its limit is -0.3 V. R24 fed it from BAT_RAW until 2026-12-11, which a
+reversed cell pulls below GND; now it comes from VBAT, behind Q2. DU9 and DVB stand for the chips' own
+diodes from GND to VIN and to VBAT: the last option leaves them out, the worst case for VBAT.
 The board has R41 (5.1k) in series with D36 (DSK16 Schottky) from BAT_N to GND as well: it conducts
 only with BAT_N above GND, so it does not bypass U2's discharge cutoff. The circuit without them, and a
 plain 100k there instead (rejected), are run for comparison. D36's leakage (1 uA) is an assumption.
@@ -33,9 +36,11 @@ import ngs  # noqa: E402
 T_END = 16.0
 
 
-def case(label, vcell, source, t_cell, t_usb, u2_on, roff=300e3, load_ma=0.05, vth=1.05, extra=""):
+def case(label, vcell, source, t_cell, t_usb, u2_on, roff=300e3, load_ma=0.05, vth=1.05, extra="", r24="vbat", diodes=True):
     """vcell: cell voltage, negative when reversed. source: Q3's source net ("0" or "wpa").
-    t_cell, t_usb: seconds at which the cell and USB are connected (None = never)."""
+    t_cell, t_usb: seconds at which the cell and USB are connected (None = never).
+    r24: the net R24 takes U9's supply from. diodes: model the chips' own diodes to GND."""
+    clamp = "DU9 0 supv DBODY\nDVB 0 vbat DBODY" if diodes else ""
     cell_on = "0" if t_cell is None else f"PWL(0 0 {t_cell} 0 {t_cell + 1e-5} 1)"
     usb_on = "0" if t_usb is None else f"PWL(0 0 {t_usb} 0 {t_usb + 1e-4} 1)"
     net = f"""reverse polarity
@@ -58,8 +63,9 @@ Rload vbat 0 {abs(vcell) / (load_ma / 1000)}
 Cvbat vbat 0 54u
 Cbr braw 0 1n
 Rleak batn 0 100Meg
-R24 braw supv 5.1k
+R24 {r24} supv 5.1k
 C14 supv 0 22u
+{clamp}
 Blow low 0 V = v(batn) > 6 ? 1 : 0
 {extra}
 .model DSCH D(IS=1e-6 N=1.05 RS=0.1)
@@ -80,6 +86,7 @@ Blow low 0 V = v(batn) > 6 ? 1 : 0
     for m in (f"m_braw avg v(braw) from={a} to={T_END}", f"m_vbat avg v(vbat) from={a} to={T_END}",
               f"m_batn avg v(batn) from={a} to={T_END}", f"m_bmax max v(batn) from=0 to={T_END}",
               f"m_low integ v(low) from=0 to={T_END}",
+              f"m_supv avg v(supv) from={a} to={T_END}", f"m_smin min v(supv) from=0 to={T_END}",
               f"m_icell avg i(vcell) from={a} to={T_END}", f"m_q2g avg v(q2g) from={a} to={T_END}"):
         ngs.cmd("meas tran " + m)
     v = {}
@@ -89,24 +96,27 @@ Blow low 0 V = v(batn) > 6 ? 1 : 0
             v[mm.group(1)] = float(mm.group(2))
     ngs.cmd("destroy all")
     ngs.cmd("remcirc")
-    if len(v) < 7:
+    if len(v) < 9:
         raise SystemExit(f"{label}: no result ({v})")
     q2 = "on " if v["m_q2g"] - v["m_vbat"] < -1.5 else "off"
     print(f"  {label:46s} Q2 {q2}  VBAT {v['m_vbat']:5.2f}  BAT_RAW {v['m_braw']:5.2f}  VM {-v['m_batn']:5.2f} V"
-          f" (lowest {-v['m_bmax']:5.2f}, below -6 V for {v['m_low'] * 1e3:7.1f} ms)  into cell {v['m_icell'] * 1e3:8.3f} mA", flush=True)
+          f" (lowest {-v['m_bmax']:5.2f}, below -6 V for {v['m_low'] * 1e3:7.1f} ms)  U9 VIN {v['m_supv']:5.2f} (lowest {v['m_smin']:5.2f})  into cell {v['m_icell'] * 1e3:8.3f} mA", flush=True)
 
 
+AS_BUILT = "R41 batn rd 5.1k\nD36 rd 0 DSCH"
 OPTIONS = (
-    ("Q3 source to GND (until 2026-12-09)", "0", ""),
-    ("Q3 source to WRONG_POL_A, without R41 and D36", "wpa", ""),
-    ("Q3 source to WRONG_POL_A, 100k from BAT_N to GND (rejected)", "wpa", "R41 batn 0 100k"),
-    ("Q3 source to WRONG_POL_A, R41 5.1k and D36 from BAT_N to GND (as built)", "wpa", "R41 batn rd 5.1k\nD36 rd 0 DSCH"),
+    ("Q3 source to GND (until 2026-12-09)", "0", "", dict(r24="braw")),
+    ("Q3 source to WRONG_POL_A, without R41 and D36", "wpa", "", dict(r24="braw")),
+    ("Q3 source to WRONG_POL_A, 100k from BAT_N to GND (rejected)", "wpa", "R41 batn 0 100k", dict(r24="braw")),
+    ("R41 5.1k and D36 from BAT_N to GND, R24 from BAT_RAW (until 2026-12-11)", "wpa", AS_BUILT, dict(r24="braw")),
+    ("R41 5.1k and D36 from BAT_N to GND, R24 from VBAT (as built)", "wpa", AS_BUILT, {}),
+    ("As built, without the chips' own diodes", "wpa", AS_BUILT, dict(diodes=False)),
 )
 
 if __name__ == "__main__":
-    for name, source, extra in OPTIONS:
+    for name, source, extra, more in OPTIONS:
         print(name)
-        x = dict(extra=extra)
+        x = dict(extra=extra, **more)
         case("cell 3.7 V, no USB, 0.65 A load", 3.7, source, 0.01, None, True, load_ma=650, **x)
         case("cell 3.0 V, no USB, 0.89 A load, Q3 Vth 1.45", 3.0, source, 0.01, None, True, load_ma=890, vth=1.45, **x)
         case("cell 3.7 V, then USB", 3.7, source, 0.01, 1.0, True, **x)

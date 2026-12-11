@@ -28,6 +28,7 @@
 "1M ohm resistor","R10,R30","Resistor_SMD:R_0805_2012Metric","C17514","0805W8F1004T5E"
 "1k ohm resistor","R11,R29","Resistor_SMD:R_0805_2012Metric","C17513","0805W8F1001T5E"
 "10 ohm resistor","R12,R13,R18,R19,R34,R35,R43","Resistor_SMD:R_0805_2012Metric","C17415","0805W8F100JT5E"
+"220 ohm resistor","R45,R46","Resistor_SMD:R_0805_2012Metric","C17557","0805W8F2200T5E"
 "2.2 ohm resistor","R28","Resistor_SMD:R_0805_2012Metric","C17521","0805W8F220KT5E"
 "5.1 ohm resistor","R9,R14,R16","Resistor_SMD:R_0805_2012Metric","C17724","0805W8F510KT5E"
 "7.5 ohm resistor","R15,R17,R42","Resistor_SMD:R_0805_2012Metric","C17809","0805W8F750KT5E"

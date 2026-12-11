@@ -14,10 +14,11 @@ The repo includes design files, simulations, fab outputs and the design report.
 | `common/` | Code shared by every design: `sim/` (ngspice loader, TPS61165 driver model), `optics/` (light output inside the enclosure cylinder), `enclosure/` (design-independent enclosure and optics studies, and the RowKraft beacon teardown), `render/` (renders of the light in its tube and on a racing eight), `fab/` (PCBWay export, parts list, the local file server for JLCPCB uploads) |
 | `report/` | The report compiler, its front matter and overview, the cost model, and `report.json`, which lists the designs the report covers. Each design's own section is in `designs/<design>/report/` |
 | `Boat Light Design Report.pdf` | The built report (until Dec 9, 2026 it was the cost-only "Boat Light Production Cost Report.pdf") |
-| `REVIEWS.md` | Index of the review summaries, with the rules for editing them. Each design keeps its summary of every review, study and optimization (one row per item, with status and source) in `designs/<design>/review/REVIEWS.md`; shared items are in `common/REVIEWS.md`. Written for AI agents |
+| `REVIEWS.md` | Index of the review summaries, with the rules for editing them. Each design keeps its summary of every review, study and optimization (one row per item, with status and source) in `designs/<design>/review/REVIEWS.md`; shared items are in `common/SharedReviewSummary.md`. Written for AI agents |
 | `designs/<design>/review/*Design Review Summary.pdf`, `common/Shared Review Summary.pdf` | Human-readable versions of the summaries, open items first. Built by `python report/review_summary.py`; never edit them by hand |
-| `common/antigravity_review.md` | Antigravity's own review of both designs, of the working tree on top of commit 4bc199d (2026-12-10). Its findings (AG-1 on) are Antigravity's and are separate from the review summaries |
-| `common/antigravity_review_response.md` | Claude's check of each of those findings: verdict, reasons and what was changed |
+| `common/antigravity_review.md` | Antigravity's own reviews, newest first. Its findings (AG-1 on) are separate from the review summaries. See [Outside reviews](#outside-reviews) for the format |
+| `common/antigravity_review_response.md` | Claude's check of those findings: verdict, reasons and what was changed. Same format |
+| `common/fable_review.md`, `common/fable_review_response.md` | The same pair for the reviews by Fable (Claude Fable 5.2): its findings (FR-1 on) and Claude's check of them |
 | `AGENTS.md` | Notes for AI agents: ground rules, getting a JLCPCB quote, updating costs after a quote, KiCad through Konnect and its gaps, running the simulations, where to look parts up |
 | `requirements.txt` | Python packages for the simulations (numpy, matplotlib) |
 | `requirements-cad.txt` | build123d, for 3D parts; see Python below |
@@ -44,6 +45,21 @@ designs/<design>/
 **The `combined/` folders hold the initial prototype designs, which have both the nav and the stern lights on one board.** A jumper (18650 design) or a button (preliminary design) sets the mode, so a boat carries two identical boards, one set to nav and one to stern. These are the only boards with a schematic and layout so far. The `nav/` and `stern/` folders are for later boards that each do one job.
 
 [designs/README.md](designs/README.md) has more detail, including how to add a design.
+
+### Outside reviews
+
+`common/antigravity_review.md` holds every review by Antigravity (Google's AI coding agent), and `common/antigravity_review_response.md` holds Claude's response to each. `common/fable_review.md` and `common/fable_review_response.md` do the same for Fable. All four files have the same format:
+
+- **Contents first:** a table with one row per review, newest at the top: date, linked title, finding numbers, and the commit it was made on. The review file also names the model.
+- **One section per review, newest first:** add a new one above the older ones, with a `---` line between them. Don't rewrite older sections. Each starts with an anchor and a heading, and a review and its response use the same anchor and title:
+
+      <a id="2026-12-10-both-designs"></a>
+
+      ## 2026-12-10: Both designs (AG-1 to AG-30)
+
+- **Headings inside a section** start at `###`.
+- **Finding numbers carry on** from one review to the next, so each number (AG for Antigravity, FR for Fable) means one finding.
+- **The prompt last:** each section ends with the full prompt or request that started it, in a code block.
 
 ## Python
 
