@@ -1,5 +1,7 @@
 # PCBWay: combined board
 
+> **Do not pay for the submitted order as it stands:** its files are from before the fixes below. Cancel it or upload the current files first.
+>
 > **Files changed after this quote (2026-12-08 afternoon):** the board now adds R25, R26 and C23 (all Basic parts) and two red LEDs (D32, D33), moves the sidelight LEDs and J1, and adds fiducials and test pads. Re-upload the current files in this folder before ordering; the price change should be a few cents per board. The counts to enter are now 33 unique parts (the lines of `bom.csv`), 89 SMD and 1 through-hole.
 
 **Status:** submitted for PCBWay's review on 2026-12-08 at 8:05 am Austin time: 10 boards with turnkey assembly on both sides, white mask. Both items show "Subject to audit" in the cart (PCB W1279800AS1V1, assembly T-1V2W1279800A). Parts are priced after the review; until then the cart shows $0 for components.

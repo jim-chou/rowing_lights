@@ -413,7 +413,7 @@ N6, N7, N8 and N9 are fixed. The others are unchanged.
 | N1 | Schottky rating close to open-LED voltage | TPS61165 open-LED protection is 37–39 V; B5819W is rated 40 V | Acceptable. A 60 V part would give margin |
 | N2 | Output capacitors derate | C4, C6, C11 are 1 µF 50 V at 8–16 V bias, the bottom of the 1–10 µF range | 2.2 µF 50 V if ripple is seen |
 | N3 | USB-C shell legs shorter than the board | Legs are 1.34 mm; the datasheet layout is for a 0.8 mm board; this board is 1.6 mm | Legs will not show through. Ask the assembler to confirm solder fill |
-| N4 | Slow edges on flip-flop clear inputs | `/NCLR` and `/PWR_CLR` rise with a 10 ms RC; the 74LVC1G74 allows 10 ns/V | Harmless here (clear only). No change |
+| N4 | Slow edges on flip-flop clear inputs | `/NCLR` rises with a 10 ms RC and `/PWR_CLR` with 100 ms (since R21 became 1 MΩ); the 74LVC1G74 allows 10 ns/V | Outside the datasheet, but a clear only repeats itself, so probably harmless. Fixed on d18650 (DA-17); see PX-18 |
 | N5 | 100 nF directly on logic outputs | C12 and C13 on `/EN_NAV` and `/EN_STERN` | 10 nF, or 1 kΩ in series |
 | N6 | Stray "REF**" on bottom silkscreen | User text in J1's footprint, near (44.6, 15) | Remove the text |
 | N7 | MPN field includes the maker | L1–L3 MPN is "Sunlord SWPA4020S220MT" | Use "SWPA4020S220MT" so PCBWay can match it |

@@ -15,6 +15,7 @@ ngspice transients run through KiCad 10's bundled `ngspice.dll` (`common/sim/ngs
 | `match_ntc.py` | Green over red from 30 to 110 °F with a thermistor in the green driver's feedback (a study) | `python match_ntc.py` (about 7 minutes, run it in the background; needs the results above; writes `results_match_ntc.json`); same note |
 | `screens.py` | Black tape and fins outside the tube: how well they cut the stern light and sidelights off at the edge of their sectors, for four kinds of tube wall | `python screens.py` (about 3 minutes; writes `results_screens.json`); results in `../review/iso_19009_2026-12-10.md` |
 | `revpol.py` | Reverse-polarity switch Q2/Q3 with U2 and USB charging: each order of connecting the cell (right way, reversed, tripped) and USB, with Q3's source at GND and at WRONG_POL_A, without and with R41 5.1 kΩ and the Schottky D36 from BAT_N to GND (on the board), and with a plain 100 kΩ there instead (rejected) | `python revpol.py` (prints only, writes nothing). U2's off-state resistance is an assumption (300 kΩ or 10 MΩ), and so is the Schottky's leakage (1 µA) |
+| `hotplug.py` | Charger input voltage (U1 VIN) when a live USB cable is plugged in, for a range of cable inductance and resistance, supply voltage and capacitor derating | `python hotplug.py` (prints only); result in `../review/REVIEWS.md` DO-18 |
 
 `drivers.py` here is this design's own driver model; `common/sim/drivers.py` reads the preliminary design's single-string layout.
 

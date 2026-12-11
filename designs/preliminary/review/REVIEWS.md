@@ -69,12 +69,15 @@ Full review: `designs/preliminary/review/design_review_2026-12-08.md`. Final che
 | PX-14 | Open | 2026-12-10 | Battery temperature limits unknown | YDL gives none for the 113442. Calculated nav battery temperature is 53 °C (51–56) at 43 °C (110 °F) outside, the hottest night considered, against the usual 60 °C limit for LiPo pouches; stern 47 °C. Ask YDL for the datasheet, then measure on the first board | `designs/preliminary/review/heat_and_battery_2026-12-10.md` |
 | PX-15 | Decided | 2026-12-10 | Charger does not check battery temperature | TP4056 TEMP pin is grounded, so charging never stops for heat or cold. Charging needs the enclosure open (USB-C inside the tube). With the board out the battery passes 45 °C at about 41 °C in the room (37 °C worst case): tell users to charge at 10–35 °C. Heat while charging is not a concern with the enclosure open, so no thermistor (user decision) | `designs/preliminary/review/heat_and_battery_2026-12-10.md` |
 | PX-16 | Open | 2026-12-10 | Red LEDs on hot nights | Over their derating curve above about 41 °C outside. Warm red is about 80 % of the cold figure at 25 °C outside and 70 % at 43 °C (110 °F), so 2 nm dead ahead holds only with a 65 % diffusing wall on a mild night, and with no wall modelled at 43 °C; 1 nm is safe | `designs/preliminary/review/heat_and_battery_2026-12-10.md` |
+| PX-17 | Open | 2026-12-10 | Light outside its sector | Same fault as d18650 (DO-16), not recorded here before. With no screens, at the 65 % diffusing wall about 3 cd of red and of green show 30° onto the wrong side of the bow (about 1.5–2 cd at the forward-scattering wall), where COLREG wants almost none past 1–3°, and the stern light shows all round at about 9–13 cd (calculated with the cylinder model, cold LEDs) | `common/optics/sidelight_cylinder_model.py`, `common/antigravity_review_response.md` (AG-16) |
+| PX-18 | Optional | 2026-12-10 | Carry d18650's fixes over if this board is built | (1) Clean edges into U5 and U8's clear pins, which ramp over 10 ms and 100 ms against the 10 ns/V allowed, and no 100 nF straight on U5's outputs (over the pins' 50 mA for a few µs at each mode change), as DA-17. (2) 60 V boost diodes, larger inductors and snubbers, as DL-3 and DL-4: the diodes are rated 40 V against a 39 V open-LED limit, and the inductors 1.05 A against a 1.44 A switch limit (0.5 A simulated in normal use). (3) No mask expansion on U5 and U8, as DF-4. None is expected to stop a prototype working | `common/antigravity_review_response.md` (AG-14, AG-17, AG-19, AG-22) |
+| PX-19 | Open | 2026-12-10 | Battery plug polarity | J2 expects plus on pin 2, marked "+" on the board. Plugs of this type are sold wired both ways and YDL's order is not recorded. A reversed pack does no harm (PX-4), but the light stays off. Check the wires against the mark before plugging in, or state the order when buying | `common/antigravity_review_response.md` (AG-20) |
 
 ## Before ordering
 
 | ID | Status | Date | Item | Outcome | Source |
 | --- | --- | --- | --- | --- | --- |
-| BO-1 | Open | 2026-12-09 | Preliminary board | Re-quote with current files (PR-F1), check JLCPCB rotations (PR-M1), send the red-LED assembly note (PR-S9), decide the revision (PR-F8), give JLCPCB a customs description | `designs/preliminary/review/design_review_2026-12-08.md` |
+| BO-1 | Open | 2026-12-10 | Preliminary board | Re-quote with current files (PR-F1), check JLCPCB rotations (PR-M1), send the red-LED assembly note (PR-S9), decide the revision (PR-F8), give JLCPCB a customs description. The PCBWay order W1279800AS1V1 was submitted at 8:05 am on 2026-12-08, before the fixes of that day (PR-M2, PR-S2, PR-S3, PR-S6, PR-S10), so its files are out of date: do not pay for it as it stands; cancel it or upload the current files (AG-14). Its state at PCBWay was not checked | `designs/preliminary/review/design_review_2026-12-08.md` |
 
 ## Appendix: work done on this design
 
@@ -109,6 +112,7 @@ ngspice transients through KiCad 10's `ngspice.dll`, run from `designs/prelimina
 | Battery and LED heat | `review/heat_and_battery_2026-12-10.md` | Battery about 53 °C in nav on a 43 °C (110 °F) night; no temperature check while charging (PX-14 to PX-16) |
 | Solder mask colour | `review/mask_color_2026-12-09.md` | Keep white mask (PX-12) |
 | PCBWay mask-bridge query | `review/pcbway_mask_bridge_2026-12-09.md` | Gang openings only needed on U5/U8 (PX-13) |
+| Antigravity's outside review, each finding checked | `common/antigravity_review.md`, `common/antigravity_review_response.md` | PCBWay order out of date (BO-1); PX-17 to PX-19 |
 
 ### Design changes, in order
 

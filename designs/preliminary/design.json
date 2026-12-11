@@ -15,18 +15,18 @@
       "note": "Calculated 2026-12-10 (sim/thermal.py, review/heat_and_battery_2026-12-10.md), C, still air. Nav and stern in the closed tube; charging with the board out of the tube, because the USB-C sockets are inside and the enclosure must be open to charge.",
       "nav": {
         "battery_at_25C": 36,
-        "battery_at_49C": 58,
-        "battery_range_at_49C": [
-          57,
-          61
+        "battery_at_43C": 53,
+        "battery_range_at_43C": [
+          51,
+          56
         ],
         "red_chip_at_25C": 50,
-        "red_chip_at_49C": 72
+        "red_chip_at_43C": 66
       },
       "stern": {
         "battery_at_25C": 29,
-        "battery_at_49C": 53,
-        "white_chip_at_49C": 59
+        "battery_at_43C": 47,
+        "white_chip_at_43C": 53
       },
       "charge": {
         "battery_at_25C": 30,

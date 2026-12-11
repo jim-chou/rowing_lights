@@ -83,7 +83,7 @@ Model inputs: LED current per bank, resistor values, LED type, board reflectance
 | C2 | Bank current | With the light on, measure the voltage across the "Red" and "Green" resistors. I = V / R. Do it at full charge and again after about 6 h. | Red about 12 mA per LED (73 mA per bank) at 3.7 V |
 | C3 | Cell voltage | Across the "RED"/"BLACK" pads, at the same times as C2 | 4.1–4.2 V full; about 3.6 V at 7 h |
 | C4 | Cell current | Unsolder one cell lead (or use a series pad, if fitted) and put the multimeter's mA range in series. Read at full charge and at about 3.6 V. | About 150 mA full, about 120 mA average, about 100 mA late |
-| C5 | Green wavelength | Point the phone spectrometer at a green LED through the bare board (no tube). Record the dominant wavelength. | 520–525 nm expected; COLREG green needs below about 510 nm |
+| C5 | Green wavelength | Point the phone spectrometer at a green LED through the bare board (no tube). Record the dominant wavelength. | 520–525 nm expected; COLREG green needs about 508 nm or below |
 | C6 | Board reflectance | As B4: the Opple's window 20 mm from white paper, then from a clear patch of the board at least 30 mm across (away from LEDs and parts), under the same lamp. Ratio × 0.88 is the board's reflectance. | 0.6–0.8 for white mask |
 | C7 | LED forward voltage | Voltage across one LED in each bank while on | Red about 1.9 V, green about 2.7 V at the running current |
 | C8 | Charger chip | Read the marking code on the 5-pin chip | "KDxx" would mean an MCP73831 |

@@ -288,6 +288,8 @@ The current design is built for 2 nm sidelights, so it covers every boat length.
 
 The sidelights meet 1 nm dead ahead with any wall modelled. 2 nm dead ahead needs a fully diffusing wall that passes about 42% or more (red) or 35% or more (green). The real tube has not been measured; 1 lux at 1 m from a lux meter is 1 cd. The sternlight meets 2 nm dead astern with every wall modelled. These are for cold LEDs: when warm, red gives about 80% of its figure at 25 °C outside and 70% at 43 °C (see "Heat in the tube").
 
+The light does not stop at the edge of its sector. The tube has no screens, so about 3 cd of red and of green show 30° onto the wrong side of the bow (65% fully diffusing wall, cold LEDs, calculated), and the stern light shows all round. COLREG asks for a cut-off 1–3° across the bow. Screens outside the tube were studied for the d18650 design and would apply here too.
+
 | Mode | LED power | Battery draw | Runtime on 1800 mAh |
 | --- | --- | --- | --- |
 | Nav (red and green) | 1.10 W | about 333 mA | **5.1 h** (4.3–5.7) |
@@ -332,7 +334,7 @@ The drivers hold the LED current constant, so the lights keep full brightness un
 - **Driver efficiency:** at full brightness, the driver simulation's results at 3.7 V (90–95%), plus about 1.5 mA per driver chip. The ranges in brackets cover the LEDs' forward-voltage spread. The simulation leaves out switching losses, so real efficiency may be a few points lower. At 1 nm, not simulated: 75% (65–80%) plus about 1.5 mA per driver chip.
 - **Brightness:** red and green from the datasheet brightness grades scaled to these currents (about ±15%). White is the typical grade only, about 24 lm per LED at 39.2 mA, so it is less certain.
 - **Direction:** dead ahead for the sidelights and dead astern for the sternlight, from a ray-trace model of the board in a 57 mm white cylinder (about ±10% for a given wall; the wall itself is the larger unknown). The 1 nm option and the RowKraft brightness comparison still use the earlier basis of 56° off axis with 30% enclosure loss.
-- **Low-current colour shift:** at 1 nm currents the red may move 1–2 nm toward orange and the green 2–3 nm toward yellow-green. Check both against the COLREG colour limits (red at least 616 nm, green at most about 510 nm) before switching.
+- **Low-current colour shift:** at 1 nm currents the red may move 1–2 nm toward orange and the green 2–3 nm toward yellow-green. Check both against the COLREG colour limits (red at least 616 nm, green at most about 508 nm) before switching.
 - **Accuracy:** runtimes are about ±10% at 2 nm and ±15% at 1 nm.
 
 ## Heat in the tube
@@ -372,7 +374,7 @@ This board is a drop-in replacement for the RowKraft KraftLight Beacon's board, 
 - **At the 1 nm setting, RowKraft is about 1.3–1.5 times brighter on a full charge.** The two are about equal by 7 hours. RowKraft drops below 1 nm after about 7.7 hours, in both colours, while this board stays put. This board also runs about a third longer on the same cell.
 - **With low-grade LEDs RowKraft's red never reaches 1 nm** at the arc edge, and its green holds it for only about 1.4 hours.
 - **Stern light:** this board gives about twice RowKraft's start-of-charge brightness and four times its brightness late in the run. It holds 2 nm for its full 9.2 hours. RowKraft's never quite reaches 2 nm (4.1 cd at the start) and holds 1 nm for about 8 hours.
-- **RowKraft's green is probably not a legal colour.** Reaching 1 nm for most of the run needs a 525 nm green, which is outside the COLREG green limit of about 510 nm. A compliant 505 nm green on the same resistor never reaches 1 nm; with the resistors re-chosen for it, both colours hold 1 nm for only about 3.5 hours with typical LEDs.
+- **RowKraft's green is probably not a legal colour.** Reaching 1 nm for most of the run needs a 525 nm green, which is outside the COLREG green limit of about 508 nm. A compliant 505 nm green on the same resistor never reaches 1 nm; with the resistors re-chosen for it, both colours hold 1 nm for only about 3.5 hours with typical LEDs.
 
 ### Details
 

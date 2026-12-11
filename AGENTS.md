@@ -133,6 +133,7 @@ d18650: `designs/d18650/sim/README.md` lists the scripts and commands. Run from 
     ../../../.venv/Scripts/python.exe -I swap.py cases_swap_ao3400a.json
     ../../../.venv/Scripts/python.exe -I drivers.py cases_drv.json results_drivers.json   (about 10 minutes)
     ../../../.venv/Scripts/python.exe -I revpol.py   (prints only)
+    ../../../.venv/Scripts/python.exe -I hotplug.py   (prints only)
 
 Run the set in the background. Then `git diff --stat sim/results_*.json`: only the files that changed need checking against `sim/README.md` and the review notes (`review/power_paths_2026-12-09.md` quotes the paths results). A routing change moves `paths`; the others depend on the circuit, not the copper.
 

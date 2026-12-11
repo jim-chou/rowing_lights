@@ -1,0 +1,350 @@
+# Netlist: Bow Light Dual-Side Navigation Beacon (rev 2.0)
+
+Generated from `boatlight.kicad_sch` by `common/fab/netlist_md.py`. Do not edit by hand: change the schematic, then rerun the script. `--check` fails if this file is out of date.
+
+Net names are as KiCad gives them, without the leading `/` of local labels. A pin is written `REF.PIN` and, where the symbol names it, `REF.PIN (NAME)`. Auto-named nets (`Net-(...)`) are wired connections with no label.
+
+100 parts, 55 nets.
+
+## Parts
+
+- **C1** · 10uF · LCSC C15850 · MPN CL21A106KAYNNNE · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VBUS; 2 → GND
+- **C2** · 10uF · LCSC C15850 · MPN CL21A106KAYNNNE · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VBAT; 2 → GND
+- **C3** · 4.7uF · LCSC C1779 · MPN CL21A475KAQNNNE · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VLED; 2 → GND
+- **C4** · 1uF 50V · LCSC C28323 · MPN CL21B105KBFNNNE · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VOUT_CY; 2 → GND
+- **C5** · 4.7uF · LCSC C1779 · MPN CL21A475KAQNNNE · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VLED; 2 → GND
+- **C6** · 1uF 50V · LCSC C28323 · MPN CL21B105KBFNNNE · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VOUT_RD; 2 → GND
+- **C7** · 220nF · LCSC C5378 · MPN CL21B224KBFNNNE · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → COMP_CY; 2 → GND
+- **C8** · 220nF · LCSC C5378 · MPN CL21B224KBFNNNE · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → COMP_RD; 2 → GND
+- **C9** · 4.7uF · LCSC C1779 · MPN CL21A475KAQNNNE · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VLED; 2 → GND
+- **C10** · 220nF · LCSC C5378 · MPN CL21B224KBFNNNE · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → COMP_WH; 2 → GND
+- **C11** · 1uF 50V · LCSC C28323 · MPN CL21B105KBFNNNE · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VOUT_WH; 2 → GND
+- **C12** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → EN_NAV; 2 → GND
+- **C13** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → EN_STERN; 2 → GND
+- **C14** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VBAT; 2 → GND
+- **C15** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VBAT; 2 → GND
+- **C16** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → BTN; 2 → GND
+- **C17** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → NCLR; 2 → GND
+- **C18** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → Net-(C18-Pad1); 2 → GND
+- **C19** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → PWR_CLR; 2 → GND
+- **C20** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VBAT; 2 → GND
+- **C21** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VBAT; 2 → GND
+- **C22** · 1uF 50V · LCSC C28323 · MPN CL21B105KBFNNNE · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → SUPV_VDD; 2 → GND
+- **C23** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VBAT; 2 → Q3_GATE
+- **D1** · LV CRBP.01 · LCSC C17387904 · MPN LV CRBP.01-KXLY-AD-Q525-350-R18 · `bow_light_fp:LED_OSRAM_OSLON_Signal_CRBP_3x3mm`
+  - Light emitting diode
+  - pins: 1 K → LED1_K; 2 A → VOUT_CY
+- **D3** · LV CRBP.01 · LCSC C17387904 · MPN LV CRBP.01-KXLY-AD-Q525-350-R18 · `bow_light_fp:LED_OSRAM_OSLON_Signal_CRBP_3x3mm`
+  - Light emitting diode
+  - pins: 1 K → LED3_K; 2 A → LED1_K
+- **D5** · LV CRBP.01 · LCSC C17387904 · MPN LV CRBP.01-KXLY-AD-Q525-350-R18 · `bow_light_fp:LED_OSRAM_OSLON_Signal_CRBP_3x3mm`
+  - Light emitting diode
+  - pins: 1 K → LED2_K; 2 A → LED3_K
+- **D7** · S2-2835SRTA-60MA · LCSC C2827311 · MPN S2-2835SRTA-60MA · `bow_light_fp:LED_PLCC_2835_REV`
+  - Light emitting diode
+  - pins: 1 K → LED7A_K; 2 A → VOUT_RD
+- **D9** · S2-2835SRTA-60MA · LCSC C2827311 · MPN S2-2835SRTA-60MA · `bow_light_fp:LED_PLCC_2835_REV`
+  - Light emitting diode
+  - pins: 1 K → LED9A_K; 2 A → LED7_K
+- **D11** · S2-2835SRTA-60MA · LCSC C2827311 · MPN S2-2835SRTA-60MA · `bow_light_fp:LED_PLCC_2835_REV`
+  - Light emitting diode
+  - pins: 1 K → LED11A_K; 2 A → LED9_K
+- **D13** · LED_Red_CHRG · LCSC C84256 · MPN NCD0805R1 · `LED_SMD:LED_0805_2012Metric`
+  - Light emitting diode
+  - pins: 1 K → CHRG_N; 2 A → CHRG_LED_A
+- **D14** · LED_Green_STDBY · LCSC C2297 · MPN KT-0805G · `LED_SMD:LED_0805_2012Metric`
+  - Light emitting diode
+  - pins: 1 K → STDBY_N; 2 A → STDBY_LED_A
+- **D15** · B5819W · LCSC C8598 · MPN B5819W SL · `Diode_SMD:D_SOD-123`
+  - 40V 1A Schottky Barrier Rectifier Diode, SOD-123
+  - pins: 1 K → VOUT_CY; 2 A → SW_CY
+- **D16** · B5819W · LCSC C8598 · MPN B5819W SL · `Diode_SMD:D_SOD-123`
+  - 40V 1A Schottky Barrier Rectifier Diode, SOD-123
+  - pins: 1 K → VOUT_RD; 2 A → SW_RD
+- **D17** · B5819W · LCSC C8598 · MPN B5819W SL · `Diode_SMD:D_SOD-123`
+  - 40V 1A Schottky Barrier Rectifier Diode, SOD-123
+  - pins: 1 K → VOUT_WH; 2 A → SW_WH
+- **D18** · LM301H 5000K · LCSC C17397252 · MPN SPMWHD32AMH0XAR0PR · `bow_light_fp:LED_Samsung_LM301H_3030`
+  - Light emitting diode
+  - pins: 1 K → WH1_K; 2 A → VOUT_WH
+- **D19** · LM301H 5000K · LCSC C17397252 · MPN SPMWHD32AMH0XAR0PR · `bow_light_fp:LED_Samsung_LM301H_3030`
+  - Light emitting diode
+  - pins: 1 K → WH2_K; 2 A → WH1_K
+- **D20** · LM301H 5000K · LCSC C17397252 · MPN SPMWHD32AMH0XAR0PR · `bow_light_fp:LED_Samsung_LM301H_3030`
+  - Light emitting diode
+  - pins: 1 K → WH3_K; 2 A → WH2_K
+- **D21** · LM301H 5000K · LCSC C17397252 · MPN SPMWHD32AMH0XAR0PR · `bow_light_fp:LED_Samsung_LM301H_3030`
+  - Light emitting diode
+  - pins: 1 K → WH4_K; 2 A → WH3_K
+- **D22** · LM301H 5000K · LCSC C17397252 · MPN SPMWHD32AMH0XAR0PR · `bow_light_fp:LED_Samsung_LM301H_3030`
+  - Light emitting diode
+  - pins: 1 K → WH5_K; 2 A → WH4_K
+- **D23** · LM301H 5000K · LCSC C17397252 · MPN SPMWHD32AMH0XAR0PR · `bow_light_fp:LED_Samsung_LM301H_3030`
+  - Light emitting diode
+  - pins: 1 K → LEDW_K; 2 A → WH5_K
+- **D24** · LED_Red_REV · LCSC C84256 · MPN NCD0805R1 · `LED_SMD:LED_0805_2012Metric`
+  - Light emitting diode
+  - pins: 1 K → Net-(D24-K); 2 A → GND
+- **D25** · S2-2835SRTA-60MA · LCSC C2827311 · MPN S2-2835SRTA-60MA · `bow_light_fp:LED_PLCC_2835_REV`
+  - Light emitting diode
+  - pins: 1 K → LED7_K; 2 A → LED7A_K
+- **D26** · S2-2835SRTA-60MA · LCSC C2827311 · MPN S2-2835SRTA-60MA · `bow_light_fp:LED_PLCC_2835_REV`
+  - Light emitting diode
+  - pins: 1 K → LED9_K; 2 A → LED9A_K
+- **D27** · S2-2835SRTA-60MA · LCSC C2827311 · MPN S2-2835SRTA-60MA · `bow_light_fp:LED_PLCC_2835_REV`
+  - Light emitting diode
+  - pins: 1 K → LED11_K; 2 A → LED11A_K
+- **D28** · B5819W · LCSC C8598 · MPN B5819W SL · `Diode_SMD:D_SOD-123`
+  - Diode
+  - pins: 1 K → VBUS; 2 A → VBUS_J1
+- **D30** · B5819W · LCSC C8598 · MPN B5819W SL · `Diode_SMD:D_SOD-123`
+  - Diode
+  - pins: 1 K → VBUS; 2 A → VBUS_J3
+- **D31** · SMF5.0A · LCSC C19077497 · MPN SMF5.0A · `Diode_SMD:D_SMF`
+  - 200W unidirectional Transil Transient Voltage Suppressor, 5Vrwm, SMF
+  - pins: 1 A1 → VBUS; 2 A2 → GND
+- **D32** · S2-2835SRTA-60MA · LCSC C2827311 · MPN S2-2835SRTA-60MA · `bow_light_fp:LED_PLCC_2835_REV`
+  - Light emitting diode
+  - pins: 1 K → LED12_K; 2 A → LED11_K
+- **D33** · S2-2835SRTA-60MA · LCSC C2827311 · MPN S2-2835SRTA-60MA · `bow_light_fp:LED_PLCC_2835_REV`
+  - Light emitting diode
+  - pins: 1 K → LED8_K; 2 A → LED12_K
+- **FID1** · Fiducial · `Fiducial:Fiducial_1mm_Mask2mm`
+- **FID2** · Fiducial · `Fiducial:Fiducial_1mm_Mask2mm`
+- **FID3** · Fiducial · `Fiducial:Fiducial_1mm_Mask2mm`
+- **FID4** · Fiducial · `Fiducial:Fiducial_1mm_Mask2mm`
+- **FID5** · Fiducial · `Fiducial:Fiducial_1mm_Mask2mm`
+- **FID6** · Fiducial · `Fiducial:Fiducial_1mm_Mask2mm`
+- **J1** · USB-C_6P_IPX8 · LCSC C3020034 · MPN TYPE-C 6PFS 4J-H7.5 IPX8 · Manufacturer SHOU HAN · `bow_light_fp:USB_C_Receptacle_SHOUHAN_TYPE-C-6PFS-4J-H7.5-IPX8`
+  - pins: A5 CC1 → CC1; A9 VBUS → VBUS_J1; A12 GND → GND; B5 CC2 → CC2; B9 VBUS → VBUS_J1; B12 GND → GND; SH SHIELD → GND
+- **J2** · YDL_113442_1800mAh · LCSC C173752 · MPN S2B-PH-K-S(LF)(SN) · `Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal`
+  - Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)
+  - pins: 1 Pin_1 → GND; 2 Pin_2 → BAT_RAW
+- **J3** · USB-C_6P_IPX8 · LCSC C3020034 · MPN TYPE-C 6PFS 4J-H7.5 IPX8 · Manufacturer SHOU HAN · `bow_light_fp:USB_C_Receptacle_SHOUHAN_TYPE-C-6PFS-4J-H7.5-IPX8`
+  - pins: A5 CC1 → J3_CC1; A9 VBUS → VBUS_J3; A12 GND → GND; B5 CC2 → J3_CC2; B9 VBUS → VBUS_J3; B12 GND → GND; SH SHIELD → GND
+- **L1** · 22uH · LCSC C82401 · MPN SWPA4020S220MT · `Inductor_SMD:L_Sunlord_SWPA4020S`
+  - Inductor
+  - pins: 1 1 → VLED; 2 2 → SW_CY
+- **L2** · 22uH · LCSC C82401 · MPN SWPA4020S220MT · `Inductor_SMD:L_Sunlord_SWPA4020S`
+  - Inductor
+  - pins: 1 1 → VLED; 2 2 → SW_RD
+- **L3** · 22uH · LCSC C82401 · MPN SWPA4020S220MT · `Inductor_SMD:L_Sunlord_SWPA4020S`
+  - Inductor
+  - pins: 1 1 → VLED; 2 2 → SW_WH
+- **Q1** · AO3401A · LCSC C15127 · MPN AO3401A · `Package_TO_SOT_SMD:SOT-23`
+  - -4.0A Id, -30V Vds, P-Channel MOSFET, SOT-23
+  - pins: 1 G → Q1_GATE; 2 S → VBAT; 3 D → BAT_RAW
+- **Q2** · AO3400A · LCSC C20917 · MPN AO3400A · `Package_TO_SOT_SMD:SOT-23`
+  - 30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23
+  - pins: 1 G → BAT_RAW; 2 S → GND; 3 D → Q1_GATE
+- **Q3** · AO3401A · LCSC C15127 · MPN AO3401A · `Package_TO_SOT_SMD:SOT-23`
+  - -4.0A Id, -30V Vds, P-Channel MOSFET, SOT-23
+  - pins: 1 G → Q3_GATE; 2 S → VBAT; 3 D → VLED
+- **R1** · 4.7R · LCSC C17675 · MPN 0805W8F470KT5E · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → LED2_K; 2 → GND
+- **R2** · 10R · LCSC C17415 · MPN 0805W8F100JT5E · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → LED8_K; 2 → GND
+- **R3** · 5.1R · LCSC C17724 · MPN 0805W8F510KT5E · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → LEDW_K; 2 → GND
+- **R4** · 10R · LCSC C17415 · MPN 0805W8F100JT5E · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → LED8_K; 2 → GND
+- **R5** · 1M · LCSC C17514 · MPN 0805W8F1004T5E · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBAT; 2 → Q1_GATE
+- **R6** · 1k · LCSC C17513 · MPN 0805W8F1001T5E · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → BAT_RAW; 2 → Net-(D24-K)
+- **R7** · 10R · LCSC C17415 · MPN 0805W8F100JT5E · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → LED2_K; 2 → GND
+- **R8** · 47k · LCSC C17713 · MPN 0805W8F4702T5E · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBAT; 2 → BTN
+- **R9** · 100k · LCSC C149504 · MPN 0805W8F1003T5E · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBAT; 2 → NCLR
+- **R13** · 5.1k · LCSC C27834 · MPN 0805W8F5101T5E · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → CC1; 2 → GND
+- **R14** · 5.1k · LCSC C27834 · MPN 0805W8F5101T5E · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → CC2; 2 → GND
+- **R15** · 2k · LCSC C17604 · MPN 0805W8F2001T5E · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → PROG; 2 → GND
+- **R16** · 1k · LCSC C17513 · MPN 0805W8F1001T5E · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBUS; 2 → CHRG_LED_A
+- **R17** · 1k · LCSC C17513 · MPN 0805W8F1001T5E · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBUS; 2 → STDBY_LED_A
+- **R18** · 5.1k · LCSC C27834 · MPN 0805W8F5101T5E · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → J3_CC1; 2 → GND
+- **R19** · 5.1k · LCSC C27834 · MPN 0805W8F5101T5E · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → J3_CC2; 2 → GND
+- **R20** · 47k · LCSC C17713 · MPN 0805W8F4702T5E · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBAT; 2 → Net-(C18-Pad1)
+- **R21** · 1M · LCSC C17514 · MPN 0805W8F1004T5E · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBAT; 2 → PWR_CLR
+- **R24** · 1k · LCSC C17513 · MPN 0805W8F1001T5E · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBAT; 2 → SUPV_VDD
+- **R25** · 47k · LCSC C17713 · MPN 0805W8F4702T5E · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBAT; 2 → BAT_RAW
+- **R26** · 47k · LCSC C17713 · MPN 0805W8F4702T5E · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → PWR_N; 2 → Q3_GATE
+- **SW1** · KSC641JLFS · LCSC C226344 · MPN KSC641JLFS · `Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC6xxJ`
+  - Push button switch, generic, two pins
+  - pins: 1 1 → GND; 2 2 → Net-(C18-Pad1)
+- **SW2** · KSC641JLFS · LCSC C226344 · MPN KSC641JLFS · `Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC6xxJ`
+  - Push button switch, generic, two pins
+  - pins: 1 1 → BTN; 2 2 → GND
+- **TP1** · VBAT · `TestPoint:TestPoint_Pad_D1.5mm`
+  - pins: 1 1 → VBAT
+- **TP2** · VLED · `TestPoint:TestPoint_Pad_D1.5mm`
+  - pins: 1 1 → VLED
+- **TP3** · VBUS · `TestPoint:TestPoint_Pad_D1.5mm`
+  - pins: 1 1 → VBUS
+- **TP4** · GND · `TestPoint:TestPoint_Pad_D1.5mm`
+  - pins: 1 1 → GND
+- **U1** · TP4056 · LCSC C16581 · MPN TP4056-42-ESOP8 · Manufacturer TOPPOWER (Nanjing Extension Microelectronics) · `bow_light_fp:SOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.4x3.2mm`
+  - 1A Standalone Linear Li-ion/LiPo single-cell battery charger, 4.2V ±1% charge voltage, VCC = 4.0..8.0V, SOIC-8 (SOP-8)
+  - pins: 1 TEMP → GND; 2 PROG → PROG; 3 GND → GND; 4 V_{CC} → VBUS; 5 BAT → VBAT; 6 ~{STDBY} → STDBY_N; 7 ~{CHRG} → CHRG_N; 8 CE → VBUS; 9 EPAD → GND
+- **U2** · TPS61165DBV · LCSC C58756 · MPN TPS61165DBVR · `Package_TO_SOT_SMD:SOT-23-6`
+  - High-Brightness, White LED Driver, 3V to 18V input voltage range, internal switch, constant current, up to 38V/1.2A output, SOT-23-6
+  - pins: 1 VIN → VLED; 2 CTRL → EN_NAV; 3 SW → SW_CY; 4 GND → GND; 5 COMP → COMP_CY; 6 FB → LED2_K
+- **U3** · TPS61165DBV · LCSC C58756 · MPN TPS61165DBVR · `Package_TO_SOT_SMD:SOT-23-6`
+  - High-Brightness, White LED Driver, 3V to 18V input voltage range, internal switch, constant current, up to 38V/1.2A output, SOT-23-6
+  - pins: 1 VIN → VLED; 2 CTRL → EN_NAV; 3 SW → SW_RD; 4 GND → GND; 5 COMP → COMP_RD; 6 FB → LED8_K
+- **U4** · TPS61165DBV · LCSC C58756 · MPN TPS61165DBVR · `Package_TO_SOT_SMD:SOT-23-6`
+  - High-Brightness, White LED Driver, 3V to 18V input voltage range, internal switch, constant current, up to 38V/1.2A output, SOT-23-6
+  - pins: 1 VIN → VLED; 2 CTRL → EN_STERN; 3 SW → SW_WH; 4 GND → GND; 5 COMP → COMP_WH; 6 FB → LEDW_K
+- **U5** · AiP74LVC1G74YA8 · LCSC C7425509 · MPN AiP74LVC1G74YA8.TR · `Package_SO:VSSOP-8_2.3x2mm_P0.5mm`
+  - Single D Flip-Flop, Low-Voltage CMOS
+  - pins: 1 C → BTN_CLK; 2 D → EN_NAV; 3 ~{Q} → EN_NAV; 4 GND → GND; 5 Q → EN_STERN; 6 ~{CLR} → NCLR; 7 ~{PRE} → VBAT; 8 VCC → VBAT
+- **U6** · SN74LVC1G14DBVR · LCSC C7835 · MPN SN74LVC1G14DBVR · `Package_TO_SOT_SMD:SOT-23-5`
+  - Single Schmitt NOT Gate, Low-Voltage CMOS
+  - pins: 1 NC → not connected; 2 → BTN; 3 GND → GND; 4 → BTN_CLK; 5 VCC → VBAT
+- **U7** · SN74LVC1G14DBVR · LCSC C7835 · MPN SN74LVC1G14DBVR · `Package_TO_SOT_SMD:SOT-23-5`
+  - Single Schmitt NOT Gate, Low-Voltage CMOS
+  - pins: 1 NC → not connected; 2 → Net-(C18-Pad1); 3 GND → GND; 4 → PWR_CLK; 5 VCC → VBAT
+- **U8** · AiP74LVC1G74YA8 · LCSC C7425509 · MPN AiP74LVC1G74YA8.TR · `Package_SO:VSSOP-8_2.3x2mm_P0.5mm`
+  - Single D Flip-Flop, Low-Voltage CMOS
+  - pins: 1 C → PWR_CLK; 2 D → PWR_N; 3 ~{Q} → PWR_N; 4 GND → GND; 5 Q → not connected; 6 ~{CLR} → PWR_CLR; 7 ~{PRE} → VBAT; 8 VCC → VBAT
+- **U9** · TPV803S-3STR · LCSC C2842356 · MPN TPV803S-3STR · `Package_TO_SOT_SMD:SOT-23`
+  - TPV803S supply supervisor, open-drain active-low RESET, 2.93 V, 200 ms, SOT-23 (pin 1 GND, 2 RESET, 3 VCC); battery cutoff
+  - pins: 1 GND → GND; 2 ~{RESET} → PWR_CLR; 3 VDD → SUPV_VDD
+
+## Nets
+
+- **BAT_RAW** (5): J2.2 (Pin_2), Q1.3 (D), Q2.1 (G), R6.1, R25.2
+- **BTN** (4): C16.1, R8.2, SW2.1 (1), U6.2
+- **BTN_CLK** (2): U5.1 (C), U6.4
+- **CC1** (2): J1.A5 (CC1), R13.1
+- **CC2** (2): J1.B5 (CC2), R14.1
+- **CHRG_LED_A** (2): D13.2 (A), R16.2
+- **CHRG_N** (2): D13.1 (K), U1.7 (~{CHRG})
+- **COMP_CY** (2): C7.1, U2.5 (COMP)
+- **COMP_RD** (2): C8.1, U3.5 (COMP)
+- **COMP_WH** (2): C10.1, U4.5 (COMP)
+- **EN_NAV** (5): C12.1, U2.2 (CTRL), U3.2 (CTRL), U5.2 (D), U5.3 (~{Q})
+- **EN_STERN** (3): C13.1, U4.2 (CTRL), U5.5 (Q)
+- **GND** (56): C1.2, C2.2, C3.2, C4.2, C5.2, C6.2, C7.2, C8.2, C9.2, C10.2, C11.2, C12.2, C13.2, C14.2, C15.2, C16.2, C17.2, C18.2, C19.2, C20.2, C21.2, C22.2, D24.2 (A), D31.2 (A2), J1.A12 (GND), J1.B12 (GND), J1.SH (SHIELD), J2.1 (Pin_1), J3.A12 (GND), J3.B12 (GND), J3.SH (SHIELD), Q2.2 (S), R1.2, R2.2, R3.2, R4.2, R7.2, R13.2, R14.2, R15.2, R18.2, R19.2, SW1.1 (1), SW2.2 (2), TP4.1 (1), U1.1 (TEMP), U1.3 (GND), U1.9 (EPAD), U2.4 (GND), U3.4 (GND), U4.4 (GND), U5.4 (GND), U6.3 (GND), U7.3 (GND), U8.4 (GND), U9.1 (GND)
+- **J3_CC1** (2): J3.A5 (CC1), R18.1
+- **J3_CC2** (2): J3.B5 (CC2), R19.1
+- **LED1_K** (2): D1.1 (K), D3.2 (A)
+- **LED2_K** (4): D5.1 (K), R1.1, R7.1, U2.6 (FB)
+- **LED3_K** (2): D3.1 (K), D5.2 (A)
+- **LED7A_K** (2): D7.1 (K), D25.2 (A)
+- **LED7_K** (2): D9.2 (A), D25.1 (K)
+- **LED8_K** (4): D33.1 (K), R2.1, R4.1, U3.6 (FB)
+- **LED9A_K** (2): D9.1 (K), D26.2 (A)
+- **LED9_K** (2): D11.2 (A), D26.1 (K)
+- **LED11A_K** (2): D11.1 (K), D27.2 (A)
+- **LED11_K** (2): D27.1 (K), D32.2 (A)
+- **LED12_K** (2): D32.1 (K), D33.2 (A)
+- **LEDW_K** (3): D23.1 (K), R3.1, U4.6 (FB)
+- **NCLR** (3): C17.1, R9.2, U5.6 (~{CLR})
+- **PROG** (2): R15.1, U1.2 (PROG)
+- **PWR_CLK** (2): U7.4, U8.1 (C)
+- **PWR_CLR** (4): C19.1, R21.2, U8.6 (~{CLR}), U9.2 (~{RESET})
+- **PWR_N** (3): R26.1, U8.2 (D), U8.3 (~{Q})
+- **Q1_GATE** (3): Q1.1 (G), Q2.3 (D), R5.2
+- **Q3_GATE** (3): C23.2, Q3.1 (G), R26.2
+- **STDBY_LED_A** (2): D14.2 (A), R17.2
+- **STDBY_N** (2): D14.1 (K), U1.6 (~{STDBY})
+- **SUPV_VDD** (3): C22.1, R24.2, U9.3 (VDD)
+- **SW_CY** (3): D15.2 (A), L1.2 (2), U2.3 (SW)
+- **SW_RD** (3): D16.2 (A), L2.2 (2), U3.3 (SW)
+- **SW_WH** (3): D17.2 (A), L3.2 (2), U4.3 (SW)
+- **VBAT** (23): C2.1, C14.1, C15.1, C20.1, C21.1, C23.1, Q1.2 (S), Q3.2 (S), R5.1, R8.1, R9.1, R20.1, R21.1, R24.1, R25.1, TP1.1 (1), U1.5 (BAT), U5.7 (~{PRE}), U5.8 (VCC), U6.5 (VCC), U7.5 (VCC), U8.7 (~{PRE}), U8.8 (VCC)
+- **VBUS** (9): C1.1, D28.1 (K), D30.1 (K), D31.1 (A1), R16.1, R17.1, TP3.1 (1), U1.4 (V_{CC}), U1.8 (CE)
+- **VBUS_J1** (3): D28.2 (A), J1.A9 (VBUS), J1.B9 (VBUS)
+- **VBUS_J3** (3): D30.2 (A), J3.A9 (VBUS), J3.B9 (VBUS)
+- **VLED** (11): C3.1, C5.1, C9.1, L1.1 (1), L2.1 (1), L3.1 (1), Q3.3 (D), TP2.1 (1), U2.1 (VIN), U3.1 (VIN), U4.1 (VIN)
+- **VOUT_CY** (3): C4.1, D1.2 (A), D15.1 (K)
+- **VOUT_RD** (3): C6.1, D7.2 (A), D16.1 (K)
+- **VOUT_WH** (3): C11.1, D17.1 (K), D18.2 (A)
+- **WH1_K** (2): D18.1 (K), D19.2 (A)
+- **WH2_K** (2): D19.1 (K), D20.2 (A)
+- **WH3_K** (2): D20.1 (K), D21.2 (A)
+- **WH4_K** (2): D21.1 (K), D22.2 (A)
+- **WH5_K** (2): D22.1 (K), D23.2 (A)
+- **Net-(C18-Pad1)** (4): C18.1, R20.2, SW1.2 (2), U7.2
+- **Net-(D24-K)** (2): D24.1 (K), R6.2
