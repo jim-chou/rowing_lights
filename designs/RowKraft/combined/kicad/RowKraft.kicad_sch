@@ -2615,7 +2615,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Red straw-hat"
+		(property "Value" "Red oval"
 			(at 355 161.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3279,7 +3279,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Red straw-hat"
+		(property "Value" "Red oval"
 			(at 333 161.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3670,7 +3670,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Red straw-hat"
+		(property "Value" "Red oval"
 			(at 289 161.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3834,7 +3834,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Red straw-hat"
+		(property "Value" "Red oval"
 			(at 377 161.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4162,7 +4162,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Red straw-hat"
+		(property "Value" "Red oval"
 			(at 311 161.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4244,7 +4244,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "15R"
+		(property "Value" "33R"
 			(at 237 151.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4408,7 +4408,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Red straw-hat"
+		(property "Value" "Red oval"
 			(at 267 161.27 0)
 			(show_name no)
 			(do_not_autoplace no)

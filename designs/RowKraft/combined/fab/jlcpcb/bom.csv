@@ -1,10 +1,10 @@
 Comment,Designator,Footprint,JLCPCB Part #
 "10uF 25V aluminium electrolytic, radial 5 x 11 mm","C1,C2",CP_Radial_D5.0mm_P2.50mm,C88807
 "Green LED, 5 mm straw-hat, water clear, 110 deg","D1,D2,D3,D4,D5,D6",LED_D5.0mm_Clear,C331033
-"Red LED, 5 mm straw-hat, water clear, 110 deg","D7,D8,D9,D10,D11,D12",LED_D5.0mm_Clear,C331040
+"Red LED, 5 mm oval, about 100 x 45 deg, Cree C5SMF-RJE","D7,D8,D9,D10,D11,D12",LED_D5.0mm_Clear,C6138614
 "Yellow LED, 5 mm diffused, charge indicator","D13",LED_D5.0mm,C88602
 "27 ohm 1% metal film, green ballast","R1",R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal,C119144
-"15 ohm 1% metal film 0.6 W, red ballast","R2",R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,C5768266
+"33 ohm 1% metal film 0.6 W, red ballast","R2",R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,C1375039
 "3.3 kohm 1% metal film, charge LED","R3",R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal,C18724297
 "2.0 kohm 1% metal film, charger PROG","R4",R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal,C18724310
 "MCP73831 Li-ion charger, SOT-23-5","U1",SOT-23-5,C424093

@@ -13,10 +13,10 @@ Nothing here changes `bom.csv` or the schematic. These are proposals.
 | Ref | Pick (LCSC) | MPN | Stock 2026-12-12 | Unit price | Enough for 10? | Footprint change? |
 | --- | --- | --- | --- | --- | --- | --- |
 | D1-D6 | **C331033** | TOGIALED TJ-L5FCMXHTCGSFLC2G-A5 | 2,245 | $0.05 | Yes | No |
-| D7-D12 | **C331040** (chosen 2026-12-12; was C6350249) | TOGIALED TJ-L5FCMXHTFCSFLC2R-A5 | 1,279 | $0.05 | Yes | No |
+| D7-D12 | **C6138614** (chosen 2026-12-12; was C331040, before that C6350249) | Cree C5SMF-RJE-CU14QBB2 | 1,454 | $0.15 | Yes | No |
 | D13 | **C88602** | Everlight 333-2UYD/S530-A3-L | 20,758 | $0.04 | Yes | No |
 | R1 (27R) | **C119144** | CCO MF1/8W-27Ω±1% T | 9,607 | $0.01 | Yes | No |
-| R2 (15R) | **C5768266** | YAGEO MF0207FTE52-15R (600 mW, 0207) | 3,467 | $0.02 | Yes | Yes: to DIN0207 P7.62 (same pad positions) |
+| R2 (33R) | **C1375039** (2026-12-12; was C5768266, 15R) | YAGEO MF0207FTE52-33R (600 mW, 0207) | 4,613 | $0.02 | Yes | Yes: to DIN0207 P7.62 (same pad positions) |
 | R3 (3.3k) | **C18724297** (in bom.csv since 2026-12-12; was C1364631) | UNI-ROYAL MF0S4FF3301A50 | 3,748 | $0.01 | Yes | No |
 | R4 (2.0k) | **C18724310** (in bom.csv since 2026-12-12; was C1364910) | UNI-ROYAL MF0S4FF2001A50 | 4,497 | $0.01 | Yes | No |
 | C1 C2 | **C88807** (in bom.csv since 2026-12-12; was C1580384) | Rubycon 25TWL10MEFC5X11 | 14,221 | $0.05 | Yes | No |
@@ -44,6 +44,8 @@ Alternatives:
 2. **C331048 or other TOGIALED 30-45 deg greens** (C440417, C330743): 5 mm round lens, well stocked, but 30 deg. Not suitable for an all-round light.
 
 ## D7-D12, red, USB face
+
+**Changed 2026-12-12 (user): C6138614, Cree C5SMF-RJE-CU14QBB2, with R2 = 33 ohm (C1375039).** 5 mm oval, about 100 x 45 deg, 1.52-2.56 cd at 20 mA, 50 mA maximum; about 9-11 mA each here. Matches the green within about 10 %, costs about $6 more per 10 boards than the TOGIALED, and keeps the red within its rating (the TOGIALED's 20 mA maximum was exceeded on a full cell with 15 ohm). The comparison and its assumptions are in `led_match_fable.md`. The text below is the earlier choice.
 
 **Chosen 2026-12-12 (user): C331040, TOGIALED TJ-L5FCMXHTFCSFLC2R-A5.** Extended. 1,279 in stock, $0.05. 5 mm straw-hat, water clear, 620-630 nm, 110 deg, 400 mcd at 20 mA, Vf 1.8-2.6 V. Same body family and beam as the green pick, so both faces look alike. Same footprint (`LED_D5.0mm_Clear`, 2.54 mm pitch) and the same schematic value, so no KiCad change.
 
@@ -210,5 +212,5 @@ What to do: buy the cell separately (bom.csv: Jauch LP523450JU+PCM+2 WIRES 70MM,
 1. **R2:** change its footprint to `R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal` and fit the 600 mW Yageo part (recommended), or keep the 0204 footprint with a 250 mW part that runs at its limit.
 2. **J1:** decided 2026-12-12: the stainless Mill-Max 897-43-004-90-000000 for the best corrosion resistance (1,500 cycles; nothing with a verified higher rating was found), bought at Digi-Key (ED90064-ND) and soldered by hand. A JLCPCB pre-order would hold the board order for about 2-4 weeks (JLCPCB buys at once only when the supplier's lead time is 18 days or less, and the parts must reach its warehouse first). Its JLCPCB part number is removed from bom.csv so a BOM upload leaves it out. Stocked fallback if ever needed: TE 292304-1 (C86462), hole pattern checked.
 3. **SW1:** decided 2026-12-12: the exact lever, Omron V-154-1C25, bought from a distributor (TTI, Mouser under Aratas, or others; about $2.20-2.80 each by aggregator prices, not checked at checkout) and fitted by hand. JLCPCB cannot fit it and does not ship loose parts, so its stocked V-152/V-155/V-156 bring no saving. Its JLCPCB part number is removed from bom.csv so a BOM upload leaves it out. Fallback if none is in stock: V-156-1C25 (Mouser 653-V1561C25, 588 in stock, $3.22 at 10; switches 2 mm higher).
-4. **D7-D12:** decided 2026-12-12: TOGIALED C331040. Open: whether to dim the green (R1) to match.
+4. **D7-D12:** decided 2026-12-12: Cree C6138614 with R2 = 33 ohm (was TOGIALED C331040 with 15 ohm). Open: check one LED's oval beam in the tube.
 5. **R3:** changed to C18724297 on 2026-12-12. **R4:** changed to C18724310 and **C1/C2** to C88807 on 2026-12-12.

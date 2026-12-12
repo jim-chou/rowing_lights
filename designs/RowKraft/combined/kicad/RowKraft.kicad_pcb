@@ -152,7 +152,7 @@
 				)
 			)
 		)
-		(property "Value" "Red straw-hat"
+		(property "Value" "Red oval"
 			(at 1.27 -3.96 0)
 			(layer "F.Fab")
 			(uuid "0fc9a0a4-4524-4d65-ba05-f37fc3282042")
@@ -1013,7 +1013,7 @@
 				)
 			)
 		)
-		(property "Value" "15R"
+		(property "Value" "33R"
 			(at 3.81 -1.92 270)
 			(layer "F.Fab")
 			(uuid "31b33abc-4361-4403-a3ce-b4d5ba1bce69")
@@ -4169,7 +4169,7 @@
 				)
 			)
 		)
-		(property "Value" "Red straw-hat"
+		(property "Value" "Red oval"
 			(at 1.27 3.96 0)
 			(layer "F.Fab")
 			(uuid "d79cff01-3d8c-4292-98d1-4de7746d1bdd")
@@ -5026,7 +5026,7 @@
 				)
 			)
 		)
-		(property "Value" "Red straw-hat"
+		(property "Value" "Red oval"
 			(at 1.27 -3.96 0)
 			(layer "F.Fab")
 			(uuid "2726cc34-6f37-4011-8407-7afd1133ea06")
@@ -5489,7 +5489,7 @@
 				)
 			)
 		)
-		(property "Value" "Red straw-hat"
+		(property "Value" "Red oval"
 			(at 1.27 -3.96 0)
 			(layer "F.Fab")
 			(uuid "3c86c6fe-fff6-4b4d-b19b-2b34fef931c3")
@@ -5698,7 +5698,7 @@
 				)
 			)
 		)
-		(property "Value" "Red straw-hat"
+		(property "Value" "Red oval"
 			(at 1.27 3.96 0)
 			(layer "F.Fab")
 			(uuid "14cd5f94-3aab-47d5-8104-ada62e2e5814")
@@ -6235,7 +6235,7 @@
 				)
 			)
 		)
-		(property "Value" "Red straw-hat"
+		(property "Value" "Red oval"
 			(at 1.27 3.96 0)
 			(layer "F.Fab")
 			(uuid "337dff82-fa51-492a-98b9-38e333072698")

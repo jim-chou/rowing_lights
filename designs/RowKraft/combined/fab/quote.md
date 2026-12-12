@@ -1,5 +1,27 @@
 # JLCPCB quotes, RowKraft board
 
+## 2026-12-12 15:00, assembly, 10 boards, Cree red LEDs and R2 33 ohm
+
+Same draft order and options as below (Standard, both sides, 10 boards, white mask, LeadFree HASL, edge rails by JLCPCB). Files: the current `jlcpcb/bom.csv` (D7-D12 Cree C5SMF-RJE-CU14QBB2 C6138614, R2 YAGEO MF0207FTE52-33R C1375039) and `jlcpcb/cpl.csv` with the corrected rotations. The gerbers are unchanged: only part values changed, and they are not on the copper or silkscreen. All 9 BOM lines matched and confirmed. In the placement preview the Cree's "-" mark is on the inner (cathode) pad, like the other LEDs, and its oval body lies across the board.
+
+| Line | Price | Change since 14:20 |
+| --- | --- | --- |
+| PCB (engineering $4.00, finish $1.50, board $7.50) | $13.00 | |
+| Setup fee | $51.50 | |
+| Stencil | $8.27 | |
+| Components (9 items) | $21.33 | +$6.11 |
+| Feeders loading | $1.55 | |
+| SMT assembly | $0.09 | |
+| Hand-soldering labor | $3.61 | |
+| Manual assembly | $6.80 | -$0.03 |
+| PCB assembly fixture | $16.54 | |
+| Packaging | $0.52 | |
+| **Total** | **$123.21** | **+$6.08** |
+
+Component lines that changed: D7-D12 C6138614 $9.13 (60; was $3.02 for 61 TOGIALED), R2 C1375039 $0.21 (11; was $0.20). The rest as at 14:20. Build time: PCB 24 hours, assembly 4-5 days. Weight 1.35 kg. Nothing saved to the cart.
+
+**Landed, same assumptions as below** (shipping about $38, duty 37.5 %, Texas tax 8.25 % on goods and shipping): duty $46.20, tax $13.30, **total $220.71, $22.07 a board** ($260.71, $26.07 a board, with the model's $40 brokerage). With the hand-fitted J1 and SW1 from Mouser ($70.36 for 10): **$29.11 a board**, or $33.11 with brokerage. The battery is not included.
+
 ## 2026-12-12 14:20, assembly, 10 boards, after the R4 and C1/C2 changes
 
 Same draft order and options as the 14:00 quote below (Standard, both sides, 10 boards, white mask, LeadFree HASL, edge rails by JLCPCB). Files: `jlcpcb/bom.csv` and `jlcpcb/cpl.csv` as committed in b792964 (R4 C18724310, C1/C2 C88807, red LEDs TOGIALED C331040). All 9 BOM lines matched and confirmed.
@@ -19,6 +41,14 @@ Same draft order and options as the 14:00 quote below (Standard, both sides, 10 
 | **Total** | **$117.13** | **-$5.23** |
 
 Component lines: C1/C2 C88807 $1.28 (24), D1-D6 $3.34 (61), D7-D12 $3.02 (61), D13 $0.47 (11), R1 $0.16 (15), R2 $0.20 (11), R3 $0.14 (12), R4 C18724310 $0.13 (12), U1 $6.49 (10). Build time: PCB 24 hours, assembly **4-5 days** (was 5-6: the day for drawing R4's footprint is gone). Weight 1.31 kg. Nothing saved to the cart.
+
+**Placement check and `cpl.csv` fix (2026-12-12, after this quote).** JLCPCB's preview marks pin 1 with "+". For both LED parts (C331040, C331033), JLCPCB's footprint makes pin 1 the anode (EasyEDA symbol: pin 1 on the triangle). On the board, pad 1 is the square cathode on GND. Before the fix, the preview's "+" sat on the cathode of every top-side LED. The bottom-side greens were right. U1's pin-1 dot was a quarter turn off the board's pin-1 mark.
+- Rows changed: D7–D9 180 → 0, D10–D12 0 → 180, D13 0 → 180, U1 180 → 90.
+- The bottom LEDs (D1–D6), C1/C2 ("+" on the square pad) and the resistors are unchanged.
+- After re-uploading, the preview shows "+" on the outer anode pads of D7, D8, D10, D11, D1, D2, D4 and D5, and on D13's anode. U1's dot sits at pin 1, next to the board's triangle.
+- D3, D6, D9 and D12 were off screen. They are the same parts as their neighbours, with the same rotation.
+- The price does not depend on rotations; the draft keeps the corrected files.
+- Later the same day the reds became Cree C6138614 and R2 33 ohm (C1375039), requoted at 15:00 (above: $123.21). The Cree's EasyEDA footprint also has pin 1 = anode on the square pad, so the corrected rotations stand.
 
 The Kingbright-red variant was not requoted; from the 14:00 figures it would be about $158 (components +$38.15, manual assembly +$2.94).
 
