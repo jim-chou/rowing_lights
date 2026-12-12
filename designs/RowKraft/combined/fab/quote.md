@@ -143,7 +143,7 @@ The spread is under $1 a board. A finished light (8531.80.90, List 4A at 7.5 %) 
 | **Parts** | | | **$45.14** | |
 
 - R3 and R4 are the Vishay equivalents of the UNI-ROYAL parts JLCPCB fits, which Mouser does not list.
-- The green is the BOM's Cree C5SMF-GJE-CW34Q7T2 with R1 = 47 ohm (since 2026-12-12 15:30, Fable's tight-bin pick in `led_alternatives_fable.md`; it was the wide-bin C5SMF-GJF-CV0Y0791 at $0.232 with 27 ohm, $42.50 in parts, $116.37 with J1, SW1 and tax, $15.93 a board). JLCPCB fits the TOGIALED straw-hat (C331033) instead, with R1 still 27 ohm (C119144); the JLCPCB quotes and files are unchanged.
+- The green is the BOM's Cree C5SMF-GJE-CW34Q7T2 with R1 = 47 ohm (since 2026-12-12 15:30, Fable's tight-bin pick in `led_alternatives_fable.md`; it was the wide-bin C5SMF-GJF-CV0Y0791 at $0.232 with 27 ohm, $42.50 in parts, $116.37 with J1, SW1 and tax, $15.93 a board). JLCPCB fits the TOGIALED straw-hat (C331033) instead; its R1 is 47 ohm too since RX-7 (C119150, same price as the 27 ohm C119144 in the 15:00 quote, so the quote should not change).
 - **Mouser order:** with J1 and SW1 ($65.00) the order is $110.14. Shipping is free over $50. Tax is $9.09, so the total is **$119.23**.
 - **All-in, 10 bare boards:** $42.91 landed boards + $119.23 parts = **$162.14, $16.21 a board** ($20.21 with the $40 brokerage on the boards; $15.96 if cleared by the buyer at 12.5 %). The assembled boards come to $28.80 a board ($32.80).
 - **What the difference buys:** the bare boards are about $13 a board cheaper. They need 13 LEDs, 4 resistors, 2 capacitors, J1 and SW1 fitted by hand on every board, plus the SOT-23-5 charger U1, which is the only surface-mount part.
