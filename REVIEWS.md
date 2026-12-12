@@ -1,7 +1,7 @@
 ---
 doc: design-reviews-summary
 project: boatlight
-updated: 2026-12-09
+updated: 2026-12-12
 generator: "python report/review_summary.py"
 ---
 
@@ -23,6 +23,8 @@ This file is the index of the review summaries. Each design keeps its own summar
   - `BO-` before ordering (BO-1 preliminary, BO-2 d18650, BO-3 first boards in `common/`);
   - `CS-` shared studies;
   - `CM-` cost model;
+  - `RR-` RowKraft review findings, `RX-` other RowKraft work;
+  - `AR-` assemblyRequired review findings, `AX-` other assemblyRequired work;
   - a new design gets its own prefix pair, its own `review/REVIEWS.md`, and a line in the index below.
 - **Status** is one of:
   - `Open`: still to do or decide;
@@ -59,6 +61,8 @@ This file is the index of the review summaries. Each design keeps its own summar
 | --- | --- | --- | --- |
 | Preliminary design | [designs/preliminary/review/REVIEWS.md](designs/preliminary/review/REVIEWS.md) | `designs/preliminary/review/Preliminary Design Review Summary.pdf` | Pre-fab review of the combined board (IDs PR-), other optimizations (PX-), before ordering (BO-1) |
 | d18650 design | [designs/d18650/review/REVIEWS.md](designs/d18650/review/REVIEWS.md) | `designs/d18650/review/d18650 Design Review Summary.pdf` | Architecture decisions (DA-), layout and power paths (DL-), fab and assembly (DF-), open questions (DO-), before ordering (BO-2) |
+| RowKraft (reverse engineered) | [designs/RowKraft/review/REVIEWS.md](designs/RowKraft/review/REVIEWS.md) | `designs/RowKraft/review/RowKraft Design Review Summary.pdf` | Review findings (RR-), other work (RX-) |
+| assemblyRequired | [designs/assemblyRequired/review/REVIEWS.md](designs/assemblyRequired/review/REVIEWS.md) | `designs/assemblyRequired/review/assemblyRequired Design Review Summary.pdf` | Review findings (AR-), other work (AX-) |
 | All designs | [common/SharedReviewSummary.md](common/SharedReviewSummary.md) | `common/Shared Review Summary.pdf` | Enclosure and optics studies (CS-), cost model (CM-), first-board tests (BO-3), how each AI model did on reviews |
 
 The full review documents each summary draws on are in the same `review/` folders and in `common/enclosure/`.
