@@ -1488,7 +1488,7 @@
 		)
 		(uuid "98d7fc0d-fa1d-452a-89d9-3b200dbcde70")
 	)
-	(text "PORT - 6 x red on the USB face (F.Cu), one shared 15R resistor"
+	(text "PORT - 6 x red on the USB face (F.Cu), one shared 33R resistor"
 		(exclude_from_sim no)
 		(at 235 135 0)
 		(effects
@@ -4555,4 +4555,5 @@
 			(page "1")
 		)
 	)
+	(embedded_fonts no)
 )

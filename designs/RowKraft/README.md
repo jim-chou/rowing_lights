@@ -90,7 +90,7 @@ KiCad 10, 2026-12-12, after the conversion:
 - Schematic parity: 1 finding, the switch's unused NC pin, which has no pad. 0 unconnected.
 - `combined/kicad/netlist.md` lists every part and net; `schematic.png` shows the sheet. There is no `netlabels.png`: the net-label script's layout does not handle the USB-B symbol's two bottom pins.
 - Modelled runtime on the 1000 mAh cell: about 12.6 h, starting at about 109 mA (red 11.0 mA per LED, green 7.2 mA) with the Cree reds and R2 = 33 ohm; it was about 7.4 h from 180 mA with 15 ohm (`../assemblyRequired/sim/runtime_model.py`, run with 33 ohm; the script itself still prints the 15 ohm case).
-- After the Cree change (2026-12-12): ERC 0 errors; DRC unchanged from the list above; schematic parity 1 finding (SW1's NC pin). The schematic note above the red bank still says "one shared 15R resistor": Konnect cannot edit sheet text, so it needs the Schematic Editor.
+- After the Cree change (2026-12-12): ERC 0 errors; DRC unchanged from the list above; schematic parity 1 finding (SW1's NC pin). The schematic note above the red bank was changed to 33R in the Schematic Editor the same day.
 - Not built.
 
 ## Files
