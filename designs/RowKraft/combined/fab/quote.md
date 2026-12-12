@@ -1,5 +1,48 @@
 # JLCPCB quotes, RowKraft board
 
+## 2026-12-12 14:00, assembly, 10 boards, two LED options
+
+Website, signed in. Files in `jlcpcb/`: `gerbers.zip` (copy of `../gerbers.zip`), `bom.csv` (9 lines, 20 parts), `cpl.csv` (pad centres from the board, KiCad absolute frame like the gerbers). The Kingbright variant's BOM differed only in the D7-D12 line and was not kept.
+
+**Not in the JLCPCB BOM:** J1 (Mill-Max, Digi-Key, hand-soldered), SW1 (Omron V-154-1C25, distributor, hand-fitted) and BT1 (cell). Parts not yet chosen in `bom.csv` were taken from `parts_search.md`: D1-D6 C331033, D13 C88602, R1 C119144.
+
+**Options:** as the bare quote below (white mask, LeadFree HASL, 1.6 mm, 1 oz), plus PCB Assembly: **Standard**, **Both Sides**, PCBA Qty 10, edge rails added by JLCPCB (board becomes 71 x 109 mm), everything else default. All 9 BOM lines matched and confirmed. The placement preview put every part on its pads; THT rotations were not checked closely. C1364910 (R4) has no JLCPCB footprint model, which adds one day; R4's optional change to C18724310 would avoid that and save about $3.
+
+| Line | Current design (TOGIALED red C331040) | Brighter red (Kingbright C6350249) |
+| --- | --- | --- |
+| PCB (engineering $4.00, finish $1.50, board $7.50) | $13.00 | $13.00 |
+| Setup fee | $51.50 | $51.50 |
+| Stencil | $8.27 | $8.27 |
+| Components (9 items) | $20.65 | $58.80 |
+| Feeders loading | $1.55 | $1.55 |
+| SMT assembly | $0.09 | $0.09 |
+| Hand-soldering labor | $3.61 | $3.61 |
+| Manual assembly | $6.63 | $9.57 |
+| PCB assembly fixture | $16.54 | $16.54 |
+| Packaging | $0.52 | $0.52 |
+| **Total** | **$122.36** | **$163.45** |
+
+Component lines (current design): C1/C2 $3.36 (20), D1-D6 $3.34 (61), D7-D12 $3.02 (61), D13 $0.47 (11), R1 $0.16 (15), R2 $0.20 (11), R3 $0.14 (12), R4 $3.48 (10), U1 $6.49 (10). Kingbright D7-D12: $41.17 (60). Build time: PCB 24 hours, assembly 5-6 days. Weight 1.31 kg. Nothing saved to the cart.
+
+## Landed cost, 10 boards (estimate, 2026-12-12)
+
+Assumptions, from `report/cost_model.py` unless stated: duty **37.5 %** of the JLCPCB price (the project's figure for HTS 8531.90.30.00, CM-6, unverified; also used for the bare boards, HTS 8534.00, which may differ); Texas sales tax 8.25 % on goods and shipping. Shipping: UPS Express Saver (DDP) as estimated by the quote page; for 1.31 kg it was read off the page's estimate at nearby weights ($35.82 at 1.17 kg, $40.29 at 1.69 kg), so **about $38**. The cost model also adds $40 brokerage; with JLCPCB collecting duty at checkout (DDP) there may be none, so totals are given both ways.
+
+| | Bare PCB | Assembled, current | Assembled, Kingbright red |
+| --- | --- | --- | --- |
+| JLCPCB price | $11.20 | $122.36 | $163.45 |
+| Shipping | $24.82 | about $38 | about $38 |
+| Duty (37.5 %) | $4.20 | $45.88 | $61.29 |
+| Sales tax (8.25 %) | $2.97 | $13.23 | $16.62 |
+| **Landed, no brokerage** | **$43.19** | **$219.47** | **$279.36** |
+| Per board | $4.32 | $21.95 | $27.94 |
+| Landed, with $40 brokerage | $83.19 | $259.47 | $319.36 |
+| Per board | $8.32 | $25.95 | $31.94 |
+
+Hand-fitted parts bought in the US (no duty), for either assembled option: J1 Mill-Max 897-43-004-90-000000 and SW1 Omron V-154-1C25, 10 each at Mouser's prices read through findchips on 2026-12-12 ($2.11 and $4.39 each; Mouser shipping is free over $50): $65.00, $70.36 with tax, **$7.04 a board**. The cell (BT1) is not priced here.
+
+The bare boards need every part bought and soldered by hand, so their landed cost is not comparable with the assembled boards' on its own.
+
 ## 2026-12-12 13:05, bare PCB, 10 boards
 
 Website (cart.jlcpcb.com/quote), signed in ("My Account" shown). Gerbers: `gerbers.zip` as of 2026-12-12 13:00 (kicad-cli). JLCPCB read it as "2 layer board of 109x55mm".
@@ -24,7 +67,7 @@ Website (cart.jlcpcb.com/quote), signed in ("My Account" shown). Gerbers: `gerbe
 - The page notes "Additional charges may apply for special cases".
 - Nothing saved to the cart.
 
-## Assembly quote: not done
+## Assembly quote: not done (13:05; done at 14:00, above)
 
 The assembly quote stopped at this point. Too many parts lack a JLCPCB part to quote assembly without substituting parts:
 
