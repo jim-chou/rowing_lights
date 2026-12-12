@@ -23,7 +23,7 @@ How to do the recurring jobs in this repository, and the things that went wrong 
 - "visa" in a PCB request means **vias** (autocorrect).
 - The boards are drop-in replacements for the RowKraft light's board, in RowKraft's enclosure. The $35 target is for the board alone.
 
-- **Edge zone (d18650):** every part's courtyard stays at least 4 mm from the two long edges, x 4.8–51.8 (`design.json`, `edge_keepout`). DRC does not check it: check the courtyards after placing or moving a part. The cell holder BT1 (x 4.76) and the flat mark FID2 are the only ones past it, both on purpose. The top and bottom edges have no such zone: the USB-C mouths sit flush with the top edge.
+- **Edge zone (d18650):** every part's courtyard stays at least 4 mm from the two long edges, x 4.8–51.8 (`design.json`, `edge_keepout`). DRC does not check it: check the courtyards after placing or moving a part. The cell holder BT1 (x 4.76) is the only one past it, on purpose (FID2 moved inside on 2026-12-12, DL-27). The top and bottom edges have no such zone: the USB-C mouths sit flush with the top edge.
 
 ## JLCPCB quotes
 

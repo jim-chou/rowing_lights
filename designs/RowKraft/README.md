@@ -2,7 +2,7 @@
 
 Traced from six photographs of a c.2012 RowKraft Beacon and drawn on the 55 x 109 mm outline measured on a real board (`common/enclosure/rowkraft_nav_board_2026-12-09.md`). It is a reference for the other designs, not a proposal.
 
-The KiCad project in `combined/kicad/` is **generated** by `gen/build.py` and is in KiCad 7 format (KiCad 10 opens it and converts on save). To change the design, change the script and run it again.
+The KiCad project in `combined/kicad/` is in KiCad 10 format and is now the source: change it with Konnect, or the board with `common/fab/board_apply.py`, as `AGENTS.md` says. It was first written by `gen/build.py` (KiCad 7, Linux); on 2026-12-12 it was converted to KiCad 10 and the generator was retired (RR-6), so `gen/build.py` now refuses to run. Running it would overwrite the hand-finished `bom.csv` and every later change.
 
 ## What the photos show
 - White two-layer board. It stands upright along a diameter of the tube, USB and switch end under the lid, so the LEDs look abeam.
@@ -17,7 +17,7 @@ The KiCad project in `combined/kicad/` is **generated** by `gen/build.py` and is
 ## How sure each part of the design is
 | Item | Confidence | Basis |
 |---|---|---|
-| Board outline | Good | 55 x 109 mm, measured on a real board. Corner radius measured from the rectified photos (2026-12-12): the two straight edges and the arc were fitted at all four corners, giving 3.52, 3.88, 3.56 and 3.87 mm (fit error under 0.15 mm), so about 3.7 +/- 0.3 mm allowing for the rectification. The drawn board still has 2.5 mm (RR-8) |
+| Board outline | Good | 55 x 109 mm, measured on a real board. Corner radius measured from the rectified photos (2026-12-12): the two straight edges and the arc were fitted at all four corners, giving 3.52, 3.88, 3.56 and 3.87 mm (fit error under 0.15 mm), so about 3.7 +/- 0.3 mm allowing for the rectification. The drawn board has 3.7 mm since 2026-12-12 (RR-8) |
 | Part positions | About +/-0.5 mm | Photos rectified to a mm grid and scaled to the measured outline; LED lead, resistor and battery pad pitches agree |
 | Switch mounting holes | About +/-0.5 mm | Centres at (15.55, 4.14) and (38.70, 12.06) mm from the top-left corner, seen from the USB face. The standard 22.2 x 10.3 mm pattern, rotated about 6 degrees; the board's silk corner marks show the same tilt |
 | Which LEDs are red | Probable | Colour by face is from the enclosure note; which pads belong to which face is from the photos |
@@ -28,8 +28,8 @@ The KiCad project in `combined/kicad/` is **generated** by `gen/build.py` and is
 | How the switch is fitted | Good | Side view of a RowKraft board (`reference/switch_side.jpg`): the switch's base sits directly on the battery face, with no spacer, held by two screws whose nuts sit on the USB face beside the socket. The .187 in tabs do not go through the board: each has a short straight wire (a cut-off lead, about 0.6-0.8 mm) soldered along it and passed through its pad's hole. So the round pads need no slots, and a hole of about 1.0 mm would fit the wire better than the present 1.6 mm. Anything under the base, such as the USB socket's pins, must be cut flush |
 | Under the switch | Seen | RowKraft board with the switch removed (`reference/under_switch.jpg`): the USB socket's four signal pins and two shell legs come through inside the switch outline, soldered and cut to low domes about 1 mm high. The switch base rested on them. Around them the mask is scratched and scuffed, and a patch of about 3 x 4 mm just above the signal pins has lost its mask down to bare copper. A small plated hole at the lower edge of the outline is rusted, which fits the corrosion weeping from the COM terminal. For a new board: keep copper out from under the switch base where possible, cut the pins flush, and put an insulating film (polyimide tape) under the base |
 | Two spare holes near the switch | Good | Empty on the RowKraft board: nothing is fitted in them and no wire goes through (checked by the user, 2026-12-12). Kept as unconnected plated holes; they can be left off a new board |
-| Trace routing and copper pours | Not recovered | Copper is hidden under white mask. Tracks here are autorouted to the same netlist, with no pours |
-| LED polarity orientation | Good | The silk outlines show every LED's flat (cathode) side facing the middle of the board, on both faces (`reference/led_outline_closeup.jpg`, `reference/water_buffalo_battery_face_closeup.jpg`). As drawn, the x = 0 column (D7-D9 and D1-D3) has its cathodes toward the edge instead: see RR-8 |
+| Trace routing and copper pours | Copied from the predecessor, partly inferred | The RowKraft board's white mask hides its copper, so the tracks were copied (2026-12-12, RR-8) from the Water Buffalo "Beacon 2-4-11" board, whose yellow mask shows it and whose pads line up with this drawing to a fraction of a millimetre (`reference/water_buffalo_*.jpg`). Seen and copied: the USB face's ground area between the resistors, the switched feed joining the resistors' lower leads, the red buses down both long edges, the charge-LED and charger tracks; on the battery face, USB 5 V to the capacitor by the chip, the cell + track to the switch, the other capacitor and the cell, the switch feed to the Green resistor, the charge-LED track and the green buses. Inferred, because the cell, the LED bodies or the socket hide them: the ground tracks under the cell, where red and green cross under the cell, the charge-status track's hop to the battery face under the top-right red LED (two vias), and the USB socket's ground and 5 V tracks, which go on the USB face so that no copper runs under the switch base (RR-4). Tracks are 0.4-1.0 mm wide, as measured |
+| LED polarity orientation | Good | The silk outlines show every LED's flat (cathode) side facing the middle of the board, on both faces (`reference/led_outline_closeup.jpg`, `reference/water_buffalo_battery_face_closeup.jpg`). The drawing matches since 2026-12-12: D7-D9 and D1-D3 were turned (RR-8) |
 
 Rectified photos with a grid are in `reference/`. The grid assumes a 50.8 x 101.6 mm board: multiply x readings by 1.083 and y readings by 1.073. The battery-face photos are mirrored so they overlay the USB face.
 
@@ -76,16 +76,18 @@ Choices and things to check:
 - The USB footprint is KiCad's generic USB-B through-hole pattern. Check it against the Mill-Max drawing before ordering boards.
 
 ## Checks run
-- Schematic netlist and board nets match (0 mismatches); 0 unconnected nets.
-- DRC (`combined/fab/drc_report.txt`): no copper, clearance or courtyard errors. The items listed are silkscreen overlaps and "library not configured" notices from running KiCad without a user profile.
-- No electrical rules check: KiCad 7's command line has none.
+KiCad 10, 2026-12-12, after the conversion:
+- ERC: 0 errors; 88 warnings, all off-grid wire ends and library-symbol mismatches left by the generator.
+- DRC (`combined/fab/drc_report.txt`, after the RR-8 changes): 6 errors, all `pth_inside_courtyard`: the USB socket's pins come through under the switch, as on the original (RR-4). Warnings: 2 silkscreen overlaps, 2 silkscreen-to-edge (the socket's outline), 1 silkscreen over a pad, and 21 library-footprint mismatches (the footprints were written by the generator).
+- Schematic parity: 1 finding, the switch's unused NC pin, which has no pad. 0 unconnected.
+- `combined/kicad/netlist.md` lists every part and net; `schematic.png` shows the sheet. There is no `netlabels.png`: the net-label script's layout does not handle the USB-B symbol's two bottom pins.
 - Modelled runtime on the 1000 mAh cell: about 7 h, starting at about 180 mA (`../assemblyRequired/sim/runtime_model.py`).
 - Not built.
 
 ## Files
 | Path | Holds |
 |---|---|
-| `gen/build.py` | Generates everything under `combined/` (`--help` says how) |
-| `combined/kicad/` | KiCad project, `RowKraft.pretty` (switch and cell footprints), `schematic.pdf`, `board_top.svg` (USB face), `board_bottom.svg` (battery face) |
+| `gen/build.py` | Retired 2026-12-12: wrote the first version of `combined/` (KiCad 7). Kept for the record; it refuses to run |
+| `combined/kicad/` | KiCad 10 project, `RowKraft.pretty` (switch and cell footprints), `netlist.md`, `schematic.png`, `schematic.pdf`, `board_top.svg` (USB face), `board_bottom.svg` (battery face) |
 | `combined/fab/` | `gerbers.zip`, `bom.csv`, `drc_report.txt` |
 | `reference/` | Rectified photos of the RowKraft board; unrectified photos of the Water Buffalo predecessor board |

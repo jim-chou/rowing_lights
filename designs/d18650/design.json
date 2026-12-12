@@ -110,7 +110,8 @@
       ],
       "edges": "bow edge = x 55.8 (LED edge, faces the bow; aft on a stern light) since 2026-12-11 (DA-27), x 0.8 before; other long edge = x 0.8 (battery); USB-C end up; top = y 0 (USB-C and SW1 end), bottom = y -109 in the fab position files",
       "faces": "port (red) on B.Cu, starboard (green) on F.Cu, white on both",
-      "edge_keepout": "No component within 4 mm of either long edge: courtyards must stay in x 4.8 to 51.8 mm (outline x 0.8 to 55.8)."
+      "edge_keepout": "No component within 4 mm of either long edge: courtyards must stay in x 4.8 to 51.8 mm (outline x 0.8 to 55.8).",
+      "corners": "All four outline corners are 3.7 mm radius arcs since 2026-12-12 (DL-26), matching RowKraft's board (measured 3.5-3.9 mm from rectified photos); square before."
     },
     "enclosure": {
       "type": "white translucent cylinder, board on the fore-aft line, LED edge forward (confirmed 2026-12-08; a clear tube would give no sidelight intensity dead ahead from face-mounted LEDs)",

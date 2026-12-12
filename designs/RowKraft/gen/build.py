@@ -1,4 +1,8 @@
-"""Generate the RowKraft Beacon reverse-engineered KiCad project (schematic, footprints, routed board, fab files).
+"""RETIRED 2026-12-12 (RowKraft RR-6): the KiCad files were converted to KiCad 10 and are now the source. This script
+refuses to run, because it would overwrite them and the hand-finished bom.csv. Kept as the record of how the first
+version was made.
+
+Generate the RowKraft Beacon reverse-engineered KiCad project (schematic, footprints, routed board, fab files).
 
     FREEROUTING_JAR=/path/to/freerouting.jar python designs/RowKraft/gen/build.py
 
@@ -12,6 +16,8 @@ import sys
 if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
     print(__doc__)
     sys.exit()
+if __name__ == "__main__":
+    sys.exit("retired 2026-12-12: designs/RowKraft/combined/kicad is now the source (see --help)")
 if __name__ == "__main__" and sys.argv[1:]:
     sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (see --help)")
 
