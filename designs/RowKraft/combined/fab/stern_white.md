@@ -2,6 +2,8 @@
 
 The board stays as it is. Only D1-D12 and the two bank resistors R1 and R2 change. Nothing in KiCad or the BOM files was changed; this is a study.
 
+**Decided 2026-12-12 (user, RX-10):** the stern light fits and lights **all twelve LEDs**: Cree C535A-WJN white in D1-D12, with R1 and R2 both 8.25 ohm (R1 Vishay MBA02040C8258FCT00, Mouser 594-MBA02040C8258FCT, 0204, 0.4 W; R2 YAGEO MF0207FTE52-8R25, 0207, 0.6 W). Each bank draws about 116 mA on a full cell, so each resistor dissipates about 0.11 W. From the table below: about 19 mA per LED on a full cell (24 mA for a low-Vf batch, under the Cree's 25 mA), and about **7.3 h** to 3.0 V on the 1000 mAh cell, under RowKraft's "at least 8 hours". With both faces lit, the second face shines forward, so the light works as an all-round white rather than a 135-degree stern light (see "Is it bright enough?"). The six-LED rows below are kept as the record. Hand-built prices are in `parts_sourcing.md`: $30.38 a stern light.
+
 Sources: JLCPCB's local parts database (copy dated 2026-12-08), the TOGIALED datasheet read through LCSC's viewer, findchips.com for US stock and prices, and secondary listings for the Cree C535A-WJN (its Cree data sheet, CLD-CT877, was not opened). Nothing was downloaded or ordered.
 
 ## White LEDs that fit the footprint (5 mm, two leads, wide beam)

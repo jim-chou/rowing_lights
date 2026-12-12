@@ -8,29 +8,29 @@ Each part row links to the page where it can be bought. Quantities are exactly w
 
 | | Total, 10 boards | Bow light, each | Stern light, each | Against the cheapest |
 | --- | --- | --- | --- | --- |
-| **Cheapest: Arrow + Digi-Key + Mouser** | **$287.04** | **$29.11** | **$28.30** | |
-| Appendix A: Digi-Key + Mouser | $295.07 | $30.27 | $28.74 | +2.8 % |
+| **Cheapest: Arrow + Digi-Key + Mouser** | **$296.93** | **$29.01** | **$30.38** | |
+| Appendix A: Digi-Key + Mouser | $306.31 | $30.27 | $30.99 | +3.2 % |
 
-- A bow light is the common parts plus D1-D12 (green and red), R1 and R2 33 ohm. A stern light is the common parts plus six white LEDs in D7-D12 on the USB face and R2 8.25 ohm; D1-D6 and R1 are not fitted (`stern_white.md`).
+- A bow light is the common parts plus D1-D12 (green and red), R1 and R2 33 ohm. A stern light is the common parts plus twelve white LEDs, D1-D12 on both faces, with R1 and R2 both 8.25 ohm: every LED position is fitted and lit (user, 2026-12-12; `stern_white.md`).
 - One vendor cannot supply everything: the cell BT1 was found only at Digi-Key, and Digi-Key's other prices could not be read (below). So every plan has at least two orders, plus JLCPCB for the bare boards.
-- The cheapest plan takes the USB-B socket J1 and the white LEDs from marketplace offers listed on Arrow.com. The J1 offer is a fifth of every other price with 29 in stock; if it is gone, the plan in Appendix A costs $8.03 more.
+- The cheapest plan takes the USB-B socket J1 and the white LEDs from marketplace offers listed on Arrow.com. The J1 offer is a fifth of every other price with 29 in stock; if it is gone, the plan in Appendix A costs $9.38 more.
 - The cell is most of the cost: the Jauch cell with a 38 % tariff is about $14.20 a board, landed.
 
 ## Parts, cheapest plan
 
 ### Cheapest plan: Arrow + Digi-Key + Mouser
 
-Vendors: Arrow, Digi-Key, Mouser, and JLCPCB for the bare boards. Total $287.04 for 10 boards.
+Vendors: Arrow, Digi-Key, Mouser, and JLCPCB for the bare boards. Total $296.93 for 10 boards.
 
 | Vendor | Lines | Parts | Tariff surcharges | Shipping | Sales tax | Order total |
 | --- | --- | --- | --- | --- | --- | --- |
-| Arrow | 2 | $10.01 | $1.04 | $6.99 | $1.49 | **$19.52** |
+| Arrow | 2 | $16.56 | $1.04 | $6.99 | $2.03 | **$26.62** |
 | Digi-Key | 1 | $95.20 | $36.18 | free | $10.84 | **$142.21** |
-| Mouser | 11 | $71.96 | $4.15 | free | $6.28 | **$82.39** |
+| Mouser | 12 | $74.31 | $4.39 | free | $6.49 | **$85.19** |
 | JLCPCB (bare boards) | 1 | $11.20 | $3.92 (35 % duty) | $24.82 | $2.97 | **$42.91** |
-| **All** | | $188.37 | $45.28 | $31.81 | $21.58 | **$287.04** |
+| **All** | | $197.27 | $45.52 | $31.81 | $22.33 | **$296.93** |
 
-**Common parts** (every board, 10 boards): landed $256.76, $25.68 a board
+**Common parts** (every board, 10 boards): landed $255.72, $25.57 a board
 
 | Ref | Need | Part | Vendor (link) | Vendor number | Buy | Each | Cost | Tariff | Stock | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -53,12 +53,13 @@ Vendors: Arrow, Digi-Key, Mouser, and JLCPCB for the bare boards. Total $287.04 
 | R1 | 5 | Vishay MBA02040C4709FCT00: 47 ohm 1 % metal film, 0204 (green bank) | [Mouser](https://www.mouser.com/ProductDetail/71-MBA02040C4709FCT0) | 71-MBA02040C4709FCT0 | 5 | $0.230 | $1.15 | $0.12 (10 %) | 1,101 |  |
 | R2 | 5 | YAGEO MF0207FTE52-33R: 33 ohm 1 % metal film 0.6 W, 0207 (red bank) | [Mouser](https://www.mouser.com/ProductDetail/603-MF0207FTE52-33R) | 603-MF0207FTE52-33R | 5 | $0.100 | $0.50 | $0.15 (30 %) | 11,539 |  |
 
-**Stern parts** (stern lights only, 5 boards): landed $13.11, $2.62 a board
+**Stern parts** (stern lights only, 5 boards): landed $24.03, $4.81 a board
 
 | Ref | Need | Part | Vendor (link) | Vendor number | Buy | Each | Cost | Tariff | Stock | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| D7-D12 | 30 | CreeLED C535A-WJN-CU0W0231: White LED, 5 mm round, 110 deg, Cree C535A-WJN | [Arrow](https://www.arrow.com/en/products/c535a-wjn-cu0w0231/cree-led) | marketplace offer | 30 | $0.218 | $6.55 | none | 500 | marketplace (Verical) offer |
-| R2 | 5 | YAGEO MF0207FTE52-8R25: 8.25 ohm 1 % metal film 0.6 W, 0207 (white bank) | [Mouser](https://www.mouser.com/ProductDetail/603-MF0207FTE52-8R25) | 603-MF0207FTE52-8R25 | 5 | $0.150 | $0.75 | $0.22 (30 %) | 104 | 8.25 ohm; the 8.2 ohm part is out of stock |
+| D1-D12 | 60 | CreeLED C535A-WJN-CU0W0231: White LED, 5 mm round, 110 deg, Cree C535A-WJN, both faces | [Arrow](https://www.arrow.com/en/products/c535a-wjn-cu0w0231/cree-led) | marketplace offer | 60 | $0.218 | $13.11 | none | 500 | marketplace (Verical) offer |
+| R1 | 5 | Vishay MBA02040C8258FCT00: 8.25 ohm 1 % metal film 0.4 W, 0204 (white bank, battery face) | [Mouser](https://www.mouser.com/ProductDetail/594-MBA02040C8258FCT) | 594-MBA02040C8258FCT | 5 | $0.470 | $2.35 | $0.23 (10 %) | 4,970 | matches R2's 8.25 ohm; the 8.2 ohm MBA02040C8208FCT00 is the same price |
+| R2 | 5 | YAGEO MF0207FTE52-8R25: 8.25 ohm 1 % metal film 0.6 W, 0207 (white bank, USB face) | [Mouser](https://www.mouser.com/ProductDetail/603-MF0207FTE52-8R25) | 603-MF0207FTE52-8R25 | 5 | $0.150 | $0.75 | $0.22 (30 %) | 104 | 8.25 ohm; the 8.2 ohm part is out of stock |
 
 ## Every source checked
 
@@ -86,9 +87,10 @@ Prices at the quantity needed, before tariff, shipping and tax. Rows marked * ar
 | Bow: R1 (5) | Vishay MBA02040C4709FCT00 | [Mouser](https://www.mouser.com/ProductDetail/71-MBA02040C4709FCT0) * | 71-MBA02040C4709FCT0 | $0.230 | $1.15 | 10 % | 1,101 |  |
 | Bow: R2 (5) | YAGEO MF0207FTE52-33R | [Mouser](https://www.mouser.com/ProductDetail/603-MF0207FTE52-33R) * | 603-MF0207FTE52-33R | $0.100 | $0.50 | 30 % | 11,539 |  |
 | Bow: R2 (5) | YAGEO MF0207FTE52-33R | [Newark](https://www.newark.com/search?st=82AH7512) | 82AH7512 | $0.057 | $0.57 | 30 % | 260 | minimum 10 |
-| Stern: D7-D12 (30) | CreeLED C535A-WJN-CU0W0231 | [Mouser](https://www.mouser.com/ProductDetail/941-C535AWJNCU0W0231) | 941-C535AWJNCU0W0231 | $0.260 | $7.80 | none | 10,333 |  |
-| Stern: D7-D12 (30) | CreeLED C535A-WJN-CU0W0231 | [Newark](https://www.newark.com/search?st=49AC0161) | 49AC0161 | $0.265 | $7.95 | none | 3,067 |  |
-| Stern: D7-D12 (30) | CreeLED C535A-WJN-CU0W0231 | [Arrow](https://www.arrow.com/en/products/c535a-wjn-cu0w0231/cree-led) * | marketplace offer | $0.218 | $6.55 | none | 500 | marketplace (Verical) offer |
+| Stern: D1-D12 (60) | CreeLED C535A-WJN-CU0W0231 | [Mouser](https://www.mouser.com/ProductDetail/941-C535AWJNCU0W0231) | 941-C535AWJNCU0W0231 | $0.260 | $15.60 | none | 10,333 |  |
+| Stern: D1-D12 (60) | CreeLED C535A-WJN-CU0W0231 | [Newark](https://www.newark.com/search?st=49AC0161) | 49AC0161 | $0.261 | $15.66 | none | 3,067 |  |
+| Stern: D1-D12 (60) | CreeLED C535A-WJN-CU0W0231 | [Arrow](https://www.arrow.com/en/products/c535a-wjn-cu0w0231/cree-led) * | marketplace offer | $0.218 | $13.11 | none | 500 | marketplace (Verical) offer |
+| Stern: R1 (5) | Vishay MBA02040C8258FCT00 | [Mouser](https://www.mouser.com/ProductDetail/594-MBA02040C8258FCT) * | 594-MBA02040C8258FCT | $0.470 | $2.35 | 10 % | 4,970 | matches R2's 8.25 ohm; the 8.2 ohm MBA02040C8208FCT00 is the same price |
 | Stern: R2 (5) | YAGEO MF0207FTE52-8R25 | [Mouser](https://www.mouser.com/ProductDetail/603-MF0207FTE52-8R25) * | 603-MF0207FTE52-8R25 | $0.150 | $0.75 | 30 % | 104 | 8.25 ohm; the 8.2 ohm part is out of stock |
 
 Also found and not used:
@@ -105,22 +107,22 @@ Also found and not used:
 - **Sales tax** 8.25 % (Texas) on parts, tariffs and shipping.
 - **Bare boards**: JLCPCB's 10-board quote of 2026-12-12 13:05 (`quote.md`), with JLCPCB's flat 35 % duty.
 - **Not included**: solder, flux, wire, the enclosure, jumper caps, spares.
-- **Parts as in `bom.csv`**, except C1/C2, where the Panasonic ECA-1EM100I (a BOM alternate with 2.5 mm formed leads) is cheaper than the Rubycon and has no tariff, and R2 on the stern light, 8.25 ohm instead of 8.2 (out of stock).
+- **Parts as in `bom.csv`**, except C1/C2, where the Panasonic ECA-1EM100I (a BOM alternate with 2.5 mm formed leads) is cheaper than the Rubycon and has no tariff, and R1 and R2 on the stern light, 8.25 ohm instead of 8.2 (the 8.2 ohm 0207 part is out of stock at Mouser; R1 uses the same value to match).
 - **Green LED and R1 (changed 2026-12-12, from Fable's LED review, `led_alternatives_fable.md`)**: the bow light's green is now Cree C5SMF-GJE-CW34Q7T2 with R1 = 47 ohm (Vishay MBA02040C4709FCT00). Its brightness bin is tight (3.59-5.86 cd, against 2.13-8.2 cd for the C5SMF-GJF-CV0Y0791 it replaces), it matches the red at about 5.2 cd a side, and like the red it has no lead stand-off, so both faces sit at the same height. It costs about $1.32 more for 30. Prices and stock for these two lines were read on Mouser's own pages.
 
 ## Appendix A
 
-### Appendix A: Digi-Key + Mouser (+2.8 %)
+### Appendix A: Digi-Key + Mouser (+3.2 %)
 
 
-Vendors: Digi-Key, Mouser, and JLCPCB for the bare boards. Total $295.07 for 10 boards.
+Vendors: Digi-Key, Mouser, and JLCPCB for the bare boards. Total $306.31 for 10 boards.
 
 | Vendor | Lines | Parts | Tariff surcharges | Shipping | Sales tax | Order total |
 | --- | --- | --- | --- | --- | --- | --- |
 | Digi-Key | 2 | $108.78 | $40.25 | free | $12.29 | **$161.32** |
-| Mouser | 12 | $79.76 | $4.15 | free | $6.92 | **$90.83** |
+| Mouser | 13 | $89.91 | $4.39 | free | $7.78 | **$102.08** |
 | JLCPCB (bare boards) | 1 | $11.20 | $3.92 (35 % duty) | $24.82 | $2.97 | **$42.91** |
-| **All** | | $199.74 | $48.32 | $24.82 | $22.19 | **$295.07** |
+| **All** | | $209.89 | $48.56 | $24.82 | $23.04 | **$306.31** |
 
 **Common parts** (every board, 10 boards): landed $268.40, $26.84 a board
 
@@ -145,12 +147,13 @@ Vendors: Digi-Key, Mouser, and JLCPCB for the bare boards. Total $295.07 for 10 
 | R1 | 5 | Vishay MBA02040C4709FCT00: 47 ohm 1 % metal film, 0204 (green bank) | [Mouser](https://www.mouser.com/ProductDetail/71-MBA02040C4709FCT0) | 71-MBA02040C4709FCT0 | 5 | $0.230 | $1.15 | $0.12 (10 %) | 1,101 |  |
 | R2 | 5 | YAGEO MF0207FTE52-33R: 33 ohm 1 % metal film 0.6 W, 0207 (red bank) | [Mouser](https://www.mouser.com/ProductDetail/603-MF0207FTE52-33R) | 603-MF0207FTE52-33R | 5 | $0.100 | $0.50 | $0.15 (30 %) | 11,539 |  |
 
-**Stern parts** (stern lights only, 5 boards): landed $9.50, $1.90 a board
+**Stern parts** (stern lights only, 5 boards): landed $20.74, $4.15 a board
 
 | Ref | Need | Part | Vendor (link) | Vendor number | Buy | Each | Cost | Tariff | Stock | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| D7-D12 | 30 | CreeLED C535A-WJN-CU0W0231: White LED, 5 mm round, 110 deg, Cree C535A-WJN | [Mouser](https://www.mouser.com/ProductDetail/941-C535AWJNCU0W0231) | 941-C535AWJNCU0W0231 | 30 | $0.260 | $7.80 | none | 10,333 |  |
-| R2 | 5 | YAGEO MF0207FTE52-8R25: 8.25 ohm 1 % metal film 0.6 W, 0207 (white bank) | [Mouser](https://www.mouser.com/ProductDetail/603-MF0207FTE52-8R25) | 603-MF0207FTE52-8R25 | 5 | $0.150 | $0.75 | $0.22 (30 %) | 104 | 8.25 ohm; the 8.2 ohm part is out of stock |
+| D1-D12 | 60 | CreeLED C535A-WJN-CU0W0231: White LED, 5 mm round, 110 deg, Cree C535A-WJN, both faces | [Mouser](https://www.mouser.com/ProductDetail/941-C535AWJNCU0W0231) | 941-C535AWJNCU0W0231 | 60 | $0.260 | $15.60 | none | 10,333 |  |
+| R1 | 5 | Vishay MBA02040C8258FCT00: 8.25 ohm 1 % metal film 0.4 W, 0204 (white bank, battery face) | [Mouser](https://www.mouser.com/ProductDetail/594-MBA02040C8258FCT) | 594-MBA02040C8258FCT | 5 | $0.470 | $2.35 | $0.23 (10 %) | 4,970 | matches R2's 8.25 ohm; the 8.2 ohm MBA02040C8208FCT00 is the same price |
+| R2 | 5 | YAGEO MF0207FTE52-8R25: 8.25 ohm 1 % metal film 0.6 W, 0207 (white bank, USB face) | [Mouser](https://www.mouser.com/ProductDetail/603-MF0207FTE52-8R25) | 603-MF0207FTE52-8R25 | 5 | $0.150 | $0.75 | $0.22 (30 %) | 104 | 8.25 ohm; the 8.2 ohm part is out of stock |
 
 ## No second alternative
 
