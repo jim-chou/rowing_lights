@@ -15,7 +15,7 @@ Nothing here changes `bom.csv` or the schematic. These are proposals.
 | D1-D6 | **C331033** | TOGIALED TJ-L5FCMXHTCGSFLC2G-A5 | 2,245 | $0.05 | Yes | No |
 | D7-D12 | **C6138614** (chosen 2026-12-12; was C331040, before that C6350249) | Cree C5SMF-RJE-CU14QBB2 | 1,454 | $0.15 | Yes | No |
 | D13 | **C88602** | Everlight 333-2UYD/S530-A3-L | 20,758 | $0.04 | Yes | No |
-| R1 (27R) | **C119144** | CCO MF1/8W-27Ω±1% T | 9,607 | $0.01 | Yes | No |
+| R1 (47R) | **C119150** (2026-12-12, RX-7; was C119144, 27R) | CCO MF1/8W-47Ω±1% T | 9,944 | $0.01 | Yes | No |
 | R2 (33R) | **C1375039** (2026-12-12; was C5768266, 15R) | YAGEO MF0207FTE52-33R (600 mW, 0207) | 4,613 | $0.02 | Yes | Yes: to DIN0207 P7.62 (same pad positions) |
 | R3 (3.3k) | **C18724297** (in bom.csv since 2026-12-12; was C1364631) | UNI-ROYAL MF0S4FF3301A50 | 3,748 | $0.01 | Yes | No |
 | R4 (2.0k) | **C18724310** (in bom.csv since 2026-12-12; was C1364910) | UNI-ROYAL MF0S4FF2001A50 | 4,497 | $0.01 | Yes | No |
@@ -73,6 +73,8 @@ Alternatives:
 The README gives no viewing angle for the original. If a wide glow matters more than a bright spot, C7470706 (TONYU DY-333YD-SN-A3(EL), frosted yellow, 100 deg, 631 in stock, db) is the wide option.
 
 ## R1, 27 ohm, green ballast
+
+**Changed 2026-12-12 (user, RX-7): C119150, CCO MF1/8W-47Ω±1% T**, the 47 ohm part in the same series (Extended, 9,944 in stock, $0.011), to match the schematic's 47R for the Cree C5SMF-GJE green. With the TOGIALED green (C331033) the JLCPCB build still fits, the bank runs at about 3.3 mA per LED at 3.7 V and gives about 3.6 cd (2.8-4.3 over the bin; 4.9 on a full cell, 2.7 at 3.4 V), against about 5.2 cd with 27 ohm and the red's 5.3 cd: the green is about a third dimmer than the red. Same method as `led_alternatives_fable.md`. The 27 ohm pick below is kept as the record.
 
 Footprint `R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal`. Dissipation: about 42 mA (6 x 7 mA), so 27 x 0.042² = about 0.05 W.
 

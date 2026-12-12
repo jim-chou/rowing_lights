@@ -18,7 +18,9 @@ Same draft order and options as below (Standard, both sides, 10 boards, white ma
 | Packaging | $0.52 | |
 | **Total** | **$123.21** | **+$6.08** |
 
-Component lines that changed: D7-D12 C6138614 $9.13 (60; was $3.02 for 61 TOGIALED), R2 C1375039 $0.21 (11; was $0.20). The rest as at 14:20. Build time: PCB 24 hours, assembly 4-5 days. Weight 1.35 kg. Nothing saved to the cart.
+Component lines that changed: D7-D12 C6138614 $9.13 (60; was $3.02 for 61 TOGIALED), R2 C1375039 $0.21 (11; was $0.20). The rest as at 14:20.
+
+**After this quote (2026-12-12, RX-7):** R1 in `jlcpcb/bom.csv` changed from C119144 (27 ohm) to C119150 (47 ohm), the same CCO series, size and $0.011 price, both Extended, so the total should not change. Not requoted. Build time: PCB 24 hours, assembly 4-5 days. Weight 1.35 kg. Nothing saved to the cart.
 
 **Landed, same assumptions as below** (shipping about $38, duty 37.5 %, Texas tax 8.25 % on goods and shipping): duty $46.20, tax $13.30, **total $220.71, $22.07 a board** ($260.71, $26.07 a board, with the model's $40 brokerage). With the hand-fitted J1 and SW1 from Mouser ($70.36 for 10): **$29.11 a board**, or $33.11 with brokerage. The battery is not included. At JLCPCB's flat 35 % (the rate it collects when it ships duties paid, below): duty $43.12, **$217.63, $21.76 a board**, $28.80 a board with J1 and SW1.
 
