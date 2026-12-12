@@ -18,8 +18,8 @@ Nothing here changes `bom.csv` or the schematic. These are proposals.
 | R1 (27R) | **C119144** | CCO MF1/8W-27Ω±1% T | 9,607 | $0.01 | Yes | No |
 | R2 (15R) | **C5768266** | YAGEO MF0207FTE52-15R (600 mW, 0207) | 3,467 | $0.02 | Yes | Yes: to DIN0207 P7.62 (same pad positions) |
 | R3 (3.3k) | **C18724297** (in bom.csv since 2026-12-12; was C1364631) | UNI-ROYAL MF0S4FF3301A50 | 3,748 | $0.01 | Yes | No |
-| R4 (2.0k) | **C18724310** (replaces C1364910) | UNI-ROYAL MF0S4FF2001A50 | 4,497 | $0.01 | Yes | No |
-| C1 C2 | **C88807** (replaces C1580384) | Rubycon 25TWL10MEFC5X11 | 14,221 | $0.05 | Yes | No |
+| R4 (2.0k) | **C18724310** (in bom.csv since 2026-12-12; was C1364910) | UNI-ROYAL MF0S4FF2001A50 | 4,497 | $0.01 | Yes | No |
+| C1 C2 | **C88807** (in bom.csv since 2026-12-12; was C1580384) | Rubycon 25TWL10MEFC5X11 | 14,221 | $0.05 | Yes | No |
 | J1 | **none: Digi-Key, hand-soldered** (C3197714 has 0 stock; fallback C86462) | Mill-Max 897-43-004-90-000000 | 0 at JLCPCB | Digi-Key price | n/a | No (TE fallback: pattern matches) |
 | SW1 | **none: hand-fitted, from a distributor** (C5123508 has 0 stock) | Omron V-154-1C25 | 0 at JLCPCB | about $2.20-2.80 (distributors) | n/a | No |
 | U1 | keep C424093 | Microchip MCP73831T-2ACI/OT | 10,525 (db) | $0.77 (db) | Yes | No |
@@ -111,19 +111,19 @@ Alternatives:
 1. **C3406496, YAGEO MFR-12FTF52-3K3.** Metal film, 1 %, 167 mW, D1.9 x L3.4 mm. 4,652 in stock (db), $0.01.
 2. **C119190, CCO MF1/8W-3.3KΩ±1% T.** 125 mW, D1.8 x L3.2 mm. 226 in stock (db).
 
-## R4, 2.0 k, MCP73831 PROG (already chosen)
+## R4, 2.0 k, MCP73831 PROG (changed 2026-12-12)
 
 **C1364910 (Vishay MBA02040C2001FC100)**: 90 in stock, $0.36 (2026-12-12). Enough for 10 boards. It sets the 500 mA charge current, so 1 % matters; it carries almost no power.
 
-**Better-stocked equivalent: C18724310, UNI-ROYAL MF0S4FF2001A50.** Extended. 4,497 in stock, $0.01 (2026-12-12). Metal film, 1 %, 50 ppm/C, 250 mW, D1.9 x L3.3 mm (0204 size). Same tolerance and tempco as the Vishay part, same footprint. It also makes R3 and R4 the same series.
+**Now in bom.csv (2026-12-12): C18724310, UNI-ROYAL MF0S4FF2001A50.** C1364910 has no JLCPCB footprint model, which added a day to the assembly quote, and cost $3.48 for 10 against about $0.15. Extended. 4,497 in stock, $0.01 (2026-12-12). Metal film, 1 %, 50 ppm/C, 250 mW, D1.9 x L3.3 mm (0204 size). Same tolerance and tempco as the Vishay part, same footprint. It also makes R3 and R4 the same series.
 
 Other alternative: **C1369497, YAGEO MFR-12FTF52-2K** (1 %, 167 mW, D1.9 x L3.4 mm, 1,255 in stock, db).
 
-## C1 C2, 10 uF 25 V electrolytic (already chosen)
+## C1 C2, 10 uF 25 V electrolytic (changed 2026-12-12)
 
 **C1580384 (Panasonic ECA-1EM100)**: 76 in stock, $0.17 (2026-12-12). Enough for 20 capacitors, but it has 2.0 mm leads on a 2.5 mm footprint (`CP_Radial_D5.0mm_P2.50mm`), as bom.csv notes.
 
-**Better-stocked equivalent: C88807, Rubycon 25TWL10MEFC5X11.** Extended. 14,221 in stock, $0.05 (2026-12-12). 10 uF 20 %, 25 V, D5 x L11 mm, 2.0 mm lead spacing, 85 C 2000 h: the same size and rating as the Panasonic, from a Japanese maker.
+**Now in bom.csv (2026-12-12): C88807, Rubycon 25TWL10MEFC5X11.** Extended. 14,221 in stock, $0.05 (2026-12-12). 10 uF 20 %, 25 V, D5 x L11 mm, 2.0 mm lead spacing, 85 C 2000 h: the same size and rating as the Panasonic, from a Japanese maker.
 
 - Every stocked 5 mm 10 uF 25 V part at JLCPCB has 2.0 mm leads, so the 2.5 mm footprint means bending the leads out by 0.25 mm each side, as with the Panasonic. JLCPCB inserts THT parts by hand. No footprint change is needed.
 
@@ -211,4 +211,4 @@ What to do: buy the cell separately (bom.csv: Jauch LP523450JU+PCM+2 WIRES 70MM,
 2. **J1:** decided 2026-12-12: the stainless Mill-Max 897-43-004-90-000000 for the best corrosion resistance (1,500 cycles; nothing with a verified higher rating was found), bought at Digi-Key (ED90064-ND) and soldered by hand. A JLCPCB pre-order would hold the board order for about 2-4 weeks (JLCPCB buys at once only when the supplier's lead time is 18 days or less, and the parts must reach its warehouse first). Its JLCPCB part number is removed from bom.csv so a BOM upload leaves it out. Stocked fallback if ever needed: TE 292304-1 (C86462), hole pattern checked.
 3. **SW1:** decided 2026-12-12: the exact lever, Omron V-154-1C25, bought from a distributor (TTI, Mouser under Aratas, or others; about $2.20-2.80 each by aggregator prices, not checked at checkout) and fitted by hand. JLCPCB cannot fit it and does not ship loose parts, so its stocked V-152/V-155/V-156 bring no saving. Its JLCPCB part number is removed from bom.csv so a BOM upload leaves it out. Fallback if none is in stock: V-156-1C25 (Mouser 653-V1561C25, 588 in stock, $3.22 at 10; switches 2 mm higher).
 4. **D7-D12:** decided 2026-12-12: TOGIALED C331040. Open: whether to dim the green (R1) to match.
-5. **R3:** changed to C18724297 on 2026-12-12. Changing **R4** and **C1/C2** to the better-stocked parts is optional.
+5. **R3:** changed to C18724297 on 2026-12-12. **R4:** changed to C18724310 and **C1/C2** to C88807 on 2026-12-12.

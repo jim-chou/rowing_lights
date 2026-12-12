@@ -6,7 +6,7 @@ Website, signed in. Files in `jlcpcb/`: `gerbers.zip` (copy of `../gerbers.zip`)
 
 **Not in the JLCPCB BOM:** J1 (Mill-Max, Digi-Key, hand-soldered), SW1 (Omron V-154-1C25, distributor, hand-fitted) and BT1 (cell). Parts not yet chosen in `bom.csv` were taken from `parts_search.md`: D1-D6 C331033, D13 C88602, R1 C119144.
 
-**Options:** as the bare quote below (white mask, LeadFree HASL, 1.6 mm, 1 oz), plus PCB Assembly: **Standard**, **Both Sides**, PCBA Qty 10, edge rails added by JLCPCB (board becomes 71 x 109 mm), everything else default. All 9 BOM lines matched and confirmed. The placement preview put every part on its pads; THT rotations were not checked closely. C1364910 (R4) has no JLCPCB footprint model, which adds one day; R4's optional change to C18724310 would avoid that and save about $3.
+**Options:** as the bare quote below (white mask, LeadFree HASL, 1.6 mm, 1 oz), plus PCB Assembly: **Standard**, **Both Sides**, PCBA Qty 10, edge rails added by JLCPCB (board becomes 71 x 109 mm), everything else default. All 9 BOM lines matched and confirmed. The placement preview put every part on its pads; THT rotations were not checked closely. C1364910 (R4) has no JLCPCB footprint model, which adds one day; R4 was changed to C18724310 after this quote (2026-12-12), which avoids that and should save about $3; C1/C2 were changed to the Rubycon C88807 the same day (about $2.30 less). `jlcpcb/bom.csv` has both, so it differs from the file quoted.
 
 | Line | Current design (TOGIALED red C331040) | Brighter red (Kingbright C6350249) |
 | --- | --- | --- |
