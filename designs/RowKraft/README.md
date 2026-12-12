@@ -31,6 +31,8 @@ The KiCad project in `combined/kicad/` is **generated** by `gen/build.py` and is
 
 Rectified photos with a grid are in `reference/`. The grid assumes a 50.8 x 101.6 mm board: multiply x readings by 1.083 and y readings by 1.073. The battery-face photos are mirrored so they overlay the USB face.
 
+`reference/water_buffalo_*.jpg` show the predecessor board, Water Buffalo Equipment "Beacon 2-4-11" (same layout and parts), photographed by the user on 2026-12-12. Its yellow mask shows the copper, so the circuit can be traced (see `review/review_2026-12-12.md`, RR-1). They are not rectified.
+
 ## Replacement parts
 | Ref | Part | Why | Where |
 |---|---|---|---|
@@ -69,4 +71,4 @@ Why silver contacts: the LEDs draw 130-600 mA depending on the design. Gold-cont
 | `gen/build.py` | Generates everything under `combined/` (`--help` says how) |
 | `combined/kicad/` | KiCad project, `RowKraft.pretty` (switch and cell footprints), `schematic.pdf`, `board_top.svg` (USB face), `board_bottom.svg` (battery face) |
 | `combined/fab/` | `gerbers.zip`, `bom.csv`, `drc_report.txt` |
-| `reference/` | Rectified photos |
+| `reference/` | Rectified photos of the RowKraft board; unrectified photos of the Water Buffalo predecessor board |
