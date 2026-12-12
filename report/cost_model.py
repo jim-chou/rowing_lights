@@ -53,7 +53,12 @@ def chart_file(name):
 
 # ---- assumptions that do not depend on the design (see "Assumptions and caveats" in the report) ----
 PCB_PRICE = {5: 8, 10: 10, 20: 16, 50: 30, 100: 50, 200: 80}   # bare boards, per batch
-TARIFF_BOARDS, TARIFF_BATTERY, TARIFF_STENCIL = 0.375, 0.35, 0.90
+# Duty, reviewed 2026-12-12 (RowKraft fab/quote.md, CM-6). Boards and stencils: what JLCPCB collects
+# when it ships duties paid (35 % on PCB and SMT, 90 % on stencils, its rates since 2026-03-17, not
+# refunded or topped up), which is what an individual buyer pays. The legal rate for the assembled
+# boards is 37.5 % (HTS 8531.90.30: free + 25 % Section 301 List 3 + 12.5 % forced-labour duty).
+# Battery: Li-ion cells from China, HTS 8507.60, 3.4 % + 25 % Section 301 (since 2026-01-01) + 12.5 %.
+TARIFF_BOARDS, TARIFF_BATTERY, TARIFF_STENCIL = 0.35, 0.409, 0.90
 JLC_SHIP_BASE, JLC_SHIP_PER_BOARD, BROKERAGE = 30.0, 1.0, 40.0
 SALES_TAX = 0.0825
 BOATS = (5, 10, 15, 20, 25, 30, 50, 100)

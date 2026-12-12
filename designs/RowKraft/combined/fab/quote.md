@@ -20,7 +20,7 @@ Same draft order and options as below (Standard, both sides, 10 boards, white ma
 
 Component lines that changed: D7-D12 C6138614 $9.13 (60; was $3.02 for 61 TOGIALED), R2 C1375039 $0.21 (11; was $0.20). The rest as at 14:20. Build time: PCB 24 hours, assembly 4-5 days. Weight 1.35 kg. Nothing saved to the cart.
 
-**Landed, same assumptions as below** (shipping about $38, duty 37.5 %, Texas tax 8.25 % on goods and shipping): duty $46.20, tax $13.30, **total $220.71, $22.07 a board** ($260.71, $26.07 a board, with the model's $40 brokerage). With the hand-fitted J1 and SW1 from Mouser ($70.36 for 10): **$29.11 a board**, or $33.11 with brokerage. The battery is not included.
+**Landed, same assumptions as below** (shipping about $38, duty 37.5 %, Texas tax 8.25 % on goods and shipping): duty $46.20, tax $13.30, **total $220.71, $22.07 a board** ($260.71, $26.07 a board, with the model's $40 brokerage). With the hand-fitted J1 and SW1 from Mouser ($70.36 for 10): **$29.11 a board**, or $33.11 with brokerage. The battery is not included. At JLCPCB's flat 35 % (the rate it collects when it ships duties paid, below): duty $43.12, **$217.63, $21.76 a board**, $28.80 a board with J1 and SW1.
 
 ## 2026-12-12 14:20, assembly, 10 boards, after the R4 and C1/C2 changes
 
@@ -80,19 +80,19 @@ Component lines (current design): C1/C2 $3.36 (20), D1-D6 $3.34 (61), D7-D12 $3.
 
 ## Landed cost, 10 boards (estimate, 2026-12-12)
 
-Assumptions, from `report/cost_model.py` unless stated: duty **37.5 %** of the JLCPCB price for the assembled boards (HTS 8531.90.30.00, CM-6; rate reviewed 2026-12-12, below) and **12.5 %** for the bare boards (reviewed 2026-12-12, below); Texas sales tax 8.25 % on goods and shipping. Shipping: UPS Express Saver (DDP) as estimated by the quote page; for 1.31 kg it was read off the page's estimate at nearby weights ($35.82 at 1.17 kg, $40.29 at 1.69 kg), so **about $38**; the 15:00 quote's 1.35 kg is in the same range. The cost model also adds $40 brokerage; with JLCPCB collecting duty at checkout (DDP) there may be none, so totals are given both ways.
+Assumptions, from `report/cost_model.py` unless stated: duty **35 %** of the JLCPCB price, bare or assembled. That is what JLCPCB collects at checkout when it ships duties paid (DDP), which individual buyers must use: its US table, unchanged since 2026-03-17 (FAQ updated 2026-10-28), gives 35 % for PCB and SMT orders and 90 % for stencils, and JLCPCB neither refunds nor tops up the difference from the actual duty. The legal rates (reviewed below) would be 12.5 % for the bare boards and 37.5 % for the assembled ones; only a company buyer clearing its own customs (CPT) would pay those; Texas sales tax 8.25 % on goods and shipping. Shipping: UPS Express Saver (DDP) as estimated by the quote page; for 1.31 kg it was read off the page's estimate at nearby weights ($35.82 at 1.17 kg, $40.29 at 1.69 kg), so **about $38**; the 15:00 quote's 1.35 kg is in the same range. The cost model also adds $40 brokerage; with JLCPCB collecting duty at checkout (DDP) there may be none, so totals are given both ways.
 
 | | Bare PCB | Assembled, Cree red (15:00 quote) | Assembled, Kingbright red (estimate) |
 | --- | --- | --- | --- |
 | JLCPCB price | $11.20 | $123.21 | $155.25 |
 | Shipping | $24.82 | about $38 | about $38 |
-| Duty (bare 12.5 %, assembled 37.5 %) | $1.40 | $46.20 | $58.22 |
+| Duty (35 %, JLCPCB DDP) | $3.92 | $43.12 | $54.34 |
 | Sales tax (8.25 %) | $2.97 | $13.30 | $15.94 |
-| **Landed boards, no brokerage** | **$40.39** | **$220.71** | **$267.41** |
-| Per board | $4.04 | $22.07 | $26.74 |
+| **Landed boards, no brokerage** | **$42.91** | **$217.63** | **$263.53** |
+| Per board | $4.29 | $21.76 | $26.35 |
 | Parts bought from Mouser, with tax | $116.37 (all parts) | $70.36 (J1, SW1) | $70.36 (J1, SW1) |
-| **All-in, per board** | **$15.68** | **$29.11** | **$33.78** |
-| All-in with $40 brokerage, per board | $19.68 | $33.11 | $37.78 |
+| **All-in, per board** | **$15.93** | **$28.80** | **$33.39** |
+| All-in with $40 brokerage, per board | $19.93 | $32.80 | $37.39 |
 
 The Kingbright column is the 15:00 quote with the Cree reds ($9.13) swapped for the Kingbright reds at their 14:00 price ($41.17 for 60), not a quote of its own. The cell (BT1) is in none of the columns.
 
@@ -107,18 +107,19 @@ The bare boards need every part bought and soldered by hand, so their landed cos
 - IEEPA duties (fentanyl and reciprocal): ended for entries from 24 February 2026, after the Supreme Court ruling of 20 February 2026. The Section 122 surcharge of 10 % expired on 23-24 July 2026.
 - De minimis: still suspended for all countries, so even a small parcel pays duty.
 
-So the bare boards pay **12.5 %** until 9 January 2027 and **37.5 %** after that unless the exclusion is extended again; on this order that is $1.40 against $4.20. Merchandise processing fees on an informal entry (a few dollars) are not counted. The figures come from the Federal Register notice and USTR's PDF plus secondary tariff guides (airliftusa.com's tariff engine gives 37.5 % for multilayer 8534.00.0020 without the exclusion); a customs broker or the carrier decides the actual entry. 
+So, cleared by the buyer, the bare boards would pay **12.5 %** until 9 January 2027 and **37.5 %** after that unless the exclusion is extended again; on this order that is $1.40 against $4.20. Merchandise processing fees on an informal entry (a few dollars) are not counted. The figures come from the Federal Register notice and USTR's PDF plus secondary tariff guides (airliftusa.com's tariff engine gives 37.5 % for multilayer 8534.00.0020 without the exclusion); a customs broker or the carrier decides the actual entry. Shipped duties paid by JLCPCB, as an individual's order must be, they pay JLCPCB's flat 35 % instead ($3.92), so the exclusion saves nothing there. 
 **Customs rate for the assembled boards (reviewed 2026-12-12).** The project classes the assembled board as HTS 8531.90.30.00, "printed circuit assemblies" that are parts of electric visual signalling apparatus (heading 8531), as for a navigation light. From China it pays:
 - Column 1 general rate: free (USITC HTS, current release).
 - Section 301 China List 3, 25 % (9903.88.03): **applies**. 8531.90.30 is on List 3, and none of the 178 exclusions extended to 9 January 2027 names 8531.90 (searched in USTR's exclusion notice).
 - Section 301 forced-labour action, 12.5 % (9903.05.31): **applies**, as far as found. The electronics exemption (US note 52(b), 9903.05.86) is reported to cover computers, phones, network gear and most semiconductors; no source lists 8531, but the list was not read line by line.
 - IEEPA, Section 122 and de minimis: as for the bare boards, above.
 
-So **37.5 %** stands, and the assembled figures above do not change. The rate depends on the classification, which the broker makes. Other headings that could be argued, all also on List 3:
+So the legal rate is **37.5 %**; JLCPCB's flat 35 % (DDP) is $3.08 less on this order, and is what the table above uses. The rate depends on the classification, which the broker makes. Other headings that could be argued, all also on List 3:
 
 | Heading | Basis | Rate from China | Duty on $123.21 | Landed a board, with J1 and SW1 |
 | --- | --- | --- | --- | --- |
-| 8531.90.30 (used) | Part of a signalling light | 0 + 25 + 12.5 = **37.5 %** | $46.20 | $29.11 |
+| JLCPCB DDP (used above) | JLCPCB's flat rate for SMT orders | **35 %** | $43.12 | $28.80 |
+| 8531.90.30 (project's heading) | Part of a signalling light | 0 + 25 + 12.5 = **37.5 %** | $46.20 | $29.11 |
 | 8513.90.40 | Part of a portable battery lamp | 3.5 + 25 + 12.5 = **41 %** | $50.52 | $29.54 |
 | 9405.99.40 | Part of a lamp or lighting fitting | 6 + 25 + 12.5 = **43.5 %** | $53.60 | $29.85 |
 
@@ -142,7 +143,7 @@ The spread is under $1 a board. A finished light (8531.80.90, List 4A at 7.5 %) 
 - R3 and R4 are the Vishay equivalents of the UNI-ROYAL parts JLCPCB fits, which Mouser does not list.
 - The green is the BOM's Cree C5SMF-GJF. JLCPCB fits the TOGIALED straw-hat (C331033) instead.
 - **Mouser order:** with J1 and SW1 ($65.00) the order is $107.50. Shipping is free over $50. Tax is $8.87, so the total is **$116.37**.
-- **All-in, 10 bare boards:** $40.39 landed boards + $116.37 parts = **$156.76, $15.68 a board** ($19.68 with the $40 brokerage on the boards; $15.96 if the exclusion lapses). The assembled boards come to $29.11 a board ($33.11).
+- **All-in, 10 bare boards:** $42.91 landed boards + $116.37 parts = **$159.28, $15.93 a board** ($19.93 with the $40 brokerage on the boards; $15.68 if cleared by the buyer at 12.5 %). The assembled boards come to $28.80 a board ($32.80).
 - **What the difference buys:** the bare boards are about $13 a board cheaper. They need 13 LEDs, 4 resistors, 2 capacitors, J1 and SW1 fitted by hand on every board, plus the SOT-23-5 charger U1, which is the only surface-mount part.
 
 ## 2026-12-12 13:05, bare PCB, 10 boards
