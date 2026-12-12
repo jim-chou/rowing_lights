@@ -1,0 +1,10 @@
+{
+  "name": "combined",
+  "title": "RowKraft Beacon board",
+  "description": "The whole light on one board: 6 red LEDs on the USB face (F.Cu), 6 green on the battery face (B.Cu), MCP73831-type charger, USB-B socket, lid-pressed lever switch and a 1000 mAh pouch cell.",
+  "status": "Generated, placed from photographs and autorouted 2026-12-12. Fab files in combined/fab. Not quoted, not built.",
+  "per_boat": 1,
+  "kicad": "kicad/RowKraft.kicad_pro",
+  "generator": "../gen/build.py",
+  "renders": {"usb_face": "kicad/board_top.svg", "battery_face": "kicad/board_bottom.svg"}
+}

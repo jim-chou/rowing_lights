@@ -1,0 +1,16 @@
+Designator,Qty,Comment,Footprint,Manufacturer,MPN,US distributor,JLCPCB Part #,Alternate
+BT1,1,Protected NCR18650GA in Keystone 1043P,BatteryHolder_Keystone_1043P_Bottom,Keystone,1043P,Digi-Key 36-1043P-ND,C3029535,
+C1 C2,2,10uF 25V,CP_Radial_D5.0mm_P2.50mm,,,,,
+D1 D2 D3 D4 D5 D6 D7 D8 D9 D10 D11 D12,12,GREEN,LED_D5.0mm_Clear,CreeLED,C5SMF-GJF (or 4.8 mm straw-hat green),,,
+D13 D14 D15 D16 D17 D18 D19 D20 D21 D22 D23 D24,12,RED,LED_D5.0mm_Clear,CreeLED,C5SMF-RJF (or 4.8 mm straw-hat red),,,
+D25,1,YELLOW 5mm (CHG),LED_D5.0mm,,,,,
+D26,1,1N5819,D_DO-41_SOD81_P10.16mm_Horizontal,,1N5819,,,
+F1,1,PTC 1.1A hold,Fuse_Bourns_MF-RG300,Bourns,MF-R110,,,
+J1,1,USB-C power only,USB_C_Receptacle_GCT_USB4125-xx-x-0190_6P_TopMnt_Horizontal,GCT,USB4125-GF-A-0190,Digi-Key / Mouser (640-USB4125-GF-A-0190),C5246813,"HRO TYPE-C-31-M-17 (LCSC C283540), same footprint"
+R1 R2 R3 R4 R5 R6 R7 R8 R9 R10 R11 R12,12,27R,R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical,,,,,
+R13 R14 R15 R16 R17 R18 R19 R20 R21 R22 R23 R24,12,100R,R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical,,,,,
+R25,1,1k0,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,,,,,
+R26,1,2k0,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,,,,,
+R27 R28,2,5k1,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,,,,,
+SW1,1,V-154-1C25,SW_Vsize_Flat_Bottom,Omron,V-154-1C25,Digi-Key Z4619-ND,C5123508,"D2VW-5L3-1HS (IP67 sealed, same mounting)"
+U1,1,MCP73831T-2ACI/OT,SOT-23-5_HandSoldering,Microchip,MCP73831T-2ACI/OT,,,

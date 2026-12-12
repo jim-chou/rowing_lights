@@ -1,0 +1,26 @@
+{
+  "name": "assemblyRequired",
+  "title": "assemblyRequired (hand-assembled 18650 light)",
+  "label": "assemblyRequired",
+  "description": "The RowKraft circuit rebuilt so an amateur can solder it in the US: a protected NCR18650GA in a through-hole holder, 12 red and 12 green 5 mm LEDs each with its own resistor, USB-C charging, through-hole parts except the charger IC and the six pads of the USB-C socket. Same 55 x 109 mm outline, switch position and enclosure as RowKraft and d18650. Sized for eight hours.",
+  "status": "Generated 2026-12-12 by gen/build.py (KiCad 7 files, autorouted). Netlist and board agree, no unconnected nets, no copper or courtyard DRC errors. Not built. The Keystone 1043P footprint is not yet checked against the maker's drawing.",
+  "based_on": "RowKraft",
+  "boards": ["combined"],
+  "sim": "sim/runtime_model.py",
+  "key_figures": {
+    "note": "From sim/runtime_model.py, +/-15 %.",
+    "cell": {
+      "reference": "Panasonic/Sanyo NCR18650GA, protected (for example Keeppower P1835J), about 69 x 18.6 mm",
+      "rated_mAh": 3300,
+      "typical_mAh": 3450,
+      "modelled_mAh": 3350,
+      "holder": "Keystone 1043P, through-hole, takes protected-length cells"
+    },
+    "leds": {"red": 12, "green": 12, "red_resistor_ohm": 100, "green_resistor_ohm": 27, "ballast": "one resistor per LED"},
+    "cell_current_start_mA": 565,
+    "mean_current_mA": {"red": 184, "green": 181},
+    "runtime_h": 8.8,
+    "runtime_green_above_quarter_h": 8.1,
+    "target_h": 8
+  }
+}

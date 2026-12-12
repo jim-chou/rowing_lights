@@ -1,0 +1,3 @@
+(fp_lib_table
+  (lib (name "assemblyRequired")(type "KiCad")(uri "${KIPRJMOD}/assemblyRequired.pretty")(options "")(descr ""))
+)

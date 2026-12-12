@@ -1,0 +1,15 @@
+{
+  "name": "RowKraft",
+  "title": "RowKraft Beacon (reverse engineered)",
+  "label": "RowKraft",
+  "description": "The c.2012 RowKraft Beacon bow light, traced from six photographs of a real board onto its measured 55 x 109 mm outline, with replacement parts chosen for corrosion resistance: stainless-shell USB-B socket and an unsealed Omron lever switch with a stainless lever. One board, red on the USB face and green on the battery face. A reference for the other designs, not a proposal.",
+  "status": "Generated 2026-12-12 by gen/build.py (KiCad 7 files, autorouted). Netlist and board agree, no unconnected nets, no copper DRC errors. Not built. Trace routing is not the original's, which is hidden under the mask.",
+  "boards": ["combined"],
+  "key_figures": {
+    "note": "From assemblyRequired/sim/runtime_model.py, +/-15 %.",
+    "cell": {"reference": "603450 Li-polymer pouch with protection board, 1000 mAh, soldered"},
+    "leds": {"red": 6, "green": 6, "red_resistor_ohm": 15, "green_resistor_ohm": 27, "ballast": "one shared resistor per colour"},
+    "cell_current_start_mA": 180,
+    "runtime_h": 7.4
+  }
+}

@@ -1,0 +1,13 @@
+Designator,Qty,Comment,Footprint,Manufacturer,MPN,US distributor,JLCPCB Part #,Alternate
+BT1,1,603450 LiPo 1000mAh +PCM,LiPo_603450_WirePads,,,,,
+C1 C2,2,10uF 25V,CP_Radial_D5.0mm_P2.50mm,,,,,
+D1 D2 D3 D4 D5 D6,6,Green straw-hat,LED_D5.0mm_Clear,,,,,
+D7 D8 D9 D10 D11 D12,6,Red straw-hat,LED_D5.0mm_Clear,,,,,
+D13,1,"Yellow 5mm, charging",LED_D5.0mm,,,,,
+J1,1,USB-B,USB_B_OST_USB-B1HSxx_Horizontal,Mill-Max,897-43-004-90-000000,Digi-Key ED90064-ND,C3197714,
+R1,1,27R,R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal,,,,,
+R2,1,15R,R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal,,,,,
+R3,1,3k3,R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal,,,,,
+R4,1,2k0,R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal,,,,,
+SW1,1,V-154-1C25,SW_Vsize_Flat_Bottom,Omron,V-154-1C25,Digi-Key Z4619-ND,C5123508,"D2VW-5L3-1HS (IP67 sealed, same mounting)"
+U1,1,MCP73831T-2ACI/OT,SOT-23-5,Microchip,MCP73831T-2ACI/OT,,,

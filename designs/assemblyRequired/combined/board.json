@@ -1,0 +1,10 @@
+{
+  "name": "combined",
+  "title": "assemblyRequired board",
+  "description": "The whole light on one board: 12 red LEDs on the USB face (F.Cu), 12 green on the battery face (B.Cu), each with a stand-up resistor; MCP73831 charger, USB-C socket, PTC fuse and Schottky against a reversed cell, lid-pressed lever switch, protected 18650 in a Keystone 1043P holder on the battery face.",
+  "status": "Generated, placed and autorouted 2026-12-12. Fab files in combined/fab. Not quoted, not built.",
+  "per_boat": 1,
+  "kicad": "kicad/assemblyRequired.kicad_pro",
+  "generator": "../gen/build.py",
+  "renders": {"usb_face": "kicad/board_top.svg", "battery_face": "kicad/board_bottom.svg"}
+}
