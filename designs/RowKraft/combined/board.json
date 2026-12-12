@@ -6,5 +6,39 @@
   "per_boat": 1,
   "kicad": "kicad/RowKraft.kicad_pro",
   "generator_retired": "../gen/build.py (KiCad 7; retired 2026-12-12, RR-6)",
-  "renders": {"usb_face": "kicad/board_top.svg", "battery_face": "kicad/board_bottom.svg"}
+  "renders": {"usb_face": "kicad/board_top.svg", "battery_face": "kicad/board_bottom.svg"},
+  "builds": {
+    "note": "One board, several builds: each build is a parts list for the same gerbers (fab/gerbers.zip). fab/bom.csv is the base build and matches the schematic; a build in fab/<build>/ differs from it only in the refs it lists, which common/fab/variant_check.py checks for builds with the base's columns.",
+    "bow": {
+      "bom": "fab/bom.csv",
+      "description": "Bow light, hand-assembled from distributor parts (parts_sourcing.md): green D1-D6 with R1 47 ohm, red D7-D12 with R2 33 ohm. Matches the schematic."
+    },
+    "jlcpcb": {
+      "bom": "fab/jlcpcb/bom.csv",
+      "cpl": "fab/jlcpcb/cpl.csv",
+      "gerbers": "fab/jlcpcb/gerbers.zip",
+      "description": "Bow light assembled by JLCPCB (quote.md): TOGIALED green C331033 in place of the Cree green (RX-7); BT1, J1 and SW1 are fitted by hand and are not in its BOM. JLCPCB's columns, so not checked by variant_check.py."
+    },
+    "stern": {
+      "bom": "fab/stern/bom.csv",
+      "variant_of": "bow",
+      "differs": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8",
+        "D9",
+        "D10",
+        "D11",
+        "D12",
+        "R1",
+        "R2"
+      ],
+      "description": "Stern light, hand-assembled (RX-10, stern_white.md): Cree C535A-WJN white in all twelve positions, R1 and R2 both 8.25 ohm. Same board and gerbers as the bow light."
+    }
+  }
 }

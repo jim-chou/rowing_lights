@@ -19,7 +19,7 @@ Every other 5 mm white in JLCPCB's database is a 15-45 deg lamp; there is no ova
 
 ## Resistors and currents
 
-Each bank is six LEDs in parallel on one resistor, both banks switched together, as on the nav light. Model: the RowKraft runtime model (`designs/assemblyRequired/sim/runtime_model.py`) with a white InGaN curve of 3.2 V at 20 mA, 1000 mAh LiPo, 0.2 ohm in the cell and switch; a low-Vf batch is 0.35 V lower. Intensity taken as proportional to current to the power 0.9.
+Each bank is six LEDs in parallel on one resistor, both banks switched together, as on the nav light. Model: the RowKraft runtime model (`designs/RowKraft/sim/runtime_model.py`, moved from the assemblyRequired design when it was deleted on 2026-12-12) with a white InGaN curve of 3.2 V at 20 mA, 1000 mAh LiPo, 0.2 ohm in the cell and switch; a low-Vf batch is 0.35 V lower. Intensity taken as proportional to current to the power 0.9.
 
 | R per bank | Per LED, full cell | at 3.7 V | Low-Vf batch, full cell | Runtime to 3.0 V, 12 LEDs | 6 LEDs only |
 | --- | --- | --- | --- | --- | --- |

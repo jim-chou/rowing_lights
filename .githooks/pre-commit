@@ -1,12 +1,23 @@
 #!/bin/sh
-# Refuse a commit whose staged schematic changes leave netlist.md, schematic.png or netlabels.png out of date.
+# Refuse a commit whose staged schematic changes leave netlist.md, schematic.png or netlabels.png out of date,
+# or that leaves a design variant differing from its base where its board.json does not say so.
 # Enable once per clone:  git config core.hooksPath .githooks
 top=$(git rev-parse --show-toplevel)
 py="$top/.venv/Scripts/python.exe"; [ -x "$py" ] || py="$top/.venv/bin/python"; [ -x "$py" ] || py=python
 schs=$(git diff --cached --name-only --diff-filter=ACM -- '*.kicad_sch' | grep -v '/.history/')
 lays=$(git diff --cached --name-only --diff-filter=ACM -- '*netlabels.json')
-[ -z "$schs$lays" ] && exit 0
 status=0
+# design variants (designs/README.md, "Variants"): check the staged boards, netlists and parts lists
+vars=$(git diff --cached --name-only -- 'designs/*/*/board.json' 'designs/*netlist.md' 'designs/*.kicad_pcb' 'designs/*bom.csv')
+if [ -n "$vars" ]; then
+  out=$("$py" -I "$top/common/fab/variant_check.py" --staged 2>&1) || {
+    echo "pre-commit: a design variant differs from its base where its board.json does not say so:"
+    echo "$out" | sed 's/^/  /'
+    echo "  Run: .venv/Scripts/python.exe common/fab/variant_check.py"
+    status=1; }
+  echo "$out" | grep '^warning:' | sed 's/^/pre-commit: /'
+fi
+[ -z "$schs$lays" ] && exit $status
 for s in $schs; do
   d=$(dirname "$s")
   # only projects that keep a netlist.md (staged or on disk)

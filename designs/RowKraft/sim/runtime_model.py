@@ -1,8 +1,9 @@
 """Runtime model for the RowKraft-pattern lights: a Li-ion cell feeding resistor-ballasted red and green LEDs.
 
-    python designs/assemblyRequired/sim/runtime_model.py
+    python designs/RowKraft/sim/runtime_model.py
 
-Prints, for the original RowKraft board and for assemblyRequired, the starting current, the mean current per
+Prints, for the original RowKraft board and for the protected-18650 cases (the assemblyRequired design, deleted
+2026-12-12; its files are in git history), the starting current, the mean current per
 colour, the hours until the cell reaches 3.0 V under load and the hours until green falls to a quarter of its
 starting current. Writes nothing. The LED curves are generic fits (red AlInGaP about 2.07 V at 20 mA, green InGaN
 about 3.25 V at 20 mA) and the cell curve is a low-rate NCR18650GA-style open-circuit curve, so read the results

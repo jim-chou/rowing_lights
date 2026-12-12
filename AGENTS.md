@@ -25,6 +25,10 @@ How to do the recurring jobs in this repository, and the things that went wrong 
 
 - **Edge zone (d18650):** every part's courtyard stays at least 4 mm from the two long edges, x 4.8–51.8 (`design.json`, `edge_keepout`). DRC does not check it: check the courtyards after placing or moving a part. The cell holder BT1 (x 4.76) is the only one past it, on purpose (FID2 moved inside on 2026-12-12, DL-27). The top and bottom edges have no such zone: the USB-C mouths sit flush with the top edge.
 
+## Variants
+
+A minor variation (other parts on the same board, or a changed layout such as USB-C in place of USB-B) is a build or a board variant inside the same design, not a new design folder or a git branch: `designs/README.md`, "Variants", has the layout. After changing a board that has a variant, or a variant itself, run `.venv/Scripts/python.exe common/fab/variant_check.py`; the pre-commit hook runs it too. A real difference goes in the variant's `differs` list in the same commit; a fix made to the base is ported to the variant (then update `base_commit`), not left behind. Example: RowKraft's `combined/fab/stern/` (build) and `combined_usbc/` (board variant).
+
 ## JLCPCB quotes
 
 Use the website, in the built-in browser pane (the `mcp__Claude_Browser__*` tools), with the steps below. The user asked for whichever is faster, and it is the website (compared 2026-12-10): the gerber upload takes about the same time (22 s against about 25 s), but every later step can be scripted in the background, while JLCPCB's desktop app, JLCONE (`%LOCALAPPDATA%\Programs\JLCONE\JLCONE.exe`), needs full control of the screen for its upload button and a click and a screenshot per step. JLCONE shows the same form and the same cart. JLCPCB advertises $1-20 off orders placed in it, but on 2026-12-10 the cart came to the same total in both. If you do use JLCONE, keep its window, and any dialog it opens, on the InnoView display (move them with user32 `SetWindowPos`); the user signs in. Record every quote in the board's `fab/jlcpcb/quote.md`, then update the costs (below).

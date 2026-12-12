@@ -1,9 +1,9 @@
-"""RETIRED 2026-12-12: both designs that used it (RowKraft RR-6, assemblyRequired AR-11) were converted to KiCad 10,
+"""RETIRED 2026-12-12: both designs that used it (RowKraft RR-6, assemblyRequired AR-11, a design deleted on 2026-12-12) were converted to KiCad 10,
 and their KiCad files are now the source. Kept as the record of how they were first made.
 
 Helpers that generate a KiCad schematic and board from a Python description.
 
-Not run on its own: designs/RowKraft/gen/build.py and designs/assemblyRequired/gen/build.py import it.
+Not run on its own: designs/RowKraft/gen/build.py imports it (as did designs/assemblyRequired/gen/build.py, deleted 2026-12-12).
 Needs KiCad's Python (pcbnew), kicad-cli, the stock KiCad symbol and footprint libraries, and for routing
 Java, xvfb-run and a Freerouting jar named by the FREEROUTING_JAR environment variable.
 Written against KiCad 7.0 on Linux; newer KiCad opens the files it writes.

@@ -1,0 +1,15 @@
+{
+  "name": "combined_usbc",
+  "title": "RowKraft Beacon board, USB-C",
+  "description": "The RowKraft board with a USB-C socket in place of the USB-B J1. Everything else stays as on the combined board.",
+  "status": "Copied from combined/kicad on 2026-12-12 (base_commit). The USB-C socket is not drawn yet, so the board is still identical to combined. No fab files yet.",
+  "per_boat": 1,
+  "kicad": "kicad/RowKraft.kicad_pro",
+  "renders": {"usb_face": "kicad/board_top.svg", "battery_face": "kicad/board_bottom.svg"},
+  "variant_of": {
+    "board": "combined",
+    "base_commit": "cff23e1",
+    "note": "common/fab/variant_check.py compares this board with combined: parts, pins and nets from netlist.md, and footprint positions from the .kicad_pcb. Only the refs and nets listed here may differ. When the USB-C socket is drawn, list J1, the CC resistors and their nets. After porting a change from combined, set base_commit to the commit ported from.",
+    "differs": {"refs": [], "nets": []}
+  }
+}
