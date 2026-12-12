@@ -6,7 +6,9 @@ Prints, for the original RowKraft board and for assemblyRequired, the starting c
 colour, the hours until the cell reaches 3.0 V under load and the hours until green falls to a quarter of its
 starting current. Writes nothing. The LED curves are generic fits (red AlInGaP about 2.07 V at 20 mA, green InGaN
 about 3.25 V at 20 mA) and the cell curve is a low-rate NCR18650GA-style open-circuit curve, so read the results
-as +/-15 %. The protected cell is modelled as 3350 mAh with 0.15 ohm including its protection board.
+as +/-15 %. The protected cell is modelled as 3350 mAh with 0.15 ohm including its protection board, plus
+0.2 ohm for the PTC fuse F1 (Bourns MF-R110, about 0.1-0.31 ohm). Also prints the worst green LED current on a full
+cell for a low-voltage batch (forward voltage 0.35 V under the typical curve), against the C5SMF-GJF's 35 mA maximum.
 Takes no arguments.
 """
 import sys
@@ -52,5 +54,12 @@ def report(name,log,n_red,n_grn):
     return h,hu
 if __name__ == '__main__':
     report('RowKraft 1000 mAh, 6R/15R + 6G/27R', run(1000, 6, 15, 6, 27, r_int=0.2, shared=True), 6, 6)
+    R_CELL, R_FUSE = 0.15, 0.2
+    LOW_GRN = (GRN[0] - 0.35,) + GRN[1:]
     for n in (6, 8, 10, 12):
-        report('protected 18650, %d+%d, 100R/27R' % (n, n), run(3350, n, 100, n, 27, r_int=0.15), n, n)
+        for rg in (27, 33):
+            log = run(3350, n, 100, n, rg, r_int=R_CELL + R_FUSE)
+            report('protected 18650, %d+%d, 100R/%dR' % (n, n, rg), log, n, n)
+    for rg in (27, 33):
+        worst = i_led(LOW_GRN, 4.18 - 0.5 * (R_CELL + R_FUSE), rg) * 1000
+        print('worst green LED current, full cell, low-Vf batch, %dR: %4.1f mA (C5SMF-GJF maximum 35 mA)' % (rg, worst))
