@@ -17,7 +17,7 @@ Nothing here changes `bom.csv` or the schematic. These are proposals.
 | D13 | **C88602** | Everlight 333-2UYD/S530-A3-L | 20,758 | $0.04 | Yes | No |
 | R1 (27R) | **C119144** | CCO MF1/8W-27Ω±1% T | 9,607 | $0.01 | Yes | No |
 | R2 (15R) | **C5768266** | YAGEO MF0207FTE52-15R (600 mW, 0207) | 3,467 | $0.02 | Yes | Yes: to DIN0207 P7.62 (same pad positions) |
-| R3 (3.3k) | **C18724297** (replaces C1364631) | UNI-ROYAL MF0S4FF3301A50 | 3,748 | $0.01 | Yes | No |
+| R3 (3.3k) | **C18724297** (in bom.csv since 2026-12-12; was C1364631) | UNI-ROYAL MF0S4FF3301A50 | 3,748 | $0.01 | Yes | No |
 | R4 (2.0k) | **C18724310** (replaces C1364910) | UNI-ROYAL MF0S4FF2001A50 | 4,497 | $0.01 | Yes | No |
 | C1 C2 | **C88807** (replaces C1580384) | Rubycon 25TWL10MEFC5X11 | 14,221 | $0.05 | Yes | No |
 | J1 | **none: Digi-Key, hand-soldered** (C3197714 has 0 stock; fallback C86462) | Mill-Max 897-43-004-90-000000 | 0 at JLCPCB | Digi-Key price | n/a | No (TE fallback: pattern matches) |
@@ -100,11 +100,11 @@ Alternatives:
 1. **C1373930, YAGEO MFR50SFTE52-15R.** Metal film, 1 %, 500 mW, D2.4 x L6.3 mm (0207 size). 1,002 in stock, $0.02.
 2. **C5200381, TyoHM RD1/4WS15RJT/B.** The only 0204-size choice: carbon film, 5 %, 250 mW, D1.7 x L3.5 mm. 4,300 in stock (db), $0.01. It would run at **112 % of its rating** on a full cell (about 100 % at 3.7 V). Not recommended. The original board may have used a part like this; it was not identified.
 
-## R3, 3.3 k, charge LED resistor (already chosen, now out of stock)
+## R3, 3.3 k, charge LED resistor (changed 2026-12-12)
 
 **C1364631 (Vishay MBA02040C3301FC100) is now 0 in stock** (pre-order, minimum 22, 2026-12-12). It had 100 on 2026-12-08. Dissipation is about 2.4 mW.
 
-**Pick: C18724297, UNI-ROYAL MF0S4FF3301A50.** Extended. 3,748 in stock, $0.01 (2026-12-12). Metal film, 1 %, 50 ppm/C, 250 mW, D1.9 x L3.3 mm (0204 size). Same footprint, far more than enough rating.
+**Pick, now in bom.csv (2026-12-12): C18724297, UNI-ROYAL MF0S4FF3301A50.** Extended. 3,748 in stock, $0.01 (2026-12-12). Metal film, 1 %, 50 ppm/C, 250 mW, D1.9 x L3.3 mm (0204 size). Same footprint, far more than enough rating.
 
 Alternatives:
 
@@ -211,4 +211,4 @@ What to do: buy the cell separately (bom.csv: Jauch LP523450JU+PCM+2 WIRES 70MM,
 2. **J1:** decided 2026-12-12: the stainless Mill-Max 897-43-004-90-000000 for the best corrosion resistance (1,500 cycles; nothing with a verified higher rating was found), bought at Digi-Key (ED90064-ND) and soldered by hand. A JLCPCB pre-order would hold the board order for about 2-4 weeks (JLCPCB buys at once only when the supplier's lead time is 18 days or less, and the parts must reach its warehouse first). Its JLCPCB part number is removed from bom.csv so a BOM upload leaves it out. Stocked fallback if ever needed: TE 292304-1 (C86462), hole pattern checked.
 3. **SW1:** decided 2026-12-12: the exact lever, Omron V-154-1C25, bought from a distributor (TTI, Mouser under Aratas, or others; about $2.20-2.80 each by aggregator prices, not checked at checkout) and fitted by hand. JLCPCB cannot fit it and does not ship loose parts, so its stocked V-152/V-155/V-156 bring no saving. Its JLCPCB part number is removed from bom.csv so a BOM upload leaves it out. Fallback if none is in stock: V-156-1C25 (Mouser 653-V1561C25, 588 in stock, $3.22 at 10; switches 2 mm higher).
 4. **D7-D12:** decided 2026-12-12: TOGIALED C331040. Open: whether to dim the green (R1) to match.
-5. **R3** must change (its part is now out of stock). Changing **R4** and **C1/C2** to the better-stocked parts is optional.
+5. **R3:** changed to C18724297 on 2026-12-12. Changing **R4** and **C1/C2** to the better-stocked parts is optional.
