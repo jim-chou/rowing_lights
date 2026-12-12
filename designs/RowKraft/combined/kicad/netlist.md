@@ -44,7 +44,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
   - pins: 1 VBUS → VBUS; 2 D- → not connected; 3 D+ → not connected; 4 GND → GND; 5 Shield → GND
 - **R1** · 27R · `Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal`
   - pins: 1 → VSW; 2 → GRN_A
-- **R2** · 15R · `Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal`
+- **R2** · 15R · `Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal`
   - pins: 1 → VSW; 2 → RED_A
 - **R3** · 3k3 · `Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal`
   - pins: 1 → VBUS; 2 → CHG_A

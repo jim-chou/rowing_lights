@@ -38,7 +38,7 @@ Rectified photos with a grid are in `reference/`. The grid assumes a 50.8 x 101.
 ## Replacement parts
 | Ref | Part | Why | Where |
 |---|---|---|---|
-| J1 | Mill-Max 897-43-004-90-000000 | Only full-size USB-B through-hole socket found with a stainless steel shell; 30 uin gold over nickel contacts | Digi-Key ED90064-ND; LCSC C3197714 (no stock when checked) |
+| J1 | Mill-Max 897-43-004-90-000000 | Only full-size USB-B through-hole socket found with a stainless steel shell; 30 uin gold over nickel contacts. Decided 2026-12-12: bought at Digi-Key and soldered by hand (a JLCPCB pre-order would hold the board order 2-4 weeks) | Digi-Key ED90064-ND; LCSC C3197714 (no stock when checked) |
 | J1 fallback | Samtec USBR-B-S-S-O-TH | 30 uin gold, 15 N high-retention; nickel-plated steel shell | Digi-Key, Arrow |
 | SW1 | Omron V-154-1C25 | Unsealed (IP40), stainless simulated-roller lever, silver 15 A contacts, .187 in tabs like the original, same 22.2 x 10.3 mm mounting | Digi-Key Z4619-ND; LCSC C5123508 |
 | SW1 fallback | Omron D3V-164-1C25 | Same outline and stainless lever, 16 A silver | TME; Digi-Key number not found |
@@ -53,12 +53,12 @@ Why silver contacts: the LEDs draw 130-600 mA depending on the design. Gold-cont
 - **BT1** (Jauch LP523450JU+PCM+2 WIRES 70MM, Digi-Key 1908-LP523450JU+PCM+2WIRES70MM-ND) comes from search results only: about 1,000 in stock, rated 950 mAh, 52.5 x 34.8 x 5.8 mm. **Unverified.** Distributors carry no 603450-size 1000 mAh cell with wire leads, so this is the nearest size. Check its stock, drawing and lead length before ordering.
 
 Choices and things to check:
-- **R2 (15 ohm, red bank)** dissipates about 0.28 W on a full cell (137 mA). A 1/8 W 0204 part is too small for it, so all four resistors are Vishay MBA 0204, rated 0.4 W in the same 3.6 x 1.6 mm body. Vishay SFR16S (0.5 W) is end of life. LCSC has no 15 ohm part of that rating in this size.
-- **Red LEDs:** Kingbright WP9294SEC/J3 is a 4.8 mm straw-hat-style lens, water clear, 130 deg. It is the closest stocked part found.
+- **R2 (15 ohm, red bank)** dissipates about 0.28 W on a full cell (137 mA). A 1/8 W 0204 part is too small for it, so all four resistors are Vishay MBA 0204, rated 0.4 W in the same 3.6 x 1.6 mm body. Vishay SFR16S (0.5 W) is end of life. LCSC has no 15 ohm part of that rating in this size. **Changed 2026-12-12:** R2 is now an 0207-size part, YAGEO MF0207FTE52-15R (0.6 W, LCSC C5768266, in stock), on KiCad's `R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal` footprint. The pads and tracks stay where they were; the body is 6.3 x 2.4 mm, 0.26 mm clear of D10's courtyard. Other JLCPCB picks are in `combined/fab/parts_search.md`.
+- **Red LEDs:** TOGIALED TJ-L5FCMXHTFCSFLC2R-A5 (LCSC C331040, $0.05, well stocked), 5 mm straw-hat, water clear, 110 deg, the same family as the green; chosen on 2026-12-12 in place of the Kingbright WP9294SEC/J3 (4.8 mm, 130 deg, 700 mcd, $0.71, 228 in stock), which is now the Alternate. It is about half as bright, so the red bank gives roughly 40 % of the green's intensity instead of about 70 % (typical datasheet figures; `combined/fab/parts_search.md`).
 - **Green LEDs:** no distributor stocks a wide-angle round InGaN green. Cree C5SMF-GJF (oval, about 110 x 40 deg, the same part as assemblyRequired) is the substitute; fit it with the wide axis horizontal. The like-for-like straw-hats are the TOGIALED parts listed in Alternate (LCSC only).
 - **LED maximum currents were not checked:** red runs at about 23 mA, green about 7 mA. No datasheet was opened.
 - **C1, C2:** ECA-1EM100I has 2.5 mm formed leads to match the footprint. The LCSC number is the 2.0 mm straight-lead version.
-- **SW1:** Mouser now lists the V-154-1C25 under the brand Aratas (89 in stock). It is not marked obsolete.
+- **SW1:** Mouser now lists the V-154-1C25 under the brand Aratas (89 in stock). It is not marked obsolete. **Decided 2026-12-12:** keep the V-154's exact lever, bought from a distributor and fitted by hand; JLCPCB has none in stock, cannot fit it and does not ship loose parts, so its part number is left out of the JLCPCB columns of bom.csv. Fallback: V-156-1C25 (switches about 2 mm higher).
 - `gen/build.py` writes its own `bom.csv`. Running it again would overwrite these part numbers unless the script is updated to match.
 
 ## Estimated cycle life
@@ -77,6 +77,11 @@ Choices and things to check:
 
 ## Silkscreen
 The RowKraft name and copyright are not on this board: the "RowKraft", "Beacon", "LLC", "rowkraft.com" and "(c)2012" text copied from the photos was removed on 2026-12-12, at the user's request. The USB face's empty middle now reads "Reverse-Engineered from RowKraft Beacon and Water Buffalo lights". The functional labels (Green, Red, On: Charging, Off: Complete) stay. The board's stackup (Board Setup) gives white solder mask, black silkscreen and lead-free HASL, as on the original and in the JLCPCB quote, so the 3D view and the gerber job file show them.
+
+## 3D models
+KiCad's installed library has no model for the USB-B socket or the V-size switch (2026-12-12):
+- **J1:** LCSC's own model of the Mill-Max 897-43-004-90-000000 (C3197714), from the **JLCEDA/EasyEDA Official Library** (https://lceda.cn/, https://easyeda.com). JLCEDA/EasyEDA holds its copyright and does not license it for redistribution, so it is not committed: `combined/kicad/3dmodels/lcsc/` is git-ignored, and `combined/kicad/3dmodels/fetch_lcsc_models.py` downloads it there. Without it J1 shows no model; its second, hidden model is a box-built stand-in that can be shown instead.
+- **SW1:** the EasyEDA library has no model for C5123508, so `combined/kicad/3dmodels/make_models.py` draws one from Omron's V-series dimensions and the footprint: the 27.8 x 15.9 x 10.3 mm body on the battery face, the simulated-roller lever as drawn on the footprint's B.Fab layer, the COM and NO tabs bent to their pads, and the two screws and nuts. It writes the J1 stand-in too.
 
 ## Checks run
 KiCad 10, 2026-12-12, after the conversion:

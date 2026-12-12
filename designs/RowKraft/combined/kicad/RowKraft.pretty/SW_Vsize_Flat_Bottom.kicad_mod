@@ -25,4 +25,15 @@
  (fp_line (start -13.437 9.910) (end -15.205 -6.898) (stroke (width 0.05) (type solid)) (layer "B.CrtYd"))
  (pad "" thru_hole circle (at -23.875 -0.110) (size 1.9 1.9) (drill 1) (layers "*.Cu" "*.Mask"))
  (pad "" thru_hole circle (at -14.675 13.360) (size 1.9 1.9) (drill 1) (layers "*.Cu" "*.Mask"))
+ (model "${KIPRJMOD}/3dmodels/SW_V_SimRoller_Bottom.wrl"
+  (offset
+   (xyz 0 0 0)
+  )
+  (scale
+   (xyz 1 1 1)
+  )
+  (rotate
+   (xyz 0 0 0)
+  )
+ )
 )

@@ -1,8 +1,8 @@
 ** Drc report for RowKraft.kicad_pcb **
-** Created on 2026-12-12T13:14:19 **
+** Created on 2026-12-12T13:28:32 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 30 DRC violations **
+** Found 29 DRC violations **
 [pth_inside_courtyard]: PTH inside courtyard
     Local override; error
     @(126.6500 mm, 64.2800 mm): PTH pad 1 [/VBUS] of J1
@@ -53,9 +53,6 @@
 [lib_footprint_mismatch]: Footprint 'R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'
     Local override; warning
     @(131.3900 mm, 92.8900 mm): Footprint R3
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'
-    Local override; warning
-    @(142.5900 mm, 84.1700 mm): Footprint R2
 [lib_footprint_mismatch]: Footprint 'LED_D5.0mm_Clear' does not match copy in library 'LED_THT'
     Local override; warning
     @(146.3300 mm, 112.0100 mm): Footprint D11
