@@ -80,7 +80,7 @@ Component lines (current design): C1/C2 $3.36 (20), D1-D6 $3.34 (61), D7-D12 $3.
 
 ## Landed cost, 10 boards (estimate, 2026-12-12)
 
-Assumptions, from `report/cost_model.py` unless stated: duty **37.5 %** of the JLCPCB price for the assembled boards (the project's figure for HTS 8531.90.30.00, CM-6, unverified) and **12.5 %** for the bare boards (reviewed 2026-12-12, below); Texas sales tax 8.25 % on goods and shipping. Shipping: UPS Express Saver (DDP) as estimated by the quote page; for 1.31 kg it was read off the page's estimate at nearby weights ($35.82 at 1.17 kg, $40.29 at 1.69 kg), so **about $38**. The cost model also adds $40 brokerage; with JLCPCB collecting duty at checkout (DDP) there may be none, so totals are given both ways.
+Assumptions, from `report/cost_model.py` unless stated: duty **37.5 %** of the JLCPCB price for the assembled boards (HTS 8531.90.30.00, CM-6; rate reviewed 2026-12-12, below) and **12.5 %** for the bare boards (reviewed 2026-12-12, below); Texas sales tax 8.25 % on goods and shipping. Shipping: UPS Express Saver (DDP) as estimated by the quote page; for 1.31 kg it was read off the page's estimate at nearby weights ($35.82 at 1.17 kg, $40.29 at 1.69 kg), so **about $38**. The cost model also adds $40 brokerage; with JLCPCB collecting duty at checkout (DDP) there may be none, so totals are given both ways.
 
 | | Bare PCB | Assembled, current | Assembled, Kingbright red |
 | --- | --- | --- | --- |
@@ -104,7 +104,22 @@ The bare boards need every part bought and soldered by hand, so their landed cos
 - IEEPA duties (fentanyl and reciprocal): ended for entries from 24 February 2026, after the Supreme Court ruling of 20 February 2026. The Section 122 surcharge of 10 % expired on 23-24 July 2026.
 - De minimis: still suspended for all countries, so even a small parcel pays duty.
 
-So the bare boards pay **12.5 %** until 9 January 2027 and **37.5 %** after that unless the exclusion is extended again; on this order that is $1.40 against $4.20. Merchandise processing fees on an informal entry (a few dollars) are not counted. The figures come from the Federal Register notice and USTR's PDF plus secondary tariff guides (airliftusa.com's tariff engine gives 37.5 % for multilayer 8534.00.0020 without the exclusion); a customs broker or the carrier decides the actual entry. The assembled boards' 37.5 % was not reviewed here; it matches 25 % List 3 plus 12.5 % if 8531.90 has no exclusion.
+So the bare boards pay **12.5 %** until 9 January 2027 and **37.5 %** after that unless the exclusion is extended again; on this order that is $1.40 against $4.20. Merchandise processing fees on an informal entry (a few dollars) are not counted. The figures come from the Federal Register notice and USTR's PDF plus secondary tariff guides (airliftusa.com's tariff engine gives 37.5 % for multilayer 8534.00.0020 without the exclusion); a customs broker or the carrier decides the actual entry. 
+**Customs rate for the assembled boards (reviewed 2026-12-12).** The project classes the assembled board as HTS 8531.90.30.00, "printed circuit assemblies" that are parts of electric visual signalling apparatus (heading 8531), as for a navigation light. From China it pays:
+- Column 1 general rate: free (USITC HTS, current release).
+- Section 301 China List 3, 25 % (9903.88.03): **applies**. 8531.90.30 is on List 3, and none of the 178 exclusions extended to 9 January 2027 names 8531.90 (searched in USTR's exclusion notice).
+- Section 301 forced-labour action, 12.5 % (9903.05.31): **applies**, as far as found. The electronics exemption (US note 52(b), 9903.05.86) is reported to cover computers, phones, network gear and most semiconductors; no source lists 8531, but the list was not read line by line.
+- IEEPA, Section 122 and de minimis: as for the bare boards, above.
+
+So **37.5 %** stands, and the assembled figures above do not change. The rate depends on the classification, which the broker makes. Other headings that could be argued, all also on List 3:
+
+| Heading | Basis | Rate from China | Duty on $123.21 | Landed a board, with J1 and SW1 |
+| --- | --- | --- | --- | --- |
+| 8531.90.30 (used) | Part of a signalling light | 0 + 25 + 12.5 = **37.5 %** | $46.20 | $29.11 |
+| 8513.90.40 | Part of a portable battery lamp | 3.5 + 25 + 12.5 = **41 %** | $50.52 | $29.54 |
+| 9405.99.40 | Part of a lamp or lighting fitting | 6 + 25 + 12.5 = **43.5 %** | $53.60 | $29.85 |
+
+The spread is under $1 a board. A finished light (8531.80.90, List 4A at 7.5 %) would pay less, 20 %, but these boards ship without the enclosure and cell, so they are parts.
 
 **Bare boards, parts from Mouser (2026-12-12, prices and stock read through findchips.com; no spares).** Quantity for 10 boards, at the price break that quantity reaches:
 
