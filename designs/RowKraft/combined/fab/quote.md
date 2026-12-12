@@ -80,18 +80,21 @@ Component lines (current design): C1/C2 $3.36 (20), D1-D6 $3.34 (61), D7-D12 $3.
 
 ## Landed cost, 10 boards (estimate, 2026-12-12)
 
-Assumptions, from `report/cost_model.py` unless stated: duty **37.5 %** of the JLCPCB price for the assembled boards (HTS 8531.90.30.00, CM-6; rate reviewed 2026-12-12, below) and **12.5 %** for the bare boards (reviewed 2026-12-12, below); Texas sales tax 8.25 % on goods and shipping. Shipping: UPS Express Saver (DDP) as estimated by the quote page; for 1.31 kg it was read off the page's estimate at nearby weights ($35.82 at 1.17 kg, $40.29 at 1.69 kg), so **about $38**. The cost model also adds $40 brokerage; with JLCPCB collecting duty at checkout (DDP) there may be none, so totals are given both ways.
+Assumptions, from `report/cost_model.py` unless stated: duty **37.5 %** of the JLCPCB price for the assembled boards (HTS 8531.90.30.00, CM-6; rate reviewed 2026-12-12, below) and **12.5 %** for the bare boards (reviewed 2026-12-12, below); Texas sales tax 8.25 % on goods and shipping. Shipping: UPS Express Saver (DDP) as estimated by the quote page; for 1.31 kg it was read off the page's estimate at nearby weights ($35.82 at 1.17 kg, $40.29 at 1.69 kg), so **about $38**; the 15:00 quote's 1.35 kg is in the same range. The cost model also adds $40 brokerage; with JLCPCB collecting duty at checkout (DDP) there may be none, so totals are given both ways.
 
-| | Bare PCB | Assembled, current | Assembled, Kingbright red |
+| | Bare PCB | Assembled, Cree red (15:00 quote) | Assembled, Kingbright red (estimate) |
 | --- | --- | --- | --- |
-| JLCPCB price | $11.20 | $122.36 | $163.45 |
+| JLCPCB price | $11.20 | $123.21 | $155.25 |
 | Shipping | $24.82 | about $38 | about $38 |
-| Duty (bare 12.5 %, assembled 37.5 %) | $1.40 | $45.88 | $61.29 |
-| Sales tax (8.25 %) | $2.97 | $13.23 | $16.62 |
-| **Landed, no brokerage** | **$40.39** | **$219.47** | **$279.36** |
-| Per board | $4.04 | $21.95 | $27.94 |
-| Landed, with $40 brokerage | $80.39 | $259.47 | $319.36 |
-| Per board | $8.04 | $25.95 | $31.94 |
+| Duty (bare 12.5 %, assembled 37.5 %) | $1.40 | $46.20 | $58.22 |
+| Sales tax (8.25 %) | $2.97 | $13.30 | $15.94 |
+| **Landed boards, no brokerage** | **$40.39** | **$220.71** | **$267.41** |
+| Per board | $4.04 | $22.07 | $26.74 |
+| Parts bought from Mouser, with tax | $116.37 (all parts) | $70.36 (J1, SW1) | $70.36 (J1, SW1) |
+| **All-in, per board** | **$15.68** | **$29.11** | **$33.78** |
+| All-in with $40 brokerage, per board | $19.68 | $33.11 | $37.78 |
+
+The Kingbright column is the 15:00 quote with the Cree reds ($9.13) swapped for the Kingbright reds at their 14:00 price ($41.17 for 60), not a quote of its own. The cell (BT1) is in none of the columns.
 
 Hand-fitted parts bought in the US (no duty), for either assembled option: J1 Mill-Max 897-43-004-90-000000 and SW1 Omron V-154-1C25, 10 each at Mouser's prices read through findchips on 2026-12-12 ($2.11 and $4.39 each; Mouser shipping is free over $50): $65.00, $70.36 with tax, **$7.04 a board**. The cell (BT1) is not priced here.
 
