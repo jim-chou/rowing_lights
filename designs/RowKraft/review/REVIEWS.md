@@ -24,7 +24,7 @@ Full review: `designs/RowKraft/review/review_2026-12-12.md`. KiCad 10 checks: ER
 
 | ID | Status | Date | Item | Outcome | Source |
 | --- | --- | --- | --- | --- | --- |
-| RR-1 | Open | 2026-12-12 | The 15 Ω and 27 Ω resistors are probably on the wrong colours | As drawn: red 22.8 mA, green 7.2 mA per LED, 7.4 h. Swapped: 13.2 and 11.8 mA, 9.4 h, which matches RowKraft's "at least 8 hours". Check the traces in the reference photos, then swap R1 and R2 if they agree | `designs/RowKraft/review/review_2026-12-12.md`, `designs/assemblyRequired/sim/runtime_model.py` |
+| RR-1 | Done | 2026-12-12 | Are the 15 Ω and 27 Ω resistors on the wrong colours? | Checked against the photos: no, the design as drawn stands (27 Ω green, 15 Ω red). The bands read as drawn. The traces are hidden under the mask. The labels name the banks, not the LEDs next to them: both labels sit beside red LEDs, and the stern board has the same labels. The swap was only suggested by the run-time model (9.4 h swapped against 7.4 h as drawn), and 7.4 h is within its ±15 % of RowKraft's "at least 8 hours". Only a continuity check on a real board would prove it | `designs/RowKraft/review/review_2026-12-12.md`, `designs/assemblyRequired/sim/runtime_model.py` |
 | RR-2 | Open | 2026-12-12 | Charge-current resistor (2.0 k or 3.3 k) and LED polarity are guesses | Already stated in the README. Settle from a real board if one becomes available | `designs/RowKraft/README.md` |
 | RR-3 | Done | 2026-12-12 | Switch wiring checked | Common pin on the cell and normally-open contact on the LEDs, matching the footprint. The unused contact has no pad | `designs/RowKraft/combined/kicad/RowKraft.kicad_sch` |
 | RR-4 | Open | 2026-12-12 | USB-B pins under the switch body | The 6 KiCad 10 DRC errors: J1's pins come through under SW1 on the battery face. The original is built the same way. Check pin length against the switch body before making boards | `designs/RowKraft/review/review_2026-12-12.md` |
@@ -48,7 +48,7 @@ A record of what has been done, not a list of findings: add a line when a simula
 
 | Script and cases | What it checks | Main result | Last run |
 | --- | --- | --- | --- |
-| `designs/assemblyRequired/sim/runtime_model.py` (RowKraft case) | Run time on the 1000 mAh cell with the shared LED resistors | As drawn: 180 mA at the start, 7.4 h to 3.0 V. Swapped resistors: 150 mA, 9.4 h (RR-1) | 2026-12-12 |
+| `designs/assemblyRequired/sim/runtime_model.py` (RowKraft case) | Run time on the 1000 mAh cell with the shared LED resistors | As drawn: 180 mA at the start, 7.4 h to 3.0 V. Swapped resistors: 150 mA, 9.4 h. The photos support the design as drawn (RR-1) | 2026-12-12 |
 
 ### Studies and checks
 
@@ -56,6 +56,7 @@ A record of what has been done, not a list of findings: add a line when a simula
 | --- | --- | --- |
 | 2026-12-09 | Enclosure and board study of a real RowKraft beacon | `common/enclosure/rowkraft_nav_board_2026-12-09.md` |
 | 2026-12-12 | First review, with KiCad 10 ERC and DRC on copies | RR-1 to RR-7 |
+| 2026-12-12 | Resistor colours checked against the reference photos (enlarged bands, high-pass filter for traces) and RowKraft's lit photo S6 | The design as drawn stands (RR-1) |
 
 ### Design changes
 
