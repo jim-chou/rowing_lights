@@ -76,7 +76,7 @@ Choices and things to check:
 - The USB footprint is KiCad's generic USB-B through-hole pattern. Check it against the Mill-Max drawing before ordering boards.
 
 ## Silkscreen
-The RowKraft name and copyright are not on this board: the "RowKraft", "Beacon", "LLC", "rowkraft.com" and "(c)2012" text copied from the photos was removed on 2026-12-12, at the user's request. The USB face's empty middle now reads "Reverse-Engineered from RowKraft Beacon and Water Buffalo lights". The functional labels (Green, Red, On: Charging, Off: Complete) stay.
+The RowKraft name and copyright are not on this board: the "RowKraft", "Beacon", "LLC", "rowkraft.com" and "(c)2012" text copied from the photos was removed on 2026-12-12, at the user's request. The USB face's empty middle now reads "Reverse-Engineered from RowKraft Beacon and Water Buffalo lights". The functional labels (Green, Red, On: Charging, Off: Complete) stay. The board's stackup (Board Setup) gives white solder mask, black silkscreen and lead-free HASL, as on the original and in the JLCPCB quote, so the 3D view and the gerber job file show them.
 
 ## Checks run
 KiCad 10, 2026-12-12, after the conversion:
