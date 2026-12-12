@@ -7807,58 +7807,14 @@
 			)
 		)
 	)
-	(gr_text "rowkraft.com"
-		(at 138.4 134.4 90)
+	(gr_text "Reverse-Engineered from\nRowKraft Beacon and\nWater Buffalo lights"
+		(at 127.5 128 90)
 		(layer "F.SilkS")
-		(uuid "e0311c8c-8590-4353-b9c6-c8ddcb0a8880")
+		(uuid "daa16a96-9f2a-4dac-bca3-84c6cb9e951a")
 		(effects
 			(font
 				(size 2 2)
-				(thickness 0.25)
-			)
-		)
-	)
-	(gr_text "(c)2012"
-		(at 141.1 138 90)
-		(layer "F.SilkS")
-		(uuid "c54a6f87-5f3d-4fc0-8355-f3d1e25002a7")
-		(effects
-			(font
-				(size 2 2)
-				(thickness 0.25)
-			)
-		)
-	)
-	(gr_text "LLC"
-		(at 120.9 93.5 90)
-		(layer "F.SilkS")
-		(uuid "b574fa56-0c88-4615-8fb7-e6dba9e8643e")
-		(effects
-			(font
-				(size 2.4 2.4)
 				(thickness 0.3)
-			)
-		)
-	)
-	(gr_text "RowKraft"
-		(at 122.1 123.3 90)
-		(layer "F.SilkS")
-		(uuid "16755fdc-b7a6-4037-94a9-875a78d83e1f")
-		(effects
-			(font
-				(size 7.2 7.2)
-				(thickness 1.3)
-			)
-		)
-	)
-	(gr_text "Beacon"
-		(at 132 126.1 90)
-		(layer "F.SilkS")
-		(uuid "470e62e3-ae60-4ceb-9f56-65f7e4f9bb52")
-		(effects
-			(font
-				(size 7.2 7.2)
-				(thickness 1.3)
 			)
 		)
 	)

@@ -1,8 +1,8 @@
 ** Drc report for RowKraft.kicad_pcb **
-** Created on 2026-12-12T12:35:03 **
+** Created on 2026-12-12T13:00:54 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 32 DRC violations **
+** Found 30 DRC violations **
 [pth_inside_courtyard]: PTH inside courtyard
     Local override; error
     @(126.6500 mm, 64.2800 mm): PTH pad 1 [/VBUS] of J1
@@ -102,14 +102,6 @@
     Rule: board setup constraints silk; warning
     @(114.4200 mm, 80.3600 mm): Reference field of R1
     @(115.4000 mm, 80.7000 mm): PCB text 'Green' on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(122.1000 mm, 123.3000 mm): PCB text 'RowKraft' on F.Silkscreen
-    @(125.0000 mm, 100.0500 mm): Footprint text of BT1 (+)
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(122.1000 mm, 123.3000 mm): PCB text 'RowKraft' on F.Silkscreen
-    @(122.4200 mm, 100.0500 mm): PTH pad 1 [/VBAT] of BT1
 
 ** Found 0 unconnected pads **
 

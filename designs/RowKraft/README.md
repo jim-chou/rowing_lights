@@ -75,10 +75,13 @@ Choices and things to check:
 - Part data came from distributor listings in search results; datasheets could not be opened. Spring and terminal metals for the Omron switches were not confirmed. Check stock and drawings before ordering.
 - The USB footprint is KiCad's generic USB-B through-hole pattern. Check it against the Mill-Max drawing before ordering boards.
 
+## Silkscreen
+The RowKraft name and copyright are not on this board: the "RowKraft", "Beacon", "LLC", "rowkraft.com" and "(c)2012" text copied from the photos was removed on 2026-12-12, at the user's request. The USB face's empty middle now reads "Reverse-Engineered from RowKraft Beacon and Water Buffalo lights". The functional labels (Green, Red, On: Charging, Off: Complete) stay.
+
 ## Checks run
 KiCad 10, 2026-12-12, after the conversion:
 - ERC: 0 errors; 88 warnings, all off-grid wire ends and library-symbol mismatches left by the generator.
-- DRC (`combined/fab/drc_report.txt`, after the RR-8 changes): 6 errors, all `pth_inside_courtyard`: the USB socket's pins come through under the switch, as on the original (RR-4). Warnings: 2 silkscreen overlaps, 2 silkscreen-to-edge (the socket's outline), 1 silkscreen over a pad, and 21 library-footprint mismatches (the footprints were written by the generator).
+- DRC (`combined/fab/drc_report.txt`, after the RR-8 changes): 6 errors, all `pth_inside_courtyard`: the USB socket's pins come through under the switch, as on the original (RR-4). Warnings: 1 silkscreen overlap, 2 silkscreen-to-edge (the socket's outline) and 21 library-footprint mismatches (the footprints were written by the generator).
 - Schematic parity: 1 finding, the switch's unused NC pin, which has no pad. 0 unconnected.
 - `combined/kicad/netlist.md` lists every part and net; `schematic.png` shows the sheet. There is no `netlabels.png`: the net-label script's layout does not handle the USB-B symbol's two bottom pins.
 - Modelled runtime on the 1000 mAh cell: about 7 h, starting at about 180 mA (`../assemblyRequired/sim/runtime_model.py`).

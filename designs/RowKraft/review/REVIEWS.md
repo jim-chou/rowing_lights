@@ -66,4 +66,5 @@ A record of what has been done, not a list of findings: add a line when a simula
 | --- | --- | --- |
 | 2026-12-12 | Design generated from the photographs by `gen/build.py` | d9063c0 |
 | 2026-12-12 | Converted to KiCad 10, board nets renamed with the leading "/", J1 data pads given their "unconnected" nets; generator retired (RR-6, RR-7) | |
-| 2026-12-12 | RR-8: LEDs, U1 and R1-R4 turned, C1 and C2 swapped, 3.7 mm corners, tracks copied from the Water Buffalo board (hidden parts inferred), keep-out under the switch base (RR-4) | |
+| 2026-12-12 | RR-8: LEDs, U1 and R1-R4 turned, C1 and C2 swapped, 3.7 mm corners, tracks copied from the Water Buffalo board (hidden parts inferred), keep-out under the switch base (RR-4) | f3f0170 |
+| 2026-12-12 | RowKraft name, "Beacon", "LLC", "rowkraft.com" and "(c)2012" removed from the silkscreen; "Reverse-Engineered from RowKraft Beacon and Water Buffalo lights" added | |
