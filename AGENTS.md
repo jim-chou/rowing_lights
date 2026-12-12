@@ -130,6 +130,8 @@ When another AI model has reviewed the repository:
 
 The d18650 board's baseline: ERC 0; DRC 0 errors, 0 warnings, 0 unconnected, 0 parity. FID1–FID6 are KiCad's standard Fiducial_1mm_Mask2mm (2 mm mask opening, 0.6 mm keep-out, which matters on the white mask); TP1–TP4 use a bow_light_fp copy of TestPoint_Pad_D1.5mm that keeps their teardrop settings. Run DRC on a copy that includes fp-lib-table and the .pretty folders, or kicad-cli adds lib_footprint_issues. Anything else is new.
 
+**Render and look, every design change (user, 2026-12-12).** After any change to a board, and after a schematic change that reaches the board, render both sides with `kicad-cli pcb render --use-board-stackup-colors` (as under "Board pictures") from a copy, then open the pictures and look at them before saying the change is done: parts where they should be, turned the right way, nothing on the edges, silkscreen readable and off the pads, copper and colours as expected. Do this even when DRC passes, and for a subagent's change too. Then regenerate the design's committed pictures (d18650: `boatlight_starboard.png`, `boatlight_port.png`; RowKraft: `board_top.svg`, `board_bottom.svg`), and show the user the render when they asked for the change.
+
 **The GUI.** The PCB Editor runs standalone (`pcbnew.exe`), so F8 (Update PCB from Schematic) refuses to run.
 
 - Keep one PCB Editor. Never call `open_application` for KiCad: it opens a second, empty editor. Bring the existing window forward with PowerShell user32 `SetForegroundWindow`.
