@@ -29,7 +29,7 @@ Stock changed between the database copy (2026-12-08) and today: **R3's C1364631 
 
 ## D1-D6, green, battery face
 
-Original: clear wide-angle straw-hat, about 5 mm. bom.csv has Cree C5SMF-GJF-CV0Y0791 (oval, 110 x 40 deg), which JLCPCB does not have. Footprint `LED_THT:LED_D5.0mm_Clear`, 2.54 mm pitch.
+Original: clear wide-angle straw-hat, about 5 mm. bom.csv had Cree C5SMF-GJF-CV0Y0791 (oval, 110 x 40 deg), which JLCPCB does not have; since 2026-12-12 15:30 it has the tight-bin C5SMF-GJE-CW34Q7T2 with R1 = 47 ohm, also not at JLCPCB. Footprint `LED_THT:LED_D5.0mm_Clear`, 2.54 mm pitch.
 
 **Pick: C331033, TOGIALED TJ-L5FCMXHTCGSFLC2G-A5.** Extended. 2,245 in stock, $0.05 (2026-12-12). 5 mm straw-hat ("FCM" body; TOGIALED's RGB parts with the same prefix are described as "5mm straw hat lamp head"), water clear, InGaN emerald green 515-530 nm (518 nm typical), 110 deg, 3 cd at 20 mA, Vf 2.7-3.6 V, 108 mW, -20 to +80 C.
 

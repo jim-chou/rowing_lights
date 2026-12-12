@@ -60,6 +60,6 @@ Bare boards, parts from Mouser (Cree C535A-WJN at about $0.252, 8.2 or 10 ohm Vi
 
 | Version | Parts | Mouser order with J1, SW1 and tax | All-in a board (with $42.91 landed bare boards) |
 | --- | --- | --- | --- |
-| Now (Cree green and red) | $42.50 | $116.37 | $15.93 |
+| Now (Cree green C5SMF-GJE-CW34Q7T2 with R1 47 ohm, and red) | $45.14 | $119.23 | $16.21 |
 | 12 x Cree white | $47.54 | $121.82 | **$16.47** |
 | 6 x Cree white | $30.95 | $103.87 | **$14.68** |

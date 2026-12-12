@@ -90,9 +90,9 @@ Assumptions, from `report/cost_model.py` unless stated: duty **35 %** of the JLC
 | Sales tax (8.25 %) | $2.97 | $13.30 | $15.94 |
 | **Landed boards, no brokerage** | **$42.91** | **$217.63** | **$263.53** |
 | Per board | $4.29 | $21.76 | $26.35 |
-| Parts bought from Mouser, with tax | $116.37 (all parts) | $70.36 (J1, SW1) | $70.36 (J1, SW1) |
-| **All-in, per board** | **$15.93** | **$28.80** | **$33.39** |
-| All-in with $40 brokerage, per board | $19.93 | $32.80 | $37.39 |
+| Parts bought from Mouser, with tax | $119.23 (all parts) | $70.36 (J1, SW1) | $70.36 (J1, SW1) |
+| **All-in, per board** | **$16.21** | **$28.80** | **$33.39** |
+| All-in with $40 brokerage, per board | $20.21 | $32.80 | $37.39 |
 
 The Kingbright column is the 15:00 quote with the Cree reds ($9.13) swapped for the Kingbright reds at their 14:00 price ($41.17 for 60), not a quote of its own. The cell (BT1) is in none of the columns.
 
@@ -125,25 +125,25 @@ So the legal rate is **37.5 %**; JLCPCB's flat 35 % (DDP) is $3.08 less on this 
 
 The spread is under $1 a board. A finished light (8531.80.90, List 4A at 7.5 %) would pay less, 20 %, but these boards ship without the enclosure and cell, so they are parts.
 
-**Bare boards, parts from Mouser (2026-12-12, prices and stock read through findchips.com; no spares).** Quantity for 10 boards, at the price break that quantity reaches:
+**Bare boards, parts from Mouser (2026-12-12, prices and stock read through findchips.com, except D1-D6 and R1, read on Mouser's own pages at 15:30 after the green change; no spares).** Quantity for 10 boards, at the price break that quantity reaches:
 
 | Part (Mouser number) | Qty | Each | Cost | Mouser stock |
 | --- | --- | --- | --- | --- |
 | C1, C2 Rubycon 25TWL10MEFC5X11 (232-25TWL10MEFC5X11) | 20 | $0.118 | $2.36 | 2,504 |
-| D1-D6 Cree C5SMF-GJF-CV0Y0791 green (941-C5SMFGJFCV0Y0791) | 60 | $0.232 | $13.92 | 11,016 |
+| D1-D6 Cree C5SMF-GJE-CW34Q7T2 green (941-C5SMFGJECW34Q7T2) | 60 | $0.276 | $16.56 | 1,722 |
 | D7-D12 Cree C5SMF-RJE-CU14QBB2 red (941-C5SMFRJECU14QBB2) | 60 | $0.188 | $11.28 | 5,155 |
 | D13 Kingbright WP7113SYD (604-WP7113SYD) | 10 | $0.239 | $2.39 | 5,318 |
-| R1 Vishay MBA02040C2709FCT00, 27 ohm (594-MBA02040C2709FCT) | 10 | $0.147 | $1.47 | 6,321 |
+| R1 Vishay MBA02040C4709FCT00, 47 ohm (71-MBA02040C4709FCT0) | 10 | $0.147 | $1.47 | 1,101 |
 | R2 YAGEO MF0207FTE52-33R (603-MF0207FTE52-33R) | 10 | $0.054 | $0.54 | 11,539 |
 | R3 Vishay MBA02040C3301FCT00, 3.3 kohm (71-MBA02040C3301FCT0) | 10 | $0.147 | $1.47 | 27,755 |
 | R4 Vishay MBA02040C2001FCT00, 2.0 kohm (71-MBA02040C2001FCT0) | 10 | $0.147 | $1.47 | 9,155 |
 | U1 Microchip MCP73831T-2ACI/OT (579-MCP73831T-2ACIOT) | 10 | $0.76 | $7.60 | 97,935 |
-| **Parts** | | | **$42.50** | |
+| **Parts** | | | **$45.14** | |
 
 - R3 and R4 are the Vishay equivalents of the UNI-ROYAL parts JLCPCB fits, which Mouser does not list.
-- The green is the BOM's Cree C5SMF-GJF. JLCPCB fits the TOGIALED straw-hat (C331033) instead.
-- **Mouser order:** with J1 and SW1 ($65.00) the order is $107.50. Shipping is free over $50. Tax is $8.87, so the total is **$116.37**.
-- **All-in, 10 bare boards:** $42.91 landed boards + $116.37 parts = **$159.28, $15.93 a board** ($19.93 with the $40 brokerage on the boards; $15.68 if cleared by the buyer at 12.5 %). The assembled boards come to $28.80 a board ($32.80).
+- The green is the BOM's Cree C5SMF-GJE-CW34Q7T2 with R1 = 47 ohm (since 2026-12-12 15:30, Fable's tight-bin pick in `led_alternatives_fable.md`; it was the wide-bin C5SMF-GJF-CV0Y0791 at $0.232 with 27 ohm, $42.50 in parts, $116.37 with J1, SW1 and tax, $15.93 a board). JLCPCB fits the TOGIALED straw-hat (C331033) instead, with R1 still 27 ohm (C119144); the JLCPCB quotes and files are unchanged.
+- **Mouser order:** with J1 and SW1 ($65.00) the order is $110.14. Shipping is free over $50. Tax is $9.09, so the total is **$119.23**.
+- **All-in, 10 bare boards:** $42.91 landed boards + $119.23 parts = **$162.14, $16.21 a board** ($20.21 with the $40 brokerage on the boards; $15.96 if cleared by the buyer at 12.5 %). The assembled boards come to $28.80 a board ($32.80).
 - **What the difference buys:** the bare boards are about $13 a board cheaper. They need 13 LEDs, 4 resistors, 2 capacitors, J1 and SW1 fitted by hand on every board, plus the SOT-23-5 charger U1, which is the only surface-mount part.
 
 ## 2026-12-12 13:05, bare PCB, 10 boards

@@ -1444,17 +1444,6 @@
 		)
 		(uuid "262854be-fcae-408a-90a5-f0f95bd18921")
 	)
-	(text "STARBOARD - 6 x green on the battery face (B.Cu), one shared 27R resistor"
-		(exclude_from_sim no)
-		(at 235 35 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left bottom)
-		)
-		(uuid "56005f7b-97a8-42eb-8e60-b712040273ac")
-	)
 	(text "Lever switch pressed by the lid, in series with the LED rails"
 		(exclude_from_sim no)
 		(at 190 40 0)
@@ -2511,7 +2500,12 @@
 		)
 		(uuid "feaa1696-3f6b-4000-b1fd-acd1b3db09f3")
 	)
-	(symbol
+	
+  (text "STARBOARD - 6 x green on the battery face (B.Cu), one shared 47R resistor"
+    (at 235 35 0)
+    (effects (font (size 1.8 1.8)) (justify left bottom))
+    (uuid "89c0a204-9527-4ff5-8d97-58e29e57135e")
+  )(symbol
 		(lib_id "Device:R")
 		(at 235 50 0)
 		(unit 1)
@@ -2533,7 +2527,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "27R"
+		(property "Value" "47R"
 			(at 237 51.27 0)
 			(show_name no)
 			(do_not_autoplace no)
