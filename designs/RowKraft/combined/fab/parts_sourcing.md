@@ -1,0 +1,158 @@
+# RowKraft board: parts and where to buy them
+
+Written 2026-12-12 for 10 hand-assembled boards: **5 bow lights** (red and green) and **5 stern lights** (white). Prices, stock and tariff notes were read on 2026-12-12; nothing was ordered or put in a cart. Every price is for delivery in Texas (8.25 % sales tax).
+
+Each part row links to the page where it can be bought. Quantities are exactly what 10 boards need (no spares), rounded up only where a larger price break costs less.
+
+## Summary
+
+| | Total, 10 boards | Bow light, each | Stern light, each | Against the cheapest |
+| --- | --- | --- | --- | --- |
+| **Cheapest: Arrow + Digi-Key + Mouser** | **$285.61** | **$28.82** | **$28.30** | |
+| Appendix A: Digi-Key + Mouser | $293.64 | $29.99 | $28.74 | +2.8 % |
+
+- A bow light is the common parts plus D1-D12 (green and red), R1 and R2 33 ohm. A stern light is the common parts plus six white LEDs in D7-D12 on the USB face and R2 8.25 ohm; D1-D6 and R1 are not fitted (`stern_white.md`).
+- One vendor cannot supply everything: the cell BT1 was found only at Digi-Key, and Digi-Key's other prices could not be read (below). So every plan has at least two orders, plus JLCPCB for the bare boards.
+- The cheapest plan takes the USB-B socket J1 and the white LEDs from marketplace offers listed on Arrow.com. The J1 offer is a fifth of every other price with 29 in stock; if it is gone, the plan in Appendix A costs $8.03 more.
+- The cell is most of the cost: the Jauch cell with a 38 % tariff is about $14.20 a board, landed.
+
+## Parts, cheapest plan
+
+### Cheapest plan: Arrow + Digi-Key + Mouser
+
+Vendors: Arrow, Digi-Key, Mouser, and JLCPCB for the bare boards. Total $285.61 for 10 boards.
+
+| Vendor | Lines | Parts | Tariff surcharges | Shipping | Sales tax | Order total |
+| --- | --- | --- | --- | --- | --- | --- |
+| Arrow | 2 | $10.01 | $1.04 | $6.99 | $1.49 | **$19.52** |
+| Digi-Key | 1 | $95.20 | $36.18 | free | $10.84 | **$142.21** |
+| Mouser | 11 | $70.64 | $4.15 | free | $6.17 | **$80.96** |
+| JLCPCB (bare boards) | 1 | $11.20 | $3.92 (35 % duty) | $24.82 | $2.97 | **$42.91** |
+| **All** | | $187.05 | $45.28 | $31.81 | $21.47 | **$285.61** |
+
+**Common parts** (every board, 10 boards): landed $256.76, $25.68 a board
+
+| Ref | Need | Part | Vendor (link) | Vendor number | Buy | Each | Cost | Tariff | Stock | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C1, C2 | 20 | Panasonic ECA-1EM100I: 10 uF 25 V electrolytic, radial 5 x 11 mm | [Mouser](https://www.mouser.com/ProductDetail/667-ECA-1EM100I) | 667-ECA-1EM100I | 20 | $0.104 | $2.08 | none | 7,650 | BOM alternate; 2.5 mm formed leads fit the footprint as is |
+| U1 | 10 | Microchip MCP73831T-2ACI/OT: MCP73831 Li-ion charger, SOT-23-5 | [Mouser](https://www.mouser.com/ProductDetail/579-MCP73831T-2ACIOT) | 579-MCP73831T-2ACIOT | 10 | $0.760 | $7.60 | none | 97,804 | cut tape |
+| D13 | 10 | Kingbright WP7113SYD: Yellow 5 mm LED, charge indicator | [Mouser](https://www.mouser.com/ProductDetail/604-WP7113SYD) | 604-WP7113SYD | 10 | $0.239 | $2.39 | $0.53 (22 %) | 5,318 |  |
+| R3 | 10 | Vishay MBA02040C3301FCT00: 3.3 kohm 1 % metal film, 0204 | [Mouser](https://www.mouser.com/ProductDetail/71-MBA02040C3301FCT0) | 71-MBA02040C3301FCT0 | 10 | $0.147 | $1.47 | $0.15 (10 %) | 27,755 |  |
+| R4 | 10 | Vishay MBA02040C2001FCT00: 2.0 kohm 1 % metal film, 0204 | [Mouser](https://www.mouser.com/ProductDetail/71-MBA02040C2001FCT0) | 71-MBA02040C2001FCT0 | 10 | $0.147 | $1.47 | $0.15 (10 %) | 9,155 |  |
+| J1 | 10 | Mill-Max 897-43-004-90-000000: USB-B socket, through hole (Mill-Max 897-43-004-90-000000) | [Arrow](https://www.arrow.com/en/products/897-43-004-90-000000/mill-max) | marketplace offer | 10 | $0.345 | $3.45 | $1.04 (30 %) | 29 | marketplace (Verical) offer, 29 in stock; a fifth of other prices: check before relying on it |
+| SW1 | 10 | Omron V-154-1C25: Omron V-154-1C25 snap switch, roller lever | [Mouser](https://www.mouser.com/ProductDetail/653-V-154-1C25) | 653-V-154-1C25 | 10 | $4.060 | $40.60 | $2.84 (7 %) | 89 |  |
+| BT1 | 10 | Jauch LP523450JU+PCM+2 WIRES 70MM: LiPo cell 950 mAh with protection board and 70 mm wire leads | [Digi-Key](https://www.digikey.com/en/products/detail/jauch-quartz/LP523450JU-PCM-2-WIRES-70MM/9560988) | 1908-LP523450JU+PCM+2WIRES70MM-ND | 10 | $9.520 | $95.20 | $36.18 (38 %) | 1,596 | only source found; price from a cached listing; tariff assumed as Mouser's 38 % on a China LiPo |
+| PCB | 10 | Bare board, 2 layers, white mask, HASL (`gerbers.zip`) | [JLCPCB](https://cart.jlcpcb.com/quote) | quote of 2026-12-12 13:05 | 10 | $1.12 | $11.20 | $3.92 (35 %, collected by JLCPCB) | | shipping $24.82 UPS DDP; ordered on its own |
+
+**Bow parts** (bow lights only, 5 boards): landed $15.74, $3.15 a board
+
+| Ref | Need | Part | Vendor (link) | Vendor number | Buy | Each | Cost | Tariff | Stock | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| D1-D6 | 30 | CreeLED C5SMF-GJF-CV0Y0791: Green LED, 5 mm oval, Cree C5SMF-GJF | [Mouser](https://www.mouser.com/ProductDetail/941-C5SMFGJFCV0Y0791) | 941-C5SMFGJFCV0Y0791 | 30 | $0.232 | $6.96 | none | 11,016 |  |
+| D7-D12 | 30 | CreeLED C5SMF-RJE-CU14QBB2: Red LED, 5 mm oval, Cree C5SMF-RJE | [Mouser](https://www.mouser.com/ProductDetail/941-C5SMFRJECU14QBB2) | 941-C5SMFRJECU14QBB2 | 30 | $0.189 | $5.67 | none | 5,155 |  |
+| R1 | 5 | Vishay MBA02040C2709FCT00: 27 ohm 1 % metal film, 0204 (green bank) | [Mouser](https://www.mouser.com/ProductDetail/594-MBA02040C2709FCT) | 594-MBA02040C2709FCT | 5 | $0.230 | $1.15 | $0.12 (10 %) | 6,321 |  |
+| R2 | 5 | YAGEO MF0207FTE52-33R: 33 ohm 1 % metal film 0.6 W, 0207 (red bank) | [Mouser](https://www.mouser.com/ProductDetail/603-MF0207FTE52-33R) | 603-MF0207FTE52-33R | 5 | $0.100 | $0.50 | $0.15 (30 %) | 11,539 |  |
+
+**Stern parts** (stern lights only, 5 boards): landed $13.11, $2.62 a board
+
+| Ref | Need | Part | Vendor (link) | Vendor number | Buy | Each | Cost | Tariff | Stock | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| D7-D12 | 30 | CreeLED C535A-WJN-CU0W0231: White LED, 5 mm round, 110 deg, Cree C535A-WJN | [Arrow](https://www.arrow.com/en/products/c535a-wjn-cu0w0231/cree-led) | marketplace offer | 30 | $0.218 | $6.55 | none | 500 | marketplace (Verical) offer |
+| R2 | 5 | YAGEO MF0207FTE52-8R25: 8.25 ohm 1 % metal film 0.6 W, 0207 (white bank) | [Mouser](https://www.mouser.com/ProductDetail/603-MF0207FTE52-8R25) | 603-MF0207FTE52-8R25 | 5 | $0.150 | $0.75 | $0.22 (30 %) | 104 | 8.25 ohm; the 8.2 ohm part is out of stock |
+
+## Every source checked
+
+Prices at the quantity needed, before tariff, shipping and tax. Rows marked * are the ones the cheapest plan uses.
+
+| Ref | Part | Vendor | Vendor number | Each at this quantity | Cost | Tariff | Stock | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Common: C1, C2 (20) | Panasonic ECA-1EM100I | [Mouser](https://www.mouser.com/ProductDetail/667-ECA-1EM100I) * | 667-ECA-1EM100I | $0.104 | $2.08 | none | 7,650 | BOM alternate; 2.5 mm formed leads fit the footprint as is |
+| Common: C1, C2 (20) | Rubycon 25TWL10MEFC5X11 | [Mouser](https://www.mouser.com/ProductDetail/232-25TWL10MEFC5X11) | 232-25TWL10MEFC5X11 | $0.118 | $2.36 | 15 % | 2,504 | BOM part; 2.0 mm leads bent out to 2.5 mm |
+| Common: C1, C2 (20) | Panasonic ECA-1EM100I | [Newark](https://www.newark.com/search?st=97AM0204) | 97AM0204 | $0.151 | $3.02 | none | 2,000 |  |
+| Common: U1 (10) | Microchip MCP73831T-2ACI/OT | [Mouser](https://www.mouser.com/ProductDetail/579-MCP73831T-2ACIOT) * | 579-MCP73831T-2ACIOT | $0.760 | $7.60 | none | 97,804 | cut tape |
+| Common: U1 (10) | Microchip MCP73831T-2ACI/OT | [Newark](https://www.newark.com/search?st=34M7499) | 34M7499 | $0.760 | $7.60 | none | 7,142 | cut tape |
+| Common: D13 (10) | Kingbright WP7113SYD | [Mouser](https://www.mouser.com/ProductDetail/604-WP7113SYD) * | 604-WP7113SYD | $0.239 | $2.39 | 22 % | 5,318 |  |
+| Common: R3 (10) | Vishay MBA02040C3301FCT00 | [Mouser](https://www.mouser.com/ProductDetail/71-MBA02040C3301FCT0) * | 71-MBA02040C3301FCT0 | $0.147 | $1.47 | 10 % | 27,755 |  |
+| Common: R4 (10) | Vishay MBA02040C2001FCT00 | [Mouser](https://www.mouser.com/ProductDetail/71-MBA02040C2001FCT0) * | 71-MBA02040C2001FCT0 | $0.147 | $1.47 | 10 % | 9,155 |  |
+| Common: R4 (10) | Vishay MBA02040C2001FCT00 | [Newark](https://www.newark.com/search?st=65AK2010) | 65AK2010 | $0.153 | $1.53 | 10 % | 4,750 | minimum 10 |
+| Common: J1 (10) | Mill-Max 897-43-004-90-000000 | [Mouser](https://www.mouser.com/ProductDetail/575-8974349) | 575-8974349 | $1.840 | $18.40 | 30 % | 18,195 |  |
+| Common: J1 (10) | Mill-Max 897-43-004-90-000000 | [Digi-Key](https://www.digikey.com/en/products/detail/mill-max-manufacturing-corp/897-43-004-90-000000/947072) | ED90064-ND | $1.358 | $13.58 | 30 % | 10,565 | price from a cached listing, not read live |
+| Common: J1 (10) | Mill-Max 897-43-004-90-000000 | [Arrow](https://www.arrow.com/en/products/897-43-004-90-000000/mill-max) * | marketplace offer | $0.345 | $3.45 | 30 % | 29 | marketplace (Verical) offer, 29 in stock; a fifth of other prices: check before relying on it |
+| Common: SW1 (10) | Omron V-154-1C25 | [Mouser](https://www.mouser.com/ProductDetail/653-V-154-1C25) * | 653-V-154-1C25 | $4.060 | $40.60 | 7 % | 89 |  |
+| Common: SW1 (10) | Omron V-154-1C25 | [Digi-Key](https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/V-154-1C25/1829023) | Z4619-ND | $4.060 | $40.60 | 7 % | 317 | price from a cached listing, not read live |
+| Common: BT1 (10) | Jauch LP523450JU+PCM+2 WIRES 70MM | [Digi-Key](https://www.digikey.com/en/products/detail/jauch-quartz/LP523450JU-PCM-2-WIRES-70MM/9560988) * | 1908-LP523450JU+PCM+2WIRES70MM-ND | $9.520 | $95.20 | 38 % | 1,596 | only source found; price from a cached listing; tariff assumed as Mouser's 38 % on a China LiPo |
+| Bow: D1-D6 (30) | CreeLED C5SMF-GJF-CV0Y0791 | [Mouser](https://www.mouser.com/ProductDetail/941-C5SMFGJFCV0Y0791) * | 941-C5SMFGJFCV0Y0791 | $0.232 | $6.96 | none | 11,016 |  |
+| Bow: D7-D12 (30) | CreeLED C5SMF-RJE-CU14QBB2 | [Mouser](https://www.mouser.com/ProductDetail/941-C5SMFRJECU14QBB2) * | 941-C5SMFRJECU14QBB2 | $0.189 | $5.67 | none | 5,155 |  |
+| Bow: R1 (5) | Vishay MBA02040C2709FCT00 | [Mouser](https://www.mouser.com/ProductDetail/594-MBA02040C2709FCT) * | 594-MBA02040C2709FCT | $0.230 | $1.15 | 10 % | 6,321 |  |
+| Bow: R2 (5) | YAGEO MF0207FTE52-33R | [Mouser](https://www.mouser.com/ProductDetail/603-MF0207FTE52-33R) * | 603-MF0207FTE52-33R | $0.100 | $0.50 | 30 % | 11,539 |  |
+| Bow: R2 (5) | YAGEO MF0207FTE52-33R | [Newark](https://www.newark.com/search?st=82AH7512) | 82AH7512 | $0.057 | $0.57 | 30 % | 260 | minimum 10 |
+| Stern: D7-D12 (30) | CreeLED C535A-WJN-CU0W0231 | [Mouser](https://www.mouser.com/ProductDetail/941-C535AWJNCU0W0231) | 941-C535AWJNCU0W0231 | $0.260 | $7.80 | none | 10,333 |  |
+| Stern: D7-D12 (30) | CreeLED C535A-WJN-CU0W0231 | [Newark](https://www.newark.com/search?st=49AC0161) | 49AC0161 | $0.265 | $7.95 | none | 3,067 |  |
+| Stern: D7-D12 (30) | CreeLED C535A-WJN-CU0W0231 | [Arrow](https://www.arrow.com/en/products/c535a-wjn-cu0w0231/cree-led) * | marketplace offer | $0.218 | $6.55 | none | 500 | marketplace (Verical) offer |
+| Stern: R2 (5) | YAGEO MF0207FTE52-8R25 | [Mouser](https://www.mouser.com/ProductDetail/603-MF0207FTE52-8R25) * | 603-MF0207FTE52-8R25 | $0.150 | $0.75 | 30 % | 104 | 8.25 ohm; the 8.2 ohm part is out of stock |
+
+Also found and not used:
+- **LCSC** (China): the TOGIALED white C331025 (about $0.064 at 100) and the UNI-ROYAL resistors are much cheaper, but an LCSC order adds about $20 or more of international shipping and US duty of 35 % or more, and the Cree LEDs and the cell are not there. Not worth a separate order for these quantities.
+- **TME** (Poland): cheaper capacitors, switches and resistors (for example SW1 at $2.72), but international shipping and duty; not priced as a plan.
+- **Mouser** does not carry the Jauch cell. Its TinyCircuits ASR00012 (1000 mAh, $9.95 + 38 % tariff) is 40 x 30 x 8 mm with a JST connector, not a drop-in for the 52 x 35 x 5.8 mm wire-lead cell.
+- Newark carries U1, the capacitor, R2 and the white LED at about Mouser's prices, but adds a $5 shipping charge without saving anything.
+
+## Assumptions and limits
+
+- **Shipping.** Mouser: free at $50 and over (assumed, from earlier Mouser carts; its US threshold was not found in writing; $7.99 below). Digi-Key: free at $50 and over, per its help page ($6.99 below, assumed). Arrow.com: free FedEx Ground over $100, $6.99 below (its shipping page); marketplace offers may ship separately. Newark: free over $49, $5 below (its help page). JLCPCB: UPS Express Saver, duties paid, from the quote page.
+- **Tariffs.** Mouser's product pages say a tariff of 7-30 % "may be applied" for US delivery on several of these parts; it is added here as charged. For Digi-Key, Arrow and Newark the same rate is assumed for the same part (it depends on the country of origin). The cell's 38 % is Mouser's rate for a China-made LiPo; Digi-Key may charge differently.
+- **Digi-Key** pages are behind a bot check, so its prices (BT1 $9.52, J1 $1.358, SW1 $4.06 at 10) come from cached listings found by web search, not from Digi-Key today. Its other parts were not priced, so a Digi-Key-only order could not be compared. The cell is a lithium battery and ships by ground.
+- **Sales tax** 8.25 % (Texas) on parts, tariffs and shipping.
+- **Bare boards**: JLCPCB's 10-board quote of 2026-12-12 13:05 (`quote.md`), with JLCPCB's flat 35 % duty.
+- **Not included**: solder, flux, wire, the enclosure, jumper caps, spares.
+- **Parts as in `bom.csv`**, except C1/C2, where the Panasonic ECA-1EM100I (a BOM alternate with 2.5 mm formed leads) is cheaper than the Rubycon and has no tariff, and R2 on the stern light, 8.25 ohm instead of 8.2 (out of stock).
+- **From Fable's LED review (`led_alternatives_fable.md`)**: the BOM's green Cree (-GJF, with stand-offs) and red Cree (-RJE, without) sit at different heights; and the green's brightness bin is wide (2.13-8.2 cd). Fable's tighter-bin green C5SMF-GJE-CW34Q7T2 with R1 = 47 ohm matches the red better, for about $1.30 more for 30.
+
+## Appendix A
+
+### Appendix A: Digi-Key + Mouser (+2.8 %)
+
+
+Vendors: Digi-Key, Mouser, and JLCPCB for the bare boards. Total $293.64 for 10 boards.
+
+| Vendor | Lines | Parts | Tariff surcharges | Shipping | Sales tax | Order total |
+| --- | --- | --- | --- | --- | --- | --- |
+| Digi-Key | 2 | $108.78 | $40.25 | free | $12.29 | **$161.32** |
+| Mouser | 12 | $78.44 | $4.15 | free | $6.81 | **$89.41** |
+| JLCPCB (bare boards) | 1 | $11.20 | $3.92 (35 % duty) | $24.82 | $2.97 | **$42.91** |
+| **All** | | $198.42 | $48.32 | $24.82 | $22.08 | **$293.64** |
+
+**Common parts** (every board, 10 boards): landed $268.40, $26.84 a board
+
+| Ref | Need | Part | Vendor (link) | Vendor number | Buy | Each | Cost | Tariff | Stock | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C1, C2 | 20 | Panasonic ECA-1EM100I: 10 uF 25 V electrolytic, radial 5 x 11 mm | [Mouser](https://www.mouser.com/ProductDetail/667-ECA-1EM100I) | 667-ECA-1EM100I | 20 | $0.104 | $2.08 | none | 7,650 | BOM alternate; 2.5 mm formed leads fit the footprint as is |
+| U1 | 10 | Microchip MCP73831T-2ACI/OT: MCP73831 Li-ion charger, SOT-23-5 | [Mouser](https://www.mouser.com/ProductDetail/579-MCP73831T-2ACIOT) | 579-MCP73831T-2ACIOT | 10 | $0.760 | $7.60 | none | 97,804 | cut tape |
+| D13 | 10 | Kingbright WP7113SYD: Yellow 5 mm LED, charge indicator | [Mouser](https://www.mouser.com/ProductDetail/604-WP7113SYD) | 604-WP7113SYD | 10 | $0.239 | $2.39 | $0.53 (22 %) | 5,318 |  |
+| R3 | 10 | Vishay MBA02040C3301FCT00: 3.3 kohm 1 % metal film, 0204 | [Mouser](https://www.mouser.com/ProductDetail/71-MBA02040C3301FCT0) | 71-MBA02040C3301FCT0 | 10 | $0.147 | $1.47 | $0.15 (10 %) | 27,755 |  |
+| R4 | 10 | Vishay MBA02040C2001FCT00: 2.0 kohm 1 % metal film, 0204 | [Mouser](https://www.mouser.com/ProductDetail/71-MBA02040C2001FCT0) | 71-MBA02040C2001FCT0 | 10 | $0.147 | $1.47 | $0.15 (10 %) | 9,155 |  |
+| J1 | 10 | Mill-Max 897-43-004-90-000000: USB-B socket, through hole (Mill-Max 897-43-004-90-000000) | [Digi-Key](https://www.digikey.com/en/products/detail/mill-max-manufacturing-corp/897-43-004-90-000000/947072) | ED90064-ND | 10 | $1.358 | $13.58 | $4.07 (30 %) | 10,565 | price from a cached listing, not read live |
+| SW1 | 10 | Omron V-154-1C25: Omron V-154-1C25 snap switch, roller lever | [Mouser](https://www.mouser.com/ProductDetail/653-V-154-1C25) | 653-V-154-1C25 | 10 | $4.060 | $40.60 | $2.84 (7 %) | 89 |  |
+| BT1 | 10 | Jauch LP523450JU+PCM+2 WIRES 70MM: LiPo cell 950 mAh with protection board and 70 mm wire leads | [Digi-Key](https://www.digikey.com/en/products/detail/jauch-quartz/LP523450JU-PCM-2-WIRES-70MM/9560988) | 1908-LP523450JU+PCM+2WIRES70MM-ND | 10 | $9.520 | $95.20 | $36.18 (38 %) | 1,596 | only source found; price from a cached listing; tariff assumed as Mouser's 38 % on a China LiPo |
+| PCB | 10 | Bare board, 2 layers, white mask, HASL (`gerbers.zip`) | [JLCPCB](https://cart.jlcpcb.com/quote) | quote of 2026-12-12 13:05 | 10 | $1.12 | $11.20 | $3.92 (35 %, collected by JLCPCB) | | shipping $24.82 UPS DDP; ordered on its own |
+
+**Bow parts** (bow lights only, 5 boards): landed $15.74, $3.15 a board
+
+| Ref | Need | Part | Vendor (link) | Vendor number | Buy | Each | Cost | Tariff | Stock | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| D1-D6 | 30 | CreeLED C5SMF-GJF-CV0Y0791: Green LED, 5 mm oval, Cree C5SMF-GJF | [Mouser](https://www.mouser.com/ProductDetail/941-C5SMFGJFCV0Y0791) | 941-C5SMFGJFCV0Y0791 | 30 | $0.232 | $6.96 | none | 11,016 |  |
+| D7-D12 | 30 | CreeLED C5SMF-RJE-CU14QBB2: Red LED, 5 mm oval, Cree C5SMF-RJE | [Mouser](https://www.mouser.com/ProductDetail/941-C5SMFRJECU14QBB2) | 941-C5SMFRJECU14QBB2 | 30 | $0.189 | $5.67 | none | 5,155 |  |
+| R1 | 5 | Vishay MBA02040C2709FCT00: 27 ohm 1 % metal film, 0204 (green bank) | [Mouser](https://www.mouser.com/ProductDetail/594-MBA02040C2709FCT) | 594-MBA02040C2709FCT | 5 | $0.230 | $1.15 | $0.12 (10 %) | 6,321 |  |
+| R2 | 5 | YAGEO MF0207FTE52-33R: 33 ohm 1 % metal film 0.6 W, 0207 (red bank) | [Mouser](https://www.mouser.com/ProductDetail/603-MF0207FTE52-33R) | 603-MF0207FTE52-33R | 5 | $0.100 | $0.50 | $0.15 (30 %) | 11,539 |  |
+
+**Stern parts** (stern lights only, 5 boards): landed $9.50, $1.90 a board
+
+| Ref | Need | Part | Vendor (link) | Vendor number | Buy | Each | Cost | Tariff | Stock | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| D7-D12 | 30 | CreeLED C535A-WJN-CU0W0231: White LED, 5 mm round, 110 deg, Cree C535A-WJN | [Mouser](https://www.mouser.com/ProductDetail/941-C535AWJNCU0W0231) | 941-C535AWJNCU0W0231 | 30 | $0.260 | $7.80 | none | 10,333 |  |
+| R2 | 5 | YAGEO MF0207FTE52-8R25: 8.25 ohm 1 % metal film 0.6 W, 0207 (white bank) | [Mouser](https://www.mouser.com/ProductDetail/603-MF0207FTE52-8R25) | 603-MF0207FTE52-8R25 | 5 | $0.150 | $0.75 | $0.22 (30 %) | 104 | 8.25 ohm; the 8.2 ohm part is out of stock |
+
+## No second alternative
+
+No other plan comes within 10 %. Plans that add Newark to the ones above come within 10 % (+2.2 % and +5.5 %) but only add its $5 shipping: Newark is not cheaper for any part. LCSC and TME were not priced as plans (see above).
+
