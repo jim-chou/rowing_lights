@@ -5,7 +5,7 @@ taped except for a clear window, the tape and fins are black, and the tube's end
 tube are from the board's LED edge. Figures are cd: red and green at 30 C outside, dimmest grade; white at
 90 lm per face, the dimmest group. "limit" is 12.5 % of the sector's average (ISO 19009, 5.2.1).
 
-Run: ../../../.venv/Scripts/python.exe -I screens.py      (about 3 s; prints, writes results_screens.json)
+Run: ../../../.venv/Scripts/python.exe -I screens.py      (about 5 s; prints, writes results_screens.json)
 """
 import sys
 
@@ -30,7 +30,7 @@ M.load("d18650/combined")
 WALLS = {"75 %, forward (reference)": (.75, .21, 0, 42), "75 %, full diffuser": (.75, .21, 1, 0),
          "85 %, light frost": (.85, .12, 0, 12), "90 %, nearly clear": (.90, .08, 0, 8)}
 FLUX = dict(red=M.FLUX_RED_REPORT * .654, green=M.FLUX_GREEN_DS * .987, white=90.0)
-SEEDS = (1, 2, 3)
+SEEDS = tuple(range(1, 13))     # 12 batches of rays per face: each figure varies about 1 to 2 % between sets of seeds
 
 
 screens = M.Screens    # window: (from, to) left clear, deg. fins: (angle on the tube, direction it points, length mm)
