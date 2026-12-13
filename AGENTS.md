@@ -163,7 +163,7 @@ d18650: `designs/d18650/sim/README.md` lists the scripts and commands. Run from 
 
 Run the set in the background. Then `git diff --stat sim/results_*.json`: only the files that changed need checking against `sim/README.md` and the review notes (`review/power_paths_2026-12-09.md` quotes the paths results). A routing change moves `paths`; the others depend on the circuit, not the copper.
 
-The heat and brightness set, in this order, when LEDs, currents or the copper change much (about 10 minutes in all):
+The heat and brightness set, in this order, when LEDs, currents or the copper change much (about 4 minutes in all, plus `thermal_dump.py`):
 
     "C:/Program Files/KiCad/10.0/bin/python.exe" thermal_dump.py      (needs KiCad's Python: reads the board)
     ../../../.venv/Scripts/python.exe -I thermal.py
@@ -173,7 +173,7 @@ The heat and brightness set, in this order, when LEDs, currents or the copper ch
 
 These depend on the copper too: `thermal_dump.py` reads it from the board. `review/heat_and_brightness_2026-12-10.md` quotes the results.
 
-`screens.py` (tape and fins outside the tube, about 3 minutes) is separate: it needs only the LED positions and brightness in `board.json`.
+`screens.py` (tape and fins outside the tube, about 10 s) is separate: it needs only the LED positions and brightness in `board.json`.
 
 ## Looking things up
 

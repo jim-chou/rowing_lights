@@ -8,6 +8,7 @@ Studies that are not tied to one design: what the enclosure and LEDs need for CO
 | [rowkraft_nav_board_2026-12-09.md](rowkraft_nav_board_2026-12-09.md) | The RowKraft beacon's board reverse-engineered from photos on rowkraft.com: LEDs, resistor drive, 1000 mAh LiPo, USB-B charging, lid switch, best-guess schematic, ideas to borrow and weaknesses |
 | [enclosure_test_plan.md](enclosure_test_plan.md) | Measurements to make on a real RowKraft beacon (tube, wall, board, intensity, runtime, charging), what each feeds in the models, and a record sheet |
 | [tube_measurements_2026-12-12.md](tube_measurements_2026-12-12.md) | The RowKraft tube measured (59.4 / 56.3 mm, 113.5 mm long, cap overlap 15.9 mm) and photos of its board in the tube with locked exposure (`photos_2026-12-12/`): hot spots about 2 : 1, red and green split cleanly by the board |
+| [luxeon_iii_star_2026-12-13.md](luxeon_iii_star_2026-12-13.md) | A Lumileds Luxeon III Star (LXHL-LW3C, white, Lambertian, c.2005) on hand: identification from its markings, DS46 datasheet figures (65 lm typ at 700 mA, 1 A max, 17 °C/W) and photos (`photos_2026-12-13/`) |
 | `calc/` | The scripts behind the enclosure report (pure Python, no packages, except `photo_uniformity.py`) |
 
 ## Scripts

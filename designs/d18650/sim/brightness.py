@@ -4,7 +4,7 @@ tube walls, the LED temperature from the heat model, and part-to-part variation.
 Light paths come from common/optics/sidelight_cylinder_model.py (Monte Carlo, this board's LED
 positions); LED temperatures from results_thermal.json (run thermal.py first).
 
-Run: ../../../.venv/Scripts/python.exe -I brightness.py           (about 3 minutes; writes results_brightness.json)
+Run: ../../../.venv/Scripts/python.exe -I brightness.py           (about 30 s; writes results_brightness.json)
      ... brightness.py --reuse                                    (keep the traced light paths, redo the rest)
      ... brightness.py --plot out.png                             (also draws intensity against angle)
 """
@@ -18,6 +18,7 @@ if __name__ == "__main__" and [a for a in sys.argv[1:] if a.startswith("-") and 
 
 import json
 import os
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")   # the workers run side by side; numpy's own threads would fight them
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 
@@ -41,13 +42,22 @@ T0_RED, T0_LO, T0_HI = 115.0, 95.0, 150.0
 K_GREEN = 0.0003               # per K, OSRAM LV CRBP.01 (0.97 at 140 C)
 
 
-def one(a):
-    col, name, T, Rw, s, sg = a
+SEEDS = range(1, 7)      # six small batches per wall: less memory, and their spread gives the noise
+
+
+def batch(a):
+    """One batch of rays: a = ((colour, wall name, T, Rw, s, sigma), seed)."""
+    (col, name, T, Rw, s, sg), k = a
     leds, side = (M.RED, -1) if col == "red" else (M.GREEN, 1)
     om = np.vstack([M.view_dirs(side, -1, AZ, e) for e in EL])
-    # six small batches: less memory, and their spread gives the noise
     n = 4000 if col == "red" else 16000
-    runs = [M.trace(leds, side, T, Rw, s, sg, om, n_per=n, battery=col == "green", seed=k) for k in range(1, 7)]
+    return M.trace(leds, side, T, Rw, s, sg, om, n_per=n, battery=col == "green", seed=k)
+
+
+def one(a, runs=None):
+    """The six batches of one wall and colour put together (traced here if runs is not given)."""
+    col, name = a[:2]
+    runs = runs or [batch((a, k)) for k in SEEDS]
     I = np.array([r[0] for r in runs])
     noise = float((I.std(axis=0, ddof=1) / 6 ** 0.5 / I.mean(axis=0))[:len(AZ)].max())
     return col, name, I.mean(axis=0).reshape(len(EL), len(AZ)).round(5).tolist(), round(float(np.mean([r[1] for r in runs])), 3), noise
@@ -64,9 +74,11 @@ if __name__ == "__main__":
     else:
         jobs = [(c, f"{m} {d}", T, R, s, sg) for c in ("red", "green") for m, T, R in MATS for d, s, sg in DIFF]
         tr = {"red": {}, "green": {}}
-        with ProcessPoolExecutor(min(6, os.cpu_count() or 1)) as ex:
-            for c, n, I, esc, noise in ex.map(one, jobs):
-                tr[c][n] = dict(cd_per_lm=I, escaped=esc, noise=round(noise, 4))
+        with ProcessPoolExecutor(min(12, os.cpu_count() or 1)) as ex:
+            runs = list(ex.map(batch, [(j, k) for j in jobs for k in SEEDS]))
+        for i, j in enumerate(jobs):
+            c, n, I, esc, noise = one(j, runs[i * len(SEEDS):(i + 1) * len(SEEDS)])
+            tr[c][n] = dict(cd_per_lm=I, escaped=esc, noise=round(noise, 4))
         print(f"largest random error at 0 elevation: {max(v['noise'] for c in tr.values() for v in c.values()):.1%}")
     res = dict(note="cd_per_lm: rows are elevations, columns azimuths. red/green tables are cd at 0 elevation.",
                azimuth=AZ, elevation=EL, per_lumen=tr)

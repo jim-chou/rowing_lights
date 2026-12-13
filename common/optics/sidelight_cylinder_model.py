@@ -81,6 +81,19 @@ def cos_power(rng, normal, m=1.0):
     return (st * np.cos(phi))[:, None] * t1 + (st * np.sin(phi))[:, None] * t2 + ct[:, None] * normal
 
 
+CHUNK = 512   # rays per block at a wall hit (speed only; see trace())
+
+
+_LOBES = {}
+
+
+def lobe_for(sigma_deg):
+    """The Lobe for this width, built once per process (its table uses a fixed seed)."""
+    if sigma_deg not in _LOBES:
+        _LOBES[sigma_deg] = Lobe(sigma_deg)
+    return _LOBES[sigma_deg]
+
+
 class Lobe:
     """Forward-scatter lobe: vMF about the incident direction, truncated to the outward hemisphere."""
 
@@ -104,13 +117,20 @@ class Lobe:
             frac.append((z > 0).mean())
         self.frac = np.maximum(np.array(frac), 1e-3)
 
-    def pdf(self, D, n, omega):
-        """Probability per steradian of leaving along omega (k x 3) for each ray: (rays x k)."""
+    def pdf(self, D, n, omega, nw=None):
+        """Probability per steradian of leaving along omega (k x 3) for each ray: (rays x k).
+        nw: n @ omega.T, if the caller has it already."""
         mu = np.clip(np.einsum('ij,ij->i', D, n), 0, 1)
         F = np.interp(mu, self.mu, self.frac)
-        dw = D @ omega.T
-        nw = n @ omega.T
-        return np.where(nw > 0, self.C * np.exp(self.k * (dw - 1)), 0.0) / F[:, None]
+        if nw is None:
+            nw = n @ omega.T
+        e = D @ omega.T
+        e -= 1
+        e *= self.k
+        np.exp(e, out=e)
+        e *= (self.C / F)[:, None]
+        e[nw <= 0] = 0.0
+        return e
 
 
 def trace(leds, side, T, Rw, s, sigma, omega, R=28.15, H=115.0, RB=0.75, n_per=40000, m_led=1.0,
@@ -118,7 +138,7 @@ def trace(leds, side, T, Rw, s, sigma, omega, R=28.15, H=115.0, RB=0.75, n_per=4
     """Returns (per-unit-flux intensity in each omega direction [1/sr], escaped fraction).
     vis(hit points, on the side wall, omega, R) -> 0..1 per ray and direction: tape or screens outside the tube."""
     rng = np.random.default_rng(seed)
-    lobe = Lobe(sigma) if s < 1 else None
+    lobe = lobe_for(sigma) if s < 1 else None
     pts = [np.tile([SX * (bx - XC) + xshift, 0.0, HALF_L - by], (n_per, 1)) for bx, by in leds]
     p = np.vstack(pts)
     p[:, 1] = yb + side * 1e-6   # yb: board plane offset from the cylinder axis (mm, + = starboard)
@@ -190,13 +210,24 @@ def trace(leds, side, T, Rw, s, sigma, omega, R=28.15, H=115.0, RB=0.75, n_per=4
             if caps_opaque:
                 Tloc[~k0] = 0.0
             esc += (ww * Tloc).sum()
-            nw = nrm @ omega.T
-            contrib = s * np.maximum(nw, 0) / np.pi
-            if lobe is not None:
-                contrib = contrib + (1 - s) * lobe.pdf(Dw, nrm, omega)
-            if vis is not None:
-                contrib = contrib * vis(hit[mw], k0, omega, R)
-            I += ((ww * Tloc)[:, None] * contrib).sum(axis=0)
+            wT, hw = ww * Tloc, hit[mw]
+            # in blocks of rays, so that the (rays x directions) arrays stay in the processor's cache:
+            # with whole arrays the run was limited by memory speed and gained nothing past 6 processes
+            for j in range(0, len(wT), CHUNK):
+                b = slice(j, j + CHUNK)
+                nw = nrm[b] @ omega.T
+                if lobe is None:
+                    contrib = np.maximum(nw, 0)
+                    contrib *= s
+                    contrib /= np.pi
+                else:
+                    contrib = lobe.pdf(Dw[b], nrm[b], omega, nw)
+                    if s != 0:
+                        contrib *= 1 - s
+                        contrib += s * np.maximum(nw, 0) / np.pi
+                if vis is not None:
+                    contrib *= vis(hw[b], k0[b], omega, R)
+                I += wT[b] @ contrib
             newd[mw] = cos_power(rng, -nrm)
             newp[mw] = hit[mw] - nrm * 1e-6
             neww[mw] = ww * Rw
