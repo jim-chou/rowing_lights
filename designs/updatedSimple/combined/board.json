@@ -1,0 +1,23 @@
+{
+  "name": "combined",
+  "title": "updatedSimple board, through-hole",
+  "description": "Through-hole build of updatedSimple: Cree 5 mm oval LEDs, axial resistors, radial capacitors and the MPD holder, for hand soldering or JLCPCB's through-hole assembly. Surface-mount only where RowKraft/combined_usbc already was (charger U1, USB-C socket J2 with R5 and R6) and for the reverse-cell diode D26.",
+  "status": "Laid out 2026-12-13. See ../design.json. Parts list in fab/bom.csv; JLCPCB files in fab/jlcpcb/ and the quote in fab/quote.md.",
+  "per_boat": 1,
+  "kicad": "kicad/updatedSimple.kicad_pro",
+  "renders": {
+    "usb_face": "fab/render_usb_face.png",
+    "battery_face": "fab/render_battery_face.png"
+  },
+  "builds": {
+    "note": "fab/jlcpcb/ is the board as JLCPCB can fit it (straw-hat green C331033, four 12 ohm ballasts), with its own columns, not checked against the base. fab/bom.csv lists every part in the schematic; a part the build leaves out keeps its row with Qty 0.",
+    "bow": {
+      "bom": "fab/bom.csv",
+      "renders": {
+        "usb_face": "fab/render_usb_face.png",
+        "battery_face": "fab/render_battery_face.png"
+      },
+      "description": "Bow light: USB-C socket J2 (R5, R6), lever switch SW1, 12 red and 12 green Cree ovals. J1 and J3 not fitted."
+    }
+  }
+}

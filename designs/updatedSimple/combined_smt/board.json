@@ -1,0 +1,57 @@
+{
+  "name": "combined_smt",
+  "title": "updatedSimple board, surface-mount variant",
+  "description": "The updatedSimple board with surface-mount parts in place of the through-hole ones, for JLCPCB assembly: 12 red 2835 LEDs (TUOZHAN S2-2835SRTA-150mA, C2827313) on the USB face and 12 green 3528 (TOGIALED TJ-S3528UG6W9TLC2G-A5, C440443) on the battery face, both wide-angle parts already used on the d18650 board; 2010 and 1206 ballast resistors (red 6.8 ohm, green 10 ohm); 0805 ceramic capacitors and resistors in the charger; an 0805 yellow charge LED; M7 in SMA for D27; an 1812 PTC fuse. Same circuit, nets and LED positions as the through-hole board. Still fitted by hand: the lever switch SW1 and the cell holder BT1 (no surface-mount holder is specified for protected cells, and JLCPCB does not stock the MPD holder).",
+  "status": "Laid out 2026-12-13 by a pcbnew script from the same RowKraft base as the through-hole board. ERC 0 errors; DRC as the through-hole board (6 inherited errors, the unused USB-B socket's pins under the switch; 0 unconnected; parity 1, the switch's NC pin). JLCPCB files in fab/jlcpcb/.",
+  "per_boat": 1,
+  "kicad": "kicad/updatedSimple.kicad_pro",
+  "renders": {
+    "usb_face": "fab/render_usb_face.png",
+    "battery_face": "fab/render_battery_face.png"
+  },
+  "variant_of": {
+    "board": "combined",
+    "base_commit": "aef4ee1",
+    "note": "The base board was not yet committed when this variant was made (2026-12-13): set base_commit to the commit that first adds designs/updatedSimple. common/fab/variant_check.py compares this board with combined; only the refs listed here may differ (their footprints, values and positions). No net differs.",
+    "differs": {
+      "refs": [
+        "C1",
+        "C2",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8",
+        "D9",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16",
+        "D17",
+        "D18",
+        "D19",
+        "D20",
+        "D21",
+        "D22",
+        "D23",
+        "D24",
+        "D25",
+        "D27",
+        "F1",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R7",
+        "R8"
+      ],
+      "nets": []
+    }
+  }
+}

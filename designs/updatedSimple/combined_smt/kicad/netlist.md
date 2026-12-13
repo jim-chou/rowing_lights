@@ -1,0 +1,135 @@
+# Netlist: RowKraft Beacon bow light - reverse engineered (rev A (c.2012 board))
+
+Generated from `updatedSimple.kicad_sch` by `common/fab/netlist_md.py`. Do not edit by hand: change the schematic, then rerun the script. `--check` fails if this file is out of date.
+
+Net names are as KiCad gives them, without the leading `/` of local labels. A pin is written `REF.PIN` and, where the symbol names it, `REF.PIN (NAME)`. Auto-named nets (`Net-(...)`) are wired connections with no label.
+
+44 parts, 15 nets.
+
+## Parts
+
+- **BT1** · 18650 protected, holder · `Battery:BatteryHolder_MPD_BH-18650-PC`
+  - pins: 1 + → BAT_RAW; 2 - → GND
+- **C1** · 10uF 25V · `Capacitor_SMD:C_0805_2012Metric`
+  - pins: 1 → VBUS; 2 → GND
+- **C2** · 10uF 25V · `Capacitor_SMD:C_0805_2012Metric`
+  - pins: 1 → VBAT; 2 → GND
+- **D1** · Green 3528 · `RowKraft:LED_PLCC-2_3528_TOGIALED`
+  - pins: 1 K → GND; 2 A → GRN_A
+- **D2** · Green 3528 · `RowKraft:LED_PLCC-2_3528_TOGIALED`
+  - pins: 1 K → GND; 2 A → GRN_A
+- **D3** · Green 3528 · `RowKraft:LED_PLCC-2_3528_TOGIALED`
+  - pins: 1 K → GND; 2 A → GRN_A
+- **D4** · Green 3528 · `RowKraft:LED_PLCC-2_3528_TOGIALED`
+  - pins: 1 K → GND; 2 A → GRN_B
+- **D5** · Green 3528 · `RowKraft:LED_PLCC-2_3528_TOGIALED`
+  - pins: 1 K → GND; 2 A → GRN_B
+- **D6** · Green 3528 · `RowKraft:LED_PLCC-2_3528_TOGIALED`
+  - pins: 1 K → GND; 2 A → GRN_B
+- **D7** · Red 2835 · `RowKraft:LED_PLCC_2835_REV`
+  - pins: 1 K → GND; 2 A → RED_A
+- **D8** · Red 2835 · `RowKraft:LED_PLCC_2835_REV`
+  - pins: 1 K → GND; 2 A → RED_A
+- **D9** · Red 2835 · `RowKraft:LED_PLCC_2835_REV`
+  - pins: 1 K → GND; 2 A → RED_A
+- **D10** · Red 2835 · `RowKraft:LED_PLCC_2835_REV`
+  - pins: 1 K → GND; 2 A → RED_B
+- **D11** · Red 2835 · `RowKraft:LED_PLCC_2835_REV`
+  - pins: 1 K → GND; 2 A → RED_B
+- **D12** · Red 2835 · `RowKraft:LED_PLCC_2835_REV`
+  - pins: 1 K → GND; 2 A → RED_B
+- **D13** · Yellow 0805, charging · `LED_SMD:LED_0805_2012Metric`
+  - pins: 1 K → STAT; 2 A → CHG_A
+- **D14** · Green 3528 · `RowKraft:LED_PLCC-2_3528_TOGIALED`
+  - Light emitting diode
+  - pins: 1 K → GND; 2 A → GRN_A
+- **D15** · Green 3528 · `RowKraft:LED_PLCC-2_3528_TOGIALED`
+  - Light emitting diode
+  - pins: 1 K → GND; 2 A → GRN_A
+- **D16** · Green 3528 · `RowKraft:LED_PLCC-2_3528_TOGIALED`
+  - Light emitting diode
+  - pins: 1 K → GND; 2 A → GRN_A
+- **D17** · Green 3528 · `RowKraft:LED_PLCC-2_3528_TOGIALED`
+  - Light emitting diode
+  - pins: 1 K → GND; 2 A → GRN_B
+- **D18** · Green 3528 · `RowKraft:LED_PLCC-2_3528_TOGIALED`
+  - Light emitting diode
+  - pins: 1 K → GND; 2 A → GRN_B
+- **D19** · Green 3528 · `RowKraft:LED_PLCC-2_3528_TOGIALED`
+  - Light emitting diode
+  - pins: 1 K → GND; 2 A → GRN_B
+- **D20** · Red 2835 · `RowKraft:LED_PLCC_2835_REV`
+  - Light emitting diode
+  - pins: 1 K → GND; 2 A → RED_A
+- **D21** · Red 2835 · `RowKraft:LED_PLCC_2835_REV`
+  - Light emitting diode
+  - pins: 1 K → GND; 2 A → RED_A
+- **D22** · Red 2835 · `RowKraft:LED_PLCC_2835_REV`
+  - Light emitting diode
+  - pins: 1 K → GND; 2 A → RED_A
+- **D23** · Red 2835 · `RowKraft:LED_PLCC_2835_REV`
+  - Light emitting diode
+  - pins: 1 K → GND; 2 A → RED_B
+- **D24** · Red 2835 · `RowKraft:LED_PLCC_2835_REV`
+  - Light emitting diode
+  - pins: 1 K → GND; 2 A → RED_B
+- **D25** · Red 2835 · `RowKraft:LED_PLCC_2835_REV`
+  - Light emitting diode
+  - pins: 1 K → GND; 2 A → RED_B
+- **D26** · SS54 · `Diode_SMD:D_SMA`
+  - Schottky diode
+  - pins: 1 K → VBAT; 2 A → GND
+- **D27** · M7 · `Diode_SMD:D_SMA`
+  - Diode
+  - pins: 1 K → VRED; 2 A → VSW
+- **F1** · 1.1A PTC 1812 · `Fuse:Fuse_1812_4532Metric`
+  - Resettable fuse, polymeric positive temperature coefficient
+  - pins: 1 → BAT_RAW; 2 → VBAT
+- **J1** · USB-B · LCSC C3197714 · MPN 897-43-004-90-000000 · Manufacturer Mill-Max · `Connector_USB:USB_B_OST_USB-B1HSxx_Horizontal`
+  - pins: 1 VBUS → VBUS; 2 D- → not connected; 3 D+ → not connected; 4 GND → GND; 5 Shield → GND
+- **J2** · USB-C · LCSC C5246813 · MPN USB4125-GF-A-0190 · Manufacturer GCT · `Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x-0190_6P_TopMnt_Horizontal`
+  - pins: A5 CC1 → CC1; A9 VBUS → VBUS; A12 GND → GND; B5 CC2 → CC2; B9 VBUS → VBUS; B12 GND → GND; SH SHIELD → GND
+- **J3** · USB-C, spare · LCSC C5246813 · MPN USB4125-GF-A-0190 · Manufacturer GCT · `Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x-0190_6P_TopMnt_Horizontal`
+  - pins: A5 CC1 → CC1; A9 VBUS → VBUS; A12 GND → GND; B5 CC2 → CC2; B9 VBUS → VBUS; B12 GND → GND; SH SHIELD → GND
+- **R1** · 10R · `Resistor_SMD:R_1206_3216Metric`
+  - pins: 1 → VSW; 2 → GRN_A
+- **R2** · 6R8 · `Resistor_SMD:R_2010_5025Metric`
+  - pins: 1 → VRED; 2 → RED_A
+- **R3** · 3k3 · `Resistor_SMD:R_0805_2012Metric`
+  - pins: 1 → VBUS; 2 → CHG_A
+- **R4** · 2k0 · `Resistor_SMD:R_0805_2012Metric`
+  - pins: 1 → PROG; 2 → GND
+- **R5** · 5.1k · LCSC C27834 · MPN 0805W8F5101T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → CC1; 2 → GND
+- **R6** · 5.1k · LCSC C27834 · MPN 0805W8F5101T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → CC2; 2 → GND
+- **R7** · 6R8 · `Resistor_SMD:R_2010_5025Metric`
+  - Resistor
+  - pins: 1 → VRED; 2 → RED_B
+- **R8** · 10R · `Resistor_SMD:R_1206_3216Metric`
+  - Resistor
+  - pins: 1 → VSW; 2 → GRN_B
+- **SW1** · V-154-1C25 · LCSC C5123508 · MPN V-154-1C25 · Manufacturer Omron · `RowKraft:SW_Vsize_Flat_Bottom`
+  - pins: 1 A → VSW; 2 B → VBAT; 3 C → not connected
+- **U1** · MCP73831T-2ACI/OT · MPN MCP73831T-2ACI/OT · Manufacturer Microchip · `Package_TO_SOT_SMD:SOT-23-5`
+  - pins: 1 STAT → STAT; 2 V_{SS} → GND; 3 V_{BAT} → VBAT; 4 V_{DD} → VBUS; 5 PROG → PROG
+
+## Nets
+
+- **BAT_RAW** (2): BT1.1 (+), F1.1
+- **CC1** (3): J2.A5 (CC1), J3.A5 (CC1), R5.1
+- **CC2** (3): J2.B5 (CC2), J3.B5 (CC2), R6.1
+- **CHG_A** (2): D13.2 (A), R3.2
+- **GND** (40): BT1.2 (-), C1.2, C2.2, D1.1 (K), D2.1 (K), D3.1 (K), D4.1 (K), D5.1 (K), D6.1 (K), D7.1 (K), D8.1 (K), D9.1 (K), D10.1 (K), D11.1 (K), D12.1 (K), D14.1 (K), D15.1 (K), D16.1 (K), D17.1 (K), D18.1 (K), D19.1 (K), D20.1 (K), D21.1 (K), D22.1 (K), D23.1 (K), D24.1 (K), D25.1 (K), D26.2 (A), J1.4 (GND), J1.5 (Shield), J2.A12 (GND), J2.B12 (GND), J2.SH (SHIELD), J3.A12 (GND), J3.B12 (GND), J3.SH (SHIELD), R4.2, R5.2, R6.2, U1.2 (V_{SS})
+- **GRN_A** (7): D1.2 (A), D2.2 (A), D3.2 (A), D14.2 (A), D15.2 (A), D16.2 (A), R1.2
+- **GRN_B** (7): D4.2 (A), D5.2 (A), D6.2 (A), D17.2 (A), D18.2 (A), D19.2 (A), R8.2
+- **PROG** (2): R4.1, U1.5 (PROG)
+- **RED_A** (7): D7.2 (A), D8.2 (A), D9.2 (A), D20.2 (A), D21.2 (A), D22.2 (A), R2.2
+- **RED_B** (7): D10.2 (A), D11.2 (A), D12.2 (A), D23.2 (A), D24.2 (A), D25.2 (A), R7.2
+- **STAT** (2): D13.1 (K), U1.1 (STAT)
+- **VBAT** (5): C2.1, D26.1 (K), F1.2, SW1.2 (B), U1.3 (V_{BAT})
+- **VBUS** (8): C1.1, J1.1 (VBUS), J2.A9 (VBUS), J2.B9 (VBUS), J3.A9 (VBUS), J3.B9 (VBUS), R3.1, U1.4 (V_{DD})
+- **VRED** (3): D27.1 (K), R2.1, R7.1
+- **VSW** (4): D27.2 (A), R1.1, R8.1, SW1.1 (A)
