@@ -8,15 +8,37 @@ The schematic is the source; netlist.md is generated from it and must not be edi
 --check regenerates into memory and exits 1 if netlist.md is missing or out of date.
 Needs kicad-cli (KiCad 10); set KICAD_CLI if it is not at the default Windows path.
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
-if __name__ == "__main__" and (bad := {a for a in sys.argv[1:] if a.startswith("-")} - {"--check"}):
-    sys.exit(f"unknown options: {' '.join(sorted(bad))} (see --help)")
+VERSION = "0.1.0"
 
-import os
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("schematics", metavar="SCHEMATIC", nargs="+", help="one or more .kicad_sch files")
+    ap.add_argument("--check", action="store_true",
+                    help="regenerate into memory and exit 1 if netlist.md is missing or out of date")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
+
 import re
 import subprocess
 import tempfile
@@ -109,11 +131,12 @@ def render(sch):
     return '\n'.join(out) + '\n'
 
 
-def main(argv):
-    check = '--check' in argv
-    schs = [a for a in argv if not a.startswith('--')]
-    if not schs:
-        sys.exit(__doc__)
+def main(schs, check=False, rec=None):
+    if rec is not None:
+        rec.work['files'] = len(schs)
+        rec.work['check'] = check
+        for sch in schs:
+            rec.add_file(sch)
     bad = 0
     for sch in schs:
         md = os.path.join(os.path.dirname(os.path.abspath(sch)), 'netlist.md')
@@ -131,4 +154,5 @@ def main(argv):
 
 
 if __name__ == '__main__':
-    sys.exit(main(sys.argv[1:]))
+    with perflog.run(__file__, VERSION) as rec:
+        sys.exit(main(_ARGS.schematics, _ARGS.check, rec))

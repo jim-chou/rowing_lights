@@ -13,7 +13,7 @@ How to do the recurring jobs in this repository, and the things that went wrong 
   Read the list of changes between the two: the script cannot know which ones you meant. Don't work round a refusal or a failed check, and don't replace the board by hand: change the script file and run step 1 again, or ask the user. Afterwards reopen the PCB Editor and go on with the usual steps after a board change (edge zone, cpl.csv rows, gerbers, pictures, notes).
 - **Never pay, check out or order** at JLCPCB or PCBWay. Quotes only. Save to the cart only when the user asks for it that time (see "Cart" below), and stop there.
 - **Ask before any download.**
-- **Every script takes `--help`** (and `-h`): it prints the usage and runs nothing. Use it before running a script you don't know. Give a new script the same guard, right after its docstring and before its other imports (copy it from `report/review_summary.py`).
+- **Every script takes `--help` and `--version`** (and `-h`): `--help` prints the usage, arguments with defaults, examples and version without running anything, and `--version` prints `<script> <VERSION>`. Use `argparse` (`RawDescriptionHelpFormatter` + `ArgumentDefaultsHelpFormatter`) right after the module docstring and before heavy imports, with `VERSION = "0.1.0"` near the top, and wrap `__main__` work in `common/perflog.py`'s `run(__file__, VERSION)` (imported after parsing args and before heavy imports; copy the pattern from `report/review_summary.py`).
 - **Commit only when asked.** Stage files by name, write the message to a file, `git commit -q -F <file>`, then `git push -q origin main`.
 - Stop only processes you started, by their PID. Never kill every python or java process.
 

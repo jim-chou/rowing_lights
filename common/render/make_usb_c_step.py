@@ -13,13 +13,33 @@ keeps the footprint's name so that the boards find it.
 Model axes: x across the socket, y toward the solder legs, z up from the board. The footprint places
 it turned 180 degrees and moved 4.045 mm, so footprint (fx, fy) is model (-fx, fy + 4.045).
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
-if __name__ == "__main__" and sys.argv[1:]:
-    sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (this script takes none; see --help)")
+VERSION = "0.1.0"
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
 
 from datetime import datetime
 from pathlib import Path
@@ -94,7 +114,12 @@ def socket():
 
 
 if __name__ == "__main__":
-    model = socket()
-    for old in sorted(ROOT.glob(f"designs/*/combined/kicad/3dmodels/{NAME}")):
-        export_step(model, old, timestamp=datetime(2026, 12, 9))
-        print("wrote", old.relative_to(ROOT), f"({old.stat().st_size / 1024:.0f} KB)")
+    with perflog.run(__file__, VERSION) as rec:
+        rec.phase("build")
+        model = socket()
+        rec.phase("export")
+        targets = sorted(ROOT.glob(f"designs/*/combined/kicad/3dmodels/{NAME}"))
+        rec.work["outputs"] = len(targets)
+        for old in targets:
+            export_step(model, old, timestamp=datetime(2026, 12, 9))
+            print("wrote", old.relative_to(ROOT), f"({old.stat().st_size / 1024:.0f} KB)")

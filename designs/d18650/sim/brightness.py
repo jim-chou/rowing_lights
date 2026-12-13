@@ -8,16 +8,37 @@ Run: ../../../.venv/Scripts/python.exe -I brightness.py           (about 10 s; w
      ... brightness.py --reuse                                    (keep the traced light paths, redo the rest)
      ... brightness.py --plot out.png                             (also draws intensity against angle)
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
-if __name__ == "__main__" and [a for a in sys.argv[1:] if a.startswith("-") and a not in ("--reuse", "--plot")]:
-    sys.exit("unknown option (see --help)")
+VERSION = "0.1.0"
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("--reuse", action="store_true", help="keep the traced light paths, redo the rest")
+    ap.add_argument("--plot", default=None, metavar="PNG", help="also draw intensity against angle to PNG")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "common")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
 
 import json
-import os
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")   # the workers run side by side; numpy's own threads would fight them
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
@@ -68,89 +89,102 @@ def red_temp(Tj, T0=T0_RED):
 
 
 if __name__ == "__main__":
-    th = json.load(open(os.path.join(HERE, "results_thermal.json")))
-    if "--reuse" in sys.argv:
-        tr = json.load(open(OUT))["per_lumen"]
-    else:
-        jobs = [(c, f"{m} {d}", T, R, s, sg) for c in ("red", "green") for m, T, R in MATS for d, s, sg in DIFF]
-        tr = {"red": {}, "green": {}}
-        with ProcessPoolExecutor(min(12, os.cpu_count() or 1)) as ex:
-            runs = list(ex.map(batch, [(j, k) for j in jobs for k in SEEDS]))
-        for i, j in enumerate(jobs):
-            c, n, I, esc, noise = one(j, runs[i * len(SEEDS):(i + 1) * len(SEEDS)])
-            tr[c][n] = dict(cd_per_lm=I, escaped=esc, noise=round(noise, 4))
-        print(f"largest random error at 0 elevation: {max(v['noise'] for c in tr.values() for v in c.values()):.1%}")
-    res = dict(note="cd_per_lm: rows are elevations, columns azimuths. red/green tables are cd at 0 elevation.",
-               azimuth=AZ, elevation=EL, per_lumen=tr)
-    i0 = AZ.index(0)
-    F = dict(red=M.FLUX_RED_REPORT, green=M.FLUX_GREEN_DS)
+    with perflog.run(__file__, VERSION) as rec:
+        rec.add_file(os.path.join(HERE, "results_thermal.json"))
+        rec.work["reuse"] = _ARGS.reuse
+        rec.phase("load")
+        th = json.load(open(os.path.join(HERE, "results_thermal.json")))
+        if _ARGS.reuse:
+            rec.add_file(OUT)
+            tr = json.load(open(OUT))["per_lumen"]
+        else:
+            rec.phase("trace")
+            jobs = [(c, f"{m} {d}", T, R, s, sg) for c in ("red", "green") for m, T, R in MATS for d, s, sg in DIFF]
+            workers = min(12, os.cpu_count() or 1)
+            rec.work["jobs"] = len(jobs) * len(SEEDS)
+            rec.work["workers"] = workers
+            tr = {"red": {}, "green": {}}
+            with ProcessPoolExecutor(workers) as ex:
+                runs = list(ex.map(batch, [(j, k) for j in jobs for k in SEEDS]))
+            for i, j in enumerate(jobs):
+                c, n, I, esc, noise = one(j, runs[i * len(SEEDS):(i + 1) * len(SEEDS)])
+                tr[c][n] = dict(cd_per_lm=I, escaped=esc, noise=round(noise, 4))
+            print(f"largest random error at 0 elevation: {max(v['noise'] for c in tr.values() for v in c.values()):.1%}")
+        res = dict(note="cd_per_lm: rows are elevations, columns azimuths. red/green tables are cd at 0 elevation.",
+                   azimuth=AZ, elevation=EL, per_lumen=tr)
+        i0 = AZ.index(0)
+        F = dict(red=M.FLUX_RED_REPORT, green=M.FLUX_GREEN_DS)
 
-    print(f"Cold (25 C junction) flux: red {F['red']:.1f} lm, green {F['green']:.1f} lm, dimmest grades")
-    print(f"{'wall':20s} | red 0 el: " + " ".join(f"{a:6g}" for a in AZ) + " | escaped")
-    for n in tr["red"]:
-        for c in ("red", "green"):
-            I = np.array(tr[c][n]["cd_per_lm"]) * F[c]
-            print(f"{n:20s} {c:5s} " + " ".join(f"{v:6.2f}" for v in I[0]) + f" | {tr[c][n]['escaped']:.2f}")
-    res["reference_wall"] = REF
-    arc = [AZ.index(a) for a in AZ if 0 <= a <= 107.5]
-    print("\nUp and down: least light anywhere from 0 to 107.5 deg, as a share of the level value dead ahead:")
-    res["vertical"] = {}
-    for n in WALLS:
-        I = np.array(tr["red"][n]["cd_per_lm"])
-        v = {f"{e:g}": round(float(min(I[EL.index(e)][arc].min(), I[EL.index(-e)][arc].min()) / I[0][i0]), 2) for e in (5, 7.5, 25)}
-        res["vertical"][n] = v
-        print(f"{n:20s} +-5: {v['5']:.0%}  +-7.5: {v['7.5']:.0%}  +-25: {v['25']:.0%}")
+        print(f"Cold (25 C junction) flux: red {F['red']:.1f} lm, green {F['green']:.1f} lm, dimmest grades")
+        print(f"{'wall':20s} | red 0 el: " + " ".join(f"{a:6g}" for a in AZ) + " | escaped")
+        for n in tr["red"]:
+            for c in ("red", "green"):
+                I = np.array(tr[c][n]["cd_per_lm"]) * F[c]
+                print(f"{n:20s} {c:5s} " + " ".join(f"{v:6.2f}" for v in I[0]) + f" | {tr[c][n]['escaped']:.2f}")
+        res["reference_wall"] = REF
+        arc = [AZ.index(a) for a in AZ if 0 <= a <= 107.5]
+        print("\nUp and down: least light anywhere from 0 to 107.5 deg, as a share of the level value dead ahead:")
+        res["vertical"] = {}
+        for n in WALLS:
+            I = np.array(tr["red"][n]["cd_per_lm"])
+            v = {f"{e:g}": round(float(min(I[EL.index(e)][arc].min(), I[EL.index(-e)][arc].min()) / I[0][i0]), 2) for e in (5, 7.5, 25)}
+            res["vertical"][n] = v
+            print(f"{n:20s} +-5: {v['5']:.0%}  +-7.5: {v['7.5']:.0%}  +-25: {v['25']:.0%}")
 
-    # Dimmest grade, dead ahead, against outside temperature
-    print("\nRed dead ahead, dimmest grade, cd:")
-    tab = {}
-    for sc in th["nav"]:
-        for ta, r in th["nav"][sc].items():
-            k = red_temp(r["red_Tj_mean"])
-            tab.setdefault(sc, {})[ta] = dict(Tj=r["red_Tj_mean"], light_left=round(float(k), 3),
-                                              cd={n: round(F["red"] * k * tr["red"][n]["cd_per_lm"][0][i0], 2) for n in tr["red"]})
-            print(f"{sc:22s} {ta:>3s} C: Tj {r['red_Tj_mean']:.0f} C, light {k:.0%}, " +
-                  ", ".join(f"{n} {tab[sc][ta]['cd'][n]}" for n in WALLS))
-    res["red_dead_ahead"] = tab
+        # Dimmest grade, dead ahead, against outside temperature
+        print("\nRed dead ahead, dimmest grade, cd:")
+        tab = {}
+        for sc in th["nav"]:
+            for ta, r in th["nav"][sc].items():
+                k = red_temp(r["red_Tj_mean"])
+                tab.setdefault(sc, {})[ta] = dict(Tj=r["red_Tj_mean"], light_left=round(float(k), 3),
+                                                  cd={n: round(F["red"] * k * tr["red"][n]["cd_per_lm"][0][i0], 2) for n in tr["red"]})
+                print(f"{sc:22s} {ta:>3s} C: Tj {r['red_Tj_mean']:.0f} C, light {k:.0%}, " +
+                      ", ".join(f"{n} {tab[sc][ta]['cd'][n]}" for n in WALLS))
+        res["red_dead_ahead"] = tab
 
-    # Part-to-part variation
-    rng = np.random.default_rng(3)
-    N = 200000
-    grade = rng.uniform(16, 24, N)                           # one reel grade per board, lm at 150 mA
-    droop = rng.uniform(1.00, 1.15, N)                       # light at 55 mA against a straight line from 150 mA
-    meas = rng.normal(1, 0.035, N)                           # maker's flux measurement
-    cur = rng.normal(1, 0.02, N) * rng.normal(1, 0.004, N)   # driver reference and sense resistors
-    T0 = rng.triangular(T0_LO, T0_RED, T0_HI, N)
-    optic = rng.normal(1, 0.05, N)                           # board reflectance, tube diameter, model
-    rise = rng.triangular(0.8, 1.0, 1.2, N)                  # spread of the heat model's temperature rise
-    flux = 12 * grade * 55.5 / 150 * droop * meas * cur * optic
-    res["variation"] = {}
-    print("\nShare of boards at or above 4.3 cd red dead ahead (5th / 50th / 95th percentile cd):")
-    for sc in ("still air", "3 m/s wind"):
-        for ta in ("10", "25", "35", "43"):
-            Tj = float(ta) + (th["nav"][sc][ta]["red_Tj_mean"] - float(ta)) * rise
-            lm = flux * np.exp(-(Tj - 25) / T0)
-            for n in WALLS:
-                cd = lm * tr["red"][n]["cd_per_lm"][0][i0]
-                q = np.percentile(cd, (5, 50, 95))
-                need = I2NM / q[0]
-                res["variation"].setdefault(sc, {}).setdefault(ta, {})[n] = dict(
-                    share_2nm=round(float((cd >= I2NM).mean()), 3), share_1nm=round(float((cd >= I1NM).mean()), 4),
-                    p5=round(q[0], 2), p50=round(q[1], 2), p95=round(q[2], 2), light_needed_for_p5=round(need, 2))
-                print(f"{sc:11s} {ta:>2s} C {n:18s} {(cd >= I2NM).mean():5.0%}  ({q[0]:.2f} / {q[1]:.2f} / {q[2]:.2f}), needs x{need:.2f} for 95 % of boards")
-    json.dump(res, open(OUT, "w"), indent=1)
+        # Part-to-part variation
+        rec.phase("variation")
+        rng = np.random.default_rng(3)
+        N = 200000
+        rec.work["mc_samples"] = N
+        grade = rng.uniform(16, 24, N)                           # one reel grade per board, lm at 150 mA
+        droop = rng.uniform(1.00, 1.15, N)                       # light at 55 mA against a straight line from 150 mA
+        meas = rng.normal(1, 0.035, N)                           # maker's flux measurement
+        cur = rng.normal(1, 0.02, N) * rng.normal(1, 0.004, N)   # driver reference and sense resistors
+        T0 = rng.triangular(T0_LO, T0_RED, T0_HI, N)
+        optic = rng.normal(1, 0.05, N)                           # board reflectance, tube diameter, model
+        rise = rng.triangular(0.8, 1.0, 1.2, N)                  # spread of the heat model's temperature rise
+        flux = 12 * grade * 55.5 / 150 * droop * meas * cur * optic
+        res["variation"] = {}
+        print("\nShare of boards at or above 4.3 cd red dead ahead (5th / 50th / 95th percentile cd):")
+        for sc in ("still air", "3 m/s wind"):
+            for ta in ("10", "25", "35", "43"):
+                Tj = float(ta) + (th["nav"][sc][ta]["red_Tj_mean"] - float(ta)) * rise
+                lm = flux * np.exp(-(Tj - 25) / T0)
+                for n in WALLS:
+                    cd = lm * tr["red"][n]["cd_per_lm"][0][i0]
+                    q = np.percentile(cd, (5, 50, 95))
+                    need = I2NM / q[0]
+                    res["variation"].setdefault(sc, {}).setdefault(ta, {})[n] = dict(
+                        share_2nm=round(float((cd >= I2NM).mean()), 3), share_1nm=round(float((cd >= I1NM).mean()), 4),
+                        p5=round(q[0], 2), p50=round(q[1], 2), p95=round(q[2], 2), light_needed_for_p5=round(need, 2))
+                    print(f"{sc:11s} {ta:>2s} C {n:18s} {(cd >= I2NM).mean():5.0%}  ({q[0]:.2f} / {q[1]:.2f} / {q[2]:.2f}), needs x{need:.2f} for 95 % of boards")
+        rec.phase("write")
+        json.dump(res, open(OUT, "w"), indent=1)
 
-    if "--plot" in sys.argv:
-        import matplotlib
-        matplotlib.use("Agg")
-        import matplotlib.pyplot as plt
-        k = red_temp(th["nav"]["still air"]["25"]["red_Tj_mean"])
-        fig, ax = plt.subplots(figsize=(7.5, 4.2), layout="constrained")
-        for n, ls in ((REF, "-"), ("T65 full diffuser", "--"), ("T35 full diffuser", ":")):
-            ax.plot(AZ, np.array(tr["red"][n]["cd_per_lm"][0]) * F["red"] * k, "r" + ls, label=f"red, {n}")
-            ax.plot(AZ, np.array(tr["green"][n]["cd_per_lm"][0]) * F["green"], "g" + ls, label=f"green, {n}")
-        ax.axhline(I2NM, color="k", lw=0.8); ax.text(-88, I2NM + 0.2, "2 nm minimum", fontsize=8)
-        ax.axhline(I1NM, color="k", lw=0.8); ax.text(60, I1NM + 0.2, "1 nm minimum", fontsize=8)
-        ax.axvspan(0, 112.5, color="0.93"); ax.set_xlabel("degrees from dead ahead, toward the light's own side")
-        ax.set_ylabel("cd, dimmest grade, warm"); ax.legend(fontsize=7); ax.set_ylim(0)
-        fig.savefig(sys.argv[sys.argv.index("--plot") + 1], dpi=130)
+        if _ARGS.plot:
+            rec.phase("plot")
+            import matplotlib
+            matplotlib.use("Agg")
+            import matplotlib.pyplot as plt
+            k = red_temp(th["nav"]["still air"]["25"]["red_Tj_mean"])
+            fig, ax = plt.subplots(figsize=(7.5, 4.2), layout="constrained")
+            for n, ls in ((REF, "-"), ("T65 full diffuser", "--"), ("T35 full diffuser", ":")):
+                ax.plot(AZ, np.array(tr["red"][n]["cd_per_lm"][0]) * F["red"] * k, "r" + ls, label=f"red, {n}")
+                ax.plot(AZ, np.array(tr["green"][n]["cd_per_lm"][0]) * F["green"], "g" + ls, label=f"green, {n}")
+            ax.axhline(I2NM, color="k", lw=0.8); ax.text(-88, I2NM + 0.2, "2 nm minimum", fontsize=8)
+            ax.axhline(I1NM, color="k", lw=0.8); ax.text(60, I1NM + 0.2, "1 nm minimum", fontsize=8)
+            ax.axvspan(0, 112.5, color="0.93"); ax.set_xlabel("degrees from dead ahead, toward the light's own side")
+            ax.set_ylabel("cd, dimmest grade, warm"); ax.legend(fontsize=7); ax.set_ylim(0)
+            fig.savefig(_ARGS.plot, dpi=130)

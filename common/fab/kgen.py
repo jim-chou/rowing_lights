@@ -8,13 +8,38 @@ Needs KiCad's Python (pcbnew), kicad-cli, the stock KiCad symbol and footprint l
 Java, xvfb-run and a Freerouting jar named by the FREEROUTING_JAR environment variable.
 Written against KiCad 7.0 on Linux; newer KiCad opens the files it writes.
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__":
-    print(__doc__)
-    sys.exit()
+VERSION = "0.1.0"
 
-import re, uuid, math, os, subprocess, pcbnew
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Example:\n  python common/fab/kgen.py\n\nVersion: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
+    with perflog.run(__file__, VERSION):
+        print(__doc__)
+        sys.exit()
+
+import re, uuid, math, subprocess, pcbnew
 SYM = '/usr/share/kicad/symbols/'
 FPL = '/usr/share/kicad/footprints/'
 MM = pcbnew.FromMM

@@ -8,16 +8,35 @@ Equal candela do not look equal: red looks brighter than green of the same cande
 Run: ../../../.venv/Scripts/python.exe -I range_levels.py     (about 40 s; prints, writes results_range_levels.json)
 Needs thermal_board.npz (thermal_dump.py) and results_brightness.json (brightness.py).
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
-if __name__ == "__main__" and sys.argv[1:]:
-    sys.exit("unknown option (see --help)")
+VERSION = "0.1.0"
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "common")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
 
 import json
-import os
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")   # the workers run side by side; numpy's own threads would fight them
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
@@ -62,27 +81,37 @@ def solve(a):
 
 
 if __name__ == "__main__":
-    jobs = [(*lv, ta) for lv in LEVELS.values() for ta in (10, 25, 43)]
-    with ProcessPoolExecutor(min(12, os.cpu_count() or 1)) as ex:
-        heat = dict(zip(jobs, ex.map(solve, jobs)))
-    br = json.load(open(os.path.join(HERE, "results_brightness.json")))
-    flux = json.load(open(os.path.join(HERE, "..", "combined", "board.json"), encoding="utf-8"))["optics"]["flux_lm"]
-    az = br["azimuth"]
-    arc = [az.index(a) for a in az if 0 <= a <= 112.5]
-    out = dict(note="ahead: cd dead ahead, dimmest grades, [red, green]. green_over_red: one value per bearing in azimuth.",
-               azimuth=[az[i] for i in arc], levels={})
-    for name, (red, green, cell_a) in LEVELS.items():
-        p = cell_power(red, green)
-        lv = out["levels"][name] = dict(red_mA=red, green_mA=green, cell_W=round(p, 2), runtime_h=round(11.6 / p, 1))
-        print(f"\n{name}: {red:g} / {green:g} mA, {p:.2f} W, {11.6 / p:.1f} h")
-        for ta in (10, 25, 43):
-            x = heat[(red, green, cell_a, ta)]
-            kr, kg = np.exp(-(x["red_Tj_mean"] - 25) / T0_RED), 1 - K_GREEN * (x["green_Tj_mean"] - 25)
-            e = lv[str(ta)] = dict(red_Tj=x["red_Tj_mean"], cell=x["cell"], walls={})
-            print(f" {ta} C outside: red chips {x['red_Tj_mean']} C, cell {x['cell']} C")
-            for w in WALLS:
-                r = np.array(br["per_lumen"]["red"][w]["cd_per_lm"][0])[arc] * flux["red"] * red / 111 * kr
-                g = np.array(br["per_lumen"]["green"][w]["cd_per_lm"][0])[arc] * flux["green"] * green / GREEN_MA * kg
-                e["walls"][w] = dict(ahead=[round(float(r[0]), 2), round(float(g[0]), 2)], green_over_red=[round(float(v), 2) for v in g / r])
-                print(f"   {w:18s} ahead {r[0]:.2f} / {g[0]:.2f} cd, green/red " + " ".join(f"{v:.2f}" for v in g / r))
-    json.dump(out, open(os.path.join(HERE, "results_range_levels.json"), "w"), indent=1)
+    with perflog.run(__file__, VERSION) as rec:
+        rec.add_file(os.path.join(HERE, "results_brightness.json"))
+        rec.add_file(os.path.join(HERE, "..", "combined", "board.json"))
+        rec.add_file(os.path.join(HERE, "thermal_board.npz"))
+        jobs = [(*lv, ta) for lv in LEVELS.values() for ta in (10, 25, 43)]
+        workers = min(12, os.cpu_count() or 1)
+        rec.work["jobs"] = len(jobs)
+        rec.work["workers"] = workers
+        rec.phase("thermal")
+        with ProcessPoolExecutor(workers) as ex:
+            heat = dict(zip(jobs, ex.map(solve, jobs)))
+        rec.phase("compute")
+        br = json.load(open(os.path.join(HERE, "results_brightness.json")))
+        flux = json.load(open(os.path.join(HERE, "..", "combined", "board.json"), encoding="utf-8"))["optics"]["flux_lm"]
+        az = br["azimuth"]
+        arc = [az.index(a) for a in az if 0 <= a <= 112.5]
+        out = dict(note="ahead: cd dead ahead, dimmest grades, [red, green]. green_over_red: one value per bearing in azimuth.",
+                   azimuth=[az[i] for i in arc], levels={})
+        for name, (red, green, cell_a) in LEVELS.items():
+            p = cell_power(red, green)
+            lv = out["levels"][name] = dict(red_mA=red, green_mA=green, cell_W=round(p, 2), runtime_h=round(11.6 / p, 1))
+            print(f"\n{name}: {red:g} / {green:g} mA, {p:.2f} W, {11.6 / p:.1f} h")
+            for ta in (10, 25, 43):
+                x = heat[(red, green, cell_a, ta)]
+                kr, kg = np.exp(-(x["red_Tj_mean"] - 25) / T0_RED), 1 - K_GREEN * (x["green_Tj_mean"] - 25)
+                e = lv[str(ta)] = dict(red_Tj=x["red_Tj_mean"], cell=x["cell"], walls={})
+                print(f" {ta} C outside: red chips {x['red_Tj_mean']} C, cell {x['cell']} C")
+                for w in WALLS:
+                    r = np.array(br["per_lumen"]["red"][w]["cd_per_lm"][0])[arc] * flux["red"] * red / 111 * kr
+                    g = np.array(br["per_lumen"]["green"][w]["cd_per_lm"][0])[arc] * flux["green"] * green / GREEN_MA * kg
+                    e["walls"][w] = dict(ahead=[round(float(r[0]), 2), round(float(g[0]), 2)], green_over_red=[round(float(v), 2) for v in g / r])
+                    print(f"   {w:18s} ahead {r[0]:.2f} / {g[0]:.2f} cd, green/red " + " ".join(f"{v:.2f}" for v in g / r))
+        rec.phase("write")
+        json.dump(out, open(os.path.join(HERE, "results_range_levels.json"), "w"), indent=1)

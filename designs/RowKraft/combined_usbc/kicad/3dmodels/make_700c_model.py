@@ -7,13 +7,33 @@ drawn out; 26.6 mm from the board to its tip) and the three pins 6.6 mm below th
 
 Usage:  python make_700c_model.py      (writes SW_Push_700C_M2.wrl next to this script; uses make_models.py)
 """
+import argparse
+import os
 import sys
 
-if any(a in ('-h', '--help') for a in sys.argv[1:]):
-    print(__doc__)
-    sys.exit(0)
+VERSION = "0.1.0"
 
-import os
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "..", "common")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_models import Model, STEEL, GOLD   # noqa: E402
@@ -34,4 +54,6 @@ def sw_700c_m2():
 
 
 if __name__ == '__main__':
-    sw_700c_m2()
+    with perflog.run(__file__, VERSION) as rec:
+        rec.work['models'] = 1
+        sw_700c_m2()

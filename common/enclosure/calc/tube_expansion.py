@@ -10,13 +10,33 @@ Dimensions were measured at about 20 C. Writes nothing.
 
 Run: .venv/Scripts/python.exe -I common/enclosure/calc/tube_expansion.py
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
-if __name__ == "__main__" and sys.argv[1:]:
-    sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (this script takes none; see --help)")
+VERSION = "0.1.0"
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
 
 import json
 from pathlib import Path
@@ -73,12 +93,14 @@ def table(title, wall_t, board_t):
 
 
 if __name__ == "__main__":
-    print(f"Measured at {T_MEAS:.0f} C. Gap each side at {T_MEAS:.0f} C: {(TUBE['inside diameter'] - BOARD_W) / 2:.3f} mm")
-    walls, boards = operating_range()
-    table("Operating (d18650 thermal model, 0-43 C air)", walls, boards)
-    table("Storage and sun (assumed)", (-20.0, 60.0), (-20.0, 60.0))
-    # PP cap on an HDPE tube: different expansion across the thread
-    for t in (-20.0, 60.0):
-        d = TUBE["outside diameter"] * (ALPHA_HDPE[1] - 120e-6) * (t - T_MEAS)
-        print(f"\nIf the cap is PP (about 120 ppm/K) at {t:.0f} C: the tube's thread grows {d:+.3f} mm "
-              "more in diameter than the cap's")
+    with perflog.run(__file__, VERSION) as rec:
+        rec.add_file(ROOT / "designs/d18650/sim/results_thermal.json")
+        print(f"Measured at {T_MEAS:.0f} C. Gap each side at {T_MEAS:.0f} C: {(TUBE['inside diameter'] - BOARD_W) / 2:.3f} mm")
+        walls, boards = operating_range()
+        table("Operating (d18650 thermal model, 0-43 C air)", walls, boards)
+        table("Storage and sun (assumed)", (-20.0, 60.0), (-20.0, 60.0))
+        # PP cap on an HDPE tube: different expansion across the thread
+        for t in (-20.0, 60.0):
+            d = TUBE["outside diameter"] * (ALPHA_HDPE[1] - 120e-6) * (t - T_MEAS)
+            print(f"\nIf the cap is PP (about 120 ppm/K) at {t:.0f} C: the tube's thread grows {d:+.3f} mm "
+                  "more in diameter than the cap's")

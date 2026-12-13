@@ -30,25 +30,62 @@ git: KiCad reorders the file when it saves.
 Exit codes: 0 passed or installed, 1 check failed, 2 refused or could not run.
 Needs KiCad 10; set KICAD_BIN if it is not in the default Windows folder.
 """
-import sys
-
-if __name__ == "__main__" and ({"-h", "--help"} & set(sys.argv[1:]) or len(sys.argv) == 1):
-    print(__doc__)
-    sys.exit()
-
 import argparse
+import os
+import sys
+from pathlib import Path
+
+VERSION = "0.1.0"
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("board", nargs="?", type=Path, help="path to the .kicad_pcb file")
+    ap.add_argument("script", nargs="?", type=Path, help="Python file defining change(board)")
+    ap.add_argument("--work", type=Path, help="work folder for step 1 (must not exist yet)")
+    ap.add_argument("--apply", type=Path, metavar="DIR", help="step 2: install the checked copy from DIR")
+    ap.add_argument("--run-change", nargs=2, metavar=("BOARD", "SCRIPT"), help=argparse.SUPPRESS)
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    if (argv is None and len(sys.argv) == 1) or argv == []:
+        ap.print_help()
+        sys.exit(0)
+    a = ap.parse_args(argv)
+    if a.run_change:
+        if a.apply or a.work or a.board or a.script:
+            ap.error("--run-change takes only the board copy and the change script")
+    elif a.apply:
+        if a.board or a.work:
+            ap.error("--apply takes only the work folder")
+    elif not (a.board and a.script):
+        ap.error("give the board and the change script")
+    return a
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
+
 import collections
 import fnmatch
 import hashlib
 import json
-import os
 import re
 import shutil
 import subprocess
 import tempfile
 import time
 import traceback
-from pathlib import Path
 
 KICAD_BIN = Path(os.environ.get("KICAD_BIN", r"C:\Program Files\KiCad\10.0\bin"))
 TOKEN = re.compile(r'"(?:\\.|[^"\\])*"|[()]|[^\s()"]+')
@@ -310,7 +347,11 @@ def compare(before, after):
 
 # ---------------------------------------------------------------- the two steps
 
-def step_check(board, script, work):
+def step_check(board, script, work, rec=None):
+    if rec is not None:
+        rec.work["mode"] = "check"
+        rec.add_file(board)
+        rec.add_file(script)
     if not board.is_file() or board.suffix != ".kicad_pcb":
         refuse(f"no such board: {board}")
     if not script.is_file():
@@ -334,7 +375,11 @@ def step_check(board, script, work):
         refuse("the KiCad files changed while they were being copied; run it again")
 
     project = board.with_suffix(".kicad_pro")
+    if rec is not None:
+        rec.phase("drc_before")
     base = drc(before, project)
+    if rec is not None:
+        rec.phase("run_change")
     r = subprocess.run([str(KICAD_BIN / "python.exe"), str(Path(__file__).resolve()), "--run-change", str(after),
                         str(script)], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=1800)
     out = "\n".join(l for l in r.stdout.splitlines() if l.strip())
@@ -346,9 +391,16 @@ def step_check(board, script, work):
     now = inputs(after)
     if other := [n for n in differing(now, hashes) if n not in (board.name, project.name)]:
         refuse(f"the change script also changed {', '.join(other)} in the copy; it may change the board only")
+    if rec is not None:
+        rec.phase("drc_after")
     found = drc(after, project)
     new, changed = new_findings(base, found)
+    if rec is not None:
+        rec.phase("compare")
     d = compare(before, after)
+    if rec is not None:
+        rec.work["items_changed"] = len(d["lines"])
+        rec.work["new_findings"] = len(new)
 
     (work / "changes.txt").write_text("\n".join(d["lines"]) + "\n", encoding="utf-8")
     print(f"\nWhat changed ({len(d['lines'])} items):")
@@ -396,7 +448,9 @@ def step_check(board, script, work):
     return 0
 
 
-def step_apply(work):
+def step_apply(work, rec=None):
+    if rec is not None:
+        rec.work["mode"] = "apply"
     record = work / RECORD
     if not record.is_file():
         refuse(f"{work} is not a finished check")
@@ -431,29 +485,26 @@ def step_apply(work):
     return 0
 
 
-def main():
-    if sys.argv[1] == "--run-change":       # internal, see run_change
-        return run_change(*sys.argv[2:4])
-    ap = argparse.ArgumentParser(usage="see --help", add_help=False)
-    ap.add_argument("board", nargs="?", type=Path)
-    ap.add_argument("script", nargs="?", type=Path)
-    ap.add_argument("--work", type=Path)
-    ap.add_argument("--apply", type=Path, metavar="DIR")
-    a = ap.parse_args()
+def main(a=None, rec=None):
+    if a is None:
+        a = _parse_args()
+    if a.run_change:       # internal, see run_change
+        if rec is not None:
+            rec.work["mode"] = "run_change"
+            rec.add_file(a.run_change[0])
+            rec.add_file(a.run_change[1])
+        return run_change(*a.run_change)
     if a.apply:
-        if a.board or a.work:
-            ap.error("--apply takes only the work folder")
-        return step_apply(a.apply.resolve())
-    if not (a.board and a.script):
-        ap.error("give the board and the change script")
-    return step_check(a.board.resolve(), a.script.resolve(), a.work and a.work.resolve())
+        return step_apply(a.apply.resolve(), rec)
+    return step_check(a.board.resolve(), a.script.resolve(), a.work and a.work.resolve(), rec)
 
 
 if __name__ == "__main__":
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     try:
-        sys.exit(main())
+        with perflog.run(__file__, VERSION) as rec:
+            sys.exit(main(_ARGS, rec))
     except Exception:
         traceback.print_exc()
         sys.exit(2)

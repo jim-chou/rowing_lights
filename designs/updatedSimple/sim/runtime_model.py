@@ -18,13 +18,35 @@ of the C5SMF-GJE's bins (4.7 cd at 20 mA). Read everything as +/-15 %.
 The variants are the builds in ../design.json ("builds"): `main` is the through-hole board, `smt` the
 surface-mount variant board, and `rowkraft_bow` the RowKraft bow build on its 1000 mAh cell, for comparison.
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
-if __name__ == "__main__" and set(sys.argv[1:]) - {"--search"}:
-    sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (see --help)")
+VERSION = "0.1.0"
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("--search", action="store_true",
+                    help="also search E24 resistor values (about 2 minutes)")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "common")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
 
 import importlib.util
 import json
@@ -203,16 +225,22 @@ def search(name="main"):
 
 
 if __name__ == "__main__":
-    results = {}
-    for name, var in VARIANTS.items():
-        results[name] = summarise(name, var)
-        show(name, results[name])
-    if "--search" in sys.argv[1:]:
-        for name in VARIANTS:
-            if not name.startswith("rowkraft"):
-                search(name)
-    out = HERE / "results_runtime.json"
-    out.write_text(json.dumps(dict(note="Written by runtime_model.py; +/-15 %. cd figures are the sum of on-axis intensities of one face's LEDs, bare, with no tube.",
-                                   assumptions=dict(capacity_mAh=CAP_MAH, r_cell=R_CELL, r_fuse=R_FUSE, r_switch=R_SWITCH, v_end=V_END),
-                                   variants=results), indent=1) + "\n", encoding="utf-8")
-    print(f"\nwrote {out}")
+    with perflog.run(__file__, VERSION) as rec:
+        rec.work["variants"] = len(VARIANTS)
+        rec.work["search"] = _ARGS.search
+        rec.phase("summarise")
+        results = {}
+        for name, var in VARIANTS.items():
+            results[name] = summarise(name, var)
+            show(name, results[name])
+        if _ARGS.search:
+            rec.phase("search")
+            for name in VARIANTS:
+                if not name.startswith("rowkraft"):
+                    search(name)
+        rec.phase("write")
+        out = HERE / "results_runtime.json"
+        out.write_text(json.dumps(dict(note="Written by runtime_model.py; +/-15 %. cd figures are the sum of on-axis intensities of one face's LEDs, bare, with no tube.",
+                                       assumptions=dict(capacity_mAh=CAP_MAH, r_cell=R_CELL, r_fuse=R_FUSE, r_switch=R_SWITCH, v_end=V_END),
+                                       variants=results), indent=1) + "\n", encoding="utf-8")
+        print(f"\nwrote {out}")

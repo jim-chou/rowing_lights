@@ -5,13 +5,33 @@ for typical and worst-case LEDs. Writes nothing.
 
 Run: .venv/Scripts/python.exe -I common/enclosure/calc/resistor.py
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
-if __name__ == "__main__" and sys.argv[1:]:
-    sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (this script takes none; see --help)")
+VERSION = "0.1.0"
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
 
 import math
 # OCV vs SoC (generic LCO/NMC at ~C/8)
@@ -45,21 +65,30 @@ def sim(Rr,Rg,hours=8.0,dt=1/60,rk="red_typ",gk="grn_typ",report=False):
         if s<=0: return None
     rows.append((8,V,Ir*1e3,Ig*1e3,I*1e3,6*LEDS[rk]["flux"](Ir),6*LEDS[gk]["flux"](Ig)))
     return s,rows
-# search resistors: maximize min(end flux red_min, grn_min) subject to 8h completing with >=5% SoC left (aging/cold reserve)
-best=None
-for Rr in range(40,300,2):
-    for Rg in range(15,400,5):
-        r=sim(Rr,Rg,dt=1/12,rk="red_min",gk="grn_min")
-        if r is None or r[0]<0.05: continue
-        # end flux
-        _,rows=sim(Rr,Rg,dt=1/12,rk="red_min",gk="grn_min",report=True)
-        fr,fg=rows[-1][5],rows[-1][6]
-        score=min(fr/1.0,fg/1.0)   # equalise red/green end flux
-        if best is None or score>best[0]: best=(score,Rr,Rg)
-print("best (equal end flux, min bins):",best)
-Rr,Rg=best[1],best[2]
-for rk,gk in [("red_typ","grn_typ"),("red_min","grn_min"),("red_minVfmax","grn_minVfmax")]:
-    s,rows=sim(Rr,Rg,rk=rk,gk=gk,report=True)
-    print(f"\n{rk}/{gk}: SoC left {s*100:.0f}%")
-    print(" h   Vcell  Ir(mA) Ig(mA) Icell  red lm/side  grn lm/side")
-    for r in rows: print(f"{r[0]:2d}  {r[1]:.2f}  {r[2]:5.1f}  {r[3]:5.1f}  {r[4]:5.0f}   {r[5]:5.2f}      {r[6]:5.2f}")
+def main(rec=None):
+    # search resistors: maximize min(end flux red_min, grn_min) subject to 8h completing with >=5% SoC left (aging/cold reserve)
+    best=None
+    rrs=range(40,300,2); rgs=range(15,400,5)
+    if rec is not None:
+        rec.work["grid"] = len(rrs) * len(rgs)
+    for Rr in rrs:
+        for Rg in rgs:
+            r=sim(Rr,Rg,dt=1/12,rk="red_min",gk="grn_min")
+            if r is None or r[0]<0.05: continue
+            # end flux
+            _,rows=sim(Rr,Rg,dt=1/12,rk="red_min",gk="grn_min",report=True)
+            fr,fg=rows[-1][5],rows[-1][6]
+            score=min(fr/1.0,fg/1.0)   # equalise red/green end flux
+            if best is None or score>best[0]: best=(score,Rr,Rg)
+    print("best (equal end flux, min bins):",best)
+    Rr,Rg=best[1],best[2]
+    for rk,gk in [("red_typ","grn_typ"),("red_min","grn_min"),("red_minVfmax","grn_minVfmax")]:
+        s,rows=sim(Rr,Rg,rk=rk,gk=gk,report=True)
+        print(f"\n{rk}/{gk}: SoC left {s*100:.0f}%")
+        print(" h   Vcell  Ir(mA) Ig(mA) Icell  red lm/side  grn lm/side")
+        for r in rows: print(f"{r[0]:2d}  {r[1]:.2f}  {r[2]:5.1f}  {r[3]:5.1f}  {r[4]:5.0f}   {r[5]:5.2f}      {r[6]:5.2f}")
+
+
+if __name__ == "__main__":
+    with perflog.run(__file__, VERSION) as rec:
+        main(rec)

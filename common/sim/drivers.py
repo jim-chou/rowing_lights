@@ -13,13 +13,37 @@ VREF 200 mV with 32-step soft start, Dmax 90 %, switch 0.3 ohm, current limit 1.
 UVLO 2.2 V falling / 2.27 V rising. L = 22 uH (DCR 0.38), Cin 4.7 uF, Cout 1 uF 50 V (derated), B5819W diode.
 Results come from .meas so no huge waveform files are written.
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
+VERSION = "0.1.0"
 
-import os, json, math, re
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("cases_json", metavar="CASES_JSON", help="JSON file of simulation cases")
+    ap.add_argument("out_json", metavar="OUT_JSON", help="output JSON file for results")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
+
+import json, math, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # so that "python -I" finds ngs.py
 import ngs
 
@@ -170,12 +194,18 @@ def run(label, mode, **kw):
 
 
 if __name__ == "__main__":
-    load_design(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "..", "design.json"))
-    cases = json.loads(open(sys.argv[1]).read())
-    out = {}
-    for c in cases:
-        label = c.pop("label")
-        r = run(label, **c)
-        out[label] = r
-        print(label, json.dumps(r), flush=True)
-    json.dump(out, open(sys.argv[2], "w"), indent=1)
+    with perflog.run(__file__, VERSION) as rec:
+        rec.add_file(_ARGS.cases_json)
+        rec.phase("load")
+        load_design(os.path.join(os.path.dirname(os.path.abspath(_ARGS.cases_json)), "..", "design.json"))
+        cases = json.loads(open(_ARGS.cases_json).read())
+        rec.work["cases"] = len(cases)
+        rec.phase("simulate")
+        out = {}
+        for c in cases:
+            label = c.pop("label")
+            r = run(label, **c)
+            out[label] = r
+            print(label, json.dumps(r), flush=True)
+        rec.phase("write")
+        json.dump(out, open(_ARGS.out_json, "w"), indent=1)

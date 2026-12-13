@@ -10,18 +10,38 @@ https://cart.jlcpcb.com to read them (CORS, including Chrome's private-network p
 Usage:  .venv/Scripts/python.exe -I common/fab/serve_fab.py designs/d18650/combined/fab/jlcpcb
 Run it in the background and stop it (by its own PID or task) when the upload is done.
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
+VERSION = "0.1.0"
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("fab_dir", metavar="FAB_DIR", help="folder containing gerbers.zip, bom.csv and cpl.csv")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
 
 import http.server
-import os
 
-if len(sys.argv) < 2:
-    sys.exit(__doc__)
-ROOT = sys.argv[1]
+ROOT = ""
 ALLOWED = {"gerbers.zip", "bom.csv", "cpl.csv"}
 
 
@@ -52,4 +72,14 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.wfile.write(data)
 
 
-http.server.HTTPServer(("127.0.0.1", 8765), Handler).serve_forever()
+def main(fab_dir, rec=None):
+    global ROOT
+    ROOT = fab_dir
+    if rec is not None:
+        rec.work["fab_dir"] = fab_dir
+    http.server.HTTPServer(("127.0.0.1", 8765), Handler).serve_forever()
+
+
+if __name__ == "__main__":
+    with perflog.run(__file__, VERSION) as rec:
+        main(_ARGS.fab_dir, rec)

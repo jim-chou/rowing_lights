@@ -7,16 +7,35 @@ tube are from the board's LED edge. Figures are cd: red and green at 30 C outsid
 
 Run: ../../../.venv/Scripts/python.exe -I screens.py      (about 5 s; prints, writes results_screens.json)
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
-if __name__ == "__main__" and sys.argv[1:]:
-    sys.exit("unknown option (see --help)")
+VERSION = "0.1.0"
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "common")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
 
 import json
-import os
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")   # the workers run side by side; numpy's own threads would fight them
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
@@ -62,40 +81,47 @@ def light(colour, angles, wall, vis, ex=None):
 
 
 if __name__ == "__main__":
-    ex = ProcessPoolExecutor(min(12, os.cpu_count() or 1))
-    out = dict(stern=[], bow=[])
-    az = [0, 15, 30, 45, 60, 62.5, 67.5, 72.5, 80, 90, 100, 120, 150, 180]
-    both = sorted(set(az + [-a for a in az]))
-    # every light is queued first, so that all of them are traced side by side; the results are read in order
-    stern = [(wall, w, fin, light("white", both, wall, screens((-w, w), [(w, 70, fin), (-w, -70, fin)] if fin else []), ex))
-             for wall in WALLS for w, fin in ((180, 0), (67.5, 0), (45, 0), (45, 20), (30, 0), (30, 20))]
-    az_bow = [-60, -30, -20, -10, -5, -3, 0, 5, 10, 22.5, 45, 67.5, 90, 107.5, 112.5, 117.5, 125, 140]
-    bow = []
-    for wall in WALLS:
-        for colour, sg in (("red", -1), ("green", 1)):
-            for w, fin in ((180, 0), (90, 20), (90, 40), (90, 80)):
-                # fins: one on the centreline ahead, one at the window's aft edge (25 mm, pointing 112 deg)
-                f = [(0, 0, fin), (sg * w, sg * 112, 25)] if fin else []
-                bow.append((wall, colour, w, fin, light(colour, [sg * a for a in az_bow], wall,
-                                                        screens(tuple(sorted((0, sg * w))) if fin else (-180, 180), f), ex)))
-    print("Stern, from dead astern (the worse side at each angle)")
-    for wall, w, fin, done in stern:
-        d = dict(zip(both, done()))
-        arc = [d[a] for a in both if abs(a) <= 62.5]
-        r = dict(wall=wall, window=w, fin_mm=fin, least=min(arc), limit=float(np.mean(arc)) / 8,
-                 cd={f"{a:g}": max(d[a], d[-a]) for a in az if a > 62.5})
-        out["stern"].append(r)
-        print(f"{wall:26s} clear +-{w:<5g} fins {fin:2d} mm: least {r['least']:5.2f}, limit {r['limit']:.2f} | " +
-              " ".join(f"{a}: {v:.2f}" for a, v in r["cd"].items()), flush=True)
-    print("\nSidelights, from dead ahead (- = the wrong side)")
-    for wall, colour, w, fin, done in bow:
-        d = dict(zip(az_bow, done()))
-        arc = [d[a] for a in az_bow if 0 <= a <= 107.5]
-        r = dict(wall=wall, colour=colour, window=w, fin_mm=fin, least=min(arc), most=max(arc),
-                 limit=float(np.mean(arc)) / 8, cd={f"{a:g}": v for a, v in d.items()})
-        out["bow"].append(r)
-        print(f"{wall:26s} {colour:5s} centre fin {fin:2d} mm: least {r['least']:5.2f}, limit {r['limit']:.2f} | " +
-              " ".join(f"{a:g}: {d[a]:.2f}" for a in (-30, -20, -10, -5, -3, 0, 112.5, 117.5, 125)), flush=True)
-    ex.shutdown()
-    rnd = lambda x: {k: rnd(v) for k, v in x.items()} if isinstance(x, dict) else round(float(x), 2) if isinstance(x, (float, np.floating)) else x
-    json.dump({k: [rnd(r) for r in v] for k, v in out.items()}, open(os.path.join(HERE, "results_screens.json"), "w"), indent=1)
+    with perflog.run(__file__, VERSION) as rec:
+        workers = min(12, os.cpu_count() or 1)
+        rec.work["workers"] = workers
+        rec.phase("trace")
+        ex = ProcessPoolExecutor(workers)
+        out = dict(stern=[], bow=[])
+        az = [0, 15, 30, 45, 60, 62.5, 67.5, 72.5, 80, 90, 100, 120, 150, 180]
+        both = sorted(set(az + [-a for a in az]))
+        # every light is queued first, so that all of them are traced side by side; the results are read in order
+        stern = [(wall, w, fin, light("white", both, wall, screens((-w, w), [(w, 70, fin), (-w, -70, fin)] if fin else []), ex))
+                 for wall in WALLS for w, fin in ((180, 0), (67.5, 0), (45, 0), (45, 20), (30, 0), (30, 20))]
+        az_bow = [-60, -30, -20, -10, -5, -3, 0, 5, 10, 22.5, 45, 67.5, 90, 107.5, 112.5, 117.5, 125, 140]
+        bow = []
+        for wall in WALLS:
+            for colour, sg in (("red", -1), ("green", 1)):
+                for w, fin in ((180, 0), (90, 20), (90, 40), (90, 80)):
+                    # fins: one on the centreline ahead, one at the window's aft edge (25 mm, pointing 112 deg)
+                    f = [(0, 0, fin), (sg * w, sg * 112, 25)] if fin else []
+                    bow.append((wall, colour, w, fin, light(colour, [sg * a for a in az_bow], wall,
+                                                            screens(tuple(sorted((0, sg * w))) if fin else (-180, 180), f), ex)))
+        rec.work["stern_cases"] = len(stern)
+        rec.work["bow_cases"] = len(bow)
+        print("Stern, from dead astern (the worse side at each angle)")
+        for wall, w, fin, done in stern:
+            d = dict(zip(both, done()))
+            arc = [d[a] for a in both if abs(a) <= 62.5]
+            r = dict(wall=wall, window=w, fin_mm=fin, least=min(arc), limit=float(np.mean(arc)) / 8,
+                     cd={f"{a:g}": max(d[a], d[-a]) for a in az if a > 62.5})
+            out["stern"].append(r)
+            print(f"{wall:26s} clear +-{w:<5g} fins {fin:2d} mm: least {r['least']:5.2f}, limit {r['limit']:.2f} | " +
+                  " ".join(f"{a}: {v:.2f}" for a, v in r["cd"].items()), flush=True)
+        print("\nSidelights, from dead ahead (- = the wrong side)")
+        for wall, colour, w, fin, done in bow:
+            d = dict(zip(az_bow, done()))
+            arc = [d[a] for a in az_bow if 0 <= a <= 107.5]
+            r = dict(wall=wall, colour=colour, window=w, fin_mm=fin, least=min(arc), most=max(arc),
+                     limit=float(np.mean(arc)) / 8, cd={f"{a:g}": v for a, v in d.items()})
+            out["bow"].append(r)
+            print(f"{wall:26s} {colour:5s} centre fin {fin:2d} mm: least {r['least']:5.2f}, limit {r['limit']:.2f} | " +
+                  " ".join(f"{a:g}: {d[a]:.2f}" for a in (-30, -20, -10, -5, -3, 0, 112.5, 117.5, 125)), flush=True)
+        ex.shutdown()
+        rec.phase("write")
+        rnd = lambda x: {k: rnd(v) for k, v in x.items()} if isinstance(x, dict) else round(float(x), 2) if isinstance(x, (float, np.floating)) else x
+        json.dump({k: [rnd(r) for r in v] for k, v in out.items()}, open(os.path.join(HERE, "results_screens.json"), "w"), indent=1)

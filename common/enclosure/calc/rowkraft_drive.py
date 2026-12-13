@@ -16,13 +16,35 @@ Model, matching that section's simple comparison basis:
             red and green above 1 nm for the longest, then print the section's tables
 Run: .venv/Scripts/python.exe -I common/enclosure/calc/rowkraft_drive.py [--check]
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
-if __name__ == "__main__" and set(sys.argv[1:]) - {"--check"}:
-    sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (see --help)")
+VERSION = "0.1.0"
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("--check", action="store_true",
+                    help="reproduce the section's first version (1200 mAh, per-LED resistors 108 / 132 / 78 ohm)")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
 
 OCV = [(1.00, 4.18), (0.90, 4.05), (0.80, 3.96), (0.70, 3.89), (0.60, 3.82), (0.50, 3.77), (0.40, 3.73),
        (0.30, 3.69), (0.20, 3.65), (0.10, 3.57), (0.05, 3.45), (0.02, 3.25), (0.00, 3.00)]
@@ -143,8 +165,13 @@ def report(cap_ah, rr, rg, rw):
 
 
 if __name__ == "__main__":
-    if "--check" in sys.argv:
-        report(1.2, 108 / N, 132 / N, 78 / N)
-    else:
-        rr, rg, rw = choose(1.0)
-        report(1.0, rr, rg, rw)
+    with perflog.run(__file__, VERSION) as rec:
+        rec.work["mode"] = "check" if _ARGS.check else "default"
+        if _ARGS.check:
+            rec.phase("report")
+            report(1.2, 108 / N, 132 / N, 78 / N)
+        else:
+            rec.phase("choose")
+            rr, rg, rw = choose(1.0)
+            rec.phase("report")
+            report(1.0, rr, rg, rw)

@@ -18,13 +18,37 @@ FB absolute maximum 3.0 V), the peak VOUT, and the LED current at the end.
 The red driver U3 (also switched by NAV_EN) is not modelled; VLED comes from the cell through 0.15 ohm, with
 C4 + C7 (2 x 10 uF) on it. D35 is the DSK16 model of drivers.py. (Until 2026-12-09 evening: 4.7 uF and a B5819W.)
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
+VERSION = "0.1.0"
 
-import os, json, re
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("cases_json", metavar="CASES_JSON", nargs="?", default=None,
+                    help="JSON file of swap cases (default: built-in sweep)")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "common")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
+
+import json, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "common", "sim"))
 import ngs
@@ -167,11 +191,18 @@ for vf in (2.30, 2.85):
                             vbat=4.2, vf_g=vf, rg4=rg4, rg5=rg5))
 
 if __name__ == "__main__":
-    cases = json.load(open(sys.argv[1])) if len(sys.argv) > 1 else DEFAULT
-    out = {}
-    for c in cases:
-        c = dict(c); label = c.pop("label")
-        out[label] = run(label, **c)
-        print(label, json.dumps(out[label]), flush=True)
-    name = os.path.splitext(os.path.basename(sys.argv[1]))[0] if len(sys.argv) > 1 else "swap_default"
-    json.dump(out, open(os.path.join(HERE, f"results_{name}.json"), "w"), indent=1)
+    with perflog.run(__file__, VERSION) as rec:
+        if _ARGS.cases_json:
+            rec.add_file(_ARGS.cases_json)
+        rec.phase("load")
+        cases = json.load(open(_ARGS.cases_json)) if _ARGS.cases_json else DEFAULT
+        rec.work["cases"] = len(cases)
+        rec.phase("simulate")
+        out = {}
+        for c in cases:
+            c = dict(c); label = c.pop("label")
+            out[label] = run(label, **c)
+            print(label, json.dumps(out[label]), flush=True)
+        rec.phase("write")
+        name = os.path.splitext(os.path.basename(_ARGS.cases_json))[0] if _ARGS.cases_json else "swap_default"
+        json.dump(out, open(os.path.join(HERE, f"results_{name}.json"), "w"), indent=1)

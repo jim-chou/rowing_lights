@@ -28,21 +28,51 @@ leaves the old netlabels.png alone (schematic.png is still updated). The checks,
 Needs kicad-cli (KiCad 10), the Konnect plugin, and pymupdf, Pillow and numpy (requirements.txt). Set
 KICAD_CLI or KONNECT if they are not in the usual places. KiCad does not need to be open.
 """
+import argparse
+import os
+import re
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
-if __name__ == "__main__" and (bad := {a for a in sys.argv[1:] if a.startswith("-") and not a.startswith("--size=")}
-                                   - {"--check", "--notes-reviewed", "--size"}):
-    sys.exit(f"unknown options: {' '.join(sorted(bad))} (see --help)")
+VERSION = "0.1.0"
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("schematic", metavar="SCHEMATIC", help="path to the .kicad_sch file")
+    ap.add_argument("--size", default="3840x2160", metavar="WxH",
+                    help="picture size in pixels, each side 600 to 16000")
+    ap.add_argument("--check", action="store_true",
+                    help="only check whether schematic.png and netlabels.png are up to date (exit 1 if not)")
+    ap.add_argument("--notes-reviewed", action="store_true",
+                    help="record the source's current notes as covered by netlabels.json")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    a = ap.parse_args(argv)
+    m = re.fullmatch(r'([0-9]{3,5})x([0-9]{3,5})', a.size.lower())
+    if not m or not all(600 <= int(v) <= 16000 for v in m.groups()):
+        ap.error('--size needs WIDTHxHEIGHT in pixels, such as 3840x2160, each from 600 to 16000 (see --help)')
+    a.size = tuple(int(v) for v in m.groups())
+    return a
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
 
 import collections
 import glob
 import hashlib
 import json
-import os
-import re
 import shutil
 import subprocess
 import struct
@@ -431,11 +461,16 @@ def crossings(k, page, lay):
     return out
 
 
-def main(sch, check, reviewed, size):
+def main(sch, check, reviewed, size, rec=None):
     sch = os.path.abspath(sch)
     folder = os.path.dirname(sch)
     png, wired, layfile = (os.path.join(folder, n) for n in ('netlabels.png', 'schematic.png', 'netlabels.json'))
     lay = json.load(open(layfile, encoding='utf-8'))
+    if rec is not None:
+        rec.add_file(sch)
+        rec.work['mode'] = 'check' if check else 'render'
+        rec.work['size'] = list(size)
+        rec.phase('read')
     tmp = tempfile.mkdtemp(prefix='netlabels_')
     keep = False
     try:
@@ -451,6 +486,8 @@ def main(sch, check, reviewed, size):
             print(f'missing or out of date: {", ".join(stale)}' if stale else 'schematic.png and netlabels.png are up to date')
             return 1 if stale else 0
 
+        if rec is not None:
+            rec.phase('schematic_png')
         import pymupdf
         pdf, made = os.path.join(tmp, 'sheet.pdf'), os.path.join(tmp, 'schematic.png')
         cli('sch', 'export', 'pdf', '-o', pdf, sch)
@@ -470,9 +507,13 @@ def main(sch, check, reviewed, size):
         work = os.path.join(tmp, 'kicad')
         shutil.copytree(folder, work, ignore=shutil.ignore_patterns('*.lck', '.history', '*.kicad_pcb', '3dmodels', 'netlabels.*'))
         copy = os.path.join(work, os.path.basename(sch)).replace('\\', '/')
+        if rec is not None:
+            rec.phase('convert')
         k = Konnect(copy)
         try:
             spare = convert(k, src, lay)
+            if rec is not None:
+                rec.phase('verify')
             now = read(copy, tmp)
             problems = compare(src, now)
             if now['junctions']:
@@ -486,6 +527,10 @@ def main(sch, check, reviewed, size):
             wires = len(k('list_schematic_wires')['wires'])
         finally:
             k.close()
+        if rec is not None:
+            rec.phase('netlabels_png')
+            rec.work['parts'] = len(src['parts'])
+            rec.work['nets'] = len(src['nets'])
         made = os.path.join(tmp, 'netlabels.png')
         save_png(doc[0], made, mark, size)
         doc.close()
@@ -505,19 +550,5 @@ def main(sch, check, reviewed, size):
 
 
 if __name__ == '__main__':
-    args, size = sys.argv[1:], '3840x2160'
-    for i, a in enumerate(args):
-        if a == '--size':
-            size = args[i + 1] if i + 1 < len(args) else ''
-            del args[i:i + 2]
-            break
-        if a.startswith('--size='):
-            size = args.pop(i)[7:]
-            break
-    m = re.fullmatch(r'([0-9]{3,5})x([0-9]{3,5})', size.lower())
-    if not m or not all(600 <= int(v) <= 16000 for v in m.groups()):
-        sys.exit('--size needs WIDTHxHEIGHT in pixels, such as 3840x2160, each from 600 to 16000 (see --help)')
-    files = [a for a in args if not a.startswith('-')]
-    if len(files) != 1:
-        sys.exit('give one .kicad_sch file (see --help)')
-    sys.exit(main(files[0], '--check' in args, '--notes-reviewed' in args, tuple(int(v) for v in m.groups())))
+    with perflog.run(__file__, VERSION) as rec:
+        sys.exit(main(_ARGS.schematic, _ARGS.check, _ARGS.notes_reviewed, _ARGS.size, rec))

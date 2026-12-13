@@ -7,13 +7,36 @@ See report/section.py for the steps. This file writes the parts of section.md th
 from design.json (build/open_decisions.md, build/cost_status.md) and the design's row of the
 overview, from design.json key_figures, the board.json files and the KiCad layout.
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
-if __name__ == "__main__" and (bad := {a for a in sys.argv[1:] if a.startswith("-")} - {"--renders", "--no-compile", "--html-only"}):
-    sys.exit(f"unknown options: {' '.join(sorted(bad))} (see --help)")
+VERSION = "0.1.0"
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("--renders", action="store_true", help="redo renders even if inputs are unchanged")
+    ap.add_argument("--no-compile", action="store_true", help="build only this section; do not recompile the report")
+    ap.add_argument("--html-only", action="store_true", help="stop at report/build/report.html")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "common")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
 
 from pathlib import Path
 
@@ -68,6 +91,10 @@ def summary(ctx):
 
 
 if __name__ == "__main__":
-    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "report"))
-    import section
-    section.main_for(DESIGN)
+    with perflog.run(__file__, VERSION) as rec:
+        rec.work["design"] = DESIGN
+        rec.work["renders"] = _ARGS.renders
+        rec.work["compile"] = not _ARGS.no_compile
+        sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "report"))
+        import section
+        section.main_for(DESIGN)

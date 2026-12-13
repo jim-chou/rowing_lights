@@ -23,14 +23,35 @@ z up from the board's top face; KiCad reads VRML in units of 0.1 inch):
 
 Usage:  python make_models.py          (writes both .wrl files next to this script)
 """
+import argparse
+import os
 import sys
 
-if any(a in ('-h', '--help') for a in sys.argv[1:]):
-    print(__doc__)
-    sys.exit(0)
+VERSION = "0.1.0"
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "..", "common")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
 
 import math
-import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BOARD = 1.6
@@ -168,5 +189,7 @@ def v_switch():
 
 
 if __name__ == '__main__':
-    usb_b()
-    v_switch()
+    with perflog.run(__file__, VERSION) as rec:
+        rec.work['models'] = 2
+        usb_b()
+        v_switch()

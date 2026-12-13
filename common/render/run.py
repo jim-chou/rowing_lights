@@ -17,13 +17,35 @@ The renders are skipped when their inputs (the light from light.py and the rende
 tube.py and eight.py) are unchanged since the last run, unless --force is given; the section text is
 still rewritten from manifest.json, so editing run.py's wording needs no re-render.
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
-if __name__ == "__main__" and (bad := {a for a in sys.argv[1:] if a.startswith("-")} - {"--force"}):
-    sys.exit(f"unknown options: {' '.join(sorted(bad))} (see --help)")
+VERSION = "0.1.0"
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("design", metavar="DESIGN", help="design name under designs/")
+    ap.add_argument("--force", action="store_true", help="redo renders even if inputs are unchanged")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
 
 import hashlib
 import json
@@ -101,12 +123,15 @@ VIEWS = None
 E = None
 
 
-def main():
+def main(design=None, force=False, rec=None):
     global VIEWS, E
-    args = sys.argv[1:]
-    if not args:
-        sys.exit(__doc__)
-    design, force = args[0], "--force" in args
+    if design is None:
+        args = _parse_args()
+        design, force = args.design, args.force
+    if rec is not None:
+        rec.work["design"] = design
+        rec.work["force"] = force
+        rec.phase("load")
     spec = light.load(design)
     out = light.DESIGNS / design / "report" / "build" / "renders"
     out.mkdir(parents=True, exist_ok=True)
@@ -119,10 +144,16 @@ def main():
     VIEWS, E = tube.VIEWS, eight
     rel = "build/renders"
     if not force and old.get("inputs") == key and files_ok:
+        if rec is not None:
+            rec.work["cached"] = True
+            rec.phase("write")
         (out / "enclosure.md").write_text(enclosure_md(spec, rel, old["figures"]), encoding="utf-8")
         (out / "eight.md").write_text(eight_md(spec, rel, old["figures"]), encoding="utf-8")
         print(f"{design}: renders up to date (inputs unchanged since {old.get('rendered')}); --force to redo")
         return
+    if rec is not None:
+        rec.work["cached"] = False
+        rec.phase("wall_maps")
     import numpy as np
     times, files = {}, []
     t0 = time.time()
@@ -130,6 +161,8 @@ def main():
     np.savez_compressed(out / "tube_maps.npz", **{k: v for k, v in M.items() if isinstance(v, np.ndarray)})
     times["wall maps"] = round(time.time() - t0, 1)
     print(f"{design}: wall maps {times['wall maps']} s", flush=True)
+    if rec is not None:
+        rec.phase("enclosure_views")
     t0 = time.time()
     for mode in ("nav", "stern"):
         for name, cam, tgt, fov, _ in tube.VIEWS:
@@ -140,6 +173,8 @@ def main():
     print(f"{design}: enclosure views {times['enclosure views']} s", flush=True)
     figs = {"intensity_cd": {c: [round(tube.intensity(spec, M, c, a), 3) for a in (0, 90, -90, 180)]
                              for c in ("red", "green", "white")}}
+    if rec is not None:
+        rec.phase("racing_eight")
     t0 = time.time()
     scene = eight.Scene(spec, M)
     figs["eye_cd"] = {}
@@ -154,6 +189,9 @@ def main():
             print(f"{design}: eight, {name}, {d} m", flush=True)
     times["racing eight"] = round(time.time() - t0, 1)
     print(f"{design}: racing eight {times['racing eight']} s", flush=True)
+    if rec is not None:
+        rec.phase("write")
+        rec.work["files"] = len(files) + 3
     (out / "enclosure.md").write_text(enclosure_md(spec, rel, figs), encoding="utf-8")
     (out / "eight.md").write_text(eight_md(spec, rel, figs), encoding="utf-8")
     files += ["enclosure.md", "eight.md", "tube_maps.npz"]
@@ -165,4 +203,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    with perflog.run(__file__, VERSION) as rec:
+        main(_ARGS.design, _ARGS.force, rec)

@@ -15,16 +15,44 @@ Run: ../../../.venv/Scripts/python.exe -I thermal.py            (prints; writes 
      ... thermal.py --check [fine.npz]                          (energy balance, grid size)
 Refresh the copper after a layout change with thermal_dump.py.
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
-if __name__ == "__main__" and [a for a in sys.argv[1:] if a.startswith("-") and a not in ("--map", "--check")]:
-    sys.exit("unknown option (see --help)")
+VERSION = "0.1.0"
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("--map", default=None, metavar="PNG", help="also draw temperature maps to PNG")
+    ap.add_argument("--check", action="store_true", help="check energy balance and grid size")
+    ap.add_argument("fine", metavar="FINE_NPZ", nargs="*",
+                    help="optional finer .npz raster(s) to compare under --check")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    a = ap.parse_args(argv)
+    if a.fine and not a.check:
+        ap.error("extra files are only used with --check")
+    if any(not f.endswith(".npz") for f in a.fine):
+        ap.error("expected .npz file(s)")
+    return a
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "common")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
 
 import json
-import os
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")   # the workers run side by side; numpy's own threads would fight them
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
@@ -288,54 +316,67 @@ def job(j):
 
 
 if __name__ == "__main__":
-    b = Board()
-    out = dict(note="Temperatures in C. hot case: 15 % more heat, 20 % less heat transfer inside the tube, extra heat in the cell; "
-                    "cool case: 10 % less heat, 25 % more transfer.", nav={}, stern={}, charge={}, charge_half={})
-    if "--check" in sys.argv:
-        fine = [a for a in sys.argv[1:] if a.endswith(".npz")]     # a finer raster from thermal_dump.py
-        for bb in [Board(1), Board(2)] + [Board(1, f) for f in fine]:
-            r, _ = report(bb, "nav", 25.0)
-            print(f"grid {bb.h} mm:", bb.last, r)
-        T, n = b.solve({}, 0, 0, 25.0)
-        print("no heat: largest rise", abs(T - 25).max())
-        sys.exit()
-    jobs = [(mode, sc, ta) for mode, ambs in (("nav", (0, 10, 20, 25, 30, 35, 43)), ("stern", (25, 35, 43)),
-                                              ("charge", (0, 10, 20, 25, 30, 35, 40)), ("charge_half", (25, 40))) for sc in SCEN for ta in ambs]
-    jobs += [(mode, sc, ta) for mode in ("charge", "charge_half") for sc in OPEN for ta in (10, 25, 35, 45)]
-    with ProcessPoolExecutor(min(12, os.cpu_count() or 1)) as ex:
-        for (mode, sc, ta), r in zip(jobs, ex.map(job, jobs)):
-            out[mode].setdefault(sc, {})[str(ta)] = r
-            if ta == 25:
-                print(mode, "|", sc, "| 25 C:", r, flush=True)
-    def ambient_at(mode, sc, t):
-        """Outside temperature at which TH1 reaches t (straight line through the cases)."""
-        p = sorted((v["TH1"], float(k)) for k, v in out[mode][sc].items())
-        g, c = np.polyfit([x[0] for x in p], [x[1] for x in p], 1)
-        return float(g * t + c)
+    with perflog.run(__file__, VERSION) as rec:
+        rec.add_file(os.path.join(HERE, "thermal_board.npz"))
+        rec.work["mode"] = "check" if _ARGS.check else "solve"
+        rec.phase("load")
+        b = Board()
+        out = dict(note="Temperatures in C. hot case: 15 % more heat, 20 % less heat transfer inside the tube, extra heat in the cell; "
+                        "cool case: 10 % less heat, 25 % more transfer.", nav={}, stern={}, charge={}, charge_half={})
+        if _ARGS.check:
+            rec.phase("check")
+            fine = _ARGS.fine     # a finer raster from thermal_dump.py
+            for f in fine:
+                rec.add_file(f)
+            for bb in [Board(1), Board(2)] + [Board(1, f) for f in fine]:
+                r, _ = report(bb, "nav", 25.0)
+                print(f"grid {bb.h} mm:", bb.last, r)
+            T, n = b.solve({}, 0, 0, 25.0)
+            print("no heat: largest rise", abs(T - 25).max())
+            sys.exit()
+        jobs = [(mode, sc, ta) for mode, ambs in (("nav", (0, 10, 20, 25, 30, 35, 43)), ("stern", (25, 35, 43)),
+                                                  ("charge", (0, 10, 20, 25, 30, 35, 40)), ("charge_half", (25, 40))) for sc in SCEN for ta in ambs]
+        jobs += [(mode, sc, ta) for mode in ("charge", "charge_half") for sc in OPEN for ta in (10, 25, 35, 45)]
+        workers = min(12, os.cpu_count() or 1)
+        rec.work["jobs"] = len(jobs)
+        rec.work["workers"] = workers
+        rec.phase("solve")
+        with ProcessPoolExecutor(workers) as ex:
+            for (mode, sc, ta), r in zip(jobs, ex.map(job, jobs)):
+                out[mode].setdefault(sc, {})[str(ta)] = r
+                if ta == 25:
+                    print(mode, "|", sc, "| 25 C:", r, flush=True)
+        def ambient_at(mode, sc, t):
+            """Outside temperature at which TH1 reaches t (straight line through the cases)."""
+            p = sorted((v["TH1"], float(k)) for k, v in out[mode][sc].items())
+            g, c = np.polyfit([x[0] for x in p], [x[1] for x in p], 1)
+            return float(g * t + c)
 
-    lim = {sc: dict(half_rate_above=round(ambient_at("charge", sc, 45), 1), stops_above=round(ambient_at("charge_half", sc, 48), 1))
-           for sc in (*OPEN, *SCEN)}
-    for sc, v in lim.items():
-        print(f"charging, {sc}: full rate up to {v['half_rate_above']:.0f} C outside, stops above {v['stops_above']:.0f} C")
-    out["charge_limits"] = lim
+        lim = {sc: dict(half_rate_above=round(ambient_at("charge", sc, 45), 1), stops_above=round(ambient_at("charge_half", sc, 48), 1))
+               for sc in (*OPEN, *SCEN)}
+        for sc, v in lim.items():
+            print(f"charging, {sc}: full rate up to {v['half_rate_above']:.0f} C outside, stops above {v['stops_above']:.0f} C")
+        out["charge_limits"] = lim
 
-    def cell_at(mode, sc, t):
-        p = sorted((v["cell"], float(k)) for k, v in out[mode][sc].items())
-        g, c = np.polyfit([x[0] for x in p], [x[1] for x in p], 1)
-        return float(g * t + c)
+        def cell_at(mode, sc, t):
+            p = sorted((v["cell"], float(k)) for k, v in out[mode][sc].items())
+            g, c = np.polyfit([x[0] for x in p], [x[1] for x in p], 1)
+            return float(g * t + c)
 
-    # The NCR18650GA's own limit: 60 C while discharging (Panasonic specification, 5.12)
-    out["outside_at_cell_60C"] = {m: {sc: round(cell_at(m, sc, 60), 1) for sc in SCEN} for m in ("nav", "stern")}
-    print("outside temperature that brings the cell to 60 C:", out["outside_at_cell_60C"])
-    json.dump(out, open(os.path.join(HERE, "results_thermal.json"), "w"), indent=1)
-    if "--map" in sys.argv:
-        import matplotlib
-        matplotlib.use("Agg")
-        import matplotlib.pyplot as plt
-        fig, ax = plt.subplots(1, 3, figsize=(10.5, 6.6), layout="constrained")
-        for a, (mode, f, name) in zip(ax, (("nav", 1, "Nav, red face"), ("nav", 0, "Nav, green face"), ("charge", 1, "Charging in open air, port face"))):
-            _, T = report(b, mode, 25.0, open_air=mode == "charge")
-            im = a.imshow(T[f], extent=(b.x[0], b.x[-1], b.y[-1], b.y[0]), cmap="inferno", vmin=35, vmax=80)
-            a.set_title(name, fontsize=10); a.set_xlabel("board x, mm (LED edge on the right)")
-        fig.colorbar(im, ax=ax, label="°C (25 °C still air outside)", shrink=0.8)
-        fig.savefig(sys.argv[sys.argv.index("--map") + 1], dpi=130)
+        # The NCR18650GA's own limit: 60 C while discharging (Panasonic specification, 5.12)
+        out["outside_at_cell_60C"] = {m: {sc: round(cell_at(m, sc, 60), 1) for sc in SCEN} for m in ("nav", "stern")}
+        print("outside temperature that brings the cell to 60 C:", out["outside_at_cell_60C"])
+        rec.phase("write")
+        json.dump(out, open(os.path.join(HERE, "results_thermal.json"), "w"), indent=1)
+        if _ARGS.map:
+            rec.phase("map")
+            import matplotlib
+            matplotlib.use("Agg")
+            import matplotlib.pyplot as plt
+            fig, ax = plt.subplots(1, 3, figsize=(10.5, 6.6), layout="constrained")
+            for a, (mode, f, name) in zip(ax, (("nav", 1, "Nav, red face"), ("nav", 0, "Nav, green face"), ("charge", 1, "Charging in open air, port face"))):
+                _, T = report(b, mode, 25.0, open_air=mode == "charge")
+                im = a.imshow(T[f], extent=(b.x[0], b.x[-1], b.y[-1], b.y[0]), cmap="inferno", vmin=35, vmax=80)
+                a.set_title(name, fontsize=10); a.set_xlabel("board x, mm (LED edge on the right)")
+            fig.colorbar(im, ax=ax, label="°C (25 °C still air outside)", shrink=0.8)
+            fig.savefig(_ARGS.map, dpi=130)

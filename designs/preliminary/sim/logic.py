@@ -18,13 +18,36 @@ a master-slave pair clocked at VCC/2; outputs drive through 25 ohm.
 Usage, from this folder:  python logic.py CASES.json
 Writes lg_LABEL.npz for each case, read by dip.py, lg_an.py, sup_an.py and plot_logic.py.
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
+VERSION = "0.1.0"
 
-import os, json
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("cases_json", metavar="CASES_JSON", help="JSON file of simulation cases")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "common")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
+
+import json
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "common", "sim"))  # ngs.py
 import ngs
@@ -222,13 +245,18 @@ def run(label, **kw):
 
 
 if __name__ == "__main__":
-    cases = json.loads(open(sys.argv[1]).read())
-    for c in cases:
-        label = c.pop("label")
-        for k in ("sw1", "sw2"):
-            if k in c: c[k] = [tuple(x) for x in c[k]]
-        t, d, errs = run(label, **c)
-        print(label, "points", len(t), "errors", errs[:3], flush=True)
+    with perflog.run(__file__, VERSION) as rec:
+        rec.add_file(_ARGS.cases_json)
+        rec.phase("load")
+        cases = json.loads(open(_ARGS.cases_json).read())
+        rec.work["cases"] = len(cases)
+        rec.phase("simulate")
+        for c in cases:
+            label = c.pop("label")
+            for k in ("sw1", "sw2"):
+                if k in c: c[k] = [tuple(x) for x in c[k]]
+            t, d, errs = run(label, **c)
+            print(label, "points", len(t), "errors", errs[:3], flush=True)
 
 
 
