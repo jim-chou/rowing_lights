@@ -1,6 +1,7 @@
 """Transient SPICE simulation of the d18650 TPS61165 LED drivers against cell voltage.
 
 Usage, from this folder:  python drivers.py cases_drv.json results_drivers.json
+The cases run side by side, each worker process with its own copy of ngspice (about 3 minutes for 20 cases).
 
 Question: does LED current hold as the cell falls toward the 3.0 V cutoff, where U3/U4 see about
 2.76 V (review/power_paths_2026-12-09.md, below their 3.0 V rated input)?
@@ -32,6 +33,7 @@ import json
 import math
 import os
 import re
+from concurrent.futures import ProcessPoolExecutor
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "common", "sim"))
 import ngs  # noqa: E402
@@ -108,7 +110,13 @@ def netlist(mode, vcell, vf_r=2.0, vf_g=2.85, vf_w=3.05, rint=0.06, rpath=0.135,
         body = boost("g", rs_stern)
         body += string("w1", "out_g", "q5d", N_WHT, "LEDW", R_BALLAST) + "\n"
         body += string("w2", "out_g", "q5d", N_WHT, "LEDW", R_BALLAST) + "\nRq5 q5d fb_g 0.2\n"
+    # keep only what run() measures: every node of a 20 ms run is over 1 GB, too much for cases side by side
+    keep = ["i(vb)", "v(vbat)", "v(vled)"]
+    keep += [f"i(vs_{s})" for s in (("r1", "r2", "gr") if mode == "nav" else ("w1", "w2"))]
+    for c in ("r", "g") if mode == "nav" else ("g",):
+        keep += [f"v(fb_{c})", f"v(out_{c})", f"i(vil_{c})", f"v(gate_{c})", f"v(comp_{c})"]
     return f"""d18650 {mode}
+.save {" ".join(keep)}
 .param RI=0.4 SLOPE=0.12 DMAX={dmax} TSTART_LIM=5m ILIM={ilim} CSNUB={max(csnub, 1e-15)}
 Vb bi 0 PWL(0 0 10u {vcell})
 Rint bi bc {rint}
@@ -181,11 +189,15 @@ def run(mode, **kw):
     return res
 
 
+def case(c):
+    return run(**{k: v for k, v in c.items() if k != "label"})
+
+
 if __name__ == "__main__":
     cases = json.loads(open(sys.argv[1]).read())
     out = {}
-    for c in cases:
-        label = c.pop("label")
-        out[label] = run(**c)
-        print(label, json.dumps(out[label]), flush=True)
-        json.dump(out, open(sys.argv[2], "w"), indent=1)
+    with ProcessPoolExecutor(min(12, len(cases), os.cpu_count() or 1)) as ex:
+        for c, res in zip(cases, ex.map(case, cases)):
+            out[c["label"]] = res
+            print(c["label"], json.dumps(res), flush=True)
+            json.dump(out, open(sys.argv[2], "w"), indent=1)

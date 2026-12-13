@@ -157,13 +157,13 @@ d18650: `designs/d18650/sim/README.md` lists the scripts and commands. Run from 
     ../../../.venv/Scripts/python.exe -I swap.py cases_swap_c22.json
     ../../../.venv/Scripts/python.exe -I swap.py cases_swap_8h.json
     ../../../.venv/Scripts/python.exe -I swap.py cases_swap_ao3400a.json
-    ../../../.venv/Scripts/python.exe -I drivers.py cases_drv.json results_drivers.json   (about 10 minutes)
+    ../../../.venv/Scripts/python.exe -I drivers.py cases_drv.json results_drivers.json   (about 3 minutes)
     ../../../.venv/Scripts/python.exe -I revpol.py   (prints only)
     ../../../.venv/Scripts/python.exe -I hotplug.py   (prints only)
 
 Run the set in the background. Then `git diff --stat sim/results_*.json`: only the files that changed need checking against `sim/README.md` and the review notes (`review/power_paths_2026-12-09.md` quotes the paths results). A routing change moves `paths`; the others depend on the circuit, not the copper.
 
-The heat and brightness set, in this order, when LEDs, currents or the copper change much (about 40 minutes in all):
+The heat and brightness set, in this order, when LEDs, currents or the copper change much (about 10 minutes in all):
 
     "C:/Program Files/KiCad/10.0/bin/python.exe" thermal_dump.py      (needs KiCad's Python: reads the board)
     ../../../.venv/Scripts/python.exe -I thermal.py

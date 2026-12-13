@@ -5,7 +5,7 @@ loss of light with temperature, and compares green with red through the tube wal
 Equal candela do not look equal: red looks brighter than green of the same candela, so green should be about
 1.1 to 1.35 times red (the CIE brightness correction, log10 L + F(x, y), for 625-632 nm red and 505 nm green).
 
-Run: ../../../.venv/Scripts/python.exe -I range_levels.py     (about a minute; prints, writes results_range_levels.json)
+Run: ../../../.venv/Scripts/python.exe -I range_levels.py     (about 40 s; prints, writes results_range_levels.json)
 Needs thermal_board.npz (thermal_dump.py) and results_brightness.json (brightness.py).
 """
 import sys
@@ -18,6 +18,8 @@ if __name__ == "__main__" and sys.argv[1:]:
 
 import json
 import os
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")   # the workers run side by side; numpy's own threads would fight them
+from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -53,8 +55,16 @@ def cell_power(red, green):
     return p + 0.2 * (p / 3.6) ** 2
 
 
+def solve(a):
+    """One heat solve in a worker process: (red mA, green mA, cell A, outside C)."""
+    t.losses = lambda mode: losses(*a[:3])
+    return t.report(t.Board(), "nav", float(a[3]))[0]
+
+
 if __name__ == "__main__":
-    b = t.Board()
+    jobs = [(*lv, ta) for lv in LEVELS.values() for ta in (10, 25, 43)]
+    with ProcessPoolExecutor(min(12, os.cpu_count() or 1)) as ex:
+        heat = dict(zip(jobs, ex.map(solve, jobs)))
     br = json.load(open(os.path.join(HERE, "results_brightness.json")))
     flux = json.load(open(os.path.join(HERE, "..", "combined", "board.json"), encoding="utf-8"))["optics"]["flux_lm"]
     az = br["azimuth"]
@@ -62,12 +72,11 @@ if __name__ == "__main__":
     out = dict(note="ahead: cd dead ahead, dimmest grades, [red, green]. green_over_red: one value per bearing in azimuth.",
                azimuth=[az[i] for i in arc], levels={})
     for name, (red, green, cell_a) in LEVELS.items():
-        t.losses = lambda mode, a=(red, green, cell_a): losses(*a)
         p = cell_power(red, green)
         lv = out["levels"][name] = dict(red_mA=red, green_mA=green, cell_W=round(p, 2), runtime_h=round(11.6 / p, 1))
         print(f"\n{name}: {red:g} / {green:g} mA, {p:.2f} W, {11.6 / p:.1f} h")
         for ta in (10, 25, 43):
-            x, _ = t.report(b, "nav", float(ta))
+            x = heat[(red, green, cell_a, ta)]
             kr, kg = np.exp(-(x["red_Tj_mean"] - 25) / T0_RED), 1 - K_GREEN * (x["green_Tj_mean"] - 25)
             e = lv[str(ta)] = dict(red_Tj=x["red_Tj_mean"], cell=x["cell"], walls={})
             print(f" {ta} C outside: red chips {x['red_Tj_mean']} C, cell {x['cell']} C")

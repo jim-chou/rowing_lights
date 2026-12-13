@@ -25,12 +25,14 @@ if __name__ == "__main__" and [a for a in sys.argv[1:] if a.startswith("-") and 
 
 import json
 import os
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")   # the workers run side by side; numpy's own threads would fight them
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SB = 5.67e-8
 K_FR4 = 0.8          # in-plane, W/mK (0.8 to 0.9 published for FR-4); 0.3 through the board
+COARSE = 14          # cells per side of a coarse-grid block in the solver (speed only)
 RED = [f"D{i}" for i in (*range(4, 10), *range(12, 18))]
 GREEN = ["D1", "D2", "D3"]
 WHITE = [f"D{i}" for i in range(20, 28)]
@@ -106,6 +108,36 @@ class Board:
         bt = np.array([p[1:3] for p in self.pads["BT1"]])            # the two contacts; the body is centred between them
         cx, cy = (bt.min(0) + bt.max(0)) / 2
         self.holder = (abs(X - cx) < 10.3) & (abs(Y - cy) < 38.5)   # 77 x 20.6 mm body
+
+    def coarse(self, gA, gW, gC, D, k=COARSE):
+        """Inverse of the same equations on blocks of k x k cells (each face apart) plus the five small nodes.
+
+        Plain conjugate gradients needs thousands of steps here, because heat crosses the copper far more
+        easily than it leaves the board; solving the block averages exactly at every step removes that.
+        """
+        if not hasattr(self, "agg"):
+            J, I = np.arange(self.ny) // k, np.arange(self.nx) // k
+            nj, ni = J[-1] + 1, I[-1] + 1
+            self.nc = 2 * nj * ni
+            a = np.arange(2)[:, None, None] * nj * ni + J[None, :, None] * ni + I[None, None, :]
+            self.agg = a.ravel()
+            L = np.zeros((self.nc, self.nc))
+            for g, u, v in ((self.gx, a[:, :, 1:], a[:, :, :-1]), (self.gy, a[:, 1:], a[:, :-1]), (self.gz, a[0], a[1])):
+                u, v, g = u.ravel(), v.ravel(), g.ravel()
+                d = u != v
+                u, v, g = u[d], v[d], g[d]
+                np.add.at(L, (u, u), g); np.add.at(L, (v, v), g)
+                np.add.at(L, (u, v), -g); np.add.at(L, (v, u), -g)
+            self.lat = L
+        nc = self.nc
+        A = np.zeros((nc + 5, nc + 5))
+        A[:nc, :nc] = self.lat
+        A[np.arange(nc), np.arange(nc)] += np.bincount(self.agg, (gA + gW + gC).ravel(), nc)
+        z = np.zeros_like(gC[0])
+        for k5, g in enumerate(([gA[0], z], [z, gA[1]], [gW[0], z], [z, gW[1]], gC)):
+            A[:nc, nc + k5] = A[nc + k5, :nc] = -np.bincount(self.agg, np.asarray(g).ravel(), nc)
+        A[nc:, nc:] = D
+        return np.linalg.inv(A)
 
     def mask(self, ref):
         m = np.zeros_like(self.cu, bool)
@@ -185,22 +217,30 @@ class Board:
             P[:, :, 1:] += self.gx; P[:, :, :-1] += self.gx
             P[:, 1:] += self.gy; P[:, :-1] += self.gy
             Pm = np.diag(D)
+            Ci = self.coarse(gA, gW, gC, D)
+
+            def pre(r, rm):
+                """Jacobi plus an exact solve on the coarse grid (blocks of cells and the five small nodes)."""
+                c = Ci @ np.concatenate([np.bincount(self.agg, r.ravel(), self.nc), rm])
+                return r / P + c[self.agg].reshape(r.shape), rm / Pm + c[self.nc:]
+
             t, m = T - tamb, n - tamb                  # rises above ambient
             o, e = mul(t, m)
             r, rm = Q - o, s - e
-            z, zm = r / P, rm / Pm
+            z, zm = pre(r, rm)
             p, pm = z, zm
             rz = (r * z).sum() + rm @ zm
+            # stop on the residual with the diagonal alone, as before the coarse grid was added
             stop = tol * (Q.sum() + s.sum()) ** 2
             for it in range(20000):
                 o, e = mul(p, pm)
                 al = rz / ((p * o).sum() + pm @ e)
                 t = t + al * p; m = m + al * pm
                 r = r - al * o; rm = rm - al * e
-                z, zm = r / P, rm / Pm
-                new = (r * z).sum() + rm @ zm
-                if new < stop:
+                if (r * r / P).sum() + rm @ (rm / Pm) < stop:
                     break
+                z, zm = pre(r, rm)
+                new = (r * z).sum() + rm @ zm
                 p, pm = z + new / rz * p, zm + new / rz * pm
                 rz = new
             T, n = t + tamb, m + tamb

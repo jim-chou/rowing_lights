@@ -5,7 +5,7 @@ from the sense resistor to FB 50k (two 100k in parallel) in parallel with 20k (t
 NTC, the same part as the charger's TH1. A cold NTC raises the sense voltage
 (more green current), a warm one lowers it. Solves thermal.py from 30 to 110 F outside and prints the result.
 
-Run: ../../../.venv/Scripts/python.exe -I match_ntc.py     (about 7 minutes; prints, writes results_match_ntc.json)
+Run: ../../../.venv/Scripts/python.exe -I match_ntc.py     (about 40 s; prints, writes results_match_ntc.json)
 Needs thermal_board.npz (thermal_dump.py) and results_brightness.json (brightness.py).
 """
 import sys
@@ -18,6 +18,8 @@ if __name__ == "__main__" and sys.argv[1:]:
 
 import json
 import os
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")   # the workers run side by side; numpy's own threads would fight them
+from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -46,25 +48,37 @@ def total(s, bias=I_FB):
     return 1 + (1 / R_LOW + bias / 0.2) / (1 / R_PAR + 1 / s)
 
 
-if __name__ == "__main__":
+LOSSES = t.losses
+
+
+def solve(a):
+    """One heat solve in a worker process: (mode, outside F, None or (red mA, green mA, cell A)).
+
+    Gives thermal.report's figures and the temperature at the NTC."""
+    mode, f, lv = a
+    t.losses = (lambda m: rl.losses(*lv)) if lv else LOSSES
     b = t.Board()
+    x, T = t.report(b, mode, (f - 32) / 1.8)
+    j, i = int(NTC_AT[1] / b.h), int((NTC_AT[0] - b.x0) / b.h)
+    return x, float(T[1, j - 2:j + 2, i - 2:i + 2].mean())
+
+
+if __name__ == "__main__":
+    jobs = [("stern", f, None) for f in F_OUT] + [("nav", f, c[:3]) for c in CASES.values() for f in F_OUT]
+    with ProcessPoolExecutor(min(12, os.cpu_count() or 1)) as ex:
+        heat = dict(zip(jobs, ex.map(solve, jobs)))
     br = json.load(open(os.path.join(HERE, "results_brightness.json")))
     flux = json.load(open(os.path.join(HERE, "..", "combined", "board.json"), encoding="utf-8"))["optics"]["flux_lm"]
     k0 = br["azimuth"].index(0)
     cr, cg = (br["per_lumen"][c][WALL]["cd_per_lm"][0][k0] * flux[c] / i for c, i in (("red", 111), ("green", rl.GREEN_MA)))
 
-    def ntc_temp(T):
-        j, i = int(NTC_AT[1] / b.h), int((NTC_AT[0] - b.x0) / b.h)
-        return float(T[1, j - 2:j + 2, i - 2:i + 2].mean())
-
-    stern = [ntc_temp(t.report(b, "stern", (f - 32) / 1.8)[1]) for f in F_OUT]
+    stern = [heat["stern", f, None][1] for f in F_OUT]
     out = dict(outside_F=F_OUT, target=TARGET, cases={}, stern_mA=[round(200 * gain(x) / R_STERN) for x in stern])
     for name, (red, green, cell_a, rs) in CASES.items():
-        t.losses = lambda mode, a=(red, green, cell_a): rl.losses(*a)
         tn, r, g = [], [], []
         for f in F_OUT:
-            x, T = t.report(b, "nav", (f - 32) / 1.8)
-            tn.append(ntc_temp(T))
+            x, ntc = heat["nav", f, (red, green, cell_a)]
+            tn.append(ntc)
             r.append(cr * red * np.exp(-(x["red_Tj_mean"] - 25) / rl.T0_RED))
             g.append(cg * (1 - rl.K_GREEN * (x["green_Tj_mean"] - 25)))
         tn, r, g = map(np.array, (tn, r, g))
