@@ -14,7 +14,7 @@
   },
   "variant_of": {
     "board": "combined",
-    "base_commit": "cff23e1",
+    "base_commit": "afaf12c",
     "note": "common/fab/variant_check.py compares this board with combined: parts, pins and nets from netlist.md, and footprint positions from the .kicad_pcb. Only the refs and nets listed here may differ. After porting a change from combined, set base_commit to the commit ported from.",
     "differs": {"refs": ["J2", "R5", "R6", "SW1", "SW2", "D13"], "nets": ["CC1", "CC2", "GND", "VBUS", "VBAT", "VSW"]}
   }
