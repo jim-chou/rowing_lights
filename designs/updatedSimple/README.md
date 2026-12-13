@@ -66,6 +66,7 @@ Quotes in `combined/fab/quote.md` and `combined_smt/fab/quote.md`; RowKraft's in
 
 ## Open
 
+- **D13 moved on 2026-12-13, follow-up not done.** On both boards the charge LED now stands between J1 and J2 at the top edge, as on the RowKraft USB-C board (RX-15), with the On/Off labels under it and the CC1/CC2 runs rerouted. On the through-hole board its two leads come through under the lever switch's base: two more pth_inside_courtyard errors, accepted by the user like RowKraft's (8 in all now; the surface-mount board, with an 0805 D13, still has 6). Still to do: D13's part on the through-hole board to the Everlight 204-10UYD/S530-A3-L (C85160) in `fab/bom.csv` and `fab/jlcpcb/bom.csv` (they still name C779430); D13's rows in both `cpl.csv`; both `gerbers.zip`; the renders in `fab/`, which still show D13 below J2 (neither board has been rendered and looked at since the move); `design.json` and the `board.json` notes. Until then the files in `fab/jlcpcb/` do not match the boards.
 - Holder fit with the reference cell: check a sample.
 - F1 on the through-hole board is a Bourns MF-R185 (1.85 A hold, JLCPCB C208484) drawn on KiCad's MF-RG300 footprint, which has the same 5.1 mm lead spacing: its body was not checked against D7 and D27, on paper or on a part.
 - With the larger fuse a reversed cell pushes more current through D26 (5 A Schottky) before F1 opens than with the first 1.1 A fuse: F1 trips at about 3.7 to 4 A. Whether D26 survives the seconds F1 takes was not worked out.
