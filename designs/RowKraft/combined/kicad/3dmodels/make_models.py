@@ -159,11 +159,11 @@ def v_switch():
     # a short wire soldered across each tab and passed through its pad's hole (reference/switch_side.jpg)
     for pad in ((-21.175, 5.260), (-8.175, 12.500)):
         m.box((pad[0], pad[1], (0.7 + Z(6.55)) / 2), (0.7, 0.7, 0.7 - Z(6.55)), TIN, ang, shine=0.5)
-    # screws: pan heads on the cover, 1/4 in hex nuts and the thread ends on the top face
+    # screws: M3 pan heads on the cover, M3 hex nuts (5.5 mm across flats) and the thread ends on the top face
     for hole in ((-11.578, -3.961), (11.578, 3.961)):
         m.prism(hole, 2.8, 16, Z(10.3 + 2.1), Z(10.3), NUT, shine=0.6)
-        m.prism(hole, 3.67, 6, 0.0, 2.4, NUT, 20.0, shine=0.5)
-        m.prism(hole, 1.45, 12, 2.4, 4.0, NUT, shine=0.5)
+        m.prism(hole, 3.175, 6, 0.0, 2.4, NUT, 20.0, shine=0.5)
+        m.prism(hole, 1.5, 12, 2.4, 4.0, NUT, shine=0.5)
     m.write('SW_V_SimRoller_Bottom.wrl', 'V-size snap switch with simulated-roller lever on the bottom face (Omron V-154-1C25 class), RowKraft SW1')
 
 
