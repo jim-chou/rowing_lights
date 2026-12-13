@@ -16,7 +16,7 @@ The Opple is a multi-channel colour sensor tuned for white LED lighting. It work
 - **Ignore CCT, CRI and Duv** for red and green; they mean nothing for a single colour. The Opple's spectrum view gives only a rough peak wavelength for them, so C5 still uses a spectrometer or grating.
 - **Low light:** the D readings are around 2–20 lx. That is well within the Opple's range, but take each reading as the average of 3 and record the dark reading (light off) to subtract.
 
-Already measured: the board outline, 55 × 109 mm (each rounded down to the whole mm).
+Already measured: the board outline, 55 × 109 mm (each rounded down to the whole mm); the tube's diameters and lengths on 2026-12-12 (`tube_measurements_2026-12-12.md`).
 
 ## Priorities
 
@@ -159,12 +159,12 @@ Unit: ______ (bow / stern, serial label: ______)   Date: ______   Measured by: _
 
 | # | Reading 1 | Reading 2 | Reading 3 | Mean | Notes |
 |---|---|---|---|---|---|
-| A1 ID at rim (mm) | | | | | |
+| A1 ID at rim (mm) | 56.3 | | | 56.3 | 2026-12-12, one reading; `tube_measurements_2026-12-12.md` |
 | A2 ID deeper (mm, depth) | | | | | |
-| A3 OD (mm) | | | | | |
-| A4 inside length (mm) | | | | | |
+| A3 OD (mm) | 59.4 | | | 59.4 | 2026-12-12, one reading |
+| A4 inside length (mm) | | | | | 2026-12-12: outside length 113.5 with the cap off, 117.6 with it on |
 | A5 edge gaps (mm, each side) / end gap | | | | | |
-| A6 lid depth, thread length (mm), liner colour | | | | | |
+| A6 lid depth, thread length (mm), liner colour | | | | | 2026-12-12: cap 20 high, overlaps the tube by 15.9 |
 | A7 closed end colour, light leak | | | | | |
 | A8 lit length (mm) | | | | | |
 | A9 LED column offset from edge (mm), row positions (mm) | | | | | |
@@ -173,13 +173,13 @@ Unit: ______ (bow / stern, serial label: ______)   Date: ______   Measured by: _
 
 | # | Reading 1 | Reading 2 | Reading 3 | Result | Notes |
 |---|---|---|---|---|---|
-| B1 thickness (mm) | | | | | |
+| B1 thickness (mm) | | | | 1.55 | 2026-12-12, from (A3 − A1) / 2 |
 | B2 white torch: E_through / E_open (lx) | | | | T = | |
 | B2 red LED: E_through / E_open (lx) | | | | T = | |
 | B2 green LED: E_through / E_open (lx) | | | | T = | |
 | B3 flat sample E_with / E_without (lx) | | | | T = | |
 | B4 wall vs paper | | | | ρ = | |
-| B5 diffusion (spot / blurred / even) | | | | | |
+| B5 diffusion (spot / blurred / even) | | | | blurred | 2026-12-12 photos: spots about 2 : 1 over the gaps; `tube_measurements_2026-12-12.md` |
 | B6 marking, scratch test | | | | | |
 
 **C. Board and electrical**

@@ -7,7 +7,8 @@ Studies that are not tied to one design: what the enclosure and LEDs need for CO
 | [enclosure_optics_2026-12-09.md](enclosure_optics_2026-12-09.md) | What the enclosure and LEDs need for 1 nm sidelights in nav mode (6 straw-hat LEDs per side): COLREGs requirements, LED choice, light budget, a white translucent cylinder with resistor drive, and a model of the RowKraft beacon's enclosure (§R1–R6) |
 | [rowkraft_nav_board_2026-12-09.md](rowkraft_nav_board_2026-12-09.md) | The RowKraft beacon's board reverse-engineered from photos on rowkraft.com: LEDs, resistor drive, 1000 mAh LiPo, USB-B charging, lid switch, best-guess schematic, ideas to borrow and weaknesses |
 | [enclosure_test_plan.md](enclosure_test_plan.md) | Measurements to make on a real RowKraft beacon (tube, wall, board, intensity, runtime, charging), what each feeds in the models, and a record sheet |
-| `calc/` | The scripts behind the enclosure report (pure Python, no packages) |
+| [tube_measurements_2026-12-12.md](tube_measurements_2026-12-12.md) | The RowKraft tube measured (59.4 / 56.3 mm, 113.5 mm long, cap overlap 15.9 mm) and photos of its board in the tube with locked exposure (`photos_2026-12-12/`): hot spots about 2 : 1, red and green split cleanly by the board |
+| `calc/` | The scripts behind the enclosure report (pure Python, no packages, except `photo_uniformity.py`) |
 
 ## Scripts
 
@@ -23,3 +24,4 @@ Run from the repo root with `.venv/Scripts/python.exe -I common/enclosure/calc/<
 | `rowkraft.py` | §R3: the RowKraft half-tube model (wall irradiance, Lambertian re-emission, recycling via the board) |
 | `rowkraft_cases.py` | §R3 tables: intensity factors and cases, for the first estimate, the photo-only correction and the shared 57 mm tube the report uses |
 | `rowkraft_drive.py` | Design report (preliminary), "Brightness compared with the RowKraft beacon": RowKraft resistor drive over a discharge on its 1000 mAh cell, against this project's boards. `--check` reproduces the earlier 1200 mAh version |
+| `photo_uniformity.py` | `tube_measurements_2026-12-12.md`: hot-spot and boundary ratios from the 2026-12-12 photos (needs numpy and Pillow) |
