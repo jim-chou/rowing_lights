@@ -4,7 +4,7 @@ tube walls, the LED temperature from the heat model, and part-to-part variation.
 Light paths come from common/optics/sidelight_cylinder_model.py (Monte Carlo, this board's LED
 positions); LED temperatures from results_thermal.json (run thermal.py first).
 
-Run: ../../../.venv/Scripts/python.exe -I brightness.py           (about 30 s; writes results_brightness.json)
+Run: ../../../.venv/Scripts/python.exe -I brightness.py           (about 10 s; writes results_brightness.json)
      ... brightness.py --reuse                                    (keep the traced light paths, redo the rest)
      ... brightness.py --plot out.png                             (also draws intensity against angle)
 """

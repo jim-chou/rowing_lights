@@ -23,7 +23,8 @@ Usage:  python common/optics/sidelight_cylinder_model.py [MODE] [DESIGN/BOARD]
   MODE          grid (default; wall materials and scattering), sens (sensitivity), or, for a board
                 with earlier LED layouts in board.json, validate, place or compare
   DESIGN/BOARD  the board, for example d18650/combined (default preliminary/combined)
-Prints the tables; writes nothing. Needs numpy only.
+Prints the tables; writes nothing. Needs numpy, and numba for the compiled ray loop (sidelight_kernel.py,
+the default since 2026-12-13; set ENGINE = "numpy" for the older loop, which needs numpy only).
 """
 import sys
 
@@ -133,16 +134,67 @@ class Lobe:
         return e
 
 
+class Screens:
+    """Tape and fins outside the tube, for trace()'s vis. window: (from, to) degrees left clear, measured
+    on the tube from the board's LED edge; fins: (angle on the tube, direction it points, length mm), black.
+    The ends of the tube count as covered."""
+
+    def __init__(self, window, fins):
+        self.window, self.fins = window, fins
+
+    def __call__(self, hit, side, omega, R):
+        """0 or 1 per ray and direction (the numpy loop's form)."""
+        window = self.window
+        ph = np.degrees(np.arctan2(hit[:, 1], -hit[:, 0]))
+        v = np.repeat((side & (ph >= window[0]) & (ph <= window[1]))[:, None].astype(float), len(omega), 1)
+        u = omega[:, :2] / np.linalg.norm(omega[:, :2], axis=1)[:, None]
+        unit = lambda a: np.array([-np.cos(np.radians(a)), np.sin(np.radians(a))])
+        for az, direction, length in self.fins:
+            f, q = unit(direction), R * unit(az) - hit[:, :2]
+            den = u[:, 0] * f[1] - u[:, 1] * f[0]
+            with np.errstate(divide="ignore", invalid="ignore"):
+                t = (q[:, 0] * f[1] - q[:, 1] * f[0])[:, None] / den
+                s = (q[:, 0][:, None] * u[:, 1] - q[:, 1][:, None] * u[:, 0]) / den
+            v[(t > 1e-6) & (s >= -.02) & (s <= length)] = 0
+        return v
+
+
+# "numba": the compiled loop in sidelight_kernel.py (default when numba is installed); "numpy": the loop
+# below, which gives the figures from before 2026-12-13 digit for digit. Both are the same model; their
+# random numbers differ, so their results differ within the Monte Carlo noise.
+ENGINE = "numba"
+
+
 def trace(leds, side, T, Rw, s, sigma, omega, R=28.15, H=115.0, RB=0.75, n_per=40000, m_led=1.0,
-          battery=False, R_bat=0.3, caps_opaque=False, xshift=0.0, yb=0.0, seed=1, wmin=1e-4, max_bounce=300, vis=None):
+          battery=False, R_bat=0.3, caps_opaque=False, xshift=0.0, yb=0.0, seed=1, wmin=1e-4, max_bounce=300, vis=None,
+          engine=None):
     """Returns (per-unit-flux intensity in each omega direction [1/sr], escaped fraction).
-    vis(hit points, on the side wall, omega, R) -> 0..1 per ray and direction: tape or screens outside the tube."""
-    rng = np.random.default_rng(seed)
+    vis(hit points, on the side wall, omega, R) -> 0..1 per ray and direction: tape or screens outside the tube.
+    The numba engine takes vis only as a Screens; any other vis uses the numpy loop."""
     lobe = lobe_for(sigma) if s < 1 else None
     pts = [np.tile([SX * (bx - XC) + xshift, 0.0, HALF_L - by], (n_per, 1)) for bx, by in leds]
     p = np.vstack(pts)
     p[:, 1] = yb + side * 1e-6   # yb: board plane offset from the cylinder axis (mm, + = starboard)
     n = len(p)
+    engine = engine or ENGINE
+    if engine == "numba" and (vis is None or isinstance(vis, Screens)):
+        try:
+            from sidelight_kernel import trace_rays
+        except ImportError:
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            from sidelight_kernel import trace_rays
+        use_bat = battery and side > 0
+        I, esc = trace_rays(np.ascontiguousarray(p, float), float(side), float(T), float(Rw), float(s),
+                            lobe is not None, lobe.k if lobe else 0.0, lobe.C if lobe else 0.0,
+                            lobe.frac if lobe else np.ones(101), np.ascontiguousarray(omega, float),
+                            float(R), float(H), float(RB), float(m_led), use_bat,
+                            BAT_LO.astype(float), BAT_HI.astype(float), float(R_bat), bool(caps_opaque), float(yb),
+                            float(HALF_W), float(HALF_L), int(seed), float(wmin), int(max_bounce),
+                            np.array(vis.window if vis else (-180.0, 180.0), float),
+                            np.array(vis.fins if vis and len(vis.fins) else np.zeros((0, 3)), float).reshape(-1, 3),
+                            vis is not None)
+        return I, float(esc)
+    rng = np.random.default_rng(seed)
     d = cos_power(rng, np.tile([0, side, 0.0], (n, 1)), m_led)
     w = np.full(n, 1.0 / n)
     I = np.zeros(len(omega))

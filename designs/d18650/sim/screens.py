@@ -5,7 +5,7 @@ taped except for a clear window, the tape and fins are black, and the tube's end
 tube are from the board's LED edge. Figures are cd: red and green at 30 C outside, dimmest grade; white at
 90 lm per face, the dimmest group. "limit" is 12.5 % of the sector's average (ISO 19009, 5.2.1).
 
-Run: ../../../.venv/Scripts/python.exe -I screens.py      (about 10 s; prints, writes results_screens.json)
+Run: ../../../.venv/Scripts/python.exe -I screens.py      (about 3 s; prints, writes results_screens.json)
 """
 import sys
 
@@ -16,7 +16,6 @@ if __name__ == "__main__" and sys.argv[1:]:
     sys.exit("unknown option (see --help)")
 
 import json
-import math
 import os
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")   # the workers run side by side; numpy's own threads would fight them
 from concurrent.futures import ProcessPoolExecutor
@@ -34,30 +33,7 @@ FLUX = dict(red=M.FLUX_RED_REPORT * .654, green=M.FLUX_GREEN_DS * .987, white=90
 SEEDS = (1, 2, 3)
 
 
-def unit(a):
-    return np.array([-math.cos(math.radians(a)), math.sin(math.radians(a))])
-
-
-class screens:
-    """window: (from, to) left clear, deg. fins: (angle on the tube, direction it points, length mm).
-    A class rather than a closure so that it can be sent to the worker processes."""
-
-    def __init__(self, window, fins):
-        self.window, self.fins = window, fins
-
-    def __call__(self, hit, side, omega, R):
-        window = self.window
-        ph = np.degrees(np.arctan2(hit[:, 1], -hit[:, 0]))
-        v = np.repeat((side & (ph >= window[0]) & (ph <= window[1]))[:, None].astype(float), len(omega), 1)
-        u = omega[:, :2] / np.linalg.norm(omega[:, :2], axis=1)[:, None]
-        for az, direction, length in self.fins:
-            f, q = unit(direction), R * unit(az) - hit[:, :2]
-            den = u[:, 0] * f[1] - u[:, 1] * f[0]
-            with np.errstate(divide="ignore", invalid="ignore"):
-                t = (q[:, 0] * f[1] - q[:, 1] * f[0])[:, None] / den
-                s = (q[:, 0][:, None] * u[:, 1] - q[:, 1][:, None] * u[:, 0]) / den
-            v[(t > 1e-6) & (s >= -.02) & (s <= length)] = 0
-        return v
+screens = M.Screens    # window: (from, to) left clear, deg. fins: (angle on the tube, direction it points, length mm)
 
 
 SETS = dict(red=(M.RED, (-1,), 4000), green=(M.GREEN, (1,), 16000), white=(M.WHITE, (1, -1), 5000))
