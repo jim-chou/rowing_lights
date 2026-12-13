@@ -1,6 +1,40 @@
 # JLCPCB quote, updatedSimple through-hole board
 
-**Out of date since 2026-12-13 07:00.** Everything below was quoted or estimated with the old charger (MCP73831, 0.5 A). The board now has the IP2312U switching charger at 1.35 A: 10 more parts a board (L1, C3 to C6, R9 to R12, TH1), a larger fuse, and R3 and R4 at new values. `jlcpcb/bom.csv`, `cpl.csv` and `gerbers.zip` are the new board (50 placements); they have not been uploaded. From JLCPCB's catalogue prices the new parts cost about $0.70 a board, and the 6 or 7 extra part numbers about $1.55 each in feeder loading: roughly $12 to $15 more per 10 boards. The charger parts' rotations in `cpl.csv` are KiCad's and have not been through JLCPCB's preview.
+## 2026-12-13 14:10, assembly, 10 boards, `jlcpcb` build, with the IP2312U charger
+
+Website (cart.jlcpcb.com/quote), signed in. Files: `jlcpcb/gerbers.zip`, `jlcpcb/bom.csv` (21 lines, 50 parts a board), `jlcpcb/cpl.csv`, all from after the charger change (IP2312U at 1.35 A, L1, C3 to C6, R9 to R12, TH1, the 2.5 A fuse, R3 470 ohm, R4 100 kohm). JLCPCB read the gerbers as a 2 layer board of 109 x 55 mm. Draft saved by the page as "updatedSimple_th_gerbers"; nothing saved to the cart.
+
+**Options:** as the quote below: PCB Qty 10, White mask, LeadFree HASL, 1.6 mm, 1 oz; PCB Assembly **Standard**, **Both Sides**, PCBA Qty 10, edge rails by JLCPCB. All 21 BOM lines matched; J2 (C5246813) came up unticked with quantity 0 and was ticked.
+
+| Line | Price | Against 01:05 |
+| --- | --- | --- |
+| PCB (engineering $4.00, finish $1.50, board $7.50) | $13.00 | |
+| Setup fee | $51.50 | |
+| Stencil | $8.27 | |
+| Components (21 items) | $43.68 | +$1.32 |
+| Feeders loading (12 x $1.55) | $18.60 | +$12.40 |
+| SMT assembly | $1.04 | +$0.64 |
+| Hand-soldering labor | $3.61 | |
+| Manual assembly | $12.34 | -$0.04 |
+| PCB assembly fixture | $16.54 | |
+| Packaging | $0.52 | |
+| Special components fee (J2) | $0.30 | |
+| **Total** | **$169.40** | **+$14.32** |
+
+Component lines (quantity bought): C1/C2 $1.28 (24), C3-C5 C98190 $1.39 (38), C6 $0.44 (20), green LEDs C331033 $5.40 (121), red LEDs C6138614 $18.25 (120), D13 $0.34 (15), D26 $0.61 (14), D27 $0.24 (15), F1 MF-R250 $2.06 (10), J2 $7.47 (10), L1 $1.13 (14), R1/R2/R7/R8 $0.47 (45), R3 $0.14 (12), R4 $0.12 (12), R5/R6 $0.08 (30), R9 $0.11 (20), R10 $0.06 (20), R11 $0.11 (20), R12 $0.07 (20), TH1 $0.77 (14), U1 IP2312U $3.15 (10). The charger IC is cheaper than the MCP73831 ($6.49), which is why the ten extra parts add only $1.32. Build time: PCB 24 hours, assembly 4-5 days. Weight 1.61 kg.
+
+**Placement preview (2D, top side, charger area):**
+- **U1's rotation corrected.** The 2D preview showed U1 (IP2312U, C605432) a quarter turn off: its pin-1 mark at the upper left and its leads left and right, with the board's pads above and below and pin 1 at the upper right. `cpl.csv` had KiCad's 270; it is now **180** in both boards' files. The surface-mount board was uploaded with the corrected file and its preview shows U1's mark on the board's pin-1 dot. This quote was made with the old file; the price does not depend on it.
+- D26: the part's cathode band is at the cathode pad (toward the top edge). D27: its band is at the K mark.
+- L1, C3 to C6, R9 to R12 and TH1 sit on their pads (no polarity).
+- The through-hole LEDs' and the other old parts' rotations were not looked at again.
+
+**Page quirk:** after ticking J2 the page counted "22 parts confirmed" of 21 and NEXT then asked about unselected parts. Reloading the page (the draft keeps the tick) cleared it.
+
+**Not in the quote:** SW1 and the cell holder BT1 (fitted by hand), the cell, and J1 and J3 (not fitted).
+
+**Landed, same assumptions as below** (35 % duty, 8.25 % tax, shipping about $39.60 at 1.61 kg): duty $59.29, tax $17.24, **about $285.50, $28.55 a board**. With SW1 and the holder bought in the US ($8.57 a board with tax): **about $37.10 a board**. The cell is extra.
+
 
 ## 2026-12-13 01:05, assembly, 10 boards, `jlcpcb` build
 
@@ -33,7 +67,7 @@ Component lines: C1/C2 $1.28 (24), green LEDs C331033 $5.40 (121), red LEDs C613
 
 ## 2026-12-13, estimate: bare boards from OSH Park, parts soldered by hand
 
-**From before the charger change of 2026-12-13** (IP2312U at 1.35 A in place of the MCP73831, a 3 A fuse): the new charger's parts add roughly $2 to $3 a board bought in tens, not priced here.
+**From before the charger change of 2026-12-13** (IP2312U at 1.35 A in place of the MCP73831, a 3 A fuse): the new charger's parts are not priced here. At JLCPCB they added $1.32 per 10 boards in parts (the 14:10 quote above); bought by hand in tens they will cost more than that.
 
 An estimate, not a quote. The board has RowKraft's 55 x 109 mm outline (9.29 square inches, checked in this board's `jlcpcb/gerbers.zip`), so OSH Park's price is the one worked out for the RowKraft USB-C board in `designs/RowKraft/combined_usbc/fab/oshpark/quote.md` (published rates; nothing was uploaded). Parts are the list in `bom.csv` (Cree ovals, 8.2 and 10 ohm), for 10 boards, no spares.
 

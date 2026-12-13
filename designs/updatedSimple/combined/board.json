@@ -2,7 +2,7 @@
   "name": "combined",
   "title": "updatedSimple board, through-hole",
   "description": "Through-hole build of updatedSimple: Cree 5 mm oval LEDs, axial resistors, radial capacitors and the MPD holder, for hand soldering or JLCPCB's through-hole assembly. Surface-mount only for the charger (U1 with L1, C3 to C6, R9 to R12 and the thermistor TH1), the USB-C socket J2 with R5 and R6, and the reverse-cell diode D26.",
-  "status": "Laid out 2026-12-13; charger area laid out again the same day for the IP2312U at 1.35 A. See ../design.json. Parts list in fab/bom.csv; JLCPCB files in fab/jlcpcb/ (current) and the quote in fab/quote.md (from before the charger change).",
+  "status": "Laid out 2026-12-13; charger area laid out again the same day for the IP2312U at 1.35 A. See ../design.json. Parts list in fab/bom.csv; JLCPCB files in fab/jlcpcb/ (current) and the quote in fab/quote.md (2026-12-13 14:10, $169.40 for 10, with the new charger).",
   "per_boat": 1,
   "kicad": "kicad/updatedSimple.kicad_pro",
   "renders": {

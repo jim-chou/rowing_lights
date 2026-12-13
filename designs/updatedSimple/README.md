@@ -1,6 +1,6 @@
 # updatedSimple: the RowKraft light on a protected 18650
 
-The RowKraft circuit with more energy and more LEDs, and nothing cleverer: no controller, no boost converter. It keeps RowKraft's 55 x 109 mm outline, lever switch and USB sockets (copied from `RowKraft/combined_usbc`), swaps the 1000 mAh pouch cell for a protected 18650 in a holder, doubles the LEDs to 12 red and 12 green, and charges the cell at 1.35 A with the d18650 board's switching charger. Drawn 2026-12-13; not built. The JLCPCB quotes below are from before the charger change.
+The RowKraft circuit with more energy and more LEDs, and nothing cleverer: no controller, no boost converter. It keeps RowKraft's 55 x 109 mm outline, lever switch and USB sockets (copied from `RowKraft/combined_usbc`), swaps the 1000 mAh pouch cell for a protected 18650 in a holder, doubles the LEDs to 12 red and 12 green, and charges the cell at 1.35 A with the d18650 board's switching charger. Drawn 2026-12-13; not built.
 
 Two boards:
 
@@ -46,18 +46,18 @@ Quotes in `combined/fab/quote.md` and `combined_smt/fab/quote.md`; RowKraft's in
 
 | | RowKraft `jlcpcb` build | `combined` (through-hole) | `combined_smt` |
 | --- | --- | --- | --- |
-| JLCPCB total | $123.21 | $155.08 | $133.96 |
-| of which components | $21.33 | $42.36 | $28.53 |
-| of which hand soldering, manual assembly, fixture | $26.95 | $32.53 | none |
-| of which feeders and stencil | $9.82 | $14.47 | $38.24 |
-| Landed, a board | $21.76 | $26.46 | $22.97 |
+| JLCPCB total | $123.21 | $169.40 | $144.93 |
+| of which components | $21.33 | $43.68 | $29.67 |
+| of which hand soldering, manual assembly, fixture | $26.95 | $32.49 | none |
+| of which feeders and stencil | $9.82 | $26.87 | $47.54 |
+| Landed, a board | $21.76 | $28.55 | $24.55 |
 | Hand-fitted parts, a board | $7.04 | $8.57 | $8.57 |
-| **All-in, a board** | **$28.80** | **about $35.00** | **about $31.50** |
+| **All-in, a board** | **$28.80** | **about $37.10** | **about $33.10** |
 | Dimmer colour at 8 h | 4.2 cd | 12.8 cd | 6.8 cd |
 
-- The surface-mount board is $21 cheaper per 10 than the through-hole one at JLCPCB (about $3.50 a board landed), and about $2.70 a board dearer than RowKraft's own build.
+- The surface-mount board is $24 cheaper per 10 than the through-hole one at JLCPCB (about $4 a board landed), and about $4.30 a board dearer than RowKraft's own build.
 - It is also the dimmest of the two new boards: about half the through-hole build JLCPCB can fit, and about 40 % of the through-hole board with the Cree ovals. It is still above RowKraft at every hour.
-- **The two updatedSimple quotes are from before the charger change** (2026-12-13 01:00). The new charger adds 10 parts and 6 or 7 part numbers a board; from JLCPCB's catalogue prices and its $1.55 a part number for feeders that is roughly $12 to $15 more per 10 boards, about $1.50 to $2 a board landed. Not re-quoted.
+- **Both updatedSimple quotes were made again with the new charger** (2026-12-13 14:10 and 14:15). It added $14.32 per 10 through-hole boards and $10.97 per 10 surface-mount ones, nearly all of it feeder loading for the new part numbers ($1.55 each); the parts themselves added little over $1, because the IP2312U costs less than the MCP73831. The quote found the charger IC a quarter turn off in `cpl.csv`; corrected in both files.
 - The JLCPCB quotes for the two new boards include the USB-C socket ($0.75 a board); RowKraft's has its USB-B socket among the hand-fitted parts.
 - Not quoted: the through-hole board as bare PCBs with the Cree parts from Mouser, soldered by hand. Estimated in `combined/fab/quote.md` (2026-12-13): about $23 a board on JLCPCB's bare boards, and about $29 to $37 a board on OSH Park's (US-made, purple, $46.45 for 3 on its upload page or $185.85 for 12 or 20), with 24 LEDs, the charger IC and the USB-C socket to solder on each.
 
@@ -69,7 +69,7 @@ Quotes in `combined/fab/quote.md` and `combined_smt/fab/quote.md`; RowKraft's in
 - The charger layout was not simulated and no heat estimate was made for U1 at 1.35 A (the d18650 board runs the same part at 1.5 A).
 - No TVS diode on VBUS (the d18650 board has one); the input has the R9 + C6 snubber only.
 - The holder's 3D model is missing from the renders.
-- `cpl.csv` rotations in both `fab/jlcpcb/` folders were not checked against JLCPCB's preview (the through-hole LEDs follow RowKraft's checked file). The new charger parts, U1 above all, have never been through the preview on this board.
+- `cpl.csv` rotations in both `fab/jlcpcb/` folders were not checked against JLCPCB's preview (the through-hole LEDs follow RowKraft's checked file). The charger parts went through the preview on 2026-12-13: U1 was a quarter turn off and its row is corrected (180), D26 and D27 are the right way round.
 - One via pair carries the reverse-cell fault current to D26; doubled on 2026-12-13 after the Opus check.
 - D26 leaks a few tens of microamps across the cell all the time (more when hot).
 - DRC shows the same 6 errors as the RowKraft boards: the unused USB-B socket's pins under the switch.

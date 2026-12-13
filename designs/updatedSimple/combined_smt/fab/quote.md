@@ -1,6 +1,33 @@
 # JLCPCB quote, updatedSimple surface-mount variant
 
-**Out of date since 2026-12-13 07:00.** Everything below was quoted or estimated with the old charger (MCP73831, 0.5 A). The board now has the IP2312U switching charger at 1.35 A: 10 more parts a board (L1, C3 to C6, R9 to R12, TH1), a larger fuse, and R3 and R4 at new values. `jlcpcb/bom.csv`, `cpl.csv` and `gerbers.zip` are the new board (50 placements); they have not been uploaded. From JLCPCB's catalogue prices the new parts cost about $0.70 a board, and the 6 or 7 extra part numbers about $1.55 each in feeder loading: roughly $12 to $15 more per 10 boards. The charger parts' rotations in `cpl.csv` are KiCad's and have not been through JLCPCB's preview.
+## 2026-12-13 14:15, assembly, 10 boards, with the IP2312U charger
+
+Website (cart.jlcpcb.com/quote), signed in. Files: `jlcpcb/gerbers.zip`, `jlcpcb/bom.csv` (20 lines, 50 parts a board), `jlcpcb/cpl.csv`, all from after the charger change, with U1's row corrected (below). JLCPCB read the gerbers as a 2 layer board of 109 x 55 mm. Draft saved by the page as "updatedSimple_smt_gerbers"; nothing saved to the cart.
+
+**Options:** as the quote below. All 20 BOM lines matched; J2 (C5246813) came up unticked with quantity 0 and was ticked (then the page reloaded, see the through-hole board's quote for the page quirk).
+
+| Line | Price | Against 01:00 |
+| --- | --- | --- |
+| PCB (engineering $4.00, finish $1.50, board $7.50) | $13.00 | |
+| Setup fee | $51.50 | |
+| Stencil (two sides) | $16.54 | |
+| Components (20 items) | $29.67 | +$1.14 |
+| Feeders loading (20 x $1.55) | $31.00 | +$9.30 |
+| SMT assembly | $2.40 | +$0.53 |
+| Packaging | $0.52 | |
+| Special components fee (J2) | $0.30 | |
+| **Total** | **$144.93** | **+$10.97** |
+
+Component lines (quantity bought): C1/C2/C6 $0.88 (40), C3-C5 $1.39 (38), green LEDs C440443 $5.82 (124), red LEDs C2827313 $5.58 (124), D13 $0.30 (20), D26 $0.61 (14), D27 $0.20 (20), F1 1812L260 $1.23 (12), J2 $7.47 (10), L1 $1.13 (14), R1/R8 $0.15 (30), R2/R7 $0.46 (22), R3 $0.06 (20), R4/R12 $0.10 (30), R5/R6 $0.08 (30), R9 $0.11 (20), R10 $0.06 (20), R11 $0.11 (20), TH1 $0.77 (14), U1 IP2312U $3.15 (10). Build time: PCB 24 hours, assembly 3-4 days (2-3 days for $49.63 more). Weight 1.09 kg.
+
+**Placement preview (2D, top side, charger area):**
+- **U1's rotation corrected.** The 2D preview showed U1 (IP2312U, C605432) a quarter turn off: its pin-1 mark at the upper left and its leads left and right, with the board's pads above and below and pin 1 at the upper right. `cpl.csv` had KiCad's 270; it is now **180** in both boards' files. The surface-mount board was uploaded with the corrected file and its preview shows U1's mark on the board's pin-1 dot. 
+- D26 and D27 look as on the through-hole board's preview; the LEDs' polarity marks were **not** checked, as before.
+
+**Not in the quote:** SW1 and the cell holder BT1 (fitted by hand), the cell, and J1 and J3 (not fitted).
+
+**Landed, same assumptions as below** (35 % duty, 8.25 % tax, shipping about $35 at 1.09 kg): duty $50.73, tax $14.84, **about $245.50, $24.55 a board**. With SW1 and the holder ($8.57 a board with tax): **about $33.10 a board**. The cell is extra.
+
 
 ## 2026-12-13 01:00, assembly, 10 boards
 
