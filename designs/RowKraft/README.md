@@ -34,7 +34,7 @@ One column per build. Each parts list has a row for every part on its board; a p
 - **Switch:** one only. `switch_options` in `combined_usbc/board.json` says how the sealed switch is fitted. The SW2 holes are for a latching push button that no build fits: dropped on 2026-12-12, because none in US stock was cheaper than the sealed lever switch and still carried the stern light's current (`switch_options.push_button`).
 - **Stern light with another socket or switch:** take the D1-D12, R1 and R2 rows from a stern list and the rest from that build's list.
 - **Renders** show only the parts the build fits, from copies of the boards. The `jlcpcb` render is the board as JLCPCB delivers it, before BT1, J1 and SW1 are fitted. The cell BT1 has no model in any of them, and KiCad's model of the yellow LED D13 is red.
-- **`combined_usbc/` has parts lists only:** no gerbers, position file or quote yet, so no JLCPCB build.
+- **`combined_usbc/fab/jlcpcb/`** has the JLCPCB files and the first quote (2026-12-13, $134.69 for 10 assembled boards, `quote.md`). They are the combined board's JLCPCB parts, with the 3 mm D13, plus J2, R5 and R6 fitted by JLCPCB; SW1 and BT1 are fitted by hand afterwards. It has no column above yet.
 
 ## What the photos show
 - White two-layer board. It stands upright along a diameter of the tube, USB and switch end under the lid, so the LEDs look abeam.
@@ -138,6 +138,6 @@ KiCad 10, 2026-12-12, after the conversion:
 | `combined/fab/stern/` | `bom.csv` for the stern build (RX-10); same gerbers |
 | `combined/fab/jlcpcb/` | The JLCPCB-assembled bow build: `bom.csv`, `cpl.csv`, `gerbers.zip` |
 | `combined_usbc/` | Board variant of `combined/` for a USB-C socket: `board.json` (`variant_of`, with the parts and nets allowed to differ) and the KiCad project, with J2, R5, R6 and the SW2 holes added (RX-12). `3dmodels/make_700c_model.py` draws the push button. |
-| `combined_usbc/fab/` | `bom.csv` for its bow build, and `usbb/`, `sealed/` and `stern/` for the others, with renders ("Builds"). No gerbers yet |
+| `combined_usbc/fab/` | `bom.csv` for its bow build, and `usbb/`, `sealed/` and `stern/` for the others, with renders ("Builds"); `jlcpcb/` has the gerbers, JLCPCB BOM and CPL, and `quote.md` |
 | `sim/` | `runtime_model.py`, the run-time model (moved from the deleted assemblyRequired design, 2026-12-12): every build with `--build original|bow|jlcpcb|stern`, the 18650 study with `--study 18650`, and each build's switch current against the switch options |
 | `reference/` | Rectified photos of the RowKraft board; unrectified photos of the Water Buffalo predecessor board |
