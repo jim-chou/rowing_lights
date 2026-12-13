@@ -6104,8 +6104,8 @@
 			(uuid "d655bc1a-8dee-4b4c-bf6c-ab14d1ad90be")
 		)
 		(fp_line
-			(start 12.83 -10.902)
-			(end -23.187 -10.131)
+			(start -12.813 -7.099)
+			(end 19.86 -13.853)
 			(stroke
 				(width 0.12)
 				(type solid)

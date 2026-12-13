@@ -2480,6 +2480,16 @@
 		)
 		(uuid "d9657926-68b1-4807-ae7a-cabf32d849a4")
 	)
+	(text "SW1 build option: sealed D2VW-5L3-1HS (IP67) on the same two holes,\nits COM and NO solder terminals wired to SW1's two pads."
+		(at 186.69 73.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "99985b49-0acf-42f2-9433-e1550f76374c")
+	)
 	(label "RED_A"
 		(at 235 156.35 270)
 		(effects
@@ -3131,10 +3141,12 @@
 		(uuid "33507719-7855-487c-8c3f-873bf6697090")
 	)
 	
-  (text "SW1 build option: sealed D2VW-5L3-1HS (IP67) on the same two holes,\nits COM and NO solder terminals wired to SW1's two pads."
-    (at 186.69 73.66 0)
+  
+  
+  (text "Second build option for the switch: E-Switch 700C latching push button\n(700CSP7B60M2RE, upright) in the three holes marked SW2 below J1,\nwired on the board to VBAT and VSW. Fit SW1 or the 700C, never both."
+    (at 186.69 101.6 0)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid "99985b49-0acf-42f2-9433-e1550f76374c")
+    (uuid "944fdb97-bcea-47c1-88dd-80547ee2a3b8")
   )(symbol
 		(lib_id "Device:R")
 		(at 235 50 0)

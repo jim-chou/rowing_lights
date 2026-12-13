@@ -1,4 +1,4 @@
-"""Write simple box-built VRML models for the RowKraft board's USB-B socket (J1) and lever switch (SW1).
+"""Write simple VRML models (boxes and prisms) for the RowKraft board's USB-B socket (J1) and lever switch (SW1).
 
 KiCad's installed 3D library has no USB-B or V-size switch model, so these are drawn from the parts'
 published dimensions and the board's own footprints, in each footprint's coordinates (x right, y down,
@@ -9,8 +9,17 @@ z up from the board's top face; KiCad reads VRML in units of 0.1 inch):
                                  tongue, four signal pins and two shell legs through the board.
   SW_V_SimRoller_Bottom.wrl      V-size snap switch (Omron V-154-1C25 / BAOLIAN copy), 27.8 x 15.9 x 10.3 mm
                                  body lying flat on the BOTTOM face (z below -1.6), turned -6.0 degrees like
-                                 the footprint, simulated-roller lever as drawn on its B.Fab layer, COM and
-                                 NO tabs bent to their pads, two M3 screws with nuts on the top face.
+                                 the footprint, drawn from the photographs in designs/RowKraft/reference
+                                 (water_buffalo_battery_face.jpg, water_buffalo_usb_face.jpg, switch_side.jpg,
+                                 bottom_mirrored_upper.jpg): dark base on the board with a teal cover outside;
+                                 the lever fixed at the NO-tab end and rising to a simulated-roller tip about
+                                 8 mm past the other end (the yellow-LED side), as the lever line on the
+                                 footprint's B.Fab layer shows it; the NO tab straight out
+                                 of the end face and the COM tab out of the cell-side face and bent toward
+                                 the NO end, both standing on edge clear of the board, each joined to its pad
+                                 by a short wire through the hole; two pan-head screws through the cover with
+                                 hex nuts and thread ends on the top face. No NC tab is drawn: the
+                                 photographs show none.
 
 Usage:  python make_models.py          (writes both .wrl files next to this script)
 """
@@ -40,7 +49,20 @@ class Model:
         for z in (cz - dz, cz + dz):
             for ux, uy in ((-dx, -dy), (dx, -dy), (dx, dy), (-dx, dy)):
                 pts.append((cx + ux * c - uy * s, cy + ux * s + uy * c, z))
-        self.shapes.append((pts, colour, shine))
+        self.shapes.append((pts, BOX_FACES, colour, shine))
+
+    def prism(self, centre, radius, sides, z0, z1, colour, angle=0.0, shine=0.3):
+        """Upright regular prism (a hex nut, or a round part with many sides) centred at (x, y), from z0 to z1;
+        radius is to the corners, and angle turns the first corner from the x axis."""
+        cx, cy = centre
+        pts = []
+        for z in (z0, z1):
+            for k in range(sides):
+                a = math.radians(angle) + 2 * math.pi * k / sides
+                pts.append((cx + radius * math.cos(a), cy + radius * math.sin(a), z))
+        faces = [list(range(sides)), list(range(2 * sides - 1, sides - 1, -1))]
+        faces += [[k, k + sides, (k + 1) % sides + sides, (k + 1) % sides] for k in range(sides)]
+        self.shapes.append((pts, ''.join(','.join(map(str, f)) + ',-1,' for f in faces).rstrip(','), colour, shine))
 
     def bar(self, p0, p1, width, z0, z1, colour, shine=0.3):
         """Flat bar from p0 to p1 (x, y in mm), width across, from z0 to z1."""
@@ -50,9 +72,8 @@ class Model:
         self.box(((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), (length, width, z1 - z0), colour, ang, shine)
 
     def write(self, name, title):
-        faces = '0,1,2,3,-1,7,6,5,4,-1,0,4,5,1,-1,1,5,6,2,-1,2,6,7,3,-1,3,7,4,0,-1'
         out = ['#VRML V2.0 utf8', f'# {title}', '# Written by make_models.py (simple boxes, not a maker model).']
-        for pts, (r, g, b), shine in self.shapes:
+        for pts, faces, (r, g, b), shine in self.shapes:
             coords = ', '.join(f'{x / 2.54:.4f} {-y / 2.54:.4f} {z / 2.54:.4f}' for x, y, z in pts)
             out.append('Shape { appearance Appearance { material Material { '
                        f'diffuseColor {r} {g} {b} specularColor {shine} {shine} {shine} shininess {shine} }} }}\n'
@@ -61,9 +82,11 @@ class Model:
         path = os.path.join(HERE, name)
         with open(path, 'w', newline='\n') as f:
             f.write('\n'.join(out) + '\n')
-        print('wrote', path, len(self.shapes), 'boxes')
+        print('wrote', path, len(self.shapes), 'shapes')
 
 
+BOX_FACES = '0,1,2,3,-1,7,6,5,4,-1,0,4,5,1,-1,1,5,6,2,-1,2,6,7,3,-1,3,7,4,0,-1'
+TEAL, BASE = (0.10, 0.36, 0.33), (0.10, 0.09, 0.08)
 STEEL, BLACK, GOLD, TIN, NUT = (0.75, 0.76, 0.78), (0.08, 0.08, 0.09), (0.83, 0.68, 0.22), (0.82, 0.82, 0.80), (0.6, 0.6, 0.62)
 
 
@@ -102,26 +125,45 @@ def v_switch():
     ang = math.degrees(math.atan2(-2.907, 27.647))     # -6.0 degrees, from the footprint's B.Fab outline
     c, s = math.cos(math.radians(ang)), math.sin(math.radians(ang))
     P = lambda u, v: (u * c - v * s, u * s + v * c)  # switch frame (u along the body, v across) to footprint
-    zb = -BOARD
-    # body: 27.8 x 15.9 on the board's bottom face, 10.3 thick
-    m.box((0, 0, zb - 10.3 / 2), (27.8, 15.9, 10.3), BLACK, ang, shine=0.15)
-    # plunger on the lever side, under the lever
-    px, py = P(-3.0, -7.95 - 0.6)
-    m.box((px, py, zb - 10.3 / 2), (2.5, 1.2, 3.0), (0.85, 0.15, 0.1), ang)
-    # lever: 0.5 mm stainless strip on edge, 3.0 to 7.3 mm below the board, as drawn on B.Fab
-    l0, l1 = (12.830, -10.902), (-23.187, -10.131)
-    m.bar(l0, l1, 0.5, zb - 7.3, zb - 3.0, STEEL, shine=0.6)
-    m.bar(P(13.9, -7.95), l0, 0.5, zb - 7.3, zb - 3.0, STEEL, shine=0.6)          # bend round the far end
-    hx, hy = l1
-    m.bar(l1, (hx + 0.5, hy - 3.0), 0.5, zb - 7.3, zb - 3.0, STEEL, shine=0.6)   # R3.5 hook, drawn straight
-    # .187 in tabs, bent flat to their pads (COM pad 2, NO pad 1)
-    for pad, root in (((-8.175, 12.500), P(-9.44, 7.95)), ((-21.175, 5.260), P(-13.9, 3.0))):
-        m.bar(root, pad, 4.75, zb - 0.6, zb - 0.1, TIN, shine=0.5)
-    # M3 screws: heads on the switch's outer face, nuts on the top face
+    Z = lambda h: -BOARD - h                         # h mm out from the bottom face
+
+    def strip(p0, p1, h0, h1, colour, t=0.5, shine=0.5):
+        """Metal strip standing on edge from p0 to p1 (switch frame), t thick, from h0 to h1 off the board."""
+        m.bar(P(*p0), P(*p1), t, Z(h1), Z(h0), colour, shine)
+
+    # body, 27.8 x 15.9 x 10.3: dark base on the board, teal cover outside (the screw heads sit on the cover)
+    m.box((0, 0, Z(6.6 / 2)), (27.8, 15.9, 6.6), BASE, ang, shine=0.1)
+    m.box((0, 0, Z((6.6 + 10.3) / 2)), (27.8, 15.9, 10.3 - 6.6), TEAL, ang, shine=0.15)
+    # plunger under the lever, near the free end
+    px, py = P(9.0, -7.95 - 0.4)
+    m.box((px, py, Z(5.15)), (2.0, 0.8, 3.0), BASE, ang)
+    # lever: 0.5 mm stainless strip on edge. Fixed at the NO-tab end, it rises about 6 degrees from the
+    # body's top-edge face and ends in the simulated roller (an arc, R 2.5) about 8 mm past the other end.
+    la, lb, r = (-12.0, -8.4), (19.0, -11.5), 2.5
+    strip((la[0], -7.95), la, 3.0, 7.3, STEEL)
+    strip(la, lb, 3.0, 7.3, STEEL, shine=0.6)
+    d = math.atan2(lb[1] - la[1], lb[0] - la[0])
+    du, dv = math.cos(d), math.sin(d)
+    nu, nv = -dv, du                                  # across the lever, toward the body
+    arc = [(lb[0] + r * nu + r * (-nu * math.cos(t) + du * math.sin(t)),
+            lb[1] + r * nv + r * (-nv * math.cos(t) + dv * math.sin(t)))
+           for t in (math.radians(a) for a in range(0, 121, 20))]
+    for p0, p1 in zip(arc, arc[1:]):
+        strip(p0, p1, 3.0, 7.3, STEEL, shine=0.6)
+    # .187 in tabs, 0.8 thick, standing on edge at mid-height of the body and clear of the board.
+    # NO (pad 1): straight out of the end face. COM (pad 2): out of the cell-side face, then bent toward NO.
+    strip((-13.9, 3.7), (-16.0, 3.7), 1.5, 6.9, TIN, 0.8)
+    strip((-16.0, 3.7), (-23.6, 3.7), 1.8, 6.55, TIN, 0.8)
+    strip((-2.5, 7.95), (-2.5, 12.7), 1.5, 6.9, TIN, 0.8)
+    strip((-2.1, 12.3), (-11.6, 12.3), 1.8, 6.55, TIN, 0.8)
+    # a short wire soldered across each tab and passed through its pad's hole (reference/switch_side.jpg)
+    for pad in ((-21.175, 5.260), (-8.175, 12.500)):
+        m.box((pad[0], pad[1], (0.7 + Z(6.55)) / 2), (0.7, 0.7, 0.7 - Z(6.55)), TIN, ang, shine=0.5)
+    # screws: pan heads on the cover, 1/4 in hex nuts and the thread ends on the top face
     for hole in ((-11.578, -3.961), (11.578, 3.961)):
-        m.box((hole[0], hole[1], zb - 10.3 - 1.0), (5.5, 5.5, 2.0), NUT, shine=0.5)
-        m.box((hole[0], hole[1], 1.2), (5.5, 5.5, 2.4), NUT, 30.0, shine=0.5)
-        m.box((hole[0], hole[1], 2.9), (2.9, 2.9, 1.0), NUT, shine=0.5)
+        m.prism(hole, 2.8, 16, Z(10.3 + 2.1), Z(10.3), NUT, shine=0.6)
+        m.prism(hole, 3.67, 6, 0.0, 2.4, NUT, 20.0, shine=0.5)
+        m.prism(hole, 1.45, 12, 2.4, 4.0, NUT, shine=0.5)
     m.write('SW_V_SimRoller_Bottom.wrl', 'V-size snap switch with simulated-roller lever on the bottom face (Omron V-154-1C25 class), RowKraft SW1')
 
 
