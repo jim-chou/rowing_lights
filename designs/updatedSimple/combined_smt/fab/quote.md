@@ -1,5 +1,7 @@
 # JLCPCB quote, updatedSimple surface-mount variant
 
+**Out of date since 2026-12-13 07:00.** Everything below was quoted or estimated with the old charger (MCP73831, 0.5 A). The board now has the IP2312U switching charger at 1.35 A: 10 more parts a board (L1, C3 to C6, R9 to R12, TH1), a larger fuse, and R3 and R4 at new values. `jlcpcb/bom.csv`, `cpl.csv` and `gerbers.zip` are the new board (50 placements); they have not been uploaded. From JLCPCB's catalogue prices the new parts cost about $0.70 a board, and the 6 or 7 extra part numbers about $1.55 each in feeder loading: roughly $12 to $15 more per 10 boards. The charger parts' rotations in `cpl.csv` are KiCad's and have not been through JLCPCB's preview.
+
 ## 2026-12-13 01:00, assembly, 10 boards
 
 Website (cart.jlcpcb.com/quote), signed in. Files: `jlcpcb/gerbers.zip`, `jlcpcb/bom.csv` (14 lines, 40 parts a board), `jlcpcb/cpl.csv`. JLCPCB read the gerbers as a 2 layer board of 109 x 55 mm.
