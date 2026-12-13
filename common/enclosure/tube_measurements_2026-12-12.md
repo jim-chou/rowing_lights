@@ -4,23 +4,56 @@ Measurements of a real RowKraft KraftLight Beacon tube, and phone photos of its 
 
 ## Tube dimensions
 
-Measured by the user with calipers, one reading each.
+Measured by the user with calipers, one reading each. Each reading is taken as **±0.25 mm** for now, until repeat readings give a better figure. Worked-out values carry the worst case: the readings' errors added, not combined as root-sum-square.
 
 | Item | Value | Test plan item |
 | --- | --- | --- |
-| Outside diameter | 59.4 mm | A3 |
-| Inside diameter | 56.3 mm | A1 (model: 57 mm, R = 28.5) |
-| Wall thickness | 1.55 mm, from (59.4 − 56.3) / 2 | B1 (expected 1.0–1.5 mm) |
-| Tube length, cap off | 113.5 mm | Outside length, not A4's inside length |
-| Screw cap height | 20 mm | A6 |
-| Length with the cap screwed on tight | 117.6 mm | |
-| Cap overlap on the tube | 15.9 mm, from 113.5 + 20 − 117.6 | A6, thread engagement |
+| Outside diameter | 59.4 ± 0.25 mm | A3 |
+| Inside diameter | 56.3 ± 0.25 mm | A1 (model: 57 mm, R = 28.5) |
+| Wall thickness | 1.55 ± 0.25 mm (1.30–1.80), from (59.4 − 56.3) / 2 | B1 (expected 1.0–1.5 mm) |
+| Tube length, cap off | 113.5 ± 0.25 mm | Outside length, not A4's inside length |
+| Screw cap height | 20 ± 0.25 mm | A6 |
+| Length with the cap screwed on tight | 117.6 ± 0.25 mm | |
+| Cap overlap on the tube | 15.9 ± 0.75 mm (15.15–16.65), from 113.5 + 20 − 117.6 | A6, thread engagement |
 
 What follows from them:
-- **Board fit across the tube.** The boards are 55.0 mm wide (d18650: x 0.8–55.8), so the inside diameter leaves **0.65 mm a side** (A5's estimate was 0.5 mm with a 57 mm tube). The board spans the diameter and divides the tube into a red half and a green half; in the photos the dark line between the colours is the board seen edge-on.
-- **Length.** The 109 mm board has 4.5 mm to spare in the 113.5 mm tube. The opaque cap covers the top 15.9 mm, so the cap adds only 4.1 mm to the length.
-- **d18650 LEDs and the cap.** With the board's top edge (y = 0, USB-C and SW1) at the cap end, the cap hides y 0–15.9 (y 0–11.4 if the 4.5 mm of spare length is at the cap end). The highest light LEDs, D20 and D24 at y 19.3, clear the cap's edge by **3.4 mm** in the tight case; D33 (y 22.7) also clears. D31 and D32 (y 2.3 and 5.5) are under the cap. A light LED moved higher would be partly under the cap.
-- **d18650 bottom end.** The light LEDs stop at y 79.3 (D23, D27), so about 30 mm of board and 34 mm of tube have no LED behind them, and that end will look dimmer.
+- **Board fit across the tube.** The boards are 55.0 mm wide (d18650: x 0.8–55.8), so the inside diameter leaves **0.65 ± 0.13 mm a side** (0.53–0.78; A5's estimate was 0.5 mm with a 57 mm tube). The board spans the diameter and divides the tube into a red half and a green half; in the photos the dark line between the colours is the board seen edge-on.
+- **Length.** The 109 mm board has 4.5 ± 0.25 mm to spare in the 113.5 mm tube (less in fact: the inside length is shorter by the closed end's thickness). The opaque cap covers the top 15.9 ± 0.75 mm, so the cap adds only 4.1 ± 0.5 mm to the length.
+- **d18650 LEDs and the cap.** With the board's top edge (y = 0, USB-C and SW1) at the cap end, the cap hides y 0–15.9 ± 0.75 (y 0–11.4 ± 1.0 if the 4.5 mm of spare length is at the cap end). The highest light LEDs, D20 and D24 at y 19.3, clear the cap's edge by **3.4 ± 0.75 mm** (2.65–4.15) in the tight case, and 7.9 ± 1.0 mm in the other; D33 (y 22.7) also clears. D31 and D32 (y 2.3 and 5.5) are under the cap. A light LED moved higher would be partly under the cap.
+- **d18650 bottom end.** The light LEDs stop at y 79.3 (D23, D27), so about 30 mm of board and 34.2 ± 0.25 mm of tube have no LED behind them, and that end will look dimmer.
+
+## Material (a guess) and thermal expansion
+
+**Guess: UV-stabilised high-density polyethylene (HDPE).** Not confirmed; B6 in the test plan (recycling mark, moulding text, scratch test) would settle it.
+- **Why HDPE.** The tube is translucent white, stiff enough at a 1.55 mm wall to hold a screw thread, and a moulded jar body; low-density PE would be floppier at that wall. RowKraft calls it "polyurethane", but it looks and moulds like a polyolefin (`enclosure_optics_2026-12-09.md`).
+- **Likely recipe.** HDPE with a hindered-amine light stabiliser (HALS), typically 0.2–0.5% by weight, often with a UV absorber (benzotriazole or benzophenone type) and a little titanium dioxide, or none, for the white. Much titanium dioxide would make the tube opaque, and it is translucent, so the white comes mostly from the polyethylene's own crystallinity. Carbon black, the usual outdoor stabiliser, is ruled out by the colour.
+- **The cap** may be polypropylene, as screw caps often are. Its expansion is close to HDPE's, so the thread changes by less than 0.1 mm in diameter (below).
+
+**Expansion figures used.** HDPE expands 100–200 ppm/K (millionths per kelvin) along a line, typically about 150; the board (FR-4, in its plane) about 16 ppm/K, ten times less. The tube was measured at about 20 °C.
+
+**Temperature ranges.**
+- **Operating:** the tube wall runs 2.2–51.4 °C and the board 13.8–71.7 °C over every case in the d18650 thermal model (`designs/d18650/sim/results_thermal.json`, 0–43 °C outside air, still air and wind, no sun).
+- **Storage and sun:** −20 °C (cold soak, board at the same temperature) to 60 °C (tube in full sun). This range is assumed, not modelled.
+
+**Changes** from `calc/tube_expansion.py`, at the typical 150 ppm/K; the range for 100–200 ppm/K is in brackets.
+
+| | At 20 °C | Operating, cold / hot | Storage and sun, −20 / 60 °C |
+| --- | --- | --- | --- |
+| Outside diameter | 59.4 mm | −0.16 / +0.28 mm (−0.21 to +0.37) | −0.36 / +0.36 mm (±0.24 to ±0.48) |
+| Inside diameter | 56.3 mm | −0.15 / +0.27 mm (−0.20 to +0.35) | −0.34 / +0.34 mm (±0.23 to ±0.45) |
+| Wall | 1.55 mm | under 0.01 mm | about 0.01 mm |
+| Length | 113.5 mm | −0.30 / +0.54 mm (−0.40 to +0.71) | −0.68 / +0.68 mm (±0.45 to ±0.91) |
+| Gap each side of the board | 0.65 mm | 0.58 / 0.76 mm | 0.50 / 0.80 mm |
+| Same, inside diameter read 0.25 mm small | 0.53 mm | 0.45 / 0.64 mm | 0.37 / 0.68 mm |
+| Spare length beside the board | 4.5 mm | 4.2 / 4.9 mm | 3.9 / 5.1 mm |
+| Cap overlap | 15.9 mm | −0.04 / +0.08 mm | ±0.10 mm |
+
+What it means:
+- **The board always fits.** The tube shrinks about ten times more than the board when cold, but even at −20 °C with the inside diameter at the low end of its reading the gap is still 0.37 mm a side.
+- **The changes are about the size of the reading tolerance.** The operating changes (up to 0.27 mm in diameter, 0.54 mm in length) are close to the ±0.25 mm of the readings, so expansion matters only at the storage extremes and at the 200 ppm/K end.
+- **The cap's edge moves by under 0.1 mm**, small beside the ±0.75 mm on the overlap: the 3.4 mm clearance above the d18650's top LEDs is not changed by temperature.
+- **Cap and thread.** If the cap is polypropylene (about 120 ppm/K), the tube's thread grows 0.07 mm more in diameter than the cap's at 60 °C and shrinks 0.07 mm more at −20 °C: the cap is slightly tighter when hot and looser when cold, both small against a thread's clearance.
+- **Caveat.** The operating range pairs the coldest wall with the coldest board, and the hottest with the hottest, from different cases; that is the realistic pairing (the board and tube warm together). Sun on the tube is not in the thermal model.
 
 ## Photos
 
@@ -66,6 +99,6 @@ Both colours are about **2 : 1**. The close-ups (06–08), taken with the same l
 ## Not yet done
 
 From `enclosure_test_plan.md`, "After testing":
-- The tube radius in the models is still 28.5 mm: `trace()` defaults in `common/optics/sidelight_cylinder_model.py`, `constraints.enclosure` in each `design.json`, and the RowKraft geometry in `calc/rowkraft_cases.py`. The measured value is 28.15 mm.
+- The tube radius in the models is still 28.5 mm: `trace()` defaults in `common/optics/sidelight_cylinder_model.py`, `constraints.enclosure` in each `design.json`, and the RowKraft geometry in `calc/rowkraft_cases.py`. The measured value is 28.15 ± 0.13 mm.
 - The inside length (A4) is still unmeasured: 113.5 mm is the outside length, which includes the closed end's thickness.
 - Still to measure: A2 (inside diameter deeper in), A5 (edge gaps with the board in), A8 (lit length), A9 (RowKraft LED positions), and all of B2–B6, C, D, E and F.

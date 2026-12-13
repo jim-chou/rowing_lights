@@ -159,12 +159,12 @@ Unit: ______ (bow / stern, serial label: ______)   Date: ______   Measured by: _
 
 | # | Reading 1 | Reading 2 | Reading 3 | Mean | Notes |
 |---|---|---|---|---|---|
-| A1 ID at rim (mm) | 56.3 | | | 56.3 | 2026-12-12, one reading; `tube_measurements_2026-12-12.md` |
+| A1 ID at rim (mm) | 56.3 | | | 56.3 ± 0.25 | 2026-12-12, one reading; `tube_measurements_2026-12-12.md` |
 | A2 ID deeper (mm, depth) | | | | | |
-| A3 OD (mm) | 59.4 | | | 59.4 | 2026-12-12, one reading |
-| A4 inside length (mm) | | | | | 2026-12-12: outside length 113.5 with the cap off, 117.6 with it on |
+| A3 OD (mm) | 59.4 | | | 59.4 ± 0.25 | 2026-12-12, one reading |
+| A4 inside length (mm) | | | | | 2026-12-12: outside length 113.5 ± 0.25 with the cap off, 117.6 ± 0.25 with it on |
 | A5 edge gaps (mm, each side) / end gap | | | | | |
-| A6 lid depth, thread length (mm), liner colour | | | | | 2026-12-12: cap 20 high, overlaps the tube by 15.9 |
+| A6 lid depth, thread length (mm), liner colour | | | | | 2026-12-12: cap 20 ± 0.25 high, overlaps the tube by 15.9 ± 0.75 |
 | A7 closed end colour, light leak | | | | | |
 | A8 lit length (mm) | | | | | |
 | A9 LED column offset from edge (mm), row positions (mm) | | | | | |
@@ -173,7 +173,7 @@ Unit: ______ (bow / stern, serial label: ______)   Date: ______   Measured by: _
 
 | # | Reading 1 | Reading 2 | Reading 3 | Result | Notes |
 |---|---|---|---|---|---|
-| B1 thickness (mm) | | | | 1.55 | 2026-12-12, from (A3 − A1) / 2 |
+| B1 thickness (mm) | | | | 1.55 ± 0.25 | 2026-12-12, from (A3 − A1) / 2 |
 | B2 white torch: E_through / E_open (lx) | | | | T = | |
 | B2 red LED: E_through / E_open (lx) | | | | T = | |
 | B2 green LED: E_through / E_open (lx) | | | | T = | |
