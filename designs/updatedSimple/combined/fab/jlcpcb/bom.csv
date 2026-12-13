@@ -2,7 +2,7 @@
 "10uF 25V aluminium electrolytic, radial 5 x 11 mm","C1,C2","CP_Radial_D5.0mm_P2.50mm","C88807"
 "Green LED, 5 mm straw-hat, water clear, 110 deg (in place of the Cree oval, which JLCPCB does not stock)","D1,D2,D3,D4,D5,D6,D14,D15,D16,D17,D18,D19","LED_D5.0mm_Clear","C331033"
 "Red LED, 5 mm oval, about 100 x 45 deg, Cree C5SMF-RJE","D7,D8,D9,D10,D11,D12,D20,D21,D22,D23,D24,D25","LED_D5.0mm_Clear","C6138614"
-"Yellow LED, 3 mm, charge indicator","D13","LED_D3.0mm","C779430"
+"Yellow LED, 3 mm diffused, charge indicator","D13","LED_D3.0mm","C85160"
 "1N4001 rectifier, DO-41, red feed drop","D27","D_DO-41_SOD81_P10.16mm_Horizontal","C2456"
 "PTC fuse 1.85 A hold, Bourns MF-R185","F1","Fuse_Bourns_MF-RG300","C208484"
 "12 ohm 1% metal film 0.25 W, LED column ballast (12 ohm for both colours with the straw-hat green)","R1,R2,R7,R8","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal","C119283"
