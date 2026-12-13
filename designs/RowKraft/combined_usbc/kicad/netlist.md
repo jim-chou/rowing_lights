@@ -38,7 +38,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
   - pins: 1 K → GND; 2 A → RED_A
 - **D12** · Red oval · `LED_THT:LED_D5.0mm_Clear`
   - pins: 1 K → GND; 2 A → RED_A
-- **D13** · Yellow 5mm, charging · `LED_THT:LED_D5.0mm`
+- **D13** · Yellow 3mm, charging · `LED_THT:LED_D3.0mm`
   - pins: 1 K → STAT; 2 A → CHG_A
 - **J1** · USB-B · LCSC C3197714 · MPN 897-43-004-90-000000 · Manufacturer Mill-Max · `Connector_USB:USB_B_OST_USB-B1HSxx_Horizontal`
   - pins: 1 VBUS → VBUS; 2 D- → not connected; 3 D+ → not connected; 4 GND → GND; 5 Shield → GND

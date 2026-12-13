@@ -20,7 +20,7 @@ One column per build. Each parts list has a row for every part on its board; a p
 | D7-D12 (USB face) | red, Cree C5SMF-RJE-CU14QBB2 | white, Cree C535A-WJN-CU0W0231 | red, Cree C5SMF-RJE-CU14QBB2 | red, Cree C5SMF-RJE-CU14QBB2 | red, Cree C5SMF-RJE-CU14QBB2 | red, Cree C5SMF-RJE-CU14QBB2 | white, Cree C535A-WJN-CU0W0231 |
 | R1 | 47 ohm | 8.25 ohm | 47 ohm (C119150) | 47 ohm | 47 ohm | 47 ohm | 8.25 ohm |
 | R2 | 33 ohm | 8.25 ohm | 33 ohm | 33 ohm | 33 ohm | 33 ohm | 8.25 ohm |
-| D13 | yellow, Kingbright WP7113SYD | yellow, Kingbright WP7113SYD | yellow, Everlight 333-2UYD/S530-A3-L (C88602) | yellow, Kingbright WP7113SYD | yellow, Kingbright WP7113SYD | yellow, Kingbright WP7113SYD | yellow, Kingbright WP7113SYD |
+| D13 | yellow, Kingbright WP7113SYD | yellow, Kingbright WP7113SYD | yellow, Everlight 333-2UYD/S530-A3-L (C88602) | yellow 3 mm, Everlight 204-10UYD/S530-A3-L (C85160) | yellow 3 mm, Everlight 204-10UYD/S530-A3-L (C85160) | yellow 3 mm, Everlight 204-10UYD/S530-A3-L (C85160) | yellow 3 mm, Everlight 204-10UYD/S530-A3-L (C85160) |
 | J1 | USB-B, Mill-Max 897-43-004-90-000000 | USB-B, Mill-Max 897-43-004-90-000000 | USB-B, Mill-Max 897-43-004-90-000000, by hand afterwards | not fitted | USB-B, Mill-Max 897-43-004-90-000000 | not fitted | not fitted |
 | J2 | not on this board | not on this board | not on this board | USB-C, GCT USB4125-GF-A-0190, by hand | not fitted | USB-C, GCT USB4125-GF-A-0190, by hand | USB-C, GCT USB4125-GF-A-0190, by hand |
 | J3 | not on this board | not on this board | not on this board | spare USB-C, not fitted | not fitted | spare USB-C, not fitted | spare USB-C, not fitted |

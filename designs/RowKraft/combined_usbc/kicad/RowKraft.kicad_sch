@@ -5169,7 +5169,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Yellow 5mm, charging"
+		(property "Value" "Yellow 3mm, charging"
 			(at 152 61.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5180,7 +5180,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D5.0mm"
+		(property "Footprint" "LED_THT:LED_D3.0mm"
 			(at 150 60 0)
 			(hide yes)
 			(show_name no)
