@@ -22,13 +22,38 @@ No packages to install: the Markdown subset is converted by report/mdconv.py, ch
 SVG, and Microsoft Edge (or Chrome) prints the HTML to PDF in headless mode. Set BROWSER to use
 another Chromium. The renders need numpy and Pillow: report/section.py runs them with KiCad's Python.
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
-if __name__ == "__main__" and (bad := {a for a in sys.argv[1:] if a.startswith("-")} - {"--design", "--all", "--renders", "--html-only"}):
-    sys.exit(f"unknown options: {' '.join(sorted(bad))} (see --help)")
+VERSION = "0.1.0"
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("--design", action="append", default=[], metavar="NAME",
+                    help="rebuild that design's section first (repeatable)")
+    ap.add_argument("--all", action="store_true", help="rebuild every design's section")
+    ap.add_argument("--renders", action="store_true", help="with --design or --all: redo renders even if unchanged")
+    ap.add_argument("--html-only", action="store_true", help="stop at report/build/report.html")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "common")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
 
 import html
 import json
@@ -209,19 +234,28 @@ def compile_report(html_only=False):
     print(f"wrote {pdf.relative_to(ROOT)} (compiled in {time.time() - t0:.1f} s)")
 
 
-def main():
-    args = sys.argv[1:]
+def main(args=None, rec=None):
+    if args is None:
+        args = _parse_args()
     c = section.config()
-    designs = [args[i + 1] for i, a in enumerate(args) if a == "--design"]
+    designs = list(args.design)
     unknown = [d for d in designs if d not in c["designs"]]
     if unknown:
         sys.exit(f"not in report/report.json designs: {', '.join(unknown)}")
-    if "--all" in args:
+    if args.all:
         designs = c["designs"]
+    if rec is not None:
+        rec.work["designs_rebuilt"] = list(designs)
+        rec.work["html_only"] = args.html_only
+        if designs:
+            rec.phase("sections")
     for d in designs:
-        section.build_design(d, force_renders="--renders" in args)
-    compile_report(html_only="--html-only" in args)
+        section.build_design(d, force_renders=args.renders)
+    if rec is not None:
+        rec.phase("compile")
+    compile_report(html_only=args.html_only)
 
 
 if __name__ == "__main__":
-    main()
+    with perflog.run(__file__, VERSION) as rec:
+        main(_ARGS, rec)

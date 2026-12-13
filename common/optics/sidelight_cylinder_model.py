@@ -27,11 +27,44 @@ The tube's opaque screw cap (top 15.9 mm, CAP_Y) is part of every trace unless c
 Prints the tables; writes nothing. Needs numpy, and numba for the compiled ray loop (sidelight_kernel.py,
 the default since 2026-12-13; set ENGINE = "numpy" for the older loop, which needs numpy only).
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
+VERSION = "0.1.0"
+DEFAULT_BOARD = "preliminary/combined"   # designs/<alternative>/<board>/board.json
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=(
+            "Examples:\n"
+            "  python common/optics/sidelight_cylinder_model.py grid d18650/combined\n"
+            "  python common/optics/sidelight_cylinder_model.py sens preliminary/combined\n\n"
+            f"Version: {VERSION}"
+        ),
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("mode", metavar="MODE", nargs="?", default="grid",
+                    choices=("grid", "sens", "validate", "place", "compare"),
+                    help="case set to run")
+    ap.add_argument("board", metavar="DESIGN/BOARD", nargs="?", default=DEFAULT_BOARD,
+                    help="board folder under designs/")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
 
 import json
 from pathlib import Path
@@ -39,7 +72,6 @@ from pathlib import Path
 import numpy as np
 
 DESIGNS = Path(__file__).resolve().parents[2] / "designs"
-DEFAULT_BOARD = "preliminary/combined"   # designs/<alternative>/<board>/board.json
 
 
 def load(board=DEFAULT_BOARD):
@@ -337,87 +369,94 @@ def run(col, T, Rw, s, sigma, v1=False, **kw):
 # Usage: python common/optics/sidelight_cylinder_model.py [validate|grid|sens|place|compare] [alternative/board]
 # The board defaults to preliminary/combined. Needs numpy only.
 if __name__ == "__main__":
-    mode = sys.argv[1] if len(sys.argv) > 1 else 'grid'
-    load(sys.argv[2] if len(sys.argv) > 2 else DEFAULT_BOARD)
-    if mode in ('validate', 'place', 'compare') and RED_V1 is None:
-        sys.exit(f"{mode} compares earlier LED layouts; this board's board.json has no \"earlier\" block")
-    fl = {'red': FLUX_RED_REPORT, 'green': FLUX_GREEN_DS}
-    print(f"flux: red {FLUX_RED_REPORT:.1f} lm (report basis), green {FLUX_GREEN_DS:.1f} lm (datasheet curve; report basis {FLUX_GREEN_REPORT:.1f} lm)")
-    if mode == 'validate':
-        # same cases as cyl.py at 100% diffusion, report flux for both colours
-        for name, T, Rw in (('T75 R20', .75, .20), ('T55 R40', .55, .40), ('T35 R55', .35, .55)):
-            for col, F in (('red', FLUX_RED_6), ('green', FLUX_GREEN_REPORT)):
-                near, far, esc = run(col, T, Rw, 1.0, 0, n_per=60000, v1=True)
-                print(f"{name} {col:5s} loss {1-esc:4.0%} near " + ' '.join(f"{v*F:5.2f}" for v in near)
-                      + "   far " + ' '.join(f"{v*F:5.2f}" for v in far))
-    elif mode == 'grid':
-        mats = [('T85 R12 A3', .85, .12), ('T75 R21 A4', .75, .21), ('T65 R31 A4', .65, .31),
-                ('T50 R45 A5', .50, .45), ('T35 R57 A8', .35, .57), ('T20 R70 A10', .20, .70)]
-        diffs = [('Lambertian', 1.0, 0), ('lobe 42deg', 0.0, 42), ('lobe 30deg', 0.0, 30), ('lobe 18deg', 0.0, 18)]
-        print('angles (deg from bow, own side +):', ANG)
-        for name, T, Rw in mats:
-            for dn, s, sg in diffs:
+    with perflog.run(__file__, VERSION) as rec:
+        mode = _ARGS.mode
+        board = _ARGS.board
+        rec.work["mode"] = mode
+        rec.work["board"] = board
+        rec.work["engine"] = ENGINE
+        rec.phase("load")
+        load(board)
+        if mode in ('validate', 'place', 'compare') and RED_V1 is None:
+            sys.exit(f"{mode} compares earlier LED layouts; this board's board.json has no \"earlier\" block")
+        rec.phase("trace")
+        fl = {'red': FLUX_RED_REPORT, 'green': FLUX_GREEN_DS}
+        print(f"flux: red {FLUX_RED_REPORT:.1f} lm (report basis), green {FLUX_GREEN_DS:.1f} lm (datasheet curve; report basis {FLUX_GREEN_REPORT:.1f} lm)")
+        if mode == 'validate':
+            # same cases as cyl.py at 100% diffusion, report flux for both colours
+            for name, T, Rw in (('T75 R20', .75, .20), ('T55 R40', .55, .40), ('T35 R55', .35, .55)):
+                for col, F in (('red', FLUX_RED_6), ('green', FLUX_GREEN_REPORT)):
+                    near, far, esc = run(col, T, Rw, 1.0, 0, n_per=60000, v1=True)
+                    print(f"{name} {col:5s} loss {1-esc:4.0%} near " + ' '.join(f"{v*F:5.2f}" for v in near)
+                          + "   far " + ' '.join(f"{v*F:5.2f}" for v in far))
+        elif mode == 'grid':
+            mats = [('T85 R12 A3', .85, .12), ('T75 R21 A4', .75, .21), ('T65 R31 A4', .65, .31),
+                    ('T50 R45 A5', .50, .45), ('T35 R57 A8', .35, .57), ('T20 R70 A10', .20, .70)]
+            diffs = [('Lambertian', 1.0, 0), ('lobe 42deg', 0.0, 42), ('lobe 30deg', 0.0, 30), ('lobe 18deg', 0.0, 18)]
+            print('angles (deg from bow, own side +):', ANG)
+            for name, T, Rw in mats:
+                for dn, s, sg in diffs:
+                    for col in ('red', 'green'):
+                        near, far, esc = run(col, T, Rw, s, sg, battery=(col == 'green'))
+                        F = fl[col]
+                        print(f"{name:12s} {dn:11s} {col:5s} loss {1-esc:4.0%} | near " + ' '.join(f"{v*F:5.2f}" for v in near)
+                              + " | far " + ' '.join(f"{v*F:5.2f}" for v in far), flush=True)
+        elif mode == 'sens':
+            base = dict(T=.65, Rw=.31, s=1.0, sigma=0)
+            cases = [('base R28.15 RB.75', {}), ('gap 0.5 (R28.0)', dict(R=28.0)), ('gap 2 (R29.5)', dict(R=29.5)),
+                     ('gap 5 (R32.5)', dict(R=32.5)), ('RB 0.60', dict(RB=.60)), ('RB 0.85', dict(RB=.85)),
+                     ('caps opaque', dict(caps_opaque=True)), ('H 130', dict(H=130.0)),
+                     ('LED cos^1.3', dict(m_led=1.3)), ('elev +5', None), ('LEDs 8 mm fwd', dict(xshift=-8.0))]
+            for cn, kw in cases:
                 for col in ('red', 'green'):
-                    near, far, esc = run(col, T, Rw, s, sg, battery=(col == 'green'))
-                    F = fl[col]
-                    print(f"{name:12s} {dn:11s} {col:5s} loss {1-esc:4.0%} | near " + ' '.join(f"{v*F:5.2f}" for v in near)
-                          + " | far " + ' '.join(f"{v*F:5.2f}" for v in far), flush=True)
-    elif mode == 'sens':
-        base = dict(T=.65, Rw=.31, s=1.0, sigma=0)
-        cases = [('base R28.15 RB.75', {}), ('gap 0.5 (R28.0)', dict(R=28.0)), ('gap 2 (R29.5)', dict(R=29.5)),
-                 ('gap 5 (R32.5)', dict(R=32.5)), ('RB 0.60', dict(RB=.60)), ('RB 0.85', dict(RB=.85)),
-                 ('caps opaque', dict(caps_opaque=True)), ('H 130', dict(H=130.0)),
-                 ('LED cos^1.3', dict(m_led=1.3)), ('elev +5', None), ('LEDs 8 mm fwd', dict(xshift=-8.0))]
-        for cn, kw in cases:
-            for col in ('red', 'green'):
-                if kw is None:
-                    leds, side = (RED, -1) if col == 'red' else (GREEN, 1)
-                    for el in (5.0, -5.0):
-                        om = np.vstack([view_dirs(side, -1, ANG, el), view_dirs(side, +1, ANG, el)])
-                        I, esc = trace(leds, side, omega=om, **base)
-                        print(f"elev {el:+.0f} {col:5s} loss {1-esc:4.0%} | near " + ' '.join(f"{v*fl[col]:5.2f}" for v in I[:7])
-                              + " | far " + ' '.join(f"{v*fl[col]:5.2f}" for v in I[7:]), flush=True)
-                    continue
-                near, far, esc = run(col, **base, **kw)
-                print(f"{cn:18s} {col:5s} loss {1-esc:4.0%} | near " + ' '.join(f"{v*fl[col]:5.2f}" for v in near)
-                      + " | far " + ' '.join(f"{v*fl[col]:5.2f}" for v in far), flush=True)
-        near, far, esc = run('green', **base, battery=True)
-        print(f"{'battery block':18s} green loss {1-esc:4.0%} | near " + ' '.join(f"{v*fl['green']:5.2f}" for v in near)
-              + " | far " + ' '.join(f"{v*fl['green']:5.2f}" for v in far))
-    elif mode == 'place':
-        # effect of moving the sidelight LEDs toward the forward edge (LED end forward)
-        ang2 = [0, 5, 10, 30, 90, 112.5]
-        walls = (('T65 Lambertian', .65, .31, 1, 0), ('T50 Lambertian', .50, .45, 1, 0),
-                 ('T75 lobe 42', .75, .21, 0, 42), ('T75 lobe 18', .75, .21, 0, 18))
+                    if kw is None:
+                        leds, side = (RED, -1) if col == 'red' else (GREEN, 1)
+                        for el in (5.0, -5.0):
+                            om = np.vstack([view_dirs(side, -1, ANG, el), view_dirs(side, +1, ANG, el)])
+                            I, esc = trace(leds, side, omega=om, **base)
+                            print(f"elev {el:+.0f} {col:5s} loss {1-esc:4.0%} | near " + ' '.join(f"{v*fl[col]:5.2f}" for v in I[:7])
+                                  + " | far " + ' '.join(f"{v*fl[col]:5.2f}" for v in I[7:]), flush=True)
+                        continue
+                    near, far, esc = run(col, **base, **kw)
+                    print(f"{cn:18s} {col:5s} loss {1-esc:4.0%} | near " + ' '.join(f"{v*fl[col]:5.2f}" for v in near)
+                          + " | far " + ' '.join(f"{v*fl[col]:5.2f}" for v in far), flush=True)
+            near, far, esc = run('green', **base, battery=True)
+            print(f"{'battery block':18s} green loss {1-esc:4.0%} | near " + ' '.join(f"{v*fl['green']:5.2f}" for v in near)
+                  + " | far " + ' '.join(f"{v*fl['green']:5.2f}" for v in far))
+        elif mode == 'place':
+            # effect of moving the sidelight LEDs toward the forward edge (LED end forward)
+            ang2 = [0, 5, 10, 30, 90, 112.5]
+            walls = (('T65 Lambertian', .65, .31, 1, 0), ('T50 Lambertian', .50, .45, 1, 0),
+                     ('T75 lobe 42', .75, .21, 0, 42), ('T75 lobe 18', .75, .21, 0, 18))
 
-        def go(name, leds, side, F, **kw):
-            om = view_dirs(side, -1, ang2)
+            def go(name, leds, side, F, **kw):
+                om = view_dirs(side, -1, ang2)
+                for mat, T, Rw, s, sg in walls:
+                    I, esc = trace(leds, side, T, Rw, s, sg, om, **kw)
+                    print(f"{name:24s} {mat:16s} " + ' '.join(f"{v*F:5.2f}" for v in I), flush=True)
+            print('angles', ang2)
+            go('red before move', RED_V1, -1, FLUX_RED_6)
+            for sh in (-4, -8, -12):
+                go(f'red before, {-sh} mm fwd', RED_V1, -1, FLUX_RED_6, xshift=sh)
+            go('red one column x=5', [(5.0, y) for _, y in RED_6], -1, FLUX_RED_6)
+            go('red after move (x=8)', RED_6, -1, FLUX_RED_6)
+            go('red, 8 LEDs at 40 mA', RED, -1, FLUX_RED_REPORT)
+            go('green before move', GREEN_V1, 1, FLUX_GREEN_DS, battery=True)
+            go('green after move (x=12.5)', GREEN, 1, FLUX_GREEN_DS, battery=True)
+        elif mode == 'compare':
+            # before and after the LED move, and the sternlight, at 0/10/30/90 (67.5 for white)
+            walls = (('T65 fully diffusing', .65, .31, 1, 0), ('T50 fully diffusing', .50, .45, 1, 0), ('T35 fully diffusing', .35, .57, 1, 0),
+                     ('T75 lobe 42', .75, .21, 0, 42), ('T85 lobe 18', .85, .12, 0, 18))
             for mat, T, Rw, s, sg in walls:
-                I, esc = trace(leds, side, T, Rw, s, sg, om, **kw)
-                print(f"{name:24s} {mat:16s} " + ' '.join(f"{v*F:5.2f}" for v in I), flush=True)
-        print('angles', ang2)
-        go('red before move', RED_V1, -1, FLUX_RED_6)
-        for sh in (-4, -8, -12):
-            go(f'red before, {-sh} mm fwd', RED_V1, -1, FLUX_RED_6, xshift=sh)
-        go('red one column x=5', [(5.0, y) for _, y in RED_6], -1, FLUX_RED_6)
-        go('red after move (x=8)', RED_6, -1, FLUX_RED_6)
-        go('red, 8 LEDs at 40 mA', RED, -1, FLUX_RED_REPORT)
-        go('green before move', GREEN_V1, 1, FLUX_GREEN_DS, battery=True)
-        go('green after move (x=12.5)', GREEN, 1, FLUX_GREEN_DS, battery=True)
-    elif mode == 'compare':
-        # before and after the LED move, and the sternlight, at 0/10/30/90 (67.5 for white)
-        walls = (('T65 fully diffusing', .65, .31, 1, 0), ('T50 fully diffusing', .50, .45, 1, 0), ('T35 fully diffusing', .35, .57, 1, 0),
-                 ('T75 lobe 42', .75, .21, 0, 42), ('T85 lobe 18', .85, .12, 0, 18))
-        for mat, T, Rw, s, sg in walls:
-            print(mat)
-            for name, leds, side, F, kw in (('red before', RED_V1, -1, FLUX_RED_6, {}), ('red after', RED_6, -1, FLUX_RED_6, {}),
-                                            ('red 8 LEDs', RED, -1, FLUX_RED_REPORT, {}),
-                                            ('green before', GREEN_V1, 1, FLUX_GREEN_DS, dict(battery=True)), ('green after', GREEN, 1, FLUX_GREEN_DS, dict(battery=True))):
-                I, esc = trace(leds, side, T, Rw, s, sg, view_dirs(side, -1, [0, 10, 30, 90, 112.5]), n_per=80000, **kw)
-                print(f"  {name:13s} 0/10/30/90/112.5: " + ' '.join(f"{v*F:5.2f}" for v in I), flush=True)
-            # sternlight: both faces lit, viewed from astern (+X end), own side plus the other face's spill
-            ang = [0, 10, 30, 67.5, 90]
-            for name, leds in (('white as built', WHITE), ('white x=46', [(46.0, y) for _, y in WHITE])):
-                I, esc = trace(leds, -1, T, Rw, s, sg, np.vstack([view_dirs(-1, +1, ang), view_dirs(-1, +1, [-a for a in ang])]), n_per=80000)
-                tot = (I[:5] + I[5:]) * FLUX_WHITE_FACE
-                print(f"  {name:13s} 0/10/30/67.5/90 from astern: " + ' '.join(f"{v:5.2f}" for v in tot), flush=True)
+                print(mat)
+                for name, leds, side, F, kw in (('red before', RED_V1, -1, FLUX_RED_6, {}), ('red after', RED_6, -1, FLUX_RED_6, {}),
+                                                ('red 8 LEDs', RED, -1, FLUX_RED_REPORT, {}),
+                                                ('green before', GREEN_V1, 1, FLUX_GREEN_DS, dict(battery=True)), ('green after', GREEN, 1, FLUX_GREEN_DS, dict(battery=True))):
+                    I, esc = trace(leds, side, T, Rw, s, sg, view_dirs(side, -1, [0, 10, 30, 90, 112.5]), n_per=80000, **kw)
+                    print(f"  {name:13s} 0/10/30/90/112.5: " + ' '.join(f"{v*F:5.2f}" for v in I), flush=True)
+                # sternlight: both faces lit, viewed from astern (+X end), own side plus the other face's spill
+                ang = [0, 10, 30, 67.5, 90]
+                for name, leds in (('white as built', WHITE), ('white x=46', [(46.0, y) for _, y in WHITE])):
+                    I, esc = trace(leds, -1, T, Rw, s, sg, np.vstack([view_dirs(-1, +1, ang), view_dirs(-1, +1, [-a for a in ang])]), n_per=80000)
+                    tot = (I[:5] + I[5:]) * FLUX_WHITE_FACE
+                    print(f"  {name:13s} 0/10/30/67.5/90 from astern: " + ' '.join(f"{v:5.2f}" for v in tot), flush=True)

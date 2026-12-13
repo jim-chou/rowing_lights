@@ -5,13 +5,33 @@ writes nothing.
 
 Run: .venv/Scripts/python.exe -I common/enclosure/calc/chroma.py
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
-if __name__ == "__main__" and sys.argv[1:]:
-    sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (this script takes none; see --help)")
+VERSION = "0.1.0"
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
 
 import math
 def g(x,mu,s1,s2):
@@ -47,15 +67,21 @@ def find(dom,fw):
         if best is None or abs(d-dom)<best[0]: best=(abs(d-dom),pk,p)
         pk+=0.5
     return best
-for name,box,fw,doms in [("red",red,18,[612,614,616,618,619,620,624,629]),("green",green,30,[495,500,505,508,510,512,515,520,525,530])]:
-    for dm in doms:
-        _,pk,p=find(dm,fw)
-        print(f"{name} dom {dm} (peak {pk:.1f}, FWHM {fw}): x={p[0]:.4f} y={p[1]:.4f} inside={inside(p,box)}")
-print("--- red reordered, edge x+y<=1.001 tolerance")
-for dm in [612,613,614,615,616,619,624,629]:
-    _,pk,p=find(dm,18)
-    print(dm, f"x={p[0]:.4f} y={p[1]:.4f}", "y<=0.320:",p[1]<=0.320, "x+y:",round(p[0]+p[1],4), "below purple edge:", (p[1]-0.259) >= (0.320-0.259)/(0.660-0.721)*(p[0]-0.721))
-print("green edge limit y at x:", [ (dm, round(find(dm,30)[2][1],4), round(0.723-0.212/0.291*(find(dm,30)[2][0]-0.009),4)) for dm in (507,508,509,510)])
-for fw in (20,25,35):
-    for dm in (505,508,510):
-        p=find(dm,fw)[2]; print("green fwhm",fw,dm,round(p[0],4),round(p[1],4),inside(p,green))
+def main():
+    for name,box,fw,doms in [("red",red,18,[612,614,616,618,619,620,624,629]),("green",green,30,[495,500,505,508,510,512,515,520,525,530])]:
+        for dm in doms:
+            _,pk,p=find(dm,fw)
+            print(f"{name} dom {dm} (peak {pk:.1f}, FWHM {fw}): x={p[0]:.4f} y={p[1]:.4f} inside={inside(p,box)}")
+    print("--- red reordered, edge x+y<=1.001 tolerance")
+    for dm in [612,613,614,615,616,619,624,629]:
+        _,pk,p=find(dm,18)
+        print(dm, f"x={p[0]:.4f} y={p[1]:.4f}", "y<=0.320:",p[1]<=0.320, "x+y:",round(p[0]+p[1],4), "below purple edge:", (p[1]-0.259) >= (0.320-0.259)/(0.660-0.721)*(p[0]-0.721))
+    print("green edge limit y at x:", [ (dm, round(find(dm,30)[2][1],4), round(0.723-0.212/0.291*(find(dm,30)[2][0]-0.009),4)) for dm in (507,508,509,510)])
+    for fw in (20,25,35):
+        for dm in (505,508,510):
+            p=find(dm,fw)[2]; print("green fwhm",fw,dm,round(p[0],4),round(p[1],4),inside(p,green))
+
+
+if __name__ == "__main__":
+    with perflog.run(__file__, VERSION):
+        main()

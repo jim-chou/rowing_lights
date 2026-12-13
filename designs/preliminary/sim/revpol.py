@@ -5,15 +5,35 @@ raise BAT_RAW on a pack whose protection circuit has tripped, so that Q2 and Q1 
 
 Usage, from this folder:  python revpol.py    (prints the cases; writes nothing)
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
-if __name__ == "__main__" and sys.argv[1:]:
-    sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (this script takes none; see --help)")
+VERSION = "0.1.0"
 
-import os, re
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "common")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
+
+import re
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "common", "sim"))  # ngs.py
 import ngs
 
@@ -74,35 +94,43 @@ Dic 0 vbat DSUB
               + (f"  I_R25 {irj*1e6:7.1f} uA" if rj else ""))
     return res
 
-print("--- without R25 (board before 2026-12-08) ---")
-op("forward 3.7 V, nav load 330 mA", 3.7, 330, False)
-op("forward 3.0 V, nav load 422 mA", 3.0, 422, False)
-op("forward 3.7 V, charging, light off", 3.7, 0.01, True)
-op("forward 3.7 V, charging, nav on 330 mA", 3.7, 330, True)
-op("reversed 4.2 V, no USB", -4.2, 0.01, False)
-op("reversed 4.2 V, USB charger plugged", -4.2, 0.01, True)
-op("reversed 4.2 V, USB, light on 330 mA", -4.2, 330, True)
-# Tripped pack: 0 V behind about 300 k (the protection IC's pull-up), 20 uA standby load.
-op("tripped pack 0 V/300k, USB, no R25", 0.0, 0.02, True, rpack=300e3, vload=3.7, start_off=True)
+def main(rec=None):
+    if rec is not None:
+        rec.work["resistor_values"] = 4
+    print("--- without R25 (board before 2026-12-08) ---")
+    op("forward 3.7 V, nav load 330 mA", 3.7, 330, False)
+    op("forward 3.0 V, nav load 422 mA", 3.0, 422, False)
+    op("forward 3.7 V, charging, light off", 3.7, 0.01, True)
+    op("forward 3.7 V, charging, nav on 330 mA", 3.7, 330, True)
+    op("reversed 4.2 V, no USB", -4.2, 0.01, False)
+    op("reversed 4.2 V, USB charger plugged", -4.2, 0.01, True)
+    op("reversed 4.2 V, USB, light on 330 mA", -4.2, 330, True)
+    # Tripped pack: 0 V behind about 300 k (the protection IC's pull-up), 20 uA standby load.
+    op("tripped pack 0 V/300k, USB, no R25", 0.0, 0.02, True, rpack=300e3, vload=3.7, start_off=True)
 
-for rj in (22e3, 47e3, 100e3, 220e3):
-    k = f"R25 {rj/1e3:.0f}k"
-    print(f"--- {k} from VBAT to BAT_RAW" + (" (as built)" if rj == 47e3 else "") + " ---")
-    op(f"{k}: forward 3.7 V, nav load 330 mA", 3.7, 330, False, rj=rj)
-    op(f"{k}: forward 3.7 V, charging, light off", 3.7, 0.01, True, rj=rj)
-    op(f"{k}: tripped 0 V/300k, USB, Q2 held off", 0.0, 0.02, True, rj=rj, rpack=300e3, vload=3.7, q2_vto=20, start_off=True)
-    op(f"{k}: tripped 0 V/300k, USB", 0.0, 0.02, True, rj=rj, rpack=300e3, vload=3.7, start_off=True)
-    op(f"{k}: tripped 0 V/100k, USB, Q2 Vth 1.45", 0.0, 0.02, True, rj=rj, rpack=100e3, vload=3.7, q2_vto=1.45, start_off=True)
-    op(f"{k}: no pack fitted, USB", 0.0, 0.02, True, rj=rj, rpack=1e9, vload=3.7, start_off=True)
-    op(f"{k}: reversed 4.2 V, no USB", -4.2, 0.02, False, rj=rj, vload=3.7)
-    op(f"{k}: reversed 4.2 V, no USB, Q2 Vth 0.65", -4.2, 0.02, False, rj=rj, vload=3.7, q2_vto=0.65)
-    op(f"{k}: reversed 4.2 V, USB plugged", -4.2, 0.02, True, rj=rj, vload=3.7)
-    op(f"{k}: reversed 4.2 V, USB, light on 330 mA", -4.2, 330, True, rj=rj, vload=3.7)
-    # Lowest pack resistance (0 V behind R) that still starts Q1, by bisection, at Q2 Vth max.
-    lo, hi = 1e3, 1e6
-    for _ in range(40):
-        mid = (lo * hi) ** 0.5
-        r = op("x", 0.0, 0.02, True, rj=rj, rpack=mid, vload=3.7, q2_vto=1.45, quiet=True, start_off=True)
-        if r["vgs"] < -2.0: hi = mid
-        else: lo = mid
-    print(f"{k}: lowest tripped-pack resistance that still turns Q1 on (Q2 Vth 1.45 V): {hi/1e3:.0f} k")
+    for rj in (22e3, 47e3, 100e3, 220e3):
+        k = f"R25 {rj/1e3:.0f}k"
+        print(f"--- {k} from VBAT to BAT_RAW" + (" (as built)" if rj == 47e3 else "") + " ---")
+        op(f"{k}: forward 3.7 V, nav load 330 mA", 3.7, 330, False, rj=rj)
+        op(f"{k}: forward 3.7 V, charging, light off", 3.7, 0.01, True, rj=rj)
+        op(f"{k}: tripped 0 V/300k, USB, Q2 held off", 0.0, 0.02, True, rj=rj, rpack=300e3, vload=3.7, q2_vto=20, start_off=True)
+        op(f"{k}: tripped 0 V/300k, USB", 0.0, 0.02, True, rj=rj, rpack=300e3, vload=3.7, start_off=True)
+        op(f"{k}: tripped 0 V/100k, USB, Q2 Vth 1.45", 0.0, 0.02, True, rj=rj, rpack=100e3, vload=3.7, q2_vto=1.45, start_off=True)
+        op(f"{k}: no pack fitted, USB", 0.0, 0.02, True, rj=rj, rpack=1e9, vload=3.7, start_off=True)
+        op(f"{k}: reversed 4.2 V, no USB", -4.2, 0.02, False, rj=rj, vload=3.7)
+        op(f"{k}: reversed 4.2 V, no USB, Q2 Vth 0.65", -4.2, 0.02, False, rj=rj, vload=3.7, q2_vto=0.65)
+        op(f"{k}: reversed 4.2 V, USB plugged", -4.2, 0.02, True, rj=rj, vload=3.7)
+        op(f"{k}: reversed 4.2 V, USB, light on 330 mA", -4.2, 330, True, rj=rj, vload=3.7)
+        # Lowest pack resistance (0 V behind R) that still starts Q1, by bisection, at Q2 Vth max.
+        lo, hi = 1e3, 1e6
+        for _ in range(40):
+            mid = (lo * hi) ** 0.5
+            r = op("x", 0.0, 0.02, True, rj=rj, rpack=mid, vload=3.7, q2_vto=1.45, quiet=True, start_off=True)
+            if r["vgs"] < -2.0: hi = mid
+            else: lo = mid
+        print(f"{k}: lowest tripped-pack resistance that still turns Q1 on (Q2 Vth 1.45 V): {hi/1e3:.0f} k")
+
+
+if __name__ == "__main__":
+    with perflog.run(__file__, VERSION) as rec:
+        main(rec)

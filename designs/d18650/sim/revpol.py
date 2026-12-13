@@ -19,15 +19,34 @@ The board has R41 (5.1k) in series with D36 (DSK16 Schottky) from BAT_N to GND a
 only with BAT_N above GND, so it does not bypass U2's discharge cutoff. The circuit without them, and a
 plain 100k there instead (rejected), are run for comparison. D36's leakage (1 uA) is an assumption.
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
-if __name__ == "__main__" and sys.argv[1:]:
-    sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (this script takes none; see --help)")
+VERSION = "0.1.0"
 
-import os
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "common")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
+
 import re
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "common", "sim"))
@@ -114,19 +133,22 @@ OPTIONS = (
 )
 
 if __name__ == "__main__":
-    for name, source, extra, more in OPTIONS:
-        print(name)
-        x = dict(extra=extra, **more)
-        case("cell 3.7 V, no USB, 0.65 A load", 3.7, source, 0.01, None, True, load_ma=650, **x)
-        case("cell 3.0 V, no USB, 0.89 A load, Q3 Vth 1.45", 3.0, source, 0.01, None, True, load_ma=890, vth=1.45, **x)
-        case("cell 3.7 V, then USB", 3.7, source, 0.01, 1.0, True, **x)
-        case("USB, then cell 3.7 V", 3.7, source, 10.0, 0.01, True, **x)
-        case("tripped cell 2.3 V, USB, Q3 Vth 1.45", 2.3, source, 0.01, 1.0, False, vth=1.45, **x)
-        case("tripped cell 1.0 V, USB, Q3 Vth 1.45", 1.0, source, 0.01, 1.0, False, vth=1.45, **x)
-        case("cut off at 2.4 V, no USB, 80k load, U2 off 10M", 2.4, source, 0.01, None, False, roff=10e6, load_ma=0.03, **x)
-        case("reversed 4.2 V, no USB", -4.2, source, 0.01, None, False, **x)
-        case("USB, then reversed 4.2 V", -4.2, source, 10.0, 0.01, False, **x)
-        case("USB, then reversed 4.2 V, U2 off 10M", -4.2, source, 10.0, 0.01, False, roff=10e6, **x)
-        case("reversed 4.2 V, then USB", -4.2, source, 0.01, 1.0, False, **x)
-        case("reversed 4.2 V, then USB, U2 off 10M", -4.2, source, 0.01, 1.0, False, roff=10e6, **x)
-        case("no cell, USB", 3.7, source, None, 0.01, False, **x)
+    with perflog.run(__file__, VERSION) as rec:
+        rec.work["options"] = len(OPTIONS)
+        rec.work["cases"] = len(OPTIONS) * 13
+        for name, source, extra, more in OPTIONS:
+            print(name)
+            x = dict(extra=extra, **more)
+            case("cell 3.7 V, no USB, 0.65 A load", 3.7, source, 0.01, None, True, load_ma=650, **x)
+            case("cell 3.0 V, no USB, 0.89 A load, Q3 Vth 1.45", 3.0, source, 0.01, None, True, load_ma=890, vth=1.45, **x)
+            case("cell 3.7 V, then USB", 3.7, source, 0.01, 1.0, True, **x)
+            case("USB, then cell 3.7 V", 3.7, source, 10.0, 0.01, True, **x)
+            case("tripped cell 2.3 V, USB, Q3 Vth 1.45", 2.3, source, 0.01, 1.0, False, vth=1.45, **x)
+            case("tripped cell 1.0 V, USB, Q3 Vth 1.45", 1.0, source, 0.01, 1.0, False, vth=1.45, **x)
+            case("cut off at 2.4 V, no USB, 80k load, U2 off 10M", 2.4, source, 0.01, None, False, roff=10e6, load_ma=0.03, **x)
+            case("reversed 4.2 V, no USB", -4.2, source, 0.01, None, False, **x)
+            case("USB, then reversed 4.2 V", -4.2, source, 10.0, 0.01, False, **x)
+            case("USB, then reversed 4.2 V, U2 off 10M", -4.2, source, 10.0, 0.01, False, roff=10e6, **x)
+            case("reversed 4.2 V, then USB", -4.2, source, 0.01, 1.0, False, **x)
+            case("reversed 4.2 V, then USB, U2 off 10M", -4.2, source, 0.01, 1.0, False, roff=10e6, **x)
+            case("no cell, USB", 3.7, source, None, 0.01, False, **x)

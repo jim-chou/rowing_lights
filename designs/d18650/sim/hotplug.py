@@ -9,13 +9,33 @@ rated value left at 5 V. The charger draws nothing, which is the worst case. The
 
 IP2312U datasheet V1.0: VIN at most 6.5 V, or 9 V for pulses under 10 us; charging stops above about 5.6 V.
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
-if __name__ == "__main__" and sys.argv[1:]:
-    sys.exit("unknown option (see --help)")
+VERSION = "0.1.0"
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "common")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
 
 import itertools
 
@@ -40,8 +60,10 @@ def run(vs, ind, res, share):
 
 
 if __name__ == "__main__":
-    print("source  cable L  total R  C x    peak VIN  above 6.5 V")
-    for vs, ind, res, share in itertools.product((5.0, 5.25, 5.5), (0.5e-6, 1.5e-6), (0.05, 0.15, 0.3), (0.4, 1.0)):
-        peak, over = run(vs, ind, res, share)
-        flag = "  over the 10 us limit" if over > 10 else ""
-        print(f"{vs:4.2f} V  {ind*1e6:3.1f} uH   {res:4.2f} ohm  {share:3.1f}  {peak:6.2f} V  {over:6.0f} us{flag}")
+    with perflog.run(__file__, VERSION) as rec:
+        rec.work["cases"] = 3 * 2 * 3 * 2
+        print("source  cable L  total R  C x    peak VIN  above 6.5 V")
+        for vs, ind, res, share in itertools.product((5.0, 5.25, 5.5), (0.5e-6, 1.5e-6), (0.05, 0.15, 0.3), (0.4, 1.0)):
+            peak, over = run(vs, ind, res, share)
+            flag = "  over the 10 us limit" if over > 10 else ""
+            print(f"{vs:4.2f} V  {ind*1e6:3.1f} uH   {res:4.2f} ohm  {share:3.1f}  {peak:6.2f} V  {over:6.0f} us{flag}")

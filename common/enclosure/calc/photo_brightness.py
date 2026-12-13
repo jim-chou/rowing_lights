@@ -15,13 +15,33 @@ Needs numpy and Pillow.
 
 Run: .venv/Scripts/python.exe -I common/enclosure/calc/photo_brightness.py
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
-if __name__ == "__main__" and sys.argv[1:]:
-    sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (this script takes none; see --help)")
+VERSION = "0.1.0"
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
 
 import math
 from pathlib import Path
@@ -186,5 +206,12 @@ def ranges(meas):
 
 
 if __name__ == "__main__":
-    shape()
-    ranges(intensity())
+    with perflog.run(__file__, VERSION) as rec:
+        for name in ("02_bare_red", "03_tube_red", "04_tube_green"):
+            rec.add_file(PHOTOS / f"{name}.jpg")
+        rec.phase("shape")
+        shape()
+        rec.phase("intensity")
+        meas = intensity()
+        rec.phase("ranges")
+        ranges(meas)

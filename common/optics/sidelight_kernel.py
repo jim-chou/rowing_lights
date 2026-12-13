@@ -9,11 +9,36 @@ within the Monte Carlo noise, not digit for digit.
 Not run by itself; sidelight_cylinder_model.trace() calls trace_rays(). The first call in a new
 environment compiles it (about 10 s); the compiled code is kept in __pycache__.
 """
+import argparse
+import os
 import sys
 
+VERSION = "0.1.0"
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Example:\n  .venv/Scripts/python.exe common/optics/sidelight_kernel.py\n\nVersion: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
 if __name__ == "__main__":
-    print(__doc__)
-    sys.exit()
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
+    with perflog.run(__file__, VERSION):
+        print(__doc__)
+        sys.exit()
 
 import math
 

@@ -11,16 +11,43 @@ Run: ../../../.venv/Scripts/python.exe -I thermal.py            (prints; writes 
 Refresh the copper after a layout change, on a copy of the board:
      "C:/Program Files/KiCad/10.0/bin/python.exe" ../../d18650/sim/thermal_dump.py copy.kicad_pcb thermal_board.npz
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
-if __name__ == "__main__" and [a for a in sys.argv[1:] if a != "--check" and not a.endswith(".npz")]:
-    sys.exit("unknown option (see --help)")
+VERSION = "0.1.0"
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("--check", action="store_true", help="check energy balance, grid size and no-heat case")
+    ap.add_argument("fine", metavar="FINE_NPZ", nargs="*",
+                    help="optional finer .npz raster(s) to compare under --check")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    a = ap.parse_args(argv)
+    if a.fine and not a.check:
+        ap.error("extra files are only used with --check")
+    if any(not f.endswith(".npz") for f in a.fine):
+        ap.error("expected .npz file(s)")
+    return a
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "common")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
 
 import json
-import os
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 
@@ -192,32 +219,43 @@ def job(j):
 
 
 if __name__ == "__main__":
-    if "--check" in sys.argv:
-        for b in [Board(1), Board(2)] + [Board(1, a) for a in sys.argv[1:] if a.endswith(".npz")]:
-            print(f"grid {b.h} mm:", report(b, "nav", 25.0), b.last)
-        b = Board()
-        print("charge, open air:", report(b, "charge", 25.0, open_air=True), b.last)
-        T, n = b.solve({}, 0, 0, 25.0)
-        print("no heat: largest rise", abs(T - 25).max())
-        sys.exit()
-    jobs = [(m, sc, ta) for m in ("nav", "stern") for sc in TUBE for ta in (25, 35, 43)]
-    jobs += [(m, sc, ta) for m in ("charge", "charge_low_cell") for sc in OPEN for ta in (25, 35, 45)]
-    out = dict(note="Temperatures in C, calculated. hot case: 15 % more heat, 20 % less heat transfer; cool case: 10 % less, 25 % more.")
-    with ProcessPoolExecutor(min(6, os.cpu_count() or 1)) as ex:
-        for (m, sc, ta), r in zip(jobs, ex.map(job, jobs)):
-            out.setdefault(m, {}).setdefault(sc, {})[str(ta)] = r
-            print(m, "|", sc, "|", ta, r, flush=True)
+    with perflog.run(__file__, VERSION) as rec:
+        rec.add_file(os.path.join(HERE, "thermal_board.npz"))
+        rec.work["mode"] = "check" if _ARGS.check else "solve"
+        if _ARGS.check:
+            rec.phase("check")
+            for f in _ARGS.fine:
+                rec.add_file(f)
+            for b in [Board(1), Board(2)] + [Board(1, a) for a in _ARGS.fine]:
+                print(f"grid {b.h} mm:", report(b, "nav", 25.0), b.last)
+            b = Board()
+            print("charge, open air:", report(b, "charge", 25.0, open_air=True), b.last)
+            T, n = b.solve({}, 0, 0, 25.0)
+            print("no heat: largest rise", abs(T - 25).max())
+            sys.exit()
+        jobs = [(m, sc, ta) for m in ("nav", "stern") for sc in TUBE for ta in (25, 35, 43)]
+        jobs += [(m, sc, ta) for m in ("charge", "charge_low_cell") for sc in OPEN for ta in (25, 35, 45)]
+        workers = min(6, os.cpu_count() or 1)
+        rec.work["jobs"] = len(jobs)
+        rec.work["workers"] = workers
+        rec.phase("solve")
+        out = dict(note="Temperatures in C, calculated. hot case: 15 % more heat, 20 % less heat transfer; cool case: 10 % less, 25 % more.")
+        with ProcessPoolExecutor(workers) as ex:
+            for (m, sc, ta), r in zip(jobs, ex.map(job, jobs)):
+                out.setdefault(m, {}).setdefault(sc, {})[str(ta)] = r
+                print(m, "|", sc, "|", ta, r, flush=True)
 
-    def outside_at(m, sc, key, t):
-        """Outside temperature at which key reaches t (straight line through the cases)."""
-        p = [(v[key], float(k)) for k, v in out[m][sc].items()]
-        g, c = np.polyfit([x[0] for x in p], [x[1] for x in p], 1)
-        return round(float(g * t + c), 1)
+        def outside_at(m, sc, key, t):
+            """Outside temperature at which key reaches t (straight line through the cases)."""
+            p = [(v[key], float(k)) for k, v in out[m][sc].items()]
+            g, c = np.polyfit([x[0] for x in p], [x[1] for x in p], 1)
+            return round(float(g * t + c), 1)
 
-    out["outside_limits"] = dict(
-        battery_60C={m: {sc: outside_at(m, sc, "battery", 60) for sc in TUBE} for m in ("nav", "stern")},
-        battery_45C_charging={m: {sc: outside_at(m, sc, "battery", 45) for sc in OPEN} for m in ("charge", "charge_low_cell")},
-        red_derating_48C_air={sc: outside_at("nav", sc, "air_red_side", 48) for sc in TUBE})
-    print(json.dumps(out["outside_limits"], indent=1))
-    with open(os.path.join(HERE, "results_thermal.json"), "w", encoding="utf-8", newline="\n") as f:
-        json.dump(out, f, indent=1)
+        out["outside_limits"] = dict(
+            battery_60C={m: {sc: outside_at(m, sc, "battery", 60) for sc in TUBE} for m in ("nav", "stern")},
+            battery_45C_charging={m: {sc: outside_at(m, sc, "battery", 45) for sc in OPEN} for m in ("charge", "charge_low_cell")},
+            red_derating_48C_air={sc: outside_at("nav", sc, "air_red_side", 48) for sc in TUBE})
+        print(json.dumps(out["outside_limits"], indent=1))
+        rec.phase("write")
+        with open(os.path.join(HERE, "results_thermal.json"), "w", encoding="utf-8", newline="\n") as f:
+            json.dump(out, f, indent=1)

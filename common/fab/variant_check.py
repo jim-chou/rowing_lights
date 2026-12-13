@@ -27,13 +27,37 @@ Two kinds of variant, both declared in a board's board.json (designs/README.md, 
 Reads files only, and runs git for --staged and for the base_commit warning. Exit code 0 when everything
 matches (warnings allowed), 1 when something differs, 2 when a file is missing or cannot be read.
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
-if __name__ == "__main__" and (bad := {a for a in sys.argv[1:] if a.startswith("-")} - {"--staged"}):
-    sys.exit(f"unknown options: {' '.join(sorted(bad))} (see --help)")
+VERSION = "0.1.0"
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("designs", metavar="DESIGN", nargs="*",
+                    help="design folder(s) or name(s) to check (default: all designs)")
+    ap.add_argument("--staged", action="store_true",
+                    help="read files from the git index instead of the working tree")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
 
 import csv
 import io
@@ -246,9 +270,9 @@ def check_builds(files, folder, board, probs):
                                     f"({', '.join(odd)})")
 
 
-def main(argv):
-    files = Files("--staged" in argv)
-    names = [Path(a).resolve().name for a in argv if not a.startswith("-")]
+def main(designs=(), staged=False, rec=None):
+    files = Files(staged)
+    names = [Path(a).resolve().name for a in designs]
     probs, checked = Problems(), 0
     for bj in files.board_jsons():
         if names and bj.parts[1] not in names:
@@ -260,6 +284,9 @@ def main(argv):
         if any(isinstance(b, dict) and "variant_of" in b for b in board.get("builds", {}).values()):
             check_builds(files, bj.parent, board, probs)
             checked += 1
+    if rec is not None:
+        rec.work["staged"] = staged
+        rec.work["checked_boards"] = checked
     code = probs.report()
     if code == 0:
         print(f"variant_check: {checked} variant board{'s' if checked != 1 else ''} checked, all as declared"
@@ -268,4 +295,5 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    with perflog.run(__file__, VERSION) as rec:
+        sys.exit(main(_ARGS.designs, _ARGS.staged, rec))

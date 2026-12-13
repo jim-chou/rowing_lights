@@ -25,26 +25,39 @@ Writes nothing. The LED curves are generic fits (red AlInGaP about 2.07 V at 20 
 20 mA, shifted per build as above) and the cell curve is a low-rate NCR18650GA-style open-circuit curve, so read the
 results as +/-15 %.
 """
+import argparse
+import os
 import sys
 
+VERSION = "0.1.0"
 BUILDS = ('original', 'bow', 'jlcpcb', 'stern')
 STUDIES = ('18650',)
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("--build", action="append", choices=BUILDS, default=[],
+                    help="one build to run (repeatable)")
+    ap.add_argument("--study", action="append", choices=STUDIES, default=[],
+                    help="study to run (repeatable)")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
 if __name__ == "__main__":
-    if {"-h", "--help"} & set(sys.argv[1:]):
-        print(__doc__)
-        sys.exit()
-    ARGS = {'build': [], 'study': []}
-    rest = sys.argv[1:]
-    while rest:
-        key, rest = rest[0], rest[1:]
-        name = key[2:] if key.startswith('--') else ''
-        if name not in ARGS or not rest:
-            sys.exit(f"unknown or incomplete argument: {key} (see --help)")
-        value, rest = rest[0], rest[1:]
-        allowed = BUILDS if name == 'build' else STUDIES
-        if value not in allowed:
-            sys.exit(f"--{name} {value}: choose from {', '.join(allowed)}")
-        ARGS[name].append(value)
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "common")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
 
 import math
 
@@ -111,17 +124,24 @@ def run_build(key):
     return log
 
 if __name__ == '__main__':
-    builds = ARGS['build'] or ([] if ARGS['study'] else list(BUILDS))
-    for key in builds:
-        run_build(key)
-    if ARGS['build'] and not ARGS['study']:
-        sys.exit()
-    R_CELL, R_FUSE = 0.15, 0.2
-    LOW_GRN = (GRN[0] - 0.35,) + GRN[1:]
-    for n in (6, 8, 10, 12):
+    with perflog.run(__file__, VERSION) as rec:
+        builds = _ARGS.build or ([] if _ARGS.study else list(BUILDS))
+        studies = _ARGS.study if (_ARGS.build or _ARGS.study) else list(STUDIES)
+        rec.work['builds'] = builds
+        rec.work['studies'] = studies
+        if builds:
+            rec.phase('builds')
+        for key in builds:
+            run_build(key)
+        if _ARGS.build and not _ARGS.study:
+            sys.exit()
+        rec.phase('study_18650')
+        R_CELL, R_FUSE = 0.15, 0.2
+        LOW_GRN = (GRN[0] - 0.35,) + GRN[1:]
+        for n in (6, 8, 10, 12):
+            for rg in (27, 33):
+                log = run(3350, n, 100, n, rg, r_int=R_CELL + R_FUSE)
+                report('protected 18650, %d+%d, 100R/%dR' % (n, n, rg), log, n, n)
         for rg in (27, 33):
-            log = run(3350, n, 100, n, rg, r_int=R_CELL + R_FUSE)
-            report('protected 18650, %d+%d, 100R/%dR' % (n, n, rg), log, n, n)
-    for rg in (27, 33):
-        worst = i_led(LOW_GRN, 4.18 - 0.5 * (R_CELL + R_FUSE), rg) * 1000
-        print('worst green LED current, full cell, low-Vf batch, %dR: %4.1f mA (C5SMF-GJF maximum 35 mA)' % (rg, worst))
+            worst = i_led(LOW_GRN, 4.18 - 0.5 * (R_CELL + R_FUSE), rg) * 1000
+            print('worst green LED current, full cell, low-Vf batch, %dR: %4.1f mA (C5SMF-GJF maximum 35 mA)' % (rg, worst))

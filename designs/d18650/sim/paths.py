@@ -19,29 +19,63 @@ Method
 - Inductance: microstrip over the opposite layer's pour (1.53 mm FR-4, er 4.5), summed along the
   segments carrying at least half the path current. Rough: the opposite pour is not continuous.
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
-if __name__ == "__main__" and sys.argv[1:]:
-    sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (this script takes none; see --help)")
+VERSION = "0.1.0"
 
-import json, math, os, heapq
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "common")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
+
+import json, math, heapq
 import numpy as np
 from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-C = json.load(open(os.path.join(HERE, 'paths_copper.json')))
+C = None
 
 RHO = 1.72e-8            # ohm m, copper at 25 C
 T_CU = 0.035e-3          # 1 oz
 RS = RHO / T_CU          # 0.491 mohm per square
 TEMPCO = 0.00393         # per C
-BOARD_T = C['thickness']
+BOARD_T = 1.6
 PLATING = 0.020          # mm via barrel plating (typical fab 18-25 um)
 H_DIEL = BOARD_T - 0.035  # mm, microstrip height over the opposite layer
 ER = 4.5
+VIA = R_VIA = A_VIA = L_VIA = None
+
+
+def load_copper():
+    global C, BOARD_T, H_DIEL, VIA, R_VIA, A_VIA, L_VIA
+    copper_path = os.path.join(HERE, 'paths_copper.json')
+    C = json.load(open(copper_path))
+    BOARD_T = C['thickness']
+    H_DIEL = BOARD_T - 0.035
+    VIA = C['vias'][0]
+    R_VIA = via_r(VIA['drill'])
+    A_VIA = via_area_mil2(VIA['drill'])
+    L_VIA = 0.2 * BOARD_T * (math.log(4 * BOARD_T / VIA['drill']) + 1)   # nH
+    return copper_path
 
 
 def via_r(drill):
@@ -62,18 +96,14 @@ def ipc_imax(area_mil2, dt=10, k=0.048):
     return k * dt ** 0.44 * area_mil2 ** 0.725
 
 
-def microstrip_nh_per_mm(w, h=H_DIEL, er=ER):
+def microstrip_nh_per_mm(w, h=None, er=ER):
+    if h is None:
+        h = H_DIEL
     u = w / h
     eeff = (er + 1) / 2 + (er - 1) / 2 * ((1 + 12 / u) ** -0.5 + (0.04 * (1 - u) ** 2 if u < 1 else 0))
     z0 = 60 / math.sqrt(eeff) * math.log(8 / u + u / 4) if u <= 1 else \
         120 * math.pi / math.sqrt(eeff) / (u + 1.393 + 0.667 * math.log(u + 1.444))
     return z0 * math.sqrt(eeff) / 3e8 * 1e9 * 1e-3   # nH per mm
-
-
-VIA = C['vias'][0]
-R_VIA = via_r(VIA['drill'])
-A_VIA = via_area_mil2(VIA['drill'])
-L_VIA = 0.2 * BOARD_T * (math.log(4 * BOARD_T / VIA['drill']) + 1)   # nH
 
 
 # ---------------------------------------------------------------- trace networks
@@ -288,129 +318,149 @@ PARTS = {
     'BT1 holder, two leaf-spring contacts (estimate)': 0.020,
 }
 
-results = dict(assumptions=dict(cell_V=VCELL, boost_efficiency=EFF, sheet_mohm=round(RS * 1e3, 3),
-                                via=dict(drill_mm=VIA['drill'], pad_mm=VIA['dia'], plating_mm=PLATING,
-                                         R_mohm=round(R_VIA * 1e3, 2), L_nH=round(L_VIA, 2),
-                                         I_10C_A=round(ipc_imax(A_VIA), 2), I_10C_conservative_A=round(ipc_imax(A_VIA, k=0.024), 2)),
-                                input_A=dict(red=round(I_RED, 3), green_nav=round(I_GRN, 3), white_stern=round(I_WHT, 3))),
-               supply={}, gnd={}, outputs={})
+def main(rec=None):
+    if rec is not None:
+        rec.phase('load')
+    copper_path = load_copper()
+    if rec is not None:
+        rec.add_file(copper_path)
+        rec.work['tracks'] = len(C['tracks'])
+        rec.work['vias'] = len(C['vias'])
+        rec.work['pads'] = len(C['pads'])
+        rec.phase('supply')
 
-for mode, m in MODES.items():
-    itot = m['red'] + m['gw'] + LOGIC_mA / 1e3
-    sup = [
-        analyse('cell + (BT1) -> Q2', '/BAT_RAW', [('BT1', '1')], [(('Q2', '3'), itot)]),
-        analyse('Q2 -> Q6 (VBAT)', '/VBAT', [('Q2', '2')], [(('Q6', '2'), itot)]),
-        analyse('Q6 -> L1 / L2 (VLED)', '/VLED', [('Q6', '3')],
-                [(p, a) for p, a in ((('L1', '1'), m['red']), (('L2', '1'), m['gw'])) if a > 0]),
-        analyse('U2 -> cell - (BAT_N)', '/BAT_N', [('U2', '2')], [(('BT1', '2'), itot)]),
+    results = dict(assumptions=dict(cell_V=VCELL, boost_efficiency=EFF, sheet_mohm=round(RS * 1e3, 3),
+                                    via=dict(drill_mm=VIA['drill'], pad_mm=VIA['dia'], plating_mm=PLATING,
+                                             R_mohm=round(R_VIA * 1e3, 2), L_nH=round(L_VIA, 2),
+                                             I_10C_A=round(ipc_imax(A_VIA), 2), I_10C_conservative_A=round(ipc_imax(A_VIA, k=0.024), 2)),
+                                    input_A=dict(red=round(I_RED, 3), green_nav=round(I_GRN, 3), white_stern=round(I_WHT, 3))),
+                   supply={}, gnd={}, outputs={})
+
+    for mode, m in MODES.items():
+        itot = m['red'] + m['gw'] + LOGIC_mA / 1e3
+        sup = [
+            analyse('cell + (BT1) -> Q2', '/BAT_RAW', [('BT1', '1')], [(('Q2', '3'), itot)]),
+            analyse('Q2 -> Q6 (VBAT)', '/VBAT', [('Q2', '2')], [(('Q6', '2'), itot)]),
+            analyse('Q6 -> L1 / L2 (VLED)', '/VLED', [('Q6', '3')],
+                    [(p, a) for p, a in ((('L1', '1'), m['red']), (('L2', '1'), m['gw'])) if a > 0]),
+            analyse('U2 -> cell - (BAT_N)', '/BAT_N', [('U2', '2')], [(('BT1', '2'), itot)]),
+        ]
+        inj = []
+        if m['red']:
+            inj += [(('U3', '4'), m['red'] - m['red_led']), (('R14', '2'), m['red_led'] * F_RED['R14']), (('R15', '2'), m['red_led'] * F_RED['R15']),
+                    (('Q9', '2'), m['red_led'] * (F_RED['R42'] + F_RED['R43']))]
+        if mode == 'nav':
+            inj += [(('U4', '4'), m['gw'] - m['gw_led']), (('R16', '2'), m['gw_led'] * F_GRN['R16']), (('Q10', '2'), m['gw_led'] * F_GRN['R17'])]
+        else:
+            f = np.array([1 / 5.1, 1 / 7.54, 1 / 5.14]); f /= f.sum()
+            inj += [(('U4', '4'), m['gw'] - m['gw_led']), (('R16', '2'), m['gw_led'] * f[0]), (('Q10', '2'), m['gw_led'] * f[1]),
+                    (('Q1', '2'), m['gw_led'] * f[2])]
+        gv, info = gnd_solve(inj, [('U2', '4'), ('U2', '5')])
+        results['gnd'][mode] = dict(grid=info, pad_mV={f'{k[0]}.{k[1]}': round(v * 1e3, 2) for k, v in gv.items()})
+        drop_tr = sum(s['sinks'][max(s['sinks'], key=lambda k: s['sinks'][k]['drop_mV'])]['drop_mV'] for s in sup)
+        gdrop = max(v for k, v in gv.items() if k[0] in ('U3', 'U4')) * 1e3
+        parts_mV = sum(PARTS.values()) * itot * 1e3
+        results['supply'][mode] = dict(total_A=round(itot, 3), paths=sup, copper_drop_mV=round(drop_tr + gdrop, 1),
+                                       gnd_return_mV=round(gdrop, 1), parts_drop_mV=round(parts_mV, 1),
+                                       driver_vin_at_cell_3V0=round(VCELL - (drop_tr + gdrop + parts_mV) / 1e3, 3),
+                                       copper_loss_mW=round(sum(s['loss_mW'] for s in sup) + 0, 1))
+        # sense-resistor Kelvin error: voltage between the sense resistor's GND pad and the IC's GND pin
+        kel = {}
+        if m['red']:
+            kel['red'] = (gv[('R14', '2')] - gv[('U3', '4')]) * 1e3
+        kel['gw'] = (gv[('R16', '2')] - gv[('U4', '4')]) * 1e3
+        results['gnd'][mode]['sense_gnd_offset_mV'] = {k: round(v, 3) for k, v in kel.items()}
+        results['gnd'][mode]['sense_error_pct'] = {k: round(v / 200 * 100, 2) for k, v in kel.items()}   # FB ref 200 mV
+
+    # Charging (USB in, light off): 1.5 A from L3 through VBAT, Q2 and BAT_RAW into the cell, back on BAT_N.
+    ICHG = 1.5
+    results['charge'] = [
+        analyse('L3 -> Q2 (VBAT, charging)', '/VBAT', [('L3', '2')], [(('Q2', '2'), ICHG)]),
+        analyse('Q2 -> cell + (BAT_RAW, charging)', '/BAT_RAW', [('Q2', '3')], [(('BT1', '1'), ICHG)]),
+        analyse('cell - -> U2 (BAT_N, charging)', '/BAT_N', [('BT1', '2')], [(('U2', '2'), ICHG)]),
     ]
-    inj = []
-    if m['red']:
-        inj += [(('U3', '4'), m['red'] - m['red_led']), (('R14', '2'), m['red_led'] * F_RED['R14']), (('R15', '2'), m['red_led'] * F_RED['R15']),
-                (('Q9', '2'), m['red_led'] * (F_RED['R42'] + F_RED['R43']))]
-    if mode == 'nav':
-        inj += [(('U4', '4'), m['gw'] - m['gw_led']), (('R16', '2'), m['gw_led'] * F_GRN['R16']), (('Q10', '2'), m['gw_led'] * F_GRN['R17'])]
-    else:
-        f = np.array([1 / 5.1, 1 / 7.54, 1 / 5.14]); f /= f.sum()
-        inj += [(('U4', '4'), m['gw'] - m['gw_led']), (('R16', '2'), m['gw_led'] * f[0]), (('Q10', '2'), m['gw_led'] * f[1]),
-                (('Q1', '2'), m['gw_led'] * f[2])]
-    gv, info = gnd_solve(inj, [('U2', '4'), ('U2', '5')])
-    results['gnd'][mode] = dict(grid=info, pad_mV={f'{k[0]}.{k[1]}': round(v * 1e3, 2) for k, v in gv.items()})
-    drop_tr = sum(s['sinks'][max(s['sinks'], key=lambda k: s['sinks'][k]['drop_mV'])]['drop_mV'] for s in sup)
-    gdrop = max(v for k, v in gv.items() if k[0] in ('U3', 'U4')) * 1e3
-    parts_mV = sum(PARTS.values()) * itot * 1e3
-    results['supply'][mode] = dict(total_A=round(itot, 3), paths=sup, copper_drop_mV=round(drop_tr + gdrop, 1),
-                                   gnd_return_mV=round(gdrop, 1), parts_drop_mV=round(parts_mV, 1),
-                                   driver_vin_at_cell_3V0=round(VCELL - (drop_tr + gdrop + parts_mV) / 1e3, 3),
-                                   copper_loss_mW=round(sum(s['loss_mW'] for s in sup) + 0, 1))
-    # sense-resistor Kelvin error: voltage between the sense resistor's GND pad and the IC's GND pin
-    kel = {}
-    if m['red']:
-        kel['red'] = (gv[('R14', '2')] - gv[('U3', '4')]) * 1e3
-    kel['gw'] = (gv[('R16', '2')] - gv[('U4', '4')]) * 1e3
-    results['gnd'][mode]['sense_gnd_offset_mV'] = {k: round(v, 3) for k, v in kel.items()}
-    results['gnd'][mode]['sense_error_pct'] = {k: round(v / 200 * 100, 2) for k, v in kel.items()}   # FB ref 200 mV
 
-# Charging (USB in, light off): 1.5 A from L3 through VBAT, Q2 and BAT_RAW into the cell, back on BAT_N.
-ICHG = 1.5
-results['charge'] = [
-    analyse('L3 -> Q2 (VBAT, charging)', '/VBAT', [('L3', '2')], [(('Q2', '2'), ICHG)]),
-    analyse('Q2 -> cell + (BAT_RAW, charging)', '/BAT_RAW', [('Q2', '3')], [(('BT1', '1'), ICHG)]),
-    analyse('cell - -> U2 (BAT_N, charging)', '/BAT_N', [('BT1', '2')], [(('U2', '2'), ICHG)]),
-]
+    if rec is not None:
+        rec.phase('outputs')
+    R1 = 0.111 / 2
+    W1 = WHITE['i_led'] / 2
+    OUT = [
+        ('VOUT_RED: D34 -> both red strings', '/VOUT_RED', [('D34', '1')], [(('D4', '2'), R1), (('D12', '2'), R1)]),
+    ] + [(f'{n} (red string 1)', n, [(a, '1')], [((b_, '2'), R1)]) for n, a, b_ in
+         [('Net-(D4-K)', 'D4', 'D5'), ('Net-(D5-K)', 'D5', 'D6'), ('Net-(D6-K)', 'D6', 'D7'), ('Net-(D7-K)', 'D7', 'D8'), ('Net-(D8-K)', 'D8', 'D9')]] + [
+        ('RED1_K: D9 -> R12', '/RED1_K', [('D9', '1')], [(('R12', '1'), R1)]),
+    ] + [(f'{n} (red string 2)', n, [(a, '1')], [((b_, '2'), R1)]) for n, a, b_ in
+         [('Net-(D12-K)', 'D12', 'D13'), ('Net-(D13-K)', 'D13', 'D14'), ('Net-(D14-K)', 'D14', 'D15'), ('Net-(D15-K)', 'D15', 'D16'), ('Net-(D16-K)', 'D16', 'D17')]] + [
+        ('RED2_K: D17 -> R13', '/RED2_K', [('D17', '1')], [(('R13', '1'), R1)]),
+        ('FB_RED: R12/R13 -> R14/R15/R42/R43 (nav)', '/FB_RED', [('R12', '2')], [((r, '1'), 0.111 * f) for r, f in F_RED.items()]),
+        ('RED_BRIGHT: R42/R43 -> Q9 (nav)', '/RED_BRIGHT', [('R42', '2')], [(('Q9', '3'), 0.111 * (F_RED['R42'] + F_RED['R43']))]),
+        ('GRN_BRIGHT: R17 -> Q10', '/GRN_BRIGHT', [('R17', '2')], [(('Q10', '3'), 0.066 * F_GRN['R17'])]),
+        ('VOUT_GW: D35 -> green string (nav)', '/VOUT_GW', [('D35', '1')], [(('D1', '2'), GREEN['i_led'])]),
+        ('VOUT_GW: D35 -> R18/R19 white (stern)', '/VOUT_GW', [('D35', '1')], [(('R18', '1'), W1), (('R19', '1'), W1)]),
+        ('Net-(D1-K) (green)', 'Net-(D1-K)', [('D1', '1')], [(('D2', '2'), GREEN['i_led'])]),
+        ('Net-(D2-K) (green)', 'Net-(D2-K)', [('D2', '1')], [(('D3', '2'), GREEN['i_led'])]),
+        ('GREEN_K: D3 -> Q4', '/GREEN_K', [('D3', '1')], [(('Q4', '3'), GREEN['i_led'])]),
+        ('WH1_A: R18 -> D20', '/WH1_A', [('R18', '2')], [(('D20', '2'), W1)]),
+        ('Net-(D20-K) (white 1)', 'Net-(D20-K)', [('D20', '1')], [(('D22', '2'), W1)]),
+        ('Net-(D22-K) (white 1)', 'Net-(D22-K)', [('D22', '1')], [(('D24', '2'), W1)]),
+        ('Net-(D24-K) (white 1)', 'Net-(D24-K)', [('D24', '1')], [(('D26', '2'), W1)]),
+        ('WH2_A: R19 -> D21', '/WH2_A', [('R19', '2')], [(('D21', '2'), W1)]),
+        ('Net-(D21-K) (white 2)', 'Net-(D21-K)', [('D21', '1')], [(('D23', '2'), W1)]),
+        ('Net-(D23-K) (white 2)', 'Net-(D23-K)', [('D23', '1')], [(('D25', '2'), W1)]),
+        ('Net-(D25-K) (white 2)', 'Net-(D25-K)', [('D25', '1')], [(('D27', '2'), W1)]),
+        ('WHITE_K: D26/D27 -> Q5', '/WHITE_K', [('Q5', '3')], [(('D26', '1'), W1), (('D27', '1'), W1)]),
+    ]
+    for name, net, src, sinks in OUT:
+        results['outputs'][name] = analyse(name, net, src, sinks)
 
-R1 = 0.111 / 2
-W1 = WHITE['i_led'] / 2
-OUT = [
-    ('VOUT_RED: D34 -> both red strings', '/VOUT_RED', [('D34', '1')], [(('D4', '2'), R1), (('D12', '2'), R1)]),
-] + [(f'{n} (red string 1)', n, [(a, '1')], [((b_, '2'), R1)]) for n, a, b_ in
-     [('Net-(D4-K)', 'D4', 'D5'), ('Net-(D5-K)', 'D5', 'D6'), ('Net-(D6-K)', 'D6', 'D7'), ('Net-(D7-K)', 'D7', 'D8'), ('Net-(D8-K)', 'D8', 'D9')]] + [
-    ('RED1_K: D9 -> R12', '/RED1_K', [('D9', '1')], [(('R12', '1'), R1)]),
-] + [(f'{n} (red string 2)', n, [(a, '1')], [((b_, '2'), R1)]) for n, a, b_ in
-     [('Net-(D12-K)', 'D12', 'D13'), ('Net-(D13-K)', 'D13', 'D14'), ('Net-(D14-K)', 'D14', 'D15'), ('Net-(D15-K)', 'D15', 'D16'), ('Net-(D16-K)', 'D16', 'D17')]] + [
-    ('RED2_K: D17 -> R13', '/RED2_K', [('D17', '1')], [(('R13', '1'), R1)]),
-    ('FB_RED: R12/R13 -> R14/R15/R42/R43 (nav)', '/FB_RED', [('R12', '2')], [((r, '1'), 0.111 * f) for r, f in F_RED.items()]),
-    ('RED_BRIGHT: R42/R43 -> Q9 (nav)', '/RED_BRIGHT', [('R42', '2')], [(('Q9', '3'), 0.111 * (F_RED['R42'] + F_RED['R43']))]),
-    ('GRN_BRIGHT: R17 -> Q10', '/GRN_BRIGHT', [('R17', '2')], [(('Q10', '3'), 0.066 * F_GRN['R17'])]),
-    ('VOUT_GW: D35 -> green string (nav)', '/VOUT_GW', [('D35', '1')], [(('D1', '2'), GREEN['i_led'])]),
-    ('VOUT_GW: D35 -> R18/R19 white (stern)', '/VOUT_GW', [('D35', '1')], [(('R18', '1'), W1), (('R19', '1'), W1)]),
-    ('Net-(D1-K) (green)', 'Net-(D1-K)', [('D1', '1')], [(('D2', '2'), GREEN['i_led'])]),
-    ('Net-(D2-K) (green)', 'Net-(D2-K)', [('D2', '1')], [(('D3', '2'), GREEN['i_led'])]),
-    ('GREEN_K: D3 -> Q4', '/GREEN_K', [('D3', '1')], [(('Q4', '3'), GREEN['i_led'])]),
-    ('WH1_A: R18 -> D20', '/WH1_A', [('R18', '2')], [(('D20', '2'), W1)]),
-    ('Net-(D20-K) (white 1)', 'Net-(D20-K)', [('D20', '1')], [(('D22', '2'), W1)]),
-    ('Net-(D22-K) (white 1)', 'Net-(D22-K)', [('D22', '1')], [(('D24', '2'), W1)]),
-    ('Net-(D24-K) (white 1)', 'Net-(D24-K)', [('D24', '1')], [(('D26', '2'), W1)]),
-    ('WH2_A: R19 -> D21', '/WH2_A', [('R19', '2')], [(('D21', '2'), W1)]),
-    ('Net-(D21-K) (white 2)', 'Net-(D21-K)', [('D21', '1')], [(('D23', '2'), W1)]),
-    ('Net-(D23-K) (white 2)', 'Net-(D23-K)', [('D23', '1')], [(('D25', '2'), W1)]),
-    ('Net-(D25-K) (white 2)', 'Net-(D25-K)', [('D25', '1')], [(('D27', '2'), W1)]),
-    ('WHITE_K: D26/D27 -> Q5', '/WHITE_K', [('Q5', '3')], [(('D26', '1'), W1), (('D27', '1'), W1)]),
-]
-for name, net, src, sinks in OUT:
-    results['outputs'][name] = analyse(name, net, src, sinks)
+    # string balance: copper resistance per red string vs the 10 ohm ballast
+    s1 = [v for k, v in results['outputs'].items() if 'red string 1' in k or k.startswith('RED1_K')]
+    s2 = [v for k, v in results['outputs'].items() if 'red string 2' in k or k.startswith('RED2_K')]
+    r1 = sum(max(x['sinks'].values(), key=lambda s: s['drop_mV'])['drop_mV'] for x in s1) / 1e3 / R1
+    r2 = sum(max(x['sinks'].values(), key=lambda s: s['drop_mV'])['drop_mV'] for x in s2) / 1e3 / R1
+    vr = results['outputs']['VOUT_RED: D34 -> both red strings']['sinks']
+    r1 += vr['D4.2']['drop_mV'] / 1e3 / R1 * 0.5
+    r2 += vr['D12.2']['drop_mV'] / 1e3 / R1 * 0.5
+    results['red_string_balance'] = dict(copper_ohm_string1=round(r1, 3), copper_ohm_string2=round(r2, 3),
+                                         imbalance_pct_with_10ohm_ballast=round(abs(r1 - r2) / (10 + 2 * 0.37) * 100, 2))
 
-# string balance: copper resistance per red string vs the 10 ohm ballast
-s1 = [v for k, v in results['outputs'].items() if 'red string 1' in k or k.startswith('RED1_K')]
-s2 = [v for k, v in results['outputs'].items() if 'red string 2' in k or k.startswith('RED2_K')]
-r1 = sum(max(x['sinks'].values(), key=lambda s: s['drop_mV'])['drop_mV'] for x in s1) / 1e3 / R1
-r2 = sum(max(x['sinks'].values(), key=lambda s: s['drop_mV'])['drop_mV'] for x in s2) / 1e3 / R1
-vr = results['outputs']['VOUT_RED: D34 -> both red strings']['sinks']
-r1 += vr['D4.2']['drop_mV'] / 1e3 / R1 * 0.5
-r2 += vr['D12.2']['drop_mV'] / 1e3 / R1 * 0.5
-results['red_string_balance'] = dict(copper_ohm_string1=round(r1, 3), copper_ohm_string2=round(r2, 3),
-                                     imbalance_pct_with_10ohm_ballast=round(abs(r1 - r2) / (10 + 2 * 0.37) * 100, 2))
+    if rec is not None:
+        rec.phase('write')
+    json.dump(results, open(os.path.join(HERE, 'results_paths.json'), 'w'), indent=1)
 
-json.dump(results, open(os.path.join(HERE, 'results_paths.json'), 'w'), indent=1)
-
-# ---------------------------------------------------------------- report
-a = results['assumptions']
-print(f"via {a['via']['drill_mm']}/{a['via']['pad_mm']} mm: {a['via']['R_mohm']} mohm, {a['via']['L_nH']} nH, "
-      f"{a['via']['I_10C_A']} A for 10 C rise ({a['via']['I_10C_conservative_A']} A conservative)")
-print(f"input currents at {VCELL} V: red {a['input_A']['red']} A, green (nav) {a['input_A']['green_nav']} A, white (stern) {a['input_A']['white_stern']} A")
-for mode, s in results['supply'].items():
-    print(f"\n== supply, {mode}: {s['total_A']} A from the cell")
-    for p in s['paths']:
-        sk = ', '.join(f"{k} {v['drop_mV']} mV" for k, v in p['sinks'].items())
+    # ---------------------------------------------------------------- report
+    a = results['assumptions']
+    print(f"via {a['via']['drill_mm']}/{a['via']['pad_mm']} mm: {a['via']['R_mohm']} mohm, {a['via']['L_nH']} nH, "
+          f"{a['via']['I_10C_A']} A for 10 C rise ({a['via']['I_10C_conservative_A']} A conservative)")
+    print(f"input currents at {VCELL} V: red {a['input_A']['red']} A, green (nav) {a['input_A']['green_nav']} A, white (stern) {a['input_A']['white_stern']} A")
+    for mode, s in results['supply'].items():
+        print(f"\n== supply, {mode}: {s['total_A']} A from the cell")
+        for p in s['paths']:
+            sk = ', '.join(f"{k} {v['drop_mV']} mV" for k, v in p['sinks'].items())
+            hs = p.get('hottest_segment', {})
+            print(f"  {p['path']:28s} {p['main_path_mm']:6.1f} mm w {p['main_widths_mm']} vias {p['vias_main_path']}/{p['vias']} "
+                  f"max via {p['max_via_A']} A | drop {sk} | {p['loss_mW']} mW | L {p['L_series_nH']} nH | "
+                  f"hottest {hs.get('width_mm')} mm @ {hs.get('I_A')} A dT {hs.get('dT_C')} C")
+        g = results['gnd'][mode]
+        print(f"  GND return (grid {g['grid']['cells']} cells, {g['grid']['iterations']} it): " +
+              ', '.join(f'{k} {v} mV' for k, v in g['pad_mV'].items()))
+        print(f"  sense GND offset: {g['sense_gnd_offset_mV']} mV -> LED current error {g['sense_error_pct']} %")
+        print(f"  copper drop {s['copper_drop_mV']} mV (GND {s['gnd_return_mV']}), parts {s['parts_drop_mV']} mV -> driver VIN {s['driver_vin_at_cell_3V0']} V")
+    print('\n== charging, 1.5 A')
+    for p in results['charge']:
         hs = p.get('hottest_segment', {})
-        print(f"  {p['path']:28s} {p['main_path_mm']:6.1f} mm w {p['main_widths_mm']} vias {p['vias_main_path']}/{p['vias']} "
-              f"max via {p['max_via_A']} A | drop {sk} | {p['loss_mW']} mW | L {p['L_series_nH']} nH | "
-              f"hottest {hs.get('width_mm')} mm @ {hs.get('I_A')} A dT {hs.get('dT_C')} C")
-    g = results['gnd'][mode]
-    print(f"  GND return (grid {g['grid']['cells']} cells, {g['grid']['iterations']} it): " +
-          ', '.join(f'{k} {v} mV' for k, v in g['pad_mV'].items()))
-    print(f"  sense GND offset: {g['sense_gnd_offset_mV']} mV -> LED current error {g['sense_error_pct']} %")
-    print(f"  copper drop {s['copper_drop_mV']} mV (GND {s['gnd_return_mV']}), parts {s['parts_drop_mV']} mV -> driver VIN {s['driver_vin_at_cell_3V0']} V")
-print('\n== charging, 1.5 A')
-for p in results['charge']:
-    hs = p.get('hottest_segment', {})
-    print(f"  {p['path']:34s} {p['main_path_mm']:6.1f} mm w {p['main_widths_mm']} vias {p['vias_main_path']}/{p['vias']} "
-          f"max via {p['max_via_A']} A | drop {list(p['sinks'].values())[0]['drop_mV']} mV | {p['loss_mW']} mW | "
-          f"hottest {hs.get('width_mm')} mm dT {hs.get('dT_C')} C")
-print('\n== driver outputs')
-for k, p in results['outputs'].items():
-    d = max(p['sinks'].values(), key=lambda s: abs(s['drop_mV']))['drop_mV']
-    hs = p.get('hottest_segment', {})
-    print(f"  {k:40s} {p['main_path_mm']:6.1f} mm w {p['main_widths_mm']} vias {p['vias_main_path']} drop {d} mV "
-          f"J {hs.get('J_A_per_mm2')} A/mm2 dT {hs.get('dT_C')} C")
-print('\n', results['red_string_balance'])
+        print(f"  {p['path']:34s} {p['main_path_mm']:6.1f} mm w {p['main_widths_mm']} vias {p['vias_main_path']}/{p['vias']} "
+              f"max via {p['max_via_A']} A | drop {list(p['sinks'].values())[0]['drop_mV']} mV | {p['loss_mW']} mW | "
+              f"hottest {hs.get('width_mm')} mm dT {hs.get('dT_C')} C")
+    print('\n== driver outputs')
+    for k, p in results['outputs'].items():
+        d = max(p['sinks'].values(), key=lambda s: abs(s['drop_mV']))['drop_mV']
+        hs = p.get('hottest_segment', {})
+        print(f"  {k:40s} {p['main_path_mm']:6.1f} mm w {p['main_widths_mm']} vias {p['vias_main_path']} drop {d} mV "
+              f"J {hs.get('J_A_per_mm2')} A/mm2 dT {hs.get('dT_C')} C")
+    print('\n', results['red_string_balance'])
+
+
+if __name__ == '__main__':
+    with perflog.run(__file__, VERSION) as rec:
+        main(rec)

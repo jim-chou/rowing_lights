@@ -5,13 +5,33 @@ several wall transmissions; writes nothing.
 
 Run: .venv/Scripts/python.exe -I common/enclosure/calc/rowkraft.py
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
-if __name__ == "__main__" and sys.argv[1:]:
-    sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (this script takes none; see --help)")
+VERSION = "0.1.0"
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
 
 import math
 # geometry (mm) estimated from RowKraft photos
@@ -64,13 +84,15 @@ def model(T,rho_b=0.75,A=0.03,fwhm=110,I0=1.0,xc=XC,p=P,cap_rho=0.6):
         return s
     return dict(phi_led=phi_led,phi_wall=phi_wall,Er_share=Er*Awall/phi_led,I=I_dir,Emax=max(max(r) for r in E))
 if __name__=="__main__":
-    base=model(1.0,rho_b=0,A=0)   # pure geometry with T=1, no recycling
-    print(f"LED flux (6 LEDs, I0=1cd)={base['phi_led']:.2f} lm; direct to wall={base['phi_wall']:.2f} lm ({base['phi_wall']/base['phi_led']*100:.0f}%), peak wall E={base['Emax']:.0f} lx/cd")
-    for az in (0,22.5,45,67.5,90,112.5,135,157.5):
-        print(f"  T=1, no recycle: I({az})={base['I'](az):.3f} cd per cd of LED I0")
-    print()
-    for T in (0.45,0.55,0.65,0.75,0.85):
-        for rb in (0.0,0.75):
-            mo=model(T,rho_b=rb)
-            Ia=mo['I'](90); I0f=mo['I'](0); Ia2=mo['I'](45)
-            print(f"T={T:.2f} rho_b={rb}: I_abeam/I0={Ia:.3f}  I_45/I0={Ia2:.3f}  I_dead-ahead/I0={I0f:.3f}  -> I0 per LED for 0.9cd abeam={0.9/Ia:.2f} cd, for 0.9 at 45deg={0.9/Ia2:.2f}")
+    with perflog.run(__file__, VERSION) as rec:
+        rec.work["grid"] = [NPSI, NZ]
+        base=model(1.0,rho_b=0,A=0)   # pure geometry with T=1, no recycling
+        print(f"LED flux (6 LEDs, I0=1cd)={base['phi_led']:.2f} lm; direct to wall={base['phi_wall']:.2f} lm ({base['phi_wall']/base['phi_led']*100:.0f}%), peak wall E={base['Emax']:.0f} lx/cd")
+        for az in (0,22.5,45,67.5,90,112.5,135,157.5):
+            print(f"  T=1, no recycle: I({az})={base['I'](az):.3f} cd per cd of LED I0")
+        print()
+        for T in (0.45,0.55,0.65,0.75,0.85):
+            for rb in (0.0,0.75):
+                mo=model(T,rho_b=rb)
+                Ia=mo['I'](90); I0f=mo['I'](0); Ia2=mo['I'](45)
+                print(f"T={T:.2f} rho_b={rb}: I_abeam/I0={Ia:.3f}  I_45/I0={Ia2:.3f}  I_dead-ahead/I0={I0f:.3f}  -> I0 per LED for 0.9cd abeam={0.9/Ia:.2f} cd, for 0.9 at 45deg={0.9/Ia2:.2f}")

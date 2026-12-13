@@ -21,16 +21,48 @@ same net (run DRC with --schematic-parity first), and lists symbols that overlap
 
 Needs kicad-cli (KiCad 10), the Konnect plugin, and pymupdf (requirements.txt). KiCad does not need to be open.
 """
+import argparse
+import os
+import re
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
+VERSION = "0.1.0"
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("schematic", metavar="SCHEMATIC", help="path to the .kicad_sch file")
+    ap.add_argument("--size", default=None, metavar="WxH",
+                    help="size of the picture in pixels; if omitted, 3840 wide with height to fit")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    a = ap.parse_args(argv)
+    if a.size is not None:
+        m = re.fullmatch(r'(\d+)x(\d+)', a.size)
+        if not m:
+            ap.error('--size takes WxH in pixels, for example 3840x3300')
+        a.size = (int(m.group(1)), int(m.group(2)))
+    if not a.schematic.endswith('.kicad_sch'):
+        ap.error('give one .kicad_sch file (see --help)')
+    return a
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
 
 import collections
 import math
-import os
-import re
 import shutil
 import tempfile
 
@@ -339,11 +371,15 @@ def draw(svg, png, board, views, pins, size, title):
     page.get_pixmap(matrix=pymupdf.Matrix(z, z), alpha=False).save(png)
 
 
-def main(sch, size):
+def main(sch, size, rec=None):
     sch = os.path.abspath(sch)
     pcb = sch[:-len('.kicad_sch')] + '.kicad_pcb'
     if not os.path.exists(pcb):
         sys.exit(f'no board next to the schematic: {pcb}')
+    if rec is not None:
+        rec.add_file(sch)
+        rec.add_file(pcb)
+        rec.phase('read_board')
     board = read_board(pcb)
     views = {layer: View(board['box'], i) for i, (layer, _) in enumerate(SIDES)}
     with tempfile.TemporaryDirectory() as tmp:
@@ -351,17 +387,26 @@ def main(sch, size):
         work = os.path.join(tmp, 'kicad')
         shutil.copytree(os.path.dirname(sch), work, ignore=shutil.ignore_patterns('*.png', '*.lck', '~*', '3dmodels'))
         copy = os.path.join(work, os.path.basename(sch))
+        if rec is not None:
+            rec.phase('place')
         k = nl.Konnect(copy)
         try:
             pins = place(k, src, board, views)
             overlaps = k('check_schematic_overlaps')['overlaps']
         finally:
             k.close()
+        if rec is not None:
+            rec.phase('export_svg')
         nl.cli('sch', 'export', 'svg', '--exclude-drawing-sheet', '--no-background-color', '-o', tmp, copy)
         title = re.search(r'\(title "([^"]*)"', src['title'])
         png = os.path.join(os.path.dirname(sch), 'boardview.png')
+        if rec is not None:
+            rec.phase('draw')
         draw(os.path.join(tmp, os.path.basename(sch)[:-len('.kicad_sch')] + '.svg'), png, board, views, pins, size,
              (title.group(1) if title else os.path.basename(sch)) + ': schematic laid out like the board')
+    if rec is not None:
+        rec.work['pins'] = len(pins)
+        rec.work['overlaps'] = len(overlaps)
     print(f'wrote {png}')
     print(f'{len(pins)} pins joined to their pads; {len(overlaps)} symbol overlaps')
     for o in overlaps:
@@ -369,17 +414,5 @@ def main(sch, size):
 
 
 if __name__ == '__main__':
-    args = sys.argv[1:]
-    size = None
-    for i, a in enumerate(args):
-        if a == '--size' or a.startswith('--size='):
-            v = a.partition('=')[2] or args[i + 1]
-            m = re.fullmatch(r'(\d+)x(\d+)', v)
-            if not m:
-                sys.exit('--size takes WxH in pixels, for example 3840x3300')
-            size = (int(m.group(1)), int(m.group(2)))
-            args = [x for j, x in enumerate(args) if j != i and not (a == '--size' and j == i + 1)]
-            break
-    if len(args) != 1 or args[0].startswith('-') or not args[0].endswith('.kicad_sch'):
-        sys.exit('give one .kicad_sch file (see --help)')
-    main(args[0], size)
+    with perflog.run(__file__, VERSION) as rec:
+        main(_ARGS.schematic, _ARGS.size, rec)

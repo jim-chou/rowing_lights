@@ -12,15 +12,35 @@ perhaps +/-10 dB or so; the difference between fitted and not fitted is better t
 
 Usage: python emi.py   (writes results_emi.json; about 20 s)
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
-if __name__ == "__main__" and sys.argv[1:]:
-    sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (this script takes none; see --help)")
+VERSION = "0.1.0"
 
-import json, math, os, tempfile
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "common")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
+
+import json, math, tempfile
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'common', 'sim'))
@@ -75,28 +95,33 @@ def field(f, F, Am, As, sn, C, r):
 
 
 if __name__ == '__main__':
-    res = {}
-    for name, g in G.items():
-        Am, As = area(g['main']) * 1e-6, area(g['sn']) * 1e-6
-        res[name] = dict(main_loop_mm2=round(Am * 1e6, 1), snubber_loop_mm2=round(As * 1e6, 1))
-        for sn in (0, 1):
-            rows = []
-            for vin in (3.0, 3.9):
-                for nh in (1.0, 1.5):
-                    for tr in (4e-9, 10e-9):
-                        f, F, w = sim(vin, g['vout'], g['iavg'], g['mm'] * nh * 1e-9, g['smm'] * nh * 1e-9, sn, tr)
-                        hi = (f >= 30e6) & (f <= 1e9)
-                        for C in (0.05e-12, 0.1e-12, 0.3e-12):
-                            E3, P = field(f, F, Am, As, sn, C, 3.0)
-                            row = {'radiated power, nW': P[hi].sum() * 1e9,
-                                   'total field at 2 m, mV/m': math.sqrt((E3[hi]**2).sum()) * 1.5e-3}
-                            for n, a, b, lim in BANDS:
-                                row[f'{n}, dBuV/m at 3 m'] = db(E3[(f >= a) & (f <= b)].max())
-                            row['marine VHF, dBuV/m at 2 m'] = row[f'{BANDS[0][0]}, dBuV/m at 3 m'] + 20 * math.log10(1.5)
-                            rows.append(row)
-            out = {k: [round(float(h([r[k] for r in rows])), 1) for h in (min, np.median, max)] for k in rows[0]}
-            res[name]['with snubber' if sn else 'no snubber'] = out
-            print(name, 'with snubber' if sn else 'no snubber', '(low, middle, high)')
-            for k, v in out.items():
-                print(f'  {k}: {v}')
-    json.dump(res, open(os.path.join(HERE, 'results_emi.json'), 'w'), indent=1)
+    with perflog.run(__file__, VERSION) as rec:
+        rec.work['drivers'] = len(G)
+        rec.work['sim_runs'] = len(G) * 2 * 2 * 2 * 2
+        rec.phase('simulate')
+        res = {}
+        for name, g in G.items():
+            Am, As = area(g['main']) * 1e-6, area(g['sn']) * 1e-6
+            res[name] = dict(main_loop_mm2=round(Am * 1e6, 1), snubber_loop_mm2=round(As * 1e6, 1))
+            for sn in (0, 1):
+                rows = []
+                for vin in (3.0, 3.9):
+                    for nh in (1.0, 1.5):
+                        for tr in (4e-9, 10e-9):
+                            f, F, w = sim(vin, g['vout'], g['iavg'], g['mm'] * nh * 1e-9, g['smm'] * nh * 1e-9, sn, tr)
+                            hi = (f >= 30e6) & (f <= 1e9)
+                            for C in (0.05e-12, 0.1e-12, 0.3e-12):
+                                E3, P = field(f, F, Am, As, sn, C, 3.0)
+                                row = {'radiated power, nW': P[hi].sum() * 1e9,
+                                       'total field at 2 m, mV/m': math.sqrt((E3[hi]**2).sum()) * 1.5e-3}
+                                for n, a, b, lim in BANDS:
+                                    row[f'{n}, dBuV/m at 3 m'] = db(E3[(f >= a) & (f <= b)].max())
+                                row['marine VHF, dBuV/m at 2 m'] = row[f'{BANDS[0][0]}, dBuV/m at 3 m'] + 20 * math.log10(1.5)
+                                rows.append(row)
+                out = {k: [round(float(h([r[k] for r in rows])), 1) for h in (min, np.median, max)] for k in rows[0]}
+                res[name]['with snubber' if sn else 'no snubber'] = out
+                print(name, 'with snubber' if sn else 'no snubber', '(low, middle, high)')
+                for k, v in out.items():
+                    print(f'  {k}: {v}')
+        rec.phase('write')
+        json.dump(res, open(os.path.join(HERE, 'results_emi.json'), 'w'), indent=1)

@@ -30,3 +30,6 @@ designs/*/*/kicad/pcbway_production/
 
 # CAD environment (build123d); see Python in README.md
 .venv-cad/
+
+# Performance logs (common/perflog.py)
+.perf/

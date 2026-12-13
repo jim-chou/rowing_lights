@@ -17,15 +17,35 @@ R35 -> C26 on F.Cu -> F.Cu GND pour -> via -> U4 pin 4, about 17 mm and 2 vias),
 
 Usage: python ringing.py  (writes results_ringing.json)
 """
+import argparse
+import os
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
-if __name__ == "__main__" and sys.argv[1:]:
-    sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (this script takes none; see --help)")
+VERSION = "0.1.0"
 
-import os, json, re
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Version: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _ARGS = _parse_args()
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "common")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
+
+import json, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'common', 'sim'))
 import ngs
@@ -116,7 +136,11 @@ for name, base, mm, vias in (('red U3', dict(vin=3.0, vout=12.8, ipk=0.6), 23, 0
 CASES += SNUB
 
 if __name__ == '__main__':
-    res = [run(label, **kw) for label, kw in CASES]
-    for r in res:
-        print(json.dumps(r))
-    json.dump(res, open(os.path.join(HERE, 'results_ringing.json'), 'w'), indent=1)
+    with perflog.run(__file__, VERSION) as rec:
+        rec.work['cases'] = len(CASES)
+        rec.phase('simulate')
+        res = [run(label, **kw) for label, kw in CASES]
+        for r in res:
+            print(json.dumps(r))
+        rec.phase('write')
+        json.dump(res, open(os.path.join(HERE, 'results_ringing.json'), 'w'), indent=1)
