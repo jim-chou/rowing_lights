@@ -11,8 +11,8 @@
   },
   "variant_of": {
     "board": "combined",
-    "base_commit": "aef4ee1",
-    "note": "The base board was not yet committed when this variant was made (2026-12-13): set base_commit to the commit that first adds designs/updatedSimple. common/fab/variant_check.py compares this board with combined; only the refs listed here may differ (their footprints, values and positions). No net differs.",
+    "base_commit": "9f1ded4",
+    "note": "Made on 2026-12-13 from the base as first committed (9f1ded4). common/fab/variant_check.py compares this board with combined; only the refs listed here may differ (their footprints, values and positions). No net differs.",
     "differs": {
       "refs": [
         "C1",
