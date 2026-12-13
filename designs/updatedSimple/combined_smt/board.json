@@ -11,8 +11,8 @@
   },
   "variant_of": {
     "board": "combined",
-    "base_commit": "a168608",
-    "note": "Made on 2026-12-13 from the base as first committed (9f1ded4); in step with the base at a168608 (the TP4056 charger at 1 A and D13 between J1 and J2, same changes on both boards). common/fab/variant_check.py compares this board with combined; only the refs listed here may differ (their footprints, values and positions). No net differs.",
+    "base_commit": "5291665",
+    "note": "Made on 2026-12-13 from the base as first committed (9f1ded4); in step with the base at 5291665 (the TP4056 charger at 1 A, D13 between J1 and J2, and the LEDs on the bow edge with the cell off-centre, same changes on both boards). common/fab/variant_check.py compares this board with combined; only the refs listed here may differ (their footprints, values and positions). No net differs.",
     "differs": {
       "refs": [
         "C1",
