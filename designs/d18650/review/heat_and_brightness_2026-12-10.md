@@ -4,6 +4,8 @@
 
 **Rerun again 2026-12-11** after the port side was tidied (DL-24). Red, green, cell and TH1 stay within about 1 °C and the light within about 1 %, so the tables below keep the figures of the first rerun. The green/white driver U4 is about 3 °C warmer in nav, and the white chips about 1 °C warmer in stern. The picture is of the new layout.
 
+**Rerun 2026-12-12 and 2026-12-13** (rounded corners and moved fiducials; then the measured 56.3 mm tube, radius 28.15 mm in place of 28.5): the same holds, so the tables still keep the figures of the first rerun. Against the latest results (`sim/README.md`) they are within about 1 °C and 1 % (for example red at 43 °C, 86.3 °C against 87 °C here; red dead ahead at the reference wall, 3.58 cd against 3.56 cd).
+
 Calculated, not measured. Scripts: `designs/d18650/sim/thermal_dump.py`, `thermal.py` and `brightness.py`. They use the combined board's real copper, with the ground pour and vias around the LEDs and the 8 hour jumper (both below). The hottest night considered is 43 °C (110 °F), a user decision; 49 °C (120 °F) was used before.
 
 ## Main results

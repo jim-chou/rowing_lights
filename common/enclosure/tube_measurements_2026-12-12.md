@@ -1,6 +1,6 @@
 # RowKraft tube: measurements and photos, 2026-12-12
 
-Measurements of a real RowKraft KraftLight Beacon tube, and phone photos of its board lit bare and in the tube, with a Wurkkos CL-01 lantern for comparison. These are the first measured enclosure dimensions; until now the models used estimates (`enclosure_test_plan.md`, section A). The models are **not yet updated** to them (see "Not yet done").
+Measurements of a real RowKraft KraftLight Beacon tube, and phone photos of its board lit bare and in the tube, with a Wurkkos CL-01 lantern for comparison. These are the first measured enclosure dimensions; until now the models used estimates (`enclosure_test_plan.md`, section A). Since 2026-12-13 the light and heat models use the measured inside diameter (see "Models updated").
 
 ## Tube dimensions
 
@@ -9,7 +9,7 @@ Measured by the user with calipers, one reading each. Each reading is taken as *
 | Item | Value | Test plan item |
 | --- | --- | --- |
 | Outside diameter | 59.4 ± 0.25 mm | A3 |
-| Inside diameter | 56.3 ± 0.25 mm | A1 (model: 57 mm, R = 28.5) |
+| Inside diameter | 56.3 ± 0.25 mm | A1 (model: 57 mm, R = 28.5, until 2026-12-13; now R = 28.15) |
 | Wall thickness | 1.55 ± 0.25 mm (1.30–1.80), from (59.4 − 56.3) / 2 | B1 (expected 1.0–1.5 mm) |
 | Tube length, cap off | 113.5 ± 0.25 mm | Outside length, not A4's inside length |
 | Screw cap height | 20 ± 0.25 mm | A6 |
@@ -94,11 +94,50 @@ Both colours are about **2 : 1**. The close-ups (06–08), taken with the same l
 
 **What the photos cannot give:**
 - **Wall transmission (B2).** The bare LED centres are clipped (78–100% of each centre at 255), so the loss through the tube cannot be worked out.
-- **Red against green brightness.** The phone's red and green channels respond differently, so even under one lock there is no red-to-green ratio. That needs the Opple with its D0 factors, or a lux meter.
+- **Red against green brightness, reliably.** The phone's red and green channels respond differently, and red is near clipping. The estimate below converts both to luminance, but red is the less certain; the Opple with its D0 factors, or a lux meter, would settle it.
+
+## Compared with the model
+
+`calc/photo_brightness.py` prints these figures.
+
+**RowKraft's LED positions** (A9), from bare-board photo 02 with the board's 55 mm width as the scale (about 14.6–15.0 px/mm): the columns are 19.8 and 21.1 mm from the centre line (the model assumed ±21 mm), and the rows are staggered, not at an even 25 mm pitch: one column at 18, 47 and 83 mm from the board's top edge in the photo (pitch 29 and 36 mm), the other at 24, 47 and 76 mm (23 and 29 mm). About ±5%: the board leans slightly away from the camera.
+
+**Pattern on the tube.** The model in `calc/rowkraft.py` (fully diffusing wall, measured 56.3 mm tube) against the photos, bright spot ÷ gap:
+
+| | Model, assumed LED positions | Model, measured positions | Photos, red | Photos, green |
+| --- | --- | --- | --- | --- |
+| Along the wide-pitch column | 1.49 | 1.80 | 1.86 | 2.2–2.5 |
+| Along the close-pitch column | 1.49 | 1.55 | 1.76 | 2.0–2.2 |
+| Across the tube at an LED row | 2.78 | — | 1.45 (clipped) | 2.2–2.75 |
+
+With the measured LED positions the model's pattern is within about 20% of the photos. The photos' spots are somewhat sharper, as from a wall that scatters partly forward rather than fully diffusing; the enclosure study found such a wall raises the abeam intensity slightly (`enclosure_optics_2026-12-09.md`).
+
+**Brightness, with the phone as a luminance meter.** The locked exposure was ISO 160, 1/59 s at f/1.78 (given by the user), with the light freshly charged. Two standard calibrations (saturation-based, ISO 12232, and the K = 12.5 reflected-light meter) put a linear pixel value of 1.0 at 81–140 cd/m², and they bracket the result. Summed over the 97.6 mm of tube lit below the cap, seen face-on (abeam; the outlined area, 5778–5816 mm², matches the measured 5797 mm²):
+
+| | Luminance on the tube | Abeam, measured | Abeam, model at full charge (`rowkraft_cases.py` geometry d, T = 0.6) |
+| --- | --- | --- | --- |
+| Red | 13–22 cd/m² | **0.07–0.13 cd** | 1.42 cd |
+| Green | 32–55 cd/m² | **0.19–0.32 cd** | 1.76 cd |
+
+The measured light is about a tenth of the model's for red and a sixth for green. The phone may read low, by perhaps 2–3×, where it compresses highlights even with the exposure locked; red reads lower still, being near clipping and outside the JPEG's colour range. That does not cover a factor of 6–10. The likely causes on the model's side are RowKraft's LEDs (unknown parts, assumed 0.8 cd red and 2.0 cd green per LED at 20 mA) and the wall's transmission (assumed 0.6, not measured). A reference photo of a known luminance under the same locked exposure, or the Opple readings in section D of the test plan, would separate the two.
+
+**Range.** RowKraft claims the light is visible at 1 nm, not that it meets COLREGs. With 0.8 transmission per nautical mile:
+
+| | Intensity | COLREG basis (2 × 10⁻⁷ lx at the eye) | Faintest star the eye sees (8.3 × 10⁻⁹ lx) |
+| --- | --- | --- | --- |
+| Red, measured | 0.07–0.13 cd | 0.3–0.4 nm | 1.4–1.7 nm |
+| Green, measured | 0.19–0.32 cd | 0.5–0.65 nm | 2.0–2.5 nm |
+| Model, red / green | 1.42 / 1.76 cd | 1.25 / 1.4 nm | 4.3 / 4.7 nm |
+
+At 1 nm, COLREGs need 0.86 cd; the eye's limit is about 0.036 cd. So RowKraft's claim holds for a watcher looking for the light on a clear, dark night, but on the COLREG basis it reaches a third to a half of a 1 nm sidelight's range.
+
+## Models updated (2026-12-13)
+
+The tube radius is now the measured 28.15 ± 0.13 mm (28.5 before) in `trace()` in `common/optics/sidelight_cylinder_model.py`, `constraints.enclosure` in `designs/d18650/design.json`, the renders' fallback in `common/render/light.py`, both designs' `sim/thermal.py`, and a new geometry d in `calc/rowkraft_cases.py`. The d18650 heat, brightness, range, NTC and screen simulations and the preliminary heat model were run again (`designs/d18650/sim/README.md`, "Update 2026-12-13"). Nothing of note moved: temperatures by 0.2 °C or less, candela by 2.2% or less; the RowKraft figures by 0.01 cd or less. The inside length stays at the estimated 115 mm.
 
 ## Not yet done
 
-From `enclosure_test_plan.md`, "After testing":
-- The tube radius in the models is still 28.5 mm: `trace()` defaults in `common/optics/sidelight_cylinder_model.py`, `constraints.enclosure` in each `design.json`, and the RowKraft geometry in `calc/rowkraft_cases.py`. The measured value is 28.15 ± 0.13 mm.
 - The inside length (A4) is still unmeasured: 113.5 mm is the outside length, which includes the closed end's thickness.
-- Still to measure: A2 (inside diameter deeper in), A5 (edge gaps with the board in), A8 (lit length), A9 (RowKraft LED positions), and all of B2–B6, C, D, E and F.
+- Wall transmission (B2): the largest unknown, and the likeliest reason, with RowKraft's LEDs, that the measured brightness is far below the model's.
+- A reference photo of a known luminance under the same locked exposure, to calibrate the phone.
+- Still to measure: A2 (inside diameter deeper in), A5 (edge gaps with the board in), A8 (lit length), and all of B2–B6, C, D, E and F.

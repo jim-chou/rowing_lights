@@ -16,7 +16,8 @@ LEDs at x_min with green on F.Cu, so as built it is the mirror image of what thi
 Board = plane Y=0, |X|<=27.5, |Z|<=54.5. Red on the -Y face (port), green on +Y (starboard).
 
 The board's size, LED positions and fluxes come from designs/<alternative>/<board>/board.json
-("optics" block), so the same model serves every design. The cylinder (R, H) is set in trace().
+("optics" block), so the same model serves every design. The cylinder (R, H) is set in trace(): R 28.15 mm, the measured 56.3 mm inside diameter
+(common/enclosure/tube_measurements_2026-12-12.md; 28.5 before 2026-12-12), H 115 mm (an estimate).
 
 Usage:  python common/optics/sidelight_cylinder_model.py [MODE] [DESIGN/BOARD]
   MODE          grid (default; wall materials and scattering), sens (sensitivity), or, for a board
@@ -112,7 +113,7 @@ class Lobe:
         return np.where(nw > 0, self.C * np.exp(self.k * (dw - 1)), 0.0) / F[:, None]
 
 
-def trace(leds, side, T, Rw, s, sigma, omega, R=28.5, H=115.0, RB=0.75, n_per=40000, m_led=1.0,
+def trace(leds, side, T, Rw, s, sigma, omega, R=28.15, H=115.0, RB=0.75, n_per=40000, m_led=1.0,
           battery=False, R_bat=0.3, caps_opaque=False, xshift=0.0, yb=0.0, seed=1, wmin=1e-4, max_bounce=300, vis=None):
     """Returns (per-unit-flux intensity in each omega direction [1/sr], escaped fraction).
     vis(hit points, on the side wall, omega, R) -> 0..1 per ray and direction: tape or screens outside the tube."""
@@ -261,7 +262,7 @@ if __name__ == "__main__":
                           + " | far " + ' '.join(f"{v*F:5.2f}" for v in far), flush=True)
     elif mode == 'sens':
         base = dict(T=.65, Rw=.31, s=1.0, sigma=0)
-        cases = [('base R28.5 RB.75', {}), ('gap 0.5 (R28.0)', dict(R=28.0)), ('gap 2 (R29.5)', dict(R=29.5)),
+        cases = [('base R28.15 RB.75', {}), ('gap 0.5 (R28.0)', dict(R=28.0)), ('gap 2 (R29.5)', dict(R=29.5)),
                  ('gap 5 (R32.5)', dict(R=32.5)), ('RB 0.60', dict(RB=.60)), ('RB 0.85', dict(RB=.85)),
                  ('caps opaque', dict(caps_opaque=True)), ('H 130', dict(H=130.0)),
                  ('LED cos^1.3', dict(m_led=1.3)), ('elev +5', None), ('LEDs 8 mm fwd', dict(xshift=-8.0))]

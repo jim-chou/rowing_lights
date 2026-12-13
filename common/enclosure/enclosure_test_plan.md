@@ -20,7 +20,7 @@ Already measured: the board outline, 55 × 109 mm (each rounded down to the whol
 
 ## Priorities
 
-1. **Tube geometry (A) and wall transmission (B).** They set every model's output, and neither has been measured. Wall transmission is the largest single unknown: the end-of-run result moves by about 9% for every 0.1 change in transmission, and from 0.83 cd to 0.90 cd between T = 0.6 and 0.7.
+1. **Tube geometry (A) and wall transmission (B).** They set every model's output. The diameters were measured on 2026-12-12 and the models use them; the inside length and the wall's transmission have not been measured. Wall transmission is the largest single unknown: the end-of-run result moves by about 9% for every 0.1 change in transmission, and from 0.83 cd to 0.90 cd between T = 0.6 and 0.7.
 2. **Intensity (D).** It checks all the models at once.
 3. **Electrical (C) and runtime (E).** They pin down the resistor-drive guesses in the report's RowKraft brightness comparison.
 4. **Charging (F).** This is reference only.
@@ -46,11 +46,11 @@ Keep the board out of water and avoid shorting the LiPo leads. Nothing here need
 
 ## A. Tube geometry
 
-Model inputs: the tube radius (now assumed 28.5 mm), the inner length (115 mm), the board-to-wall gap and the end-cap reflectance.
+Model inputs: the tube radius (28.15 mm, measured 2026-12-12; 28.5 mm assumed before), the inner length (115 mm), the board-to-wall gap and the end-cap reflectance.
 
 | # | Measure | How | Expected / model value |
 |---|---|---|---|
-| A1 | Inside diameter | Calipers' inside jaws at the open rim. Measure at 3 angles 60° apart and average. Note any ovality. | ≥ 55–56 mm (the board fits); model 57 mm |
+| A1 | Inside diameter | Calipers' inside jaws at the open rim. Measure at 3 angles 60° apart and average. Note any ovality. | ≥ 55–56 mm (the board fits); model 57 mm until 2026-12-12, then the measured 56.3 mm |
 | A2 | Inside diameter deeper in | If the calipers reach, at about 40 mm and 80 mm deep. Otherwise slide in a card cut to width until it binds. | Taper of moulded jars is usually under 1 mm |
 | A3 | Outside diameter | Calipers on the cylinder body, 3 angles | Gives the wall thickness with A1 (cross-check B1) |
 | A4 | Inside length | Depth rod of the calipers from the rim to the closed end, then add the lid's thread engagement (A6) | Model 115 mm |
@@ -112,13 +112,13 @@ This checks the models end to end. Candela = lux × distance². COLREG limits at
 | D4 | Stern light, if available: dead astern and at 67.5° either side | Full charge and after about 7 h |
 | D5 | Flicker, our own boards only (the Opple's flicker mode, where your model has it) | Each mode, especially if the green LEDs are PWM-dimmed. RowKraft's resistor drive does not flicker. |
 
-Model predictions for the RowKraft bow light, typical LEDs, with the wall at T = 0.6 (enclosure report §R3, shared 57 mm tube):
+Model predictions for the RowKraft bow light, typical LEDs, with the wall at T = 0.6 (enclosure report §R3, `rowkraft_cases.py` geometry d: the measured 56.3 mm tube; the 57 mm tube gave the same to within 0.01 cd):
 
 | | Start of run | 3.7 V | End of run |
 |---|---|---|---|
-| Red abeam | 1.42 cd | 1.14 cd | 0.83 cd |
-| Red dead ahead | 0.73 cd | 0.58 cd | 0.42 cd |
-| Green abeam (525 nm) | | 1.77 cd | 0.88 cd |
+| Red abeam | 1.42 cd | 1.13 cd | 0.82 cd |
+| Red dead ahead | 0.73 cd | 0.59 cd | 0.43 cd |
+| Green abeam (525 nm) | | 1.76 cd | 0.88 cd |
 
 The simpler basis of the report's RowKraft comparison (56° off the LED axis, 30% enclosure loss) gives red 1.24 → 1.0 cd and green 1.5 → 1.1 cd over the run.
 
@@ -167,7 +167,7 @@ Unit: ______ (bow / stern, serial label: ______)   Date: ______   Measured by: _
 | A6 lid depth, thread length (mm), liner colour | | | | | 2026-12-12: cap 20 ± 0.25 high, overlaps the tube by 15.9 ± 0.75 |
 | A7 closed end colour, light leak | | | | | |
 | A8 lit length (mm) | | | | | |
-| A9 LED column offset from edge (mm), row positions (mm) | | | | | |
+| A9 LED column offset from edge (mm), row positions (mm) | | | | | 2026-12-12 photo 02: columns 19.8 / 21.1 mm from the centre line; rows 18, 47, 83 and 24, 47, 76 mm from one end (±5%) |
 
 **B. Wall**
 
@@ -230,4 +230,4 @@ Put the measured values into the models and rerun them:
 - Tube radius and length (A1, A4): the `R` and `H` defaults of `trace()` in `common/optics/sidelight_cylinder_model.py`, and `constraints.enclosure` in each `design.json`. Then rerun the report renders: `python report/build.py --all --renders`.
 - Wall transmission and reflectance (B2–B4) and board reflectance (C6): the wall cases in `sidelight_cylinder_model.py` and the `WALL` constant in `common/render/light.py`.
 - RowKraft geometry and currents (A9, C1–C4): `GEOMS` and the cases in `common/enclosure/calc/rowkraft_cases.py`, and `choose()` or fixed resistors in `rowkraft_drive.py`.
-- Intensity (D): compare with the predictions above. If the measured red abeam at the end of the run differs from 0.83 cd by more than about 30%, check B2 and C2 first.
+- Intensity (D): compare with the predictions above. If the measured red abeam at the end of the run differs from 0.82 cd by more than about 30%, check B2 and C2 first.

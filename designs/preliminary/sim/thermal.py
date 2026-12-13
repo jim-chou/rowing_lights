@@ -97,7 +97,7 @@ class Board:
             Q[m] += p / m.sum()
         Q += 0.075 * light / Q.size                # 15 % of the light stays inside: half board, half wall
         s = np.array([0, 0, 0.0375 * light, 0.0375 * light, qbat])
-        L, R, H = 0.109, 0.0285, 0.115
+        L, R, H = 0.109, 0.02815, 0.115   # R: measured 56.3 mm inside diameter (2026-12-12)
         Aw = np.pi * R * H + np.pi * R * R
         bx, by, bz = (BLOCK[1] - BLOCK[0]) / 1e3, (BLOCK[3] - BLOCK[2]) / 1e3, BLOCK[4] / 1e3
         Abat = bx * by + 2 * (bx + by) * bz        # outer face and four sides

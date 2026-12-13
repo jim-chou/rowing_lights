@@ -124,7 +124,7 @@ class Board:
         # Light that does not get out: 15 % (8 to 20 % in the light model), half absorbed by the board, half by the wall.
         Q += 0.075 * light / Q.size
         s = np.array([0, 0, 0.0375 * light, 0.0375 * light, qcell])
-        L, R, H = 0.109, 0.0285, 0.115
+        L, R, H = 0.109, 0.02815, 0.115   # R: measured 56.3 mm inside diameter (2026-12-12)
         Aw = np.pi * R * H + np.pi * R * R          # half the side wall plus half of both ends
         free = np.array([~self.holder, np.ones_like(self.holder)])
         Ab = free.sum(axis=(1, 2)) * self.a

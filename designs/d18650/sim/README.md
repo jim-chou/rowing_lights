@@ -20,6 +20,13 @@ ngspice transients run through KiCad 10's bundled `ngspice.dll` (`common/sim/ngs
 
 `drivers.py` here is this design's own driver model; `common/sim/drivers.py` reads the preliminary design's single-string layout.
 
+## Update 2026-12-13: measured tube, 56.3 mm inside
+
+The RowKraft tube measured 56.3 ± 0.25 mm inside (`common/enclosure/tube_measurements_2026-12-12.md`), so the tube radius went from 28.5 to 28.15 mm in the light model (`common/optics/sidelight_cylinder_model.py`, `design.json`) and in `thermal.py`. `thermal.py`, `brightness.py`, `range_levels.py`, `match_ntc.py` and `screens.py` were run again; the board did not change, so `thermal_dump.py` was not. Nothing of note moved:
+- **Heat:** temperatures rise by 0.2 °C or less in the closed tube (red chips 70.8 / 86.3 °C at 25 / 43 °C outside, 0.1 °C up).
+- **Light:** candela by 2.2 % or less, green over red by 0.01 or less, the NTC match by under 1 %.
+- **Screens:** the tables in `review/iso_19009_2026-12-10.md` move by 0.1 cd or less (for example, tape with a ±45° window, least inside the arc 8.4 → 8.5 cd; a 40 mm bow fin, red at −20° 0.45 → 0.43 cd); they are left as computed for 28.5 mm. Two stern figures near the cut-off move by more in proportion but stay small: the nearly clear tube with a ±45° window gives 1.61 cd at 90° (1.44 before).
+
 ## Update 2026-12-12: rounded corners and moved fiducials (DL-26, DL-27)
 
 `paths.py`, `thermal.py`, `brightness.py`, `range_levels.py` and `match_ntc.py` were run again on the board with 3.7 mm corners and the fiducials moved. Nothing of note moved: copper drops by 0.01 mV or less, temperatures by 0.8 °C or less (U3 about 0.6 °C cooler), light and green-over-red by 0.01 or less. `revpol.py` and `hotplug.py` print the same results as before. The circuit did not change, so `drivers.py`, `swap.py`, `ringing.py`, `emi.py` and `screens.py` were not rerun.

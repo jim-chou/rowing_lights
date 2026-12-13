@@ -22,7 +22,8 @@ Run from the repo root with `.venv/Scripts/python.exe -I common/enclosure/calc/<
 | `resistor.py` | §A2: resistor drive over an 8 h discharge, resistor choice for equal end-of-run flux |
 | `diffuser.py` | §A4–A7: wall materials, transmission against thickness, light budget at hour 8 |
 | `rowkraft.py` | §R3: the RowKraft half-tube model (wall irradiance, Lambertian re-emission, recycling via the board) |
-| `rowkraft_cases.py` | §R3 tables: intensity factors and cases, for the first estimate, the photo-only correction and the shared 57 mm tube the report uses |
+| `rowkraft_cases.py` | §R3 tables: intensity factors and cases, for the first estimate, the photo-only correction, the shared 57 mm tube used until 2026-12-12, and the measured 56.3 mm tube used since |
 | `rowkraft_drive.py` | Design report (preliminary), "Brightness compared with the RowKraft beacon": RowKraft resistor drive over a discharge on its 1000 mAh cell, against this project's boards. `--check` reproduces the earlier 1200 mAh version |
 | `photo_uniformity.py` | `tube_measurements_2026-12-12.md`: hot-spot and boundary ratios from the 2026-12-12 photos (needs numpy and Pillow) |
 | `tube_expansion.py` | `tube_measurements_2026-12-12.md`: thermal expansion of the tube (HDPE, a guess) and the board's fit over the operating and storage temperatures |
+| `photo_brightness.py` | `tube_measurements_2026-12-12.md`: RowKraft's LED positions from the photos, the model's pattern on the tube against them, and the light's brightness and range with the phone as a luminance meter (needs numpy and Pillow) |

@@ -4,7 +4,7 @@ Everything comes from the design's files:
   designs/<design>/<board>/board.json "optics" block  board size, LED positions (board x, y in mm),
                                                        luminous flux per colour, battery shape
   designs/<design>/design.json "constraints.enclosure" tube inner radius and length, if given
-                                                       (otherwise the optics model's 28.5 mm and 115 mm)
+                                                       (otherwise the optics model's 28.15 mm and 115 mm)
 If the optics block has "refs" (reference designators per colour) and the board has a KiCad layout,
 the LED positions are read from the .kicad_pcb instead (read only), so the renders follow the layout.
 
@@ -95,7 +95,7 @@ def load(design, board="combined"):
     spec = {
         "design": design, "board": board, "title": d.get("title", design), "label": d.get("label", design),
         "centre_x": xc, "half_width": o["half_width"], "half_length": hl,
-        "tube": {"radius": enc.get("inner_radius_mm", 28.5), "length": enc.get("inner_length_mm", 115.0),
+        "tube": {"radius": enc.get("inner_radius_mm", 28.15), "length": enc.get("inner_length_mm", 115.0),
                  "source": "design.json constraints.enclosure" if enc else "optics model defaults"},
         "wall": WALL,
         "led_source": source,

@@ -115,9 +115,9 @@
     },
     "enclosure": {
       "type": "white translucent cylinder, board on the fore-aft line, LED edge forward (confirmed 2026-12-08; a clear tube would give no sidelight intensity dead ahead from face-mounted LEDs)",
-      "inner_radius_mm": 28.5,
+      "inner_radius_mm": 28.15,
       "inner_length_mm": 115,
-      "source": "common/optics/sidelight_cylinder_model.py defaults (R 28.5, H 115)",
+      "source": "radius from the measured 56.3 +- 0.25 mm inside diameter (common/enclosure/tube_measurements_2026-12-12.md; 28.5 before 2026-12-12); length 115 an estimate, not yet measured; both match common/optics/sidelight_cylinder_model.py defaults",
       "fit_assumption": "For holder placement, the cylinder's inner diameter is taken as exactly the board's short edge, 55 mm (radius 27.5), with the board on a diameter."
     }
   },

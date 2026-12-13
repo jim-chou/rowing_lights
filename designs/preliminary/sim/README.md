@@ -32,7 +32,7 @@ ngspice transients of the boatlight, run through KiCad 10's bundled `ngspice.dll
 
 ## Heat (2026-12-10)
 
-Nav at 25 / 43 °C (110 °F) outside: battery 36 / 53 °C, red chips 50 / 66 °C. Stern: battery 29 / 47 °C. Charging with the board out of the tube in a 25 / 35 °C room: battery 30 / 39 °C. Assumptions and limits are in [the study](../review/heat_and_battery_2026-12-10.md). After a layout change, refresh `thermal_board.npz` with the command in the script's `--help`, on a copy of the board.
+Nav at 25 / 43 °C (110 °F) outside: battery 36 / 53 °C, red chips 50 / 66 °C. Stern: battery 29 / 47 °C. Charging with the board out of the tube in a 25 / 35 °C room: battery 30 / 39 °C. Assumptions and limits are in [the study](../review/heat_and_battery_2026-12-10.md). Rerun on 2026-12-13 with the measured 56.3 mm tube (radius 28.15 mm, 28.5 before): every temperature rose by 0.1 °C or less, so these figures stand. After a layout change, refresh `thermal_board.npz` with the command in the script's `--help`, on a copy of the board.
 
 ## Board changes (2026-12-08)
 

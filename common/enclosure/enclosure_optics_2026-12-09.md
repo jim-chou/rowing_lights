@@ -400,6 +400,7 @@ Goal: a realistic model of the RowKraft KraftLight Beacon bow light, assuming it
 - **Corrected** from the legible 603450 cell in the board photos: the board is about 50–54 × 95–104 mm (±10%). The tube ID must be at least the board width, so about 50–55 mm.
 - **Measured:** a real RowKraft board is 55 × 109 mm (each rounded down to the whole mm), the outline our drop-in boards use. The photo estimates above were about 5–10% small.
 - **Used in the model:** the tube must be at least 55–56 mm inside, so it is taken as the one our own model uses, **ID 57 mm (R 28.5 mm), inner length 115 mm**. The tube itself has not been measured.
+- **Updated 2026-12-12:** the tube measures 56.3 ± 0.25 mm inside (`tube_measurements_2026-12-12.md`), and `rowkraft_cases.py` geometry d uses it. Every figure in R3 moves by 0.01 cd or less (end of run, red abeam at T = 0.6: 0.82 cd against 0.83), so the tables below are left as computed for 57 mm.
 - Uncertainty is about ±15%.
 
 **LED layout**
@@ -486,7 +487,7 @@ These are noted only, not used in the model.
 | Wall thickness | 1.0–1.5 mm | Thinner is better: T ≥ 0.70 needs a thin, lightly diffusing wall; natural HDPE at 1.5 mm (T ≈ 0.5, §A5 estimate) is not enough |
 | Total transmission (diffuse) | 0.55–0.65 | ≥ about 0.70 for 0.9 cd at the end of the run; ≥ 0.40 through mid-run (white board) |
 | Diffusion | Strong (hot spots blurred but visible) | Any. Lighter diffusion raises abeam intensity slightly. |
-| Diameter | ID 57 mm assumed (must be ≥ 55–56 mm, the measured board width) | Does not set intensity (§A4). Sets luminance (≈ 130 cd/m² at the end of the run) and uniformity. |
+| Diameter | ID 57 mm assumed (must be ≥ 55–56 mm, the measured board width); measured 56.3 mm on 2026-12-12 | Does not set intensity (§A4). Sets luminance (≈ 130 cd/m² at the end of the run) and uniformity. |
 | Length | 115 mm inside assumed (6 LEDs per face as 2 × 3 at about 25 mm pitch) | Same: does not set intensity |
 | Interior | White solder-mask PCB as the septum (ρ ≈ 0.6–0.8), white lid | A white board adds about 20–35%. Needed if T < 0.55. |
 | LED on-axis intensity at end of run | ≥ 0.35 cd per LED at T = 0.6; the 0.8 cd at 20 mA grade gives about 0.33 cd at 9.6 mA | 0.30–0.45 cd for T 0.8–0.4 |
