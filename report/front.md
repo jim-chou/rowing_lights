@@ -18,6 +18,8 @@ The best light of this kind that I know of is the [RowKraft Beacon](https://rowk
 
 RowKraft's replacement boards are the cost comparison throughout.
 
+Two more boards are drawn and quoted but are not costed in this report: the RowKraft board redrawn from photographs, with a USB-C version, and updatedSimple, the RowKraft circuit on a protected 18650 cell with twice the LEDs. Their quotes and costs per board are in their own notes (designs/RowKraft/README.md and designs/updatedSimple/README.md in the project's repository) and in their review summaries.
+
 This report covers two designs: the 18650 cell design first, then the preliminary design it was developed from. The overview compares them; each design's section then gives its design, visibility, runtime and cost, with renders of the light in its tube and on a racing eight at night.
 
 The designs were also reviewed by several AI models. The [Shared Review Summary](https://github.com/jim-chou/rowing_lights/blob/main/common/Shared%20Review%20Summary.pdf) (common/Shared Review Summary.pdf in the project's repository) covers the findings that apply to every design, and its section [How each AI model did on reviews](https://github.com/jim-chou/rowing_lights/blob/main/common/SharedReviewSummary.md#how-each-ai-model-did-on-reviews) compares the models' results.
