@@ -4,7 +4,7 @@ Generated from `RowKraft.kicad_sch` by `common/fab/netlist_md.py`. Do not edit b
 
 Net names are as KiCad gives them, without the leading `/` of local labels. A pin is written `REF.PIN` and, where the symbol names it, `REF.PIN (NAME)`. Auto-named nets (`Net-(...)`) are wired connections with no label.
 
-26 parts, 11 nets.
+27 parts, 11 nets.
 
 ## Parts
 
@@ -44,6 +44,8 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
   - pins: 1 VBUS → VBUS; 2 D- → not connected; 3 D+ → not connected; 4 GND → GND; 5 Shield → GND
 - **J2** · USB-C · LCSC C5246813 · MPN USB4125-GF-A-0190 · Manufacturer GCT · `Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x-0190_6P_TopMnt_Horizontal`
   - pins: A5 CC1 → CC1; A9 VBUS → VBUS; A12 GND → GND; B5 CC2 → CC2; B9 VBUS → VBUS; B12 GND → GND; SH SHIELD → GND
+- **J3** · USB-C, spare · LCSC C5246813 · MPN USB4125-GF-A-0190 · Manufacturer GCT · `Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x-0190_6P_TopMnt_Horizontal`
+  - pins: A5 CC1 → CC1; A9 VBUS → VBUS; A12 GND → GND; B5 CC2 → CC2; B9 VBUS → VBUS; B12 GND → GND; SH SHIELD → GND
 - **R1** · 47R · `Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal`
   - pins: 1 → VSW; 2 → GRN_A
 - **R2** · 33R · `Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal`
@@ -65,14 +67,14 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 
 ## Nets
 
-- **CC1** (2): J2.A5 (CC1), R5.1
-- **CC2** (2): J2.B5 (CC2), R6.1
+- **CC1** (3): J2.A5 (CC1), J3.A5 (CC1), R5.1
+- **CC2** (3): J2.B5 (CC2), J3.B5 (CC2), R6.1
 - **CHG_A** (2): D13.2 (A), R3.2
-- **GND** (24): BT1.2 (-), C1.2, C2.2, D1.1 (K), D2.1 (K), D3.1 (K), D4.1 (K), D5.1 (K), D6.1 (K), D7.1 (K), D8.1 (K), D9.1 (K), D10.1 (K), D11.1 (K), D12.1 (K), J1.4 (GND), J1.5 (Shield), J2.A12 (GND), J2.B12 (GND), J2.SH (SHIELD), R4.2, R5.2, R6.2, U1.2 (V_{SS})
+- **GND** (27): BT1.2 (-), C1.2, C2.2, D1.1 (K), D2.1 (K), D3.1 (K), D4.1 (K), D5.1 (K), D6.1 (K), D7.1 (K), D8.1 (K), D9.1 (K), D10.1 (K), D11.1 (K), D12.1 (K), J1.4 (GND), J1.5 (Shield), J2.A12 (GND), J2.B12 (GND), J2.SH (SHIELD), J3.A12 (GND), J3.B12 (GND), J3.SH (SHIELD), R4.2, R5.2, R6.2, U1.2 (V_{SS})
 - **GRN_A** (7): D1.2 (A), D2.2 (A), D3.2 (A), D4.2 (A), D5.2 (A), D6.2 (A), R1.2
 - **PROG** (2): R4.1, U1.5 (PROG)
 - **RED_A** (7): D7.2 (A), D8.2 (A), D9.2 (A), D10.2 (A), D11.2 (A), D12.2 (A), R2.2
 - **STAT** (2): D13.1 (K), U1.1 (STAT)
 - **VBAT** (4): BT1.1 (+), C2.1, SW1.2 (B), U1.3 (V_{BAT})
-- **VBUS** (6): C1.1, J1.1 (VBUS), J2.A9 (VBUS), J2.B9 (VBUS), R3.1, U1.4 (V_{DD})
+- **VBUS** (8): C1.1, J1.1 (VBUS), J2.A9 (VBUS), J2.B9 (VBUS), J3.A9 (VBUS), J3.B9 (VBUS), R3.1, U1.4 (V_{DD})
 - **VSW** (3): R1.1, R2.1, SW1.1 (A)

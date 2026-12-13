@@ -2850,6 +2850,48 @@
 		)
 		(uuid "ccc7c366-2f6d-4bf2-9f8c-ce9c0e7ea685")
 	)
+	(wire
+		(pts
+			(xy 48.26 147.32)
+			(xy 50.8 147.32)
+		)
+		(uuid "5b3aba81-1d3d-4003-b55a-4e4f8b4bd338")
+	)
+	(wire
+		(pts
+			(xy 48.26 160.02)
+			(xy 50.8 160.02)
+		)
+		(uuid "813b3294-75bb-4683-855b-85d2242b980d")
+	)
+	(wire
+		(pts
+			(xy 48.26 162.56)
+			(xy 50.8 162.56)
+		)
+		(uuid "5847c410-7cbb-4671-a801-255f9a8d37e6")
+	)
+	(wire
+		(pts
+			(xy 25.4 172.72)
+			(xy 25.4 175.26)
+		)
+		(uuid "d8763e9c-6e2f-4abd-9055-85f0652f405f")
+	)
+	(wire
+		(pts
+			(xy 25.4 175.26)
+			(xy 33.02 175.26)
+		)
+		(uuid "7a2cb5f4-f4f9-45aa-85e7-58b9d8374166")
+	)
+	(wire
+		(pts
+			(xy 33.02 175.26)
+			(xy 33.02 172.72)
+		)
+		(uuid "fa60d31e-a0b6-4250-b9d4-ce918edb580d")
+	)
 	(text "Same-named labels are connected.  Net names: VBUS, VBAT, VSW (switched battery), GND, PROG, STAT, CHG_A, GRN_A, RED_A"
 		(at 25 200 0)
 		(effects
@@ -3519,6 +3561,46 @@
 			(justify left bottom)
 		)
 		(uuid "b9559015-e5b0-40d6-b800-03f592b3da4d")
+	)
+	(label "VBUS"
+		(at 50.8 147.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "df952212-6be2-4e6b-a8be-0f9cb42cb316")
+	)
+	(label "CC1"
+		(at 50.8 160.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3ce88dbb-60a4-46a2-9c1c-b969db5679e3")
+	)
+	(label "CC2"
+		(at 50.8 162.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a24e80da-d92f-4118-80b7-814301328152")
+	)
+	(label "GND"
+		(at 29.21 175.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c61b434e-f155-4d2e-8e46-e3b67bbb7e45")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -5815,6 +5897,95 @@
 			(project "RowKraft"
 				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
 					(reference "R6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:USB_C_Receptacle_PowerOnly_6P")
+		(at 33.02 154.94 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5ec92b9b-15b8-4778-b0bc-edcc23aa8c6c")
+		(property "Reference" "J3"
+			(at 25.4 143.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "Value" "USB-C, spare"
+			(at 40.64 143.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "Footprint" "Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x-0190_6P_TopMnt_Horizontal"
+			(at 33.02 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://gct.co/files/drawings/usb4125.pdf"
+			(at 33.02 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 33.02 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5246813"
+			(at 33.02 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "USB4125-GF-A-0190"
+			(at 33.02 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "GCT"
+			(at 33.02 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "RowKraft"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "J3")
 					(unit 1)
 				)
 			)
