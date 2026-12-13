@@ -11,8 +11,8 @@
   },
   "variant_of": {
     "board": "combined",
-    "base_commit": "9f1ded4",
-    "note": "Made on 2026-12-13 from the base as first committed (9f1ded4). common/fab/variant_check.py compares this board with combined; only the refs listed here may differ (their footprints, values and positions). No net differs.",
+    "base_commit": "1c01563",
+    "note": "Made on 2026-12-13 from the base as first committed (9f1ded4); in step with the base at 1c01563 (the 1.35 A charger, same change on both boards). common/fab/variant_check.py compares this board with combined; only the refs listed here may differ (their footprints, values and positions). No net differs.",
     "differs": {
       "refs": [
         "C1",
