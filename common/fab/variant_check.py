@@ -21,7 +21,8 @@ Two kinds of variant, both declared in a board's board.json (designs/README.md, 
     has its bom.csv compared with the base build's, row by row per ref: every column but Designator and Qty must
     match for the refs not in differs, and both must list the same refs. Both files need the same columns.
     The build that matches the schematic (the one other builds are variants of) must list exactly the parts in
-    netlist.md.
+    netlist.md; it may also list a footprint that is on the board with no schematic symbol (such as the holes
+    for an optional part). A part a build leaves out keeps its row, with Qty 0.
 
 Reads files only, and runs git for --staged and for the base_commit warning. Exit code 0 when everything
 matches (warnings allowed), 1 when something differs, 2 when a file is missing or cannot be read.
@@ -235,11 +236,12 @@ def check_builds(files, folder, board, probs):
                 diff = [c for c, x, y in zip(cols, rows_v[ref], rows_b[ref]) if x != y]
                 probs.errors.append(f"{name}: {ref} differs in {', '.join(diff)} and is not in differs")
         # the base build matches the schematic
-        net, _ = board_files(files, folder, board, probs)
+        net, pcb = board_files(files, folder, board, probs)
         if net is not None:
             parts, _ = parse_netlist(net)
-            if set(rows_b) != set(parts):
-                odd = sorted(set(rows_b) ^ set(parts), key=natkey)
+            board_only = set(parse_footprints(pcb or "")) - set(parts)
+            if set(rows_b) - board_only != set(parts):
+                odd = sorted((set(rows_b) - board_only) ^ set(parts), key=natkey)
                 probs.errors.append(f"{folder.name} build {base_key}: bom.csv and netlist.md list different parts "
                                     f"({', '.join(odd)})")
 

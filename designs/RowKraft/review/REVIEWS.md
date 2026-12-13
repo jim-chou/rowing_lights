@@ -60,7 +60,7 @@ A record of what has been done, not a list of findings: add a line when a simula
 
 | Script and cases | What it checks | Main result | Last run |
 | --- | --- | --- | --- |
-| `designs/RowKraft/sim/runtime_model.py` (RowKraft case; moved from the assemblyRequired design, deleted 2026-12-12) | Run time on the 1000 mAh cell with the shared LED resistors | As drawn originally: 180 mA at the start, 7.4 h to 3.0 V (swapped resistors 9.4 h; the photos support the drawing, RR-1). Cree red with R2 33: 109 mA, 12.6 h. Cree red and C5SMF-GJE green with R1 47 (green curve 0.3 V higher): 87 mA, 15.6 h (RX-6) | 2026-12-12 |
+| `designs/RowKraft/sim/runtime_model.py` (RowKraft case; moved from the assemblyRequired design, deleted 2026-12-12) | Run time on the 1000 mAh cell with the shared LED resistors | As drawn originally: 180 mA at the start, 7.4 h to 3.0 V (swapped resistors 9.4 h; the photos support the drawing, RR-1). Cree red with R2 33: 109 mA, 12.6 h. Cree red and C5SMF-GJE green with R1 47 (green curve 0.3 V higher): 87 mA, 15.6 h (RX-6). Rerun per build with `--build` (2026-12-12, later): bow 87 mA, 15.6 h; jlcpcb (TOGIALED green, R1 47) 93 mA, 14.3 h; stern 230 mA, 7.3 h. Switch current: the bow and jlcpcb builds are under the silver lever switches' recommended 160 mA minimum, and the stern build is over the gold 700C's 0.4 VA (96 mA at 4.18 V); the silver 700C covers every build | 2026-12-12 |
 
 ### Studies and checks
 

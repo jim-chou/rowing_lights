@@ -288,8 +288,8 @@
  "gnd": {
   "nav": {
    "grid": {
-    "cells": 218449,
-    "iterations": 5015,
+    "cells": 217954,
+    "iterations": 5011,
     "pitch_mm": 0.2
    },
    "pad_mV": {
@@ -314,12 +314,12 @@
   },
   "stern": {
    "grid": {
-    "cells": 218449,
-    "iterations": 5108,
+    "cells": 217954,
+    "iterations": 5125,
     "pitch_mm": 0.2
    },
    "pad_mV": {
-    "U4.4": 0.78,
+    "U4.4": 0.79,
     "R16.2": 0.39,
     "Q10.2": 0.4,
     "Q1.2": 0.36,

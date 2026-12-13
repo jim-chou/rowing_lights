@@ -2,20 +2,112 @@
   "name": "combined_usbc",
   "title": "RowKraft Beacon board, USB-B or USB-C, lever switch or push button",
   "description": "The RowKraft board with build options on one PCB: the USB-B socket J1 or a USB-C socket J2 (with R5, R6); and for the switch the original lever switch SW1, the sealed Omron/Aratas D2VW-5L3-1HS on the same holes, or an upright E-Switch 700C latching push button in three holes of its own (SW2). Everything else stays as on the combined board.",
-  "status": "Laid out 2026-12-12 (RX-12): J2 (Amphenol 12401598E4#2A) with R5, R6 5.1k beside J1; SW1 moved 0.5 mm toward the edge and 1.3 mm down, so its body no longer overhangs the top edge (it did by 1.26 mm), and D13 10.5 mm; three holes marked SW2 below J1 for a 700C push button, wired to VBAT and VSW. ERC 0; DRC shows only what the combined board already had. Fit J1 or J2+R5+R6, never both, and one switch only (see switch_options). No fab files yet.",
+  "status": "Laid out 2026-12-12 (RX-12): J2 (Amphenol 12401598E4#2A) with R5, R6 5.1k beside J1; SW1 moved 0.5 mm toward the edge and 1.3 mm down, so its body no longer overhangs the top edge (it did by 1.26 mm), and D13 10.5 mm; three holes marked SW2 below J1 for a 700C push button, wired to VBAT and VSW. ERC 0; DRC shows only what the combined board already had. Fit J1 or J2+R5+R6, never both, and one switch only (see switch_options). Parts lists for five builds in fab/ (builds); no gerbers, position file or quote yet.",
   "per_boat": 1,
   "kicad": "kicad/RowKraft.kicad_pro",
-  "renders": {"usb_face": "kicad/board_top.svg", "battery_face": "kicad/board_bottom.svg"},
+  "renders": {
+    "usb_face": "kicad/board_top.svg",
+    "battery_face": "kicad/board_bottom.svg"
+  },
+  "builds": {
+    "note": "One board, several builds: each is a parts list for the same PCB. fab/bom.csv is the base build and lists every part in the schematic, and the board-only SW2; a part a build leaves out keeps its row with Qty 0, so every list has the same refs and common/fab/variant_check.py can compare them. The table of which build fits which part is in ../README.md, \"Builds\". Each build's folder has render_usb_face.png and render_battery_face.png showing only the parts it fits; the stern and sealed builds look the same as the bow build in a render (clear LED model; no model of the sealed switch), so they have none.",
+    "bow": {
+      "bom": "fab/bom.csv",
+      "renders": {
+        "usb_face": "fab/render_usb_face.png",
+        "battery_face": "fab/render_battery_face.png"
+      },
+      "description": "Bow light with the USB-C socket J2 (R5, R6) and the lever switch V-154-1C25 at SW1. J1 and SW2 not fitted. LEDs and their resistors as the combined board's bow build."
+    },
+    "usbb": {
+      "bom": "fab/usbb/bom.csv",
+      "renders": {
+        "usb_face": "fab/usbb/render_usb_face.png",
+        "battery_face": "fab/usbb/render_battery_face.png"
+      },
+      "variant_of": "bow",
+      "differs": [
+        "J1",
+        "J2",
+        "R5",
+        "R6"
+      ],
+      "description": "The same with the USB-B socket J1 in place of J2, R5 and R6: the combined board's bow build on this PCB."
+    },
+    "sealed": {
+      "bom": "fab/sealed/bom.csv",
+      "variant_of": "bow",
+      "differs": [
+        "SW1"
+      ],
+      "description": "The bow build with the sealed lever switch D2VW-5L3-1HS on SW1's holes, wired to SW1's pads (switch_options.sealed)."
+    },
+    "stern": {
+      "bom": "fab/stern/bom.csv",
+      "variant_of": "bow",
+      "differs": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8",
+        "D9",
+        "D10",
+        "D11",
+        "D12",
+        "R1",
+        "R2"
+      ],
+      "description": "Stern light: the bow build with the combined board's stern LED set (RX-10): Cree C535A-WJN white in all twelve positions, R1 and R2 both 8.25 ohm. The LED set is independent of the socket and the switch: for a stern light with another socket or switch, take the D1-D12, R1 and R2 rows from this list and the rest from that build's list."
+    }
+  },
   "switch_options": {
-    "note": "Two lever switches fit SW1's position; both are momentary and held on by the lid. A third option, asked for by the user on 2026-12-12, is a latching push button in holes of its own. Fit one switch only.",
-    "standard": {"mpn": "V-154-1C25", "manufacturer": "Omron", "fit": "Tabs bent down and soldered to SW1's two pads, as on the combined board."},
-    "sealed": {"mpn": "D2VW-5L3-1HS", "manufacturer": "Omron (now sold as Aratas)", "fit": "Same two M3 holes (22.2 mm) and the same simulated-roller lever position (operating position 18.7 +/- 1.2 mm, both datasheets). Its three solder terminals leave the hinge end about 5 mm above the board, over the back of J2: join COM and NO to SW1's pad 2 (VBAT) and pad 1 (VSW) with two insulated wires of about 30 and 40 mm, leave NC unused, and coat the terminal joints, which are outside its IP67 rating.", "ratings": "IP67 excluding the terminals; silver alloy contacts, 5 A at 30 V DC; minimum load 160 mA at 5 V DC as a reference value, the same as the V-154.", "price": "Mouser 653-D2VW-5L3-1HS: $5.65 each, $4.96 at 10, 1,670 in stock on 2026-12-12. JLCPCB C6010548: pre-order only, about $1.77."},
-    "push_button": {"mpn": "700CSP7B60M2RE (gold contacts) or 700CSP7B60M2QE (silver)", "manufacturer": "E-Switch", "fit": "Holes only on the board: a board-only footprint, SW2, with no schematic symbol, on the battery face below J1 at x 121.5, y 73.3, 78.0 and 83.0 (KiCad coordinates), 1.85 mm holes at 4.70 mm. The middle hole (pin 2, common) is VBAT and the lower one VSW; the upper one is not connected. The switch stands square to the board, 26.6 mm from the board to the plunger's tip when out, and can go on either face. Which way round it is fitted decides whether pushed in is on: with pin 3 in the VSW hole, pushed in should be on (2-3), read from the datasheet's function table and not checked on a part.", "ratings": "Latching (push on, push off), 50,000 cycles, 3 mm travel, epoxy on the terminals only, no IP rating. Gold: 0.4 VA at 20 V, which is about 0.1 A at 4 V: enough for the bow build (about 93 mA), not the stern (about 180 mA). Silver: 3 A at 28 V DC.", "price": "2026-12-12: Newark has 2 of the M2RE at $9.86 each. Mouser lists both with none in stock: M2RE $6.10, M2QE $6.03, minimum 216, 12 weeks. JLCPCB does not list the M2 versions. A render with the switch fitted needs the footprint's 'not in position files' attribute cleared on a copy: it hides the model."}
+    "note": "Two lever switches fit SW1's position; both are momentary and held on by the lid. A third option, asked for by the user on 2026-12-12, is a latching push button in holes of its own. Fit one switch only. The push button is in no build (push_button.status).",
+    "standard": {
+      "mpn": "V-154-1C25",
+      "manufacturer": "Omron",
+      "fit": "Tabs bent down and soldered to SW1's two pads, as on the combined board."
+    },
+    "sealed": {
+      "mpn": "D2VW-5L3-1HS",
+      "manufacturer": "Omron (now sold as Aratas)",
+      "fit": "Same two M3 holes (22.2 mm) and the same simulated-roller lever position (operating position 18.7 +/- 1.2 mm, both datasheets). Its three solder terminals leave the hinge end about 5 mm above the board, over the back of J2: join COM and NO to SW1's pad 2 (VBAT) and pad 1 (VSW) with two insulated wires of about 30 and 40 mm, leave NC unused, and coat the terminal joints, which are outside its IP67 rating.",
+      "ratings": "IP67 excluding the terminals; silver alloy contacts, 5 A at 30 V DC; minimum load 160 mA at 5 V DC as a reference value, the same as the V-154.",
+      "price": "Mouser 653-D2VW-5L3-1HS: $5.65 each, $4.96 at 10, 1,670 in stock on 2026-12-12. JLCPCB C6010548: pre-order only, about $1.77."
+    },
+    "push_button": {
+      "status": "Dropped 2026-12-12 (user): the push button was wanted only as a cheaper switch than the sealed D2VW-5L3-1HS ($4.96 at 10), and no latching button in US stock beats that while carrying the stern current: those that fit the SW2 holes cost more (E-Switch 700CSP7B60M2QE $6.03, no stock, minimum 216; C&K 8161SHCQE2 $12.56), and the cheap ones (E-Switch TL2230, Alps SPPH, CW GPBS-850L, $0.75-2.38) are rated 100 mA and need other holes. The SW2 holes stay on the board, unused. Found on 2026-12-12: C&K 8060 series datasheet (Littelfuse, rev. 2024-04-16), read 2026-12-12: 8161 is SPDT On-On, push on push off; termination C has 1.27 x 0.76 mm pins at 4.70 mm (0.185 in) on a line, recommended holes 1.85 mm (0.073 in), the same as SW2; pin 2 is COMM in the middle, pin 1 at one end is made when pushed in (2-1), pin 3 when out (2-3), so pin 1 goes in the VSW hole. Silver (Q): 6 A at 120 V AC or 28 V DC; contact resistance below 20 milliohm at 2-4 V DC, 100 mA; 50,000 cycles; no minimum load stated. Case 12.70 x 6.86 mm, 11.43 mm high, 1.27 mm stand-off; H bushing 7.62 mm; S plunger with its 9.5 mm cap 18.03 mm above the case, so about 30.7 mm from the board, against about 26.6 mm for the 700C. Mouser 611-8161SHCQE2: 87 in stock, $14.56, $12.56 at 10 (2026-12-12). The 3D model on SW2 is still the 700C's",
+      "mpn": "C&K 8161SHCQE2 (silver contacts, in the push build since 2026-12-12: in stock in the US). The holes were drawn for the E-Switch 700CSP7B60M2QE (silver; the user chose silver for both lights on 2026-12-12), which had no US stock; gold 700CSP7B60M2RE and C&K 8161SHCBE2 suit the bow light only",
+      "manufacturer": "E-Switch",
+      "fit": "Holes only on the board: a board-only footprint, SW2, with no schematic symbol, on the battery face below J1 at x 121.5, y 73.3, 78.0 and 83.0 (KiCad coordinates), 1.85 mm holes at 4.70 mm. The middle hole (pin 2, common) is VBAT and the lower one VSW; the upper one is not connected. The switch stands square to the board, 26.6 mm from the board to the plunger's tip when out, and can go on either face. Which way round it is fitted decides whether pushed in is on: with pin 3 in the VSW hole, pushed in should be on (2-3), read from the datasheet's function table and not checked on a part.",
+      "ratings": "Latching (push on, push off), 50,000 cycles, 3 mm travel, epoxy on the terminals only, no IP rating. Gold: 0.4 VA at 20 V, which is about 0.1 A at 4 V: enough for the bow build (about 93 mA), not the stern (about 180 mA). Silver: 3 A at 28 V DC (also 3 A at 120 V AC, 1 A at 250 V AC). E-Switch's 700C sheet (2006 file, read 2026-12-12) gives no minimum load for either; contact resistance 20 milliohm. Its sister 700 series sheet measures that 20 milliohm at 2-4 V DC and 100 mA for both silver and gold, which is about the bow light's current, so the silver part should suit the bow light as well as the stern; not checked on a part.",
+      "price": "2026-12-12: Newark has 2 of the M2RE at $9.86 each. Mouser lists both with none in stock: M2RE $6.10, M2QE $6.03, minimum 216, 12 weeks. JLCPCB does not list the M2 versions. A render with the switch fitted needs the footprint's 'not in position files' attribute cleared on a copy: it hides the model."
+    }
   },
   "variant_of": {
     "board": "combined",
     "base_commit": "afaf12c",
     "note": "common/fab/variant_check.py compares this board with combined: parts, pins and nets from netlist.md, and footprint positions from the .kicad_pcb. Only the refs and nets listed here may differ. After porting a change from combined, set base_commit to the commit ported from.",
-    "differs": {"refs": ["J2", "R5", "R6", "SW1", "SW2", "D13"], "nets": ["CC1", "CC2", "GND", "VBUS", "VBAT", "VSW"]}
+    "differs": {
+      "refs": [
+        "J2",
+        "R5",
+        "R6",
+        "SW1",
+        "SW2",
+        "D13"
+      ],
+      "nets": [
+        "CC1",
+        "CC2",
+        "GND",
+        "VBUS",
+        "VBAT",
+        "VSW"
+      ]
+    }
   }
 }

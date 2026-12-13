@@ -2,9 +2,38 @@
 
 Traced from six photographs of a c.2012 RowKraft Beacon and drawn on the 55 x 109 mm outline measured on a real board (`common/enclosure/rowkraft_nav_board_2026-12-09.md`). It is a reference for the other designs, not a proposal.
 
-The KiCad project in `combined/kicad/` is in KiCad 10 format and is now the source: change it with Konnect, or the board with `common/fab/board_apply.py`, as `AGENTS.md` says. **Variants (2026-12-12, RX-11).** The board has three builds, all parts lists for the same gerbers, listed under `builds` in `combined/board.json`: `fab/bom.csv` is the bow light and matches the schematic, `fab/stern/bom.csv` is the stern light (twelve white LEDs, R1 and R2 8.25 ohm, RX-10), and `fab/jlcpcb/` is the bow light as JLCPCB assembles it. `combined_usbc/` is a second board, a copy of `combined/` with two build options on the one PCB (2026-12-12, RX-12): the USB-B socket J1 or a USB-C socket J2 with R5 and R6, and for SW1 either the original lever switch or the sealed D2VW-5L3-1HS on the same holes, wired to the same pads, or an E-Switch 700C latching push button in three holes marked SW2 below J1 (`switch_options` in its `board.json`). Fit J1 or J2, never both, and one switch only. `common/fab/variant_check.py` (also run by the pre-commit hook) checks that each variant differs from its base only in the parts its `board.json` lists. See `designs/README.md`, "Variants".
+The KiCad project in `combined/kicad/` is in KiCad 10 format and is now the source: change it with Konnect, or the board with `common/fab/board_apply.py`, as `AGENTS.md` says. **Variants (2026-12-12, RX-11, RX-12).** Two boards, each with several builds (parts lists for the one PCB): `combined/`, and `combined_usbc/`, a copy of it with holes for a USB-C socket and a push button as well. "Builds" below shows which build fits which part. The builds are listed under `builds` in each board's `board.json`, and `common/fab/variant_check.py` (also run by the pre-commit hook) checks that each board and build differs from its base only in the parts listed there. See `designs/README.md`, "Variants".
 
 It was first written by `gen/build.py` (KiCad 7, Linux); on 2026-12-12 it was converted to KiCad 10 and the generator was retired (RR-6), so `gen/build.py` now refuses to run. Running it would overwrite the hand-finished `bom.csv` and every later change.
+
+## Builds
+
+One column per build. Each parts list has a row for every part on its board; a part the build leaves out has Qty 0.
+
+|  | **bow** | **stern** | **jlcpcb** | **bow** | **usbb** | **sealed** | **stern** |
+|---|---|---|---|---|---|---|---|
+| Board | `combined/` | `combined/` | `combined/` | `combined_usbc/` | `combined_usbc/` | `combined_usbc/` | `combined_usbc/` |
+| Light | bow | stern | bow | bow | bow | bow | stern |
+| Parts list | [bom.csv](combined/fab/bom.csv) | [bom.csv](combined/fab/stern/bom.csv) | [bom.csv](combined/fab/jlcpcb/bom.csv) | [bom.csv](combined_usbc/fab/bom.csv) | [bom.csv](combined_usbc/fab/usbb/bom.csv) | [bom.csv](combined_usbc/fab/sealed/bom.csv) | [bom.csv](combined_usbc/fab/stern/bom.csv) |
+| Render | [USB face](combined/fab/render_usb_face.png), [battery face](combined/fab/render_battery_face.png) | as bow (clear LED model) | [USB face](combined/fab/jlcpcb/render_usb_face.png), [battery face](combined/fab/jlcpcb/render_battery_face.png) | [USB face](combined_usbc/fab/render_usb_face.png), [battery face](combined_usbc/fab/render_battery_face.png) | [USB face](combined_usbc/fab/usbb/render_usb_face.png), [battery face](combined_usbc/fab/usbb/render_battery_face.png) | as bow (no model of this switch) | as bow (clear LED model) |
+| D1-D6 (battery face) | green, Cree C5SMF-GJE-CW34Q7T2 | white, Cree C535A-WJN-CU0W0231 | green, TOGIALED TJ-L5FCMXHTCGSFLC2G-A5 (C331033) | green, Cree C5SMF-GJE-CW34Q7T2 | green, Cree C5SMF-GJE-CW34Q7T2 | green, Cree C5SMF-GJE-CW34Q7T2 | white, Cree C535A-WJN-CU0W0231 |
+| D7-D12 (USB face) | red, Cree C5SMF-RJE-CU14QBB2 | white, Cree C535A-WJN-CU0W0231 | red, Cree C5SMF-RJE-CU14QBB2 | red, Cree C5SMF-RJE-CU14QBB2 | red, Cree C5SMF-RJE-CU14QBB2 | red, Cree C5SMF-RJE-CU14QBB2 | white, Cree C535A-WJN-CU0W0231 |
+| R1 | 47 ohm | 8.25 ohm | 47 ohm (C119150) | 47 ohm | 47 ohm | 47 ohm | 8.25 ohm |
+| R2 | 33 ohm | 8.25 ohm | 33 ohm | 33 ohm | 33 ohm | 33 ohm | 8.25 ohm |
+| D13 | yellow, Kingbright WP7113SYD | yellow, Kingbright WP7113SYD | yellow, Everlight 333-2UYD/S530-A3-L (C88602) | yellow, Kingbright WP7113SYD | yellow, Kingbright WP7113SYD | yellow, Kingbright WP7113SYD | yellow, Kingbright WP7113SYD |
+| J1 | USB-B, Mill-Max 897-43-004-90-000000 | USB-B, Mill-Max 897-43-004-90-000000 | USB-B, Mill-Max 897-43-004-90-000000, by hand afterwards | not fitted | USB-B, Mill-Max 897-43-004-90-000000 | not fitted | not fitted |
+| J2 | not on this board | not on this board | not on this board | USB-C, Amphenol 12401598E4#2A | not fitted | USB-C, Amphenol 12401598E4#2A | USB-C, Amphenol 12401598E4#2A |
+| R5, R6 | not on this board | not on this board | not on this board | 5.1 kohm 0805 | not fitted | 5.1 kohm 0805 | 5.1 kohm 0805 |
+| SW1 | lever, Omron V-154-1C25 | lever, Omron V-154-1C25 | lever, Omron V-154-1C25, by hand afterwards | lever, Omron V-154-1C25 | lever, Omron V-154-1C25 | sealed lever, Omron D2VW-5L3-1HS, wired to SW1's pads | lever, Omron V-154-1C25 |
+| SW2 | not on this board | not on this board | not on this board | not fitted | not fitted | not fitted | not fitted |
+| BT1 | Jauch LP523450JU+PCM | the same | the same, by hand afterwards | the same | the same | the same | the same |
+
+- **In every build:** C1 and C2 (Rubycon 25TWL10MEFC5X11), R3 (3.3 kohm), R4 (2.0 kohm) and U1 (MCP73831T-2ACI/OT).
+- **Socket:** fit J1, or J2 with R5 and R6, never both.
+- **Switch:** one only. `switch_options` in `combined_usbc/board.json` says how the sealed switch is fitted. The SW2 holes are for a latching push button that no build fits: dropped on 2026-12-12, because none in US stock was cheaper than the sealed lever switch and still carried the stern light's current (`switch_options.push_button`).
+- **Stern light with another socket or switch:** take the D1-D12, R1 and R2 rows from a stern list and the rest from that build's list.
+- **Renders** show only the parts the build fits, from copies of the boards. The `jlcpcb` render is the board as JLCPCB delivers it, before BT1, J1 and SW1 are fitted. The cell BT1 has no model in any of them, and KiCad's model of the yellow LED D13 is red.
+- **`combined_usbc/` has parts lists only:** no gerbers, position file or quote yet, so no JLCPCB build.
 
 ## What the photos show
 - White two-layer board. It stands upright along a diameter of the tube, USB and switch end under the lid, so the LEDs look abeam.
@@ -46,7 +75,7 @@ Rectified photos with a grid are in `reference/`. The grid assumes a 50.8 x 101.
 | SW1 fallback | Omron D3V-164-1C25 | Same outline and stainless lever, 16 A silver | TME; Digi-Key number not found |
 | SW1 sealed option | Omron D2VW-5L3-1HS | IP67, stainless lever, solder terminals | Digi-Key, Mouser |
 
-Why silver contacts: the LEDs draw 130-600 mA depending on the design. Gold-contact versions (VX-014, D3V-014, Honeywell V7-1S17D8-263) are rated only 0.1 A, and the Honeywell lever is plain steel. Omron's recommended minimum for silver is 160 mA at 5 V, so this board at about 130-180 mA sits right at that limit.
+Why silver contacts: the LEDs draw 130-600 mA depending on the design. Gold-contact versions (VX-014, D3V-014, Honeywell V7-1S17D8-263) are rated only 0.1 A, and the Honeywell lever is plain steel. Omron's recommended minimum for silver is 160 mA at 5 V. The original board drew about 180 mA, just over it; the bow builds now draw about 87-93 mA on a full cell and less as it runs down, under it, while the stern build's 230 mA is over it (`sim/runtime_model.py`, which prints each build's current against every switch option, 2026-12-12). Below the minimum, silver contacts can build up a film and switch unreliably in time, so watch the bow builds' switches in use; a gold-contact switch would suit the bow builds but not the stern (the gold 700C is rated 96 mA at a full cell).
 
 ## BOM (checked 2026-12-12)
 `combined/fab/bom.csv` now names a real part for every line. Sources, all read on 2026-12-12:
@@ -101,9 +130,10 @@ KiCad 10, 2026-12-12, after the conversion:
 |---|---|
 | `gen/build.py` | Retired 2026-12-12: wrote the first version of `combined/` (KiCad 7). Kept for the record; it refuses to run |
 | `combined/kicad/` | KiCad 10 project, `RowKraft.pretty` (switch and cell footprints), `netlist.md`, `schematic.png`, `schematic.pdf`, `board_top.svg` (USB face), `board_bottom.svg` (battery face) |
-| `combined/fab/` | `gerbers.zip`, `bom.csv` (bow build, matches the schematic), `drc_report.txt`, the quote and the parts studies |
+| `combined/fab/` | `gerbers.zip`, `bom.csv` (bow build, matches the schematic) and its renders, `drc_report.txt`, the quote and the parts studies |
 | `combined/fab/stern/` | `bom.csv` for the stern build (RX-10); same gerbers |
 | `combined/fab/jlcpcb/` | The JLCPCB-assembled bow build: `bom.csv`, `cpl.csv`, `gerbers.zip` |
-| `combined_usbc/` | Board variant of `combined/` for a USB-C socket: `board.json` (`variant_of`, with the parts and nets allowed to differ) and the KiCad project, with J2, R5, R6 and the SW2 holes added (RX-12). `3dmodels/make_700c_model.py` draws the push button. No fab files yet |
-| `sim/` | `runtime_model.py`, the run-time model (moved from the deleted assemblyRequired design, 2026-12-12) |
+| `combined_usbc/` | Board variant of `combined/` for a USB-C socket: `board.json` (`variant_of`, with the parts and nets allowed to differ) and the KiCad project, with J2, R5, R6 and the SW2 holes added (RX-12). `3dmodels/make_700c_model.py` draws the push button. |
+| `combined_usbc/fab/` | `bom.csv` for its bow build, and `usbb/`, `sealed/` and `stern/` for the others, with renders ("Builds"). No gerbers yet |
+| `sim/` | `runtime_model.py`, the run-time model (moved from the deleted assemblyRequired design, 2026-12-12): every build with `--build original|bow|jlcpcb|stern`, the 18650 study with `--study 18650`, and each build's switch current against the switch options |
 | `reference/` | Rectified photos of the RowKraft board; unrectified photos of the Water Buffalo predecessor board |

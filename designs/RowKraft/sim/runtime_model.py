@@ -1,24 +1,50 @@
 """Runtime model for the RowKraft-pattern lights: a Li-ion cell feeding resistor-ballasted red and green LEDs.
 
-    python designs/RowKraft/sim/runtime_model.py
+    python designs/RowKraft/sim/runtime_model.py                    every build, then the 18650 study
+    python designs/RowKraft/sim/runtime_model.py --build stern      one build (repeatable): original, bow, jlcpcb, stern
+    python designs/RowKraft/sim/runtime_model.py --study 18650      only the protected-18650 study
 
-Prints, for the original RowKraft board and for the protected-18650 cases (the assemblyRequired design, deleted
-2026-12-12; its files are in git history), the starting current, the mean current per
-colour, the hours until the cell reaches 3.0 V under load and the hours until green falls to a quarter of its
-starting current. Writes nothing. The LED curves are generic fits (red AlInGaP about 2.07 V at 20 mA, green InGaN
-about 3.25 V at 20 mA) and the cell curve is a low-rate NCR18650GA-style open-circuit curve, so read the results
-as +/-15 %. The protected cell is modelled as 3350 mAh with 0.15 ohm including its protection board, plus
-0.2 ohm for the PTC fuse F1 (Bourns MF-R110, about 0.1-0.31 ohm). Also prints the worst green LED current on a full
-cell for a low-voltage batch (forward voltage 0.35 V under the typical curve), against the C5SMF-GJF's 35 mA maximum.
-Takes no arguments.
+The builds are the RowKraft board's parts lists (designs/RowKraft/combined/board.json, "builds"; the USB-C board,
+combined_usbc, takes the same LED builds): each bank is six LEDs in parallel on one resistor, on the 1000 mAh cell
+with 0.2 ohm in the cell and switch.
+  original  as photographed: red bank on 15 ohm, green on 27 ohm, the original's LEDs
+  bow       fab/bom.csv: Cree C5SMF-RJE red on R2 33 ohm, Cree C5SMF-GJE green on R1 47 ohm (green curve 0.3 V up)
+  jlcpcb    fab/jlcpcb/bom.csv: Cree red on 33 ohm, TOGIALED straw-hat green C331033 on 47 ohm (RX-7)
+  stern     fab/stern/bom.csv: Cree C535A-WJN white in all twelve places, R1 and R2 8.25 ohm (white 3.2 V at 20 mA)
+For each build it prints the starting current, the mean current per bank, the hours until the cell reaches 3.0 V
+under load and the hours until the second bank falls to a quarter of its starting current, then the current the
+power switch carries on a full cell against each switch option's rating (combined_usbc/board.json,
+"switch_options").
+
+The 18650 study is the protected-18650 cases of the assemblyRequired design (deleted 2026-12-12; its files are in git
+history): 3350 mAh with 0.15 ohm including its protection board, plus 0.2 ohm for the PTC fuse F1 (Bourns MF-R110,
+about 0.1-0.31 ohm), and the worst green LED current on a full cell for a low-voltage batch (forward voltage 0.35 V
+under the typical curve), against the C5SMF-GJF's 35 mA maximum.
+
+Writes nothing. The LED curves are generic fits (red AlInGaP about 2.07 V at 20 mA, green InGaN about 3.25 V at
+20 mA, shifted per build as above) and the cell curve is a low-rate NCR18650GA-style open-circuit curve, so read the
+results as +/-15 %.
 """
 import sys
 
-if __name__ == "__main__" and {"-h", "--help"} & set(sys.argv[1:]):
-    print(__doc__)
-    sys.exit()
-if __name__ == "__main__" and sys.argv[1:]:
-    sys.exit(f"unknown arguments: {' '.join(sys.argv[1:])} (see --help)")
+BUILDS = ('original', 'bow', 'jlcpcb', 'stern')
+STUDIES = ('18650',)
+if __name__ == "__main__":
+    if {"-h", "--help"} & set(sys.argv[1:]):
+        print(__doc__)
+        sys.exit()
+    ARGS = {'build': [], 'study': []}
+    rest = sys.argv[1:]
+    while rest:
+        key, rest = rest[0], rest[1:]
+        name = key[2:] if key.startswith('--') else ''
+        if name not in ARGS or not rest:
+            sys.exit(f"unknown or incomplete argument: {key} (see --help)")
+        value, rest = rest[0], rest[1:]
+        allowed = BUILDS if name == 'build' else STUDIES
+        if value not in allowed:
+            sys.exit(f"--{name} {value}: choose from {', '.join(allowed)}")
+        ARGS[name].append(value)
 
 import math
 
@@ -36,25 +62,60 @@ def i_led(m,v,r):
         if vf(m,mid)+mid*r<v: lo=mid
         else: hi=mid
     return lo
-def run(cap_mah,n_red,r_red,n_grn,r_grn,r_int=0.12,shared=False,v_end=3.0,dt=30):
+def run(cap_mah,n_red,r_red,n_grn,r_grn,r_int=0.12,shared=False,v_end=3.0,dt=30,red=None,grn=None):
+    red=red or RED; grn=grn or GRN
     q=0;t=0;log=[]
     while True:
         dod=100*q/cap_mah; e=ocv(dod); v=e
         for _ in range(30):
-            if shared: ir=i_led(RED,v,r_red*n_red)*n_red; ig=i_led(GRN,v,r_grn*n_grn)*n_grn
-            else: ir=i_led(RED,v,r_red)*n_red; ig=i_led(GRN,v,r_grn)*n_grn
+            if shared: ir=i_led(red,v,r_red*n_red)*n_red; ig=i_led(grn,v,r_grn*n_grn)*n_grn
+            else: ir=i_led(red,v,r_red)*n_red; ig=i_led(grn,v,r_grn)*n_grn
             v=e-(ir+ig)*r_int
         if v<v_end or dod>=100 or t>40*3600: break
         log.append((t/3600,v,ir,ig)); q+=(ir+ig)*1000*dt/3600; t+=dt
     return log
-def report(name,log,n_red,n_grn):
+def report(name,log,n_red,n_grn,banks=('red','green')):
     h=log[-1][0]; ar=sum(l[2] for l in log)/len(log); ag=sum(l[3] for l in log)/len(log)
-    # "useful" runtime: green current still >= 25 % of its starting value
+    # "useful" runtime: the second (green) bank's current still >= 25 % of its starting value
     g0=log[0][3]; hu=next((l[0] for l in log if l[3]<0.25*g0),h)
-    print('%-34s start %3.0f mA (red %4.1f/LED, green %4.1f/LED) | mean red %5.1f mA, green %5.1f mA | to cut-off %4.1f h | green >=25%% for %4.1f h'%(name,(log[0][2]+log[0][3])*1000,log[0][2]/n_red*1000,log[0][3]/n_grn*1000,ar*1000,ag*1000,h,hu))
+    a,b=banks
+    print('%-34s start %3.0f mA (%s %4.1f/LED, %s %4.1f/LED) | mean %s %5.1f mA, %s %5.1f mA | to cut-off %4.1f h | %s >=25%% for %4.1f h'%(name,(log[0][2]+log[0][3])*1000,a,log[0][2]/n_red*1000,b,log[0][3]/n_grn*1000,a,ar*1000,b,ag*1000,h,b,hu))
     return h,hu
+
+# RowKraft builds: (label, red-position bank: curve, LEDs, ohms; green-position bank: curve, LEDs, ohms; bank names)
+GJE = (GRN[0] + 0.3,) + GRN[1:]              # Cree C5SMF-GJE green, 0.3 V above the generic InGaN curve (RX-6)
+WHITE = (GRN[0] - 0.05,) + GRN[1:]           # Cree C535A-WJN white, 3.2 V at 20 mA (stern_white.md)
+BUILD = {
+    'original': ('original, 6R/15R + 6G/27R', RED, 6, 15, GRN, 6, 27, ('red', 'green')),
+    'bow':      ('bow, Cree 6R/33R + Cree 6G/47R', RED, 6, 33, GJE, 6, 47, ('red', 'green')),
+    'jlcpcb':   ('jlcpcb, Cree 6R/33R + TOGI 6G/47R', RED, 6, 33, GRN, 6, 47, ('red', 'green')),
+    'stern':    ('stern, 6W/8.25R + 6W/8.25R', WHITE, 6, 8.25, WHITE, 6, 8.25, ('R2 white', 'R1 white')),
+}
+V_FULL = 4.18                                # open-circuit voltage across the switch on a full cell
+SWITCHES = (                                 # combined_usbc/board.json "switch_options"
+    ('V-154-1C25 lever (silver)', 'min', 0.160, 'recommended minimum 160 mA at 5 V DC'),
+    ('D2VW-5L3-1HS sealed lever (silver)', 'min', 0.160, 'recommended minimum 160 mA at 5 V DC'),
+    ('700CSP7B60M2RE push button (gold)', 'max', 0.4 / V_FULL, 'rated 0.4 VA, so %.0f mA at %.2f V' % (400 / V_FULL, V_FULL)),
+    ('700CSP7B60M2QE push button (silver)', 'max', 3.0, 'rated 3 A at 28 V DC'),
+)
+
+def run_build(key):
+    label, red, nr, rr, grn, ng, rg, banks = BUILD[key]
+    log = run(1000, nr, rr, ng, rg, r_int=0.2, shared=True, red=red, grn=grn)
+    report('RowKraft 1000 mAh, ' + label, log, nr, ng, banks)
+    i_sw = log[0][2] + log[0][3]
+    for name, kind, limit, why in SWITCHES:
+        ok = i_sw <= limit if kind == 'max' else i_sw >= limit
+        verdict = 'within' if ok else ('OVER' if kind == 'max' else 'below')
+        print('    switch %-36s %3.0f mA on a full cell: %s (%s)' % (name, i_sw * 1000, verdict, why))
+    return log
+
 if __name__ == '__main__':
-    report('RowKraft 1000 mAh, 6R/15R + 6G/27R', run(1000, 6, 15, 6, 27, r_int=0.2, shared=True), 6, 6)
+    builds = ARGS['build'] or ([] if ARGS['study'] else list(BUILDS))
+    for key in builds:
+        run_build(key)
+    if ARGS['build'] and not ARGS['study']:
+        sys.exit()
     R_CELL, R_FUSE = 0.15, 0.2
     LOW_GRN = (GRN[0] - 0.35,) + GRN[1:]
     for n in (6, 8, 10, 12):

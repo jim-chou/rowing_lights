@@ -20,6 +20,10 @@ ngspice transients run through KiCad 10's bundled `ngspice.dll` (`common/sim/ngs
 
 `drivers.py` here is this design's own driver model; `common/sim/drivers.py` reads the preliminary design's single-string layout.
 
+## Update 2026-12-12: rounded corners and moved fiducials (DL-26, DL-27)
+
+`paths.py`, `thermal.py`, `brightness.py`, `range_levels.py` and `match_ntc.py` were run again on the board with 3.7 mm corners and the fiducials moved. Nothing of note moved: copper drops by 0.01 mV or less, temperatures by 0.8 °C or less (U3 about 0.6 °C cooler), light and green-over-red by 0.01 or less. `revpol.py` and `hotplug.py` print the same results as before. The circuit did not change, so `drivers.py`, `swap.py`, `ringing.py`, `emi.py` and `screens.py` were not rerun.
+
 ## Update 2026-12-11, later: port side tidied (DL-24)
 
 `paths.py`, `thermal.py`, `brightness.py`, `range_levels.py` and `match_ntc.py` were run again on the new copper, and the results files are from that run. Copper from the cell to the drivers drops 28 mV in nav (35 mV before) and 26 mV in stern (39 mV). While charging, the hottest track rises 5 °C and no via carries more than 0.50 A. Temperatures of the LEDs and the cell moved by about 1 °C or less and the light by about 1 % or less. The circuit and the LED positions did not change, so the other scripts were not rerun.
