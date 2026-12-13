@@ -1,15 +1,20 @@
 {
   "name": "combined_usbc",
-  "title": "RowKraft Beacon board, USB-C",
-  "description": "The RowKraft board with a USB-C socket in place of the USB-B J1. Everything else stays as on the combined board.",
-  "status": "Copied from combined/kicad on 2026-12-12 (base_commit). The USB-C socket is not drawn yet, so the board is still identical to combined. No fab files yet.",
+  "title": "RowKraft Beacon board, USB-B or USB-C, lever switch plain or sealed",
+  "description": "The RowKraft board with two build options on one PCB: the USB-B socket J1 or a USB-C socket J2 (with R5, R6), and for SW1 the original lever switch or the sealed Omron/Aratas D2VW-5L3-1HS on the same holes. Everything else stays as on the combined board.",
+  "status": "Laid out 2026-12-12 (RX-12): J2 (Amphenol 12401598E4#2A) with R5, R6 5.1k beside J1; SW1 moved 0.5 mm and D13 10.5 mm. ERC 0; DRC shows only what the combined board already had. Fit J1 or J2+R5+R6, never both. SW1 is the V-154-1C25 or, as a build option with no board change, the sealed D2VW-5L3-1HS (see switch_options). A toggle SW2 was drawn and removed the same day. No fab files yet.",
   "per_boat": 1,
   "kicad": "kicad/RowKraft.kicad_pro",
   "renders": {"usb_face": "kicad/board_top.svg", "battery_face": "kicad/board_bottom.svg"},
+  "switch_options": {
+    "note": "Two parts fit SW1's position; both are momentary lever switches held on by the lid. Chosen by the user 2026-12-12 after a toggle and latching push buttons were looked at and dropped.",
+    "standard": {"mpn": "V-154-1C25", "manufacturer": "Omron", "fit": "Tabs bent down and soldered to SW1's two pads, as on the combined board."},
+    "sealed": {"mpn": "D2VW-5L3-1HS", "manufacturer": "Omron (now sold as Aratas)", "fit": "Same two M3 holes (22.2 mm) and the same simulated-roller lever position (operating position 18.7 +/- 1.2 mm, both datasheets). Its three solder terminals leave the hinge end about 5 mm above the board, over the back of J2: join COM and NO to SW1's pad 2 (VBAT) and pad 1 (VSW) with two insulated wires of about 30 and 40 mm, leave NC unused, and coat the terminal joints, which are outside its IP67 rating.", "ratings": "IP67 excluding the terminals; silver alloy contacts, 5 A at 30 V DC; minimum load 160 mA at 5 V DC as a reference value, the same as the V-154.", "price": "Mouser 653-D2VW-5L3-1HS: $5.65 each, $4.96 at 10, 1,670 in stock on 2026-12-12. JLCPCB C6010548: pre-order only, about $1.77."}
+  },
   "variant_of": {
     "board": "combined",
     "base_commit": "cff23e1",
-    "note": "common/fab/variant_check.py compares this board with combined: parts, pins and nets from netlist.md, and footprint positions from the .kicad_pcb. Only the refs and nets listed here may differ. When the USB-C socket is drawn, list J1, the CC resistors and their nets. After porting a change from combined, set base_commit to the commit ported from.",
-    "differs": {"refs": [], "nets": []}
+    "note": "common/fab/variant_check.py compares this board with combined: parts, pins and nets from netlist.md, and footprint positions from the .kicad_pcb. Only the refs and nets listed here may differ. After porting a change from combined, set base_commit to the commit ported from.",
+    "differs": {"refs": ["J2", "R5", "R6", "SW1", "D13"], "nets": ["CC1", "CC2", "GND", "VBUS"]}
   }
 }

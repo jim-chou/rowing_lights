@@ -4,7 +4,7 @@ Generated from `RowKraft.kicad_sch` by `common/fab/netlist_md.py`. Do not edit b
 
 Net names are as KiCad gives them, without the leading `/` of local labels. A pin is written `REF.PIN` and, where the symbol names it, `REF.PIN (NAME)`. Auto-named nets (`Net-(...)`) are wired connections with no label.
 
-23 parts, 9 nets.
+26 parts, 11 nets.
 
 ## Parts
 
@@ -42,6 +42,8 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
   - pins: 1 K → STAT; 2 A → CHG_A
 - **J1** · USB-B · LCSC C3197714 · MPN 897-43-004-90-000000 · Manufacturer Mill-Max · `Connector_USB:USB_B_OST_USB-B1HSxx_Horizontal`
   - pins: 1 VBUS → VBUS; 2 D- → not connected; 3 D+ → not connected; 4 GND → GND; 5 Shield → GND
+- **J2** · USB-C · LCSC C3197666 · MPN 12401598E4#2A · Manufacturer Amphenol ICC · `RowKraft:USB_C_Receptacle_Amphenol_12401598E4-2A`
+  - pins: A1 GND → GND; A4 VBUS → VBUS; A5 CC1 → CC1; A9 VBUS → VBUS; A12 GND → GND; B1 GND → GND; B4 VBUS → VBUS; B5 CC2 → CC2; B9 VBUS → VBUS; B12 GND → GND; SH SHIELD → GND
 - **R1** · 47R · `Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal`
   - pins: 1 → VSW; 2 → GRN_A
 - **R2** · 33R · `Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal`
@@ -50,6 +52,12 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
   - pins: 1 → VBUS; 2 → CHG_A
 - **R4** · 2k0 · `Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal`
   - pins: 1 → PROG; 2 → GND
+- **R5** · 5.1k · LCSC C27834 · MPN 0805W8F5101T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → CC1; 2 → GND
+- **R6** · 5.1k · LCSC C27834 · MPN 0805W8F5101T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → CC2; 2 → GND
 - **SW1** · V-154-1C25 · LCSC C5123508 · MPN V-154-1C25 · Manufacturer Omron · `RowKraft:SW_Vsize_Flat_Bottom`
   - pins: 1 A → VSW; 2 B → VBAT; 3 C → not connected
 - **U1** · MCP73831T-2ACI/OT · MPN MCP73831T-2ACI/OT · Manufacturer Microchip · `Package_TO_SOT_SMD:SOT-23-5`
@@ -57,12 +65,14 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 
 ## Nets
 
+- **CC1** (2): J2.A5 (CC1), R5.1
+- **CC2** (2): J2.B5 (CC2), R6.1
 - **CHG_A** (2): D13.2 (A), R3.2
-- **GND** (19): BT1.2 (-), C1.2, C2.2, D1.1 (K), D2.1 (K), D3.1 (K), D4.1 (K), D5.1 (K), D6.1 (K), D7.1 (K), D8.1 (K), D9.1 (K), D10.1 (K), D11.1 (K), D12.1 (K), J1.4 (GND), J1.5 (Shield), R4.2, U1.2 (V_{SS})
+- **GND** (26): BT1.2 (-), C1.2, C2.2, D1.1 (K), D2.1 (K), D3.1 (K), D4.1 (K), D5.1 (K), D6.1 (K), D7.1 (K), D8.1 (K), D9.1 (K), D10.1 (K), D11.1 (K), D12.1 (K), J1.4 (GND), J1.5 (Shield), J2.A1 (GND), J2.A12 (GND), J2.B1 (GND), J2.B12 (GND), J2.SH (SHIELD), R4.2, R5.2, R6.2, U1.2 (V_{SS})
 - **GRN_A** (7): D1.2 (A), D2.2 (A), D3.2 (A), D4.2 (A), D5.2 (A), D6.2 (A), R1.2
 - **PROG** (2): R4.1, U1.5 (PROG)
 - **RED_A** (7): D7.2 (A), D8.2 (A), D9.2 (A), D10.2 (A), D11.2 (A), D12.2 (A), R2.2
 - **STAT** (2): D13.1 (K), U1.1 (STAT)
 - **VBAT** (4): BT1.1 (+), C2.1, SW1.2 (B), U1.3 (V_{BAT})
-- **VBUS** (4): C1.1, J1.1 (VBUS), R3.1, U1.4 (V_{DD})
+- **VBUS** (8): C1.1, J1.1 (VBUS), J2.A4 (VBUS), J2.A9 (VBUS), J2.B4 (VBUS), J2.B9 (VBUS), R3.1, U1.4 (V_{DD})
 - **VSW** (3): R1.1, R2.1, SW1.1 (A)
