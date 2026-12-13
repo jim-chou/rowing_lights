@@ -8,17 +8,17 @@ generator: "python report/review_summary.py"
 
 # AI-Human Review
 
-19 sessions, Dec 5, 11:11 am to Dec 13, 6:42 am, 2026
+20 sessions, Dec 5, 11:11 am to Dec 13, 9:01 am, 2026
 
 How Jim and the AI (Claude) worked together on the boat light boards: the major design changes, who waited for whom, and what the messages were for. Over the week the AI waited a little longer than it worked.
 
 | What | Amount |
 | --- | --- |
-| AI working, Jim possibly waiting | 55.0 h |
+| AI working, Jim possibly waiting | 55.3 h |
 | AI waiting, in gaps under 2 hours | 63.0 h |
-| Longer breaks (16, eight nights among them) | 69.6 h |
+| Longer breaks (17, eight nights among them) | 71.6 h |
 | Typical AI turn / typical reply time | 33 s / 47 s |
-| Messages from Jim / AI turns | about 1,287 / 1,260 |
+| Messages from Jim / AI turns | about 1,291 / 1,265 |
 
 **Contents**
 
@@ -28,7 +28,7 @@ How Jim and the AI (Claude) worked together on the boat light boards: the major 
 
 Dates and times are when each change was saved to the project.
 
-**Idea** says where each change came from: Human means Jim specified it, AI means an AI review raised it and Jim approved it, and Joint means one side set the need or found the fault and the other chose the form. Fable 5.2 sorted them from the messages and records: 21 human, 3 AI, 15 joint. It is a judgement, and a few could go either way.
+**Idea** says where each change came from: Human means Jim specified it, AI means an AI review raised it and Jim approved it, and Joint means one side set the need or found the fault and the other chose the form. Fable 5.2 sorted them from the messages and records: 21 human, 3 AI, 16 joint. It is a judgement, and a few could go either way.
 
 ### First board (preliminary design)
 
@@ -88,6 +88,7 @@ Dates and times are when each change was saved to the project.
 | When | Change | Idea | Notes |
 | --- | --- | --- | --- |
 | Dec 13, 6:38 am | **RowKraft circuit on a protected 18650** | Human | RowKraft's switch and sockets with the d18650's cell, 12 red and 12 green LEDs for an 8 hour runtime, and a surface-mount variant to compare costs. |
+| Dec 13, about 9 am | **Faster charger, 1.35 A** | Joint | Jim asked for the cell maker's recommended charge current or 80% of its limit. RowKraft's charger stops at 0.5 A, so the AI swapped in the 18650 board's switching charger: a full charge in about 3 hours instead of 8. Not yet committed or re-quoted. |
 
 ## Day by day
 
@@ -103,7 +104,7 @@ Dates and times are when each change was saved to the project.
 | Dec 10 | 167 | 11.0 h | 5.7 h | Heat and brightness study, 8 hour and mode jumpers, cheaper parts ($261.90 for 10 boards), flush USB-C sockets. First outside AI review. |
 | Dec 11 | 91 | 3.7 h | 10.6 h | Layout turned round so red and green face the right sides. Port side tidied and rewired, wide-track corners rounded. Two Fable reviews: what to check before ordering, and how to work faster. A script now makes board changes on a checked copy. Repository made public. Schematic redrawn by Fable. |
 | Dec 12 | 183 | 7.5 h | 6.4 h | RowKraft board reverse-engineered, moved to KiCad 10, quoted and given stern, USB-C and switch variants. Parts and landed-cost reports. RowKraft tube measured and photographed. |
-| Dec 13 | 10 | 0.9 h | 0.3 h | Models on the measured tube, updatedSimple design. Counted until 6:42 am. |
+| Dec 13 | 14 | 1.2 h | 0.3 h | Models on the measured tube, updatedSimple design and its faster charger. RowKraft USB-C board quoted at JLCPCB and priced at OSH Park's rates. Counted until 9:01 am. |
 
 ## What the messages were for
 
@@ -112,13 +113,13 @@ One goal per message, sorted by the AI after reading them, so the split is appro
 | Goal | Messages |
 | --- | --- |
 | Decisions and approvals | 243 |
-| Tools and housekeeping | 156 |
+| Tools and housekeeping | 157 |
 | Documents, report, pictures | 138 |
 | Unblocking the AI | 120 |
-| New needs | 116 |
+| New needs | 117 |
 | Layout and looks | 113 |
 | Checks and reviews | 108 |
-| Cost and parts | 103 |
+| Cost and parts | 105 |
 | Questions | 103 |
 | Corrections and undo | 87 |
 
@@ -131,10 +132,10 @@ One goal per message, sorted by the AI after reading them, so the split is appro
 
 ## Where Jim waited
 
-- Most turns were short: 772 took under a minute. But 161 turns of 5 minutes or more took 38.6 of the 55 hours.
+- Most turns were short: 775 took under a minute. But 163 turns of 5 minutes or more took 39.0 of the 55 hours.
 - The longest were the brightness and jumper study (108 min), turning the layout round (101 min), matching the RowKraft switch model to the photos (83 min, in a side session) and one on Dec 6 (79 min).
 - Up to Dec 11, Jim was probably present for 24 to 33 of those hours, judged by how soon they replied.
-- 243 messages were sent while the AI was still working in some session.
+- 247 messages were sent while the AI was still working in some session.
 
 ## What held the AI up
 
@@ -161,4 +162,4 @@ Counted in the main session up to Dec 11, apart from the approval cards and ques
 
 ## How it was measured
 
-From the time stamps in the histories of all 19 sessions of the project (only the main session before Dec 13). Sessions can run at once: AI working time is the time when any session was working, and waiting is the time when none was, so nothing is counted twice. A gap counts as waiting even if Jim was reading, testing or doing KiCad work. Briefs one session wrote to start another are not counted as Jim's messages. Up to Dec 11, about 2.7 h of the gaps had helper agents running.
+From the time stamps in the histories of all 20 sessions of the project (only the main session before Dec 13). Sessions can run at once: AI working time is the time when any session was working, and waiting is the time when none was, so nothing is counted twice. A gap counts as waiting even if Jim was reading, testing or doing KiCad work. Briefs one session wrote to start another are not counted as Jim's messages. Up to Dec 11, about 2.7 h of the gaps had helper agents running.
