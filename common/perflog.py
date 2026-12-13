@@ -6,9 +6,9 @@ it has parsed its arguments (so --help and --version never log) and before its h
 the clock starts when this module is imported:
 
     if __name__ == "__main__":
-        ARGS = _parse_args()
         sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "common"))
         import perflog  # noqa: E402  (starts the clock)
+        ARGS = perflog.parse(_parse_args, __file__, VERSION)   # a refused command line is logged too
 
     import numpy as np          # heavy imports come after
     ...
@@ -30,6 +30,10 @@ before run() took 0.05 s or more), work, exit, host, and commit (git HEAD) with 
 the text in "error"), or "error" for an exception or KeyboardInterrupt, with a short message in
 "error"; the exception is re-raised after recording. If the log cannot be written, one warning line
 goes to stderr and the script carries on. Set the environment variable PERFLOG=0 to turn logging off.
+
+parse() runs the script's argument parser: when it refuses the command line (argparse exits with code 2),
+it writes a record with that exit code and argparse's message in "error", then exits as before; --help
+and --version (exit 0) are not recorded.
 """
 import json
 import os
@@ -40,7 +44,7 @@ import threading
 import time
 from datetime import datetime
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG = os.path.join(ROOT, ".perf", "runs.jsonl")
@@ -162,6 +166,7 @@ class Run:
         self._phase = None
         self._phase_t = None
         self._ctx = {}
+        self.error = None       # a message for the record when the exit itself carries none
         self._thread = None
         self._enabled = os.environ.get("PERFLOG", "").strip().lower() not in ("0", "off", "no", "false")
         now = time.perf_counter()
@@ -236,6 +241,8 @@ class Run:
         rec = {"ts": self._ts, "script": _rel(self.script), "version": self.version, "args": list(sys.argv[1:]),
                "wall_s": round(wall, 3), "cpu_s": round(cpu, 3), "peak_rss_mb": rss,
                "phases": {k: round(v, 3) for k, v in self.phases.items()}, "work": self.work, "exit": code}
+        if error is None and self.error:
+            error = self.error
         if error is not None:
             rec["error"] = " ".join(error.split())[:200]
         if self._thread is not None:
@@ -253,3 +260,45 @@ class Run:
 def run(script, version):
     """The record for one run of `script` (pass __file__) at `version`:  with run(__file__, VERSION) as rec: ..."""
     return Run(script, version)
+
+
+class _Tee:
+    """Passes writes on to a stream and keeps a copy of the text."""
+
+    def __init__(self, stream):
+        self.stream, self.text = stream, []
+
+    def write(self, data):
+        try:
+            self.text.append(str(data))
+        except Exception:
+            pass
+        return self.stream.write(data)
+
+    def __getattr__(self, name):
+        return getattr(self.stream, name)
+
+
+def parse(parse_args, script, version):
+    """Return parse_args(). If it exits with a nonzero code (argparse refusing the command line), record the
+    run with that code and the message it printed, then exit the same way. Exit 0 (--help, --version) is not
+    recorded."""
+    stderr = sys.stderr
+    tee = _Tee(stderr) if stderr is not None else None
+    if tee is not None:
+        sys.stderr = tee
+    try:
+        return parse_args()
+    except SystemExit as exc:
+        if exc.code not in (None, 0):
+            rec = Run(script, version)
+            if tee is not None:
+                msg = "".join(tee.text).strip().splitlines()
+                rec.error = msg[-1] if msg else None
+            rec.work["refused"] = "arguments"
+            with rec:
+                raise
+        raise
+    finally:
+        if tee is not None and sys.stderr is tee:
+            sys.stderr = stderr

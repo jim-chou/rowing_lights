@@ -35,7 +35,7 @@ import os
 import sys
 from pathlib import Path
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -70,11 +70,11 @@ def _parse_args(argv=None):
 
 
 if __name__ == "__main__":
-    _ARGS = _parse_args()
     _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
     if _COMMON not in sys.path:
         sys.path.insert(0, _COMMON)
     import perflog  # noqa: E402
+    _ARGS = perflog.parse(_parse_args, __file__, VERSION)
 
 import collections
 import fnmatch

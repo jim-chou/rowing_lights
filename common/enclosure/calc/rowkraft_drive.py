@@ -20,7 +20,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -40,11 +40,11 @@ def _parse_args(argv=None):
 
 
 if __name__ == "__main__":
-    _ARGS = _parse_args()
     _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
     if _COMMON not in sys.path:
         sys.path.insert(0, _COMMON)
     import perflog  # noqa: E402
+    _ARGS = perflog.parse(_parse_args, __file__, VERSION)
 
 OCV = [(1.00, 4.18), (0.90, 4.05), (0.80, 3.96), (0.70, 3.89), (0.60, 3.82), (0.50, 3.77), (0.40, 3.73),
        (0.30, 3.69), (0.20, 3.65), (0.10, 3.57), (0.05, 3.45), (0.02, 3.25), (0.00, 3.00)]
