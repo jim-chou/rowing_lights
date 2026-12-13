@@ -1,24 +1,24 @@
 ---
 doc: ai-human-review
 scope: common
-updated: 2026-12-11
+updated: 2026-12-13
 human_version: "AI-Human Review.pdf"
 generator: "python report/review_summary.py"
 ---
 
 # AI-Human Review
 
-One session, Dec 5, 11:11 am to Dec 11, 9:52 pm, 2026
+19 sessions, Dec 5, 11:11 am to Dec 13, 6:42 am, 2026
 
-How Jim and the AI (Claude) worked together on the two boat light boards: the major design changes, who waited for whom, and what the messages were for. Over the session the AI waited a little longer than it worked.
+How Jim and the AI (Claude) worked together on the boat light boards: the major design changes, who waited for whom, and what the messages were for. Over the week the AI waited a little longer than it worked.
 
 | What | Amount |
 | --- | --- |
-| AI working, Jim possibly waiting | 44.8 h |
-| AI waiting, in gaps under 2 hours | 53.9 h |
-| Longer breaks (12, five of them overnight) | 55.9 h |
-| Typical AI turn / typical reply time | 35 s / 51 s |
-| Messages from Jim / AI turns | about 1,048 / 999 |
+| AI working, Jim possibly waiting | 55.0 h |
+| AI waiting, in gaps under 2 hours | 63.0 h |
+| Longer breaks (16, eight nights among them) | 69.6 h |
+| Typical AI turn / typical reply time | 33 s / 47 s |
+| Messages from Jim / AI turns | about 1,287 / 1,260 |
 
 **Contents**
 
@@ -28,7 +28,7 @@ How Jim and the AI (Claude) worked together on the two boat light boards: the ma
 
 Dates and times are when each change was saved to the project.
 
-**Idea** says where each change came from: Human means Jim specified it, AI means an AI review raised it and Jim approved it, and Joint means one side set the need or found the fault and the other chose the form. Fable 5.2 sorted them from the messages and records: 11 human, 3 AI, 10 joint. It is a judgement, and a few could go either way.
+**Idea** says where each change came from: Human means Jim specified it, AI means an AI review raised it and Jim approved it, and Joint means one side set the need or found the fault and the other chose the form. Fable 5.2 sorted them from the messages and records: 21 human, 3 AI, 15 joint. It is a judgement, and a few could go either way.
 
 ### First board (preliminary design)
 
@@ -63,6 +63,31 @@ Dates and times are when each change was saved to the project.
 | Dec 11, 7:18 am | **Layout turned round** | Joint | An outside AI review found that with the USB-C end up and the LEDs facing the bow, red and green were on the wrong sides. The LEDs moved to the other edge, with a BOW arrow on both faces. |
 | Dec 11, morning | **Port side laid out again** | Joint | Shorter supply wiring, 302 vias instead of 325, and clear space around the labels. Not yet quoted. |
 | Dec 11, 11:37 am | **Corners of the wide tracks rounded** | Human | 145 corners became curves, for looks. The copper's resistance barely changed. |
+| Dec 12, 12:59 pm | **Rounded board corners, fiducials moved in** | Human | Corners rounded to match the RowKraft board; the fiducials moved to clear spaces further from the edges, with no rerouting. |
+| Dec 13, 12:56 am | **Models on the measured tube** | Human | Jim measured RowKraft's tube (56.3 mm inside) and photographed the lit boards in it. The models now use it; heat and brightness moved by 2% or less. A Fable review found the LED choices stand. |
+
+### Third board (RowKraft, reverse-engineered)
+
+| When | Change | Idea | Notes |
+| --- | --- | --- | --- |
+| Dec 12, 10:35 am | **RowKraft board added** | Human | Redrawn from photos of the RowKraft Beacon and Water Buffalo boards. Moved to KiCad 10 at 12:59 pm with the original's traces kept. |
+| Dec 12, 1:07 pm | **Branding replaced by a provenance note** | Human | The RowKraft and copyright labels came off the silkscreen. |
+| Dec 12, 1:15 pm | **White board, first JLCPCB quote** | Human | |
+| Dec 12, 2:34 pm | **Cree red LEDs** | Joint | The AI set out the case for a red LED change; Jim chose the Cree. |
+| Dec 12, 3:44 pm | **Tighter-bin Cree green LED** | Joint | Jim asked for a better-matched red and green; Fable picked the part. |
+| Dec 12, 4:58 pm | **Stern light build** | Human | Same board with all twelve LEDs white. |
+| Dec 12, 5:09 pm | **Builds and board variants** | Joint | Jim asked how to hold small variations; Fable's layout of builds and variants was adopted. |
+| Dec 12, 7:05 pm | **USB-B or USB-C on one board, sealed switch option** | Human | |
+| Dec 12, 8:57 pm | **Switch model matched to the photos, push-button holes** | Joint | The AI found the alternative switches; Jim chose which the board should take. |
+| Dec 12, 10:18 pm | **Six-pin USB-C socket for hand soldering** | Joint | Jim set the needs (hand soldering, firm, corrosion-resistant); the AI and Fable found the GCT part. |
+| Dec 12, 10:46 pm | **Spare USB-C socket, labelled traces** | Human | |
+| Dec 13, 6:42 am | **3 mm charge LED between the sockets** | Human | |
+
+### Fourth board (updatedSimple)
+
+| When | Change | Idea | Notes |
+| --- | --- | --- | --- |
+| Dec 13, 6:38 am | **RowKraft circuit on a protected 18650** | Human | RowKraft's switch and sockets with the d18650's cell, 12 red and 12 green LEDs for an 8 hour runtime, and a surface-mount variant to compare costs. |
 
 ## Day by day
 
@@ -71,12 +96,14 @@ Dates and times are when each change was saved to the project.
 | Day | Messages | AI working | AI waiting | What was done |
 | --- | --- | --- | --- | --- |
 | Dec 5 | 83 | 2.3 h | 7.7 h | KiCad connected. Parts swapped for ones JLCPCB stocks, board narrowed to 55 mm, first design review. |
-| Dec 6 | 90 | 5.9 h | 7.0 h | White stern light and mode switch added, reversed-battery protection, red LEDs chosen. Three changes tried and undone: a sealed switch, other red LEDs and one-button control. |
-| Dec 7 | 128 | 4.9 h | 6.9 h | Soft power button, USB-C sockets and their protection, 3.0 V battery cut-off, parts moved off the edges. First cost report and circuit simulations. |
-| Dec 8 | 262 | 7.0 h | 10.5 h | First JLCPCB and PCBWay quotes, pre-fab review. New 18650 design started the same afternoon, with its charger, drivers and LEDs. |
+| Dec 6 | 93 | 5.9 h | 7.0 h | White stern light and mode switch added, reversed-battery protection, red LEDs chosen. Three changes tried and undone: a sealed switch, other red LEDs and one-button control. |
+| Dec 7 | 130 | 4.9 h | 6.9 h | Soft power button, USB-C sockets and their protection, 3.0 V battery cut-off, parts moved off the edges. First cost report and circuit simulations. |
+| Dec 8 | 263 | 7.0 h | 10.5 h | First JLCPCB and PCBWay quotes, pre-fab review. New 18650 design started the same afternoon, with its charger, drivers and LEDs. |
 | Dec 9 | 267 | 11.7 h | 7.9 h | 18650 board placed, routed and quoted. Schematic redrawn, project put in order, design report and review summaries written. |
-| Dec 10 | 149 | 10.7 h | 6.0 h | Heat and brightness study, 8 hour and mode jumpers, cheaper parts ($261.90 for 10 boards), flush USB-C sockets. First outside AI review. |
-| Dec 11 | 69 | 2.3 h | 7.9 h | Layout turned round so red and green face the right sides. Port side tidied and rewired, wide-track corners rounded. Two Fable reviews: what to check before ordering, and how to work faster. A script now makes board changes on a checked copy. Repository made public. Counted until 9:52 pm. |
+| Dec 10 | 167 | 11.0 h | 5.7 h | Heat and brightness study, 8 hour and mode jumpers, cheaper parts ($261.90 for 10 boards), flush USB-C sockets. First outside AI review. |
+| Dec 11 | 91 | 3.7 h | 10.6 h | Layout turned round so red and green face the right sides. Port side tidied and rewired, wide-track corners rounded. Two Fable reviews: what to check before ordering, and how to work faster. A script now makes board changes on a checked copy. Repository made public. Schematic redrawn by Fable. |
+| Dec 12 | 183 | 7.5 h | 6.4 h | RowKraft board reverse-engineered, moved to KiCad 10, quoted and given stern, USB-C and switch variants. Parts and landed-cost reports. RowKraft tube measured and photographed. |
+| Dec 13 | 10 | 0.9 h | 0.3 h | Models on the measured tube, updatedSimple design. Counted until 6:42 am. |
 
 ## What the messages were for
 
@@ -84,32 +111,34 @@ One goal per message, sorted by the AI after reading them, so the split is appro
 
 | Goal | Messages |
 | --- | --- |
-| Decisions and approvals | 205 |
-| Documents, report, pictures | 124 |
-| Tools and housekeeping | 113 |
-| New needs | 98 |
-| Layout and looks | 98 |
-| Unblocking the AI | 92 |
-| Cost and parts | 82 |
-| Checks and reviews | 86 |
-| Corrections and undo | 73 |
-| Questions | 77 |
+| Decisions and approvals | 243 |
+| Tools and housekeeping | 156 |
+| Documents, report, pictures | 138 |
+| Unblocking the AI | 120 |
+| New needs | 116 |
+| Layout and looks | 113 |
+| Checks and reviews | 108 |
+| Cost and parts | 103 |
+| Questions | 103 |
+| Corrections and undo | 87 |
 
 ## What the design changes aimed at
 
 - **Use on the water:** brightness and range, 6 to 8 hours of runtime, water, heat in the tube, and fit as a drop-in for the RowKraft board.
 - **Layout:** readable, centred labels with clear space around them, parts kept off the long edges, charge lights easy to see, shorter routes, and the same look on both sides.
 - **Cost:** standard JLCPCB parts and fewer part numbers.
-- Over the week the top goal moved from unblocking the AI (Dec 5 to 7), to decisions and documents (Dec 8 to 9), to new needs (Dec 10), and to tools and checks (Dec 11).
+- Over the week the top goal moved from unblocking the AI (Dec 5 to 7), to decisions and documents (Dec 8 to 9), to new needs (Dec 10), to tools and checks (Dec 11), and to tools, decisions and photos and measurements for the RowKraft board (Dec 12).
 
 ## Where Jim waited
 
-- Most turns were short: 600 took under a minute. But 131 turns of 5 minutes or more took 31.1 of the 44.8 hours.
-- The longest were the brightness and jumper study (108 min), turning the layout round (101 min) and one on Dec 6 (79 min).
-- Jim was probably present for 24 to 33 of those hours, judged by how soon they replied.
-- 176 messages were sent while the AI was still working.
+- Most turns were short: 772 took under a minute. But 161 turns of 5 minutes or more took 38.6 of the 55 hours.
+- The longest were the brightness and jumper study (108 min), turning the layout round (101 min), matching the RowKraft switch model to the photos (83 min, in a side session) and one on Dec 6 (79 min).
+- Up to Dec 11, Jim was probably present for 24 to 33 of those hours, judged by how soon they replied.
+- 243 messages were sent while the AI was still working in some session.
 
 ## What held the AI up
+
+Counted in the main session up to Dec 11, apart from the approval cards and questions, which cover every session.
 
 | Cause | Times | Hours | Note |
 | --- | --- | --- | --- |
@@ -118,7 +147,7 @@ One goal per message, sorted by the AI after reading them, so the split is appro
 | Restarts | 2 | 6.9 | Includes a night |
 | Sign-ins and browser | 8 | 6.7 | Includes a night |
 | Locked screen | 12 | 5.8 | 1.0 h without the night |
-| Approval cards and questions | 79 | 2.2 | Inside the AI's working time |
+| Approval cards and questions | 98 | 4.4 | Inside the AI's working time |
 | Commit signing | 5 | 0.1 |  |
 
 ## What would save the most time
@@ -127,9 +156,9 @@ One goal per message, sorted by the AI after reading them, so the split is appro
 - **Ask for screen control and sign-ins at the start** of a long job, while Jim is there.
 - **Run long studies in the background** or overnight, since a few long turns make up most of Jim's waiting.
 - **Change the board by script on a checked copy.** Set up on Dec 11 (`common/fab/board_apply.py`). A Fable review of the session found about 2,800 one-at-a-time routing calls and 2,300 screen-control steps that a script could replace, and a finished layout that waited 5 hours for an unlocked screen.
-- **Start a new session for each job or day.** This one was compacted 135 times; long sessions cost more per step.
+- **Start a new session for each job or day.** The main session was compacted 135 times before the work moved into separate sessions on Dec 11 and 12; long sessions cost more per step.
 - **Show one picture of a layout before wiring it.** Label and clear-space wishes tended to come after the routing was done, which meant routing again.
 
 ## How it was measured
 
-From the time stamps in the session's own history. A gap between turns counts as waiting even if Jim was reading, testing or doing KiCad work. About 2.7 h of the gaps had helper agents running. Three small side sessions are left out.
+From the time stamps in the histories of all 19 sessions of the project (only the main session before Dec 13). Sessions can run at once: AI working time is the time when any session was working, and waiting is the time when none was, so nothing is counted twice. A gap counts as waiting even if Jim was reading, testing or doing KiCad work. Briefs one session wrote to start another are not counted as Jim's messages. Up to Dec 11, about 2.7 h of the gaps had helper agents running.
