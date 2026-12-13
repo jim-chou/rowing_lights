@@ -1742,6 +1742,481 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector:USB_C_Receptacle_PowerOnly_6P"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 16.51 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "Value" "USB_C_Receptacle_PowerOnly_6P"
+				(at 0 13.97 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "Footprint" ""
+				(at 3.81 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.usb.org/sites/default/files/documents/usb_type-c.zip"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "USB Power-Only 6P Type-C Receptacle connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "usb universal serial bus type-C power-only charging-only 6P 6C"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "USB*C*Receptacle*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "USB_C_Receptacle_PowerOnly_6P_0_0"
+				(rectangle
+					(start -0.254 -12.7)
+					(end 0.254 -11.684)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 10.16 7.874)
+					(end 9.144 7.366)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 10.16 -4.826)
+					(end 9.144 -5.334)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 10.16 -7.366)
+					(end 9.144 -7.874)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "USB_C_Receptacle_PowerOnly_6P_0_1"
+				(rectangle
+					(start -10.16 12.7)
+					(end 10.16 -12.7)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -8.89 -1.27)
+						(xy -8.89 6.35)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -7.62 -1.27)
+					(end -6.35 6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(arc
+					(start -7.62 6.35)
+					(mid -6.985 6.9823)
+					(end -6.35 6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -7.62 6.35)
+					(mid -6.985 6.9823)
+					(end -6.35 6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(arc
+					(start -8.89 6.35)
+					(mid -6.985 8.2467)
+					(end -5.08 6.35)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -5.08 -1.27)
+					(mid -6.985 -3.1667)
+					(end -8.89 -1.27)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -6.35 -1.27)
+					(mid -6.985 -1.9023)
+					(end -7.62 -1.27)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -6.35 -1.27)
+					(mid -6.985 -1.9023)
+					(end -7.62 -1.27)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -5.08 6.35)
+						(xy -5.08 -1.27)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center -2.54 3.683)
+					(radius 0.635)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 6.858)
+						(xy 0 9.398)
+						(xy 1.27 6.858)
+						(xy -1.27 6.858)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0.508)
+						(xy 2.54 3.048)
+						(xy 2.54 4.318)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -0.762)
+						(xy -2.54 1.778)
+						(xy -2.54 3.048)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -3.302)
+						(xy 0 6.858)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 -3.302)
+					(radius 1.27)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start 1.905 4.318)
+					(end 3.175 5.588)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+			)
+			(symbol "USB_C_Receptacle_PowerOnly_6P_1_1"
+				(pin bidirectional line
+					(at 15.24 -5.08 180)
+					(length 5.08)
+					(name "CC1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 7.62 180)
+					(length 5.08)
+					(name "VBUS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -17.78 90)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 15.24 -7.62 180)
+					(length 5.08)
+					(name "CC2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 7.62 180)
+					(length 5.08)
+					(hide yes)
+					(name "VBUS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -17.78 90)
+					(length 5.08)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 -17.78 90)
+					(length 5.08)
+					(name "SHIELD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "SH"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(no_connect
 		(at 47.62 62.54)
@@ -2307,69 +2782,6 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 102.87)
-			(xy 43.18 102.87)
-		)
-		(uuid "65bb3d99-70c7-420c-96a3-085f06ac1dc8")
-	)
-	(wire
-		(pts
-			(xy 40.64 105.41)
-			(xy 43.18 105.41)
-		)
-		(uuid "f2dc63a9-a1c8-4c67-94ad-70bf65cbe5cb")
-	)
-	(wire
-		(pts
-			(xy 40.64 107.95)
-			(xy 43.18 107.95)
-		)
-		(uuid "9ac0f9aa-1270-4f45-a112-36828cc6a8f3")
-	)
-	(wire
-		(pts
-			(xy 40.64 110.49)
-			(xy 43.18 110.49)
-		)
-		(uuid "918b9aac-2551-48f8-a6a5-918eef8c22e7")
-	)
-	(wire
-		(pts
-			(xy 25.4 111.76)
-			(xy 22.86 111.76)
-		)
-		(uuid "6e4bb43e-2a67-46f9-bc97-83bc79fc2b29")
-	)
-	(wire
-		(pts
-			(xy 25.4 114.3)
-			(xy 22.86 114.3)
-		)
-		(uuid "54173d9d-69b7-49c2-b018-b261f8ae4713")
-	)
-	(wire
-		(pts
-			(xy 25.4 116.84)
-			(xy 22.86 116.84)
-		)
-		(uuid "4f8709b9-eded-4037-b37a-df98878ab989")
-	)
-	(wire
-		(pts
-			(xy 25.4 119.38)
-			(xy 22.86 119.38)
-		)
-		(uuid "dd950dfb-3659-4c74-a1c2-c20d08b2f80e")
-	)
-	(wire
-		(pts
-			(xy 25.4 121.92)
-			(xy 22.86 121.92)
-		)
-		(uuid "4add61f2-c134-4870-ab64-d388c1367c1e")
-	)
-	(wire
-		(pts
 			(xy 66.04 110.49)
 			(xy 66.04 113.03)
 		)
@@ -2384,13 +2796,6 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 113.03)
-			(xy 43.18 113.03)
-		)
-		(uuid "5a68fe5b-d951-439d-8ecc-2709fad8ac5d")
-	)
-	(wire
-		(pts
 			(xy 66.04 102.87)
 			(xy 66.04 100.33)
 		)
@@ -2398,17 +2803,52 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 115.57)
-			(xy 43.18 115.57)
-		)
-		(uuid "cf22766f-c14b-47c0-ba7f-3a50e22d1ea4")
-	)
-	(wire
-		(pts
 			(xy 76.2 102.87)
 			(xy 76.2 100.33)
 		)
 		(uuid "9f5e3789-04d6-488c-9019-0c2c297b9fa6")
+	)
+	(wire
+		(pts
+			(xy 48.26 101.6)
+			(xy 50.8 101.6)
+		)
+		(uuid "830865ff-54cc-4faa-95de-a20cfcab05ee")
+	)
+	(wire
+		(pts
+			(xy 48.26 114.3)
+			(xy 50.8 114.3)
+		)
+		(uuid "df34f0ad-64c4-4e37-a871-6cca243c923f")
+	)
+	(wire
+		(pts
+			(xy 48.26 116.84)
+			(xy 50.8 116.84)
+		)
+		(uuid "2fa419b2-5840-42bc-a692-84c3f4abc46d")
+	)
+	(wire
+		(pts
+			(xy 25.4 127)
+			(xy 25.4 129.54)
+		)
+		(uuid "43155f6a-eb73-4e57-83d2-6ee709b4473d")
+	)
+	(wire
+		(pts
+			(xy 25.4 129.54)
+			(xy 33.02 129.54)
+		)
+		(uuid "96fb4412-1a9b-4429-a0bf-fb8651af4bdc")
+	)
+	(wire
+		(pts
+			(xy 33.02 127)
+			(xy 33.02 129.54)
+		)
+		(uuid "ccc7c366-2f6d-4bf2-9f8c-ce9c0e7ea685")
 	)
 	(text "Same-named labels are connected.  Net names: VBUS, VBAT, VSW (switched battery), GND, PROG, STAT, CHG_A, GRN_A, RED_A"
 		(at 25 200 0)
@@ -2489,6 +2929,16 @@
 			(justify left bottom)
 		)
 		(uuid "99985b49-0acf-42f2-9433-e1550f76374c")
+	)
+	(text "Second build option for the switch: E-Switch 700C latching push button\n(700CSP7B60M2RE, upright) in the three holes marked SW2 below J1,\nwired on the board to VBAT and VSW. Fit SW1 or the 700C, never both."
+		(at 186.69 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "944fdb97-bcea-47c1-88dd-80547ee2a3b8")
 	)
 	(label "RED_A"
 		(at 235 156.35 270)
@@ -2990,96 +3440,6 @@
 		)
 		(uuid "feaa1696-3f6b-4000-b1fd-acd1b3db09f3")
 	)
-	(label "VBUS"
-		(at 43.18 102.87 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8a322642-7bf0-4893-8794-b340087351f7")
-	)
-	(label "VBUS"
-		(at 43.18 105.41 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1e39facb-1df6-42e5-83da-41bae8e6fdb6")
-	)
-	(label "VBUS"
-		(at 43.18 107.95 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3a3fdead-f9f8-41e9-9563-bf3b37866854")
-	)
-	(label "VBUS"
-		(at 43.18 110.49 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f9ec4ab9-9408-479e-aa51-603c346181eb")
-	)
-	(label "GND"
-		(at 22.86 111.76 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "dd523b98-0fd4-4467-b2ae-2dc85eab35c2")
-	)
-	(label "GND"
-		(at 22.86 114.3 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "508f48d8-1f95-435e-97bd-8b9da61c0da2")
-	)
-	(label "GND"
-		(at 22.86 116.84 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "0a6de5f8-1f2e-43dd-ae3e-f3663ba5a31a")
-	)
-	(label "GND"
-		(at 22.86 119.38 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "d4d55224-ed62-4a02-95ea-0d29d69537e0")
-	)
-	(label "GND"
-		(at 22.86 121.92 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "3d85f61e-9d34-4e4c-942e-534309c293eb")
-	)
 	(label "GND"
 		(at 66.04 113.03 0)
 		(effects
@@ -3101,16 +3461,6 @@
 		(uuid "e13f088d-0752-41bb-988c-20a497e8372f")
 	)
 	(label "CC1"
-		(at 43.18 113.03 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6ef39db2-5125-4e6e-8c7c-002041b835a7")
-	)
-	(label "CC1"
 		(at 66.04 100.33 0)
 		(effects
 			(font
@@ -3119,16 +3469,6 @@
 			(justify left bottom)
 		)
 		(uuid "830962a5-8eaf-44cf-8e1e-118db4d4a67e")
-	)
-	(label "CC2"
-		(at 43.18 115.57 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "36340c1c-863c-4e4f-a7d3-4eb78cb64792")
 	)
 	(label "CC2"
 		(at 76.2 100.33 0)
@@ -3140,14 +3480,47 @@
 		)
 		(uuid "33507719-7855-487c-8c3f-873bf6697090")
 	)
-	
-  
-  
-  (text "Second build option for the switch: E-Switch 700C latching push button\n(700CSP7B60M2RE, upright) in the three holes marked SW2 below J1,\nwired on the board to VBAT and VSW. Fit SW1 or the 700C, never both."
-    (at 186.69 101.6 0)
-    (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid "944fdb97-bcea-47c1-88dd-80547ee2a3b8")
-  )(symbol
+	(label "VBUS"
+		(at 50.8 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b8d57ac4-497e-4a49-b58a-3d8e7f69e8b0")
+	)
+	(label "CC1"
+		(at 50.8 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "46f69779-dce0-4484-87f9-aaeecab97dfd")
+	)
+	(label "CC2"
+		(at 50.8 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f0804b92-1a32-43d2-9da3-c8f742b7f722")
+	)
+	(label "GND"
+		(at 29.21 129.54 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b9559015-e5b0-40d6-b800-03f592b3da4d")
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 235 50 0)
 		(unit 1)
@@ -5187,7 +5560,7 @@
 		)
 	)
 	(symbol
-		(lib_id "bow_light:USB_C_AMPHENOL_12401598E4")
+		(lib_id "Connector:USB_C_Receptacle_PowerOnly_6P")
 		(at 33.02 109.22 0)
 		(unit 1)
 		(in_bom yes)
@@ -5195,7 +5568,7 @@
 		(dnp no)
 		(uuid "976fa9ea-55e5-48df-ba15-c0770f31aa85")
 		(property "Reference" "J2"
-			(at 33.02 97.79 0)
+			(at 25.4 97.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5203,14 +5576,14 @@
 			)
 		)
 		(property "Value" "USB-C"
-			(at 33.02 127 0)
+			(at 40.64 97.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "RowKraft:USB_C_Receptacle_Amphenol_12401598E4-2A"
+		(property "Footprint" "Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x-0190_6P_TopMnt_Horizontal"
 			(at 33.02 109.22 0)
 			(hide yes)
 			(effects
@@ -5219,7 +5592,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C3197666.pdf"
+		(property "Datasheet" "https://gct.co/files/drawings/usb4125.pdf"
 			(at 33.02 109.22 0)
 			(hide yes)
 			(effects
@@ -5237,7 +5610,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C3197666"
+		(property "LCSC" "C5246813"
 			(at 33.02 109.22 0)
 			(hide yes)
 			(effects
@@ -5246,7 +5619,7 @@
 				)
 			)
 		)
-		(property "MPN" "12401598E4#2A"
+		(property "MPN" "USB4125-GF-A-0190"
 			(at 33.02 109.22 0)
 			(hide yes)
 			(effects
@@ -5255,7 +5628,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Amphenol ICC"
+		(property "Manufacturer" "GCT"
 			(at 33.02 109.22 0)
 			(hide yes)
 			(effects

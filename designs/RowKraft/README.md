@@ -22,7 +22,7 @@ One column per build. Each parts list has a row for every part on its board; a p
 | R2 | 33 ohm | 8.25 ohm | 33 ohm | 33 ohm | 33 ohm | 33 ohm | 8.25 ohm |
 | D13 | yellow, Kingbright WP7113SYD | yellow, Kingbright WP7113SYD | yellow, Everlight 333-2UYD/S530-A3-L (C88602) | yellow, Kingbright WP7113SYD | yellow, Kingbright WP7113SYD | yellow, Kingbright WP7113SYD | yellow, Kingbright WP7113SYD |
 | J1 | USB-B, Mill-Max 897-43-004-90-000000 | USB-B, Mill-Max 897-43-004-90-000000 | USB-B, Mill-Max 897-43-004-90-000000, by hand afterwards | not fitted | USB-B, Mill-Max 897-43-004-90-000000 | not fitted | not fitted |
-| J2 | not on this board | not on this board | not on this board | USB-C, Amphenol 12401598E4#2A | not fitted | USB-C, Amphenol 12401598E4#2A | USB-C, Amphenol 12401598E4#2A |
+| J2 | not on this board | not on this board | not on this board | USB-C, GCT USB4125-GF-A-0190, by hand | not fitted | USB-C, GCT USB4125-GF-A-0190, by hand | USB-C, GCT USB4125-GF-A-0190, by hand |
 | R5, R6 | not on this board | not on this board | not on this board | 5.1 kohm 0805 | not fitted | 5.1 kohm 0805 | 5.1 kohm 0805 |
 | SW1 | lever, Omron V-154-1C25 | lever, Omron V-154-1C25 | lever, Omron V-154-1C25, by hand afterwards | lever, Omron V-154-1C25 | lever, Omron V-154-1C25 | sealed lever, Omron D2VW-5L3-1HS, wired to SW1's pads | lever, Omron V-154-1C25 |
 | SW2 | not on this board | not on this board | not on this board | not fitted | not fitted | not fitted | not fitted |
@@ -71,6 +71,7 @@ Rectified photos with a grid are in `reference/`. The grid assumes a 50.8 x 101.
 |---|---|---|---|
 | J1 | Mill-Max 897-43-004-90-000000 | Only full-size USB-B through-hole socket found with a stainless steel shell; 30 uin gold over nickel contacts. Decided 2026-12-12: bought at Digi-Key and soldered by hand (a JLCPCB pre-order would hold the board order 2-4 weeks) | Digi-Key ED90064-ND; LCSC C3197714 (no stock when checked) |
 | J1 fallback | Samtec USBR-B-S-S-O-TH | 30 uin gold, 15 N high-retention; nickel-plated steel shell | Digi-Key, Arrow |
+| J2 (USB-C board) | GCT USB4125-GF-A-0190 | Power-only 6-pin USB-C, chosen 2026-12-12 to be soldered by hand (RX-13): six tails in one exposed row at about 1 mm pitch, four 1.9 mm shell legs that come through the 1.6 mm board, stainless shell, 20,000 cycles. Its contacts are only gold flash over 30 uin nickel: no 6-pin or single-row USB-C with a stated gold thickness was found. The 24-pin Amphenol 12401598E4#2A drawn before has 30 uin gold, but half its pads are under the body at 0.5 mm pitch | LCSC C5246813 |
 | SW1 | Omron V-154-1C25 | Unsealed (IP40), stainless simulated-roller lever, silver 15 A contacts, .187 in tabs like the original, same 22.2 x 10.3 mm mounting | Digi-Key Z4619-ND; LCSC C5123508 |
 | SW1 fallback | Omron D3V-164-1C25 | Same outline and stainless lever, 16 A silver | TME; Digi-Key number not found |
 | SW1 sealed option | Omron D2VW-5L3-1HS | IP67, stainless lever, solder terminals | Digi-Key, Mouser |
@@ -98,6 +99,7 @@ Choices and things to check:
 | Switch, V-154-1C25 | 50 million mechanical; 300,000 electrical at 15 A | 300-2,000 operations a year | Effectively unlimited. At under 1 A and 4 V there is almost no arcing, so electrical life approaches mechanical life | Corrosion: silver tarnish, salt on the internal spring, green corrosion at the terminals. About 3-8 years if rinsed and the terminals are protected; 1-3 years if left wet with brackish water |
 | Switch, D2VW-5L3-1HS (sealed) | 10 million mechanical; 1 million electrical | Same | Effectively unlimited | Terminal joints; likely outlasts the unsealed switch |
 | USB-B, Mill-Max 897-43-004-90 | 1,500 mating cycles minimum | 150-600 charges a year | 2.5-10 years | Corrosion of contacts and shell before wear. About 1-3 years uncapped in a wet boat with a plated-steel part; the stainless shell and 30 uin gold should do better, and a cap, rinse and contact grease help further |
+| USB-C, GCT USB4125-GF-A-0190 | 20,000 | Same | Far beyond the boat's life | Gold-flash contacts corrode before they wear: cap the socket, grease the contacts, rinse after salt water |
 | USB-B, Samtec USBR-B | 1,500 (stated as maximum tested) | Same | 2.5-10 years | Nickel-plated steel shell rusts first |
 | USB-B, Amphenol 61729, Molex 67068, Kycon | 1,500 | Same | 2.5-10 years | Plating |
 
