@@ -1,5 +1,7 @@
 # JLCPCB quote, updatedSimple surface-mount variant
 
+**Out of date since 2026-12-13 15:00.** The board now has a TP4056 linear charger at 1 A (C16581, with a solder hole under its ground pad) in place of the IP2312U: no L1, C3 to C6, R9 to R12 or TH1, R3 3.3 kohm, R4 1.2 kohm, and a smaller fuse (1812L200/16GR, C18198340). `jlcpcb/bom.csv`, `cpl.csv` and `gerbers.zip` are the new board and have not been uploaded. The parts and part-number counts are back to those of the 01:00 quote below, and the TP4056 costs about $0.20 against the MCP73831's $0.65, so expect about $130 for 10. U1's row in `cpl.csv` is 0: KiCad's 90 less the quarter turn the preview showed for the IP2312U in the same package. It has not been through the preview.
+
 ## 2026-12-13 14:15, assembly, 10 boards, with the IP2312U charger
 
 Website (cart.jlcpcb.com/quote), signed in. Files: `jlcpcb/gerbers.zip`, `jlcpcb/bom.csv` (20 lines, 50 parts a board), `jlcpcb/cpl.csv`, all from after the charger change, with U1's row corrected (below). JLCPCB read the gerbers as a 2 layer board of 109 x 55 mm. Draft saved by the page as "updatedSimple_smt_gerbers"; nothing saved to the cart.

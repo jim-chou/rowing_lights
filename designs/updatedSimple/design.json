@@ -2,8 +2,8 @@
   "name": "updatedSimple",
   "title": "updatedSimple: the RowKraft light on a protected 18650",
   "label": "updatedSimple",
-  "description": "The RowKraft board (same 55 x 109 mm outline, lever switch and USB sockets, from RowKraft/combined_usbc) with the pouch cell replaced by a protected 18650 in a holder, and 24 LEDs in place of 12: 12 red on the USB face and 12 green on the battery face, six per column on one resistor. A series diode in the red feed makes red fade with the cell at about the rate green does. The cell charges at 1.35 A (80 % of the cell datasheet's 1.675 A) through the d18650 board's IP2312U switching charger, with a thermistor under the holder. A PTC fuse and a diode across the cell protect against a cell put in backwards. No controller and no boost converter: brightness follows the cell voltage.",
-  "status": "Drawn 2026-12-13 from RowKraft/combined_usbc (schematic through Konnect, board by a pcbnew script). Charger changed the same day from the MCP73831 at 0.5 A to the IP2312U at 1.35 A, on both boards (about 3 hours to full instead of 8). ERC 0 errors; DRC as the RowKraft boards: 6 errors, all the unused USB-B socket's pins under the switch (RR-4), 0 unconnected, parity 1 (the switch's unused NC pin). Checked by Opus before the charger change: no error beyond that baseline. Not built. Quoted at JLCPCB on 2026-12-13, 10 boards assembled, before the charger change: through-hole $155.08, surface-mount variant $133.96 (combined/fab/quote.md, combined_smt/fab/quote.md); the new charger is estimated to add $12 to $15 per 10 boards, not re-quoted. Open: the holder's fit with the reference protected cell is from the maker's statement, not a drawing dimension, so check a sample; the charger parts' rotations in cpl.csv have not been through JLCPCB's preview; D26 against the larger fuse on a reversed cell is not worked out; see README.md, Open.",
+  "description": "The RowKraft board (same 55 x 109 mm outline, lever switch and USB sockets, from RowKraft/combined_usbc) with the pouch cell replaced by a protected 18650 in a holder, and 24 LEDs in place of 12: 12 red on the USB face and 12 green on the battery face, six per column on one resistor. A series diode in the red feed makes red fade with the cell at about the rate green does. The cell charges at 1 A through a TP4056 linear charger (RowKraft's MCP73831 gives 0.5 A), whose ground pad is soldered through a plated hole from the battery face. A PTC fuse and a diode across the cell protect against a cell put in backwards. No controller and no boost converter: brightness follows the cell voltage.",
+  "status": "Drawn 2026-12-13 from RowKraft/combined_usbc (schematic through Konnect, board by a pcbnew script). Charger changed twice the same day, on both boards: to the IP2312U at 1.35 A (1c01563), then to a TP4056 at 1 A with a solder hole under its ground pad (about 5 hours to full, against 8 for RowKraft's 0.5 A). ERC 0 errors; DRC as the RowKraft boards: 6 errors, all the unused USB-B socket's pins under the switch (RR-4), 0 unconnected, parity 1 (the switch's unused NC pin). Checked by Opus before the charger change: no error beyond that baseline. Not built. Quoted at JLCPCB on 2026-12-13, 10 boards assembled: through-hole $155.08 and surface-mount $133.96 with the first charger (MCP73831), $169.40 and $144.93 with the IP2312U (combined/fab/quote.md, combined_smt/fab/quote.md); the TP4056 build is not quoted, expect about $150 and $130. Open: the holder's fit with the reference protected cell is from the maker's statement, not a drawing dimension, so check a sample; U1's rotation in cpl.csv has not been through JLCPCB's preview; no temperature cut-off on charging; D26 against the fuse on a reversed cell is not worked out; see README.md, Open.",
   "boards": [
     "combined",
     "combined_smt"
@@ -39,17 +39,15 @@
       "mean_first_8h": 23.5
     },
     "charger": {
-      "ic": "Injoinic IP2312U_VSET (C605432), synchronous buck, 4.2 V",
-      "current_A": 1.35,
-      "set_by": "R4 100 kohm (135000 / R)",
+      "ic": "TP4056-42-ESOP8 (C16581), linear, 4.2 V",
+      "current_A": 1.0,
+      "set_by": "R4 1.2 kohm (1200 / R)",
       "cell_datasheet_A": 1.675,
-      "why": "The NCR18650GA datasheet gives one charge current, 1.675 A or less at 10 to 45 C, and no higher maximum; 80 % of it keeps the charger's +/-10 % under that.",
-      "hours_to_full": 3,
-      "temperature_window_C": [
-        10,
-        48
-      ],
-      "standby_uA": "30 to 50"
+      "why": "Chosen over the IP2312U switching charger at 1.35 A (ten more parts) for the short parts list and hand soldering.",
+      "hours_to_full": "about 5 (4.5 to 5.5, the charger throttles when hot)",
+      "temperature_cut_off": "none (TEMP grounded)",
+      "exposed_pad": "1.6 mm plated hole in its land, soldered from the battery face",
+      "standby_uA": "about 2 (JLCPCB's listing)"
     }
   }
 }

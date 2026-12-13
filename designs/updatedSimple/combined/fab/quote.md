@@ -1,5 +1,7 @@
 # JLCPCB quote, updatedSimple through-hole board
 
+**Out of date since 2026-12-13 15:00.** The board now has a TP4056 linear charger at 1 A (C16581, with a solder hole under its ground pad) in place of the IP2312U: no L1, C3 to C6, R9 to R12 or TH1, R3 3.3 kohm, R4 1.2 kohm, and a smaller fuse (MF-R185, C208484). `jlcpcb/bom.csv`, `cpl.csv` and `gerbers.zip` are the new board and have not been uploaded. The parts and part-number counts are back to those of the 01:05 quote below, and the TP4056 costs about $0.20 against the MCP73831's $0.65, so expect about $150 for 10. U1's row in `cpl.csv` is 0: KiCad's 90 less the quarter turn the preview showed for the IP2312U in the same package. It has not been through the preview.
+
 ## 2026-12-13 14:10, assembly, 10 boards, `jlcpcb` build, with the IP2312U charger
 
 Website (cart.jlcpcb.com/quote), signed in. Files: `jlcpcb/gerbers.zip`, `jlcpcb/bom.csv` (21 lines, 50 parts a board), `jlcpcb/cpl.csv`, all from after the charger change (IP2312U at 1.35 A, L1, C3 to C6, R9 to R12, TH1, the 2.5 A fuse, R3 470 ohm, R4 100 kohm). JLCPCB read the gerbers as a 2 layer board of 109 x 55 mm. Draft saved by the page as "updatedSimple_th_gerbers"; nothing saved to the cart.
@@ -67,7 +69,7 @@ Component lines: C1/C2 $1.28 (24), green LEDs C331033 $5.40 (121), red LEDs C613
 
 ## 2026-12-13, estimate: bare boards from OSH Park, parts soldered by hand
 
-**From before the charger change of 2026-12-13** (IP2312U at 1.35 A in place of the MCP73831, a 3 A fuse): the new charger's parts are not priced here. At JLCPCB they added $1.32 per 10 boards in parts (the 14:10 quote above); bought by hand in tens they will cost more than that.
+**From before the charger change of 2026-12-13** (IP2312U at 1.35 A in place of the MCP73831, a 3 A fuse): the new charger's parts are not priced here. At JLCPCB they added $1.32 per 10 boards in parts (the 14:10 quote above); bought by hand in tens they will cost more than that. **Since 2026-12-13 15:00 the charger is a TP4056** (ESOP-8, 1.27 mm lead pitch, ground pad soldered through a hole from the back; about $0.20 at LCSC, not stocked by Mouser under that name), with the same count of parts as the MCP73831 build priced below; U1's line and the SOT-23-5 remark below are the MCP73831's.
 
 An estimate, not a quote. The board has RowKraft's 55 x 109 mm outline (9.29 square inches, checked in this board's `jlcpcb/gerbers.zip`), so OSH Park's price is the one worked out for the RowKraft USB-C board in `designs/RowKraft/combined_usbc/fab/oshpark/quote.md` (published rates; nothing was uploaded). Parts are the list in `bom.csv` (Cree ovals, 8.2 and 10 ohm), for 10 boards, no spares.
 
