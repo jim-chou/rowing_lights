@@ -58,9 +58,10 @@ def _cos_power(state, nx, ny, nz, m):
 
 @njit(cache=True, error_model="numpy")
 def trace_rays(start, side, T, Rw, s, use_lobe, lk, lC, lfrac, omega, R, H, RB, m_led, use_bat, bat_lo, bat_hi,
-               R_bat, caps_opaque, yb, half_w, half_l, seed, wmin, max_bounce, window, fins, use_vis):
+               R_bat, caps_opaque, yb, half_w, half_l, seed, wmin, max_bounce, window, fins, use_vis, cap_on, cap_z):
     """start: (n, 3) ray origins. lfrac: the lobe's hemisphere fraction at mu = 0, 0.01, ... 1.
     window: (lo, hi) degrees left clear on the side wall; fins: (k, 3) angle on the tube, direction, length.
+    cap_on: an opaque black cap absorbs light on the side wall above z = cap_z and on the top end.
     Returns (intensity per unit flux in each omega direction, escaped fraction)."""
     n, m = start.shape[0], omega.shape[0]
     I = np.zeros(m)
@@ -139,6 +140,8 @@ def trace_rays(start, side, T, Rw, s, use_lobe, lk, lC, lfrac, omega, R, H, RB, 
                 w *= RB
             else:
                 on_side = t != t_cap
+                if cap_on and ((on_side and hz > cap_z) or (not on_side and hz > 0)):
+                    break      # absorbed by the cap
                 if on_side:
                     nx, ny, nz = hx / R, hy / R, 0.0
                 else:

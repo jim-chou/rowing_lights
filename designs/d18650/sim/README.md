@@ -20,6 +20,14 @@ ngspice transients run through KiCad 10's bundled `ngspice.dll` (`common/sim/ngs
 
 `drivers.py` here is this design's own driver model; `common/sim/drivers.py` reads the preliminary design's single-string layout.
 
+## Update 2026-12-13, last: the tube's cap in the light model
+
+The RowKraft tube's screw cap is opaque and covers its top 15.9 ± 0.75 mm (`common/enclosure/tube_measurements_2026-12-12.md`), and it is on whenever the light is used. The light model now includes it in every trace (`CAP_Y` and `cap_y` in `common/optics/sidelight_cylinder_model.py`; `cap_y=None` leaves it out): the side wall above board y 15.9 mm and the top end absorb what reaches them. Before, the model's tube glowed over its whole length. `brightness.py`, `range_levels.py`, `match_ntc.py` and `screens.py` were run again:
+- **Sidelights:** about 4 % less light dead ahead and abeam at the 75 % walls, 7–9 % at a 35 % wall and up to 20 % at a 20 % one (a darker wall sends more of the light back round the tube, and more of it reaches the cap). Red dead ahead at 25 °C, reference wall: 3.44 cd (3.58). Green over red is unchanged to within 0.01.
+- **Up and down:** the cap is above the LEDs only, so the light above level drops; with a fully diffusing 75 % wall the least within ±25° is 76 % of the level value (83 %), and 84 % within ±5° (89 %). The forward-scattering walls are still within 3 %.
+- **Stern light:** 7–11 % less in its arc (least in the arc at the reference wall 11.8 cd, 13.2 before) and 18–20 % less dead ahead.
+- The figures in `../review/iso_19009_2026-12-10.md`, `../review/REVIEWS.md` and the report section were updated; `../review/heat_and_brightness_2026-12-10.md` keeps its tables and gives the new figures in a note at the top. `../review/led_requirements_2026-12-13.md` had already counted the cap in its own run.
+
 ## Update 2026-12-13, later: faster runs
 
 The slow scripts were sped up; the models did not change.

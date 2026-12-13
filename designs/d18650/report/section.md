@@ -79,12 +79,12 @@ The drivers hold the LED current constant, so the lights keep full brightness un
 
 ## Visibility
 
-COLREG Annex I asks for 0.9 cd for 1 nm and 4.3 cd for 2 nm. Boats of 12–20 m, which includes eights, need 2 nm sidelights; every boat needs a 2 nm sternlight. This design sizes both for 2 nm. Its brightness figures use a deliberately pessimistic basis. {{kf.intensity_basis}}. The sidelights were remodelled on Dec 11, 2026 for the board as laid out.
+COLREG Annex I asks for 0.9 cd for 1 nm and 4.3 cd for 2 nm. Boats of 12–20 m, which includes eights, need 2 nm sidelights; every boat needs a 2 nm sternlight. This design sizes both for 2 nm. Its brightness figures use a deliberately pessimistic basis. {{kf.intensity_basis}}. The sidelights were remodelled on Dec 11, 2026 for the board as laid out, and on Dec 13 with the tube's opaque cap, which takes about 4% of the light dead ahead and 11% astern.
 
 | | Red, port | Green, starboard | White, stern |
 | --- | --- | --- | --- |
 | Dead ahead (astern for white), worst case considered | {{kf.red.dead_ahead_cd}} cd | about {{kf.green.dead_ahead_cd}} cd at {{kf.green.total_mA}} mA | roughly {{kf.white.dead_astern_cd}} cd |
-| How it was found | Cylinder model of this board's LEDs (sim/brightness.py), at the calculated chip temperature | The same, with the cell holder as a box | Cylinder model with the holder as a box at 39 mA, scaled by 1.34 for 52.6 mA per string and by 64/68 for the 3000 K part's lowest brightness group; not re-modelled |
+| How it was found | Cylinder model of this board's LEDs (sim/brightness.py), at the calculated chip temperature, with the tube's opaque cap | The same, with the cell holder as a box | The same model (sim/screens.py), least over the 135° arc, the lowest brightness group |
 | 2 nm minimum | 4.3 cd | 4.3 cd | 4.3 cd |
 | Colour | 625–632 nm; COLREG asks for 616 nm or longer | 492–512.5 nm groups; COLREG green is about 494–508 nm. The groups are measured at 350 mA; at this board's currents the colour is about 3.5–4.5 nm longer, so a typical part is at the limit and the longer groups are outside it. JLCPCB cannot choose the group | 3000 K, bin XX57: inside the COLREG white region with about 6 times the margin of the 4000 K bin on its green side; the bin can reach about 2870 K |
 
@@ -92,17 +92,17 @@ COLREG Annex I asks for 0.9 cd for 1 nm and 4.3 cd for 2 nm. Boats of 12–20 m,
 - **1 nm is met** at every 75% wall studied, at 25 and 43 °C (110 °F).
 - **The holder shadows part of the green face.** The green dims by 6–13% aft of the beam, and the stern light by 35–40% from dead astern to 30° toward starboard (an estimate made at the earlier stern current, when its worst case was 5.9 cd).
 - **All-round white is not met** with margin by this layout: about 4.1–4.5 cd forward on the holder side. The stern light only has to cover its 135° arc astern.
-- **The light does not stop at the edge of its sector.** The tube has no screens, so red and green can both be seen well to each side of the bow (1.7 cd of red and 2.3 cd of green 30° onto the wrong side, at the 75% wall above and 30 °C), and the stern light shows all round. COLREG asks for a cut-off 1–3° across the bow. Two cheap screens outside the tube help (calculated): black tape with a 90° window on the stern light leaves nothing showing ahead, and a 40 mm black fin ahead of the bow light, on the centreline, cuts the wrong colour to about 0.5 cd at 20° across the bow and to nothing at 30°, though about 2 cd is left at 10° (about 1 cd at 20° if the wall is fully diffusing). Neither gives the sharp edge the rule asks for; that also needs a clearer tube.
+- **The light does not stop at the edge of its sector.** The tube has no screens, so red and green can both be seen well to each side of the bow (1.7 cd of red and 2.2 cd of green 30° onto the wrong side, at the 75% wall above and 30 °C), and the stern light shows all round. COLREG asks for a cut-off 1–3° across the bow. Two cheap screens outside the tube help (calculated): black tape with a 90° window on the stern light leaves nothing showing ahead, and a 40 mm black fin ahead of the bow light, on the centreline, cuts the wrong colour to about 0.5 cd at 20° across the bow and to nothing at 30°, though about 2 cd is left at 10° (about 1 cd at 20° if the wall is fully diffusing). Neither gives the sharp edge the rule asks for; that also needs a clearer tube.
 - **ISO 19009, the small-craft LED light standard, is not met** on a paper check, mainly because of that cut-off; also evenness over the sector, waterproofing, no sign of a failed LED string, the cell's temperature range and the LEDs' colour groups. Its 2 nm minimum is 5.4 cd, not 4.3. ABYC C-5, which is reported to follow it, has not been read. Rowed boats may show an all-round white light instead of sidelights. Details: designs/d18650/review/iso_19009_2026-12-10.md.
 - Renders are under "The light in its enclosure" and "On a racing eight at night" below.
 
 | Tube wall, light passed | Red at 25 °C (77 °F) | Red at 43 °C (110 °F) | Boards that reach 2 nm, 25 / 43 °C |
 | --- | --- | --- | --- |
-| 75%, scatters mostly forward (the table above) | 3.56 cd | 3.11 cd | 76% / 46% |
-| 75%, clearest wall studied | 1.82 cd | 1.59 cd | 0% / 0% |
-| 75%, fully diffusing | 6.99 cd | 6.11 cd | 100% / 100% |
-| 50%, fully diffusing | 5.51 cd | 4.82 cd | 100% / 100% |
-| 35%, fully diffusing | 4.34 cd | 3.79 cd | 98% / 87% |
+| 75%, scatters mostly forward (the table above) | 3.44 cd | 3.01 cd | 69% / 38% |
+| 75%, clearest wall studied | 1.75 cd | 1.53 cd | 0% / 0% |
+| 75%, fully diffusing | 6.83 cd | 5.97 cd | 100% / 100% |
+| 50%, fully diffusing | 5.22 cd | 4.56 cd | 100% / 99% |
+| 35%, fully diffusing | 4.00 cd | 3.50 cd | 93% / 73% |
 
 ![Sidelight brightness around the boat at 25 °C, dimmest grade](../review/sidelight_brightness_2026-12-10.png)
 
@@ -135,9 +135,9 @@ A small push-on jumper cap on the 3-pin header J3, to the left of the mode jumpe
 | Stern white current | 105 mA | 78 mA |
 | Nav runtime | {{kf.nav.runtime_h}} h | **{{kf.nav_8h.runtime_h}} h** ({{kf.nav_8h.runtime_range_h}}) |
 | Stern runtime | {{kf.stern.runtime_h}} h | about 10 h |
-| Red dead ahead, 25 / 43 °C | 3.6 / 3.1 cd | 2.5 / 2.2 cd |
-| Green dead ahead | 4.6 cd | 2.7 cd |
-| Red at the clearest wall, 25 / 43 °C | 1.8 / 1.6 cd | 1.3 / 1.1 cd |
+| Red dead ahead, 25 / 43 °C | 3.4 / 3.0 cd | 2.4 / 2.1 cd |
+| Green dead ahead | 4.4 cd | 2.6 cd |
+| Red at the clearest wall, 25 / 43 °C | 1.8 / 1.5 cd | 1.2 / 1.1 cd |
 | Cell on a 43 °C (110 °F) night | 56 °C | 51 °C |
 
 - **It looks about 12–23% dimmer,** although it gives 31% less red and 41% less green light: the eye compresses brightness (an estimate). Range falls by about 15–20%.
@@ -145,7 +145,7 @@ A small push-on jumper cap on the 3-pin header J3, to the left of the mode jumpe
 - **Both sides dim together.** One signal switches the extra sense resistors of red (Q9) and green (Q10). Stored on 4HR, the cap holds that signal directly, so water on the pins cannot dim the light. Without a cap the light runs at full brightness.
 - **Cost:** about $0.65 a board delivered. The cap (2.0 mm pitch), about a cent, is fitted by hand.
 
-**Red and green look about equally bright.** Red looks brighter than green of the same candela, so green should be about 1.1–1.35 times red (an estimate). It is 1.27 at full brightness and 1.09 with the jumper at 25 °C. Red dims as it warms, so the ratio drifts by about ±8% to the eye between 30 and 110 °F; a thermistor to correct that, and a trimmer to dim both sides, were studied and left out.
+**Red and green look about equally bright.** Red looks brighter than green of the same candela, so green should be about 1.1–1.35 times red (an estimate). It is 1.27 at full brightness and 1.08 with the jumper at 25 °C. Red dims as it warms, so the ratio drifts by about ±8% to the eye between 30 and 110 °F; a thermistor to correct that, and a trimmer to dim both sides, were studied and left out.
 
 ## Open decisions
 

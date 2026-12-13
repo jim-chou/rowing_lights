@@ -175,7 +175,7 @@ These depend on the copper too: `thermal_dump.py` reads it from the board. `revi
 
 `screens.py` (tape and fins outside the tube, about 5 s) is separate: it needs only the LED positions and brightness in `board.json`.
 
-The light model (`common/optics/sidelight_cylinder_model.py`, used by `brightness.py` and `screens.py`) runs its ray loop compiled with numba (`common/optics/sidelight_kernel.py`, in `requirements.txt`). Its random numbers differ from the older numpy loop, so its figures differ from those before 2026-12-13 within the Monte Carlo noise; `ENGINE = "numpy"` in the model reproduces the old ones.
+The light model (`common/optics/sidelight_cylinder_model.py`, used by `brightness.py` and `screens.py`) runs its ray loop compiled with numba (`common/optics/sidelight_kernel.py`, in `requirements.txt`). Its random numbers differ from the older numpy loop, so its figures differ from those before 2026-12-13 within the Monte Carlo noise; `ENGINE = "numpy"` in the model reproduces the old ones. Since 2026-12-13 every trace also includes the tube's opaque screw cap (top 15.9 mm, `CAP_Y`), which is on whenever the light is used; pass `cap_y=None` to leave it out.
 
 ## Looking things up
 

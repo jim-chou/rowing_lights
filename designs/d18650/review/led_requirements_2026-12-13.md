@@ -4,13 +4,15 @@ Written by Claude Fable 5.2 (`claude-fable-5-2`), run as a subagent; the effort 
 
 **Why now.** The RowKraft tube was measured on 2026-12-12 (`common/enclosure/tube_measurements_2026-12-12.md`): 56.3 ± 0.25 mm inside, wall 1.55 ± 0.25 mm, an opaque cap over the top 15.9 ± 0.75 mm. The light and heat models were rerun at the 28.15 mm radius (`sim/README.md`, "Update 2026-12-13"). This note states the LED requirements again, checks them against those results and the new facts, and says whether the LEDs should change.
 
+**Update, later on 2026-12-13 (Claude Opus 5.5).** The sternlight figures were worked out again with the current light model: the compiled ray tracer, 12 batches of rays, and the cap now an option of the model itself (`cap_y` in `common/optics/sidelight_cylinder_model.py`, a black band down to board y 15.9 mm and the top end), so they can be rerun. The cap is now on by default in the model, so every saved result in `sim/results_*.json` counts it too (`sim/README.md`, "the tube's cap in the light model"). At the 75 % walls they moved by 0.2 cd or less; at darker walls the cap now costs a little more than in the first run (35 %, fully diffusing: 85 % of the light kept astern against 88 %), so white's thresholds rose by 1–5 points. The old script was not kept, and the cause of that difference was not found. White still has its margin at every plausible wall. The red and green figures are from the first run.
+
 **What each figure is.** *Measured:* the tube's dimensions and the photo ratios. *Modelled:* every candela and temperature (`sim/results_*.json`, and one extra run of the same light model for this note, described under "Method"). *Assumed:* the wall's transmission and how it scatters, the red LED's loss with heat (T0 115 K), its chip-to-board resistance (30 K/W) and the dimmest-grade fluxes.
 
 ## Result
 
 1. **The three LED choices stand. No part, count, current or position should change now.** Green and white keep their margin at every wall that is likely. Nothing in the new tube facts points to a different part.
 2. **Red at 2 nm dead ahead is still not shown to be met, and the new facts all lean against it.** With the dimmest grade, hot, at the end of the run, red needs a fully diffusing wall that passes at least 45 % (52 % for the 10 % margin). The estimate for natural HDPE at the measured 1.55 mm is 46–53 %, and the photos say the wall scatters partly forward, which lowers dead ahead further. This is DO-3, open since 2026-12-10; the tube measurement makes it tighter, not looser.
-3. **The cap costs light that the model did not count:** about 3–5 % of each sidelight and about 10 % of the sternlight at a 75 % wall (more at a darker wall). D20 and D24 are not shadowed, but each throws about 40 % of its direct light onto wall that the cap covers. The sternlight still has 2.8 times the 2 nm minimum, so they can stay.
+3. **The cap costs light that the model did not count:** about 3–5 % of each sidelight and about 11 % of the sternlight at a 75 % wall (more at a darker wall). D20 and D24 are not shadowed, but each throws about 40 % of its direct light onto wall that the cap covers. The sternlight still has 2.7 times the 2 nm minimum, so they can stay.
 4. **More red current is not the fix if red falls short.** 1.6 times the current gives only about 1.3 times the light on a hot night and puts the cell over 60 °C. The better lever is a more efficient red LED (fallback below), and it only helps if the wall diffuses well.
 5. **Measure the wall (B2, B3 and B5) and one bare board's light before changing anything.** The thresholds below say what each reading means.
 
@@ -73,10 +75,10 @@ R10 was set on 2026-12-08 with red taken 15 % down for warmth. The real loss is 
 | Green, ahead | Lobe 18 | never (2.5 cd) | never | 15 % | 15 % |
 | Green, abeam | Fully diffusing | 30 % | 34 % | 5 % | under 5 % |
 | Green, abeam | Lobe 42 | 25 % | 28 % | under 5 % | under 5 % |
-| White, astern | Fully diffusing | **9 %** | 10 % | under 5 % | under 5 % |
-| White, astern | Lobe 42 | 15 % | 17 % | under 5 % | under 5 % |
-| White, astern | Lobe 18 | 22 % | 26 % | under 5 % | under 5 % |
-| White, 90° from astern (past its arc) | Fully diffusing | 17 % | 19 % | under 5 % | under 5 % |
+| White, astern | Fully diffusing | **10 %** | 12 % | under 5 % | under 5 % |
+| White, astern | Lobe 42 | 17 % | 19 % | under 5 % | under 5 % |
+| White, astern | Lobe 18 | 27 % | 31 % | under 5 % | under 5 % |
+| White, 90° from astern (past its arc) | Fully diffusing | 15 % | 17 % | under 5 % | under 5 % |
 
 Other cases for red dead ahead, fully diffusing wall: 37 % at 25 °C outside; 29 % for a typical grade; 64 % with the stacked worst-case drivers at a 3.0 V cell; 54 % for ISO 19009's 5.4 cd at 30 °C.
 
@@ -98,15 +100,17 @@ Tight case: the cap hides board y 0–15.9 ± 0.75 mm. Loose case (4.5 mm of spa
 
 | | Red ahead / abeam | Green ahead / abeam | White astern / 90° |
 | --- | --- | --- | --- |
-| Light kept, 75 % fully diffusing wall, tight | 97 % / 94 % | 96 % / 92 % | 90 % / 88 % |
-| Light kept, 75 % lobe 42, tight | 97 % / 96 % | 96 % / 95 % | 90 % / 89 % |
-| Light kept, 35 % fully diffusing wall, tight | 95 % / 91 % | 94 % / 90 % | 88 % / 86 % |
-| Light kept, 75 % fully diffusing, loose | 98 % ahead | 98 % ahead | 94 % astern |
-| Effect of the ±0.75 mm on the overlap | ±0.4 % | ±0.4 % | ±0.7 % |
+| Light kept, 75 % fully diffusing wall, tight | 97 % / 94 % | 96 % / 92 % | 89 % / 87 % |
+| Light kept, 75 % lobe 42, tight | 97 % / 96 % | 96 % / 95 % | 89 % / 89 % |
+| Light kept, 35 % fully diffusing wall, tight | 95 % / 91 % | 94 % / 90 % | 85 % / 82 % |
+| Light kept, 75 % fully diffusing, loose | 98 % ahead | 98 % ahead | 93 % astern |
+| Effect of the ±0.75 mm on the overlap | ±0.4 % | ±0.4 % | ±0.8 % |
+
+The white column is from the later run (see the update at the top); red and green are from the first.
 
 - **No light LED is shadowed.** D20 and D24 (y 19.3) sit 3.4 ± 0.75 mm below the cap's edge and 23.6 mm from the wall, and the wall straight in front of them is clear. D33 (y 22.7) is the wrong-polarity indicator, not a light LED. D31 and D32 are charge indicators under the cap; charging is done with the tube open, so that is as intended.
 - **D20 and D24 do throw light into the cap:** 40 % of each one's direct light lands on wall the cap covers (38–43 % over the tolerance; 30 % in the loose case). The next white pair (y 39.3) sends 10 % there. The top red LED (y 29.3) sends 17 %, the one below it 13 %; red and green as a whole lose 3–6 %.
-- **Sternlight with the cap, dimmest group:** 11.9 cd astern at the reference wall (13.2 cd in `results_screens.json` without it), 20.6 cd if fully diffusing, 7.0 cd at the clearest wall. All above 4.3 cd and above ISO's 5.4 cd. Moving D20 and D24 down would recover most of the 10 %, but it is not needed and it would move the white strings' copper.
+- **Sternlight with the cap, dimmest group:** 11.8 cd astern at the reference wall (13.2 cd in `results_screens.json` without it), 20.5 cd if fully diffusing, 6.8 cd at the clearest wall. All above 4.3 cd and above ISO's 5.4 cd. Moving D20 and D24 down would recover most of the 11 %, but it is not needed and it would move the white strings' copper.
 - **The 34 mm of tube below the last LEDs** does not lower the candela: the same flux leaves a shorter lit length. It will look dimmer at that end, and evenness along the tube is an ISO matter, not a COLREG one.
 - **Expansion** moves the cap's edge by under 0.1 mm (measured note): no effect.
 
@@ -116,7 +120,7 @@ Unchanged, and not something the LEDs decide. The tube has no screens, so each s
 
 ### R5: up and down
 
-Passes. With the cap in the model, ±25° keeps 88–106 % of the level value ahead and abeam for all three colours (0.83–1.02 in `results_brightness.json` without the cap). The rule asks for 50 % at ±25°.
+Passes. With the cap in the model, ±25° keeps 88–106 % of the level value ahead and abeam for all three colours (0.83–1.02 in `results_brightness.json` without the cap; 0.76–1.00 with it since the later rerun, which takes the least anywhere from 0 to 107.5°). The rule asks for 50 % at ±25°.
 
 ### R6: colour
 
@@ -138,7 +142,7 @@ Unchanged by the tube's dimensions. The open points remain:
 | --- | --- | --- | --- | --- |
 | Red, TUOZHAN S2-2835SRTA-150mA (C2827313), 12 at 55.5 mA a string | $0.057, 9,620 in stock | 2.5–4.6 cd ahead: **not shown to reach 4.3 cd**. 5.5–6.1 cd abeam: passes | Not met: 3.03 cd, needs 4.73 cd | Keep. Decide after B2 and B5 |
 | Green, OSRAM LV CRBP.01-KXLY-AD (C17387904), 3 at 66 mA | $1.609, 808 in stock | 3.4–6.4 cd ahead: passes if the wall diffuses well. 6.1–7.4 cd abeam: passes | Not met by 7 %: 4.39 cd | Keep |
-| White, OSRAM DURIS E 2835 3000 K (C5220765), 8 at 52.6 mA a string | $0.027, 29,397 in stock | 9.7–15.9 cd astern: passes, 2.3–3.7 times | Met: 11.9 cd | Keep |
+| White, OSRAM DURIS E 2835 3000 K (C5220765), 8 at 52.6 mA a string | $0.027, 29,397 in stock | 9.4–15.5 cd astern: passes, 2.2–3.6 times | Met: 11.8 cd | Keep |
 
 Prices and stock are from the local JLCPCB database, dated 2026-12-08. An order of 10 boards needs 140 red (with D31 and D33), 30 green and 80 white.
 
@@ -167,7 +171,7 @@ Options B and C are scaled by hand from the 2026-12-13 heat results (rise in pro
 | | 45–52 %, or a faint spot in B5 | Red is marginal: take option A, or accept that only typical-grade boards reach 2 nm when hot |
 | | 30–45 % | Red fails 2 nm ahead with the dimmest grade; option A recovers it down to about 31 % if the wall diffuses fully |
 | | Under 30 % | Green fails 2 nm as well. Under 15 % the sidelights are a 1 nm light. A board change cannot fix this; the tube has to change |
-| | Under 9–22 % | The sternlight fails 2 nm too |
+| | Under 10–27 % | The sternlight fails 2 nm too |
 | Diffusion (B5): a distinct spot through the wall | Yes | Red ahead is nearer 2.5–3 cd whatever the transmission: try the liner (D) before any part change |
 | One bare d18650 board's red light, cold and after an hour (section G) | Red loses much more than 33–41 % | The T0 of 115 K is wrong and every red figure here scales with it |
 | Red and green candela through the tube at 0.5 m, dead ahead and abeam (section D) | Direct answer | Replaces the model |

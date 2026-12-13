@@ -64,16 +64,16 @@
       "string_mA": 55.5,
       "total_mA": 111,
       "sense_ohm": 1.79,
-      "dead_ahead_cd": 3.6,
-      "source": "drivers.red, drivers.check; intensity from sim/brightness.py, 2026-12-11 (25 C still air)"
+      "dead_ahead_cd": 3.4,
+      "source": "drivers.red, drivers.check; intensity from sim/brightness.py, 2026-12-13 (25 C still air, the tube's opaque cap included)"
     },
     "green": {
       "leds": 3,
       "total_mA": 66,
       "sense_ohm": 3.04,
-      "dead_ahead_cd": 4.6,
+      "dead_ahead_cd": 4.4,
       "dead_ahead_mA": 66,
-      "source": "drivers.green_white; intensity from sim/brightness.py, 2026-12-11 (25 C still air)"
+      "source": "drivers.green_white; intensity from sim/range_levels.py, 2026-12-13 (25 C still air, the tube's opaque cap included)"
     },
     "white": {
       "leds": 8,
@@ -82,8 +82,8 @@
       "string_mA": 52.6,
       "total_mA": 105,
       "sense_ohm": 1.91,
-      "dead_astern_cd": 13,
-      "source": "drivers.green_white; intensity from studies.stern_white_leds, scaled by 1.34 from the 39 mA model run and by 64/68 for the 3000 K part's lowest brightness group, not re-modelled"
+      "dead_astern_cd": 12,
+      "source": "drivers.green_white; intensity from sim/screens.py, 2026-12-13: least in the arc, 90 lm a face for the lowest brightness group, the tube's opaque cap included (13 cd before, scaled from studies.stern_white_leds, not modelled)"
     },
     "intensity_basis": "Worst case considered: 75% wall that scatters mostly forward; both sidelights at their dimmest grade and at the chip temperature calculated for 25 C still air (red gives 67% of its cold light)",
     "charge": {
@@ -136,7 +136,7 @@
   "open_decisions": [
     "Nav runtime (DO-1): about 4.7 h (4.4-4.9) on the NCR18650GA at full brightness, short of the 6 h target. 6 h needs about 14.8 Wh and the cell gives about 11.6 Wh; no 18650 reaches it. Boats under 12 m get about 8.4 h with the 8 hour jumper (DA-22); longer boats would need a bigger cell format; stern mode about 7.5 h at 105 mA",
     "Holder fit (DO-2): confirm the B1BA002 holder's 68.9 mm inside length with a sample NCR18650GA; the 65 mm cell fits on paper",
-    "Tube wall (DO-3): measure transmission and diffusion; it decides whether 2 nm (12 m and over) is met dead ahead: at 25 C a fully diffusing wall passes and a 75% forward-scattering one fails (red 1.8-3.6 cd); 1 nm is met either way (review/heat_and_brightness_2026-12-10.md)",
+    "Tube wall (DO-3): measure transmission and diffusion; it decides whether 2 nm (12 m and over) is met dead ahead: at 25 C a fully diffusing wall of 50% or more passes and a 75% forward-scattering one fails (red 1.8-3.4 cd); 1 nm is met either way (review/heat_and_brightness_2026-12-10.md)",
     "White colour through the tube (DO-4): check the 3000 K C5220765 (bin XX57) on the first boards",
     "Bench checks on the first boards (DO-5): stern-to-nav mode change on U4 (simulated, sim/swap.py), cell insertion without USB, TPS61165 regulation with the cell at 3.0-3.3 V (DL-15), sense-resistor trim after measuring light output (1.79 ohm red, 3.04 ohm green), current and run time with the 8 hour jumper, charge end voltage and both charge LEDs (DO-20), VBUS at USB plug-in (DO-18), green colour (DO-19), a reversed cell",
     "Light outside its sector (DO-16): with no screens in the tube, red and green both show well across the bow and the stern light shows all round; COLREG asks for a cut-off 1-3 degrees across the bow. Tape with a 90 degree window fixes most of the stern light, and a 40 mm black fin ahead on the centreline most of the bow light (sim/screens.py); a strict cut-off also needs a clearer tube. Or an all-round white light instead, which a rowed boat may show",

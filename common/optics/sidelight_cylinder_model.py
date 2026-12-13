@@ -23,6 +23,7 @@ Usage:  python common/optics/sidelight_cylinder_model.py [MODE] [DESIGN/BOARD]
   MODE          grid (default; wall materials and scattering), sens (sensitivity), or, for a board
                 with earlier LED layouts in board.json, validate, place or compare
   DESIGN/BOARD  the board, for example d18650/combined (default preliminary/combined)
+The tube's opaque screw cap (top 15.9 mm, CAP_Y) is part of every trace unless cap_y=None is passed.
 Prints the tables; writes nothing. Needs numpy, and numba for the compiled ray loop (sidelight_kernel.py,
 the default since 2026-12-13; set ENGINE = "numpy" for the older loop, which needs numpy only).
 """
@@ -164,13 +165,23 @@ class Screens:
 # random numbers differ, so their results differ within the Monte Carlo noise.
 ENGINE = "numba"
 
+# The RowKraft tube's screw cap is opaque and covers the top 15.9 +- 0.75 mm of the tube
+# (common/enclosure/tube_measurements_2026-12-12.md). The cap is on whenever the light is in use, so every
+# trace has it unless cap_y=None is passed. 15.9 is the tight case: the board's top edge (y = 0) at the cap end.
+CAP_Y = 15.9
+
 
 def trace(leds, side, T, Rw, s, sigma, omega, R=28.15, H=115.0, RB=0.75, n_per=40000, m_led=1.0,
           battery=False, R_bat=0.3, caps_opaque=False, xshift=0.0, yb=0.0, seed=1, wmin=1e-4, max_bounce=300, vis=None,
-          engine=None):
+          engine=None, cap_y="tube"):
     """Returns (per-unit-flux intensity in each omega direction [1/sr], escaped fraction).
     vis(hit points, on the side wall, omega, R) -> 0..1 per ray and direction: tape or screens outside the tube.
-    The numba engine takes vis only as a Screens; any other vis uses the numpy loop."""
+    The numba engine takes vis only as a Screens; any other vis uses the numpy loop.
+    cap_y: an opaque black cap over the top of the tube, down to board y = cap_y mm (from the board's top
+    edge). Light reaching it is lost: the side wall above that line and the top end. "tube" (the default):
+    the RowKraft cap, CAP_Y. None: no cap (results from before 2026-12-13 were without it)."""
+    if isinstance(cap_y, str):
+        cap_y = CAP_Y
     lobe = lobe_for(sigma) if s < 1 else None
     pts = [np.tile([SX * (bx - XC) + xshift, 0.0, HALF_L - by], (n_per, 1)) for bx, by in leds]
     p = np.vstack(pts)
@@ -192,7 +203,7 @@ def trace(leds, side, T, Rw, s, sigma, omega, R=28.15, H=115.0, RB=0.75, n_per=4
                             float(HALF_W), float(HALF_L), int(seed), float(wmin), int(max_bounce),
                             np.array(vis.window if vis else (-180.0, 180.0), float),
                             np.array(vis.fins if vis and len(vis.fins) else np.zeros((0, 3)), float).reshape(-1, 3),
-                            vis is not None)
+                            vis is not None, cap_y is not None, float(HALF_L - (cap_y or 0.0)))
         return I, float(esc)
     rng = np.random.default_rng(seed)
     d = cos_power(rng, np.tile([0, side, 0.0], (n, 1)), m_led)
@@ -261,6 +272,9 @@ def trace(leds, side, T, Rw, s, sigma, omega, R=28.15, H=115.0, RB=0.75, n_per=4
             Tloc = np.full(mw.sum(), T)
             if caps_opaque:
                 Tloc[~k0] = 0.0
+            if cap_y is not None:
+                lost = np.where(k0, hit[mw][:, 2] > HALF_L - cap_y, hit[mw][:, 2] > 0)
+                Tloc[lost] = 0.0
             esc += (ww * Tloc).sum()
             wT, hw = ww * Tloc, hit[mw]
             # in blocks of rays, so that the (rays x directions) arrays stay in the processor's cache:
@@ -283,6 +297,8 @@ def trace(leds, side, T, Rw, s, sigma, omega, R=28.15, H=115.0, RB=0.75, n_per=4
             newd[mw] = cos_power(rng, -nrm)
             newp[mw] = hit[mw] - nrm * 1e-6
             neww[mw] = ww * Rw
+            if cap_y is not None:
+                neww[np.nonzero(mw)[0][lost]] = 0.0
         # Russian roulette on small weights
         small = neww < wmin / n
         if small.any():
@@ -291,6 +307,9 @@ def trace(leds, side, T, Rw, s, sigma, omega, R=28.15, H=115.0, RB=0.75, n_per=4
             neww[idx[surv]] *= 4
             keep = np.ones(len(neww), bool)
             keep[idx[~surv]] = False
+            newp, newd, neww = newp[keep], newd[keep], neww[keep]
+        if cap_y is not None:
+            keep = neww > 0
             newp, newd, neww = newp[keep], newd[keep], neww[keep]
         p, d, w = newp, newd, neww
     return I, esc
