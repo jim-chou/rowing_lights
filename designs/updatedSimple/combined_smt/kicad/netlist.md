@@ -1,10 +1,10 @@
-# Netlist: RowKraft Beacon bow light - reverse engineered (rev A (c.2012 board))
+# Netlist: updatedSimple bow light - surface-mount variant (rev A)
 
 Generated from `updatedSimple.kicad_sch` by `common/fab/netlist_md.py`. Do not edit by hand: change the schematic, then rerun the script. `--check` fails if this file is out of date.
 
 Net names are as KiCad gives them, without the leading `/` of local labels. A pin is written `REF.PIN` and, where the symbol names it, `REF.PIN (NAME)`. Auto-named nets (`Net-(...)`) are wired connections with no label.
 
-44 parts, 15 nets.
+54 parts, 20 nets.
 
 ## Parts
 
@@ -14,6 +14,18 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
   - pins: 1 → VBUS; 2 → GND
 - **C2** · 10uF 25V · `Capacitor_SMD:C_0805_2012Metric`
   - pins: 1 → VBAT; 2 → GND
+- **C3** · 22uF · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VBUS; 2 → GND
+- **C4** · 22uF · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VBAT; 2 → GND
+- **C5** · 22uF · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → CHG_BAT; 2 → GND
+- **C6** · 10uF · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → CHG_SNUB; 2 → GND
 - **D1** · Green 3528 · `RowKraft:LED_PLCC-2_3528_TOGIALED`
   - pins: 1 K → GND; 2 A → GRN_A
 - **D2** · Green 3528 · `RowKraft:LED_PLCC-2_3528_TOGIALED`
@@ -39,7 +51,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **D12** · Red 2835 · `RowKraft:LED_PLCC_2835_REV`
   - pins: 1 K → GND; 2 A → RED_B
 - **D13** · Yellow 0805, charging · `LED_SMD:LED_0805_2012Metric`
-  - pins: 1 K → STAT; 2 A → CHG_A
+  - pins: 1 K → GND; 2 A → CHG_A
 - **D14** · Green 3528 · `RowKraft:LED_PLCC-2_3528_TOGIALED`
   - Light emitting diode
   - pins: 1 K → GND; 2 A → GRN_A
@@ -82,7 +94,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **D27** · M7 · `Diode_SMD:D_SMA`
   - Diode
   - pins: 1 K → VRED; 2 A → VSW
-- **F1** · 1.1A PTC 1812 · `Fuse:Fuse_1812_4532Metric`
+- **F1** · 2.6A PTC 1812 · `Fuse:Fuse_1812_4532Metric`
   - Resettable fuse, polymeric positive temperature coefficient
   - pins: 1 → BAT_RAW; 2 → VBAT
 - **J1** · USB-B · LCSC C3197714 · MPN 897-43-004-90-000000 · Manufacturer Mill-Max · `Connector_USB:USB_B_OST_USB-B1HSxx_Horizontal`
@@ -91,14 +103,17 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
   - pins: A5 CC1 → CC1; A9 VBUS → VBUS; A12 GND → GND; B5 CC2 → CC2; B9 VBUS → VBUS; B12 GND → GND; SH SHIELD → GND
 - **J3** · USB-C, spare · LCSC C5246813 · MPN USB4125-GF-A-0190 · Manufacturer GCT · `Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x-0190_6P_TopMnt_Horizontal`
   - pins: A5 CC1 → CC1; A9 VBUS → VBUS; A12 GND → GND; B5 CC2 → CC2; B9 VBUS → VBUS; B12 GND → GND; SH SHIELD → GND
+- **L1** · 1uH · `Inductor_SMD:L_Changjiang_FNR5040S`
+  - Inductor
+  - pins: 1 1 → CHG_SW; 2 2 → VBAT
 - **R1** · 10R · `Resistor_SMD:R_1206_3216Metric`
   - pins: 1 → VSW; 2 → GRN_A
 - **R2** · 6R8 · `Resistor_SMD:R_2010_5025Metric`
   - pins: 1 → VRED; 2 → RED_A
-- **R3** · 3k3 · `Resistor_SMD:R_0805_2012Metric`
-  - pins: 1 → VBUS; 2 → CHG_A
-- **R4** · 2k0 · `Resistor_SMD:R_0805_2012Metric`
-  - pins: 1 → PROG; 2 → GND
+- **R3** · 470R · `Resistor_SMD:R_0805_2012Metric`
+  - pins: 1 → CHG_D1; 2 → CHG_A
+- **R4** · 100k · `Resistor_SMD:R_0805_2012Metric`
+  - pins: 1 → ICHG; 2 → GND
 - **R5** · 5.1k · LCSC C27834 · MPN 0805W8F5101T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
   - Resistor
   - pins: 1 → CC1; 2 → GND
@@ -111,10 +126,25 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **R8** · 10R · `Resistor_SMD:R_1206_3216Metric`
   - Resistor
   - pins: 1 → VSW; 2 → GRN_B
+- **R9** · 2R2 · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBUS; 2 → CHG_SNUB
+- **R10** · 1k · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → CHG_TEST; 2 → VBAT
+- **R11** · 0R5 · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBAT; 2 → CHG_BAT
+- **R12** · 100k · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → NTC; 2 → GND
 - **SW1** · V-154-1C25 · LCSC C5123508 · MPN V-154-1C25 · Manufacturer Omron · `RowKraft:SW_Vsize_Flat_Bottom`
   - pins: 1 A → VSW; 2 B → VBAT; 3 C → not connected
-- **U1** · MCP73831T-2ACI/OT · MPN MCP73831T-2ACI/OT · Manufacturer Microchip · `Package_TO_SOT_SMD:SOT-23-5`
-  - pins: 1 STAT → STAT; 2 V_{SS} → GND; 3 V_{BAT} → VBAT; 4 V_{DD} → VBUS; 5 PROG → PROG
+- **TH1** · NTC 100k · `Resistor_SMD:R_0805_2012Metric`
+  - Temperature dependent resistor, negative temperature coefficient
+  - pins: 1 → NTC; 2 → GND
+- **U1** · IP2312U charger · `RowKraft:SOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.4x3.2mm`
+  - pins: 1 D1 → CHG_D1; 2 TEST → CHG_TEST; 3 D2 → not connected; 4 NTC → NTC; 5 BAT → CHG_BAT; 6 ICHG → ICHG; 7 SW → CHG_SW; 8 VIN → VBUS; 9 GND → GND
 
 ## Nets
 
@@ -122,14 +152,19 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **CC1** (3): J2.A5 (CC1), J3.A5 (CC1), R5.1
 - **CC2** (3): J2.B5 (CC2), J3.B5 (CC2), R6.1
 - **CHG_A** (2): D13.2 (A), R3.2
-- **GND** (40): BT1.2 (-), C1.2, C2.2, D1.1 (K), D2.1 (K), D3.1 (K), D4.1 (K), D5.1 (K), D6.1 (K), D7.1 (K), D8.1 (K), D9.1 (K), D10.1 (K), D11.1 (K), D12.1 (K), D14.1 (K), D15.1 (K), D16.1 (K), D17.1 (K), D18.1 (K), D19.1 (K), D20.1 (K), D21.1 (K), D22.1 (K), D23.1 (K), D24.1 (K), D25.1 (K), D26.2 (A), J1.4 (GND), J1.5 (Shield), J2.A12 (GND), J2.B12 (GND), J2.SH (SHIELD), J3.A12 (GND), J3.B12 (GND), J3.SH (SHIELD), R4.2, R5.2, R6.2, U1.2 (V_{SS})
+- **CHG_BAT** (3): C5.1, R11.2, U1.5 (BAT)
+- **CHG_D1** (2): R3.1, U1.1 (D1)
+- **CHG_SNUB** (2): C6.1, R9.2
+- **CHG_SW** (2): L1.1 (1), U1.7 (SW)
+- **CHG_TEST** (2): R10.1, U1.2 (TEST)
+- **GND** (47): BT1.2 (-), C1.2, C2.2, C3.2, C4.2, C5.2, C6.2, D1.1 (K), D2.1 (K), D3.1 (K), D4.1 (K), D5.1 (K), D6.1 (K), D7.1 (K), D8.1 (K), D9.1 (K), D10.1 (K), D11.1 (K), D12.1 (K), D13.1 (K), D14.1 (K), D15.1 (K), D16.1 (K), D17.1 (K), D18.1 (K), D19.1 (K), D20.1 (K), D21.1 (K), D22.1 (K), D23.1 (K), D24.1 (K), D25.1 (K), D26.2 (A), J1.4 (GND), J1.5 (Shield), J2.A12 (GND), J2.B12 (GND), J2.SH (SHIELD), J3.A12 (GND), J3.B12 (GND), J3.SH (SHIELD), R4.2, R5.2, R6.2, R12.2, TH1.2, U1.9 (GND)
 - **GRN_A** (7): D1.2 (A), D2.2 (A), D3.2 (A), D14.2 (A), D15.2 (A), D16.2 (A), R1.2
 - **GRN_B** (7): D4.2 (A), D5.2 (A), D6.2 (A), D17.2 (A), D18.2 (A), D19.2 (A), R8.2
-- **PROG** (2): R4.1, U1.5 (PROG)
+- **ICHG** (2): R4.1, U1.6 (ICHG)
+- **NTC** (3): R12.1, TH1.1, U1.4 (NTC)
 - **RED_A** (7): D7.2 (A), D8.2 (A), D9.2 (A), D20.2 (A), D21.2 (A), D22.2 (A), R2.2
 - **RED_B** (7): D10.2 (A), D11.2 (A), D12.2 (A), D23.2 (A), D24.2 (A), D25.2 (A), R7.2
-- **STAT** (2): D13.1 (K), U1.1 (STAT)
-- **VBAT** (5): C2.1, D26.1 (K), F1.2, SW1.2 (B), U1.3 (V_{BAT})
-- **VBUS** (8): C1.1, J1.1 (VBUS), J2.A9 (VBUS), J2.B9 (VBUS), J3.A9 (VBUS), J3.B9 (VBUS), R3.1, U1.4 (V_{DD})
+- **VBAT** (8): C2.1, C4.1, D26.1 (K), F1.2, L1.2 (2), R10.2, R11.1, SW1.2 (B)
+- **VBUS** (9): C1.1, C3.1, J1.1 (VBUS), J2.A9 (VBUS), J2.B9 (VBUS), J3.A9 (VBUS), J3.B9 (VBUS), R9.1, U1.8 (VIN)
 - **VRED** (3): D27.1 (K), R2.1, R7.1
 - **VSW** (4): D27.2 (A), R1.1, R8.1, SW1.1 (A)
