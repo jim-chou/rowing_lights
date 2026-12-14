@@ -19,5 +19,35 @@
       },
       "description": "Bow light: USB-C socket J2 (R5, R6), lever switch SW1, 12 red and 12 green Cree ovals. J1 and J3 not fitted."
     }
+  },
+  "quote": {
+    "source": "fab/quote.md",
+    "note": "JLCPCB online quote of 2026-12-14 10:41 for 10 boards (14 BOM lines, 43 parts, after UX-15): parts $38.32, total $154.01. Hand-soldering ($3.61), manual assembly ($12.01) and the special components fee ($0.30) are entered as per-board fees, the PCB assembly fixture as fixture; six feeder-loading fees ($9.30). SMT joints: the SMD pads of the surface-mount parts and U1 (J2 and the through-hole parts are soldered by hand). The bare boards ($13.00 on every quote here: engineering $4.00, finish $1.50, board $7.50) scale the model's bare-board prices (quote.pcb).",
+    "boards": 10,
+    "pcb": 13.0,
+    "parts": 38.32,
+    "smt": 0.64,
+    "smt_joints": 24,
+    "per_board_fees": {
+      "packaging": 0.52,
+      "hand_soldering": 3.61,
+      "manual_assembly": 12.01,
+      "special_components": 0.3
+    },
+    "setup": 51.5,
+    "stencil": 8.27,
+    "fixture": 16.54,
+    "extended_fee": 1.55
+  },
+  "cost": {
+    "parts_at_quote": "quote",
+    "parts_count_at_quote": 43,
+    "smd_joints_at_quote": 24,
+    "extended_part_sides": 6,
+    "added_after_quote": [],
+    "hand_fitted": {
+      "price": 7.917,
+      "note": "SW1 and the BH-18650-PC holder bought in the US, $8.57 a board with 8.25 % sales tax, $7.92 before (fab/quote.md). The cell is the design's battery."
+    }
   }
 }

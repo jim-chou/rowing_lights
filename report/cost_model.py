@@ -22,6 +22,16 @@ joints, Extended parts, boards per boat). A design without a quote, a battery pr
 block in every board.json has no cost data yet: cost_status() lists what is missing. Each selected
 option of a design becomes one lettered option: A, B and so on, lettered within the design.
 
+A design whose boards each have their own quote (RowKraft, updatedSimple) gives each board.json a
+"quote" block of the same shape, which overrides design.json's, and names its options in design.json
+"cost_options" as {option name: {board: boards per boat}}, or as {option name: [[board, boards per
+boat, label], ...]} when a board appears twice as two separate assembly orders (a bow and a stern
+build of one board, each with its own parts list and so its own setup fees). A board.json "cost" block may add
+"hand_fitted": {"price": per board} for parts bought in the US and fitted by hand (sales tax, no
+duty). A quote's optional "pcb" (the bare-board price it showed) scales the bare-board prices below.
+Such a design has no report section yet: design.json "cost_report" names the Markdown file, relative
+to the design folder, that holds its tables, and the chart is skipped when the design has none.
+
 The tables between "<!-- model: NAME -->" and "<!-- end model -->" in section.md are generated.
 The sentences that quote figures are not rewritten. They are written for one design with both
 options and the RowKraft reference: for that selection the script lists each sentence it expects and
@@ -31,7 +41,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -70,8 +80,14 @@ CONFIG = json.loads((HERE / "report.json").read_text(encoding="utf-8"))
 DESIGN_NAMES = CONFIG.get("designs") or CONFIG["alternatives"]
 
 
+def _design_json(name):
+    return json.loads((DESIGNS / name / "design.json").read_text(encoding="utf-8"))
+
+
 def report_file(name):
-    return DESIGNS / name / "report" / "section.md"
+    """The file holding the design's generated tables: design.json "cost_report" (relative to the design
+    folder) if it has one, else report/section.md."""
+    return DESIGNS / name / _design_json(name).get("cost_report", "report/section.md")
 
 
 def chart_file(name):
@@ -98,26 +114,37 @@ def cost_status(name):
     folder = DESIGNS / name
     d = json.loads((folder / "design.json").read_text(encoding="utf-8"))
     missing = []
-    if not d.get("quote"):
-        missing.append("an assembly quote (design.json \"quote\")")
+    boards = {b: json.loads((folder / b / "board.json").read_text(encoding="utf-8")) for b in priced_boards(d)}
+    if not d.get("quote") and not (boards and all(j.get("quote") for j in boards.values())):
+        missing.append("an assembly quote (design.json \"quote\", or a \"quote\" in every priced board.json)")
     if not (d.get("battery") or {}).get("price"):
         missing.append("a battery price and shipping (design.json \"battery\")")
-    for b in priced_boards(d):
-        j = json.loads((folder / b / "board.json").read_text(encoding="utf-8"))
+    for b, j in boards.items():
         if not j.get("cost"):
             missing.append(f"parts, joints and Extended parts for the {j['title'].lower()} ({b}/board.json \"cost\")")
     return missing
 
 
+def option_spec(d):
+    """{option: [(board, boards per boat or None for board.json's per_boat, label), ...]}, one entry per
+    assembly order. design.json "cost_options" is either a list of report.json options (for a design
+    whose other boards are not started) or {option name: {board: boards per boat}} or {option name:
+    [[board, boards per boat, label], ...]} for a design with options of its own."""
+    co = d.get("cost_options")
+    if isinstance(co, dict):
+        return {o: [(b, n, b) for b, n in spec.items()] if isinstance(spec, dict)
+                else [(e[0], e[1], e[2] if len(e) > 2 else e[0]) for e in spec] for o, spec in co.items()}
+    return {o: [(b, None, b) for b in OPTION_BOARDS[o]] for o in CONFIG["options"] if o in (co or CONFIG["options"])}
+
+
 def design_options(d):
-    """The options a design is priced for: design.json "cost_options" if it has one (for a design whose
-    other boards are not started), else report.json "options"."""
-    return [o for o in CONFIG["options"] if o in d.get("cost_options", CONFIG["options"])]
+    """The options a design is priced for, in order."""
+    return list(option_spec(d))
 
 
 def priced_boards(d):
     """The boards the design's priced options use, in design.json order."""
-    used = {k for o in design_options(d) for k in OPTION_BOARDS[o]}
+    used = {k for spec in option_spec(d).values() for k, _, _ in spec}
     return [b for b in d["boards"] if b in used]
 
 
@@ -147,13 +174,12 @@ def load_alternative(name):
     """designs/<name>/design.json and the board.json of each of its boards, as the model uses them."""
     folder = DESIGNS / name
     d = json.loads((folder / "design.json").read_text(encoding="utf-8"))
-    q, extra = d["quote"], d["added_after_quote"]["parts"]
-    alt = dict(name=name, title=d["title"], label=d.get("label", d["title"]), quote=q, battery=d["battery"],
-               per_board_fees=sum(q["per_board_fees"].values()), boards={}, options=design_options(d),
-               check_text=d.get("cost_text_checked", True))
+    dq, extra = d.get("quote"), d.get("added_after_quote", {}).get("parts", {})
+    alt = dict(name=name, title=d["title"], label=d.get("label", d["title"]), quote=dq, battery=d["battery"],
+               boards={}, options=design_options(d), check_text=d.get("cost_text_checked", True))
     for b in priced_boards(d):
         j = json.loads((folder / b / "board.json").read_text(encoding="utf-8"))
-        c = j["cost"]
+        c, q = j["cost"], j.get("quote") or dq
         if "derived_from" in c:
             c = derived_cost(folder, q, c)
         added = [(ref, extra[ref]) for ref in c["added_after_quote"]]
@@ -166,12 +192,16 @@ def load_alternative(name):
             parts_change = 0.0
             extended = c["extended_part_sides"] + len({p["jlcpcb"] for _, p in added if p.get("new_line")})
         alt["boards"][b] = dict(
-            alt=alt, key=b, name=j["title"], per_boat=j["per_boat"],
+            alt=alt, key=b, name=j["title"], per_boat=j["per_boat"], quote=q,
+            per_board_fees=sum(q["per_board_fees"].values()),
+            hand_fitted=c.get("hand_fitted", {}).get("price", 0.0),
             parts=parts + parts_change,
             joints=c["smd_joints_at_quote"], count=c["parts_count_at_quote"],
             extended=extended,
             added=[ref for ref, _ in added], added_price=sum(p["price"] for _, p in added),
             added_joints=sum(p["joints"] for _, p in added))
+    alt["option_boards"] = {o: [(k, n or alt["boards"][k]["per_boat"], label) for k, n, label in spec]
+                            for o, spec in option_spec(d).items()}
     return alt
 
 
@@ -220,8 +250,10 @@ def options():
 
 
 def option_name(alt, opt):
-    """'Combined' and 'Split' while one alternative is selected; with more, the alternative's label comes first."""
-    return opt.capitalize() if len(ALTS) == 1 else f"{alt['label']}, {opt}"
+    """'Combined' and 'Split' (or a design's own option name) while one alternative is selected; with
+    more, the alternative's label comes first."""
+    name = opt.capitalize() if opt in OPTION_BOARDS else opt
+    return name if len(ALTS) == 1 else f"{alt['label']}, {name}"
 
 
 def board_name(b):
@@ -238,13 +270,19 @@ def pcb(n):
     return PCB_PRICE[lo] + (n - lo) / (hi - lo) * (PCB_PRICE[hi] - PCB_PRICE[lo])
 
 
+def board_pcb(b, n):
+    """Bare boards for n of this board: pcb(n), scaled to the quote's own bare-board price if it has one."""
+    q = b["quote"]
+    return pcb(n) * (q["pcb"] / pcb(q["boards"]) if "pcb" in q else 1.0)
+
+
 def parts(b):
     return b["parts"] + b["added_price"]
 
 
 def assembly(b):
-    q = b["alt"]["quote"]
-    return (b["joints"] + b["added_joints"]) * q["smt"] / q["boards"] / q["smt_joints"] + b["alt"]["per_board_fees"] / q["boards"]
+    q = b["quote"]
+    return (b["joints"] + b["added_joints"]) * q["smt"] / q["boards"] / q["smt_joints"] + b["per_board_fees"] / q["boards"]
 
 
 def per_board(b):
@@ -253,7 +291,7 @@ def per_board(b):
 
 
 def fixed(b):
-    q = b["alt"]["quote"]
+    q = b["quote"]
     return q["setup"] + q["stencil"] + q["fixture"] + q["extended_fee"] * b["extended"]
 
 
@@ -268,13 +306,14 @@ def battery_price(alt, n):
 def design(b, n, batteries=None):
     """One board design, n boards. Returns its JLCPCB price and the costs that follow that price.
     batteries: how many the whole order buys (one per board), which sets their price; default n."""
-    stencil = b["alt"]["quote"]["stencil"]
-    jlc = pcb(n) + n * per_board(b) + fixed(b)
+    stencil = b["quote"]["stencil"]
+    jlc = board_pcb(b, n) + n * per_board(b) + fixed(b)
     batt = n * battery_price(b["alt"], batteries or n)
+    hand = n * b["hand_fitted"]   # bought in the US: sales tax, no duty
     t_batt = b["alt"]["battery"].get("tariff", TARIFF_BATTERY)   # 0 for a battery bought in the US
     tariff = (jlc - stencil) * TARIFF_BOARDS + stencil * TARIFF_STENCIL + batt * t_batt
-    tax = SALES_TAX * (jlc + batt * (1 + t_batt))
-    return dict(n=n, jlc=jlc, factory=jlc + batt, tariff=tariff, tax=tax)
+    tax = SALES_TAX * (jlc + batt * (1 + t_batt) + hand)
+    return dict(n=n, jlc=jlc, factory=jlc + batt + hand, tariff=tariff, tax=tax)
 
 
 def order(designs):
@@ -295,7 +334,7 @@ def order(designs):
 
 
 def option_order(alt, opt, boats):
-    return order([(alt["boards"][k], alt["boards"][k]["per_boat"] * boats) for k in OPTION_BOARDS[opt]])
+    return order([(alt["boards"][k], n * boats) for k, n, _ in alt["option_boards"][opt]])
 
 
 def reference(name, boats):
@@ -306,7 +345,7 @@ def reference(name, boats):
 def under_35_factory(b):
     """Smallest order that brings the factory price with battery under $35 per board."""
     for n in range(1, 200):
-        total = pcb(n) + n * (per_board(b) + battery_price(b["alt"], n)) + fixed(b)
+        total = board_pcb(b, n) + n * (per_board(b) + battery_price(b["alt"], n) + b["hand_fitted"]) + fixed(b)
         if total / n < 35:
             return n, total / n, total, 5 * math.ceil(n / 5)
 
@@ -329,17 +368,17 @@ def blocks():
     out = {}
 
     # cost per board without setup fees: one column per board of each selected option
-    cols = [(f"{letter}: {board_name(alt['boards'][k])}", alt["boards"][k])
-            for letter, alt, opt in opts for k in OPTION_BOARDS[opt]]
+    cols = [(f"{letter}: {board_name(alt['boards'][k])}" + (f" ({label})" if label != k else ""), alt["boards"][k])
+            for letter, alt, opt in opts for k, _, label in alt["option_boards"][opt]]
     out["per_board"] = table(["Boards per order"] + [c for c, _ in cols],
-                             [f"| {n} | " + " | ".join(d2(pcb(n) / n + per_board(b)) for _, b in cols) + " |"
+                             [f"| {n} | " + " | ".join(d2(board_pcb(b, n) / n + per_board(b)) for _, b in cols) + " |"
                               for n in PER_BOARD_SIZES])
 
     # cost breakdown per order for each option, then all options side by side
     orders = {(letter, boats): option_order(alt, opt, boats) for letter, alt, opt in opts for boats in BOATS}
     parts_ = []
     for letter, alt, opt in opts:
-        what = f"{opt} board" + ("s" if opt == "split" else "")
+        what = (f"{opt} board" + ("s" if opt == "split" else "")) if opt in OPTION_BOARDS else opt
         what = what if len(ALTS) == 1 else f"{alt['label']}, {what}"
         rows = []
         for boats in BOATS:
@@ -350,10 +389,10 @@ def blocks():
             ["Boats", "Boards", "Factory price", "Shipping", "Brokerage", "Tariffs", "Sales tax", "**Total**"], rows))
     head = ["Boats"]
     for letter, alt, opt in opts:
-        if opt == "combined":
+        if len(alt["option_boards"][opt]) == 1:
             head += [f"{letter}: per board", f"{letter}: order total"]
         else:
-            head += [f"{letter}: {k} board" for k in OPTION_BOARDS[opt]] + [f"{letter}: order total"]
+            head += [f"{letter}: {label} board" for _, _, label in alt["option_boards"][opt]] + [f"{letter}: order total"]
     if len(opts) > 1:
         head.append("Lower-cost option" if len(opts) == 2 else "Lowest-cost option")
     rows = []
@@ -516,20 +555,28 @@ def update(name, write=True, quiet=False):
         for block in new_blocks.values():
             print(block + "\n")
     for alt in ALTS:
-        q = alt["quote"]
         for b in alt["boards"].values():
+            q = b["quote"]
+            if not b["added"]:
+                continue
             say(f"Added after the quote, {board_name(b)}: {', '.join(b['added'])}: ${b['added_price']:.3f} parts and "
                 f"{b['added_joints']} joints, ${b['added_price'] + b['added_joints'] * q['smt'] / q['boards'] / q['smt_joints']:.4f} per board")
-    chart_raw = chart_path.read_bytes().decode("utf-8")
+    has_chart = chart_path.exists()
+    chart_raw = chart_path.read_bytes().decode("utf-8") if has_chart else '{"series": [], "rows": []}'
     c = json.loads(chart_raw)
-    series = chart_series(c["series"], names)
+    series = chart_series(c["series"], names) if has_chart else c["series"]
+    chart = chart if has_chart else c["rows"]
     title, markers = c.get("title"), c.get("markers")
-    if len(ALTS) == 1 and ALTS[0]["options"] == ["combined", "split"] and "RowKraft" in REFS:
+    if has_chart and len(ALTS) == 1 and ALTS[0]["options"] == ["combined", "split"] and "RowKraft" in REFS:
         title, markers = chart_crossovers(ALTS[0], c.get("markers"))
     stale = (new != text or c["rows"] != chart or c["series"] != series
              or c.get("title") != title or c.get("markers") != markers)
+    what = "tables and chart" if has_chart else "tables (no chart)"
     if write and stale:
         report.write_bytes((new.replace("\n", "\r\n") if crlf else new).encode("utf-8"))
+        if not has_chart:
+            print(f"{name}: {what} rewritten in {report.relative_to(HERE.parent)}.")
+            return []
         c["series"], c["rows"] = series, chart
         if title is not None:
             c["title"] = title
@@ -539,7 +586,7 @@ def update(name, write=True, quiet=False):
         chart_path.write_bytes((out.replace("\n", "\r\n") if "\r\n" in chart_raw else out).encode("utf-8"))
         print(f"{name}: tables and chart rewritten.")
     else:
-        say(f"{name}: tables and chart " + ("differ from the model; run with --write." if stale else "match the model."))
+        say(f"{name}: {what} " + ("differ from the model; run with --write." if stale else "match the model."))
     if ALTS[0]["options"] != ["combined", "split"] or "RowKraft" not in REFS or not ALTS[0]["check_text"]:
         say("Text figures not checked: the sentences are written for the combined and split options and\n"
             "RowKraft, as in the preliminary design (design.json \"cost_text_checked\": false turns the check\n"

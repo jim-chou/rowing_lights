@@ -123,5 +123,35 @@
         "VSW"
       ]
     }
+  },
+  "quote": {
+    "source": "fab/jlcpcb/quote.md",
+    "note": "JLCPCB online quote of 2026-12-14 10:38 for 10 boards (12 BOM lines, 25 parts, J2's diode D14 and bleeder R9 included, RX-18): parts $29.65, total $136.96. Hand-soldering ($3.61), manual assembly ($6.93) and the special components fee ($0.30) are entered as per-board fees, the PCB assembly fixture as fixture; four feeder-loading fees ($6.20). SMT joints: the SMD pads of U1, R5, R6, R9 and D14 (J2 is soldered by hand). The bare boards ($13.00 on every quote here: engineering $4.00, finish $1.50, board $7.50) scale the model's bare-board prices (quote.pcb).",
+    "boards": 10,
+    "pcb": 13.0,
+    "parts": 29.65,
+    "smt": 0.44,
+    "smt_joints": 13,
+    "per_board_fees": {
+      "packaging": 0.52,
+      "hand_soldering": 3.61,
+      "manual_assembly": 6.93,
+      "special_components": 0.3
+    },
+    "setup": 51.5,
+    "stencil": 8.27,
+    "fixture": 16.54,
+    "extended_fee": 1.55
+  },
+  "cost": {
+    "parts_at_quote": "quote",
+    "parts_count_at_quote": 25,
+    "smd_joints_at_quote": 13,
+    "extended_part_sides": 4,
+    "added_after_quote": [],
+    "hand_fitted": {
+      "price": 4.388,
+      "note": "SW1 from Mouser, $4.75 a board with 8.25 % sales tax, $4.39 before (fab/jlcpcb/quote.md). BT1 is the design's battery."
+    }
   }
 }
