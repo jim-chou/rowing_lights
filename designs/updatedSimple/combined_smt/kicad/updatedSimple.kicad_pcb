@@ -9156,6 +9156,28 @@
 			)
 		)
 	)
+	(gr_text "updatedSimple\n12 red + 12 green, 18650"
+		(at 142 125 90)
+		(layer "F.SilkS")
+		(uuid "0faebe94-c6ae-48ca-b455-e3316961344a")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "Based on RowKraft Beacon/Water Buffalo light"
+		(at 144.4 125 90)
+		(layer "F.SilkS")
+		(uuid "505c9913-a2e4-4a0f-9d70-c1468b72f67d")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
 	(gr_text "On: Charging"
 		(at 138 67.4 0)
 		(layer "F.SilkS")
@@ -9200,17 +9222,6 @@
 			)
 		)
 	)
-	(gr_text "updatedSimple\n12 red + 12 green, 18650"
-		(at 131.6 120 90)
-		(layer "F.SilkS")
-		(uuid "0faebe94-c6ae-48ca-b455-e3316961344a")
-		(effects
-			(font
-				(size 1.4 1.4)
-				(thickness 0.21)
-			)
-		)
-	)
 	(gr_text "<--- BOW"
 		(at 107.4 70.2 0)
 		(layer "F.SilkS")
@@ -9230,6 +9241,17 @@
 			(font
 				(size 1.65 1.65)
 				(thickness 0.247499)
+			)
+		)
+	)
+	(gr_text "Austin Rowing Club"
+		(at 138 125 90)
+		(layer "F.SilkS")
+		(uuid "2121461a-4ab8-4c66-b08d-1ad7d08c0505")
+		(effects
+			(font
+				(size 4 4)
+				(thickness 0.6)
 			)
 		)
 	)
