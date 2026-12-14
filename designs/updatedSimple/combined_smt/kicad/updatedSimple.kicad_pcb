@@ -9168,8 +9168,8 @@
 			)
 		)
 	)
-	(gr_text "updatedSimple\n12 red + 12 green, 18650"
-		(at 141.820177 115.4 90)
+	(gr_text "12 red + 12 green, 18650"
+		(at 141.1762 115.4 90)
 		(layer "F.SilkS")
 		(uuid "0faebe94-c6ae-48ca-b455-e3316961344a")
 		(effects
@@ -9180,7 +9180,7 @@
 		)
 	)
 	(gr_text "github.com/jim-chou/rowing_lights/tree/main/designs/updatedSimple"
-		(at 143.776654 115.4 90)
+		(at 142.4887 115.4 90)
 		(layer "F.SilkS")
 		(uuid "8775c985-3808-45eb-a6b1-25fcc0f7abd3")
 		(effects
@@ -9191,7 +9191,7 @@
 		)
 	)
 	(gr_text "Based on RowKraft Beacon/Water Buffalo light"
-		(at 145.089154 115.4 90)
+		(at 143.8012 115.4 90)
 		(layer "F.SilkS")
 		(uuid "505c9913-a2e4-4a0f-9d70-c1468b72f67d")
 		(effects

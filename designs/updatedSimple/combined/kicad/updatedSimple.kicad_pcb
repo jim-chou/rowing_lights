@@ -12188,7 +12188,7 @@
 		(uuid "09f8a9eb-e4b4-43f2-975d-685ae8cc6aea")
 	)
 	(gr_text "Designed for"
-		(at 129.706798 118 90)
+		(at 121.507 115 90)
 		(layer "F.SilkS")
 		(uuid "f8754be7-90bf-4a16-9988-b693314f0a67")
 		(effects
@@ -12221,8 +12221,8 @@
 			)
 		)
 	)
-	(gr_text "updatedSimple\n12 red + 12 green, 18650"
-		(at 137.159074 115.5 90)
+	(gr_text "12 red + 12 green, 18650"
+		(at 129.50285 115 90)
 		(layer "F.SilkS")
 		(uuid "2b0ad5a5-cac6-4120-a986-cf1c1fc2cb84")
 		(effects
@@ -12233,7 +12233,7 @@
 		)
 	)
 	(gr_text "github.com/jim-chou/rowing_lights/tree/main/designs/updatedSimple"
-		(at 139.115551 115.5 90)
+		(at 130.81535 115 90)
 		(layer "F.SilkS")
 		(uuid "9856b106-2567-4947-86c9-295b8e241e06")
 		(effects
@@ -12244,7 +12244,7 @@
 		)
 	)
 	(gr_text "github.com/jim-chou/rowing_lights/commit/${BOARD_COMMIT}"
-		(at 140.428051 115.5 90)
+		(at 132.12785 115 90)
 		(layer "F.SilkS")
 		(uuid "87ecd7cd-5cc7-428f-bb7f-cf6038a85f1d")
 		(effects
@@ -12255,7 +12255,7 @@
 		)
 	)
 	(gr_text "Based on RowKraft Beacon/Water Buffalo light"
-		(at 141.740551 115.5 90)
+		(at 133.44035 115 90)
 		(layer "F.SilkS")
 		(uuid "0d5e99a6-462e-4a51-9717-08ae91182d0b")
 		(effects
@@ -12288,24 +12288,24 @@
 		)
 	)
 	(gr_text "Red"
-		(at 124 100.5 90)
+		(at 119.9 100.4 90)
 		(layer "F.SilkS")
 		(uuid "61b92efc-38ce-4462-ae88-9ec8656760e6")
 		(effects
 			(font
-				(size 1.4 1.4)
-				(thickness 0.21)
+				(size 1 1)
+				(thickness 0.15)
 			)
 		)
 	)
 	(gr_text "Green"
-		(at 124 127.5 90)
+		(at 119.9 124.6 90)
 		(layer "F.SilkS")
 		(uuid "ec7788e5-7476-4260-a1cc-e90b419ec17c")
 		(effects
 			(font
-				(size 1.4 1.4)
-				(thickness 0.21)
+				(size 1 1)
+				(thickness 0.15)
 			)
 		)
 	)
@@ -12332,13 +12332,13 @@
 		)
 	)
 	(gr_text "Austin Rowing Club"
-		(at 133.184622 114.55 90)
+		(at 125.5786 115 90)
 		(layer "F.SilkS")
 		(uuid "edf9643d-f1f1-42ad-8d78-b394f5ea37d4")
 		(effects
 			(font
-				(size 3.3 3.3)
-				(thickness 0.494999)
+				(size 4 4)
+				(thickness 0.6)
 			)
 		)
 	)
