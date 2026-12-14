@@ -175,7 +175,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
   - pins: A5 CC1 → CC1; A9 VBUS → VBUS_J2; A12 GND → GND; B5 CC2 → CC2; B9 VBUS → VBUS_J2; B12 GND → GND; SH SHIELD → GND
 - **J3** · USB-C, spare · LCSC C5246813 · MPN USB4125-GF-A-0190 · Manufacturer GCT · `Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x-0190_6P_TopMnt_Horizontal`
   - pins: A5 CC1 → CC1_J3; A9 VBUS → VBUS_J3; A12 GND → GND; B5 CC2 → CC2_J3; B9 VBUS → VBUS_J3; B12 GND → GND; SH SHIELD → GND
-- **J4** · Bow / stern jumper · `RowKraft:PinHeader_1x03_XKB_P2.00_RightAngle_SMD`
+- **J4** · Bow / stern jumper · `RowKraft:PinHeader_1x03_XKB_P2.54_RightAngle_SMD`
   - Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)
   - pins: 1 Pin_1 → VBOW; 2 Pin_2 → VSW; 3 Pin_3 → VWHT
 - **R1** · 10R · `Resistor_SMD:R_2010_5025Metric`

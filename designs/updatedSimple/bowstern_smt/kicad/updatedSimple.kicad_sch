@@ -12548,7 +12548,7 @@
 				)
 			)
 		)
-		(property "Footprint" "RowKraft:PinHeader_1x03_XKB_P2.00_RightAngle_SMD"
+		(property "Footprint" "RowKraft:PinHeader_1x03_XKB_P2.54_RightAngle_SMD"
 			(at 210.82 127 0)
 			(hide yes)
 			(show_name no)

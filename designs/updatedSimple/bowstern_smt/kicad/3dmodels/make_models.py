@@ -40,7 +40,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -229,12 +229,27 @@ def fuse_1812():
     m.write('Fuse_1812_4532Metric.wrl', '1812 PTC fuse, 4.5 x 3.2 x 1.0 mm (generated, typical height)')
 
 
+def header_254_1x03():
+    """XKB X6511WRS-03H-C60D48 (C5242196) 1x3 2.54mm right-angle SMD header: pads at y=0, pins to +y."""
+    m = Model()
+    # 7.62 x 2.50 x 2.50 mm black PA6T body at y = 3.98..6.48
+    m.box((0, 5.23, 2.50 / 2), (7.62, 2.50, 2.50), BLACK, shine=0.15)
+    # 3 gold-plated 0.64 x 0.64 mm pins at x = -2.54, 0, +2.54
+    for x in (-2.54, 0.0, 2.54):
+        # mating pin (6.00 mm past front face: y = 6.48..12.48) + through-body + rear drop to solder foot
+        m.box((x, (0.20 + 12.48) / 2, 2.50 / 2), (0.64, 12.28, 0.64), GOLD, shine=0.7)
+        m.box((x, 0.20, 1.25 / 2), (0.64, 0.64, 1.25), GOLD, shine=0.7)
+        m.box((x, -0.82 + 2.20 / 2, 0.32), (0.64, 2.20, 0.64), GOLD, shine=0.7)
+    m.write('PinHeader_1x03_XKB_P2.54_RightAngle_SMD.wrl', '1x3 2.54mm right-angle SMD pin header (XKB X6511WRS-03H-C60D48, generated from datasheet)')
+
+
 if __name__ == '__main__':
     with perflog.run(__file__, VERSION) as rec:
-        rec.work['models'] = 5
+        rec.work['models'] = 6
         usb_b()
         v_switch()
         led_2835('red', (0.90, 0.10, 0.08))
         led_2835('green', (0.10, 0.80, 0.25))
         led_2835('white', (0.98, 0.86, 0.35))
         fuse_1812()
+        header_254_1x03()

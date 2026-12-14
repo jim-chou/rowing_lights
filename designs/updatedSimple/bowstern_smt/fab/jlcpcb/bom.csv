@@ -13,5 +13,5 @@
 "Schottky 5 A 40 V, SMA, reverse-cell clamp (D26) and J2's VBUS diode (D53)","D26,D53","D_SMA","C22452"
 "10 ohm 1% 2010 0.75 W, FOJAN FRC2010F10R0TS, one per bank of six LEDs (green R1 R8, white R9-R12)","R1,R8,R9,R10,R11,R12","R_2010_5025Metric","C2999588"
 "6.8 ohm 1% 2010 0.75 W, FOJAN FRC2010F6R80TS, one per bank of three red LEDs","R2,R7","R_2010_5025Metric","C3013311"
-"3-pin right-angle header 2.0 mm SMD, XKB X4611WRS-03I-C40D28, bow / stern jumper","J4","PinHeader_1x03_XKB_P2.00_RightAngle_SMD","C917590"
+"3-pin right-angle header 2.54 mm SMD, XKB X6511WRS-03H-C60D48, bow / stern jumper","J4","PinHeader_1x03_XKB_P2.54_RightAngle_SMD","C5242196"
 "TVS 5.0 V 400 W, SMA, SMAJ5.0A: VBUS clamp after the socket diodes","D55","D_SMA","C19077523"
