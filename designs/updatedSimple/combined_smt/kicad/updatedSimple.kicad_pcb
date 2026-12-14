@@ -4550,7 +4550,7 @@
 		(at 126.2 93 90)
 		(descr "1x3 2.00 mm right-angle SMD pin header, XKB X4611WRS-03I-C40D28 (LCSC C917590). Pins point to +y. Pads 0.89 x 2.03 mm from the drawing; body 2.29 to 4.29 mm and pin tips 8.29 mm from the pad centres, from JLCPCB's own footprint")
 		(property "Reference" "J5"
-			(at 0 9.8 90)
+			(at 4.5 2.4 0)
 			(layer "F.SilkS")
 			(uuid "4d4b4416-ec2f-4a1b-813a-80703f90042b")
 			(effects
@@ -5188,7 +5188,7 @@
 		(at 126.2 102 90)
 		(descr "1x3 2.00 mm right-angle SMD pin header, XKB X4611WRS-03I-C40D28 (LCSC C917590). Pins point to +y. Pads 0.89 x 2.03 mm from the drawing; body 2.29 to 4.29 mm and pin tips 8.29 mm from the pad centres, from JLCPCB's own footprint")
 		(property "Reference" "J4"
-			(at 0 9.8 90)
+			(at -4.6 2.4 0)
 			(layer "F.SilkS")
 			(uuid "ac4302ba-3cea-4d1e-90e0-100e77a2c3cf")
 			(effects
@@ -8819,7 +8819,7 @@
 			(uuid "9c52108e-128f-4a6f-b400-f6cd2a96c946")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Battery.3dshapes/BatteryHolder_MPD_BH-18650-PC.step"
+		(model "${KICAD10_3DMODEL_DIR}/Battery.3dshapes/BatteryHolder_MPD_BH-18650-PC2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -9134,6 +9134,18 @@
 		(layer "Edge.Cuts")
 		(uuid "09f8a9eb-e4b4-43f2-975d-685ae8cc6aea")
 	)
+	(gr_text "Designed for"
+		(at 134.028599 111.5 90)
+		(layer "F.SilkS")
+		(uuid "c8d48aa6-b22b-4194-800e-30c8bfc8a87d")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+				(italic yes)
+			)
+		)
+	)
 	(gr_text "VBUS"
 		(at 145.85 63.4 0)
 		(layer "F.SilkS")
@@ -9157,7 +9169,7 @@
 		)
 	)
 	(gr_text "updatedSimple\n12 red + 12 green, 18650"
-		(at 142 125 90)
+		(at 141.820177 115.4 90)
 		(layer "F.SilkS")
 		(uuid "0faebe94-c6ae-48ca-b455-e3316961344a")
 		(effects
@@ -9167,8 +9179,19 @@
 			)
 		)
 	)
+	(gr_text "github.com/jim-chou/rowing_lights/tree/main/designs/updatedSimple"
+		(at 143.776654 115.4 90)
+		(layer "F.SilkS")
+		(uuid "8775c985-3808-45eb-a6b1-25fcc0f7abd3")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
 	(gr_text "Based on RowKraft Beacon/Water Buffalo light"
-		(at 144.4 125 90)
+		(at 145.089154 115.4 90)
 		(layer "F.SilkS")
 		(uuid "505c9913-a2e4-4a0f-9d70-c1468b72f67d")
 		(effects
@@ -9245,13 +9268,13 @@
 		)
 	)
 	(gr_text "Austin Rowing Club"
-		(at 138 125 90)
+		(at 137.676075 107.2 90)
 		(layer "F.SilkS")
 		(uuid "2121461a-4ab8-4c66-b08d-1ad7d08c0505")
 		(effects
 			(font
-				(size 4 4)
-				(thickness 0.6)
+				(size 3.5 3.5)
+				(thickness 0.525)
 			)
 		)
 	)
@@ -9302,6 +9325,18 @@
 			)
 			(justify mirror)
 		)
+	)
+	(barcode
+		(at 144.67 148.67 0)
+		(layer "F.SilkS")
+		(size 17.1 17.1)
+		(text "https://github.com/jim-chou/rowing_lights")
+		(text_height 1.27)
+		(type qr)
+		(ecc_level M)
+		(hide yes)
+		(knockout no)
+		(uuid "190342ef-3970-4d80-a9ad-efdab6251f67")
 	)
 	(segment
 		(start 111.34 61.9)

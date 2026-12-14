@@ -9797,7 +9797,7 @@
 			(uuid "3d5b5351-f504-4fb9-b317-57ef2933a329")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Battery.3dshapes/BatteryHolder_MPD_BH-18650-PC.step"
+		(model "${KICAD10_3DMODEL_DIR}/Battery.3dshapes/BatteryHolder_MPD_BH-18650-PC2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12186,6 +12186,18 @@
 		(layer "Edge.Cuts")
 		(uuid "09f8a9eb-e4b4-43f2-975d-685ae8cc6aea")
 	)
+	(gr_text "Designed for"
+		(at 134.028599 111.5 90)
+		(layer "F.SilkS")
+		(uuid "f8754be7-90bf-4a16-9988-b693314f0a67")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+				(italic yes)
+			)
+		)
+	)
 	(gr_text "VBUS"
 		(at 145.85 63.4 0)
 		(layer "F.SilkS")
@@ -12209,7 +12221,7 @@
 		)
 	)
 	(gr_text "updatedSimple\n12 red + 12 green, 18650"
-		(at 142 125 90)
+		(at 141.820177 115.4 90)
 		(layer "F.SilkS")
 		(uuid "2b0ad5a5-cac6-4120-a986-cf1c1fc2cb84")
 		(effects
@@ -12219,8 +12231,19 @@
 			)
 		)
 	)
+	(gr_text "github.com/jim-chou/rowing_lights/tree/main/designs/updatedSimple"
+		(at 143.776654 115.4 90)
+		(layer "F.SilkS")
+		(uuid "9856b106-2567-4947-86c9-295b8e241e06")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
 	(gr_text "Based on RowKraft Beacon/Water Buffalo light"
-		(at 144.4 125 90)
+		(at 145.089154 115.4 90)
 		(layer "F.SilkS")
 		(uuid "0d5e99a6-462e-4a51-9717-08ae91182d0b")
 		(effects
@@ -12297,13 +12320,13 @@
 		)
 	)
 	(gr_text "Austin Rowing Club"
-		(at 138 125 90)
+		(at 137.676075 107.2 90)
 		(layer "F.SilkS")
 		(uuid "edf9643d-f1f1-42ad-8d78-b394f5ea37d4")
 		(effects
 			(font
-				(size 4 4)
-				(thickness 0.6)
+				(size 3.5 3.5)
+				(thickness 0.525)
 			)
 		)
 	)
@@ -12354,6 +12377,18 @@
 			)
 			(justify mirror)
 		)
+	)
+	(barcode
+		(at 144.67 148.67 0)
+		(layer "F.SilkS")
+		(size 17.1 17.1)
+		(text "https://github.com/jim-chou/rowing_lights")
+		(text_height 1.27)
+		(type qr)
+		(ecc_level M)
+		(hide yes)
+		(knockout no)
+		(uuid "0c542c6d-b7f7-4875-b95f-3eaa2ee91f28")
 	)
 	(segment
 		(start 111.34 61.9)
