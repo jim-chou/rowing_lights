@@ -62,24 +62,5 @@
         "VSW"
       ]
     }
-  },
-  "builds": {
-    "note": "Vendor builds with JLCPCB's columns (Comment, Designator, Footprint, JLCPCB Part #): not checked by common/fab/variant_check.py, which needs a base parts list matching the schematic (this board's lists leave out the hand-fitted BT1 and SW1). Same gerbers for both.",
-    "jlcpcb": {
-      "bom": "fab/jlcpcb/bom.csv",
-      "cpl": "fab/jlcpcb/cpl.csv",
-      "gerbers": "fab/jlcpcb/gerbers.zip",
-      "renders": {
-        "usb_face": "fab/render_usb_face.png",
-        "battery_face": "fab/render_battery_face.png"
-      },
-      "description": "Bow light assembled by JLCPCB: OSRAM red and TOGIALED green 2835, the 4-hour / 8-hour jumpers. BT1 and SW1 are fitted by hand and are not in its BOM."
-    },
-    "stern": {
-      "bom": "fab/stern/bom.csv",
-      "cpl": "fab/stern/cpl.csv",
-      "gerbers": "fab/jlcpcb/gerbers.zip",
-      "description": "Stern light assembled by JLCPCB, same gerbers. Changes from the jlcpcb build: D1-D6 and D14-D19 (battery face) OSRAM GW JTLPS1.EM-KLLL-XX55-1 4000 K white (C5220767, large pad the cathode, as KiCad's LED_PLCC_2835; polarity checked on d18650); D7-D12 and D20-D25 (USB face) TUOZHAN S2-2835WOA-0.5W 3800-4100 K white (C2827310, large pad the anode, as LED_PLCC_2835_REV; from its datasheet's drawing, 2026-12-13); D27 a 0 ohm 1206 link (C17888) on the SMA pads; R1 and R8 6.8 ohm 1206 (C2907391). R2, R7, R9, R10 and the jumpers as the jlcpcb build. Both faces lit, so it shows all round. sim/runtime_model.py: 8-hour mode 440 mA from a full cell, 11.4 h to 3.0 V, about 39-42 cd per face at the start and 23-25 cd at 8 h, faces within 11 %; 4-hour mode 828 mA, 6.1 h, 40-43 cd at 4 h. Open: the white LEDs' cpl.csv rotations are copied from the jlcpcb build and need JLCPCB's preview; R1 and R8 dissipate 0.18 W on a full cell in the 4-hour mode, 72 % of their 0.25 W rating (the bow build keeps under half); the TUOZHAN's chromaticity against the COLREG white region is not checked (OSRAM's XX55 bin is inside, with 0.0012 to spare); 2,286 TUOZHAN in stock at JLCPCB on the local copy of its database. No renders: the LED model would show the bow build's colours. Not quoted."
-    }
   }
 }
