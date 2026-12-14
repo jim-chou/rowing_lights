@@ -8,7 +8,7 @@ Uploaded again with the files stamped 2da2469 (J4 at 129, 104, rotation 180, pin
 
 Website (cart.jlcpcb.com/quote), signed in. Files: `jlcpcb/gerbers.zip` (stamped f242c6c), `jlcpcb/bom.csv` (15 lines, 69 parts a board), `jlcpcb/cpl.csv` with the two corrections below. JLCPCB read the gerbers as a 2 layer board of 109 x 55 mm. Draft saved by the page as "updatedSimple_bowstern_gerbers"; **nothing saved to the cart**.
 
-**Options:** as `combined_smt`'s quotes: PCB Qty 10, White mask, LeadFree HASL, 1.6 mm, 1 oz; PCB Assembly Standard, Both Sides, PCBA Qty 10, edge rails added by JLCPCB (71 x 109 mm with them). All 15 BOM lines matched; J2 (C5246813) came up unticked and was ticked, both times the files were processed.
+**Options:** as `bow_smt`'s quotes: PCB Qty 10, White mask, LeadFree HASL, 1.6 mm, 1 oz; PCB Assembly Standard, Both Sides, PCBA Qty 10, edge rails added by JLCPCB (71 x 109 mm with them). All 15 BOM lines matched; J2 (C5246813) came up unticked and was ticked, both times the files were processed.
 
 | Line | Price |
 | --- | --- |
@@ -27,14 +27,14 @@ Component lines (quantity for 10 boards as the page listed it): C1/C2 $0.66 (20)
 **Placement preview (2D, both sides).** The preview marks each LED's anode "+" and cathode "-".
 
 - **White LEDs on the USB face (D28-D39) corrected: 0 to 180.** The first upload drew them with "+" on the cathode pad. This is the offset d18650 found for the same part (its top-side whites are KiCad's rotation plus 180). After the change "-" is on the pad nearer the ground spine, as the board has it.
-- **Green LEDs (D1-D6, D14-D19, battery face) corrected: 180 to 0.** The first upload drew them with "+" on pad 1, the cathode pad. After the change "+" is on the pad at the bow edge, the anode. Settled later on 2026-12-14 from the TOGIALED datasheet's drawing (page 2, LCSC's copy): terminal 1 is the anode and the small pad (1.25 mm), terminal 2 the cathode and the large pad (2.2 mm), with the polarity mark on the cathode corner. So KiCad's `LED_PLCC_2835` fits it as it is (large pad 1 = cathode), and at 0 both the polarity and the pad sizes are right. The part's rotation in JLCPCB's library is half a turn from the white's: on the battery face its `cpl.csv` row is KiCad's rotation plus 180. `combined_smt/fab/jlcpcb/cpl.csv` had the same part at KiCad's own rotation, so its 12 green rows were turned too (outer column to 0, inner to 180), by this rule and not from a preview of that board.
+- **Green LEDs (D1-D6, D14-D19, battery face) corrected: 180 to 0.** The first upload drew them with "+" on pad 1, the cathode pad. After the change "+" is on the pad at the bow edge, the anode. Settled later on 2026-12-14 from the TOGIALED datasheet's drawing (page 2, LCSC's copy): terminal 1 is the anode and the small pad (1.25 mm), terminal 2 the cathode and the large pad (2.2 mm), with the polarity mark on the cathode corner. So KiCad's `LED_PLCC_2835` fits it as it is (large pad 1 = cathode), and at 0 both the polarity and the pad sizes are right. The part's rotation in JLCPCB's library is half a turn from the white's: on the battery face its `cpl.csv` row is KiCad's rotation plus 180. `bow_smt/fab/jlcpcb/cpl.csv` had the same part at KiCad's own rotation, so its 12 green rows were turned too (outer column to 0, inner to 180), by this rule and not from a preview of that board.
 - White LEDs on the battery face (D40-D51, 0): "+" on the anode pad, as uploaded.
 - Red LEDs (USB face, 180): "+" on the pad at the bow edge, the anode, as uploaded.
 - D27 and D26: the bar is on the cathode pad. J4: pads towards the LEDs, pins towards the board's middle, as the board. The eight 2010 resistors sit on their pads.
-- U1, D13 and J2 are as `combined_smt`'s files and were not looked at closely this time.
+- U1, D13 and J2 are as `bow_smt`'s files and were not looked at closely this time.
 
 **Not in the quote:** SW1 and the cell holder BT1 (fitted by hand), the jumper cap, the cell, and J1 and J3 (not fitted).
 
-**Landed, same assumptions as `combined_smt`'s quote** (35 % duty, 8.25 % tax; shipping not read for 1.56 kg, taken as about $40): duty $55.36, tax $16.35, **about $270, $27 a board**. With SW1 and the holder ($8.57 a board with tax): about $35.60 a board.
+**Landed, same assumptions as `bow_smt`'s quote** (35 % duty, 8.25 % tax; shipping not read for 1.56 kg, taken as about $40): duty $55.36, tax $16.35, **about $270, $27 a board**. With SW1 and the holder ($8.57 a board with tax): about $35.60 a board.
 
 **Since the upload:** `cpl.csv` was committed with the two corrections, so `gerbers.zip` was made again with the new commit stamp. The copper, mask and paste are the same; only the commit text and its QR code differ. Later the same day J4 was turned so its pins face the top edge (row now 129, 104, 180) and the resistor labels moved: the gerbers and J4's row differ from the files quoted, the price should not.

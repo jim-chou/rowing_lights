@@ -4,7 +4,7 @@
     python designs/updatedSimple/sim/runtime_model.py --search     also searches E24 resistor values (about 2 minutes)
     python designs/updatedSimple/sim/runtime_model.py --search --variant smt     searches one variant only
 
-The circuit (designs/updatedSimple/combined/kicad/netlist.md): the cell, the PTC fuse F1 and the lever
+The circuit (designs/updatedSimple/bow/kicad/netlist.md): the cell, the PTC fuse F1 and the lever
 switch feed VSW. Each colour has two banks, one per column of LEDs, each bank six LEDs in parallel on one
 resistor. The green banks (R1, R8) hang on VSW. The red banks (R2, R7) hang on VRED, one diode drop (D27)
 below VSW, so the red current falls with the cell voltage about as fast as the green does. On the surface-mount

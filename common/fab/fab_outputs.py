@@ -1,7 +1,7 @@
 """Make a board's gerbers, drill files and renders, with the board's commit filled in.
 
-    python common/fab/fab_outputs.py designs/updatedSimple/combined            # stamp, regenerate, write
-    python common/fab/fab_outputs.py designs/updatedSimple/combined --check    # is the stamp up to date?
+    python common/fab/fab_outputs.py designs/updatedSimple/bow            # stamp, regenerate, write
+    python common/fab/fab_outputs.py designs/updatedSimple/bow --check    # is the stamp up to date?
 
 A board can print a link to the commit it was made from: board text such as
 github.com/jim-chou/rowing_lights/commit/${BOARD_COMMIT}, with BOARD_COMMIT defined in Board Setup >
@@ -50,12 +50,12 @@ def _parse_args(argv=None):
     ap = argparse.ArgumentParser(
         description=__doc__,
         epilog="Examples:\n"
-               "  .venv/Scripts/python.exe common/fab/fab_outputs.py designs/updatedSimple/combined\n"
-               "  .venv/Scripts/python.exe common/fab/fab_outputs.py designs/updatedSimple/combined --check\n"
+               "  .venv/Scripts/python.exe common/fab/fab_outputs.py designs/updatedSimple/bow\n"
+               "  .venv/Scripts/python.exe common/fab/fab_outputs.py designs/updatedSimple/bow --check\n"
                f"\nVersion: {VERSION}",
         formatter_class=_HelpFormatter,
     )
-    ap.add_argument("board_dir", help="board folder holding kicad/ and fab/, e.g. designs/updatedSimple/combined")
+    ap.add_argument("board_dir", help="board folder holding kicad/ and fab/, e.g. designs/updatedSimple/bow")
     ap.add_argument("--check", action="store_true", help="only say whether fab/jlcpcb/board_commit.txt matches the board's commit")
     ap.add_argument("--allow-dirty", action="store_true",
                     help="plot even if a design file has uncommitted changes, with the board's default value (preview only)")
