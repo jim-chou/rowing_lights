@@ -8,6 +8,7 @@ Two boards:
 | --- | --- |
 | `combined/` | Through-hole: Cree 5 mm oval LEDs, axial resistors, the MPD holder. For hand soldering, or JLCPCB's through-hole assembly |
 | `combined_smt/` | Board variant with surface-mount LEDs, resistors, capacitors, diodes and fuse, for JLCPCB assembly, and two jumpers for a 4-hour and an 8-hour mode (since 2026-12-13, below). The switch and the cell holder are still fitted by hand: no surface-mount holder is specified for protected cells |
+| `combined_smt_bowstern/` | Board variant of `combined_smt` that is the bow light or the stern light, by one jumper: the same red and green LEDs plus 24 white ones, and no 4-hour / 8-hour jumpers (2026-12-13, "Bow or stern by a jumper" below) |
 
 ## What changed from RowKraft
 
@@ -42,6 +43,8 @@ From `sim/runtime_model.py` (`sim/results_runtime.json`), +/-15 %. Intensity is 
 | `combined_smt`, 8-hour mode (OSRAM red and 2835 green, 9.3 and 9.3 ohm in effect) | 468 mA | 10.9 | 16.9 / 9.3 cd | 19.3 / 9.6 cd |
 | `combined_smt`, 4-hour mode (3.9 and 1.5 ohm) | 963 mA | 5.4 | 32.1 / 17.6 cd at 4 h | 39.3 / 17.7 cd at 4 h |
 | `combined_smt` before the mode change (TUOZHAN red, 3528 green, 6.8 and 10 ohm) | 489 mA | 10.7 | 13.5 / 6.8 cd | 13.7 / 7.0 cd |
+| `combined_smt_bowstern`, jumper on bow (OSRAM red after D27, 2835 green, 10 ohm per bank of six) | 443 mA | 11.5 | 15.9 / 9.1 cd | 18.6 / 9.6 cd |
+| `combined_smt_bowstern`, jumper on stern (24 OSRAM 3000 K white, 10 ohm per bank of six, no diode; white, both columns) | 499 mA | 9.9 | 54.1 / 29.0 cd per face | (same LEDs) |
 | RowKraft bow build (33 and 47 ohm, 1000 mAh) | 87 mA | 15.6 | 6.7 / 5.1 cd | 7.0 / 4.2 cd |
 | RowKraft as photographed (15 and 27 ohm) | 180 mA | 7.3 | 13.9 cd at the start | 6.6 cd at the start |
 
@@ -80,6 +83,39 @@ The surface-mount board has a stern build too, for JLCPCB to assemble from the s
 - **D27 is a 0 ohm link**: a 1206 jumper (C17888, Basic) across the SMA pads, which are 1.5 mm apart.
 - **Resistors.** R1 and R8 go from 1.5 to 6.8 ohm (1206, C2907391). R2, R7 (3.9 ohm) and the mode resistors R9 (2.7 ohm) and R10 (3.9 ohm) are as the bow build, and so are the jumpers: caps parked on pins 2-3 for the 8-hour mode, on pins 1-2 for the 4-hour mode. From `sim/runtime_model.py` (`smt_stern`, `smt_stern_4h`), +/-15 %: in the 8-hour mode 440 mA from a full cell, 11.4 h to 3.0 V, the faces within 11 % of each other throughout; in the 4-hour mode 828 mA, 6.1 h, the worst TUOZHAN LED at 54 mA on a full cell (90 % of 60 mA). The white is much brighter than the red and green of the bow build (about 23 cd a face at 8 h against 9.3), because these whites give far more light per milliamp.
 - **Open.** The white LEDs' rows in `cpl.csv` are the bow build's rotations, which have not been through JLCPCB's preview either: check the polarity marks there. R1 and R8 dissipate 0.18 W on a full cell in the 4-hour mode, 72 % of their 0.25 W rating (the bow build keeps under half); no 6.8 ohm 1206 rated higher was found in JLCPCB's database. The TUOZHAN's chromaticity against the COLREG white region is not checked; the OSRAM XX55 bin is inside it with 0.0012 to spare (d18650 study). JLCPCB listed 2,286 TUOZHAN whites in stock in the local copy of its database, enough for 190 boards. Not quoted.
+
+## Bow or stern by a jumper (`combined_smt_bowstern`, 2026-12-13)
+
+One board for both lights, in place of a separate stern parts list. It is a board variant of `combined_smt` (`variant_of` in its `board.json`), with the same outline, charger, fuse, switch, holder and USB sockets.
+
+- **The jumper.** J4, a 3-pin 2 mm right-angle header (C917590), beside the LEDs on the USB face. Its middle pin is the switched cell (VSW). A cap on pins 1-2, the pair marked BOW LIGHT, feeds the red and green LEDs; on pins 2-3, marked STERN LIGHT, the white ones. With no cap nothing lights. Only one set can be lit. There are no 4-hour / 8-hour jumpers on this board: one jumper only.
+- **White LEDs.** 24 ams OSRAM DURIS E 2835, 3000 K (GW JTLPS1.EM-KKLL-XX57-1, C5220765, the d18650 board's white, about $0.03 each), 12 on each face. Its large pad is the cathode, so it takes KiCad's `LED_PLCC_2835` as it is. Both faces are lit because the faces point abeam: the stern light's 135 degree arc is centred on the LED edge, pointing aft, and needs both. It also shows forward, except where the holder is in the way, which a stern light on a rowing shell may do (it is then an all-round white).
+- **Where the LEDs stand.** On each face the colour LEDs are now one column, the outer one (x 107.4, 7.4 mm from the edge), and the whites the inner one (x 112.47), 12 rows at 7.1 mm on both. `combined_smt` staggers red and green between the two columns, which it inherited from the through-hole board's hole spacing; with whites in the same rows a stagger would make the colour and white anode rails cross on both layers. So six LEDs of each colour moved out (D20-D25, D14-D19). The colours have the edge because dead ahead is the bow light's weakest bearing, and the white has light to spare.
+- **Feeds.** Bow: pin 1 (VBOW) goes straight to the green resistors and through D27 (M7) to the red ones, so red still dims with the cell at green's rate. Stern: pin 3 (VWHT) goes to the white resistors with no diode, since there is no second colour to match.
+- **Resistors.** One value for all eight banks of six: 10 ohm 1 % 2010, 0.75 W (FOJAN FRC2010F10R0TS, C2999588): R2, R7 red, R1, R8 green, R9-R12 white. One part number keeps the feeder count down.
+
+From `sim/runtime_model.py` (`bowstern_bow`, `bowstern_stern`), on the 3350 mAh cell:
+
+| | Bow | Stern |
+| --- | --- | --- |
+| Cell current, full cell | 443 mA | 499 mA |
+| Hours to 3.0 V (on 85 % of the capacity) | 11.5 (9.8) | 9.9 (8.4) |
+| Per LED, full cell | red 22.5 mA, green 14.4 mA | 20.8 mA |
+| Worst LED, low-voltage batch (rating) | red 26.1 mA (200), green 18.6 mA (60) | 25.9 mA (150) |
+| One face, start / 8 h | red 15.9 / 9.1 cd, green 18.6 / 9.6 cd | 54.1 / 29.0 cd |
+| Each resistor, full cell (rated 0.75 W) | red 0.18 W, green 0.08 W | 0.16 W |
+
+- Bow is `combined_smt`'s 8-hour mode within a few percent, by other resistors: 10 ohm per bank where that board has 3.9 + 2.7 x 2 and 1.5 + 3.9 x 2. Red and green stay within 1.16x of each other.
+- Stern: 10 ohm leaves 8.4 hours on a cell at 85 % of its capacity; a lower value would be brighter and fall short of 8 hours on an aged cell. Astern, where each face is seen edge on, d18650's tube study found roughly a third of one face's on-axis sum: about 10 cd at 8 hours, against the 4.3 cd a 2 nm light needs. That ratio is d18650's, not worked out for this board.
+
+**Open.**
+
+- `cpl.csv`: the rows of the whites, the moved colour LEDs and the 2010 resistors are from KiCad's positions and have not been through JLCPCB's preview. Not uploaded or quoted; expect a little more than `combined_smt` (24 more LEDs, 4 more resistors, one header fewer, 15 part numbers).
+- Heat: every row now has two LEDs on each face, but only one set is lit. Stern mode puts 1.4 W in the whites and 0.6 W in the resistors on a full cell; not worked out for the tube.
+- The white's colour through the tube is taken from d18650 (3000 K bin, 0.0074 inside the COLREG white region).
+- The schematic's title block still reads "surface-mount variant, 12 red + 12 green" (Konnect cannot edit it).
+- The white LED's 3D model (`3dmodels/LED_PLCC_2835_white.wrl`) and SPICE model (`models/spice/LED_white_2835_3000K_generated.lib`) are generated, not the maker's; the SPICE model is not assigned to the symbols and was checked in Python, not ngspice.
+- The white-bank part of the schematic is wired; the rest keeps `combined_smt`'s net labels.
 
 ## Cost, 10 boards assembled by JLCPCB (2026-12-13)
 

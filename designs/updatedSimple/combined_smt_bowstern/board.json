@@ -1,0 +1,93 @@
+{
+  "name": "combined_smt_bowstern",
+  "title": "updatedSimple board, bow or stern by a jumper",
+  "description": "The surface-mount updatedSimple board with a second set of LEDs, so one board is either the bow light or the stern light: a cap on the 3-pin header J4 (2 mm right-angle SMD, C917590) joins the switched cell (pin 2) to the bow LEDs (pins 1-2: 12 OSRAM red on the USB face, 12 TOGIALED 2835 green on the battery face) or to the stern LEDs (pins 2-3: 24 ams OSRAM DURIS E 2835 3000 K white, C5220765, 12 on each face). No cap, no light. On each face the colour LEDs are the outer column, 7.4 mm from the bow edge, and the whites the inner column, 5 mm further in, 12 rows at 7.1 mm. Every bank of six LEDs has its own 10 ohm 1 % 2010 resistor (C2999588, 0.75 W): R2, R7 red after D27 (M7), R1, R8 green, R9-R12 white with no diode. No 4-hour / 8-hour jumpers: one jumper only (user, 2026-12-13). Charger, fuse, switch, holder and USB sockets as combined_smt. Still fitted by hand: SW1 and BT1.",
+  "status": "Drawn 2026-12-13 from combined_smt at c4a9c5f: schematic through Konnect, board by common/fab/board_apply.py. ERC 0 errors; DRC as combined_smt (6 inherited errors, the unused USB-B socket's pins under the switch; 0 unconnected; parity 1, the switch's NC pin). Both faces rendered and looked at. sim/runtime_model.py: bow 443 mA from a full cell, 11.5 h to 3.0 V, 9.1 cd red and 9.6 cd green at 8 h; stern 499 mA, 9.9 h, 29 cd a face at 8 h. Not built, not uploaded, not quoted. Open: cpl.csv rotations of the white LEDs, the moved colour LEDs and the 2010 resistors need JLCPCB's preview; heat with a red, a white and (behind them) a green and a white LED in every row is not worked out, though only one set is lit at a time; the white's chromaticity through the tube is as d18650's (3000 K bin, 0.0074 inside the COLREG white region); the schematic's title block still reads as combined_smt's (Konnect cannot edit it); the white LED's SPICE model is generated and not assigned to the symbols.",
+  "per_boat": 2,
+  "kicad": "kicad/updatedSimple.kicad_pro",
+  "renders": {
+    "usb_face": "fab/render_usb_face.png",
+    "battery_face": "fab/render_battery_face.png"
+  },
+  "variant_of": {
+    "board": "combined_smt",
+    "base_commit": "c4a9c5f",
+    "note": "Copied from combined_smt at c4a9c5f on 2026-12-13. Only the refs listed may differ. The six inner colour LEDs of each face (D20-D25 red, D14-D19 green) moved to the outer column, so each face has one colour column and one white column and no anode rail crosses another; D28-D51 are the whites; R1 and R8 became 2010; R9 and R10 are white-bank resistors here, not mode resistors, with R11 and R12; J5 is gone and J4 is the bow / stern jumper; D27 moved. Nets: VBOW (J4 pin 1 to D27 and the green resistors), VWHT (J4 pin 3 to the white resistors) and WHT_A to WHT_D are new; VGRN and VRED_D are gone; VSW and VRED have other pins. Tracks and silkscreen text are not compared: the Red and Green labels went, STERN LIGHT and BOW LIGHT stand by J4, and the LED line reads \"12 red, 12 green, 24 white; 18650\".",
+    "differs": {
+      "refs": [
+        "D14",
+        "D15",
+        "D16",
+        "D17",
+        "D18",
+        "D19",
+        "D20",
+        "D21",
+        "D22",
+        "D23",
+        "D24",
+        "D25",
+        "D27",
+        "D28",
+        "D29",
+        "D30",
+        "D31",
+        "D32",
+        "D33",
+        "D34",
+        "D35",
+        "D36",
+        "D37",
+        "D38",
+        "D39",
+        "D40",
+        "D41",
+        "D42",
+        "D43",
+        "D44",
+        "D45",
+        "D46",
+        "D47",
+        "D48",
+        "D49",
+        "D50",
+        "D51",
+        "J4",
+        "J5",
+        "R1",
+        "R2",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "nets": [
+        "VBOW",
+        "VGRN",
+        "VRED",
+        "VRED_D",
+        "VSW",
+        "VWHT",
+        "WHT_A",
+        "WHT_B",
+        "WHT_C",
+        "WHT_D"
+      ]
+    }
+  },
+  "builds": {
+    "note": "One build: the jumper, not the parts list, makes it a bow or a stern light. JLCPCB's columns (Comment, Designator, Footprint, JLCPCB Part #); not checked by common/fab/variant_check.py, as the list leaves out the hand-fitted BT1 and SW1.",
+    "jlcpcb": {
+      "bom": "fab/jlcpcb/bom.csv",
+      "cpl": "fab/jlcpcb/cpl.csv",
+      "gerbers": "fab/jlcpcb/gerbers.zip",
+      "renders": {
+        "usb_face": "fab/render_usb_face.png",
+        "battery_face": "fab/render_battery_face.png"
+      },
+      "description": "Bow or stern light assembled by JLCPCB: 69 placed parts, 15 part numbers. BT1, SW1 and the jumper cap (2.0 mm, one per board) are fitted by hand and are not in its BOM."
+    }
+  }
+}
