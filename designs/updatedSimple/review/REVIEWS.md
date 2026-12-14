@@ -18,6 +18,18 @@ Editing rules, ID prefixes and project conventions are in the repo-root [REVIEWS
 | --- | --- | --- | --- |
 | updatedSimple | `designs/updatedSimple/` | The RowKraft circuit on a protected 18650 in a holder: 12 red and 12 green LEDs on plain resistors, a diode in the red feed so the colours fade together, a fuse and a diode against a reversed cell, and the d18650 board's switching charger at 1.35 A. No controller and no boost converter. Same 55 × 109 mm outline, lever switch and USB sockets as `RowKraft/combined_usbc` | Two boards laid out and quoted at JLCPCB: `combined` (through-hole) and `combined_smt` (surface-mount variant). Not reviewed, not built. It is not in the design report |
 
+## Review (2026-12-13)
+
+Antigravity (Gemini 4 Neon, medium) reviewed the cell holder and LED placement on both boards: AG-45 to AG-51 in `common/antigravity_review.md`, checked in `common/antigravity_review_response.md`.
+
+| ID | Status | Date | Item | Outcome | Source |
+| --- | --- | --- | --- | --- | --- |
+| UR-1 | Open | 2026-12-13 | Holder close to the tube wall (AG-45) | With the reference protected cell in place the cell clears the 56.3 mm tube by 5 to 7 mm; the holder's end walls are the tight part: 0.60 mm (0.21 mm with side play) if the holder is as tall as its datasheet's 21.3 mm, 2.4 mm at its sister part's model height of 19.0 mm. The board can move up to 2.4 mm (through-hole) or 5.2 mm (surface mount) toward the USB face, so it fits in every case worked, but the holder's ends may rest on the tube. Measure a holder's height and end-wall corners before ordering | `common/antigravity_review_response.md`, AG-45 |
+| UR-2 | Open | 2026-12-13 | Holder shadows the green LEDs aft (AG-46) | Direct light from the inner green column is cut past about 29° aft of abeam on the surface-mount board (about 40° on the through-hole one); red is not shadowed. How much dimmer green is at 22.5° abaft the beam, the edge of its sector, is not known. User to decide: model it or try it in a tube | `common/antigravity_review_response.md`, AG-46 |
+| UR-3 | Open | 2026-12-13 | No screws for the holder in the parts lists (AG-47) | The holder's two 3.2 mm holes are on the board; its weight and the cell's sit on its two pins until screws are added. The cavity length with the reference cell is still to measure (UX-7) | `common/antigravity_review_response.md`, AG-47 |
+| UR-4 | Fixed | 2026-12-13 | `cpl.csv` positions: red LEDs and J2 (AG-48) | The 12 red LEDs' rows on the surface-mount board were 0.235 mm off (pad midpoint instead of footprint position); J2's row on both boards was 3.08 mm off (y 56.43 against 53.35), which the review missed. All set to the footprint positions; every other row matches the board. Check them in JLCPCB's preview at the next quote (UX-6) | `common/antigravity_review_response.md`, AG-48 |
+| UR-5 | Open | 2026-12-13 | Through-hole LED flanges against the other face's pads (AG-49) | Each 5 mm LED's flange reaches the ground pad of the LED on the other face. Trim the first face's leads flush before fitting the other face | `common/antigravity_review_response.md`, AG-49 |
+
 ## Other work
 
 | ID | Status | Date | Item | Outcome | Source |

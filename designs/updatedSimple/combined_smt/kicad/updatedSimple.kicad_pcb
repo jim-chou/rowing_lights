@@ -7376,13 +7376,24 @@
 		)
 	)
 	(gr_text "<--- BOW"
-		(at 133.5 156.4 0)
+		(at 107.4 70.2 0)
 		(layer "F.SilkS")
 		(uuid "807f5c0b-4de9-47e1-9efa-9eee13a5f5a5")
 		(effects
 			(font
-				(size 1.5 1.5)
-				(thickness 0.224999)
+				(size 1.45 1.45)
+				(thickness 0.2175)
+			)
+		)
+	)
+	(gr_text "PORT"
+		(at 107.4 61.2 0)
+		(layer "F.SilkS")
+		(uuid "61869508-47e8-4c07-ae70-2ac3c7d6e0b7")
+		(effects
+			(font
+				(size 1.65 1.65)
+				(thickness 0.247499)
 			)
 		)
 	)
@@ -7410,14 +7421,26 @@
 			(justify mirror)
 		)
 	)
+	(gr_text "STARBOARD"
+		(at 105.8 61.6 0)
+		(layer "B.SilkS")
+		(uuid "b8345f29-6760-401c-b205-c7aed85b14f3")
+		(effects
+			(font
+				(size 1.15 1.15)
+				(thickness 0.1725)
+			)
+			(justify mirror)
+		)
+	)
 	(gr_text "BOW --->"
-		(at 133.5 156.4 0)
+		(at 106 67.6 0)
 		(layer "B.SilkS")
 		(uuid "906be590-d77a-47aa-9e0f-9c44c9e4fd32")
 		(effects
 			(font
-				(size 1.5 1.5)
-				(thickness 0.224999)
+				(size 1.15 1.15)
+				(thickness 0.1725)
 			)
 			(justify mirror)
 		)
