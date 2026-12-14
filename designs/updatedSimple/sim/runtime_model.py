@@ -6,7 +6,9 @@
 The circuit (designs/updatedSimple/combined/kicad/netlist.md): the cell, the PTC fuse F1 and the lever
 switch feed VSW. Each colour has two banks, one per column of LEDs, each bank six LEDs in parallel on one
 resistor. The green banks (R1, R8) hang on VSW. The red banks (R2, R7) hang on VRED, one diode drop (D27)
-below VSW, so the red current falls with the cell voltage about as fast as the green does.
+below VSW, so the red current falls with the cell voltage about as fast as the green does. On the surface-mount
+board each colour's feed also has a mode resistor (R9 red, R10 green) that a jumper shorts for the 4-hour mode; the
+model takes it as part of each bank's resistor (bank resistor + 2 x mode resistor, as the feed carries both banks).
 
 It uses the LED and cell curves of designs/RowKraft/sim/runtime_model.py (imported, not copied): generic
 fits, red AlInGaP about 2.07 V at 20 mA, green InGaN 0.3 V above the generic curve for the Cree C5SMF-GJE,
@@ -22,7 +24,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.1.1"
+VERSION = "0.2.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -89,6 +91,12 @@ LEDS = {
     # and spread as a Lambert emitter (cd = lm / pi). Green: 1.0/1.5/2.0 cd at 20 mA (datasheet, same file).
     "smd_red":    dict(curve=rk.RED, cd20=(0.68, 0.85, 1.02), power=1.0, max_mA=150, part="TUOZHAN S2-2835SRTA-150mA (C2827313)"),
     "smd_green":  dict(curve=rk.GRN, cd20=(1.0, 1.5, 2.0), power=0.8, max_mA=30, part="TOGIALED TJ-S3528UG6W9TLC2G-A5 (C440443)"),
+    # the smt variant's parts since 2026-12-13 (two modes). Red: OSRAM's forward-voltage graph fitted (1.82 V at 10 mA,
+    # 2.0 V at 70 mA, 2.23 V at 200 mA), 21-34.5 lm at 150 mA taken as linear in current and spread as a Lambert emitter;
+    # rated 10-200 mA. Green: 12-20 lm at 60 mA turned into intensity the same way, on the generic green curve.
+    "osram_red":  dict(curve=(1.6865, 0.0515, 1.3601), cd20=(0.89, 1.18, 1.46), power=1.0, max_mA=200,
+                       part="OSRAM GR JTLPS1.23-G7H4-45-1-150-R33 (C17189008)"),
+    "togi_green_2835": dict(curve=rk.GRN, cd20=(1.53, 2.04, 2.55), power=0.85, max_mA=60, part="TOGIALED TJ-S2835UG2W8TLC2G-A5 (C440448)"),
 }
 
 # name: capacity, source resistance, (red LED, LEDs per bank, banks, ohm per bank), (green ...), red-feed diode

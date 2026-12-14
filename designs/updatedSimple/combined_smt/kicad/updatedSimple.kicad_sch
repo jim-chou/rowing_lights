@@ -3995,6 +3995,193 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector_Generic:Conn_01x03"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x03"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x03_1_1"
+				(rectangle
+					(start -1.27 3.81)
+					(end 1.27 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(no_connect
 		(at 47.62 62.54)
@@ -5113,15 +5300,75 @@
 		)
 		(uuid "3e81973b-9229-4ae5-9c52-387b7cb759d4")
 	)
-	(text "STARBOARD - 12 x green 3528 (C440443) on the battery face (B.Cu): two columns of six, one 10R 1206 resistor each"
-		(at 235 35 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left bottom)
+	(wire
+		(pts
+			(xy 165.1 123.19)
+			(xy 165.1 120.65)
 		)
-		(uuid "72f456ff-3428-4fa1-8708-547af1bf4d7e")
+		(uuid "8e13a6e6-12d5-44e2-a36c-bec83513f944")
+	)
+	(wire
+		(pts
+			(xy 175.26 124.46)
+			(xy 172.72 124.46)
+		)
+		(uuid "41c0522e-52f0-432b-b102-eecd3a1d089d")
+	)
+	(wire
+		(pts
+			(xy 165.1 130.81)
+			(xy 165.1 133.35)
+		)
+		(uuid "b3b4ea5e-c9f8-4f00-99e9-f384a0e06ca0")
+	)
+	(wire
+		(pts
+			(xy 175.26 127)
+			(xy 172.72 127)
+		)
+		(uuid "dcca9d2b-e053-456f-a3cb-f0d429cbe187")
+	)
+	(wire
+		(pts
+			(xy 175.26 129.54)
+			(xy 172.72 129.54)
+		)
+		(uuid "49736930-6992-4655-a899-27983bc427be")
+	)
+	(wire
+		(pts
+			(xy 195.58 123.19)
+			(xy 195.58 120.65)
+		)
+		(uuid "234ef96d-a73e-42e1-b23f-5e6b6ce4f227")
+	)
+	(wire
+		(pts
+			(xy 205.74 124.46)
+			(xy 203.2 124.46)
+		)
+		(uuid "64aa85d9-b486-402e-87b8-aefa7368a57b")
+	)
+	(wire
+		(pts
+			(xy 195.58 130.81)
+			(xy 195.58 133.35)
+		)
+		(uuid "c37ba1d4-5619-4a22-8c2f-7df32401f65a")
+	)
+	(wire
+		(pts
+			(xy 205.74 127)
+			(xy 203.2 127)
+		)
+		(uuid "91427206-3b49-4a13-872e-e07154eb1f98")
+	)
+	(wire
+		(pts
+			(xy 205.74 129.54)
+			(xy 203.2 129.54)
+		)
+		(uuid "f7fa9c16-44ef-4a34-94f3-312a124ed0a7")
 	)
 	(text "Lever switch pressed by the lid, in series with the LED rails"
 		(at 190 40 0)
@@ -5132,16 +5379,6 @@
 			(justify left bottom)
 		)
 		(uuid "8b6ea7d0-c1b2-43a6-920a-e6be51248c58")
-	)
-	(text "PORT - 12 x red 2835 (C2827313) on the USB face (F.Cu): two columns of six, one 6R8 2010 resistor each,\nfed through D27 so red dims with the cell at the same rate as green"
-		(at 235 135 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left bottom)
-		)
-		(uuid "9178ebc5-9511-436f-ad43-1a07a2751651")
 	)
 	(text "USB 5 V charging input (data pins unused)"
 		(at 25 35 0)
@@ -5182,6 +5419,16 @@
 			(justify left bottom)
 		)
 		(uuid "d9657926-68b1-4807-ae7a-cabf32d849a4")
+	)
+	(text "TP4056 linear Li-ion charger, 4.2 V.  R4 1.2k = 1 A, 60 % of the cell's 1.675 A (about 5 h for the 18650)\nCHRG low while charging -> D13 on.  TEMP grounded: no temperature cut-off.\nU1's ground pad has a 1.6 mm plated hole: solder it from the battery face"
+		(at 90 30 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "e6a086b4-158d-474d-b838-9a3685adf85d")
 	)
 	(label "RED_A"
 		(at 235 156.35 270)
@@ -5464,16 +5711,6 @@
 		(uuid "571305d4-988b-4f1a-8002-bc76169b6619")
 	)
 	(label "VSW"
-		(at 234.95 74.93 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "572fd906-7d02-4fd4-8506-f0272faecb69")
-	)
-	(label "VSW"
 		(at 209.55 149.86 180)
 		(effects
 			(font
@@ -5723,16 +5960,6 @@
 		)
 		(uuid "aa61238e-7620-4d3c-a355-3ba06682ee34")
 	)
-	(label "VRED"
-		(at 222.25 149.86 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ae4e3675-87a7-47c9-8cf8-8bb138a98070")
-	)
 	(label "BAT_RAW"
 		(at 185.42 80.01 0)
 		(effects
@@ -5742,16 +5969,6 @@
 			(justify left bottom)
 		)
 		(uuid "b100006a-7430-4ba3-9258-5a70a964dbdd")
-	)
-	(label "VSW"
-		(at 235 43.65 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b5012e07-7cca-44f6-9166-b6ba09e6a8de")
 	)
 	(label "VBUS"
 		(at 50.8 101.6 0)
@@ -6173,16 +6390,159 @@
 		)
 		(uuid "52853aad-7f8a-4391-9985-318a16b3b0aa")
 	)
+	(label "VGRN"
+		(at 235 43.65 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "353ffd63-536e-4721-a46d-fa2ebea69cdb")
+	)
+	(label "VGRN"
+		(at 234.95 74.93 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bacf38a3-691a-41d9-b127-d6a38ed1269e")
+	)
+	(label "VRED_D"
+		(at 222.25 149.86 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d66b7e19-b8b9-4083-ad4e-67ee29112f9a")
+	)
+	(label "VSW"
+		(at 165.1 120.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "378b7945-9a25-42cd-ae11-e812599f64ce")
+	)
+	(label "VSW"
+		(at 172.72 124.46 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b9c8ae21-3613-4495-a187-8c466e456e5b")
+	)
+	(label "VGRN"
+		(at 165.1 133.35 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2538f510-9ab3-4115-8df5-016667c03e00")
+	)
+	(label "VGRN"
+		(at 172.72 127 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "df51f8b9-9208-4343-972c-f27a4b7b9a01")
+	)
+	(label "VGRN"
+		(at 172.72 129.54 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "22d04648-ad79-4061-b127-383c954c229e")
+	)
+	(label "VRED_D"
+		(at 195.58 120.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3c94c0c8-1094-4053-99c8-9d95e3c2a479")
+	)
+	(label "VRED_D"
+		(at 203.2 124.46 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9b531b18-8f8c-43e9-b7cc-8e72915b4046")
+	)
+	(label "VRED"
+		(at 195.58 133.35 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "06680edd-3f54-4dba-b202-3974cb987e92")
+	)
+	(label "VRED"
+		(at 203.2 127 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2baaa605-122b-4f84-b7ac-5e35bd87148f")
+	)
+	(label "VRED"
+		(at 203.2 129.54 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7d245444-b37e-481b-9ec8-1482675122ed")
+	)
 	
-  (text "TP4056 linear Li-ion charger, 4.2 V.  R4 1.2k = 1 A, 60 % of the cell's 1.675 A (about 5 h for the 18650)\nCHRG low while charging -> D13 on.  TEMP grounded: no temperature cut-off.\nU1's ground pad has a 1.6 mm plated hole: solder it from the battery face"
-    (at 90 30 0)
-    (effects (font (size 2 2)) (justify left bottom))
-    (uuid "e6a086b4-158d-474d-b838-9a3685adf85d")
+  
+  (text "STARBOARD - 12 x green 2835 (C440448) on the battery face (B.Cu): two columns of six, one 1R5 1206 resistor each"
+    (at 235 35 0)
+    (effects (font (size 1.8 1.8)) (justify left bottom))
+    (uuid "4094c2a9-cde0-40e8-9d15-afbf2095c595")
   )
-  (text "Same-named labels are connected.  Net names: VBUS, BAT_RAW (cell +), VBAT (after the fuse), VSW (switched), VRED (after D27),\nGND, PROG, CHG_STAT, CHG_A, GRN_A, GRN_B, RED_A, RED_B (A = column at the left edge seen from the USB face, B = right)"
+  (text "PORT - 12 x OSRAM red 2835 (C17189008) on the USB face (F.Cu): two columns of six, one 3R9 2010 resistor each,\nfed through D27 so red dims with the cell at the same rate as green"
+    (at 235 135 0)
+    (effects (font (size 1.8 1.8)) (justify left bottom))
+    (uuid "35f47b9e-7895-4b2a-a7b6-b2ce9a8eed03")
+  )
+  (text "Same-named labels are connected.  Net names: VBUS, BAT_RAW (cell +), VBAT (after the fuse), VSW (switched), VGRN (after R10),\nVRED_D (after D27), VRED (after R9), GND, PROG, CHG_STAT, CHG_A, GRN_A, GRN_B, RED_A, RED_B (A = column at the left edge seen\nfrom the USB face, B = right)"
     (at 25 205 0)
     (effects (font (size 2 2)) (justify left bottom))
-    (uuid "75eba478-8816-4b7b-8a96-fb70b9a16061")
+    (uuid "03f9ea5c-2dda-4eba-9b0d-f90f6a0a2916")
+  )
+  
+  
+  (text "Mode jumpers J4 (red) and J5 (green), one cap each, set both the same:\npins 1-2 short R9 and R10 = 4-hour mode, about 2x the light (5.4 h);\npins 2-3 (cap parked) = 8-hour mode (10.9 h). Hours to 3.0 V."
+    (at 147.32 140.5 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "89a8af9b-19bf-430a-9f56-d19e2c9e9ef0")
   )(symbol
 		(lib_id "Device:R")
 		(at 235 50 0)
@@ -6203,7 +6563,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10R"
+		(property "Value" "1R5"
 			(at 237 51.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6847,7 +7207,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Green 3528"
+		(property "Value" "Green 2835"
 			(at 377 61.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6858,7 +7218,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "RowKraft:LED_PLCC-2_3528_TOGIALED"
+		(property "Footprint" "LED_SMD:LED_PLCC_2835"
 			(at 375 60 0)
 			(hide yes)
 			(show_name no)
@@ -7010,7 +7370,7 @@
 				)
 			)
 		)
-		(property "Value" "Green 3528"
+		(property "Value" "Green 2835"
 			(at 264.16 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7020,7 +7380,7 @@
 				)
 			)
 		)
-		(property "Footprint" "RowKraft:LED_PLCC-2_3528_TOGIALED"
+		(property "Footprint" "LED_SMD:LED_PLCC_2835"
 			(at 264.16 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -7445,7 +7805,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Green 3528"
+		(property "Value" "Green 2835"
 			(at 333 61.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7456,7 +7816,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "RowKraft:LED_PLCC-2_3528_TOGIALED"
+		(property "Footprint" "LED_SMD:LED_PLCC_2835"
 			(at 331 60 0)
 			(hide yes)
 			(show_name no)
@@ -7526,7 +7886,7 @@
 				)
 			)
 		)
-		(property "Value" "10R"
+		(property "Value" "1R5"
 			(at 234.95 81.28 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7735,7 +8095,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Green 3528"
+		(property "Value" "Green 2835"
 			(at 267 61.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7746,7 +8106,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "RowKraft:LED_PLCC-2_3528_TOGIALED"
+		(property "Footprint" "LED_SMD:LED_PLCC_2835"
 			(at 265 60 0)
 			(hide yes)
 			(show_name no)
@@ -8122,7 +8482,7 @@
 				)
 			)
 		)
-		(property "Value" "Green 3528"
+		(property "Value" "Green 2835"
 			(at 309.88 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8132,7 +8492,7 @@
 				)
 			)
 		)
-		(property "Footprint" "RowKraft:LED_PLCC-2_3528_TOGIALED"
+		(property "Footprint" "LED_SMD:LED_PLCC_2835"
 			(at 309.88 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -8281,7 +8641,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Green 3528"
+		(property "Value" "Green 2835"
 			(at 355 61.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8292,7 +8652,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "RowKraft:LED_PLCC-2_3528_TOGIALED"
+		(property "Footprint" "LED_SMD:LED_PLCC_2835"
 			(at 353 60 0)
 			(hide yes)
 			(show_name no)
@@ -8896,7 +9256,7 @@
 				)
 			)
 		)
-		(property "Value" "Green 3528"
+		(property "Value" "Green 2835"
 			(at 331.47 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8906,7 +9266,7 @@
 				)
 			)
 		)
-		(property "Footprint" "RowKraft:LED_PLCC-2_3528_TOGIALED"
+		(property "Footprint" "LED_SMD:LED_PLCC_2835"
 			(at 331.47 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -9058,7 +9418,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "6R8"
+		(property "Value" "3R9"
 			(at 237 151.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9139,7 +9499,7 @@
 				)
 			)
 		)
-		(property "Value" "Green 3528"
+		(property "Value" "Green 2835"
 			(at 287.02 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9149,7 +9509,7 @@
 				)
 			)
 		)
-		(property "Footprint" "RowKraft:LED_PLCC-2_3528_TOGIALED"
+		(property "Footprint" "LED_SMD:LED_PLCC_2835"
 			(at 287.02 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -9218,7 +9578,7 @@
 				)
 			)
 		)
-		(property "Value" "Green 3528"
+		(property "Value" "Green 2835"
 			(at 374.65 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9228,7 +9588,7 @@
 				)
 			)
 		)
-		(property "Footprint" "RowKraft:LED_PLCC-2_3528_TOGIALED"
+		(property "Footprint" "LED_SMD:LED_PLCC_2835"
 			(at 374.65 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -9377,7 +9737,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Green 3528"
+		(property "Value" "Green 2835"
 			(at 311 61.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9388,7 +9748,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "RowKraft:LED_PLCC-2_3528_TOGIALED"
+		(property "Footprint" "LED_SMD:LED_PLCC_2835"
 			(at 309 60 0)
 			(hide yes)
 			(show_name no)
@@ -9458,7 +9818,7 @@
 				)
 			)
 		)
-		(property "Value" "Green 3528"
+		(property "Value" "Green 2835"
 			(at 353.06 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9468,7 +9828,7 @@
 				)
 			)
 		)
-		(property "Footprint" "RowKraft:LED_PLCC-2_3528_TOGIALED"
+		(property "Footprint" "LED_SMD:LED_PLCC_2835"
 			(at 353.06 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -9731,7 +10091,7 @@
 				)
 			)
 		)
-		(property "Value" "6R8"
+		(property "Value" "3R9"
 			(at 234.95 180.34 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9890,7 +10250,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Green 3528"
+		(property "Value" "Green 2835"
 			(at 289 61.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9901,7 +10261,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "RowKraft:LED_PLCC-2_3528_TOGIALED"
+		(property "Footprint" "LED_SMD:LED_PLCC_2835"
 			(at 287 60 0)
 			(hide yes)
 			(show_name no)
@@ -10007,6 +10367,246 @@
 			(project "updatedSimple"
 				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
 					(reference "U1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 165.1 127 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "150f108d-640e-4a74-817e-18da2f8ef703")
+		(property "Reference" "R10"
+			(at 167.132 127 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3R9"
+			(at 165.1 127 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 165.1 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 165.1 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 165.1 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "updatedSimple"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "R10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x03")
+		(at 180.34 127 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c0d27a84-2375-4353-abab-e54e572c389a")
+		(property "Reference" "J5"
+			(at 180.34 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Green mode jumper"
+			(at 180.34 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "RowKraft:PinHeader_1x03_XKB_P2.00_RightAngle_SMD"
+			(at 180.34 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 180.34 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 180.34 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "updatedSimple"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "J5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 195.58 127 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "bfb9d28d-ac6a-429d-8915-8518df1d6d73")
+		(property "Reference" "R9"
+			(at 197.612 127 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "2R7"
+			(at 195.58 127 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_2010_5025Metric"
+			(at 195.58 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 195.58 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 195.58 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "updatedSimple"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "R9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x03")
+		(at 210.82 127 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d0d886a1-9fbf-4fa0-97ec-2c6a147d4d91")
+		(property "Reference" "J4"
+			(at 210.82 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Red mode jumper"
+			(at 210.82 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "RowKraft:PinHeader_1x03_XKB_P2.00_RightAngle_SMD"
+			(at 210.82 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.82 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 210.82 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "updatedSimple"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "J4")
 					(unit 1)
 				)
 			)

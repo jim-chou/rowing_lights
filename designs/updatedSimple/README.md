@@ -7,7 +7,7 @@ Two boards:
 | Board | What it is |
 | --- | --- |
 | `combined/` | Through-hole: Cree 5 mm oval LEDs, axial resistors, the MPD holder. For hand soldering, or JLCPCB's through-hole assembly |
-| `combined_smt/` | Board variant with surface-mount LEDs, resistors, capacitors, diodes and fuse, for JLCPCB assembly. The switch and the cell holder are still fitted by hand: no surface-mount holder is specified for protected cells |
+| `combined_smt/` | Board variant with surface-mount LEDs, resistors, capacitors, diodes and fuse, for JLCPCB assembly, and two jumpers for a 4-hour and an 8-hour mode (since 2026-12-13, below). The switch and the cell holder are still fitted by hand: no surface-mount holder is specified for protected cells |
 
 ## What changed from RowKraft
 
@@ -34,15 +34,29 @@ From `sim/runtime_model.py` (`sim/results_runtime.json`), +/-15 %. Intensity is 
 | --- | --- | --- | --- | --- |
 | `combined`, parts list as drawn (Cree ovals, 8.2 and 10 ohm) | 409 mA | 13.7 | 28.4 / 16.6 cd | 34.7 / 16.1 cd |
 | `combined`, as JLCPCB can fit it (straw-hat green, 12 and 12 ohm) | 359 mA | 14.6 | 20.8 / 12.8 cd | 21.1 / 13.0 cd |
-| `combined_smt` (6.8 and 10 ohm) | 489 mA | 10.7 | 13.5 / 6.8 cd | 13.7 / 7.0 cd |
+| `combined_smt`, 8-hour mode (OSRAM red and 2835 green, 9.3 and 9.3 ohm in effect) | 468 mA | 10.9 | 16.9 / 9.3 cd | 19.3 / 9.6 cd |
+| `combined_smt`, 4-hour mode (3.9 and 1.5 ohm) | 963 mA | 5.4 | 32.1 / 17.6 cd at 4 h | 39.3 / 17.7 cd at 4 h |
+| `combined_smt` before the mode change (TUOZHAN red, 3528 green, 6.8 and 10 ohm) | 489 mA | 10.7 | 13.5 / 6.8 cd | 13.7 / 7.0 cd |
 | RowKraft bow build (33 and 47 ohm, 1000 mAh) | 87 mA | 15.6 | 6.7 / 5.1 cd | 7.0 / 4.2 cd |
 | RowKraft as photographed (15 and 27 ohm) | 180 mA | 7.3 | 13.9 cd at the start | 6.6 cd at the start |
 
 - The resistor values come from the model's search (`--search`): at least 8 hours, every LED inside its rating for a low-voltage batch, red and green within 1.25x of each other from 0.5 h to 8 h, and of those the pair with the brightest dimmer colour at 8 h.
 - 24 LEDs is what the LED edge holds in two staggered columns. The cell could feed more: the limit on brightness at 8 hours is the falling cell voltage, not the capacity.
 - The light dims as the cell runs down, as RowKraft's does: at 8 hours it gives a little over half its starting intensity. It then keeps going, dimmer, to about 13.7 hours.
-- The surface-mount LEDs are wide-angle parts (120 degrees in every direction), so for the same current they put about 40 % as much light on the axis as the ovals (about 100 x 45 degrees), and more above and below. Their figures are the datasheet values recorded for the d18650 board; the red's is a flux (16-24 lm at 150 mA) turned into intensity as a Lambert emitter.
+- The surface-mount LEDs are wide-angle parts (120 degrees in every direction), so for the same current they put about 40 % as much light on the axis as the ovals (about 100 x 45 degrees), and more above and below. Their figures are fluxes from the datasheets (red 21-34.5 lm at 150 mA, green 12-20 lm at 60 mA) turned into intensity as a Lambert emitter; the red's forward-voltage curve is fitted to OSRAM's graph.
 - Lensed 2835 parts would put more of the light on the axis: JLCPCB lists JNJ red and green 2835 LEDs with 60 degree domes at catalogue figures of 8 cd at 60 mA (C7500161) and 5.3 cd at 20 mA (C7500149). Their datasheets were not read, and 60 degrees is narrower across the bow than the ovals' 100.
+
+## Two modes (surface-mount board, 2026-12-13)
+
+The surface-mount board has a 4-hour mode about twice as bright as its 8-hour mode. Each colour's feed has a mode resistor, R9 (2.7 ohm, 2010) in the red feed after D27 and R10 (3.9 ohm, 1206) in the green feed after the switch, and a 3-pin 2 mm right-angle header beside it, J4 (red) and J5 (green), the same XKB part (C917590) as the d18650 board's jumpers. A cap on pins 1-2 shorts the resistor: 4-hour mode. A cap parked on pins 2-3 leaves it in: 8-hour mode. Set both the same; red and green are matched in either mode, not with one cap in each. Ship them parked (8-hour). The new nets are VGRN (green banks, after R10) and VRED_D (D27's cathode, before R9); D27 moved east of the resistor column to make room, with R10, J5, R9 and J4 beside it on the USB face.
+
+- **LEDs.** Red: OSRAM GR JTLPS1.23-G7H4-45-1-150-R33 (C17189008), 619-626 nm (inside the COLREG red), rated 10 to 200 mA, 21-34.5 lm at 150 mA. Its large pad is the anode, as on the TUOZHAN part it replaces, so it keeps the `LED_PLCC_2835_REV` footprint; OSRAM's package mark is on the anode corner, so check the polarity in JLCPCB's preview. Green: TOGIALED TJ-S2835UG2W8TLC2G-A5 (C440448), the 60 mA 2835 version of the old 3528 green, 515-530 nm, on KiCad's `LED_PLCC_2835` (large pad the cathode). Both in stock at JLCPCB on 2026-12-13: 12,044 red and 4,545 green; the resistors and headers in thousands or more (1,045 headers).
+- **Resistors.** Bank resistors R2, R7 3.9 ohm (2010) and R1, R8 1.5 ohm (1206). In the 8-hour mode each bank sees 9.3 ohm in effect (its own resistor plus twice the mode resistor, as the feed carries both banks). Dissipation on a full cell: R2 and R7 0.29 W each in the 4-hour mode, R9 0.22 W and R10 0.13 W in the 8-hour mode, all at or under half their ratings. The jumper carries up to 0.55 A (rated 3 A).
+- **Why not more.** The model's search, at least 4 hours to 3.0 V with every LED under 90 % of its rating for a low-voltage batch and red and green within 1.25x: 17.5 cd for the dimmer colour at 4 hours, 963 mA from the cell. A brighter 4-hour mode runs into the cell current and the green's 60 mA rating (worst green LED 47 mA here).
+- **Heat in the 4-hour mode.** About 3.7 W goes into the tube (LEDs, resistors, D27), against about 1.9 W in the 8-hour mode (on a full cell). A rough estimate puts the cell above 60 C on nights warmer than about 30 C; not simulated. Try it in a tube before relying on it in summer.
+- **Green colour.** Both green parts, old and new, peak at about 525 nm, outside COLREG's green (about 494 to 508 nm), the same accepted risk as on the d18650 board. The red is inside.
+- **Through-hole board unchanged.** No 5 mm oval red rated above 50 mA was found in stock (Broadcom's 70 mA HLMP-HD30 is obsolete and less efficient), and the Cree parts show no stock at LCSC, Newark, Avnet or TME. At most about 1.35x is available there.
+- **Cost.** Not re-quoted. The OSRAM reds cost about $0.27 each against $0.06, so components rise about $2.75 a board; R1 and R8 leave JLCPCB's basic library and R9, R10 and the headers are new, four more extended part numbers at $1.55 each in feeder loading. About $34 more for 10 boards.
 
 ## Cost, 10 boards assembled by JLCPCB (2026-12-13)
 
@@ -57,7 +71,7 @@ Quotes in `combined/fab/quote.md` and `combined_smt/fab/quote.md`; RowKraft's in
 | Landed, a board | $21.76 | $28.55 | $24.55 |
 | Hand-fitted parts, a board | $7.04 | $8.57 | $8.57 |
 | **All-in, a board** | **$28.80** | **about $37.10** | **about $33.10** |
-| Dimmer colour at 8 h | 4.2 cd | 12.8 cd | 6.8 cd |
+| Dimmer colour at 8 h | 4.2 cd | 12.8 cd | 6.8 cd (9.3 cd since the mode change, 8-hour mode) |
 
 - The surface-mount board is $24 cheaper per 10 than the through-hole one at JLCPCB (about $4 a board landed), and about $4.30 a board dearer than RowKraft's own build.
 - It is also the dimmest of the two new boards: about half the through-hole build JLCPCB can fit, and about 40 % of the through-hole board with the Cree ovals. It is still above RowKraft at every hour.
@@ -75,6 +89,8 @@ Quotes in `combined/fab/quote.md` and `combined_smt/fab/quote.md`; RowKraft's in
 - No heat estimate for U1 at 1 A, and no temperature cut-off on charging.
 - No TVS diode on VBUS (the d18650 board has one).
 - The holder's 3D model is missing from the renders.
+- The surface-mount board's new parts (OSRAM red, 2835 green, J4, J5, R9, R10, and D27's new place) have `cpl.csv` rows from KiCad's turns, not from JLCPCB's preview: the headers copy the d18650 board's checked offset (none, top side). Check the red's anode and the green's cathode in the preview.
+- The 4-hour mode's heat in a closed tube is not worked out (see Two modes).
 - `cpl.csv` rotations in both `fab/jlcpcb/` folders were not checked against JLCPCB's preview (the through-hole LEDs follow RowKraft's checked file). The TP4056 (U1) is in a new place and has not been through the preview: its row is 0, which is KiCad's 90 less the quarter turn JLCPCB's preview showed for the IP2312U in the same package; unchecked. D26 and D27 were the right way round on 2026-12-13. After the LED move every moved part's row was set from its new pads and its turn in KiCad (a bottom-side part turned by +d gets -d), not from a new export; half the LEDs and R2, R7 and R8 turned half a turn, so look at their polarity in the preview.
 - One via pair carries the reverse-cell fault current to D26; doubled on 2026-12-13 after the Opus check.
 - D26 leaks a few tens of microamps across the cell all the time (more when hot).

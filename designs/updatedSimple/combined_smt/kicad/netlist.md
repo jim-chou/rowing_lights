@@ -4,7 +4,7 @@ Generated from `updatedSimple.kicad_sch` by `common/fab/netlist_md.py`. Do not e
 
 Net names are as KiCad gives them, without the leading `/` of local labels. A pin is written `REF.PIN` and, where the symbol names it, `REF.PIN (NAME)`. Auto-named nets (`Net-(...)`) are wired connections with no label.
 
-44 parts, 15 nets.
+48 parts, 17 nets.
 
 ## Parts
 
@@ -14,17 +14,17 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
   - pins: 1 → VBUS; 2 → GND
 - **C2** · 10uF 25V · `Capacitor_SMD:C_0805_2012Metric`
   - pins: 1 → VBAT; 2 → GND
-- **D1** · Green 3528 · `RowKraft:LED_PLCC-2_3528_TOGIALED`
+- **D1** · Green 2835 · `LED_SMD:LED_PLCC_2835`
   - pins: 1 K → GND; 2 A → GRN_A
-- **D2** · Green 3528 · `RowKraft:LED_PLCC-2_3528_TOGIALED`
+- **D2** · Green 2835 · `LED_SMD:LED_PLCC_2835`
   - pins: 1 K → GND; 2 A → GRN_A
-- **D3** · Green 3528 · `RowKraft:LED_PLCC-2_3528_TOGIALED`
+- **D3** · Green 2835 · `LED_SMD:LED_PLCC_2835`
   - pins: 1 K → GND; 2 A → GRN_A
-- **D4** · Green 3528 · `RowKraft:LED_PLCC-2_3528_TOGIALED`
+- **D4** · Green 2835 · `LED_SMD:LED_PLCC_2835`
   - pins: 1 K → GND; 2 A → GRN_B
-- **D5** · Green 3528 · `RowKraft:LED_PLCC-2_3528_TOGIALED`
+- **D5** · Green 2835 · `LED_SMD:LED_PLCC_2835`
   - pins: 1 K → GND; 2 A → GRN_B
-- **D6** · Green 3528 · `RowKraft:LED_PLCC-2_3528_TOGIALED`
+- **D6** · Green 2835 · `LED_SMD:LED_PLCC_2835`
   - pins: 1 K → GND; 2 A → GRN_B
 - **D7** · Red 2835 · `RowKraft:LED_PLCC_2835_REV`
   - pins: 1 K → GND; 2 A → RED_A
@@ -40,22 +40,22 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
   - pins: 1 K → GND; 2 A → RED_B
 - **D13** · Yellow 0805, charging · `LED_SMD:LED_0805_2012Metric`
   - pins: 1 K → CHG_A; 2 A → VBUS
-- **D14** · Green 3528 · `RowKraft:LED_PLCC-2_3528_TOGIALED`
+- **D14** · Green 2835 · `LED_SMD:LED_PLCC_2835`
   - Light emitting diode
   - pins: 1 K → GND; 2 A → GRN_A
-- **D15** · Green 3528 · `RowKraft:LED_PLCC-2_3528_TOGIALED`
+- **D15** · Green 2835 · `LED_SMD:LED_PLCC_2835`
   - Light emitting diode
   - pins: 1 K → GND; 2 A → GRN_A
-- **D16** · Green 3528 · `RowKraft:LED_PLCC-2_3528_TOGIALED`
+- **D16** · Green 2835 · `LED_SMD:LED_PLCC_2835`
   - Light emitting diode
   - pins: 1 K → GND; 2 A → GRN_A
-- **D17** · Green 3528 · `RowKraft:LED_PLCC-2_3528_TOGIALED`
+- **D17** · Green 2835 · `LED_SMD:LED_PLCC_2835`
   - Light emitting diode
   - pins: 1 K → GND; 2 A → GRN_B
-- **D18** · Green 3528 · `RowKraft:LED_PLCC-2_3528_TOGIALED`
+- **D18** · Green 2835 · `LED_SMD:LED_PLCC_2835`
   - Light emitting diode
   - pins: 1 K → GND; 2 A → GRN_B
-- **D19** · Green 3528 · `RowKraft:LED_PLCC-2_3528_TOGIALED`
+- **D19** · Green 2835 · `LED_SMD:LED_PLCC_2835`
   - Light emitting diode
   - pins: 1 K → GND; 2 A → GRN_B
 - **D20** · Red 2835 · `RowKraft:LED_PLCC_2835_REV`
@@ -81,7 +81,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
   - pins: 1 K → VBAT; 2 A → GND
 - **D27** · M7 · `Diode_SMD:D_SMA`
   - Diode
-  - pins: 1 K → VRED; 2 A → VSW
+  - pins: 1 K → VRED_D; 2 A → VSW
 - **F1** · 2A PTC 1812 · `Fuse:Fuse_1812_4532Metric`
   - Resettable fuse, polymeric positive temperature coefficient
   - pins: 1 → BAT_RAW; 2 → VBAT
@@ -91,9 +91,15 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
   - pins: A5 CC1 → CC1; A9 VBUS → VBUS; A12 GND → GND; B5 CC2 → CC2; B9 VBUS → VBUS; B12 GND → GND; SH SHIELD → GND
 - **J3** · USB-C, spare · LCSC C5246813 · MPN USB4125-GF-A-0190 · Manufacturer GCT · `Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x-0190_6P_TopMnt_Horizontal`
   - pins: A5 CC1 → CC1; A9 VBUS → VBUS; A12 GND → GND; B5 CC2 → CC2; B9 VBUS → VBUS; B12 GND → GND; SH SHIELD → GND
-- **R1** · 10R · `Resistor_SMD:R_1206_3216Metric`
-  - pins: 1 → VSW; 2 → GRN_A
-- **R2** · 6R8 · `Resistor_SMD:R_2010_5025Metric`
+- **J4** · Red mode jumper · `RowKraft:PinHeader_1x03_XKB_P2.00_RightAngle_SMD`
+  - Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)
+  - pins: 1 Pin_1 → VRED_D; 2 Pin_2 → VRED; 3 Pin_3 → VRED
+- **J5** · Green mode jumper · `RowKraft:PinHeader_1x03_XKB_P2.00_RightAngle_SMD`
+  - Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)
+  - pins: 1 Pin_1 → VSW; 2 Pin_2 → VGRN; 3 Pin_3 → VGRN
+- **R1** · 1R5 · `Resistor_SMD:R_1206_3216Metric`
+  - pins: 1 → VGRN; 2 → GRN_A
+- **R2** · 3R9 · `Resistor_SMD:R_2010_5025Metric`
   - pins: 1 → VRED; 2 → RED_A
 - **R3** · 3.3k · `Resistor_SMD:R_0805_2012Metric`
   - pins: 1 → CHG_STAT; 2 → CHG_A
@@ -105,12 +111,18 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **R6** · 5.1k · LCSC C27834 · MPN 0805W8F5101T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
   - Resistor
   - pins: 1 → CC2; 2 → GND
-- **R7** · 6R8 · `Resistor_SMD:R_2010_5025Metric`
+- **R7** · 3R9 · `Resistor_SMD:R_2010_5025Metric`
   - Resistor
   - pins: 1 → VRED; 2 → RED_B
-- **R8** · 10R · `Resistor_SMD:R_1206_3216Metric`
+- **R8** · 1R5 · `Resistor_SMD:R_1206_3216Metric`
   - Resistor
-  - pins: 1 → VSW; 2 → GRN_B
+  - pins: 1 → VGRN; 2 → GRN_B
+- **R9** · 2R7 · `Resistor_SMD:R_2010_5025Metric`
+  - Resistor
+  - pins: 1 → VRED_D; 2 → VRED
+- **R10** · 3R9 · `Resistor_SMD:R_1206_3216Metric`
+  - Resistor
+  - pins: 1 → VSW; 2 → VGRN
 - **SW1** · V-154-1C25 · LCSC C5123508 · MPN V-154-1C25 · Manufacturer Omron · `RowKraft:SW_Vsize_Flat_Bottom`
   - pins: 1 A → VSW; 2 B → VBAT; 3 C → not connected
 - **U1** · TP4056 charger · `RowKraft:ESOP-8_3.9x4.9mm_P1.27mm_EP2.3x3.1mm_SolderHole1.6mm`
@@ -132,5 +144,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **RED_B** (7): D10.2 (A), D11.2 (A), D12.2 (A), D23.2 (A), D24.2 (A), D25.2 (A), R7.2
 - **VBAT** (5): C2.1, D26.1 (K), F1.2, SW1.2 (B), U1.5 (BAT)
 - **VBUS** (9): C1.1, D13.2 (A), J1.1 (VBUS), J2.A9 (VBUS), J2.B9 (VBUS), J3.A9 (VBUS), J3.B9 (VBUS), U1.4 (V_{CC}), U1.8 (CE)
-- **VRED** (3): D27.1 (K), R2.1, R7.1
-- **VSW** (4): D27.2 (A), R1.1, R8.1, SW1.1 (A)
+- **VGRN** (5): J5.2 (Pin_2), J5.3 (Pin_3), R1.1, R8.1, R10.2
+- **VRED** (5): J4.2 (Pin_2), J4.3 (Pin_3), R2.1, R7.1, R9.2
+- **VRED_D** (3): D27.1 (K), J4.1 (Pin_1), R9.1
+- **VSW** (4): D27.2 (A), J5.1 (Pin_1), R10.1, SW1.1 (A)
