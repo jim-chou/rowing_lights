@@ -11,7 +11,7 @@
   },
   "variant_of": {
     "board": "bow_smt",
-    "base_commit": "8709a4a",
+    "base_commit": "46e288b",
     "note": "Copied from bow_smt at c4a9c5f on 2026-12-13. Only the refs listed may differ. The six inner colour LEDs of each face (D20-D25 red, D14-D19 green) moved to the outer column, so each face has one colour column and one white column and no anode rail crosses another; D28-D51 are the whites; R1 and R8 became 2010; R9 and R10 are white-bank resistors here, not mode resistors, with R11 and R12; J5 is gone and J4 is the bow / stern jumper; D27 moved. Nets: VBOW (J4 pin 1 to D27 and the green resistors), VWHT (J4 pin 3 to the white resistors) and WHT_A to WHT_D are new; VGRN and VRED_D are gone; VSW and VRED have other pins. Tracks and silkscreen text are not compared: the Red and Green labels went, STERN and BOW stand under J4's pads (J4 itself is turned half a turn from bow_smt's, pins to the top edge, since 2026-12-14), and the LED line reads \"12 red, 12 green, 24 white; 18650\".",
     "differs": {
       "refs": [
