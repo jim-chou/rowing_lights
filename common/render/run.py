@@ -35,6 +35,7 @@ def _parse_args(argv=None):
         formatter_class=_HelpFormatter,
     )
     ap.add_argument("design", metavar="DESIGN", help="design name under designs/")
+    ap.add_argument("--board", default="combined", help="board folder under designs/DESIGN/")
     ap.add_argument("--force", action="store_true", help="redo renders even if inputs are unchanged")
     ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
     return ap.parse_args(argv)
@@ -123,16 +124,17 @@ VIEWS = None
 E = None
 
 
-def main(design=None, force=False, rec=None):
+def main(design=None, force=False, rec=None, board="combined"):
     global VIEWS, E
     if design is None:
         args = _parse_args()
-        design, force = args.design, args.force
+        design, force, board = args.design, args.force, args.board
     if rec is not None:
         rec.work["design"] = design
+        rec.work["board"] = board
         rec.work["force"] = force
         rec.phase("load")
-    spec = light.load(design)
+    spec = light.load(design, board=board)
     out = light.DESIGNS / design / "report" / "build" / "renders"
     out.mkdir(parents=True, exist_ok=True)
     key = inputs_hash(spec)
@@ -204,4 +206,4 @@ def main(design=None, force=False, rec=None):
 
 if __name__ == "__main__":
     with perflog.run(__file__, VERSION) as rec:
-        main(_ARGS.design, _ARGS.force, rec)
+        main(_ARGS.design, _ARGS.force, rec, _ARGS.board)
