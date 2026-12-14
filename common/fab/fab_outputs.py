@@ -9,6 +9,11 @@ Text Variables (default "main", so a plot made without this script still links s
 kept in the board file: writing it there would change the board, and the hash would always be one commit
 behind. This script supplies it when plotting, with kicad-cli's --define-var.
 
+KiCad does not fill text variables inside a barcode (a QR code), so a QR code whose text holds
+${BOARD_COMMIT} (for example https://github.com/jim-chou/rowing_lights/commit/${BOARD_COMMIT}) is filled in
+on the temporary copy before plotting, with KiCad's own Python (pcbnew; set KICAD_PYTHON if it is not in the
+default Windows folder). With --allow-dirty there is no hash, and such a code keeps the variable's name.
+
 The board's commit is the last commit that changed one of its design files: the .kicad_pcb, the .kicad_sch,
 and the bom.csv and cpl.csv files under fab/. So the order after a board, schematic or BOM change is:
 commit that change, run this script, then commit what it wrote (gerbers.zip, the renders and
@@ -31,7 +36,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -75,6 +80,23 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 KICAD_CLI = os.environ.get("KICAD_CLI", r"C:/Program Files/KiCad/10.0/bin/kicad-cli.exe")
+KICAD_PYTHON = os.environ.get("KICAD_PYTHON", r"C:/Program Files/KiCad/10.0/bin/python.exe")
+# Run by KiCad's Python on the temporary copy: put the hash into every barcode whose text names the variable.
+FILL_BARCODES = """
+import sys, pcbnew
+path, name, value = sys.argv[1:4]
+board = pcbnew.LoadBoard(path)
+keep, n = [], 0
+for d in board.GetDrawings():
+    keep.append(d)
+    if d.GetClass() == "BARCODE" and "${" + name + "}" in d.GetText():
+        d.SetText(d.GetText().replace("${" + name + "}", value))
+        d.AssembleBarcode()
+        print(d.GetText())
+        n += 1
+if n:
+    pcbnew.SaveBoard(path, board)
+"""
 GERBER_LAYERS = "F.Cu,B.Cu,F.Mask,B.Mask,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts"
 DEFAULT_RENDER = (1120, 2128)
 RENDER_PAD = 24   # kicad-cli 10 makes a picture 24 px smaller each way than -w/-h ask for
@@ -182,6 +204,16 @@ def main(a, rec):
         wpcb = work / pcb.name
         out = Path(tmp) / "out"
         out.mkdir()
+
+        if sha and "(barcode" in wpcb.read_text(encoding="utf-8") and "${" + a.var + "}" in wpcb.read_text(encoding="utf-8"):
+            rec.phase("barcodes")
+            r = subprocess.run([KICAD_PYTHON, "-I", "-c", FILL_BARCODES, str(wpcb), a.var, sha], capture_output=True, text=True)
+            if r.returncode:
+                fail(f"filling the barcodes failed:\n{r.stdout}{r.stderr}")
+            filled = [ln for ln in r.stdout.splitlines() if ln.strip()]
+            rec.work["barcodes_filled"] = len(filled)
+            for ln in filled:
+                print(f"QR code: {ln}")
 
         rec.phase("gerbers")
         cli("pcb", "export", "gerbers", "--no-protel-ext", "--use-drill-file-origin", "-l", GERBER_LAYERS,
