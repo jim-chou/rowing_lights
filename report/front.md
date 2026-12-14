@@ -22,7 +22,7 @@ RowKraft's replacement boards are the cost comparison throughout.
 
 Two more boards are drawn and quoted but are not costed in this report: the RowKraft board redrawn from photographs, with a USB-C version, and updatedSimple, the RowKraft circuit on a protected 18650 cell with twice the LEDs. Their quotes and costs per board are in their own notes (designs/RowKraft/README.md and designs/updatedSimple/README.md in the project's repository) and in their review summaries.
 
-This report covers two designs: the 18650 cell design first, then the preliminary design it was developed from. The overview compares them; each design's section then gives its design, visibility, runtime and cost, with renders of the light in its tube and on a racing eight at night.
+This report covers the 18650 cell design: its design, visibility, runtime and cost, with renders of the light in its tube and on a racing eight at night. The preliminary design it was developed from is kept at the end as an archival appendix. The preliminary design was made only to test AI tools. It is archived: no work has been done on it after Dec 14, 2026, and none is planned.
 
 The designs were also reviewed by several AI models. The [Shared Review Summary](https://github.com/jim-chou/rowing_lights/blob/main/common/Shared%20Review%20Summary.pdf) (common/Shared Review Summary.pdf in the project's repository) covers the findings that apply to every design, and its section [How each AI model did on reviews](https://github.com/jim-chou/rowing_lights/blob/main/common/SharedReviewSummary.md#how-each-ai-model-did-on-reviews) compares the models' results.
 
@@ -34,14 +34,14 @@ The designs were also reviewed by several AI models. The [Shared Review Summary]
 
 # Overview
 
-These are the designs so far, newest first. Both are boards that fit the Beacon's enclosure.
+This is the design the report covers, a board that fits the Beacon's enclosure. The archived preliminary design is in the [appendix](#preliminary-appendix-preliminary-design-archived).
 
 <!-- designs -->
 
-**How they differ.** Both designs use the same board outline, the same tube and the same TPS61165 boost drivers, so their LED currents stay constant as the battery runs down. The 18650 design swaps the preliminary design's LiPo pouch for a larger replaceable cell in a holder, which brings its own cell protection and reverse-cell handling, and a faster switching charger. It spends most of the larger cell on brightness: its sidelights are sized for 2 nm on eights and its stern light is brighter, so its runtimes come out shorter than the preliminary design's rather than longer. Its brightness figures also use a more pessimistic basis (the worst tube wall considered, red LEDs taken warm), so the two designs' intensities are not directly comparable. Both are priced from JLCPCB quotes for their combined boards; the nav and stern boards of each are estimates worked out from those quotes.
+**How it differs from the preliminary design.** Both designs use the same board outline, the same tube and the same TPS61165 boost drivers, so their LED currents stay constant as the battery runs down. The 18650 design swaps the preliminary design's LiPo pouch for a larger replaceable cell in a holder, which brings its own cell protection and reverse-cell handling, and a faster switching charger. It spends most of the larger cell on brightness: its sidelights are sized for 2 nm on eights and its stern light is brighter, so its runtimes come out shorter than the preliminary design's rather than longer. Its brightness figures also use a more pessimistic basis (the worst tube wall considered, red LEDs taken warm), so the two designs' intensities are not directly comparable. Both are priced from JLCPCB quotes for their combined boards; the nav and stern boards of each are estimates worked out from those quotes.
 
 **What is not known for either design.** The tube wall has not been measured, and it decides whether the sidelights reach 2 nm dead ahead. No board has been built, so the runtimes and intensities are estimates from simulation and models, to be checked on the bench.
 
-**Side by side.** The main figures for each design; the sections that follow explain them.
+**Main figures.** The section that follows explains them. The preliminary design's figures are in its appendix.
 
 <!-- overview table -->

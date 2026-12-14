@@ -12,6 +12,7 @@ How to do the recurring jobs in this repository, and the things that went wrong 
 
   Read the list of changes between the two: the script cannot know which ones you meant. Don't work round a refusal or a failed check, and don't replace the board by hand: change the script file and run step 1 again, or ask the user. Afterwards reopen the PCB Editor and go on with the usual steps after a board change (edge zone, cpl.csv rows, gerbers, pictures, notes).
 - **Never pay, check out or order** at JLCPCB or PCBWay. Quotes only. Save to the cart only when the user asks for it that time (see "Cart" below), and stop there.
+- **The preliminary design is archived (user, 2026-12-14).** `designs/preliminary/` was made only to test AI tools. Never work on it again: no fixes, reviews, checks of review findings, re-quotes, simulations or carried-over changes from other designs, and don't propose any. The one exception is removing copyrighted material from it. Its section is an archival appendix at the end of the report (`"archived"` in `report/report.json`); leave its open findings open.
 - **Ask before any download.**
 - **Every script takes `--help` and `--version`** (and `-h`): `--help` prints the usage, arguments with defaults, examples and version without running anything, and `--version` prints `<script> <VERSION>`. Use `argparse` (`RawDescriptionHelpFormatter` + `ArgumentDefaultsHelpFormatter`) right after the module docstring and before heavy imports, with `VERSION = "0.1.0"` near the top, and wrap `__main__` work in `common/perflog.py`'s `run(__file__, VERSION)` (imported after parsing args and before heavy imports; copy the pattern from `report/review_summary.py`).
 - **Commit only when asked.** Stage files by name, write the message to a file, `git commit -q -F <file>`, then `git push -q origin main`.
@@ -92,8 +93,8 @@ Previous totals (d18650 combined, 10 boards): $278.52 on 2026-12-09 11:25, $278.
 
 When another AI model has reviewed the repository:
 
-1. Its review goes in its own file, `common/<reviewer>_review.md`, with finding numbers that carry on (AG for Antigravity, FR for Fable). `README.md`, "Outside reviews", has the format. Ask for the model and effort level to be written in it.
-2. Check every finding and write the verdicts in `common/<reviewer>_review_response.md`.
+1. Review one design at a time (user, 2026-12-14). The review goes in that design's folder, `designs/<design>/review/<reviewer>_review.md`, never in `common/` or at the top level, with finding numbers that carry on across all designs (AG for Antigravity, FR for Fable; the next free number is in `common/<reviewer>_review.md`). A review of a variant (a build or a board variant) goes in its main design's file. `README.md`, "Outside reviews", has the format. Ask for the model and effort level to be written in it.
+2. Check every finding and write the verdicts in `designs/<design>/review/<reviewer>_review_response.md`. Add a row for the review to both indexes, `common/<reviewer>_review.md` and `common/<reviewer>_review_response.md`, and raise the next free number there. The indexes hold links only.
 3. Update the rows in the review summaries.
 4. Update **"How each AI model did on reviews"** in `common/SharedReviewSummary.md`: a row of counts and a note on the model. The counting rules are there. The user wants this kept up to date after every review.
 5. Run `python report/review_summary.py` and commit the PDFs with the Markdown. It rebuilds `common/Shared Review Summary.pdf`, which the main report links to above its contents (`report/front.md`): keep that file name and the heading "How each AI model did on reviews", or fix the links.

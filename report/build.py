@@ -7,7 +7,8 @@ Usage:
   python report/build.py ... --renders      with --design or --all: redo the renders even if unchanged
   python report/build.py ... --html-only    stop at report/build/report.html
 
-report/report.json lists the designs in report order ("designs"), the options and references the
+report/report.json lists the designs in report order ("designs"; those also in "archived" are
+appendices: they go last and are left out of the overview's list and table), the options and references the
 cost sections cover, the title and the PDF's name. Each design's section is built by its own
 designs/<design>/report/build_section.py (see report/section.py) into
 designs/<design>/report/build/: section.html, summary.json and the renders. Running a design's
@@ -26,7 +27,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.1.1"
+VERSION = "0.2.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -197,7 +198,9 @@ def compile_report(html_only=False):
     t0 = time.time()
     c = section.config()
     summaries, bodies = [], []
-    for d in c["designs"]:
+    archived = set(c.get("archived", []))
+    order = [d for d in c["designs"] if d not in archived] + [d for d in c["designs"] if d in archived]
+    for d in order:
         out = section.build_dir(d)
         if not (out / "section.html").exists() or not (out / "summary.json").exists():
             print(f"{d}: no built section yet; building it")
@@ -210,7 +213,8 @@ def compile_report(html_only=False):
         bodies.append((out / "section.html").read_text(encoding="utf-8"))
     md = FRONT.read_text(encoding="utf-8")
     md = md.replace("{{date}}", time.strftime("%b %d, %Y").replace(" 0", " "))
-    for mark, text in (("<!-- designs -->", designs_md(summaries)), ("<!-- overview table -->", overview_md(summaries))):
+    current = [s for s in summaries if s["design"] not in archived]
+    for mark, text in (("<!-- designs -->", designs_md(current)), ("<!-- overview table -->", overview_md(current))):
         if mark not in md:
             sys.exit(f"{FRONT.name} has no {mark}")
         md = md.replace(mark, text)

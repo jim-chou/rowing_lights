@@ -20,9 +20,9 @@ The repo includes design files, simulations, fab outputs and the design report.
 | `REVIEWS.md` | Index of the review summaries, with the rules for editing them. Each design keeps its summary of every review, study and optimization (one row per item, with status and source) in `designs/<design>/review/REVIEWS.md`; shared items are in `common/SharedReviewSummary.md`. Written for AI agents |
 | `designs/<design>/review/*Design Review Summary.pdf`, `common/Shared Review Summary.pdf` | Human-readable versions of the summaries, open items first. Built by `python report/review_summary.py`; never edit them by hand |
 | `common/AI-Human Review.pdf`, `common/ai_human_review.md` | How Jim and the AI worked together, Dec 5 to 13, 2026: the major design changes, who waited for whom, and what the messages were for. The report links to the PDF. Built from the Markdown by `python report/review_summary.py` |
-| `common/antigravity_review.md` | Antigravity's own reviews, newest first. Its findings (AG-1 on) are separate from the review summaries. See [Outside reviews](#outside-reviews) for the format |
-| `common/antigravity_review_response.md` | Claude's check of those findings: verdict, reasons and what was changed. Same format |
-| `common/fable_review.md`, `common/fable_review_response.md` | The same pair for the reviews by Fable (Claude Fable 5.2): its findings (FR-1 on) and Claude's check of them |
+| `designs/<design>/review/antigravity_review.md`, `antigravity_review_response.md` | Antigravity's own reviews of that design, newest first, and Claude's check of each finding: verdict, reasons and what was changed. The findings (AG-1 on) are separate from the review summaries. See [Outside reviews](#outside-reviews) for the format |
+| `designs/<design>/review/fable_review.md`, `fable_review_response.md` | The same pair for the reviews by Fable (Claude Fable 5.2): its findings (FR-1 on) and Claude's check of them |
+| `common/antigravity_review.md`, `common/antigravity_review_response.md`, `common/fable_review.md`, `common/fable_review_response.md` | Indexes only: one row per review and design, linking to the files above, and the next free finding number. `common/outside_reviews_backup_2026-12-14/` holds the four files as they were before the reviews moved into the design folders |
 | `AGENTS.md` | Notes for AI agents: ground rules, getting a JLCPCB quote, updating costs after a quote, KiCad through Konnect and its gaps, running the simulations, where to look parts up |
 | `requirements.txt` | Python packages for the simulations and the report (numpy, matplotlib, numba, pillow, pymupdf, pypdf, with their dependencies) |
 | `requirements-cad.txt` | build123d, for 3D parts; see Python below |
@@ -52,7 +52,13 @@ designs/<design>/
 
 ### Outside reviews
 
-`common/antigravity_review.md` holds every review by Antigravity (Google's AI coding agent), and `common/antigravity_review_response.md` holds Claude's response to each. `common/fable_review.md` and `common/fable_review_response.md` do the same for Fable. All four files have the same format:
+Reviews by another AI model are kept with the design they are about (since 2026-12-14; before that they were all in `common/`). `designs/<design>/review/antigravity_review.md` holds every review of that design by Antigravity (Google's AI coding agent), and `antigravity_review_response.md` next to it holds Claude's response to each. `fable_review.md` and `fable_review_response.md` do the same for Fable; a new reviewer gets its own pair.
+
+- **One design per review.** Review each design on its own, and file the review and the response in that design's `review/` folder, never in `common/` or at the top level. If a review does cover several designs, divide it: each design's file gets its own findings, and a finding about files that belong to no design goes in every design's copy.
+- **Variants stay with their design.** A review of a build or a board variant (for example `RowKraft/combined_usbc` or `updatedSimple/bow_smt`) goes in the main design's files, not in a folder of the variant's own.
+- **The files in `common/` are indexes.** `common/<reviewer>_review.md` and `common/<reviewer>_review_response.md` have one row per review and design, linking to the per-design files, and the next free finding number. Add a row to both and raise the number when a review is filed; put no findings there.
+
+All the per-design files have the same format:
 
 - **Contents first:** a table with one row per review, newest at the top: date, linked title, finding numbers, and the commit it was made on. The review file also names the model.
 - **One section per review, newest first:** add a new one above the older ones, with a `---` line between them. Don't rewrite older sections. Each starts with an anchor and a heading, and a review and its response use the same anchor and title:
@@ -62,7 +68,7 @@ designs/<design>/
       ## 2026-12-10: Both designs (AG-1 to AG-30)
 
 - **Headings inside a section** start at `###`.
-- **Finding numbers carry on** from one review to the next, so each number (AG for Antigravity, FR for Fable) means one finding.
+- **Finding numbers carry on** from one review to the next across all designs, so each number (AG for Antigravity, FR for Fable) means one finding. The next free number is in the reviewer's index in `common/`. When several reviews run at the same time, have each number its findings from 1 with a letter for its design, and give them their AG or FR numbers when the reviews are filed, one design after another, with a note saying so.
 - **Score kept:** after each review is checked, its results are added to "How each AI model did on reviews" in `common/SharedReviewSummary.md`.
 - **The prompt last:** each section ends with the full prompt or request that started it, in a code block.
 

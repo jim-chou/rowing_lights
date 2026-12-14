@@ -15,7 +15,9 @@ are its sections. Images on one line sit side by side; an image whose path ends 
 drawn as a chart from that file.
 -->
 
-# Preliminary design
+# Appendix: Preliminary design (archived)
+
+**Archived.** The preliminary design was made only to test AI tools. It is archived: no work has been done on it after Dec 14, 2026, and none is planned, so its figures, quotes and open review findings stay as they were on that date. It is kept as a record.
 
 TPS61165 boost LED drivers on an 1800 mAh LiPo pouch cell with TP4056 USB-C charging. The combined board is laid out and its fab files were exported on Dec 8, 2026; the nav and stern boards are cost estimates. This section is the production cost report of Dec 8, 2026 for this design, with two rendering sections added.
 
