@@ -25,12 +25,20 @@ places, D27 replaced by a wire link so all four banks hang on VSW, and the same 
 white curve is RowKraft's (3.2 V at 20 mA); its intensity is the middle of the CU0 bin (1.52-2.13 cd at 20 mA),
 taken as current to the power 0.8 like the InGaN green. For the "worst LED" check a white batch is taken
 0.35 V under its typical curve, as the green is.
+`smt_stern` and `smt_stern_4h` are the surface-mount board's stern build (combined_smt/fab/stern/bom.csv) in its
+two modes: OSRAM GW JTLPS1.EM 4000 K white (C5220767, large pad the cathode) in the battery-face places and
+TUOZHAN S2-2835WOA-0.5W white (C2827310, large pad the anode) in the USB-face places, a 0 ohm link for D27,
+R1 and R8 6.8 ohm, the other resistors as the bow build. The "red" columns are the USB face (TUOZHAN), the
+"green" ones the battery face (OSRAM). Both curves are 0.09 V per ln(mA) with 1 ohm in series through the
+datasheets' typical forward voltage at 150 mA (OSRAM 3.05 V, TUOZHAN 3.1 V); intensities are the datasheets'
+flux at 150 mA (OSRAM 68-88 lm, TUOZHAN 50-55 lm) as a Lambert emitter, to the power 0.85 in current. The
+TUOZHAN's limit is the 60 mA DC of its absolute maximum table, not the 150 mA its flux is quoted at.
 """
 import argparse
 import os
 import sys
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -106,6 +114,10 @@ LEDS = {
                        part="OSRAM GR JTLPS1.23-G7H4-45-1-150-R33 (C17189008)"),
     "togi_green_2835": dict(curve=rk.GRN, cd20=(1.53, 2.04, 2.55), power=0.85, max_mA=60, part="TOGIALED TJ-S2835UG2W8TLC2G-A5 (C440448)"),
     # stern build: Cree C535A-WJN cool white, 5 mm round, 110 deg, CU0 bin, 25 mA max (designs/RowKraft/combined/fab/stern_white.md)
+    "osram_white": dict(curve=(2.449, 0.09, 1.0), cd20=(3.91, 4.48, 5.06), power=0.85, max_mA=150, low_dvf=-0.35,
+                        part="OSRAM GW JTLPS1.EM-KLLL-XX55-1 (C5220767)"),
+    "tz_white": dict(curve=(2.499, 0.09, 1.0), cd20=(2.88, 3.02, 3.16), power=0.85, max_mA=60, low_dvf=-0.35,
+                     part="TUOZHAN S2-2835WOA-0.5W (C2827310)"),
     "cree_white": dict(curve=rk.WHITE, cd20=(1.52, 1.83, 2.13), power=0.8, max_mA=25, low_dvf=-0.35, part="Cree C535A-WJN-CU0W0231"),
 }
 
@@ -117,6 +129,10 @@ VARIANTS = {
                         diode="1N4001", label="through-hole board as JLCPCB can fit it: TOGIALED straw-hat green (C331033) in place of the Cree"),
     "stern": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("cree_white", 6, 2, 8.2), green=("cree_white", 6, 2, 8.2),
                   diode=None, label="through-hole board, stern build: 24 Cree white, D27 a wire link, 4 x 8.2 ohm (R1, R2, R7, R8)"),
+    "smt_stern": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("tz_white", 6, 2, 3.9 + 2 * 2.7), green=("osram_white", 6, 2, 6.8 + 2 * 3.9),
+                      diode=None, label="surface-mount board, stern build, 8-hour mode: USB face 12 TUOZHAN white on 2 x 3.9 ohm after R9 (2.7 ohm), battery face 12 OSRAM white on 2 x 6.8 ohm after R10 (3.9 ohm), D27 a 0 ohm link"),
+    "smt_stern_4h": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("tz_white", 6, 2, 3.9), green=("osram_white", 6, 2, 6.8),
+                         diode=None, label="surface-mount board, stern build, 4-hour mode (R9 and R10 shorted)"),
     "rowkraft_bow": dict(cap=1000, r=0.2, red=("cree_red", 6, 1, 33.0), green=("cree_green", 6, 1, 47.0), diode=None,
                          label="RowKraft bow build: 6 red on 33 ohm, 6 green on 47 ohm, 1000 mAh"),
     "rowkraft_original": dict(cap=1000, r=0.2, red=("cree_red", 6, 1, 15.0), green=("togi_green", 6, 1, 27.0), diode=None,

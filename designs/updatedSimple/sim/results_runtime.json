@@ -248,6 +248,158 @@
    },
    "cold_or_aged_cell_hours": 11.2
   },
+  "smt_stern": {
+   "label": "surface-mount board, stern build, 8-hour mode: USB face 12 TUOZHAN white on 2 x 3.9 ohm after R9 (2.7 ohm), battery face 12 OSRAM white on 2 x 6.8 ohm after R10 (3.9 ohm), D27 a 0 ohm link",
+   "hours_to_3V0": 11.4,
+   "meets_8h": true,
+   "start": {
+    "cell_mA": 440,
+    "red_mA_per_led": 21.8,
+    "green_mA_per_led": 14.9,
+    "red_cd": 38.9,
+    "green_cd": 41.9
+   },
+   "points": {
+    "0": {
+     "cell_V": 4.01,
+     "red_mA_per_led": 21.8,
+     "green_mA_per_led": 14.9,
+     "red_cd": 38.9,
+     "green_cd": 41.9,
+     "red_over_green": 0.93
+    },
+    "0.5": {
+     "cell_V": 3.91,
+     "red_mA_per_led": 20.1,
+     "green_mA_per_led": 13.8,
+     "red_cd": 36.4,
+     "green_cd": 39.3,
+     "red_over_green": 0.93
+    },
+    "2": {
+     "cell_V": 3.76,
+     "red_mA_per_led": 17.7,
+     "green_mA_per_led": 12.3,
+     "red_cd": 32.7,
+     "green_cd": 35.5,
+     "red_over_green": 0.92
+    },
+    "4": {
+     "cell_V": 3.61,
+     "red_mA_per_led": 15.3,
+     "green_mA_per_led": 10.7,
+     "red_cd": 28.9,
+     "green_cd": 31.7,
+     "red_over_green": 0.91
+    },
+    "6": {
+     "cell_V": 3.49,
+     "red_mA_per_led": 13.3,
+     "green_mA_per_led": 9.5,
+     "red_cd": 25.7,
+     "green_cd": 28.4,
+     "red_over_green": 0.9
+    },
+    "8": {
+     "cell_V": 3.37,
+     "red_mA_per_led": 11.5,
+     "green_mA_per_led": 8.2,
+     "red_cd": 22.6,
+     "green_cd": 25.3,
+     "red_over_green": 0.89
+    }
+   },
+   "mean_first_8h": {
+    "red_cd": 29.3,
+    "green_cd": 32.1,
+    "cell_mA": 319
+   },
+   "mean_cell_mA": 280,
+   "full_cell": {
+    "diode_drop_V": 0.0,
+    "red_resistor_W": 0.16,
+    "green_resistor_W": 0.12,
+    "diode_W": 0.0,
+    "worst_red_mA": 27.2,
+    "red_max_mA": 60,
+    "worst_green_mA": 18.5,
+    "green_max_mA": 150,
+    "switch_mA": 440
+   },
+   "cold_or_aged_cell_hours": 9.7
+  },
+  "smt_stern_4h": {
+   "label": "surface-mount board, stern build, 4-hour mode (R9 and R10 shorted)",
+   "hours_to_3V0": 6.1,
+   "meets_8h": false,
+   "start": {
+    "cell_mA": 828,
+    "red_mA_per_led": 42.2,
+    "green_mA_per_led": 26.8,
+    "red_cd": 68.4,
+    "green_cd": 69.0
+   },
+   "points": {
+    "0": {
+     "cell_V": 3.87,
+     "red_mA_per_led": 42.2,
+     "green_mA_per_led": 26.8,
+     "red_cd": 68.4,
+     "green_cd": 69.0,
+     "red_over_green": 0.99
+    },
+    "0.5": {
+     "cell_V": 3.73,
+     "red_mA_per_led": 37.1,
+     "green_mA_per_led": 23.8,
+     "red_cd": 61.2,
+     "green_cd": 62.3,
+     "red_over_green": 0.98
+    },
+    "2": {
+     "cell_V": 3.53,
+     "red_mA_per_led": 29.7,
+     "green_mA_per_led": 19.4,
+     "red_cd": 50.7,
+     "green_cd": 52.5,
+     "red_over_green": 0.97
+    },
+    "4": {
+     "cell_V": 3.33,
+     "red_mA_per_led": 22.5,
+     "green_mA_per_led": 15.2,
+     "red_cd": 40.1,
+     "green_cd": 42.6,
+     "red_over_green": 0.94
+    },
+    "6": {
+     "cell_V": 3.02,
+     "red_mA_per_led": 12.2,
+     "green_mA_per_led": 9.0,
+     "red_cd": 23.8,
+     "green_cd": 27.2,
+     "red_over_green": 0.87
+    }
+   },
+   "mean_first_8h": {
+    "red_cd": 45.0,
+    "green_cd": 47.2,
+    "cell_mA": 519
+   },
+   "mean_cell_mA": 519,
+   "full_cell": {
+    "diode_drop_V": 0.0,
+    "red_resistor_W": 0.25,
+    "green_resistor_W": 0.18,
+    "diode_W": 0.0,
+    "worst_red_mA": 53.7,
+    "red_max_mA": 60,
+    "worst_green_mA": 34.0,
+    "green_max_mA": 150,
+    "switch_mA": 828
+   },
+   "cold_or_aged_cell_hours": 5.2
+  },
   "rowkraft_bow": {
    "label": "RowKraft bow build: 6 red on 33 ohm, 6 green on 47 ohm, 1000 mAh",
    "hours_to_3V0": 15.6,

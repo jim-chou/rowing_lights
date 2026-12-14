@@ -37,6 +37,8 @@ From `sim/runtime_model.py` (`sim/results_runtime.json`), +/-15 %. Intensity is 
 | `combined`, parts list as drawn (Cree ovals, 8.2 and 10 ohm) | 409 mA | 13.7 | 28.4 / 16.6 cd | 34.7 / 16.1 cd |
 | `combined`, as JLCPCB can fit it (straw-hat green, 12 and 12 ohm) | 359 mA | 14.6 | 20.8 / 12.8 cd | 21.1 / 13.0 cd |
 | `combined`, stern build (24 Cree white, D27 a wire link, 4 x 8.2 ohm; white, both columns) | 422 mA | 13.1 | 19.8 / 11.7 cd per face | (same LEDs) |
+| `combined_smt`, stern build, 8-hour mode (TUOZHAN white on the USB face, OSRAM white on the battery face) | 440 mA | 11.4 | USB face 38.9 / 22.6 cd | battery face 41.9 / 25.3 cd |
+| `combined_smt`, stern build, 4-hour mode | 828 mA | 6.1 | USB face 68.4 / 40.1 cd at 4 h | battery face 69.0 / 42.6 cd at 4 h |
 | `combined_smt`, 8-hour mode (OSRAM red and 2835 green, 9.3 and 9.3 ohm in effect) | 468 mA | 10.9 | 16.9 / 9.3 cd | 19.3 / 9.6 cd |
 | `combined_smt`, 4-hour mode (3.9 and 1.5 ohm) | 963 mA | 5.4 | 32.1 / 17.6 cd at 4 h | 39.3 / 17.7 cd at 4 h |
 | `combined_smt` before the mode change (TUOZHAN red, 3528 green, 6.8 and 10 ohm) | 489 mA | 10.7 | 13.5 / 6.8 cd | 13.7 / 7.0 cd |
@@ -69,6 +71,15 @@ The through-hole board can also be built as a white stern light, with the same g
 - **8.2 ohm in all four banks.** R2 and R7 keep the bow build's 8.2 ohm part, and R1 and R8 change from 10 ohm to the same part. From `sim/runtime_model.py --search --variant stern`: 8.2 ohm is the lowest E24 value that keeps a low-voltage batch (0.35 V under the typical curve) under 90 % of the 25 mA rating (22.5 mA). Typical figures: 17.6 mA per LED and 422 mA from the cell on a full cell, 13.1 h to 3.0 V (11.2 h on 85 % of the capacity), 19.8 cd per face at the start and 11.7 cd at 8 h. Each resistor dissipates about 0.09 W.
 - **Silkscreen.** The "Red" and "Green" labels beside the resistors do not apply to this build.
 - **Not quoted, not built.** JLCPCB does not stock the Cree white; its straw-hat white (TOGIALED C331025, 20 mA max) would need a larger resistor and is not worked out.
+
+## Stern build (surface-mount board, 2026-12-13)
+
+The surface-mount board has a stern build too, for JLCPCB to assemble from the same gerbers: `combined_smt/fab/stern/bom.csv` and `cpl.csv`, listed under `builds` in `combined_smt/board.json`. Both faces are white, so it shows all round, as the through-hole stern build does.
+
+- **Two white parts, one per face.** The board's two LED footprints have opposite polarity: the battery face's `LED_PLCC_2835` has its large pad as the cathode, the USB face's `LED_PLCC_2835_REV` as the anode (checked on 2026-12-13 against the OSRAM red's datasheet, whose large pad is the anode). White 2835s mostly have the large pad as the cathode (OSRAM DURIS E, confirmed on d18650; Hongli's HL-AM-2835H421W). So the battery face takes the OSRAM GW JTLPS1.EM-KLLL-XX55-1, 4000 K (C5220767, 150 mA, 68-88 lm at 150 mA), and the USB face the TUOZHAN S2-2835WOA-0.5W, 3800-4100 K (C2827310), whose datasheet drawing puts the large pad on the + side, as on TUOZHAN's red. Its absolute maximum table gives 60 mA DC, although its flux (50-55 lm) is quoted at 150 mA: the model holds it to 60 mA.
+- **D27 is a 0 ohm link**: a 1206 jumper (C17888, Basic) across the SMA pads, which are 1.5 mm apart.
+- **Resistors.** R1 and R8 go from 1.5 to 6.8 ohm (1206, C2907391). R2, R7 (3.9 ohm) and the mode resistors R9 (2.7 ohm) and R10 (3.9 ohm) are as the bow build, and so are the jumpers: caps parked on pins 2-3 for the 8-hour mode, on pins 1-2 for the 4-hour mode. From `sim/runtime_model.py` (`smt_stern`, `smt_stern_4h`), +/-15 %: in the 8-hour mode 440 mA from a full cell, 11.4 h to 3.0 V, the faces within 11 % of each other throughout; in the 4-hour mode 828 mA, 6.1 h, the worst TUOZHAN LED at 54 mA on a full cell (90 % of 60 mA). The white is much brighter than the red and green of the bow build (about 23 cd a face at 8 h against 9.3), because these whites give far more light per milliamp.
+- **Open.** The white LEDs' rows in `cpl.csv` are the bow build's rotations, which have not been through JLCPCB's preview either: check the polarity marks there. R1 and R8 dissipate 0.18 W on a full cell in the 4-hour mode, 72 % of their 0.25 W rating (the bow build keeps under half); no 6.8 ohm 1206 rated higher was found in JLCPCB's database. The TUOZHAN's chromaticity against the COLREG white region is not checked; the OSRAM XX55 bin is inside it with 0.0012 to spare (d18650 study). JLCPCB listed 2,286 TUOZHAN whites in stock in the local copy of its database, enough for 190 boards. Not quoted.
 
 ## Cost, 10 boards assembled by JLCPCB (2026-12-13)
 
