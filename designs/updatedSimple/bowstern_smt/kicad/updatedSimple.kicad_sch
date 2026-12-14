@@ -5,10 +5,10 @@
 	(uuid "001c6d3e-3385-4cb4-afec-7e9e42456deb")
 	(paper "A3")
 	(title_block
-		(title "updatedSimple bow light - surface-mount variant")
-		(date "2026-12-13")
+		(title "updatedSimple bow/stern light - surface-mount")
+		(date "2026-12-14")
 		(rev "A")
-		(comment 1 "RowKraft circuit on a protected 18650, 12 red + 12 green LEDs; see README")
+		(comment 1 "18650; jumper J4: bow 6 red + 12 green, stern 24 white; see README")
 	)
 	(lib_symbols
 		(symbol "Battery_Management:MCP73831-2-OT"
@@ -4111,6 +4111,17 @@
 		)
 		(uuid "019721f1-d03a-47b2-86d4-b635f4814779")
 	)
+	(text "PORT - 6 x TUOZHAN red 2835 (C2827313) on the USB face (F.Cu), outer column:\ntwo banks of three, one 6R8 2010 resistor each, fed through D27\nso red dims with the cell at the same rate as green. D20-D25 not fitted."
+		(exclude_from_sim no)
+		(at 235 136.5 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left bottom)
+		)
+		(uuid "15c04472-c538-4f18-b44e-3930729a4f65")
+	)
 	(text "STERN - 24 x OSRAM white 2835, 3000 K (C5220765), inner column on both faces: four banks of six, one 10R 2010 resistor each, no series diode.\nR9, R10 with D28-D39 on the USB face (F.Cu); R11, R12 with D40-D51 on the battery face (B.Cu). Lit only with J4's cap on pins 2-3."
 		(exclude_from_sim no)
 		(at 25 207 0)
@@ -6946,12 +6957,7 @@
 		)
 		(uuid "f991d170-8213-42bf-a063-cbc11abe16bf")
 	)
-	
-  (text "PORT - 6 x TUOZHAN red 2835 (C2827313) on the USB face (F.Cu), outer column:\ntwo banks of three, one 6R8 2010 resistor each, fed through D27\nso red dims with the cell at the same rate as green. D20-D25 not fitted."
-    (at 235 136.5 0)
-    (effects (font (size 1.8 1.8)) (justify left bottom))
-    (uuid "15c04472-c538-4f18-b44e-3930729a4f65")
-  )(symbol
+	(symbol
 		(lib_id "Device:LED")
 		(at 134.62 234.95 90)
 		(unit 1)

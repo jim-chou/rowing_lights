@@ -1,4 +1,4 @@
-# Netlist: updatedSimple bow light - surface-mount variant (rev A)
+# Netlist: updatedSimple bow/stern light - surface-mount (rev A)
 
 Generated from `updatedSimple.kicad_sch` by `common/fab/netlist_md.py`. Do not edit by hand: change the schematic, then rerun the script. `--check` fails if this file is out of date.
 
