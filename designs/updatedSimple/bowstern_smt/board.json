@@ -95,5 +95,33 @@
       },
       "description": "Bow or stern light assembled by JLCPCB: 63 placed parts, 15 part numbers (R3 shares R4's 1.2 kohm part since 2026-12-14). BT1, SW1 and the jumper cap (2.0 mm, one per board) are fitted by hand and are not in its BOM."
     }
+  },
+  "quote": {
+    "source": "fab/quote.md",
+    "note": "JLCPCB online quote of 2026-12-14 10:46 for 10 boards (16 BOM lines, 66 parts, after UX-15): parts $30.14, total $139.63. The special components fee ($0.30) is entered as a per-board fee; 16 feeder-loading fees ($24.80); no hand soldering, manual assembly or fixture. SMT joints: every copper pad of the 66 parts, J2's contacts and shell legs and U1's plated hole included. The bare boards ($13.00 on every quote here: engineering $4.00, finish $1.50, board $7.50) scale the model's bare-board prices (quote.pcb).",
+    "boards": 10,
+    "pcb": 13.0,
+    "parts": 30.14,
+    "smt": 2.83,
+    "smt_joints": 149,
+    "per_board_fees": {
+      "packaging": 0.52,
+      "special_components": 0.3
+    },
+    "setup": 51.5,
+    "stencil": 16.54,
+    "fixture": 0.0,
+    "extended_fee": 1.55
+  },
+  "cost": {
+    "parts_at_quote": "quote",
+    "parts_count_at_quote": 66,
+    "smd_joints_at_quote": 149,
+    "extended_part_sides": 16,
+    "added_after_quote": [],
+    "hand_fitted": {
+      "price": 7.917,
+      "note": "SW1 and the BH-18650-PC holder bought in the US, $8.57 a board with 8.25 % sales tax, $7.92 before (fab/quote.md). The jumper cap (2.0 mm, about $0.01) is not priced. The cell is the design's battery."
+    }
   }
 }

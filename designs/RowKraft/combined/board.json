@@ -42,5 +42,34 @@
       ],
       "description": "Stern light, hand-assembled (RX-10, stern_white.md): Cree C535A-WJN white in all twelve positions, R1 and R2 both 8.25 ohm. Same board and gerbers as the bow light."
     }
+  },
+  "quote": {
+    "source": "fab/quote.md",
+    "note": "JLCPCB online quote of 2026-12-12 15:00 for 10 boards of the jlcpcb build (Cree red, TOGIALED green, Everlight D13; J1, SW1 and BT1 fitted by hand afterwards): parts $21.33 on 9 BOM lines, total $123.21. Hand-soldering ($3.61) and manual assembly ($6.80) of the through-hole parts are entered as per-board fees, the PCB assembly fixture as fixture; one feeder-loading fee ($1.55). R1 changed to a 47 ohm part at the same price after the quote (RX-7). The bare boards ($13.00 on every quote here: engineering $4.00, finish $1.50, board $7.50) scale the model's bare-board prices (quote.pcb).",
+    "boards": 10,
+    "pcb": 13.0,
+    "parts": 21.33,
+    "smt": 0.09,
+    "smt_joints": 5,
+    "per_board_fees": {
+      "packaging": 0.52,
+      "hand_soldering": 3.61,
+      "manual_assembly": 6.8
+    },
+    "setup": 51.5,
+    "stencil": 8.27,
+    "fixture": 16.54,
+    "extended_fee": 1.55
+  },
+  "cost": {
+    "parts_at_quote": "quote",
+    "parts_count_at_quote": 20,
+    "smd_joints_at_quote": 5,
+    "extended_part_sides": 1,
+    "added_after_quote": [],
+    "hand_fitted": {
+      "price": 7.036,
+      "note": "J1 (USB-B) and SW1 from Mouser, $70.36 for 10 before sales tax (fab/quote.md, 2026-12-12 15:00). BT1 is the design's battery."
+    }
   }
 }

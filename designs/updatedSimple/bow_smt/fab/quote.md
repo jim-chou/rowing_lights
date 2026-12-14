@@ -6,7 +6,9 @@ Website, signed in. Files as committed in 0211fc5 (board stamped 6e05e8f). The f
 
 **Options:** as below (PCB Qty 10, White, LeadFree HASL, 1.6 mm, 1 oz, tented; PCB Assembly Standard, Both Sides, PCBA Qty 10, edge rails by JLCPCB). All 17 lines matched; J2 came up unticked with quantity 0 and was ticked, then the page reloaded for the counting quirk.
 
-**Placement preview (2D, top side):** D53 (rotation 0) and D55 (rotation 270) look exactly as on the through-hole board's preview the same morning (`bow/fab/quote.md`): each body's cathode band on the pad the preview marks "−", the board's cathode pad, on the common VBUS. R15 on its pads. Not looked at: the green rows turned on 2026-12-14, the inner red column D20-D25, J4, J5, R9 and R10 (the bottom-side greens were too small to judge at the zoom used); they still need a close look in a preview before an order.
+**Placement preview (2D, top side):** D53 (rotation 0) and D55 (rotation 270) look exactly as on the through-hole board's preview the same morning (`bow/fab/quote.md`): each body's cathode band on the pad the preview marks "−", the board's cathode pad, on the common VBUS. R15 on its pads.
+
+**Placement preview, the rest (checked later on 2026-12-14, the same saved draft):** every LED the right way round, compared with the pads' nets on the board. Reds, top side: the outer column (D7-D12, rotation 180) and the inner column (D20-D25, rotation 0) both have the part's "−" on pad 1 (/GND), the cathode, beside the silkscreen dot, and "+" on the large pad, the anode. Greens, bottom side (the 2D view is mirrored): D1-D6 (0) and D14-D19 (180) have "−" and the package's corner mark on the large pad, the cathode (/GND), and "+" on the small pad (/GRN_A), as the TOGIALED drawing has it. D13 (rotation 90): "+" on the /VBUS pad, "−" on /CHG_A, the cathode, where the silkscreen is closed. J4, J5, R9 and R10 sit on their pads in the 3D view. No `cpl.csv` change.
 
 | Line | Price |
 | --- | --- |
@@ -36,7 +38,7 @@ Against the estimate below ($153.50 for 16 lines): $3.49 more, of which $1.55 is
 
 **2026-12-14, later:** R3 (charge LED) changed from 3.3 kohm (C26010) to 1.2 kohm, R4's part (C17379), on this board and the bow/stern board: one BOM line and one $1.55 feeder fee fewer, so 16 lines and about $153.50 for 10. D13 then runs at about 2.5 mA instead of 0.9 mA.
 
-**2026-12-14:** the 12 green LED rows in `jlcpcb/cpl.csv` were turned half a turn (D1-D6 to 0, D14-D19 to 180). The bow/stern board's placement preview showed this part (C440448) with its anode on the cathode pad at the rotation used here (`bowstern_smt/fab/quote.md`). Not yet seen in a preview of this board.
+**2026-12-14:** the 12 green LED rows in `jlcpcb/cpl.csv` were turned half a turn (D1-D6 to 0, D14-D19 to 180). The bow/stern board's placement preview showed this part (C440448) with its anode on the cathode pad at the rotation used here (`bowstern_smt/fab/quote.md`). Seen in this board's preview later on 2026-12-14: right (see the 10:43 quote above).
 
 ## 2026-12-13 14:15, assembly, 10 boards, with the IP2312U charger
 
