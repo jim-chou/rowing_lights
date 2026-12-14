@@ -1,0 +1,13 @@
+#VRML V2.0 utf8
+# 2835 LED, red lens, 3.5 x 2.8 x 0.8 mm, cathode at -x (generated from the common 2835 outline)
+# Written by make_models.py (simple boxes, not a maker model).
+Shape { appearance Appearance { material Material { diffuseColor 0.82 0.82 0.8 specularColor 0.6 0.6 0.6 shininess 0.6 } }
+  geometry IndexedFaceSet { solid TRUE coord Coordinate { point [ -0.7087 0.3740 0.0000, -0.4724 0.3740 0.0000, -0.4724 -0.3740 0.0000, -0.7087 -0.3740 0.0000, -0.7087 0.3740 0.0394, -0.4724 0.3740 0.0394, -0.4724 -0.3740 0.0394, -0.7087 -0.3740 0.0394 ] } coordIndex [ 0,1,2,3,-1,7,6,5,4,-1,0,4,5,1,-1,1,5,6,2,-1,2,6,7,3,-1,3,7,4,0,-1 ] } }
+Shape { appearance Appearance { material Material { diffuseColor 0.82 0.82 0.8 specularColor 0.6 0.6 0.6 shininess 0.6 } }
+  geometry IndexedFaceSet { solid TRUE coord Coordinate { point [ -0.0394 0.4331 0.0000, 0.7087 0.4331 0.0000, 0.7087 -0.4331 0.0000, -0.0394 -0.4331 0.0000, -0.0394 0.4331 0.0394, 0.7087 0.4331 0.0394, 0.7087 -0.4331 0.0394, -0.0394 -0.4331 0.0394 ] } coordIndex [ 0,1,2,3,-1,7,6,5,4,-1,0,4,5,1,-1,1,5,6,2,-1,2,6,7,3,-1,3,7,4,0,-1 ] } }
+Shape { appearance Appearance { material Material { diffuseColor 0.95 0.95 0.93 specularColor 0.2 0.2 0.2 shininess 0.2 } }
+  geometry IndexedFaceSet { solid TRUE coord Coordinate { point [ -0.6890 0.5512 0.0394, 0.6890 0.5512 0.0394, 0.6890 -0.5512 0.0394, -0.6890 -0.5512 0.0394, -0.6890 0.5512 0.3150, 0.6890 0.5512 0.3150, 0.6890 -0.5512 0.3150, -0.6890 -0.5512 0.3150 ] } coordIndex [ 0,1,2,3,-1,7,6,5,4,-1,0,4,5,1,-1,1,5,6,2,-1,2,6,7,3,-1,3,7,4,0,-1 ] } }
+Shape { appearance Appearance { material Material { diffuseColor 0.9 0.1 0.08 specularColor 0.8 0.8 0.8 shininess 0.8 } }
+  geometry IndexedFaceSet { solid TRUE coord Coordinate { point [ -0.5315 0.4528 0.3150, 0.6102 0.4528 0.3150, 0.6102 -0.4528 0.3150, -0.5315 -0.4528 0.3150, -0.5315 0.4528 0.3189, 0.6102 0.4528 0.3189, 0.6102 -0.4528 0.3189, -0.5315 -0.4528 0.3189 ] } coordIndex [ 0,1,2,3,-1,7,6,5,4,-1,0,4,5,1,-1,1,5,6,2,-1,2,6,7,3,-1,3,7,4,0,-1 ] } }
+Shape { appearance Appearance { material Material { diffuseColor 0.3 0.6 0.3 specularColor 0.3 0.3 0.3 shininess 0.3 } }
+  geometry IndexedFaceSet { solid TRUE coord Coordinate { point [ -0.6594 0.5217 0.3150, -0.4823 0.5217 0.3150, -0.4823 0.3445 0.3150, -0.6594 0.3445 0.3150, -0.6594 0.5217 0.3228, -0.4823 0.5217 0.3228, -0.4823 0.3445 0.3228, -0.6594 0.3445 0.3228 ] } coordIndex [ 0,1,2,3,-1,7,6,5,4,-1,0,4,5,1,-1,1,5,6,2,-1,2,6,7,3,-1,3,7,4,0,-1 ] } }

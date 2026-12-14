@@ -1,4 +1,5 @@
-"""Write simple VRML models (boxes and prisms) for the RowKraft board's USB-B socket (J1) and lever switch (SW1).
+"""Write simple VRML models (boxes and prisms) for the RowKraft board's USB-B socket (J1) and lever switch (SW1),
+and for the parts of the updatedSimple surface-mount board that KiCad 10's 3D library has no model for.
 
 KiCad's installed 3D library has no USB-B or V-size switch model, so these are drawn from the parts'
 published dimensions and the board's own footprints, in each footprint's coordinates (x right, y down,
@@ -20,6 +21,16 @@ z up from the board's top face; KiCad reads VRML in units of 0.1 inch):
                                  by a short wire through the hole; two pan-head screws through the cover with
                                  hex nuts and thread ends on the top face. No NC tab is drawn: the
                                  photographs show none.
+  LED_PLCC_2835_red.wrl          2835 LED, 3.5 x 2.8 x 0.8 mm white body with a red lens (OSRAM GR JTLPS1.23,
+                                 C17189008, D7-D12 and D20-D25 on footprint RowKraft:LED_PLCC_2835_REV).
+  LED_PLCC_2835_green.wrl        The same body with a green lens (TOGIALED TJ-S2835UG2W8TLC2G-A5, C440448,
+                                 D1-D6 and D14-D19 on footprint LED_SMD:LED_PLCC_2835).
+                                 Both drawn from the common 2835 outline (3.5 x 2.8 mm, 0.7-0.8 mm high): the
+                                 cathode corner is chamfered and marked green at -x, the pad-1 (cathode) end of
+                                 both footprints, so they are placed with rotation 0. Generated, not maker models.
+  Fuse_1812_4532Metric.wrl       1812 PTC fuse, 4.5 x 3.2 x 1.0 mm, green body and tinned ends (Littelfuse
+                                 1812L200/16GR, C18198340, F1); the height is a typical value, not checked against
+                                 the datasheet's maximum. Generated, not a maker model.
 
 Usage:  python make_models.py          (writes both .wrl files next to this script)
 """
@@ -27,7 +38,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.1.1"
+VERSION = "0.2.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -188,8 +199,39 @@ def v_switch():
     m.write('SW_V_SimRoller_Bottom.wrl', 'V-size snap switch with simulated-roller lever on the bottom face (Omron V-154-1C25 class), RowKraft SW1')
 
 
+WHITE, PCB_GREEN = (0.95, 0.95, 0.93), (0.30, 0.60, 0.30)
+
+
+def led_2835(colour_name, lens):
+    """2835 LED in its footprint's frame: body 3.5 (x) by 2.8 (y), cathode (pad 1) at -x."""
+    m = Model()
+    L, W, H = 3.5, 2.8, 0.8
+    # metal terminals showing at both ends, under the body
+    m.box((-L / 2 + 0.25, 0, 0.05), (0.6, 1.9, 0.1), TIN, shine=0.6)
+    m.box((L / 2 - 0.9, 0, 0.05), (1.9, 2.2, 0.1), TIN, shine=0.6)
+    # white body, cathode corner cut by a small notch box
+    m.box((0, 0, 0.1 + (H - 0.1) / 2), (L, W, H - 0.1), WHITE, shine=0.2)
+    # lens: the coloured filling of the cup, just above the body top
+    m.box((0.1, 0, H + 0.005), (L - 0.6, W - 0.5, 0.01), lens, shine=0.8)
+    # cathode mark: green corner tab on the -x, -y corner
+    m.box((-L / 2 + 0.3, -W / 2 + 0.3, H + 0.01), (0.45, 0.45, 0.02), PCB_GREEN)
+    m.write(f'LED_PLCC_2835_{colour_name}.wrl', f'2835 LED, {colour_name} lens, 3.5 x 2.8 x 0.8 mm, cathode at -x (generated from the common 2835 outline)')
+
+
+def fuse_1812():
+    m = Model()
+    L, W, H, e = 4.5, 3.2, 1.0, 0.5
+    m.box((0, 0, H / 2), (L - 2 * e, W, H), (0.20, 0.42, 0.25), shine=0.2)
+    for sx in (-1, 1):
+        m.box((sx * (L - e) / 2, 0, H / 2), (e, W, H), TIN, shine=0.6)
+    m.write('Fuse_1812_4532Metric.wrl', '1812 PTC fuse, 4.5 x 3.2 x 1.0 mm (generated, typical height)')
+
+
 if __name__ == '__main__':
     with perflog.run(__file__, VERSION) as rec:
-        rec.work['models'] = 2
+        rec.work['models'] = 5
         usb_b()
         v_switch()
+        led_2835('red', (0.90, 0.10, 0.08))
+        led_2835('green', (0.10, 0.80, 0.25))
+        fuse_1812()

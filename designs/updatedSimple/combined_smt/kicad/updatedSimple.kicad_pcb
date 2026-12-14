@@ -1273,7 +1273,7 @@
 			(uuid "f0347165-461a-4076-a948-b37b3c4ab9fa")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+		(model "${KIPRJMOD}/3dmodels/LED_PLCC_2835_red.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1281,7 +1281,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 180)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -1851,7 +1851,7 @@
 		(descr "Resistor SMD 2010 (5025 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R9"
-			(at 2.6 1.95 90)
+			(at 0 2.45 90)
 			(layer "F.SilkS")
 			(uuid "a92bad98-a00b-4fe3-971a-52a4f638528a")
 			(effects
@@ -2111,7 +2111,7 @@
 			(uuid "2d306e95-2a72-4bd0-b9b7-4ceb3ea15317")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+		(model "${KIPRJMOD}/3dmodels/LED_PLCC_2835_red.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -2119,7 +2119,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 180)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -2243,7 +2243,7 @@
 			(uuid "5c86514a-a311-4b2d-a3d2-1f4ff3fc846f")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+		(model "${KIPRJMOD}/3dmodels/LED_PLCC_2835_red.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -2251,7 +2251,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 180)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -2375,7 +2375,7 @@
 			(uuid "7e9c7d7d-4684-4cfe-9a75-e38512c4715c")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+		(model "${KIPRJMOD}/3dmodels/LED_PLCC_2835_red.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -2383,7 +2383,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 180)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -2394,7 +2394,7 @@
 		(descr "Resistor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R10"
-			(at 0 -1.95 90)
+			(at 4 0 0)
 			(layer "F.SilkS")
 			(uuid "28bcb2a4-2c00-4e31-b3a9-c301c6209f96")
 			(effects
@@ -2654,7 +2654,7 @@
 			(uuid "4d6fc37d-fa27-4598-8045-818a46bdd44e")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+		(model "${KIPRJMOD}/3dmodels/LED_PLCC_2835_red.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -2662,7 +2662,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 180)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -3058,7 +3058,7 @@
 			(uuid "6ba581c3-5221-4aba-a690-6b36a43157e4")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+		(model "${KIPRJMOD}/3dmodels/LED_PLCC_2835_red.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3066,7 +3066,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 180)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -3480,7 +3480,7 @@
 			(uuid "b17e868c-d98f-444b-b869-9d019c7bffd3")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+		(model "${KIPRJMOD}/3dmodels/LED_PLCC_2835_red.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3488,7 +3488,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 180)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -3795,7 +3795,7 @@
 			(uuid "e28b7917-df6b-4c9d-8e8e-861abe58e92c")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+		(model "${KIPRJMOD}/3dmodels/LED_PLCC_2835_red.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3803,7 +3803,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 180)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -3927,7 +3927,7 @@
 			(uuid "43c3be56-9aff-475a-b69c-9093f0324abe")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+		(model "${KIPRJMOD}/3dmodels/LED_PLCC_2835_red.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3935,7 +3935,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 180)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -4073,7 +4073,7 @@
 			(uuid "978c3b7c-ad3f-4442-a4b4-1c470f408757")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1812_4532Metric.step"
+		(model "${KIPRJMOD}/3dmodels/Fuse_1812_4532Metric.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4091,7 +4091,7 @@
 		(at 126.625 59.4)
 		(descr "V-size (Omron V/D3V/D2VW, Honeywell V7/V15W) snap-action switch bolted flat on the bottom side, 22.2 x 10.3 mm hole pattern, tilted about 6 degrees as on the original RowKraft board. Tabs are bent to the COM and NO pads. Drawn as viewed from the top side.")
 		(property "Reference" "SW1"
-			(at 0 -10.5 0)
+			(at -0.625 14.6 0)
 			(layer "B.SilkS")
 			(uuid "868fca73-d192-4a83-9af9-f9f70513737f")
 			(effects
@@ -4533,7 +4533,7 @@
 			(uuid "176d0091-6e04-46e8-89c6-d58264c6c33f")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+		(model "${KIPRJMOD}/3dmodels/LED_PLCC_2835_red.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4541,7 +4541,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 180)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -5171,7 +5171,7 @@
 			(uuid "20e0adfd-ed9d-4f65-8b35-cfe56f0b6977")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+		(model "${KIPRJMOD}/3dmodels/LED_PLCC_2835_red.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -5179,7 +5179,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 180)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -5355,7 +5355,7 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R4"
-			(at 2.917501 -4.3 90)
+			(at -0.002499 -4.3 90)
 			(layer "F.SilkS")
 			(uuid "73338f76-81b0-4629-a3d4-9e7d49b8f85b")
 			(effects
@@ -5906,7 +5906,7 @@
 			(uuid "b3e802f6-349c-4f27-b87d-b3a71f9d3aad")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+		(model "${KIPRJMOD}/3dmodels/LED_PLCC_2835_red.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -5914,7 +5914,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 180)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -6417,7 +6417,7 @@
 			(uuid "1e677873-a299-448c-88d1-0e34daf1e5a8")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+		(model "${KIPRJMOD}/3dmodels/LED_PLCC_2835_green.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -6636,7 +6636,7 @@
 			(uuid "2fda2ee1-762a-4c65-9636-e1a10b6c0298")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+		(model "${KIPRJMOD}/3dmodels/LED_PLCC_2835_green.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -6855,7 +6855,7 @@
 			(uuid "d441f99c-dc9a-44f3-835f-64fb002dc812")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+		(model "${KIPRJMOD}/3dmodels/LED_PLCC_2835_green.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7074,7 +7074,7 @@
 			(uuid "8888df15-b11f-4026-ab70-096406775e9d")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+		(model "${KIPRJMOD}/3dmodels/LED_PLCC_2835_green.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7293,7 +7293,7 @@
 			(uuid "24736936-a95a-4509-95a5-5fac22bf8ed1")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+		(model "${KIPRJMOD}/3dmodels/LED_PLCC_2835_green.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7512,7 +7512,7 @@
 			(uuid "a4289c2a-3941-48d9-bbe2-329be5108c10")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+		(model "${KIPRJMOD}/3dmodels/LED_PLCC_2835_green.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7731,7 +7731,7 @@
 			(uuid "ef5aedf0-a4c8-4930-94fa-ced359236c03")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+		(model "${KIPRJMOD}/3dmodels/LED_PLCC_2835_green.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7950,7 +7950,7 @@
 			(uuid "290d5d22-012f-4d49-ae97-0dedee35ead1")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+		(model "${KIPRJMOD}/3dmodels/LED_PLCC_2835_green.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8169,7 +8169,7 @@
 			(uuid "f2594a8f-2233-41fe-9b0e-4c753b12a1bb")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+		(model "${KIPRJMOD}/3dmodels/LED_PLCC_2835_green.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8388,7 +8388,7 @@
 			(uuid "afccb58c-41f9-4d17-9197-309c067bd232")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+		(model "${KIPRJMOD}/3dmodels/LED_PLCC_2835_green.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8607,7 +8607,7 @@
 			(uuid "4df2956b-a1a0-4b10-bf4b-a471b021b8ab")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+		(model "${KIPRJMOD}/3dmodels/LED_PLCC_2835_green.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -9039,7 +9039,7 @@
 			(uuid "c2df9b84-8273-4443-9087-c4889c8a691a")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_PLCC_2835.step"
+		(model "${KIPRJMOD}/3dmodels/LED_PLCC_2835_green.wrl"
 			(offset
 				(xyz 0 0 0)
 			)

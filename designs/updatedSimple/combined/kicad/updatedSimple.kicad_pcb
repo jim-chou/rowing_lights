@@ -7981,7 +7981,7 @@
 		(at 126.625 59.4)
 		(descr "V-size (Omron V/D3V/D2VW, Honeywell V7/V15W) snap-action switch bolted flat on the bottom side, 22.2 x 10.3 mm hole pattern, tilted about 6 degrees as on the original RowKraft board. Tabs are bent to the COM and NO pads. Drawn as viewed from the top side.")
 		(property "Reference" "SW1"
-			(at 0 -10.5 0)
+			(at -0.625 14.6 0)
 			(layer "B.SilkS")
 			(uuid "868fca73-d192-4a83-9af9-f9f70513737f")
 			(effects
