@@ -1,5 +1,35 @@
 # JLCPCB quote, updatedSimple surface-mount variant
 
+## 2026-12-14 10:43, assembly, 10 boards, the board as it is now (TP4056, OSRAM red, 2835 green, mode jumpers, J2's own diode, VBUS clamp)
+
+Website, signed in. Files as committed in 0211fc5 (board stamped 6e05e8f). The first quote of this board since the IP2312U one below: it now has the TP4056, the OSRAM red (C17189008), the TOGIALED 2835 green (C440448), the mode jumpers (R9, R10, J4, J5), R3 on R4's 1.2 kohm part, and from UX-15 D53 (J2's SS54, on D26's C22452 line), R15 (J2's bleeder, on the R5, R6 line) and D55 (SMAJ5.0A, C19077523, a new line). 17 BOM lines, 47 parts a board. JLCPCB read the gerbers as a 2 layer board of 109 x 55 mm. Draft "updatedSimple_smt_gerbers"; **nothing saved to the cart**.
+
+**Options:** as below (PCB Qty 10, White, LeadFree HASL, 1.6 mm, 1 oz, tented; PCB Assembly Standard, Both Sides, PCBA Qty 10, edge rails by JLCPCB). All 17 lines matched; J2 came up unticked with quantity 0 and was ticked, then the page reloaded for the counting quirk.
+
+**Placement preview (2D, top side):** D53 (rotation 0) and D55 (rotation 270) look exactly as on the through-hole board's preview the same morning (`bow/fab/quote.md`): each body's cathode band on the pad the preview marks "−", the board's cathode pad, on the common VBUS. R15 on its pads. Not looked at: the green rows turned on 2026-12-14, the inner red column D20-D25, J4, J5, R9 and R10 (the bottom-side greens were too small to judge at the zoom used); they still need a close look in a preview before an order.
+
+| Line | Price |
+| --- | --- |
+| PCB (engineering $4.00, finish $1.50, board $7.50) | $13.00 |
+| Setup fee | $51.50 |
+| Stencil (two sides) | $16.54 |
+| Components (17 items) | $46.57 |
+| Feeders loading (17 x $1.55) | $26.35 |
+| SMT assembly | $2.21 |
+| Packaging | $0.52 |
+| Special components fee (J2) | $0.30 |
+| **Total** | **$156.99** |
+
+Component lines (quantity bought): C1/C2 C15850 $0.66 (30), green C440448 $5.88 (124), red C17189008 $24.77 (120), D13 C2296 $0.30 (20), **D26/D53 C22452 $1.04 (24)**, D27 C95872 $0.20 (20), **D55 C19077523 $0.57 (14)**, F1 C18198340 $0.79 (14), J2 C5246813 $7.47 (10), J4/J5 C917590 $1.43 (22), R1/R8 C3013282 $0.33 (30), R2/R7 C3013307 $0.30 (22), R3/R4 C17379 $0.13 (30), **R5/R6/R15 C27834 $0.11 (40)**, R9 C421873 $0.53 (14), R10 C2999571 $0.23 (20), U1 C16581 $1.83 (10); they add to $46.57. Build time: PCB 24 hours, assembly 3-4 days (2-3 days for $49.63 more). Weight 1.53 kg.
+
+Against the estimate below ($153.50 for 16 lines): $3.49 more, of which $1.55 is D55's feeder and $0.57 its parts; the rest is the D26 line now buying 24 SS54s, the red line's exact price and SMT assembly. Against the last quote ($144.93 with the IP2312U, 2026-12-13 14:15): $12.06 more: the OSRAM reds add $19.19 ($24.77 against the older red's $5.58), and the IP2312U's parts and three fewer feeders take back part of it (components +$16.90, feeders -$4.65, SMT assembly -$0.19).
+
+**Not in the quote:** SW1 and the cell holder BT1 (fitted by hand), the cell, and J1 and J3 with their own diodes and resistors (D52 with J1; D54, R13, R14, R16 with J3).
+
+**Landed, same assumptions as below** (35 % duty, 8.25 % tax on the order and shipping, shipping taken as about $38.80 at 1.53 kg, between the two boards' earlier figures): duty $54.95, tax $16.15, **about $266.90, $26.69 a board**. With SW1 and the holder ($8.57 a board with tax): **about $35.30 a board**. The cell is extra.
+
+## Notes written between the quotes (superseded by the 2026-12-14 10:43 quote above)
+
 **Out of date since 2026-12-13 15:00.** The board now has a TP4056 linear charger at 1 A (C16581, with a solder hole under its ground pad) in place of the IP2312U: no L1, C3 to C6, R9 to R12 or TH1, R3 3.3 kohm, R4 1.2 kohm, and a smaller fuse (1812L200/16GR, C18198340). `jlcpcb/bom.csv`, `cpl.csv` and `gerbers.zip` are the new board and have not been uploaded. The parts and part-number counts are back to those of the 01:00 quote below, and the TP4056 costs about $0.20 against the MCP73831's $0.65, so expect about $130 for 10. U1's row in `cpl.csv` is 0: KiCad's 90 less the quarter turn the preview showed for the IP2312U in the same package. It has not been through the preview.
 
 **2026-12-14 (AG-57, AG-58): the paragraph above is superseded.** Later on 2026-12-13 the board also got the OSRAM red (C17189008), the 2835 green (C440448), new ballasts and the mode jumpers (R9, R10, J4, J5): `jlcpcb/bom.csv` now has 17 lines and 44 parts a board, not the 01:00 quote's counts. Built up from the bow/stern board's quoted line prices (`bowstern_smt/fab/quote.md`, 2026-12-14): fixed charges $81.86 (PCB $13.00, setup $51.50, two-sided stencil $16.54, packaging $0.52, J2's fee $0.30), 17 feeders x $1.55 = $26.35, components about $46 (red LEDs about $24.77, J2 $7.47, green $5.88), SMT assembly about $2: **expect about $155 for 10**, a little more than the through-hole board's $150.84. Not re-quoted. U1's row (0) was checked in the through-hole board's preview (`bow/fab/quote.md`, 2026-12-13 22:55); this board's U1 is the same part at the same place and row.

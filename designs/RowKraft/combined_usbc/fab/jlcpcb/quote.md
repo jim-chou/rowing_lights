@@ -1,5 +1,34 @@
 # JLCPCB quotes, RowKraft USB-C board (`combined_usbc`)
 
+## 2026-12-14 10:38, assembly, 10 boards, with J2's own diode (RX-18)
+
+Website, signed in. Files as committed in 0211fc5 (board stamped 6e05e8f): since the quote below, D14 (MDD SS54, C22452, J2's VBUS diode) is a new line and R9 (J2's VBUS bleeder, C27834) joins the R5, R6 line. 12 BOM lines, 25 parts a board. JLCPCB read the gerbers as "2 layer board of 109x55mm". Draft "rowkraft_usbc_gerbers"; **nothing saved to the cart**.
+
+**Options:** as below: PCB Qty 10, White, LeadFree HASL, 1.6 mm, 1 oz, tented; PCB Assembly Standard, Both Sides, PCBA Qty 10, edge rails by JLCPCB. All 12 lines matched; J2 came up unticked with quantity 0 and was ticked, after which the page counted "13 Parts confirmed" of 12, and a reload cleared it (the page quirk in `designs/updatedSimple/bow/fab/quote.md`).
+
+**Placement preview (2D):** D14 (`cpl.csv` rotation 0, the first check of that row): the body's cathode band is at the left pad, which the preview marks "−", the board's cathode pad (pad 1, the common VBUS side), with the silkscreen's cathode bar on the same end. R9 on its pads. The other parts were not looked at again.
+
+| Line | Price | Against 2026-12-13 06:47 |
+| --- | --- | --- |
+| PCB (engineering $4.00, finish $1.50, board $7.50) | $13.00 | |
+| Setup fee | $51.50 | |
+| Stencil | $8.27 | |
+| Components (12 items) | $29.65 | +$0.64 |
+| Feeders loading (4 x $1.55) | $6.20 | +$1.55 (D14) |
+| SMT assembly | $0.44 | +$0.08 |
+| Hand-soldering labor | $3.61 | |
+| Manual assembly | $6.93 | |
+| PCB assembly fixture | $16.54 | |
+| Packaging | $0.52 | |
+| Special components fee (J2) | $0.30 | |
+| **Total** | **$136.96** | **+$2.27** |
+
+Component lines (quantity bought): C1/C2 C88807 $1.28 (24), D1-D6 C331033 $3.34 (61), D7-D12 C6138614 $9.13 (60), D13 C85160 $0.59 (15), **D14 C22452 $0.61 (14, Basic)**, J2 C5246813 $7.47 (10), R1 C119150 $0.16 (15), R2 C1375039 $0.21 (11), R3 C18724297 $0.14 (12), R4 C18724310 $0.13 (12), **R5/R6/R9 C27834 $0.11 (40)**, U1 C424093 $6.49 (10); they add to $29.65. Build time: PCB 24 hours, assembly 4-5 days. Weight 1.41 kg.
+
+**Not in the quote:** SW1 and BT1 (fitted by hand), J1, J3 and their diodes and resistors (D16 with J1; D15, R7, R8, R10 with J3), fitted by hand only in the builds that use them.
+
+**Landed (estimate)**, same assumptions as below (shipping about $38 at 1.41 kg, 35 % duty, 8.25 % tax on goods and shipping): duty $47.94, tax $14.43, **total $237.33, $23.73 a board**; with SW1 from Mouser ($4.75 a board with tax) **$28.48 a board**. No cell.
+
 ## 2026-12-13 06:47, assembly, 10 boards, the first quote of this board
 
 Website, signed in. The board as committed in f27311c (D13 the 3 mm yellow LED between J1 and J2, RX-15). Draft saved by the page as "rowkraft_usbc_gerbers"; nothing saved to the cart.
