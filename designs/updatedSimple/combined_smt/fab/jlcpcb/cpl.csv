@@ -1,12 +1,12 @@
 Designator,Mid X,Mid Y,Layer,Rotation
 C1,149.00mm,-109.16mm,Top,270
 C2,149.00mm,-97.24mm,Top,90
-D1,107.40mm,-76.84mm,Bottom,180
-D2,107.40mm,-91.04mm,Bottom,180
-D3,107.40mm,-105.24mm,Bottom,180
-D4,107.40mm,-119.44mm,Bottom,180
-D5,107.40mm,-133.64mm,Bottom,180
-D6,107.40mm,-147.84mm,Bottom,180
+D1,107.40mm,-76.84mm,Bottom,0
+D2,107.40mm,-91.04mm,Bottom,0
+D3,107.40mm,-105.24mm,Bottom,0
+D4,107.40mm,-119.44mm,Bottom,0
+D5,107.40mm,-133.64mm,Bottom,0
+D6,107.40mm,-147.84mm,Bottom,0
 D7,107.405mm,-83.94mm,Top,180
 D8,107.405mm,-98.14mm,Top,180
 D9,107.405mm,-112.34mm,Top,180
@@ -14,12 +14,12 @@ D10,107.405mm,-126.54mm,Top,180
 D11,107.405mm,-140.74mm,Top,180
 D12,107.405mm,-154.94mm,Top,180
 D13,138.65mm,-55.00mm,Top,90
-D14,112.47mm,-83.94mm,Bottom,0
-D15,112.47mm,-98.14mm,Bottom,0
-D16,112.47mm,-112.34mm,Bottom,0
-D17,112.47mm,-126.54mm,Bottom,0
-D18,112.47mm,-140.74mm,Bottom,0
-D19,112.47mm,-154.94mm,Bottom,0
+D14,112.47mm,-83.94mm,Bottom,180
+D15,112.47mm,-98.14mm,Bottom,180
+D16,112.47mm,-112.34mm,Bottom,180
+D17,112.47mm,-126.54mm,Bottom,180
+D18,112.47mm,-140.74mm,Bottom,180
+D19,112.47mm,-154.94mm,Bottom,180
 D20,112.465mm,-76.84mm,Top,0
 D21,112.465mm,-91.04mm,Top,0
 D22,112.465mm,-105.24mm,Top,0
