@@ -25,7 +25,8 @@ What it writes, in <board folder>:
   fab/jlcpcb/gerbers.zip         12 files with the names already in the zip, flat, made with the options in
                                  AGENTS.md (drill/place origin); left alone if nothing but dates changed
   fab/render_usb_face.png        top and bottom renders at the size of the existing pictures (default
-  fab/render_battery_face.png    1120 x 2128), or the paths in board.json "renders"
+  fab/render_battery_face.png    1120 x 2128), or the paths in board.json "renders": "top" and "bottom"
+                                 (or "usb_face" and "battery_face", the names on the updatedSimple boards)
   fab/jlcpcb/board_commit.txt    the hash used
 Works on a copy of the kicad folder in a temporary folder; never changes a KiCad file. Needs KiCad 10
 (kicad-cli; set KICAD_CLI if it is not in the default Windows folder) and git.
@@ -36,7 +37,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -190,12 +191,14 @@ def main(a, rec):
         names = [i.filename for i in z.infolist()]
         old = {n: z.read(n) for n in names}
 
-    renders = {"usb_face": board_dir / "fab" / "render_usb_face.png",
-               "battery_face": board_dir / "fab" / "render_battery_face.png"}
+    renders = {"top": board_dir / "fab" / "render_usb_face.png",
+               "bottom": board_dir / "fab" / "render_battery_face.png"}
     bj = board_dir / "board.json"
     if bj.exists():
+        side_of = {"top": "top", "bottom": "bottom", "usb_face": "top", "battery_face": "bottom"}
         for k, v in json.loads(bj.read_text(encoding="utf-8")).get("renders", {}).items():
-            renders[k] = board_dir / v
+            if k in side_of:
+                renders[side_of[k]] = board_dir / v
 
     rec.phase("copy")
     with tempfile.TemporaryDirectory(prefix="fab_outputs_") as tmp:
@@ -241,8 +244,8 @@ def main(a, rec):
 
         if not a.no_render:
             rec.phase("render")
-            for side, key in (("top", "usb_face"), ("bottom", "battery_face")):
-                dst = renders[key]
+            for side in ("top", "bottom"):
+                dst = renders[side]
                 w, h = png_size(dst) if dst.exists() else DEFAULT_RENDER
                 cli("pcb", "render", "--side", side, "--quality", "high", "--floor", "--use-board-stackup-colors",
                     "--background", "opaque", "-w", str(w + RENDER_PAD), "-h", str(h + RENDER_PAD), *defines,

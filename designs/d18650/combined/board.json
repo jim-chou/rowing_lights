@@ -7,7 +7,9 @@
   "kicad": "kicad/boatlight.kicad_pro",
   "renders": {
     "port": "kicad/boatlight_port.png",
-    "starboard": "kicad/boatlight_starboard.png"
+    "starboard": "kicad/boatlight_starboard.png",
+    "top": "kicad/boatlight_starboard.png",
+    "bottom": "kicad/boatlight_port.png"
   },
   "optics": {
     "note": "Read by common/render (and in the same form as the preliminary board's block, by common/optics/sidelight_cylinder_model.py). Positions are board x, y in mm. Red on the port face (B.Cu), green on the starboard face (F.Cu), white on both faces back to back. When the KiCad layout exists, common/render reads the positions of the parts in refs from it; leds is the same layout as of 2026-12-11.",
