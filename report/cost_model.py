@@ -3,7 +3,9 @@
 Usage:  python report/cost_model.py [--design NAME]            print the tables and check the text
         python report/cost_model.py [--design NAME] --write    also rewrite the tables in
                                        designs/NAME/report/section.md and the series and rows in
-                                       designs/NAME/report/chart_landed_cost.json
+                                       designs/NAME/report/chart_landed_cost.json (and, for the
+                                       combined and split options against RowKraft, its title and
+                                       crossover markers, from first())
 
 Without --design, every design in report/report.json that has cost data is done. Each design's
 section build (designs/NAME/report/build_section.py, or report/build.py --design NAME) runs this
@@ -29,7 +31,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.1.1"
+VERSION = "0.2.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -45,7 +47,7 @@ def _parse_args(argv=None):
     ap.add_argument("--design", action="append", default=[], metavar="NAME",
                     help="design to price (default: every design in report/report.json)")
     ap.add_argument("--write", action="store_true",
-                    help="rewrite the tables in section.md and the series/rows in chart_landed_cost.json")
+                    help="rewrite the tables in section.md and the series/rows (and title/markers) in chart_landed_cost.json")
     ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
     return ap.parse_args(argv)
 
@@ -411,7 +413,7 @@ def text_figures(alt):
         f"the stern board gets under $35 at {s35} boards and the nav board at {n35}",
         f"For 10 boats, Option A costs {d0(a10['total'])} delivered and Option B {d0(b10['total'])}. At 50 boats it is {d0(a50['total'])} against {d0(b50['total'])}.",
         f"**Below about {b_beats_a} boats,** Option A is cheaper than Option B",
-        f"**From about {b_beats_rk} boats,** Option B is the cheapest of the three, and the gap widens to {d2(pb[100][2] - pb[100][1])} per boat under RowKraft and {d2(pb[100][0] - pb[100][1])} under Option A at 100 boats.",
+        f"**From about {max(b_beats_a, b_beats_rk)} boats,** Option B is the cheapest of the three, and the gap widens to {d2(pb[100][2] - pb[100][1])} per boat under RowKraft and {d2(pb[100][0] - pb[100][1])} under Option A at 100 boats.",
         f"**From about {a_beats_rk} boats,** Option A also beats RowKraft, but only by {d2(pb[14][2] - pb[14][0])} per boat at 14.",
         f"by {d2(pb[20][2] - pb[20][0])} per boat at 20, {d2(pb[50][2] - pb[50][0])} at 50 and {d2(pb[100][2] - pb[100][0])} at 100.",
         f"at 10 boats it is {d2(pb[10][0] - pb[10][2])} per boat less than Option A and {d2(pb[10][1] - pb[10][2])} less than Option B.",
@@ -465,6 +467,38 @@ def summary():
     return out
 
 
+def chart_crossovers(alt, old_markers):
+    """The chart's title and crossover markers from the model (first()), for the combined and split
+    options against RowKraft. Each marker keeps the label height of the old marker in its place."""
+    per_boat = lambda n: (option_order(alt, "combined", n)["total"] / n, option_order(alt, "split", n)["total"] / n,
+                          reference("RowKraft", n))
+    a_rk = first(lambda n: per_boat(n)[0] < per_boat(n)[2])
+    b_rk = first(lambda n: per_boat(n)[1] < per_boat(n)[2])
+    b_a = first(lambda n: per_boat(n)[1] < per_boat(n)[0])
+    b_cheapest = max(b_rk, b_a)
+    if a_rk < b_rk:
+        title = f"Option A beats RowKraft from about {a_rk} boats; Option B is cheapest from about {b_cheapest}"
+    else:
+        title = f"RowKraft is cheapest below about {min(a_rk, b_rk)} boats, Option B from about {b_cheapest}"
+    groups = {}
+    for n, what in ((a_rk, "A"), (b_rk, "B"), (b_a, "B>A")):
+        groups.setdefault(n, set()).add(what)
+    labels = []
+    for n in sorted(groups):
+        g, said = groups[n], []
+        if {"A", "B"} <= g:
+            said.append("A and B both beat RowKraft")
+        elif g & {"A", "B"}:
+            said.append(f"{'A' if 'A' in g else 'B'} beats RowKraft")
+        if "B>A" in g:
+            said.append("B beats A")
+        labels.append((n, ", and ".join(said) + f" from ≈ {n} boats"))
+    old_y = [m.get("label_y") for m in old_markers or []]
+    markers = [{"x": n, "label_y": old_y[i] if i < len(old_y) else 98 - 7 * i, "label": label}
+               for i, (n, label) in enumerate(labels)]
+    return title, markers
+
+
 def update(name, write=True, quiet=False):
     """Check (and with write, rewrite) the generated tables and chart of one design.
     Returns the list of sentences that no longer match the model (empty when all match)."""
@@ -489,10 +523,18 @@ def update(name, write=True, quiet=False):
     chart_raw = chart_path.read_bytes().decode("utf-8")
     c = json.loads(chart_raw)
     series = chart_series(c["series"], names)
-    stale = new != text or c["rows"] != chart or c["series"] != series
+    title, markers = c.get("title"), c.get("markers")
+    if len(ALTS) == 1 and ALTS[0]["options"] == ["combined", "split"] and "RowKraft" in REFS:
+        title, markers = chart_crossovers(ALTS[0], c.get("markers"))
+    stale = (new != text or c["rows"] != chart or c["series"] != series
+             or c.get("title") != title or c.get("markers") != markers)
     if write and stale:
         report.write_bytes((new.replace("\n", "\r\n") if crlf else new).encode("utf-8"))
         c["series"], c["rows"] = series, chart
+        if title is not None:
+            c["title"] = title
+        if markers is not None:
+            c["markers"] = markers
         out = json.dumps(c, indent=2, ensure_ascii=False) + ("\n" if chart_raw.endswith("\n") else "")
         chart_path.write_bytes((out.replace("\n", "\r\n") if "\r\n" in chart_raw else out).encode("utf-8"))
         print(f"{name}: tables and chart rewritten.")

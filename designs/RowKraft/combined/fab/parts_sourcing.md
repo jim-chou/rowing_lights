@@ -11,7 +11,7 @@ Each part row links to the page where it can be bought. Quantities are exactly w
 | **Cheapest: Arrow + Digi-Key + Mouser** | **$296.93** | **$29.01** | **$30.38** | |
 | Appendix A: Digi-Key + Mouser | $306.31 | $30.27 | $30.99 | +3.2 % |
 
-- A bow light is the common parts plus D1-D12 (green and red), R1 and R2 33 ohm. A stern light is the common parts plus twelve white LEDs, D1-D12 on both faces, with R1 and R2 both 8.25 ohm: every LED position is fitted and lit (user, 2026-12-12; `stern_white.md`).
+- A bow light is the common parts plus D1-D12 (green and red), R1 47 ohm and R2 33 ohm. A stern light is the common parts plus twelve white LEDs, D1-D12 on both faces, with R1 and R2 both 8.25 ohm: every LED position is fitted and lit (user, 2026-12-12; `stern_white.md`).
 - One vendor cannot supply everything: the cell BT1 was found only at Digi-Key, and Digi-Key's other prices could not be read (below). So every plan has at least two orders, plus JLCPCB for the bare boards.
 - The cheapest plan takes the USB-B socket J1 and the white LEDs from marketplace offers listed on Arrow.com. The J1 offer is a fifth of every other price with 29 in stock; if it is gone, the plan in Appendix A costs $9.38 more.
 - The cell is most of the cost: the Jauch cell with a 38 % tariff is about $14.20 a board, landed.

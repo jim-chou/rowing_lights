@@ -1,7 +1,7 @@
 ---
 doc: design-reviews-summary
 scope: preliminary
-updated: 2026-12-10
+updated: 2026-12-14
 human_version: "Preliminary Design Review Summary.pdf"
 generator: "python report/review_summary.py"
 ---
@@ -37,7 +37,7 @@ Full review: `designs/preliminary/review/design_review_2026-12-08.md`. Final che
 | PR-S8 | Open | 2026-12-08 | The 1 nm option would run green below its minimum current | Use PWM dimming if that option is built | review file |
 | PR-S9 | Open | 2026-12-08 | Red LED polarity mark is on the anode side | Send the assembly note with the order | `designs/preliminary/combined/fab/README.md` |
 | PR-S10 | Fixed | 2026-12-08 | No fiducials or test points | FID1–FID6 (three per face), TP1 VBAT, TP2 VLED, TP3 VBUS, TP4 GND. No mounting holes: enclosure not defined | commit 7f9afa8 |
-| PR-S11 | Fixed | 2026-12-08 | Notes and title block out of date | Updated (title-block date and revision still open: PR-F8) | commit 961c439 |
+| PR-S11 | Open | 2026-12-08 | Notes and title block out of date | Notes updated (commit 961c439; title-block date and revision still open: PR-F8). Reopened 2026-12-14 (AG-67): the board's title-block comment 3 still reads 6x red and 2x TPS61165, but the board has 8 red LEDs and 3 TPS61165. Correct it with `common/fab/board_apply.py` when the board is next revised | `common/antigravity_review_response.md` |
 | PR-N6–N9 | Fixed | 2026-12-08 | Stray REF** silk, MPN with maker name, comments layer in PCBWay zip, no "+" at J2 | All corrected | commit 961c439 |
 | PR-N1–N5, N10–N15 | Open | 2026-12-08 | Nice-to-have items | None blocks an order | review file |
 | PR-F1 | Fixed | 2026-12-08 | Quotes predate R25, R26, C23, D32, D33 | Cost report now adds them at catalogue prices; re-quote before ordering | review file |

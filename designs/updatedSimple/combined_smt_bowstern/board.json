@@ -87,7 +87,7 @@
         "usb_face": "fab/render_usb_face.png",
         "battery_face": "fab/render_battery_face.png"
       },
-      "description": "Bow or stern light assembled by JLCPCB: 69 placed parts, 15 part numbers. BT1, SW1 and the jumper cap (2.0 mm, one per board) are fitted by hand and are not in its BOM."
+      "description": "Bow or stern light assembled by JLCPCB: 69 placed parts, 14 part numbers (R3 shares R4's 1.2 kohm part since 2026-12-14). BT1, SW1 and the jumper cap (2.0 mm, one per board) are fitted by hand and are not in its BOM."
     }
   }
 }

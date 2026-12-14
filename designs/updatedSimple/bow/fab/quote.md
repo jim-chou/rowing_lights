@@ -1,6 +1,33 @@
 # JLCPCB quote, updatedSimple through-hole board
 
-**Out of date since 2026-12-13 15:00.** The board now has a TP4056 linear charger at 1 A (C16581, with a solder hole under its ground pad) in place of the IP2312U: no L1, C3 to C6, R9 to R12 or TH1, R3 3.3 kohm, R4 1.2 kohm, and a smaller fuse (MF-R185, C208484). `jlcpcb/bom.csv`, `cpl.csv` and `gerbers.zip` are the new board and have not been uploaded. The parts and part-number counts are back to those of the 01:05 quote below, and the TP4056 costs about $0.20 against the MCP73831's $0.65, so expect about $150 for 10. U1's row in `cpl.csv` is 0: KiCad's 90 less the quarter turn the preview showed for the IP2312U in the same package. It has not been through the preview.
+## 2026-12-13 22:55, assembly, 10 boards, `jlcpcb` build, with the TP4056 charger
+
+Website (cart.jlcpcb.com/quote), signed in. Files: `jlcpcb/gerbers.zip` from `fab_outputs.py` at board commit 2764e72 (the QR codes and new labels), `jlcpcb/bom.csv` (13 lines, 40 parts a board), `jlcpcb/cpl.csv`. JLCPCB read the gerbers as a 2 layer board of 109 x 55 mm. Draft saved by the page as "updatedSimple_th_gerbers"; nothing saved to the cart.
+
+**Options:** as the quotes below: PCB Qty 10, White mask, LeadFree HASL, 1.6 mm, 1 oz, tented vias; PCB Assembly **Standard**, **Both Sides**, PCBA Qty 10, edge rails added by JLCPCB. All 13 BOM lines matched; J2 (C5246813) came up unticked with quantity 0 and was ticked.
+
+| Line | Price | Against 14:10 |
+| --- | --- | --- |
+| PCB (engineering $4.00, finish $1.50, board $7.50) | $13.00 | |
+| Setup fee | $51.50 | |
+| Stencil | $8.27 | |
+| Components (13 items) | $38.05 | -$5.63 |
+| Feeders loading (4 x $1.55) | $6.20 | -$12.40 |
+| SMT assembly | $0.47 | -$0.57 |
+| Hand-soldering labor | $3.61 | |
+| Manual assembly | $12.38 | +$0.04 |
+| PCB assembly fixture | $16.54 | |
+| Packaging | $0.52 | |
+| Special components fee (J2) | $0.30 | |
+| **Total** | **$150.84** | **-$18.56** |
+
+Component lines (quantity bought): C1/C2 $1.28 (24), green LEDs C331033 $5.41 (121), red LEDs C6138614 $18.26 (120), D13 $0.59 (15), D26 $0.61 (14), D27 $0.24 (15), F1 MF-R185 $1.55 (11), J2 $7.47 (10), R1/R2/R7/R8 $0.47 (45), R3 $0.14 (12), R4 $0.12 (12), R5/R6 $0.08 (30), U1 TP4056 C16581 $1.83 (10). Build time: PCB 24 hours, assembly 4-5 days. Weight 1.59 kg.
+
+**Placement preview (2D, top side):** U1 (TP4056, `cpl.csv` rotation 0) sits with its leads above and below, on the pads, and its pin-1 mark at the lower left, where the board's pad 1 is (x 147.09, y 105.65). This is the first check of that row. The other parts were not looked at again.
+
+**Not in the quote:** SW1 and the cell holder BT1 (fitted by hand), the cell, and J1 and J3 (not fitted).
+
+**Landed, same assumptions as below** (35 % duty, 8.25 % tax on the order and shipping, shipping about $39.30 at 1.59 kg): duty $52.79, tax $15.69, **about $258.60, $25.86 a board**. With SW1 and the holder bought in the US ($8.57 a board with tax): **about $34.40 a board**. The cell is extra.
 
 ## 2026-12-13 14:10, assembly, 10 boards, `jlcpcb` build, with the IP2312U charger
 
@@ -98,5 +125,5 @@ An estimate, not a quote. The board has RowKraft's 55 x 109 mm outline (9.29 squ
 
 - No sales tax is counted on the OSH Park boards (not known whether it collects for Texas: up to $1.50 a board more). No duty and free shipping.
 - The guessed lines are about $24 of the $174: if they are 40 % out, the total moves by $1 a board.
-- OSH Park's boards are purple with gold pads, not white, and JLCPCB's assembled price buys straw-hat greens and 12 ohm resistors, a dimmer light than this parts list (20.8 against 34.7 cd green at the start).
+- OSH Park's boards are purple with gold pads, not white, and JLCPCB's assembled price buys straw-hat greens and 12 ohm resistors, a dimmer light than this parts list (21.1 against 34.7 cd green at the start).
 - Each board needs 24 LEDs, 6 axial resistors, 2 capacitors, D27, F1, the holder and SW1 soldered by hand, plus five surface-mount parts: U1 (SOT-23-5), D26 (SMA), R5, R6 (0805) and the USB-C socket J2.

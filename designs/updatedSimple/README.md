@@ -2,7 +2,7 @@
 
 The RowKraft circuit with more energy and more LEDs, and nothing cleverer: no controller, no boost converter. It keeps RowKraft's 55 x 109 mm outline, lever switch and USB sockets (copied from `RowKraft/combined_usbc`), swaps the 1000 mAh pouch cell for a protected 18650 in a holder, doubles the LEDs to 12 red and 12 green, and charges the cell at 1 A with a TP4056 in place of RowKraft's 0.5 A charger. Drawn 2026-12-13; not built.
 
-Two boards:
+Three boards:
 
 | Board | What it is |
 | --- | --- |
@@ -24,7 +24,7 @@ Two boards:
   - **The hole under U1.** The TP4056's ground pad is under its body, where an iron cannot reach. Its land has a 1.6 mm plated hole (footprint `ESOP-8_3.9x4.9mm_P1.27mm_EP2.3x3.1mm_SolderHole1.6mm` in `RowKraft.pretty`): solder the eight leads, turn the board over, and feed solder into the hole from the battery face until it wets the pad. U1 sits in the strip between the cell holder and the long edge without LEDs, so the hole is not under the holder. The pad is the ground and the heat path: left unsoldered, the charger overheats and throttles well below 1 A.
   - **Heat.** A linear charger turns the voltage it drops into heat: about 1.3 W in mid-charge and up to 2 W on a low cell. The TP4056 lowers its current by itself when it gets hot, which is why the charge time is a range. Not simulated.
   - **No temperature cut-off.** The TEMP pin is grounded, so nothing stops a charge in the cold (the IP2312U layout had a thermistor). The cell's datasheet halves the allowed current to 0.84 A between 0 and 10 C: charge indoors.
-  - **Charge LED.** D13 is on while charging and off when the cell is full or the cable is out, as before: VBUS to D13 to R3 (3.3 kohm) to the charger's CHRG pin, which pulls low while charging. The STDBY ("full") pin is left open. Since 2026-12-13 it stands on end between J1 and J2 at the top edge, as on the RowKraft USB-C board (RX-15), with the On/Off labels under it. On the through-hole board it is the 3 mm Everlight 204-10UYD/S530-A3-L (C85160), and its two leads come through under the lever switch's base: two more pth_inside_courtyard errors, accepted by the user like RowKraft's (8 in all; the surface-mount board, with an 0805 D13, has 6).
+  - **Charge LED.** D13 is on while charging and off when the cell is full or the cable is out, as before: VBUS to D13 to R3 (3.3 kohm on the through-hole board; 1.2 kohm on the surface-mount boards since 2026-12-14, about 2.5 mA, so that R3 shares R4's part number, C17379, and one feeder fee goes) to the charger's CHRG pin, which pulls low while charging. The STDBY ("full") pin is left open. Since 2026-12-13 it stands on end between J1 and J2 at the top edge, as on the RowKraft USB-C board (RX-15), with the On/Off labels under it. On the through-hole board it is the 3 mm Everlight 204-10UYD/S530-A3-L (C85160), and its two leads come through under the lever switch's base: two more pth_inside_courtyard errors, accepted by the user like RowKraft's (8 in all; the surface-mount board, with an 0805 D13, has 6).
   - **USB source.** The board draws 1 A from USB while charging. A 0.5 A port is too small; 2.0 kohm for R4 gives 0.6 A.
   - **Standby drain.** About 2 uA from the cell with no cable in, by JLCPCB's listing for this part; not checked in a datasheet.
 - **Removed.** The push-button holes SW2.
@@ -61,7 +61,7 @@ The surface-mount board has a 4-hour mode about twice as bright as its 8-hour mo
 - **Heat in the 4-hour mode.** About 3.7 W goes into the tube (LEDs, resistors, D27), against about 1.9 W in the 8-hour mode (on a full cell). A rough estimate puts the cell above 60 C on nights warmer than about 30 C; not simulated. Try it in a tube before relying on it in summer.
 - **Green colour.** Both green parts, old and new, peak at about 525 nm, outside COLREG's green (about 494 to 508 nm), the same accepted risk as on the d18650 board. The red is inside.
 - **Through-hole board unchanged.** No 5 mm oval red rated above 50 mA was found in stock (Broadcom's 70 mA HLMP-HD30 is obsolete and less efficient), and the Cree parts show no stock at LCSC, Newark, Avnet or TME. At most about 1.35x is available there.
-- **Cost.** Not re-quoted. The OSRAM reds cost about $0.27 each against $0.06, so components rise about $2.75 a board; R1 and R8 leave JLCPCB's basic library and R9, R10 and the headers are new, four more extended part numbers at $1.55 each in feeder loading. About $34 more for 10 boards.
+- **Cost.** Not re-quoted. The OSRAM reds cost about $0.27 each against $0.06, so components rise about $2.75 a board; R1 and R8 leave JLCPCB's basic library and R9, R10 and the headers are new, four more extended part numbers at $1.55 each in feeder loading. About $34 more for 10 boards. (2026-12-14: built up from the bow/stern board's quoted line prices instead, the whole board comes to about $155 for 10; see Cost.)
 
 ## Bow or stern by a jumper (`combined_smt_bowstern`, 2026-12-13)
 
@@ -104,18 +104,18 @@ Quotes in `bow/fab/quote.md` and `bow_smt/fab/quote.md`; RowKraft's in `designs/
 
 | | RowKraft `jlcpcb` build | `bow` (through-hole) | `bow_smt` |
 | --- | --- | --- | --- |
-| JLCPCB total | $123.21 | $169.40 | $144.93 |
-| of which components | $21.33 | $43.68 | $29.67 |
-| of which hand soldering, manual assembly, fixture | $26.95 | $32.49 | none |
-| of which feeders and stencil | $9.82 | $26.87 | $47.54 |
-| Landed, a board | $21.76 | $28.55 | $24.55 |
+| JLCPCB total | $123.21 | $150.84 | $144.93 |
+| of which components | $21.33 | $38.05 | $29.67 |
+| of which hand soldering, manual assembly, fixture | $26.95 | $32.53 | none |
+| of which feeders and stencil | $9.82 | $14.47 | $47.54 |
+| Landed, a board | $21.76 | $25.86 | $24.55 |
 | Hand-fitted parts, a board | $7.04 | $8.57 | $8.57 |
-| **All-in, a board** | **$28.80** | **about $37.10** | **about $33.10** |
+| **All-in, a board** | **$28.80** | **about $34.40** | **about $33.10** |
 | Dimmer colour at 8 h | 4.2 cd | 12.8 cd | 6.8 cd (9.3 cd since the mode change, 8-hour mode) |
 
-- The surface-mount board is $24 cheaper per 10 than the through-hole one at JLCPCB (about $4 a board landed), and about $4.30 a board dearer than RowKraft's own build.
-- It is also the dimmest of the two new boards: about half the through-hole build JLCPCB can fit, and about 40 % of the through-hole board with the Cree ovals. It is still above RowKraft at every hour.
-- **Both updatedSimple columns are the quotes with the IP2312U charger** (2026-12-13 14:10 and 14:15), which the boards no longer have. The TP4056 build has ten fewer parts and eight fewer part numbers (six on the surface-mount board), the same counts as the first quotes with the MCP73831 ($155.08 and $133.96 at 01:00), and the TP4056 costs about $0.20 against the MCP73831's $0.65: expect about $150 for 10 through-hole boards and about $130 for 10 surface-mount ones. Not re-quoted.
+- **The through-hole column is the TP4056 board** (quoted 2026-12-13 22:55, $18.56 less than with the IP2312U: eight fewer part numbers to load and ten fewer parts). **The surface-mount column is still the quote with the IP2312U charger and the older LEDs** (14:15), which the board no longer has. Not re-quoted.
+- As the surface-mount board is now (TP4056, OSRAM red, 2835 green, mode jumpers: 17 BOM lines, 44 parts; 16 lines since R3 became 1.2 kohm on 2026-12-14, $1.55 less), expect **about $155 for 10**, built up from the bow/stern board's quoted line prices (2026-12-14): fixed charges $81.86 (PCB, setup, two-sided stencil, packaging, J2's fee), 17 feeders at $1.55, components about $46 (the OSRAM reds alone about $25) and SMT assembly about $2. That is a little more than the through-hole board's $150.84, not cheaper. As quoted (IP2312U) it was about $4.30 a board dearer than RowKraft's own build.
+- In its 8-hour mode it is also the dimmer of the two new boards at 8 hours: 9.3 cd for the dimmer colour, about 75 % of the through-hole build JLCPCB can fit (12.8 cd) and about 60 % of the through-hole board with the Cree ovals (16.1 cd). Its 4-hour mode gives 17.6 cd at 4 hours. It is still above RowKraft at every hour.
 - The JLCPCB quotes for the two new boards include the USB-C socket ($0.75 a board); RowKraft's has its USB-B socket among the hand-fitted parts.
 - Not quoted: the through-hole board as bare PCBs with the Cree parts from Mouser, soldered by hand. Estimated in `bow/fab/quote.md` (2026-12-13): about $23 a board on JLCPCB's bare boards, and about $29 to $37 a board on OSH Park's (US-made, purple, $46.45 for 3 on its upload page or $185.85 for 12 or 20), with 24 LEDs, the charger IC and the USB-C socket to solder on each.
 
@@ -123,15 +123,15 @@ Quotes in `bow/fab/quote.md` and `bow_smt/fab/quote.md`; RowKraft's in `designs/
 
 - D13's placement rows are unchecked in JLCPCB's preview on the updatedSimple boards: the through-hole one copies RowKraft's checked row (270, same footprint in the same place), the surface-mount 0805 is 90 from KiCad's turn. Look for the anode toward the top edge.
 - Holder fit with the reference cell: check a sample.
-- F1 on the through-hole board is a Bourns MF-R185 (1.85 A hold, JLCPCB C208484) drawn on KiCad's MF-RG300 footprint, which has the same 5.1 mm lead spacing: its body was not checked against D7 and D27, on paper or on a part.
+- F1 on the through-hole board is a Bourns MF-R185 (1.85 A hold, JLCPCB C208484) drawn on KiCad's MF-RG300 footprint, which has the same 5.1 mm lead spacing: its body was not checked against its neighbours BT1 and D26, on paper or on a part.
 - With the larger fuse a reversed cell pushes more current through D26 (5 A Schottky) before F1 opens than with the first 1.1 A fuse: F1 trips at about 3.7 to 4 A. Whether D26 survives the seconds F1 takes was not worked out.
 - The solder hole under U1 has not been tried. At JLCPCB the paste on that land may run into the hole; ask them, or top the hole up by hand afterwards.
 - No heat estimate for U1 at 1 A, and no temperature cut-off on charging.
 - No TVS diode on VBUS (the d18650 board has one).
 - The holder's 3D model is a stand-in. KiCad 10 has a footprint for the BH-18650-PC but not the STEP file it names, so BT1 uses the sister part's model (`BatteryHolder_MPD_BH-18650-PC2.step`, since 2026-12-13). That part has the same pins and pegs, but it is 19.0 mm tall against the BH-18650-PC's 21.3 mm and about 0.6 mm shorter. The renders and anything else that reads BT1's height from the model show the lower holder.
-- The surface-mount board's new parts (OSRAM red, 2835 green, J4, J5, R9, R10, and D27's new place) have `cpl.csv` rows from KiCad's turns, not from JLCPCB's preview: the headers copy the d18650 board's checked offset (none, top side). Check the red's anode and the green's cathode in the preview.
+- The surface-mount board's new parts (OSRAM red, 2835 green, J4, J5, R9, R10, and D27's new place) have `cpl.csv` rows from KiCad's turns, not from JLCPCB's preview: the headers copy the d18650 board's checked offset (none, top side). Check the red's anode and the green's cathode in the preview. Since 2026-12-14 the bow/stern board's preview has settled part of this for the same parts: the red's large pad is the anode at 180 in the outer column (D7-D12 here are 180), and the greens' 12 rows were turned to match (D1-D6 0, D14-D19 180). **Not yet seen in any preview: `bow_smt`'s inner red column, D20-D25 at rotation 0** (the bow/stern board has no red LED in that column), nor J5, R9, R10 or this board's J4.
 - The 4-hour mode's heat in a closed tube is not worked out (see Two modes).
-- `cpl.csv` rotations in both `fab/jlcpcb/` folders were not checked against JLCPCB's preview (the through-hole LEDs follow RowKraft's checked file). The TP4056 (U1) is in a new place and has not been through the preview: its row is 0, which is KiCad's 90 less the quarter turn JLCPCB's preview showed for the IP2312U in the same package; unchecked. D26 and D27 were the right way round on 2026-12-13. After the LED move every moved part's row was set from its new pads and its turn in KiCad (a bottom-side part turned by +d gets -d), not from a new export; half the LEDs and R2, R7 and R8 turned half a turn, so look at their polarity in the preview.
+- `cpl.csv` rotations in both `fab/jlcpcb/` folders were not checked against JLCPCB's preview (the through-hole LEDs follow RowKraft's checked file). The TP4056 (U1) row is 0 (KiCad's 90 less the quarter turn JLCPCB's preview showed for the IP2312U in the same package); it was checked in the 2D preview of the through-hole board's 2026-12-13 22:55 quote (pin-1 mark on pad 1, leads on the pads). The surface-mount boards use the same row and place. D26 and D27 were the right way round on 2026-12-13. After the LED move every moved part's row was set from its new pads and its turn in KiCad (a bottom-side part turned by +d gets -d), not from a new export; half the LEDs and R2, R7 and R8 turned half a turn, so look at their polarity in the preview.
 - One via pair carries the reverse-cell fault current to D26; doubled on 2026-12-13 after the Opus check.
 - D26 leaks a few tens of microamps across the cell all the time (more when hot).
-- DRC shows the same 6 errors as the RowKraft boards: the unused USB-B socket's pins under the switch.
+- DRC errors, all pth_inside_courtyard and accepted: `bow` 8 (6 from the unused USB-B socket J1's pads under SW1, as on the RowKraft boards, and 2 from D13's through-hole leads under the switch), `bow_smt` 6 (J1 only).

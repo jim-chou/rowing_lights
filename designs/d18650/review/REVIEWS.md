@@ -1,7 +1,7 @@
 ---
 doc: design-reviews-summary
 scope: d18650
-updated: 2026-12-11
+updated: 2026-12-14
 human_version: "d18650 Design Review Summary.pdf"
 generator: "python report/review_summary.py"
 ---
@@ -154,13 +154,13 @@ ngspice transients through KiCad 10's `ngspice.dll`, and DC network solves in Py
 | `swap.py`, `cases_swap_ao3400a.json` | The same mode change with AO3400A for Q4/Q5, with and without gate resistors | Worst case 1.15 A green and 3.23 V on FB (over the 3.0 V maximum) without gate resistors; 0.63 A and 1.92 V with 100 kΩ on both. AO3422 kept (DA-13, decided on the 2026-12-09 run: 1.33 A, 3.2 V) | 2026-12-10, as above |
 | `ringing.py` → `results_ringing.json` | Switch-node ringing of U3/U4 at turn-off with the routed boost output-loop inductance | 250–330 MHz, clear of marine VHF; peaks 13.8–19.4 V against the 40 V switch rating (DL-3) | 2026-12-09 (f50c0e4) |
 | `emi.py` → `results_emi.json` | Radio noise of both drivers with and without the snubbers: radiated power, field at 2 m, marine VHF (±10 dB) | Under 0.3 µW in every case; beyond 2 m only weak VHF signals could be affected. Recommends keeping the snubbers (DL-4) | 2026-12-11 |
-| `paths_dump.py` (KiCad Python, reads the board) and `paths.py` → `results_paths.json` | DC network solve of the routed copper: drops, heating, via currents, inductance, GND return on a 0.2 mm grid | Driver input 2.79 V (nav) and 2.85 V (stern) at a 3.0 V cell; power vias at most 0.50 A charging; LED current error from GND offset at most 0.2 % (DL-5 to DL-8, DL-14, DL-15, DL-23, DL-24) | 2026-12-11, on the layout of DL-24 |
+| `paths_dump.py` (KiCad Python, reads the board) and `paths.py` → `results_paths.json` | DC network solve of the routed copper: drops, heating, via currents, inductance, GND return on a 0.2 mm grid | Driver input 2.79 V (nav) and 2.85 V (stern) at a 3.0 V cell; power vias at most 0.50 A charging; LED current error from GND offset at most 0.2 % (DL-5 to DL-8, DL-14, DL-15, DL-23, DL-24) | 2026-12-13 (aec3533) |
 | `revpol.py` | Reverse-polarity switch, protector and USB in either order of connection, with Q3's source at GND and at WRONG_POL_A, and with and without R41 and D36 | Reversed cell with USB: Q2 on and VM −8.4 V before; Q2 off now, and R41 with D36 holds VM near −0.5 V after a spike under 0.1 ms (DA-18). 100 kΩ from BAT_N to GND rejected. Normal use and a tripped 2.3 V cell are unchanged. R24 from VBAT keeps U9's input at −0.28 V or higher with a reversed cell (DA-28) | 2026-12-11 |
 | `hotplug.py` | Charger input voltage when a live USB cable is plugged in, for a range of cables | Up to 6.6 V with ordinary cables on a 5.0–5.25 V supply; 7.0–7.4 V for 16–27 µs with a very low resistance one (DO-18) | 2026-12-10 |
-| `thermal_dump.py` (KiCad Python, reads the board) and `thermal.py` → `results_thermal.json` | Board, LED and cell temperatures in the closed tube in nav and stern, 0–43 °C outside, and while charging in open air; still air, wind, hot and cool cases | Nav at 25 / 43 °C: red chips 71 / 87 °C, cell 40 / 56 °C; charging in open air at the full rate up to about 35 °C, none above about 43 °C (DO-7, DO-8) | 2026-12-11, turned layout, three model errors corrected |
+| `thermal_dump.py` (KiCad Python, reads the board) and `thermal.py` → `results_thermal.json` | Board, LED and cell temperatures in the closed tube in nav and stern, 0–43 °C outside, and while charging in open air; still air, wind, hot and cool cases | Nav at 25 / 43 °C: red chips 71 / 87 °C, cell 40 / 56 °C; charging in open air at the full rate up to about 35 °C, none above about 43 °C (DO-7, DO-8) | 2026-12-13 (aec3533) |
 | `brightness.py` → `results_brightness.json` | Sidelight brightness of the laid-out board through 24 tube walls at the calculated chip temperature, with part-to-part variation | Red dead ahead 1.8–6.8 cd at 25 °C for 75 % walls, depending on how the wall scatters (DO-3); the tube's cap included | 2026-12-13 |
-| `range_levels.py` → `results_range_levels.json` | Red and green brightness, chip temperature and runtime at full brightness, with the 8 hour jumper and at the solder-bridge settings studied | Green over red dead ahead at 25 °C: 1.27 at full, 1.09 with the jumper (DA-21, DA-22) | 2026-12-11 |
-| `match_ntc.py` → `results_match_ntc.json` | Green over red from 30 to 110 °F with a thermistor in the green driver's feedback | 1.24–1.27 at every range setting studied, against 1.06–1.50 with fixed currents; 1.29–1.32 at today's currents (DO-9) | 2026-12-11 |
+| `range_levels.py` → `results_range_levels.json` | Red and green brightness, chip temperature and runtime at full brightness, with the 8 hour jumper and at the solder-bridge settings studied | Green over red dead ahead at 25 °C: 1.27 at full, 1.08 with the jumper (DA-21, DA-22) | 2026-12-13 (147b109) |
+| `match_ntc.py` → `results_match_ntc.json` | Green over red from 30 to 110 °F with a thermistor in the green driver's feedback | 1.24–1.27 at every range setting studied, against 1.06–1.50 with fixed currents; 1.29–1.32 at today's currents (DO-9) | 2026-12-13 (aec3533) |
 
 ### Studies and analyses
 
@@ -179,7 +179,7 @@ Most of these are notes in `designs/d18650/design.json` (key in brackets).
 | Single-chip cell protector | `protection_single_chip` | XB5352A replaces DW01A + S8205A (DA-3) |
 | Cost review of the schematic | `cost_review` | Basic-part swaps and removals done; three cuts rejected (DA-9, DA-10) |
 | Early 18650 options with resistor drive | `studies.resistor_drive_runtime_h`, `studies.cost_vs_preliminary` | Superseded by the TPS61165 design |
-| Production cost from the JLCPCB quote of 2026-12-10; cell price from two retailers | `combined/fab/jlcpcb/quote.md`, `report/cost_model.py` | At 10 boats A $81.18, B $90.64 per boat delivered (CM-3, CM-4) |
+| Production cost from the JLCPCB quote of 2026-12-10; cell price from two retailers | `combined/fab/jlcpcb/quote.md`, `report/cost_model.py` | At 10 boats A $80.43, B $89.76 per boat delivered (CM-3, CM-4) |
 | JLCPCB placement-preview check of every polarised part | `combined/fab/jlcpcb/quote.md` | 18 rotations corrected in `cpl.csv` (DF-1, DF-2) |
 | Heat, sidelight brightness, 8 hour jumper, solder-bridge levels, lab test temperatures | `designs/d18650/review/heat_and_brightness_2026-12-10.md` | DL-16, DA-21, DA-22, DO-3, DO-6 to DO-11 |
 | Paper check against ISO 19009 and what is public of ABYC C-5 | `designs/d18650/review/iso_19009_2026-12-10.md` | Does not meet it, mainly the cut-off (DO-11, DO-16) |

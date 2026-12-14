@@ -101,7 +101,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
   - pins: 1 → VGRN; 2 → GRN_A
 - **R2** · 3R9 · `Resistor_SMD:R_2010_5025Metric`
   - pins: 1 → VRED; 2 → RED_A
-- **R3** · 3.3k · `Resistor_SMD:R_0805_2012Metric`
+- **R3** · 1.2k · `Resistor_SMD:R_0805_2012Metric`
   - pins: 1 → CHG_STAT; 2 → CHG_A
 - **R4** · 1.2k · `Resistor_SMD:R_0805_2012Metric`
   - pins: 1 → PROG; 2 → GND

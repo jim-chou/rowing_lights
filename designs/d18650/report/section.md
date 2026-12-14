@@ -22,12 +22,12 @@ The combined board is laid out and routed, with {{pcb.combined.footprints}} foot
 ## Summary
 
 - **Cell:** one Panasonic/Sanyo NCR18650GA, unprotected flat top, 65 mm long ({{kf.cell.rated_mAh}} mAh rated, {{kf.cell.typical_mAh}} mAh typical). The boards ship from JLCPCB without cells; the cells are fitted after the boards are delivered.
-- **Sidelights sized for 2 nm,** the range needed on eights (12–20 m). The red sidelight gives about {{kf.red.dead_ahead_cd}} cd dead ahead on a 25 °C (77 °F) night in the worst case considered, below the 4.3 cd minimum; with a fully diffusing tube wall it gives 4.3–7.0 cd and just passes. The wall has not been measured. 1 nm, enough for boats under 12 m, is met either way; the green about {{kf.green.dead_ahead_cd}} cd.
+- **Sidelights sized for 2 nm,** the range needed on eights (12–20 m). The red sidelight gives about {{kf.red.dead_ahead_cd}} cd dead ahead on a 25 °C (77 °F) night in the worst case considered, below the 4.3 cd minimum; with a fully diffusing tube wall it gives 4.0–6.8 cd: enough if the wall passes 50 % or more, just short of 4.3 cd at 35 %. The wall has not been measured. 1 nm, enough for boats under 12 m, is met either way; the green about {{kf.green.dead_ahead_cd}} cd.
 - **Stern light at {{kf.white.total_mA}} mA** for about {{kf.stern.runtime_h}} hours on this cell, roughly {{kf.white.dead_astern_cd}} cd dead astern in the worst case considered.
 - **Runtime:** nav mode about {{kf.nav.runtime_h}} hours ({{kf.nav.runtime_range_h}}) at full brightness, which misses the {{kf.nav.target_h}}-hour target; stern mode about {{kf.stern.runtime_h}} hours ({{kf.stern.runtime_range_h}}). For boats under 12 m, a jumper dims the light for about {{kf.nav_8h.runtime_h}} hours of nav.
 - **Heat:** on a 43 °C (110 °F) night in still air, the hottest considered, the cell reaches about 56 °C, inside its 60 °C limit, and the red LEDs about 87 °C in nav mode (calculated; see Heat in the tube).
 - **Charging:** an IP2312U switching charger at {{kf.charge.current_A}} A, about {{kf.charge.hours_to_full}} hours to full. The USB-C sockets are inside the tube, so the enclosure has to be opened to charge.
-- **Cost:** about $81 per boat delivered at 10 boats with two combined boards (Option A), $91 with a nav and a stern board (Option B); at 50 boats $58 and $53. RowKraft's pair of replacement boards, $70 before shipping and sales tax, comes to about $76–78 per boat: Option A beats it from about 12 boats and Option B from about 15; Option B is the cheaper of the two from about 21.
+- **Cost:** about $80 per boat delivered at 10 boats with two combined boards (Option A), $90 with a nav and a stern board (Option B); at 50 boats $57 and $52. RowKraft's pair of replacement boards, $70 before shipping and sales tax, comes to about $76–78 per boat: Option A beats it from about 12 boats and Option B from about 14; Option B is the cheaper of the two from about 21.
 
 ## Power and charging
 

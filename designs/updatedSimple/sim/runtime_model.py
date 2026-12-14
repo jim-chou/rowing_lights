@@ -18,8 +18,10 @@ one face, as in designs/RowKraft/combined/fab/led_match_fable.md: red in proport
 middle of the Cree C5SMF-RJE's bins (2.04 cd at 20 mA), green as current to the power 0.8 from the middle
 of the C5SMF-GJE's bins (4.7 cd at 20 mA). Read everything as +/-15 %.
 
-The variants are the builds in ../design.json ("builds"): `main` is the through-hole board, `smt` the
-surface-mount variant board, and `rowkraft_bow` the RowKraft bow build on its 1000 mAh cell, for comparison.
+The variants are defined in VARIANTS below, plus `smt` and `smt_4h` from smt_variant.json (the surface-mount
+board, bow_smt, in its 8-hour and 4-hour modes): `main` is the through-hole board (bow) as drawn, `main_jlcpcb` that
+board as JLCPCB can fit it, and `rowkraft_bow` and `rowkraft_original` the RowKraft builds on their 1000 mAh cell,
+for comparison.
 `bowstern_bow` and `bowstern_stern` are the bow/stern board (combined_smt_bowstern) with its jumper J4 on pins 1-2
 and on pins 2-3. It has no mode resistors: every bank of six has its own 10 ohm resistor. Bow: the smt board's
 OSRAM red after D27 and TOGIALED 2835 green. Stern: 24 ams OSRAM DURIS E 2835 3000 K (C5220765, the d18650 board's
@@ -31,7 +33,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.6.0"
+VERSION = "0.6.1"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -73,7 +75,7 @@ sys.argv = _argv
 
 CAP_MAH = 3350                 # protected NCR18650GA, rated minimum
 R_CELL = 0.15                  # cell and its protection board, ohm (assumed, as in the RowKraft 18650 study)
-R_FUSE = 0.20                  # PTC fuse F1, Bourns MF-R110: 0.10-0.31 ohm
+R_FUSE = 0.20                  # PTC fuse F1: Bourns MF-R185 (through-hole) / 1812L200 (surface mount, C18198340); 0.20 ohm kept as a conservative allowance
 R_SWITCH = 0.03                # switch, holder contacts and tracks (assumed)
 V_END = 3.0                    # stop: cell under load at 3.0 V
 TARGET_H = 8.0

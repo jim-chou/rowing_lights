@@ -19,17 +19,17 @@ The repo includes design files, simulations, fab outputs and the design report.
 | `Boat Light Design Report.pdf` | The built report (until Dec 9, 2026 it was the cost-only "Boat Light Production Cost Report.pdf") |
 | `REVIEWS.md` | Index of the review summaries, with the rules for editing them. Each design keeps its summary of every review, study and optimization (one row per item, with status and source) in `designs/<design>/review/REVIEWS.md`; shared items are in `common/SharedReviewSummary.md`. Written for AI agents |
 | `designs/<design>/review/*Design Review Summary.pdf`, `common/Shared Review Summary.pdf` | Human-readable versions of the summaries, open items first. Built by `python report/review_summary.py`; never edit them by hand |
-| `common/AI-Human Review.pdf`, `common/ai_human_review.md` | How Jim and the AI worked together, Dec 5 to 11, 2026: the major design changes, who waited for whom, and what the messages were for. The report links to the PDF. Built from the Markdown by `python report/review_summary.py` |
+| `common/AI-Human Review.pdf`, `common/ai_human_review.md` | How Jim and the AI worked together, Dec 5 to 13, 2026: the major design changes, who waited for whom, and what the messages were for. The report links to the PDF. Built from the Markdown by `python report/review_summary.py` |
 | `common/antigravity_review.md` | Antigravity's own reviews, newest first. Its findings (AG-1 on) are separate from the review summaries. See [Outside reviews](#outside-reviews) for the format |
 | `common/antigravity_review_response.md` | Claude's check of those findings: verdict, reasons and what was changed. Same format |
 | `common/fable_review.md`, `common/fable_review_response.md` | The same pair for the reviews by Fable (Claude Fable 5.2): its findings (FR-1 on) and Claude's check of them |
 | `AGENTS.md` | Notes for AI agents: ground rules, getting a JLCPCB quote, updating costs after a quote, KiCad through Konnect and its gaps, running the simulations, where to look parts up |
-| `requirements.txt` | Python packages for the simulations (numpy, matplotlib) |
+| `requirements.txt` | Python packages for the simulations and the report (numpy, matplotlib, numba, pillow, pymupdf, pypdf, with their dependencies) |
 | `requirements-cad.txt` | build123d, for 3D parts; see Python below |
 
 ### Inside each design
 
-Each folder in `designs/` is one complete alternative for the lights. There are two so far: `d18650/` runs from a replaceable 18650 cell, and `preliminary/` from an 1800 mAh LiPo pouch. Both have the same layout:
+Each folder in `designs/` is one complete alternative for the lights. There are four: `d18650/` runs from a replaceable 18650 cell, `preliminary/` from an 1800 mAh LiPo pouch, `RowKraft/` is the original RowKraft board traced as a reference, and `updatedSimple/` is the RowKraft circuit on a protected 18650 ([designs/README.md](designs/README.md) describes each). `d18650/` and `preliminary/` have this layout; the other two have their own board folders, listed in their READMEs:
 
 ```
 designs/<design>/
@@ -46,7 +46,7 @@ designs/<design>/
   report/        the design's section of the PDF report
 ```
 
-**The `combined/` folders hold the initial prototype designs, which have both the nav and the stern lights on one board.** A jumper (18650 design) or a button (preliminary design) sets the mode, so a boat carries two identical boards, one set to nav and one to stern. These are the only boards with a schematic and layout so far. The `nav/` and `stern/` folders are for later boards that each do one job.
+**The `combined/` folders hold the initial prototype designs, which have both the nav and the stern lights on one board.** A jumper (18650 design) or a button (preliminary design) sets the mode, so a boat carries two identical boards, one set to nav and one to stern. [designs/README.md](designs/README.md) shows which boards are laid out. The `nav/` and `stern/` folders are for later boards that each do one job.
 
 [designs/README.md](designs/README.md) has more detail, including how to add a design.
 

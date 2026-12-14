@@ -1,5 +1,7 @@
 # JLCPCB quote, updatedSimple bow/stern board
 
+**Since these quotes (2026-12-14):** R3 (charge LED) is 1.2 kohm, R4's part (C17379), in place of 3.3 kohm (C26010): 14 BOM lines, one $1.55 feeder fee fewer, so about $156.60 for 10. Not re-quoted.
+
 ## 2026-12-14 00:14, the same again with J4 turned
 
 Uploaded again with the files stamped 2da2469 (J4 at 129, 104, rotation 180, pins to the top edge; resistor labels moved), same options, all 15 lines matched and ticked (J2 by hand). **J4 in the 2D preview: its three tails sit on the three pads, the body is above them and the pins point at the top edge, as the board has it.** The LEDs show as in the corrected upload below. Total unchanged, **$158.17**, every line the same. Draft "updatedSimple_bowstern_gerbers"; nothing saved to the cart.

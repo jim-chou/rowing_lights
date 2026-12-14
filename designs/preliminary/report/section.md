@@ -33,7 +33,7 @@ Shipping, tariffs and sales tax add about 60–80% to the factory price. US cont
 
 Tariffs are the largest uncertainty. This report uses 35% on the assembled boards, the rate JLCPCB collects when it ships duties paid; the legal rate for parts of marine navigation lights (HTS 8531.90.30.00) is 37.5%. If the rate were 25%, landed costs would fall by about $100–140 at 50 boats.
 
-RowKraft sells a replacement nav or stern board for $35, battery included, shipped from within the US. With shipping and sales tax that comes to about $76–78 per boat. It is the cheapest choice below about 13 boats. From about 13 boats up, Option B is cheapest: $13.43 per boat less than RowKraft at 20 boats and $35.15 less at 100. Option A beats RowKraft from about 13 boats too, but by under $2 per boat until about 14, which is within the uncertainty of these estimates. It is clearly cheaper from about 16 boats, by $4.76 per boat.
+RowKraft sells a replacement nav or stern board for $35, battery included, shipped from within the US. With shipping and sales tax that comes to about $76–78 per boat. It is the cheapest choice below about 13 boats. From about 13 boats up, Option B beats RowKraft, and from about 14 it is the cheapest of the three: $13.43 per boat less than RowKraft at 20 boats and $35.15 less at 100. Option A beats RowKraft from about 13 boats too, but by under $2 per boat until about 14, which is within the uncertainty of these estimates. It is clearly cheaper from about 16 boats, by $4.76 per boat.
 
 The lights are not equally bright. As built, this board's sidelights are about 4–6 times brighter in red and 3–5 times in green than RowKraft's estimated output, and hold that brightness for the whole charge; RowKraft's reach about 1 nm and dim as the battery runs down. Whether this board reaches 2 nm dead ahead depends on the enclosure wall (see "Runtime and visibility"). The cost of that brightness is runtime: 5.1 hours in nav mode on this board's 1800 mAh cell, against RowKraft's 8 hours on 1000 mAh. Set to 1 nm, this board runs about 21 hours on its cell, or about 12 on RowKraft's. The stern light gives about 9 cd per face for 9.2 hours, about twice RowKraft's brightness on a full charge. RowKraft's 8 hours at 1 nm probably also depends on a green outside the COLREG colour limit. "Brightness compared with the RowKraft beacon" has the details; the RowKraft figures are estimates, not measurements.
 
@@ -153,8 +153,8 @@ Option A orders two combined boards per boat in one order. Option B orders one n
 
 RowKraft's line is almost flat at $76–78 per boat, because it has no setup fees to spread. Both JLCPCB options start far above it and fall as setup and shipping costs are shared across more boats.
 
-- **Below about 14 boats,** Option A is cheaper than Option B, because Option B pays setup and stencil fees for two board designs. RowKraft beats both here.
-- **From about 13 boats,** Option B is the cheapest of the three, and the gap widens to $35.15 per boat under RowKraft and $12.41 under Option A at 100 boats.
+- **Below about 14 boats,** Option A is cheaper than Option B, because Option B pays setup and stencil fees for two board designs. RowKraft beats both below about 13 boats.
+- **From about 14 boats,** Option B is the cheapest of the three, and the gap widens to $35.15 per boat under RowKraft and $12.41 under Option A at 100 boats.
 - **From about 13 boats,** Option A also beats RowKraft, but only by $2.23 per boat at 14. That is within the uncertainty of these estimates: a 10-point tariff change alone moves Option A by about $3.40 per boat at these sizes. Option A clearly beats RowKraft from about 16 boats: by $8.46 per boat at 20, $19.69 at 50 and $22.74 at 100.
 
 Option A keeps one design to stock, test and repair; Option B means two designs, but each board is simpler and has no mode to set.

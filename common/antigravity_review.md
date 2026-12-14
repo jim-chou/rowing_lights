@@ -8,9 +8,390 @@ Reviews of this repository by Antigravity, Google's AI coding agent, newest firs
 
 | Date | Review | Findings | Model | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-14 | [Repository consistency check](#2026-12-14-repository-consistency-check) | AG-52 to AG-73 | Antigravity's default model through `agy` (not named; effort given as medium) | `06723eb` plus uncommitted changes |
 | 2026-12-13 | [updatedSimple battery and LED placement](#2026-12-13-updatedsimple-battery-and-led-placement) | AG-45 to AG-51 | Gemini 4 Neon (medium), through `agy`, Antigravity's command line | `a9b8e08` |
 | 2026-12-10 | [d18650 final review before the prototype order](#2026-12-10-d18650-final-review-before-the-prototype-order) | AG-31 to AG-44 | Neon, in the Antigravity app (named by the user; not disclosed to the agent) | `99999e4` plus uncommitted changes |
 | 2026-12-10 | [Both designs](#2026-12-10-both-designs) | AG-1 to AG-30 | Gemini 4 Hydrogen (XHigh), in the Antigravity app | `4bc199d` plus uncommitted changes |
+
+---
+
+<a id="2026-12-14-repository-consistency-check"></a>
+
+## 2026-12-14: Repository consistency check (AG-52 to AG-73)
+
+> **Note (added by Claude):** run from the command line with `agy -p` and no `--model` flag (Antigravity's default model, which `agy` does not name; the report gives its effort as medium), at the user's request ("have ag run consistency check on repo"). It ran on commit `06723eb` plus three uncommitted files, with no shell: a first run ended after 10 s when it tried a command that print mode cannot approve, so the second was given the git log, the uncommitted diff, the file list and every script's `--help` output in files instead, and told to use its file tools only. It took 12 minutes and changed no file. While it ran, other sessions merged the bow/stern board and renamed updatedSimple's `combined` and `combined_smt` to `bow` and `bow_smt`, so its paths and line numbers are from before that. The text below is Antigravity's own, as it saved it; only the heading levels were lowered to fit this file. The prompt it was given follows it.
+
+- **Reviewer:** Antigravity (Google DeepMind; exact underlying model identifier not exposed to the agent)
+- **Reasoning effort level:** 0.50 (medium)
+- **Repository state:** `C:\Users\Jim\repos\rowing_lights`, commit `06723eb` on `main`, plus the uncommitted working-tree edits recorded in `uncommitted.diff` (`README.md`, `designs/updatedSimple/README.md`, `designs/updatedSimple/combined/fab/quote.md`)
+- **Date:** 2026-12-14
+- **Method:** Read-only file inspection (no shell commands executed, no repository files modified). Cross-checked `files.txt`, `git_log.txt`, `uncommitted.diff`, and `help.txt` against all four designs (`d18650`, `preliminary`, `RowKraft`, `updatedSimple`), their `design.json` / `board.json` metadata, `netlist.md`, `.kicad_pcb` headers, BOMs, CPLs, `board_commit.txt`, vendor quotes, `quote_lines.json`, `report/cost_model.py`, `report/build_section.py`, `report/section.md`, chart JSONs, simulation `results_*.json`, `common/` review files and responses, `common/enclosure/` studies, and top-level/design `README.md` and `REVIEWS.md` files. Pure wording/style issues and generated files (unless containing a concrete mismatch) were excluded.
+
+---
+
+### Summary Table
+
+| ID | Severity | Short title |
+| --- | --- | --- |
+| AG-52 | High | OSRAM red LED `C17189008` footprint / polarity directly contradicts between `updatedSimple` and `d18650` |
+| AG-53 | High | `d18650/report/chart_landed_cost.json` title and crossover markers contradict its own data rows and `section.md` |
+| AG-54 | High | `designs/README.md` misattributes `updatedSimple` IP2312U quotes (`$169.40`, `$144.93`) to the TP4056 charger |
+| AG-55 | High | `designs/updatedSimple/review/REVIEWS.md` contradicts the current design on charger, review state, `F1`, and change log |
+| AG-56 | High | `designs/README.md` and `RowKraft/combined_usbc/board.json` state `combined_usbc` has no gerbers/CPL/quote and "five builds" |
+| AG-57 | Medium | `updatedSimple` `combined_smt` re-quote estimate (`~$130`, "$20 cheaper") and brightness ratio contradict `UX-10` (`+$34`, 17 lines / 44 parts) |
+| AG-58 | Medium | `updatedSimple` TP4056 quote (`$150.84` / `$34.40`) and checked `U1` preview are contradicted by four stale locations (plus `20.8` vs `21.1 cd` green) |
+| AG-59 | Medium | `updatedSimple` `combined` DRC error count disagrees (`6` vs `8`) and `combined/board.json` still lists `MF-R250` for `fab/jlcpcb/` |
+| AG-60 | Medium | Stale cost and crossover figures in `d18650` and `preliminary` prose, charts, and `SharedReviewSummary.md` |
+| AG-61 | Medium | `d18650/report/build_section.py` contradicts `design.json` and `section.md` on stern white intensity basis ("scaled, not modelled, typical white") |
+| AG-62 | Medium | `d18650/report/section.md` Summary states fully diffusing walls give `4.3–7.0 cd` and "just passes", contradicting its own Visibility table (`4.00 cd` at 35%) |
+| AG-63 | Medium | `RowKraft/combined/fab/parts_sourcing.md` states `"R1 and R2 33 ohm"` for a bow light (`R1` is `47 ohm`) |
+| AG-64 | Medium | `RowKraft/README.md` and RowKraft BOM `Alternate` notes retain stale `R1 = 27 ohm`, old currents, `gen/build.py`, `runtime_model.py`, and dropped `push` build |
+| AG-65 | Medium | `RowKraft/combined/board.json` and `RowKraft/review/REVIEWS.md` Design table contradict committed quotes, KiCad 10 conversion, and routing |
+| AG-66 | Medium | Top-level `README.md` is stale on design count, laid-out boards, `ai_human_review.md` date range, and `requirements.txt` contents |
+| AG-67 | Medium | `preliminary/combined/kicad/boatlight.kicad_pcb` title block still states `6x red` and `2x TPS61165`, contradicting the board and `PR-S11` ("Fixed") |
+| AG-68 | Low | `d18650/design.json` contradicts itself on BT1's 3D model and states tube length is unmeasured |
+| AG-69 | Low | Minor `updatedSimple` runtime / candela rounding mismatches against `sim/results_runtime.json` (and `rowkraft_original` `7.3` vs `7.4 h`) |
+| AG-70 | Low | `updatedSimple` `F1` clearance note cites stale neighbors (`"against D7 and D27"`) after LEDs moved to the bow edge |
+| AG-71 | Low | `updatedSimple/sim/runtime_model.py` `--help` docstring and fuse comment contradict `design.json` and current BOMs |
+| AG-72 | Low | Broken file path in `RowKraft/review/review_2026-12-12.md`, omitted documents in index READMEs, and minor internal count mismatch |
+| AG-73 | Low | Stale `updated:` front matter, simulation last-run dates, and `1.09` vs `1.08` ratio in review summaries |
+
+---
+
+### Findings
+
+#### AG-52 — OSRAM red LED `C17189008` footprint / polarity directly contradicts between `updatedSimple` and `d18650`
+- **Severity:** High
+- **Side A (`updatedSimple`):**
+  - `designs/updatedSimple/combined_smt/fab/jlcpcb/bom.csv:4` — `D7..D12, D20..D25` (`C17189008`, OSRAM DURIS E 2835 red `GR JTLPS1.23-G7H4-45-1-150-R33`) assigned footprint `LED_PLCC_2835_REV`.
+  - `designs/updatedSimple/combined_smt/kicad/netlist.md:29-40, 61-78` — places all 12 red LEDs on `RowKraft:LED_PLCC_2835_REV` (`pad 1` small = cathode, `pad 2` large = anode).
+  - `designs/updatedSimple/README.md:55` & `designs/updatedSimple/review/REVIEWS.md:46` (`UX-10`) — `"Its large pad is the anode, as on the TUOZHAN part it replaces, so it keeps the LED_PLCC_2835_REV footprint"`.
+- **Side B (`d18650`):**
+  - `designs/d18650/review/led_requirements_2026-12-13.md:159` — for the exact same part `GR JTLPS1.23-G7H4-45-1-150-R33 (C17189008)`, states: `"The footprint changes from LED_PLCC_2835_REV to the plain one on 12 parts (polarity)"` (and notes at `:186`, `"its datasheet was not read"`).
+- **Which side is right and why:** `updatedSimple` (`README.md:55`) explicitly checked OSRAM's `GR JTLPS1.23` polarity (AlInGaP red DURIS E 2835 puts the anode on the large thermal pad, unlike OSRAM's InGaN white DURIS E 2835 `GW JTLPS1.EM` where the large pad is the cathode), whereas `led_requirements_2026-12-13.md:186` admits its datasheet was not read. However, because `combined_smt` has not yet been through JLCPCB's placement preview after `UX-10`, a polarity mistake would assemble all 12 red LEDs backwards.
+- **Recommendation:** Correct `designs/d18650/review/led_requirements_2026-12-13.md:159` to match the verified datasheet polarity, and confirm `GR JTLPS1.23` cathode/anode orientation against both the OSRAM datasheet and JLCPCB's 2D/3D placement preview before ordering `combined_smt`.
+
+---
+
+#### AG-53 — `d18650/report/chart_landed_cost.json` title and crossover markers contradict its own data rows and `section.md`
+- **Severity:** High
+- **Side A (`chart_landed_cost.json` title & markers):**
+  - `designs/d18650/report/chart_landed_cost.json:2` — `"title": "Option A beats RowKraft from about 11 boats; Option B is cheapest from about 17"`
+  - `designs/d18650/report/chart_landed_cost.json:93-109` — markers placed at `x: 11` (`"A beats RowKraft from ≈ 11 boats"`), `x: 13` (`"B beats RowKraft from ≈ 13 boats"`), and `x: 17` (`"B beats A from ≈ 17 boats"`).
+- **Side B (`chart_landed_cost.json` rows & `section.md`):**
+  - `designs/d18650/report/chart_landed_cost.json:57-61` — at `boats: 20`, `"A: Combined": 66.08` is still cheaper than `"B: Split": 66.2` (so Option B has not yet beaten Option A at 20 boats, let alone 17).
+  - `designs/d18650/report/section.md:176` — `"Option A beats RowKraft from about 12 boats ($75.70 against $76.68 per boat) and Option B from about 14 ($76.42 against $76.55). Option B overtakes Option A at about 21 boats ($65.32 against $65.49)"`.
+- **Which side is right and why:** `rows` and `section.md:176` are right. `report/cost_model.py --write` updates `rows` from the current Dec 10 Amphenol USB-C quote + R45/R46 + 35% duty, leaving `title` and `markers` stale from an earlier pre-Amphenol quote.
+- **Recommendation:** Update `title` and `markers` in `designs/d18650/report/chart_landed_cost.json` to `12`, `14`, and `21` boats, and rebuild the report.
+
+---
+
+#### AG-54 — `designs/README.md` misattributes `updatedSimple` IP2312U quotes (`$169.40`, `$144.93`) to the TP4056 charger
+- **Severity:** High
+- **Side A (`designs/README.md`):**
+  - `designs/README.md:34` — `"charger changed to a TP4056 at 1 A the same day; both quoted at JLCPCB with the new charger ($169.40 and $144.93 for 10 assembled)"`.
+- **Side B (`quote.md` files):**
+  - `designs/updatedSimple/combined/fab/quote.md:3-22` (uncommitted edit) — with the **TP4056**, `combined` quoted at **`$150.84`** for 10 boards (2026-12-13 22:55). `$169.40` (`:32-51`) is the earlier 14:10 quote for the **IP2312U** switching charger.
+  - `designs/updatedSimple/combined_smt/fab/quote.md:3-21` — `$144.93` is the 14:25 quote for the **IP2312U** charger; `combined_smt` has not yet been re-quoted with the TP4056 (or after `UX-10`).
+- **Which side is right and why:** The `quote.md` files are the primary quote records; `$169.40` and `$144.93` are unmistakably IP2312U quotes (`L1`, `C3-C6`, `R9-R12`, `TH1` listed in their component lines).
+- **Recommendation:** Update `designs/README.md:34` to state that `combined` quoted at `$150.84` with the TP4056 (down from `$169.40` with the IP2312U), while `combined_smt` was last quoted at `$144.93` with the IP2312U and has not been re-quoted since the TP4056 and `UX-10` LED/mode-jumper changes.
+
+---
+
+#### AG-55 — `designs/updatedSimple/review/REVIEWS.md` contradicts the current design on charger, review state, `F1`, and change log
+- **Severity:** High
+- **Side A (`designs/updatedSimple/review/REVIEWS.md`):**
+  - `:12` — `"This design's prefixes are UR- (review findings; none yet)"`.
+  - `:19` (Design table) — `"the d18650 board's switching charger at 1.35 A ... Not reviewed, not built"`.
+  - `:43` (`UX-7`) — `"no heat estimate for U1 at 1.35 A ... and the JLCPCB build's MF-R250"`.
+  - `:60-66` (`Design changes` appendix) — stops at commit `bec306d` (early 2026-12-13 IP2312U change).
+- **Side B (same file, BOMs, and git history):**
+  - `designs/updatedSimple/review/REVIEWS.md:25-31` — directly below `:12` and `:19`, lists five review findings `UR-1` through `UR-5` from `AG-45` to `AG-51`.
+  - `designs/updatedSimple/combined/fab/bom.csv:9, 19` and `designs/updatedSimple/combined/fab/jlcpcb/bom.csv:7, 13` — `U1` is **TP4056 linear charger at 1 A** (`C16581`) and `F1` is **Bourns MF-R185** (`C208484`), not IP2312U at 1.35 A or MF-R250.
+  - `git_log.txt` — commits `f1f59a1` through `06723eb` (TP4056 switch, D13 move, LED move to bow edge, AG-45..51 fixes, UX-10, QR codes/labels, stern build add/remove) all occurred after `bec306d`.
+- **Which side is right and why:** The BOMs, `UR-1..UR-5` table, and git history reflect the actual design; the header/summary rows and `UX-7` text were missed during later edits.
+- **Recommendation:** Update `designs/updatedSimple/review/REVIEWS.md` lines 12, 19, 43 (`UX-7` to note TP4056 at 1 A and `MF-R185`), and append the post-`bec306d` commits to the Design changes table, then run `python report/review_summary.py`.
+
+---
+
+#### AG-56 — `designs/README.md` and `RowKraft/combined_usbc/board.json` state `combined_usbc` has no gerbers/CPL/quote and "five builds"
+- **Severity:** High
+- **Side A (stale metadata):**
+  - `designs/README.md:33` — `"with parts lists for four builds (none uses the push-button holes) and no gerbers"`.
+  - `designs/RowKraft/combined_usbc/board.json:5` — `"Parts lists for five builds in fab/ (builds); no gerbers, position file or quote yet."`
+  - `designs/RowKraft/combined_usbc/board.json:83-84` — under `switch_options.push`, `"manufacturer": "E-Switch"`, `"mpn": "C&K 8161SHCQE2 (silver contacts, in the push build since 2026-12-12...)"`.
+- **Side B (committed files & current docs):**
+  - `files.txt` (`designs/RowKraft/combined_usbc/fab/jlcpcb/{gerbers.zip,bom.csv,cpl.csv,quote.md}` and `fab/oshpark/quote.md`), `designs/RowKraft/combined_usbc/fab/jlcpcb/quote.md:3-43` (`$134.69` for 10 boards, commit `cf4611d`), `designs/RowKraft/README.md:37, 141`, and `designs/RowKraft/review/REVIEWS.md:55-56` (`RX-16`, `RX-17`) — all confirm `combined_usbc` has committed gerbers, CPL, and both JLCPCB and OSH Park quotes.
+  - `designs/RowKraft/combined_usbc/board.json:12-66` — the `builds` object lists **four** builds (`bow`, `usbb`, `sealed`, `stern`), not five (`jlcpcb` is not listed in `builds`, and `:68, 82` explicitly state the `push` build was dropped on 2026-12-12). Also `8161SHCQE2` is a **C&K** part, not E-Switch.
+- **Which side is right and why:** The committed fab files, `RowKraft/README.md`, and `REVIEWS.md` are right.
+- **Recommendation:** Update `designs/README.md:33` to reflect the committed gerbers and quotes; update `designs/RowKraft/combined_usbc/board.json:5` (and add `jlcpcb` to `builds` if all five builds including JLCPCB should be indexed), and fix `:83-84` (`manufacturer` and dropped `push` build wording).
+
+---
+
+#### AG-57 — `updatedSimple` `combined_smt` re-quote estimate (`~$130`, "$20 cheaper") and brightness ratio contradict `UX-10` (`+$34`, 17 lines / 44 parts)
+- **Severity:** Medium
+- **Side A (stale pre-`UX-10` estimates):**
+  - `designs/updatedSimple/README.md:78` — `"with the TP4056 on both, expect it about $20 cheaper per 10"`.
+  - `designs/updatedSimple/README.md:79` — `"about half the through-hole build JLCPCB can fit, and about 40 % of the through-hole board with the Cree ovals"`.
+  - `designs/updatedSimple/README.md:80` — `"with the TP4056 (six fewer part numbers) expect about $130 for 10"`.
+  - `designs/updatedSimple/combined_smt/fab/quote.md:3` — `"The parts and part-number counts are back to those of the 01:00 quote below [14 lines, 40 parts] ... expect about $130 for 10"` and `"no L1, C3 to C6, R9 to R12 or TH1"`.
+  - `designs/updatedSimple/design.json:6` — `"expect about $150 and $130"`.
+- **Side B (post-`UX-10` BOM, notes, and simulation):**
+  - `designs/updatedSimple/combined_smt/fab/jlcpcb/bom.csv` — now has **17 BOM lines and 44 parts**, including reused `R9` (2.7 Ω) and `R10` (3.9 Ω), added headers `J4`/`J5`, and OSRAM reds `C17189008`.
+  - `designs/updatedSimple/README.md:61` and `designs/updatedSimple/review/REVIEWS.md:46` (`UX-10`) — state `UX-10` adds about **`$2.75` a board in parts plus 4 feeder fees (~`$34` for 10 boards)**. Starting from ~$130, that puts `combined_smt` around **`~$164` for 10** — roughly **$13 more** than `combined`'s `$150.84`, not $20 cheaper.
+  - `designs/updatedSimple/sim/results_runtime.json:379-380, 443-444` (vs `:67-68, 147-148`) — at 8 h in 8-hour mode, `combined_smt` gives **`9.3 cd` red / `9.6 cd` green**, which is **73%** of `main_jlcpcb` (`12.8 cd`) and **58%** of `main` (`16.1 cd`) — not "about half" and "40%" (those were the pre-`UX-10` 6.8 cd ratios). In 4-hour mode it gives `17.6 cd` at 4 h.
+- **Which side is right and why:** `combined_smt/fab/jlcpcb/bom.csv`, `results_runtime.json`, and the `UX-10` notes are current (commit `531e7d1`); the summary paragraphs and `combined_smt/fab/quote.md:3` were not updated after `UX-10`.
+- **Recommendation:** Update `designs/updatedSimple/README.md:78-80`, `designs/updatedSimple/combined_smt/fab/quote.md:3`, and `designs/updatedSimple/design.json:6` to reflect the post-`UX-10` part/line count (17 lines, 44 parts), expected cost (~$164 for 10, slightly more than `combined`), and updated brightness percentages.
+
+---
+
+#### AG-58 — `updatedSimple` TP4056 quote (`$150.84` / `$34.40`) and checked `U1` preview are contradicted by four stale locations (plus `20.8` vs `21.1 cd` green)
+- **Severity:** Medium
+- **Side A (new TP4056 quote, in `uncommitted.diff`):**
+  - `designs/updatedSimple/combined/fab/quote.md:3-30` — records the 2026-12-13 22:55 JLCPCB quote for the TP4056 build (`$150.84` for 10 boards; **`$34.40` a board** all-in with SW1 and BT1), and `:26` explicitly states `U1` (`cpl.csv` rotation `0`) was verified in JLCPCB's 2D preview.
+  - `designs/updatedSimple/sim/results_runtime.json:99-100` & `designs/updatedSimple/README.md:38` — `main_jlcpcb` starts at `20.8 cd` **red** and **`21.1 cd` green**.
+- **Side B (stale notes):**
+  - `designs/updatedSimple/design.json:6` — `"the TP4056 build is not quoted, expect about $150 ... U1's rotation in cpl.csv has not been through JLCPCB's preview"`.
+  - `designs/updatedSimple/combined/board.json:5` — `"JLCPCB files in fab/jlcpcb/ (current, not uploaded); the quotes in fab/quote.md are for the two earlier chargers"`.
+  - `designs/updatedSimple/README.md:96` — `"The TP4056 (U1) is in a new place and has not been through the preview... unchecked"` (still present alongside the uncommitted quote update at `:67`).
+  - `designs/updatedSimple/combined/fab/quote.md:124` — bottom summary table still says `"JLCPCB assembled (quote above) | 10 | ... | about $35.00"` (left over from the 01:05 MCP73831 quote) instead of `$34.40`.
+  - `designs/updatedSimple/combined/fab/quote.md:128` — says `"20.8 against 34.7 cd green at the start"`, substituting `main_jlcpcb`'s red figure (`20.8 cd`) for its green figure (`21.1 cd`).
+- **Which side is right and why:** The new 2026-12-13 22:55 quote at the top of `combined/fab/quote.md` and `results_runtime.json` are authoritative.
+- **Recommendation:** Update `design.json:6`, `combined/board.json:5`, `README.md:96`, and `combined/fab/quote.md:124, 128` before committing the uncommitted diff.
+
+---
+
+#### AG-59 — `updatedSimple` `combined` DRC error count disagrees (`6` vs `8`) and `combined/board.json` still lists `MF-R250` for `fab/jlcpcb/`
+- **Severity:** Medium
+- **Side A (current board & BOM):**
+  - `designs/updatedSimple/combined/board.json:5` & `designs/updatedSimple/README.md:26` — `combined` has **8** `pth_inside_courtyard` DRC errors (6 from J1 + 2 from D13's through-hole leads under SW1; `combined_smt` has 6 because its D13 is 0805 SMD).
+  - `designs/updatedSimple/combined/fab/jlcpcb/bom.csv:7`, `combined/fab/bom.csv:9`, and `combined/fab/quote.md:24` — `F1` is **Bourns MF-R185** (`C208484`).
+- **Side B (stale metadata):**
+  - `designs/updatedSimple/design.json:6` — `"DRC as the RowKraft boards: 6 errors (J1 pins under SW1) ... DRC unchanged"`.
+  - `designs/updatedSimple/README.md:99` — `"DRC shows the same 6 errors as the RowKraft boards (J1's pads under SW1)"`.
+  - `designs/updatedSimple/combined/board.json:13` — `"fab/jlcpcb/ is the board as JLCPCB can fit it (straw-hat green C331033, four 12 ohm ballasts, MF-R250 fuse)"`.
+- **Which side is right and why:** `combined` has 8 DRC errors since commit `a168608` / `0768ea4` moved through-hole D13 between J1 and J2 under SW1's base, and `F1` was changed from MF-R250 to MF-R185 with the TP4056 1 A charger (`f1f59a1`).
+- **Recommendation:** Update `design.json:6` and `README.md:99` to state 8 errors on `combined` (6 on `combined_smt`), and change `MF-R250` to `MF-R185` in `combined/board.json:13`.
+
+---
+
+#### AG-60 — Stale cost and crossover figures in `d18650` and `preliminary` prose, charts, and `SharedReviewSummary.md`
+- **Severity:** Medium
+- **Side A (stale prose / markers):**
+  - **d18650:** `designs/d18650/report/section.md:30` (Summary) — `"about $81 per boat delivered at 10 boats with two combined boards (Option A), $91 with a nav and a stern board (Option B); at 50 boats $58 and $53 ... Option B from about 15"`.
+  - `designs/d18650/review/REVIEWS.md:182` — `"At 10 boats A $81.18, B $90.64 per boat delivered"`.
+  - `common/SharedReviewSummary.md:34` (`CM-5`) — `"preliminary ... B beats A from about 13; d18650 ... B from about 15"`.
+  - **preliminary:** `designs/preliminary/report/section.md:36` (`"From about 13 boats up, Option B is cheapest"`), `:157` (`"From about 13 boats, Option B is the cheapest of the three"`), `:183` (`"From about 13 boats up, Option B is cheaper"`), and `designs/preliminary/report/chart_landed_cost.json:2, 97` (`"Option B from there up"` / `"A and B both beat RowKraft, and B beats A, from ≈ 13 boats"`).
+- **Side B (current `cost_model.py` tables & crossover prose):**
+  - **d18650:** `designs/d18650/report/section.md:174, 176, 241, 246` — at 10 boats **`$80.43`** (`$80`) and **`$89.76`** (`$90`); at 50 boats **`$57.37`** (`$57`) and **`$51.84`** (`$52`); Option B beats RowKraft from **14** boats (`$76.42` against `$76.55`).
+  - **preliminary:** `designs/preliminary/report/section.md:30` (`"Option A costs less below about 14 boats ... From about 14 boats up, Option B costs less"`) and `:156` (`"Below about 14 boats, Option A is cheaper than Option B"`). Since Option A also beats RowKraft at 13 boats (`:36, 158, 184`) while staying cheaper than Option B below 14 boats, Option A is cheapest at 13 boats and Option B becomes cheapest at **14**, not 13.
+- **Which side is right and why:** The `cost_model.py` tables (`section.md:174-176` for d18650; `:30, 156` for preliminary) reflect the current 35% duty rate (`CM-6`) and R45/R46 additions. The d18650 Summary (`:30`) and `REVIEWS.md:182` still show pre-35%-duty figures (`d18650/design.json:239` sets `"cost_text_checked": false`).
+- **Recommendation:** Update `d18650/report/section.md:30` (`$80` / `$90`, `$57` / `$52`, `14`), `d18650/review/REVIEWS.md:182` (`$80.43` / `$89.76`), `common/SharedReviewSummary.md:34` (`14` for both), and reconcile preliminary's 13 vs 14 crossover wording across `preliminary/report/section.md:36, 157` and `preliminary/report/chart_landed_cost.json:2, 97`.
+
+---
+
+#### AG-61 — `d18650/report/build_section.py` contradicts `design.json` and `section.md` on stern white intensity basis
+- **Severity:** Medium
+- **Side A (`build_section.py`):**
+  - `designs/d18650/report/build_section.py:85-86` — generates the report Overview table row: `"white roughly {w['dead_astern_cd']} cd (scaled, not modelled). Dimmest grade red, typical white"`.
+- **Side B (`design.json` & `section.md`):**
+  - `designs/d18650/design.json:86` — `"white_cd_basis": "modelled with sim/screens.py (2026-12-13, with the opaque cap), least over the 135 deg stern arc, lowest brightness group (90 lm per face)"`.
+  - `designs/d18650/report/section.md:87` — `"The same model (sim/screens.py), least over the 135° arc, the lowest brightness group"`.
+- **Which side is right and why:** `design.json:86` and `section.md:87` are right; stern white was modelled in `sim/screens.py` with the opaque cap using the lowest brightness group (90 lm/face), replacing the earlier scaled typical-white estimate.
+- **Recommendation:** Update `designs/d18650/report/build_section.py:85-86` to state that stern white is modelled with the opaque cap on the lowest brightness group, and rebuild the report.
+
+---
+
+#### AG-62 — `d18650/report/section.md` Summary states fully diffusing walls give `4.3–7.0 cd` and "just passes", contradicting its own Visibility table (`4.00 cd` at 35%)
+- **Severity:** Medium
+- **Side A (`section.md` Summary):**
+  - `designs/d18650/report/section.md:25` — `"with a fully diffusing tube wall it gives 4.3–7.0 cd and just passes."`
+- **Side B (`section.md` Visibility table & review docs):**
+  - `designs/d18650/report/section.md:103-105` (updated 2026-12-13 for the opaque cap) — fully diffusing walls give `6.83 cd` (75%), `5.22 cd` (50%), and **`4.00 cd` (35%)** at 25 °C.
+  - `designs/d18650/review/REVIEWS.md:114` (`DO-3`) & `designs/d18650/review/heat_and_brightness_2026-12-10.md:9` — explicitly state `"a fully diffusing 35 % wall no longer reaches 4.3 cd at 25 °C"`.
+- **Which side is right and why:** The Visibility table (`:103-105`) and `DO-3` reflect the 2026-12-13 opaque-cap simulation (`results_brightness.json`); `:25` still quotes the pre-cap `4.3–7.0 cd` range.
+- **Recommendation:** Update `designs/d18650/report/section.md:25` to `4.0–6.8 cd` (passing on 50% and 75% fully diffusing walls, falling just below 4.3 cd on the 35% wall).
+
+---
+
+#### AG-63 — `RowKraft/combined/fab/parts_sourcing.md` states `"R1 and R2 33 ohm"` for a bow light (`R1` is `47 ohm`)
+- **Severity:** Medium
+- **Side A (`parts_sourcing.md` intro):**
+  - `designs/RowKraft/combined/fab/parts_sourcing.md:14` — `"A bow light is the common parts plus D1-D12 (green and red), R1 and R2 33 ohm."`
+- **Side B (same file tables & BOM):**
+  - `designs/RowKraft/combined/fab/parts_sourcing.md:53-54, 111, 147-148` and `designs/RowKraft/combined/fab/bom.csv:8-9` — specify **`R1 = 47 ohm`** (`Vishay MBA02040C4709FCT00`) and **`R2 = 33 ohm`** (`YAGEO MF0207FTE52-33R`).
+- **Which side is right and why:** `R1 = 47 ohm` and `R2 = 33 ohm` (confirmed by `RX-6`, `bom.csv`, `netlist.md`, and the line items in `parts_sourcing.md` itself). `:14` is a typo from when `R1` was changed.
+- **Recommendation:** Change `designs/RowKraft/combined/fab/parts_sourcing.md:14` to `"R1 47 ohm and R2 33 ohm"` and rebuild `Parts Sourcing.pdf`.
+
+---
+
+#### AG-64 — `RowKraft/README.md` and RowKraft BOM `Alternate` notes retain stale `R1 = 27 ohm`, old currents, `gen/build.py`, `runtime_model.py`, and dropped `push` build
+- **Severity:** Medium
+- **Side A (stale text):**
+  1. `designs/RowKraft/README.md:92` — `"The JLCPCB build keeps the TOGIALED green and 27 ohm (C119144)"`; the same stale `"with R1 27 ohm"` appears in the `Alternate` column of `D1..D6` in `designs/RowKraft/combined/fab/bom.csv:4`, `designs/RowKraft/combined_usbc/fab/bom.csv:4` (and `usbb/bom.csv`, `sealed/bom.csv`).
+  2. `designs/RowKraft/README.md:93` — `"red runs at about 23 mA, green about 7 mA"`.
+  3. `designs/RowKraft/README.md:96` — `"Running it [gen/build.py] again would overwrite these part numbers"`.
+  4. `designs/RowKraft/README.md:127` — `"the script itself [runtime_model.py] still prints the 15 ohm case"`.
+  5. `designs/RowKraft/combined_usbc/fab/bom.csv:15` (`SW1` `Alternate`, also in `usbb/` and `stern/` BOMs) — `"latching push button in the SW2 holes (push build)"`.
+- **Side B (current design & files):**
+  1. `designs/RowKraft/README.md:21`, `designs/RowKraft/combined/fab/jlcpcb/bom.csv:6`, `designs/RowKraft/combined/fab/bom.csv:8`, and `designs/RowKraft/review/REVIEWS.md:46` (`RX-7`) — JLCPCB build uses **`47 ohm` (`C119150`)**.
+  2. `designs/RowKraft/README.md:91` (`"about 9-11 mA through R2 = 33 ohm"`) and `:127` (`"red 11.0 mA per LED, green 3.5 mA"`) — `23 mA / 7 mA` were the original `15 Ω / 27 Ω` currents.
+  3. `designs/RowKraft/README.md:7, 135` and `REVIEWS.md:32` (`RR-6`) — `gen/build.py` now refuses to run.
+  4. `designs/RowKraft/README.md:142` and `help.txt` (`RowKraft/sim/runtime_model.py`) — `--build original|bow|jlcpcb|stern` prints all four builds by default.
+  5. `designs/RowKraft/combined_usbc/fab/bom.csv:16` (the very next line) — `"The push-button build was dropped on 2026-12-12"`.
+- **Which side is right and why:** Side B is right in all five cases; Side A consists of leftover paragraphs from before `RR-6`, `RX-6`, `RX-7`, and the `push` build removal.
+- **Recommendation:** Update `designs/RowKraft/README.md:92-96, 127` and remove the stale `with R1 27 ohm` and `(push build)` notes from the RowKraft BOM CSVs.
+
+---
+
+#### AG-65 — `RowKraft/combined/board.json` and `RowKraft/review/REVIEWS.md` Design table contradict committed quotes, KiCad 10 conversion, and routing
+- **Severity:** Medium
+- **Side A (stale status):**
+  - `designs/RowKraft/combined/board.json:5` — `"Not quoted, not built."`
+  - `designs/RowKraft/review/REVIEWS.md:17, 19` — `"State on 2026-12-12"`: `"Generated by script (KiCad 7 files, autorouted); reviewed once. Not built"`.
+- **Side B (current records):**
+  - `designs/RowKraft/combined/fab/quote.md:3-19` — records three JLCPCB assembly quotes (latest `$123.21` on 2026-12-12 15:00) plus a bare-board quote.
+  - `designs/RowKraft/review/REVIEWS.md:32-34` (`RR-6`, `RR-8`) and `:50-56` (`RX-11` to `RX-17`) — record KiCad 10 conversion, retirement of `gen/build.py`, copper hand-traced from Water Buffalo, and the `combined_usbc` variant with JLCPCB (`$134.69`) and OSH Park quotes.
+- **Which side is right and why:** Side B is right; the two summary lines were never updated after the initial commit.
+- **Recommendation:** Update `designs/RowKraft/combined/board.json:5` and `designs/RowKraft/review/REVIEWS.md:17, 19`, and rebuild the review summary PDF.
+
+---
+
+#### AG-66 — Top-level `README.md` is stale on design count, laid-out boards, `ai_human_review.md` date range, and `requirements.txt` contents
+- **Severity:** Medium
+- **Side A (`README.md`):**
+  - `README.md:32` — `"There are two so far: d18650/ runs from a replaceable 18650 cell, and preliminary/ from an 1800 mAh LiPo pouch."`
+  - `README.md:49` — `"These are the only boards with a schematic and layout so far."`
+  - `README.md:22` — `"common/ai_human_review.md — how the work was split between human and AI (Dec 5 to 11, 2026)"`.
+  - `README.md:27` — `"requirements.txt — Python packages for the scripts (numpy, matplotlib)"`.
+- **Side B (actual repository):**
+  - `designs/README.md:29-35` — lists **four** designs (`d18650/`, `preliminary/`, `RowKraft/`, `updatedSimple/`) and **six** laid-out KiCad boards (`d18650/combined`, `preliminary/combined`, `RowKraft/combined`, `RowKraft/combined_usbc`, `updatedSimple/combined`, `updatedSimple/combined_smt`).
+  - `common/ai_human_review.md:11` — covers **Dec 5, 11:11 am to Dec 13, 9:01 am, 2026**.
+  - `requirements.txt:1-6` — lists six packages: `numpy`, `matplotlib`, `numba`, `pillow`, `pymupdf`, `pypdf`.
+- **Which side is right and why:** Side B reflects the tracked repository contents.
+- **Recommendation:** Update `README.md` lines 22, 27, 32, and 49 to match `designs/README.md`, `ai_human_review.md`, and `requirements.txt`.
+
+---
+
+#### AG-67 — `preliminary/combined/kicad/boatlight.kicad_pcb` title block still states `6x red` and `2x TPS61165`, contradicting the board and `PR-S11` ("Fixed")
+- **Severity:** Medium
+- **Side A (PCB title block & `PR-S11`):**
+  - `designs/preliminary/combined/kicad/boatlight.kicad_pcb:16` — `(comment 3 "B.Cu (PORT): 6x red S2-2835 625nm, 3x white LM301H, 2x USB-C IPX8, TP4056, 2x TPS61165")`.
+  - `designs/preliminary/review/REVIEWS.md:40` (`PR-S11`, `Fixed`) & `designs/preliminary/review/design_review_2026-12-08.md:46` — mark title-block comments as `Fixed` (leaving only date/revision open under `PR-F8`).
+- **Side B (board schematic/netlist & references):**
+  - `designs/preliminary/combined/kicad/netlist.md` and `designs/preliminary/References.md:75` — the board has **8x** red S2-2835 LEDs (after `PR-S2` added D32 and D33) and **3x** TPS61165 drivers (`U2`, `U3`, `U4`).
+- **Which side is right and why:** The schematic and netlist (`8x red`, `3x TPS61165`) are right; `PR-S11` (commit `961c439`) ran immediately before `PR-S2` (commit `752566b`) added D32 and D33, and the `2x TPS61165` count was missed.
+- **Recommendation:** Note the stale title-block comment under `PR-F8` (or reopen `PR-S11`), and update comment 3 through KiCad / `board_apply.py` if `preliminary` is ever revised for fabrication.
+
+---
+
+#### AG-68 — `d18650/design.json` contradicts itself on BT1's 3D model and states tube length is unmeasured
+- **Severity:** Low
+- **Side A (`design.json`):**
+  - `designs/d18650/design.json:129` (`battery.holder_placement`) — `"3D model: the KiCad Keystone 1042 STEP, rotated 180 degrees, used as a stand-in (MYOUNG supplies none; same body and pad spacing)."`.
+  - `designs/d18650/design.json:120` (`enclosure.cylinder.source`) — `"length 115 an estimate, not yet measured"`.
+- **Side B (same file & enclosure measurements):**
+  - `designs/d18650/design.json:199` (`manufacturing.placement`) — `"BT1's 3D model replaced the same day [2026-12-09] with a project VRML model of the MYOUNG holder (3dmodels/BatteryHolder_MYOUNG_BH-18650-B1BA002.wrl, built from the drawing), so renders no longer show the Keystone 1042 stand-in's two extra posts"` (confirmed present in `files.txt`).
+  - `common/enclosure/tube_measurements_2026-12-12.md:14-16` — measured tube outside length `113.5 ± 0.25 mm` cap off (`117.6 ± 0.25 mm` cap on), while noting inside length (`A4`) is still unmeasured.
+- **Which side is right and why:** `design.json:199` and `tube_measurements_2026-12-12.md` are current.
+- **Recommendation:** Update `design.json:129` to reference `3dmodels/BatteryHolder_MYOUNG_BH-18650-B1BA002.wrl`, and clarify `:120` as `"inside length 115 an estimate (outside measured 113.5 mm cap off, 117.6 mm cap on)"`.
+
+---
+
+#### AG-69 — Minor `updatedSimple` runtime / candela rounding mismatches against `sim/results_runtime.json` (and `rowkraft_original` `7.3` vs `7.4 h`)
+- **Severity:** Low
+- **Side A:**
+  - `designs/updatedSimple/combined_smt/board.json:4` — gives `5.3 h` (4-hr mode) and `10.8 h` (8-hr mode).
+  - `designs/updatedSimple/README.md:57` — gives `17.5 cd` at 4 h in 4-hour mode.
+  - `designs/updatedSimple/README.md:43` & `designs/updatedSimple/sim/results_runtime.json:253` — give **`7.3 h`** for `rowkraft_original`.
+- **Side B:**
+  - `designs/updatedSimple/sim/results_runtime.json:325, 405` (and `updatedSimple/design.json:6`, `README.md:39-40`, `REVIEWS.md:46, 58`) — give **`5.4 h`** and **`10.9 h`**.
+  - `designs/updatedSimple/sim/results_runtime.json:443` & `designs/updatedSimple/README.md:40` — give **`17.6 cd`** red at 4 h (`17.7 cd` green).
+  - `designs/RowKraft/README.md:127` & `designs/RowKraft/review/REVIEWS.md:27, 68` — give **`7.4 h`** for `rowkraft_original` (because `RowKraft/sim/runtime_model.py` steps at `dt=30 s` whereas `updatedSimple/sim/runtime_model.py` steps at `dt=60 s`).
+- **Which side is right and why:** `results_runtime.json` (`5.4 h`, `10.9 h`, `17.6 cd`) is the script output; the `7.3` vs `7.4 h` difference is a 0.1 h discretization artefact between the two runtime scripts.
+- **Recommendation:** Update `combined_smt/board.json:4` (`5.4 h`, `10.9 h`) and `updatedSimple/README.md:57` (`17.6 cd`); optionally align `dt` in `updatedSimple/sim/runtime_model.py` with `RowKraft/sim/runtime_model.py` so both print the same `rowkraft_original` runtime.
+
+---
+
+#### AG-70 — `updatedSimple` `F1` clearance note cites stale neighbors (`"against D7 and D27"`) after LEDs moved to the bow edge
+- **Severity:** Low
+- **Side A (stale clearance note):**
+  - `designs/updatedSimple/README.md:88` and `designs/updatedSimple/combined/fab/bom.csv:9` (`Alternate`) — `"body not checked against D7 and D27"`.
+- **Side B (current placement):**
+  - `designs/updatedSimple/combined/fab/jlcpcb/cpl.csv` — `F1` is at `(147.00, -78.95)` beside `D26`, `BT1`, and `J2`, whereas after commit `5291665` moved the LEDs to the bow edge, `D7` is at `(107.40, -83.94)` (~40 mm away) and `D27` is at `(117.50, -106.58)` (~40 mm away).
+- **Which side is right and why:** `cpl.csv` reflects the current board layout.
+- **Recommendation:** Update the `F1` clearance note in `designs/updatedSimple/README.md:88` and `designs/updatedSimple/combined/fab/bom.csv:9` to reference its actual neighbors (`D26`, `BT1`, `J2`) or remove the obsolete warning if already verified.
+
+---
+
+#### AG-71 — `updatedSimple/sim/runtime_model.py` `--help` docstring and fuse comment contradict `design.json` and current BOMs
+- **Severity:** Low
+- **Side A (`runtime_model.py`):**
+  - `designs/updatedSimple/sim/runtime_model.py:21` (`help.txt:1707`) — `"The variants are the builds in ../design.json (\"builds\")"`.
+  - `designs/updatedSimple/sim/runtime_model.py:70` — `R_FUSE = 0.20  # PTC fuse F1, Bourns MF-R110: 0.10-0.31 ohm`.
+- **Side B (`design.json` & BOMs):**
+  - `designs/updatedSimple/design.json` — has no `"builds"` key (the script hardcodes its variants in `VARIANTS` and reads `smt_variant.json`).
+  - `designs/updatedSimple/combined/fab/bom.csv:9` uses **Bourns MF-R185** (`C208484`), and `designs/updatedSimple/combined_smt/fab/jlcpcb/bom.csv` uses **Littelfuse 1812L200/16GR** (`C3755779`), not `MF-R110`.
+- **Which side is right and why:** `design.json` and the BOMs reflect the actual design; the docstring and comment were never updated after `F1` was upsized and `design.json` was structured.
+- **Recommendation:** Update the docstring at `runtime_model.py:21` to name `VARIANTS` / `smt_variant.json`, and update the comment at `:70` (clarifying whether `0.20 Ω` is kept as a conservative post-trip/aged allowance for `MF-R185` / `1812L200`).
+
+---
+
+#### AG-72 — Broken file path in `RowKraft/review/review_2026-12-12.md`, omitted documents in index READMEs, and minor internal count mismatch
+- **Severity:** Low
+- **Locations:**
+  1. `designs/RowKraft/review/review_2026-12-12.md:22` references deleted path `designs/assemblyRequired/sim/runtime_model.py` (moved to `designs/RowKraft/sim/runtime_model.py`; `designs/RowKraft/review/REVIEWS.md:27, 68` already note the move).
+  2. `designs/d18650/review/README.md:1-11` omits `radio_noise_2026-12-11.md`, which is tracked in the same folder (`files.txt`).
+  3. `common/enclosure/README.md:5-12` omits `switch_lever_height_2026-12-12.md` (tracked in the same folder), and `:12` states `"(pure Python, no packages, except photo_uniformity.py)"` while `:30` states `photo_brightness.py` also `"(needs numpy and Pillow)"`.
+  4. `designs/d18650/sim/README.md:42` says `"all five light results files were run again (brightness, screens, range_levels, match_ntc; thermal does not use it)"` — states five, lists four.
+- **Which side is right and why:** The tracked filesystem (`files.txt`) and the specific per-script note at `common/enclosure/README.md:30` are right.
+- **Recommendation:** Add a parenthetical note on the moved path in `review_2026-12-12.md:22`, add the two omitted files to their index READMEs, fix `common/enclosure/README.md:12` to include `photo_brightness.py`, and change `"five"` to `"four"` in `designs/d18650/sim/README.md:42`.
+
+---
+
+#### AG-73 — Stale `updated:` front matter, simulation last-run dates, and `1.09` vs `1.08` ratio in review summaries
+- **Severity:** Low
+- **Side A (stale dates & figure):**
+  - `common/SharedReviewSummary.md:4` — `updated: 2026-12-11`, despite 2026-12-12 (`CS-3`, `CM-6`) and 2026-12-13 (`AG-45` to `AG-51`) entries in `:35, 44-47`.
+  - `designs/d18650/review/REVIEWS.md:4` (`updated: 2026-12-11`), `:17` (`State on 2026-12-10`), and Appendix Simulations table `:157, 160, 162, 163` (`Last run: 2026-12-11` for `paths.py`, `thermal.py`, `range_levels.py`, `match_ntc.py`), plus `:162` (`"1.09 with the jumper"`).
+- **Side B (actual commit dates & current JSON):**
+  - `git_log.txt` — `aec3533`, `147b109`, `0d5a0d4` reran `paths.py`, `thermal.py`, `range_levels.py`, and `match_ntc.py` on **2026-12-13** (after the measured tube diameter, opaque cap, and `DL-28` QR-code via removals).
+  - `designs/d18650/sim/results_range_levels.json:332` and `designs/d18650/report/section.md:148` — green-over-red dead ahead at 25 °C with the 8-hour jumper is **`1.08`** (not `1.09`).
+- **Which side is right and why:** The git log, `results_range_levels.json:332`, and `section.md:148` are right.
+- **Recommendation:** Update the `updated:` dates, `State on` heading, `Last run` dates, and `1.09` → `1.08` in `common/SharedReviewSummary.md` and `designs/d18650/review/REVIEWS.md`, then regenerate the PDFs with `python report/review_summary.py`.
+
+---
+
+### Checked and Found Consistent
+
+The following areas were systematically cross-checked and found consistent at commit `06723eb` (plus `uncommitted.diff`):
+
+1. **`board_commit.txt` stamps against git history:** All three stamped boards match `common/fab/fab_outputs.py`'s `design_files()` rules against `git_log.txt` — `designs/d18650/combined/fab/jlcpcb/board_commit.txt` (`59848f5`), `designs/updatedSimple/combined/fab/jlcpcb/board_commit.txt` (`4d55efb`), and `designs/updatedSimple/combined_smt/fab/jlcpcb/board_commit.txt` (`4d55efb`, unaffected by `e7d6906` deleting `fab/stern/bom.csv` because `fab_outputs.py` globs existing files).
+2. **BOM vs `netlist.md` parity across all six laid-out boards:** Part counts, designators, values, footprints, LCSC numbers, and MPNs match their schematics across `d18650/combined` (126 BOM/CPL parts + 10 FID/TP = 136 netlist parts; 42 BOM lines, 40 unique LCSC numbers), `preliminary/combined` (90 BOM/CPL + 10 FID/TP = 100 netlist; 33 lines, 32 unique LCSC), `RowKraft/combined` and `RowKraft/combined_usbc` (including `variant_of.differs` refs/nets), `updatedSimple/combined` (40 JLCPCB + 4 hand/unfitted = 44 netlist), and `updatedSimple/combined_smt` (44 JLCPCB + 4 hand/unfitted = 48 netlist).
+3. **`cpl.csv` designators and positions:** Checked against board coordinate frames and documented exceptions (`d18650` J1/J2 `Y -6.33` / `180°` offsets, hand-corrected rotations, and `updatedSimple` D13 pad-midpoint Y `-55.00 mm`). No orphaned or missing designators.
+4. **`d18650` `quote_lines.json` and split-board (`nav`, `stern`) `board.json`:** `quote_lines.json` totals (124 parts, 39 part numbers, 354 joints, `$130.10` parts) plus `added_after_quote` (`R45`, `R46`, +1 part number, +4 joints) match `d18650/report/section.md:164-166` (`126 / 40 / 358`, `107 / 38 / 315`, `83 / 36 / 257`), and `nav/board.json` properly retains `R46` (on J3) while excluding `R45` (on J4).
+5. **Simulation JSONs vs documentation (`d18650` and `preliminary`):** `d18650/sim/results_{drivers,drivers_umw_pfet,ringing,emi,thermal,paths,screens,match_ntc,cases_swap*}.json` match the values reported in `d18650/sim/README.md`, `radio_noise_2026-12-11.md`, `iso_19009_2026-12-10.md`, `power_paths_2026-12-09.md`, and `heat_and_brightness_2026-12-10.md`; `preliminary/sim/results_{drivers,thermal}.json` match `preliminary/sim/README.md` and `heat_and_battery_2026-12-10.md`.
+6. **AI review scorecard and cross-references:** All counts in `common/SharedReviewSummary.md:44-47` (`30`, `14`, `16`, `7` and breakdowns) match the individual verdicts in `common/antigravity_review_response.md` (`AG-1` to `AG-51`) and `common/fable_review_response.md` (`FR-1` to `FR-14`). `d18650/References.md` and `preliminary/References.md` LCSC/MPN listings match their BOMs and netlists.
+7. **Documented CLI commands and flags vs `help.txt`:** Script paths, positional arguments, and flags quoted in `README.md`, `AGENTS.md`, `designs/d18650/sim/README.md`, `designs/preliminary/sim/README.md`, `common/enclosure/README.md`, and `common/enclosure/enclosure_test_plan.md` exist and match the scripts' `--help` output (aside from the stale docstring in `updatedSimple/sim/runtime_model.py`, `AG-71`).
+
+### Prompt
+
+````text
+You are checking the git repository at C:\Users\Jim\repos\rowing_lights (commit 06723eb on main, plus small uncommitted edits to README.md, designs/updatedSimple/README.md and designs/updatedSimple/combined/fab/quote.md) for CONSISTENCY. Do not modify, create or delete any file inside that repository, and do not run git commands that change it.
+
+The repository holds hardware designs for rowing-shell navigation lights (designs/d18650, designs/updatedSimple, designs/preliminary, RowKraft), their fab files, simulations, reviews and a PDF report. Start with README.md, AGENTS.md, designs/README.md and REVIEWS.md.
+
+Find places where two parts of the repository disagree, for example:
+1. Figures that appear in more than one place: part counts, joint counts, quote totals and dates, costs, currents, brightness, battery life, board dimensions, LED counts and positions (design.json, board.json, quote.md, quote_lines.json, report/section.md, review summaries, common/SharedReviewSummary.md, READMEs, AGENTS.md).
+2. Fab files against the design: bom.csv (LCSC and MPN) against netlist.md / the schematic; cpl.csv designators and positions against the board (allowing for the hand-corrected rotations and the J1/J2 offsets AGENTS.md describes); board_commit.txt against git history; variants against their base (designs/README.md "Variants").
+3. Review records: finding IDs, statuses and verdicts that disagree between review files, responses and summaries; findings marked fixed that the files contradict; broken cross-references, anchors and links between Markdown files; file names mentioned in docs that do not exist.
+4. Documentation against code: script names, options and commands quoted in README.md, AGENTS.md and sim/README.md files against the scripts' actual --help (you may run them with --help only); stated results against the sim/results_*.json files.
+5. Anything else that is stale or contradictory.
+
+Ignore pure wording and style. Do not report generated files (netlist.md, PNG pictures, PDFs) as merely out of date unless you can show a real mismatch. IMPORTANT: do not run any shell or terminal command at all: a command makes this headless run fail. Use only your file read, list and search tools. What you would need a shell for is already in the scratchpad folder: git_log.txt (last 60 commits with changed files), uncommitted.diff, files.txt (git ls-files), and help.txt (the --help output of every Python script; an import error there such as "No module named" is an artefact of how it was collected, not a finding). Work space if you need it: C:/Users/Jim/AppData/Local/Temp/claude/s/143522686599/scratchpad/ag/work.
+
+Output: write your report as Markdown to C:/Users/Jim/AppData/Local/Temp/claude/s/143522686599/scratchpad/ag/review.md. Start it with the model name and reasoning effort level you ran at (as far as you know them), the commit and your method. Number findings AG-52, AG-53, ... For each: a short title, severity (High / Medium / Low / Info), the files and lines on each side of the disagreement with the exact values, which side you think is right and why, and a recommendation. Say plainly what you checked and found consistent. Also print a one-paragraph summary to stdout.
+````
 
 ---
 

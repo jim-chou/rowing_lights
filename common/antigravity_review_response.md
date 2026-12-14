@@ -6,9 +6,61 @@ Claude's checks of the findings in [antigravity_review.md](antigravity_review.md
 
 | Date | Response to | Findings | Checked against |
 | --- | --- | --- | --- |
+| 2026-12-14 | [Repository consistency check](#2026-12-14-repository-consistency-check) | AG-52 to AG-73 | `5504b6b` (updatedSimple after `8709a4a`, its boards renamed `bow` and `bow_smt`) |
 | 2026-12-13 | [updatedSimple battery and LED placement](#2026-12-13-updatedsimple-battery-and-led-placement) | AG-45 to AG-51 | `a9b8e08`, then `0768ea4` |
 | 2026-12-10 | [d18650 final review before the prototype order](#2026-12-10-d18650-final-review-before-the-prototype-order) | AG-31 to AG-44 | `99999e4` plus uncommitted changes |
 | 2026-12-10 | [Both designs](#2026-12-10-both-designs) | AG-1 to AG-30 | `04a7c3e` |
+
+---
+
+<a id="2026-12-14-repository-consistency-check"></a>
+
+## 2026-12-14: Repository consistency check (AG-52 to AG-73)
+
+Claude's check of the 22 findings (AG-52 to AG-73) in [Antigravity's review](antigravity_review.md#2026-12-14-repository-consistency-check), made on 2026-12-14 against `5504b6b`, ten commits after the reviewed `06723eb`. Every cited file was opened and every quoted value read again; the cost crossovers were recomputed with `report/cost_model.py`'s own functions, and DRC was run on copies of both updatedSimple boards. Nothing was measured on hardware.
+
+### Summary
+
+- **No finding was wrong, and none changed a board.** 13 are right and 9 partly right: the mismatch is real in each, but in the partly right ones a figure, a citation or a suggested fix is off, or one of several sub-claims is a dated record that should stay.
+- **What they are:** text left behind by later changes. updatedSimple moved fastest (charger, fuse, LED placement, the mode jumper, a new board) and has the most: its `REVIEWS.md` still described the IP2312U charger, and `designs/README.md` labelled the two IP2312U quotes as TP4056 ones. The others: d18650's cost chart and summary still quoted crossovers and per-boat costs from before the 35 % duty; RowKraft's notes still had the 27 ohm R1 and the dropped push-button build; the top-level README still said there were two designs.
+- **One root cause found:** `report/cost_model.py` checked and rewrote a chart's rows but not its title or markers, and its preliminary text template called Option B "cheapest" from the boat count where it only beats RowKraft. Both fixed in the script.
+- **The red LED polarity (AG-52) is right the way updatedSimple has it;** the d18650 note that disagreed had not read the datasheet. JLCPCB's preview of the bow/stern board showed the anode on the large pad. What is still unchecked is the inner column of reds on `bow_smt` (D20 to D25, rotation 0), which no preview has shown yet.
+- **What it missed:** the new bow/stern board (`combined_smt_bowstern`, $158.17) was absent from `designs/README.md`, and updatedSimple's `REVIEWS.md` had no row for the TP4056 change at all. It ran before that board was merged, so only the second counts.
+
+### Findings
+
+| Finding | Verdict | Analysis | Action |
+| --- | --- | --- | --- |
+| AG-52 Red LED C17189008: footprint polarity contradicts between updatedSimple and d18650 | **Partly right** | The contradiction is real: `d18650/review/led_requirements_2026-12-13.md` says the footprint would change to the plain one, and says its datasheet was not read. But the risk is the other way round from the review's: updatedSimple's `LED_PLCC_2835_REV` is the one the evidence supports, since JLCPCB's preview of the bow/stern board showed "+" on the large pad. Not previewed: `bow_smt`'s inner reds D20 to D25 at rotation 0 | Dated note in the d18650 file; the D20 to D25 preview check stays open in updatedSimple's README |
+| AG-53 d18650 cost chart: title and markers contradict its rows | **Right** | Title and markers say 11, 13 and 17 boats; the model gives 12 ($75.70 against $76.68), 14 ($76.42 against $76.55) and 21 ($65.32 against $65.49), as do the chart's rows and `section.md`. `cost_model.py` never checked the title or markers, so it reported the chart as matching | Fixed, and `cost_model.py` now covers them |
+| AG-54 `designs/README.md` calls the IP2312U quotes TP4056 quotes | **Right** | $169.40 and $144.93 are the 14:10 and 14:25 quotes with the IP2312U; the TP4056 through-hole board was quoted at $150.84 (22:55) and the surface-mount one not since | Fixed |
+| AG-55 updatedSimple `REVIEWS.md` describes the old charger and review state | **Right** | "UR- none yet" above UR-1 to UR-5; the IP2312U at 1.35 A and MF-R250 in the design row and UX-7; the change log stops at `bec306d`. Also missed by the review: no UX row records the TP4056 change, and UX-2 still reads IP2312U, Done | Fixed |
+| AG-56 RowKraft `combined_usbc` said to have no gerbers or quote | **Right** | Its gerbers, BOM, CPL and $134.69 quote (RX-16) and the OSH Park price (RX-17) are committed. Two details: "five builds" is not clearly wrong (four `builds` plus the JLCPCB list), and the switch field is `push_button`, whose manufacturer should be C&K, not E-Switch | Fixed |
+| AG-57 `bow_smt` re-quote estimate and brightness ratios out of date | **Partly right** | The text ("$20 cheaper", "about $130", "about half ... 40 %") is out of date, and 17 lines and 44 parts is right. Its own estimate of about $164 is not: the reds' real price on the bow/stern quote is about $19 a board-set above the old ones, not $27.50, which puts the board at about $155 for 10, a little more than the through-hole board | Fixed, with about $155, not re-quoted |
+| AG-58 TP4056 quote contradicted in four places | **Partly right** | `design.json`, `board.json` and the README still said the TP4056 build was unquoted and U1 unpreviewed: out of date. The "about $35.00" is not: it sits in the dated OSH Park estimate built on the MCP73831 list. The 20.8 for 21.1 cd green is a real slip, wrong when written | Fixed, the $35.00 left as it is |
+| AG-59 DRC count 6 against 8; MF-R250 in `board.json` | **Right** | DRC on copies: 8 `pth_inside_courtyard` errors on the through-hole board (6 under J1, plus D13's two leads), 6 on the surface-mount one. The BOM has the MF-R185 | Fixed |
+| AG-60 Out-of-date cost figures in d18650 and preliminary text | **Partly right** | d18650: right ($80.43 and $89.76 at 10 boats, $57.37 and $51.84 at 50, B beats RowKraft at 14). preliminary: right that B is not cheapest until 14 (by $0.02 at 13), but its `section.md:183` compares B with RowKraft only and is right at 13. The wrong preliminary sentence is generated by `cost_model.py` | Fixed, the template in `cost_model.py` too |
+| AG-61 d18650 overview row: stern white "scaled, not modelled" | **Right** | `build_section.py` still printed it; the figure is modelled with `sim/screens.py`. The key name it cites (`white_cd_basis`) does not exist; the text is the `source` field | Fixed |
+| AG-62 d18650 summary: "4.3–7.0 cd and just passes" | **Right** | The table gives 6.83, 5.22 and 4.00 cd with the cap; 4.3–7.0 is from before it | Fixed |
+| AG-63 RowKraft sourcing note: "R1 and R2 33 ohm" | **Right** | R1 is 47 ohm in the same file's tables and the BOM | Fixed in the Markdown. `Parts Sourcing.pdf` still has the old line: no script in the repository builds it (it was printed from custom HTML), and the report's styles would change its layout |
+| AG-64 RowKraft README and BOM notes: 27 ohm R1, old currents, retired scripts, the push build | **Right** | All five checked. The R1 row's "Was 27 ohm ... (RX-7)" history and the dated change log stay | Fixed |
+| AG-65 RowKraft `board.json` and `REVIEWS.md`: "not quoted", "KiCad 7, autorouted" | **Partly right** | "Not quoted" and the design row are out of date. `board.json`'s same line already recorded the KiCad 10 conversion and the traced copper, so that part does not hold | Fixed |
+| AG-66 Top-level README: two designs, the only laid-out boards, dates, packages | **Right** | Four designs; more laid-out boards (seven with the bow/stern one); `ai_human_review.md` runs to Dec 13; `requirements.txt` has six direct packages | Fixed |
+| AG-67 preliminary board title block: "6x red, 2x TPS61165" | **Right** | The board has 8 red and 3 TPS61165; the "2x" was wrong even when PR-S11 was marked fixed | PR-S11 reopened; the title block to be corrected with `board_apply.py` when the board is next revised |
+| AG-68 d18650 `design.json`: BT1's 3D model, tube length | **Partly right** | The 3D model text names the Keystone stand-in, replaced on 2026-12-09: right. The 115 mm is the inside length, still unmeasured, so not wrong | Fixed; the length clarified |
+| AG-69 updatedSimple run-time and candela rounding | **Partly right** | 5.3 and 10.8 h against 5.4 and 10.9 h in the results: right. 17.5 cd is the `--search` figure (coarser step), and 7.3 against 7.4 h comes from two models with different steps: not errors | The hours fixed |
+| AG-70 Fuse note: "not checked against D7 and D27" | **Right** | Both are about 40 mm away since the LEDs moved. Its neighbours are D26 and the holder; J2, which the review names, is 23 mm away | Fixed |
+| AG-71 `runtime_model.py` docstring and fuse comment | **Partly right** | Both out of date. Its surface-mount fuse number is wrong: C18198340, not C3755779 | Fixed |
+| AG-72 A dated path, two index omissions, a count | **Partly right** | Three of four right. The `assemblyRequired` path in the dated 2026-12-12 review was right when written and stays | Fixed, the dated review left |
+| AG-73 `updated:` and last-run dates; 1.09 against 1.08 | **Right** | The 1.09 is only in d18650's `REVIEWS.md` | Fixed |
+
+### Prompt
+
+The user's request:
+
+```text
+have ag run consistency check on repo
+```
 
 ---
 

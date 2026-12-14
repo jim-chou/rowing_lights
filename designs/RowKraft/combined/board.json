@@ -2,7 +2,7 @@
   "name": "combined",
   "title": "RowKraft Beacon board",
   "description": "The whole light on one board: 6 red LEDs on the USB face (F.Cu), 6 green on the battery face (B.Cu), MCP73831-type charger, USB-B socket, lid-pressed lever switch and a 1000 mAh pouch cell.",
-  "status": "Placed from photographs 2026-12-12; converted to KiCad 10 the same day, generator retired; RR-8 the same day: six LEDs, U1 and R1-R4 turned, C1 and C2 swapped, 3.7 mm corners, tracks copied from the Water Buffalo board (hidden parts inferred). Fab files in combined/fab. Not quoted, not built.",
+  "status": "Placed from photographs 2026-12-12; converted to KiCad 10 the same day, generator retired; RR-8 the same day: six LEDs, U1 and R1-R4 turned, C1 and C2 swapped, 3.7 mm corners, tracks copied from the Water Buffalo board (hidden parts inferred). Fab files in combined/fab. Quoted at JLCPCB (latest 2026-12-12 15:00, $123.21 for 10 assembled, fab/quote.md); not built.",
   "per_boat": 1,
   "kicad": "kicad/RowKraft.kicad_pro",
   "generator_retired": "../gen/build.py (KiCad 7; retired 2026-12-12, RR-6)",

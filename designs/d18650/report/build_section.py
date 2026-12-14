@@ -11,7 +11,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -82,8 +82,9 @@ def summary(ctx):
                             f"{w['string_mA']} mA each ({w['total_mA']} mA)"),
             "Dead ahead (red, green) and astern (white)": (
                 f"75% forward-scattering wall: red {r['dead_ahead_cd']} cd (red taken warm), green about "
-                f"{g['dead_ahead_cd']} cd (at {g['dead_ahead_mA']} mA), white roughly {w['dead_astern_cd']} cd "
-                f"(scaled, not modelled). Dimmest grade red, typical white"),
+                f"{g['dead_ahead_cd']} cd (at {g['dead_ahead_mA']} mA), white about {w['dead_astern_cd']} cd "
+                f"(modelled with sim/screens.py: least over the 135° stern arc, opaque cap, lowest brightness group). "
+                f"Dimmest grade red"),
             "Runtime": (f"Nav {rng(kf['nav'])}, stern {rng(kf['stern'])}, on a {kf['cell']['reference'].split(',')[0]}; "
                         f"nav misses its {kf['nav']['target_h']} h target"),
             "Maturity": maturity,

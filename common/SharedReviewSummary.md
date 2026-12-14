@@ -1,7 +1,7 @@
 ---
 doc: design-reviews-summary
 scope: common
-updated: 2026-12-11
+updated: 2026-12-14
 human_version: "Shared Review Summary.pdf"
 generator: "python report/review_summary.py"
 ---
@@ -31,7 +31,7 @@ Editing rules, ID prefixes and project conventions are in the repo-root [REVIEWS
 | CM-2 | Fixed | 2026-12-09 | Feeder-loading fee misread | The fee is $1.55 per part number loaded on a feeder, Basic or Extended. Preliminary feeder counts: 31 combined, 28 nav, 26 stern | commit ce04e1e |
 | CM-3 | Done | 2026-12-09 | 18650 cell price | NCR18650GA at $3.94 from Li-ion Wholesale (shipping about $9 + $0.035 a cell); 18650 Battery Store as fallback at $4.50–5.99 | commit 65bc758 |
 | CM-4 | Done | 2026-12-11 | Results, delivered cost per boat at 10 boats | Preliminary: A $83.15, B $87.36 (with YDL's volume battery prices, CM-7). d18650: A $81.18, B $90.64 (JLCPCB re-quote of 2026-12-10, 10:30 pm, $279.61 for 10 boards, with the new USB-C sockets, DA-26). RowKraft pair about $76.86. Since R45 and R46 were added (DA-29): A $81.45, B $90.88, by the model. With the duty rates of 2026-12-12 (CM-6): preliminary A $82.72, B $86.92; d18650 A $80.43, B $89.76 | `report/cost_model.py`, design sections |
-| CM-5 | Done | 2026-12-10 | Results, crossovers | Preliminary: A and B both beat RowKraft from about 13 boats, and B beats A from about 13. d18650: A beats RowKraft from about 12 boats, B from about 15; B beats A from about 21 | design sections |
+| CM-5 | Done | 2026-12-10 | Results, crossovers | Preliminary: A and B both beat RowKraft from about 13 boats, and B beats A from about 14. d18650: A beats RowKraft from about 12 boats, B from about 14; B beats A from about 21 | design sections |
 | CM-6 | Open | 2026-12-09 | Tariff rate | Checked 2026-12-12 (`designs/RowKraft/combined/fab/quote.md`). The model now uses 35 %, the flat rate JLCPCB collects when it ships duties paid (PCB and SMT; not refunded or topped up), which is what an individual buyer pays. The legal rate is 37.5 % (HTS 8531.90.30.00: free + 25 % List 3 + 12.5 % forced-labour duty), or 41-43.5 % under 8513.90 or 9405.99; bare 2-layer boards 12.5 % until 9 Jan 2027 (exclusion 57). Li-ion cells from China 40.9 % (was 35 %). Stencils 90 % unchanged | `designs/preliminary/report/section.md` |
 | CM-7 | Done | 2026-12-09 | Preliminary battery price | YDL's volume prices replace $5.50 at every quantity: $4.68 from 4, $4.13 from 10, $3.85 from 50, $3.30 from 100, on the batteries in the whole order. Takes $4.00 per boat off at 10 boats and $6.43 at 50 and 100 | `designs/preliminary/design.json` `battery` |
 
@@ -45,12 +45,14 @@ Every finding of an outside review is checked by Claude, with the verdict in tha
 | 2026-12-10, d18650 before the order (AG-31 to AG-44) | Neon, in the Antigravity app (named by the user; not disclosed to the agent) | 14 | 9 | 4 (AG-33, 34, 35, 41) | 1 (AG-40) | 0 | 5 (AG-31, 32, 34, 36, 41) |
 | 2026-12-10, d18650 (FR-1 to FR-16) | Fable 5.2 (`claude-fable-5-2`) | 16 | 16 | 0 | 0 | 0 | 5 (FR-1, 2, 7, 9, 11) |
 | 2026-12-13, updatedSimple holder and LED placement (AG-45 to AG-51) | Gemini 4 Neon (medium), through `agy`, Antigravity's command line | 7 | 5 | 1 (AG-47) | 1 (AG-51) | 0 | 0 (AG-48 fixed `cpl.csv`, a fab file) |
+| 2026-12-14, repository consistency check (AG-52 to AG-73) | Antigravity's default model through `agy` (not named; effort given as medium) | 22 | 13 | 9 (AG-52, 57, 58, 60, 65, 68, 69, 71, 72) | 0 | 0 | 0 (text and fab notes only; `cost_model.py` now checks chart titles and markers) |
 
 - **Gemini 4 Hydrogen:** the widest review, covering both designs. Most of it was already known. Its most useful finding was that the preliminary board's PCBWay order was out of date (AG-14). Its one wrong finding was the charger's LED pins (AG-3). It missed that red and green were on the wrong sides of the boat.
 - **Neon:** strongest on making the board: the mask and peg holes of the new USB-C sockets (AG-31, AG-32). It also found the bare supply pins on the jumpers (AG-36) and two errors in the heat model (AG-42), which Fable did not. It tended to overstate: one voltage was about 10 times too high (AG-34), and a jumper cap it said would hit a socket leg clears it by about 0.9 mm (AG-35). It also missed the wrong sides. On updatedSimple (medium effort, a narrow brief) its figures held up: the holder's clearance (AG-45) and its shadow on the green LEDs (AG-46) checked, and it caught 0.24 mm offsets in the placement file (AG-48), but it missed J2's row, 3.08 mm off in the same file, and its one speculative finding was about where the board rests (AG-51).
+- **Antigravity's default model (consistency check):** a different kind of job: 22 places where two files disagree, every one real. Most were text left behind by fast changes to updatedSimple and RowKraft; the most useful was the d18650 cost chart, whose title and markers `cost_model.py` never checked (AG-53). Its weak points were figures it worked out itself (about $164 for `bow_smt`, AG-57; a wrong fuse part number, AG-71), the risk in AG-52 stated the wrong way round, and a few dated records it took for stale text. It worked without a shell, from files Claude prepared, after a first run ended on a refused command.
 - **Fable 5.2:** found the most serious fault, red and green on the wrong sides of the boat (FR-1), which every earlier review had missed. It was also first to report the green LEDs' colour shift at low current (FR-3) and U1's oversized ground pad (FR-11). It kept proven and suspected findings apart, and said what it had not checked.
 
-**Read the comparison with care:** there are only four reviews, with different scopes and starting points. Hydrogen reviewed an earlier state of the files, before the new USB-C sockets. Claude, which gives the verdicts, is made by the same company as Fable. Claude's own earlier reviews of the two designs are not counted, because their model was not recorded; they too missed the wrong sides.
+**Read the comparison with care:** there are only five reviews, with different scopes and starting points; the last was a consistency check, not a design review. Hydrogen reviewed an earlier state of the files, before the new USB-C sockets. Claude, which gives the verdicts, is made by the same company as Fable. Claude's own earlier reviews of the two designs are not counted, because their model was not recorded; they too missed the wrong sides.
 
 <!-- agent-only -->
 **Keep this section current.** After each outside review has been checked: add one row (newest last), and update the notes on that model and the caution above. Update the counts too when a later test or check overturns a verdict. Count every finding once:

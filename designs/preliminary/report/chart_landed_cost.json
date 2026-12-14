@@ -1,5 +1,5 @@
 {
-  "title": "RowKraft is cheapest below about 13 boats, Option B from there up",
+  "title": "RowKraft is cheapest below about 13 boats, Option B from about 14",
   "subtitle": "Delivered cost per boat (USD): lights, batteries, shipping, tariffs and sales tax",
   "x_label": "Boats ordered (each boat gets one nav light and one stern light)",
   "caption": "Landed-cost model in this report · 5–100 boats",
@@ -94,7 +94,12 @@
     {
       "x": 13,
       "label_y": 98,
-      "label": "A and B both beat RowKraft, and B beats A, from ≈ 13 boats"
+      "label": "A and B both beat RowKraft from ≈ 13 boats"
+    },
+    {
+      "x": 14,
+      "label_y": 91,
+      "label": "B beats A from ≈ 14 boats"
     }
   ]
 }
