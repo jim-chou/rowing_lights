@@ -12,10 +12,10 @@
    "togi_green_2835",
    6,
    2,
-   9.3
+   15.0
   ],
   "diode": "M7",
-  "label": "updatedSimple smt variant board, 8-hour mode (jumper caps parked on pins 2-3): 12 OSRAM red 2835 (C17189008) on 2 x 3.9 ohm after D27 and R9 (2.7 ohm), 12 TOGIALED green 2835 (C440448) on 2 x 1.5 ohm after R10 (3.9 ohm); 9.3 ohm per bank in effect"
+  "label": "updatedSimple smt variant board, 8-hour mode (jumper caps parked on pins 2-3): 12 OSRAM red 2835 (C17189008) on 2 x 3.9 ohm after D27 and R9 (2.7 ohm), 12 TOGIALED green 2835 (C440448) on 2 x 5.6 ohm after R10 (4.7 ohm); 9.3 and 15.0 ohm per bank in effect"
  },
  "smt_4h": {
   "cap": 3350,
@@ -30,9 +30,9 @@
    "togi_green_2835",
    6,
    2,
-   1.5
+   5.6
   ],
   "diode": "M7",
-  "label": "updatedSimple smt variant board, 4-hour mode (jumper caps on pins 1-2 short R9 and R10): red 2 x 3.9 ohm after D27, green 2 x 1.5 ohm"
+  "label": "updatedSimple smt variant board, 4-hour mode (jumper caps on pins 1-2 short R9 and R10): red 2 x 3.9 ohm after D27, green 2 x 5.6 ohm"
  }
 }

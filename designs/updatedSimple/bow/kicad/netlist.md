@@ -82,7 +82,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **D27** · 1N4001 · `Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal`
   - Diode
   - pins: 1 K → VRED; 2 A → VSW
-- **F1** · MF-R185 · `Fuse:Fuse_Bourns_MF-RG300`
+- **F1** · 2A PTC 1812 · `Fuse:Fuse_1812_4532Metric`
   - Resettable fuse, polymeric positive temperature coefficient
   - pins: 1 → BAT_RAW; 2 → VBAT
 - **J1** · USB-B · LCSC C3197714 · MPN 897-43-004-90-000000 · Manufacturer Mill-Max · `Connector_USB:USB_B_OST_USB-B1HSxx_Horizontal`

@@ -97,7 +97,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **J5** · Green mode jumper · `RowKraft:PinHeader_1x03_XKB_P2.00_RightAngle_SMD`
   - Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)
   - pins: 1 Pin_1 → VSW; 2 Pin_2 → VGRN; 3 Pin_3 → VGRN
-- **R1** · 1R5 · `Resistor_SMD:R_1206_3216Metric`
+- **R1** · 5R6 · `Resistor_SMD:R_1210_3225Metric`
   - pins: 1 → VGRN; 2 → GRN_A
 - **R2** · 3R9 · `Resistor_SMD:R_2010_5025Metric`
   - pins: 1 → VRED; 2 → RED_A
@@ -114,13 +114,13 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **R7** · 3R9 · `Resistor_SMD:R_2010_5025Metric`
   - Resistor
   - pins: 1 → VRED; 2 → RED_B
-- **R8** · 1R5 · `Resistor_SMD:R_1206_3216Metric`
+- **R8** · 5R6 · `Resistor_SMD:R_1210_3225Metric`
   - Resistor
   - pins: 1 → VGRN; 2 → GRN_B
 - **R9** · 2R7 · `Resistor_SMD:R_2010_5025Metric`
   - Resistor
   - pins: 1 → VRED_D; 2 → VRED
-- **R10** · 3R9 · `Resistor_SMD:R_1206_3216Metric`
+- **R10** · 4R7 · `Resistor_SMD:R_1210_3225Metric`
   - Resistor
   - pins: 1 → VSW; 2 → VGRN
 - **SW1** · V-154-1C25 · LCSC C5123508 · MPN V-154-1C25 · Manufacturer Omron · `RowKraft:SW_Vsize_Flat_Bottom`

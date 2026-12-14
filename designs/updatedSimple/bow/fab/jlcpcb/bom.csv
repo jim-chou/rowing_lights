@@ -4,7 +4,7 @@
 "Red LED, 5 mm oval, about 100 x 45 deg, Cree C5SMF-RJE","D7,D8,D9,D10,D11,D12,D20,D21,D22,D23,D24,D25","LED_D5.0mm_Clear","C6138614"
 "Yellow LED, 3 mm diffused, charge indicator","D13","LED_D3.0mm","C85160"
 "1N4001 rectifier, DO-41, red feed drop","D27","D_DO-41_SOD81_P10.16mm_Horizontal","C2456"
-"PTC fuse 1.85 A hold, Bourns MF-R185","F1","Fuse_Bourns_MF-RG300","C208484"
+"PTC fuse 2 A hold 16 V, 1812, 1812L200/16GR","F1","Fuse_1812_4532Metric","C18198340"
 "12 ohm 1% metal film 0.25 W, LED column ballast (12 ohm for both colours with the straw-hat green)","R1,R2,R7,R8","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal","C119283"
 "3.3 kohm 1% metal film, charge LED","R3","R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal","C18724297"
 "1.2 kohm 1% metal film, charge current 1 A","R4","R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal","C18724307"

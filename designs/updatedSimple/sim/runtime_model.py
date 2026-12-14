@@ -34,7 +34,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.7.0"
+VERSION = "0.8.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -113,7 +113,11 @@ LEDS = {
                         part="TUOZHAN S2-2835SRTA-150mA (C2827313)"),
     "osram_red":  dict(curve=(1.6865, 0.0515, 1.3601), cd20=(0.89, 1.18, 1.46), power=1.0, max_mA=200,
                        part="OSRAM GR JTLPS1.23-G7H4-45-1-150-R33 (C17189008)"),
-    "togi_green_2835": dict(curve=rk.GRN, cd20=(1.53, 2.04, 2.55), power=0.85, max_mA=60, part="TOGIALED TJ-S2835UG2W8TLC2G-A5 (C440448)"),
+    # the 2835 green since 2026-12-14 (UR-7): its datasheet gives only 2.8-3.6 V at 60 mA (no typical, no graph), and the
+    # generic green curve gave 3.89 V there. Anchored at 3.2 V at 60 mA (the middle) with the generic curve's slope per
+    # ln(mA) and 6 ohm in series (2.86 V at 20 mA); the low batch is the datasheet minimum, 2.8 V (-0.40 V). Not measured.
+    "togi_green_2835": dict(curve=(2.4715, 0.090, 6.0), cd20=(1.53, 2.04, 2.55), power=0.85, max_mA=60, low_dvf=-0.40,
+                            part="TOGIALED TJ-S2835UG2W8TLC2G-A5 (C440448)"),
     "osram_white_3000": dict(curve=(2.449, 0.09, 1.0), cd20=(3.68, 4.36, 5.06), power=0.85, max_mA=150, low_dvf=-0.35,
                              part="ams OSRAM GW JTLPS1.EM-KKLL-XX57-1, 3000 K (C5220765)"),
 }
