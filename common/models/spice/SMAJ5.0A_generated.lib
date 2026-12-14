@@ -1,0 +1,12 @@
+* SMAJ5.0A_generated.lib -- GENERATED model, not the maker's. An approximation.
+* Part: SMAJ5.0A, unidirectional TVS diode, 5.0 V stand-off, 400 W (10/1000 us), SMA
+* (hongjiacheng, LCSC C19077523; the same figures as the Littelfuse/Vishay SMAJ5.0A sheets).
+* Fitted on 2026-12-14 to the SMAJ5.0A row of the series table:
+*   VRWM 5.0 V, IR max 800 uA at 5.0 V
+*   VBR 6.40 V min, 7.07 V max at IT 10 mA  -> BV 6.7 V at IBV 10 mA (middle of the range)
+*   VC max 9.2 V at IPP 43.5 A              -> RS 0.052 ohm (with the junction's own rise)
+*   VF max 3.5 V at 50 A (forward)          -> N 1.5 gives about 3.8 V: forward slightly pessimistic
+* Leakage at 5 V is modelled far below the 800 uA maximum (a sharp knee).
+* Pins: pin 1 = cathode ("A1" on KiCad's SMAJ symbol), pin 2 = anode. Sim.Pins "1=K 2=A".
+* Check: common/sim/diode_models.py
+.model SMAJ5V0A_GEN D(IS=1e-12 N=1.5 RS=0.052 BV=6.7 IBV=10m CJO=3n VJ=0.8 M=0.4)

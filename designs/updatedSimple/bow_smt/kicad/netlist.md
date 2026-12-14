@@ -4,7 +4,7 @@ Generated from `updatedSimple.kicad_sch` by `common/fab/netlist_md.py`. Do not e
 
 Net names are as KiCad gives them, without the leading `/` of local labels. A pin is written `REF.PIN` and, where the symbol names it, `REF.PIN (NAME)`. Auto-named nets (`Net-(...)`) are wired connections with no label.
 
-48 parts, 17 nets.
+56 parts, 22 nets.
 
 ## Parts
 
@@ -82,15 +82,27 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **D27** · M7 · `Diode_SMD:D_SMA`
   - Diode
   - pins: 1 K → VRED_D; 2 A → VSW
+- **D52** · SS54 · LCSC C22452 · MPN SS54 · Manufacturer MDD(Microdiode Semiconductor) · `Diode_SMD:D_SMA`
+  - Schottky diode 5 A 40 V: J1's VBUS into the common VBUS
+  - pins: 1 K → VBUS; 2 A → VBUS_J1
+- **D53** · SS54 · LCSC C22452 · MPN SS54 · Manufacturer MDD(Microdiode Semiconductor) · `Diode_SMD:D_SMA`
+  - Schottky diode 5 A 40 V: J2's VBUS into the common VBUS
+  - pins: 1 K → VBUS; 2 A → VBUS_J2
+- **D54** · SS54 · LCSC C22452 · MPN SS54 · Manufacturer MDD(Microdiode Semiconductor) · `Diode_SMD:D_SMA`
+  - Schottky diode 5 A 40 V: J3's VBUS into the common VBUS
+  - pins: 1 K → VBUS; 2 A → VBUS_J3
+- **D55** · SMAJ5.0A · LCSC C19077523 · MPN SMAJ5.0A · Manufacturer hongjiacheng · `Diode_SMD:D_SMA`
+  - 400W unidirectional Transient Voltage Suppressor, 5.0Vr, SMA(DO-214AC)
+  - pins: 1 A1 → VBUS; 2 A2 → GND
 - **F1** · 2A PTC 1812 · `Fuse:Fuse_1812_4532Metric`
   - Resettable fuse, polymeric positive temperature coefficient
   - pins: 1 → BAT_RAW; 2 → VBAT
 - **J1** · USB-B · LCSC C3197714 · MPN 897-43-004-90-000000 · Manufacturer Mill-Max · `Connector_USB:USB_B_OST_USB-B1HSxx_Horizontal`
-  - pins: 1 VBUS → VBUS; 2 D- → not connected; 3 D+ → not connected; 4 GND → GND; 5 Shield → GND
+  - pins: 1 VBUS → VBUS_J1; 2 D- → not connected; 3 D+ → not connected; 4 GND → GND; 5 Shield → GND
 - **J2** · USB-C · LCSC C5246813 · MPN USB4125-GF-A-0190 · Manufacturer GCT · `Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x-0190_6P_TopMnt_Horizontal`
-  - pins: A5 CC1 → CC1; A9 VBUS → VBUS; A12 GND → GND; B5 CC2 → CC2; B9 VBUS → VBUS; B12 GND → GND; SH SHIELD → GND
+  - pins: A5 CC1 → CC1; A9 VBUS → VBUS_J2; A12 GND → GND; B5 CC2 → CC2; B9 VBUS → VBUS_J2; B12 GND → GND; SH SHIELD → GND
 - **J3** · USB-C, spare · LCSC C5246813 · MPN USB4125-GF-A-0190 · Manufacturer GCT · `Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x-0190_6P_TopMnt_Horizontal`
-  - pins: A5 CC1 → CC1; A9 VBUS → VBUS; A12 GND → GND; B5 CC2 → CC2; B9 VBUS → VBUS; B12 GND → GND; SH SHIELD → GND
+  - pins: A5 CC1 → CC1_J3; A9 VBUS → VBUS_J3; A12 GND → GND; B5 CC2 → CC2_J3; B9 VBUS → VBUS_J3; B12 GND → GND; SH SHIELD → GND
 - **J4** · Red mode jumper · `RowKraft:PinHeader_1x03_XKB_P2.00_RightAngle_SMD`
   - Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)
   - pins: 1 Pin_1 → VRED_D; 2 Pin_2 → VRED; 3 Pin_3 → VRED
@@ -123,6 +135,18 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **R10** · 4R7 · `Resistor_SMD:R_1210_3225Metric`
   - Resistor
   - pins: 1 → VSW; 2 → VGRN
+- **R13** · 5.1k · LCSC C27834 · MPN 0805W8F5101T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → CC1_J3; 2 → GND
+- **R14** · 5.1k · LCSC C27834 · MPN 0805W8F5101T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → CC2_J3; 2 → GND
+- **R15** · 5.1k · LCSC C27834 · MPN 0805W8F5101T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBUS_J2; 2 → GND
+- **R16** · 5.1k · LCSC C27834 · MPN 0805W8F5101T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBUS_J3; 2 → GND
 - **SW1** · V-154-1C25 · LCSC C5123508 · MPN V-154-1C25 · Manufacturer Omron · `RowKraft:SW_Vsize_Flat_Bottom`
   - pins: 1 A → VSW; 2 B → VBAT; 3 C → not connected
 - **U1** · TP4056 charger · `RowKraft:ESOP-8_3.9x4.9mm_P1.27mm_EP2.3x3.1mm_SolderHole1.6mm`
@@ -132,18 +156,23 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 ## Nets
 
 - **BAT_RAW** (2): BT1.1 (+), F1.1
-- **CC1** (3): J2.A5 (CC1), J3.A5 (CC1), R5.1
-- **CC2** (3): J2.B5 (CC2), J3.B5 (CC2), R6.1
+- **CC1** (2): J2.A5 (CC1), R5.1
+- **CC1_J3** (2): J3.A5 (CC1), R13.1
+- **CC2** (2): J2.B5 (CC2), R6.1
+- **CC2_J3** (2): J3.B5 (CC2), R14.1
 - **CHG_A** (2): D13.1 (K), R3.2
 - **CHG_STAT** (2): R3.1, U1.7 (~{CHRG})
-- **GND** (42): BT1.2 (-), C1.2, C2.2, D1.1 (K), D2.1 (K), D3.1 (K), D4.1 (K), D5.1 (K), D6.1 (K), D7.1 (K), D8.1 (K), D9.1 (K), D10.1 (K), D11.1 (K), D12.1 (K), D14.1 (K), D15.1 (K), D16.1 (K), D17.1 (K), D18.1 (K), D19.1 (K), D20.1 (K), D21.1 (K), D22.1 (K), D23.1 (K), D24.1 (K), D25.1 (K), D26.2 (A), J1.4 (GND), J1.5 (Shield), J2.A12 (GND), J2.B12 (GND), J2.SH (SHIELD), J3.A12 (GND), J3.B12 (GND), J3.SH (SHIELD), R4.2, R5.2, R6.2, U1.1 (TEMP), U1.3 (GND), U1.9 (EPAD)
+- **GND** (47): BT1.2 (-), C1.2, C2.2, D1.1 (K), D2.1 (K), D3.1 (K), D4.1 (K), D5.1 (K), D6.1 (K), D7.1 (K), D8.1 (K), D9.1 (K), D10.1 (K), D11.1 (K), D12.1 (K), D14.1 (K), D15.1 (K), D16.1 (K), D17.1 (K), D18.1 (K), D19.1 (K), D20.1 (K), D21.1 (K), D22.1 (K), D23.1 (K), D24.1 (K), D25.1 (K), D26.2 (A), D55.2 (A2), J1.4 (GND), J1.5 (Shield), J2.A12 (GND), J2.B12 (GND), J2.SH (SHIELD), J3.A12 (GND), J3.B12 (GND), J3.SH (SHIELD), R4.2, R5.2, R6.2, R13.2, R14.2, R15.2, R16.2, U1.1 (TEMP), U1.3 (GND), U1.9 (EPAD)
 - **GRN_A** (7): D1.2 (A), D2.2 (A), D3.2 (A), D14.2 (A), D15.2 (A), D16.2 (A), R1.2
 - **GRN_B** (7): D4.2 (A), D5.2 (A), D6.2 (A), D17.2 (A), D18.2 (A), D19.2 (A), R8.2
 - **PROG** (2): R4.1, U1.2 (PROG)
 - **RED_A** (7): D7.2 (A), D8.2 (A), D9.2 (A), D20.2 (A), D21.2 (A), D22.2 (A), R2.2
 - **RED_B** (7): D10.2 (A), D11.2 (A), D12.2 (A), D23.2 (A), D24.2 (A), D25.2 (A), R7.2
 - **VBAT** (5): C2.1, D26.1 (K), F1.2, SW1.2 (B), U1.5 (BAT)
-- **VBUS** (9): C1.1, D13.2 (A), J1.1 (VBUS), J2.A9 (VBUS), J2.B9 (VBUS), J3.A9 (VBUS), J3.B9 (VBUS), U1.4 (V_{CC}), U1.8 (CE)
+- **VBUS** (8): C1.1, D13.2 (A), D52.1 (K), D53.1 (K), D54.1 (K), D55.1 (A1), U1.4 (V_{CC}), U1.8 (CE)
+- **VBUS_J1** (2): D52.2 (A), J1.1 (VBUS)
+- **VBUS_J2** (4): D53.2 (A), J2.A9 (VBUS), J2.B9 (VBUS), R15.1
+- **VBUS_J3** (4): D54.2 (A), J3.A9 (VBUS), J3.B9 (VBUS), R16.1
 - **VGRN** (5): J5.2 (Pin_2), J5.3 (Pin_3), R1.1, R8.1, R10.2
 - **VRED** (5): J4.2 (Pin_2), J4.3 (Pin_3), R2.1, R7.1, R9.2
 - **VRED_D** (3): D27.1 (K), J4.1 (Pin_1), R9.1

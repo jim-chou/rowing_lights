@@ -8,5 +8,6 @@ Comment,Designator,Footprint,JLCPCB Part #
 "2.0 kohm 1% metal film, charger PROG","R4",R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal,C18724310
 "MCP73831 Li-ion charger, SOT-23-5","U1",SOT-23-5,C424093
 "Yellow LED, 3 mm diffused, charge indicator","D13",LED_D3.0mm,C85160
-"5.1 kohm 1% 0805, CC1/CC2 pull-downs","R5,R6",R_0805_2012Metric,C27834
+"5.1 kohm 1% 0805, CC1/CC2 pull-downs and J2's VBUS bleeder","R5,R6,R9",R_0805_2012Metric,C27834
 "USB-C socket, power only, 6 pin, GCT USB4125-GF-A-0190","J2",USB_C_Receptacle_GCT_USB4125-xx-x-0190_6P_TopMnt_Horizontal,C5246813
+"Schottky 5 A 40 V, SMA, MDD SS54: J2's VBUS diode",D14,D_SMA,C22452

@@ -1,0 +1,12 @@
+* SS54_generated.lib -- GENERATED model, not the maker's. An approximation.
+* Part: MDD (Microdiode Semiconductor) SS54, Schottky rectifier 5 A 40 V, SMA (LCSC C22452).
+* Fitted on 2026-12-14 to these figures for the SS54 (the values printed in MDD's SS54 sheet and in
+* every other maker's SS54 sheet):
+*   VF max 0.55 V at IF 5 A, 25 C           -> RS and IS with N = 1
+*   VF about 0.40 V at IF 1 A (typical curve, read from the forward-characteristic graph)
+*   VRRM 40 V                               -> BV 44 V (breakdown not modelled closely)
+*   IR max 0.5 mA at 40 V, 25 C             -> IBV at BV (leakage below 40 V is under-stated)
+*   CJ typical about 300 pF at 4 V          -> CJO 600p, VJ 0.4, M 0.5
+* Pins: anode, cathode (KiCad Sim.Pins "1=K 2=A" on Device:D_Schottky).
+* Check: common/sim/diode_models.py
+.model SS54_GEN D(IS=5.4e-7 N=1.0 RS=0.027 CJO=600p VJ=0.4 M=0.5 BV=44 IBV=0.5m EG=0.69 XTI=2)

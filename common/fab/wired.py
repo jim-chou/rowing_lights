@@ -37,7 +37,7 @@ import os
 import re
 import sys
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -207,7 +207,7 @@ def convert(k, src, lay, sch_text, tmp):
     refs = sorted(lib)
     pinned = [r for r in refs if not r.startswith('#') and lib[r] != 'Mechanical:Fiducial']
     flags = [c for c in comp if c['reference'].startswith('#')]
-    at0 = k.pins(pinned) if flags else {}
+    at0 = k.pins(pinned)        # where every pin is before anything moves
     flag_net = {}       # power symbols and power flags: which net each is on (there may be many on one net)
     for c in flags:
         flag_net.update({r: n for n, r in nl.flag_nets(k, pin_net, at0, [c]).items()})
@@ -215,6 +215,9 @@ def convert(k, src, lay, sch_text, tmp):
     k('batch_delete', uuids=[w['uuid'] for w in k('list_schematic_wires')['wires']] + [
         m.group(1) for m in re.finditer(r'\((?:label "|junction\s)(?:(?!\(uuid ).)*\(uuid "([^"]+)"\)', sch_text, re.S)])
     nc = [dict(x=float(m.group(1)), y=float(m.group(2))) for m in re.finditer(r'\(no_connect\s+\(at ([-\d.]+) ([-\d.]+)\)', sch_text)]
+    # the pins that carry a no-connect mark keep it, wherever their part goes
+    marked = [(r, q) for r, d in at0.items() for q, (x, y, _) in d.items()
+              if any(abs(x - n['x']) < .01 and abs(y - n['y']) < .01 for n in nc)]
     if nc:
         k('batch_delete_no_connect', positions=nc)
 
@@ -242,9 +245,8 @@ def convert(k, src, lay, sch_text, tmp):
     off = [f'{r}.{q}' for r, d in pins.items() for q, (x, y, _) in d.items() if abs(x - nl.snap(x)) > .01 or abs(y - nl.snap(y)) > .01]
     if off:
         return [f'pins not on the 1.27 mm grid after moving their parts: {" ".join(off[:20])}']
-    loose = [dict(x=pins[r][q][0], y=pins[r][q][1]) for r, q in sorted(src['loose']) if q in pins.get(r, {})][:len(nc)]
-    if loose:
-        k('batch_add_no_connect', positions=loose)
+    if marked:
+        k('batch_add_no_connect', positions=[dict(x=pins[r][q][0], y=pins[r][q][1]) for r, q in marked])
 
     # the sheet without wires: where the text is
     paper = re.search(r'\(paper "(\w+)"', sch_text)
