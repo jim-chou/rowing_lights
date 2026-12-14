@@ -3995,6 +3995,165 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Diode:SMAJ5.0A"
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "SMAJ5.0A"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Diode_SMD:D_SMA"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.littelfuse.com/media?resourcetype=datasheets&itemid=75e32973-b177-4ee3-a0ff-cedaf1abdb93&filename=smaj-datasheet"
+				(at -1.27 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "400W unidirectional Transient Voltage Suppressor, 5.0Vr, SMA(DO-214AC)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "unidirectional diode TVS voltage suppressor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "D*SMA*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(embedded_fonts no)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(symbol "SMAJ5.0A_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27)
+						(xy -1.27 1.27)
+						(xy -1.27 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 1.27)
+						(xy 1.27 -1.27)
+						(xy -1.27 0)
+						(xy 1.27 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "SMAJ5.0A_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "A1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
 	)
 	(no_connect
 		(at 47.62 62.54)
@@ -4454,28 +4613,6 @@
 	)
 	(wire
 		(pts
-			(xy 48.26 162.56)
-			(xy 50.8 162.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5847c410-7cbb-4671-a801-255f9a8d37e6")
-	)
-	(wire
-		(pts
-			(xy 48.26 147.32)
-			(xy 50.8 147.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5b3aba81-1d3d-4003-b55a-4e4f8b4bd338")
-	)
-	(wire
-		(pts
 			(xy 283.19 160)
 			(xy 280.65 160)
 		)
@@ -4561,28 +4698,6 @@
 			(type default)
 		)
 		(uuid "7d281272-a03d-4860-af0f-640d776f95f8")
-	)
-	(wire
-		(pts
-			(xy 48.26 160.02)
-			(xy 50.8 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "813b3294-75bb-4683-855b-85d2242b980d")
-	)
-	(wire
-		(pts
-			(xy 48.26 101.6)
-			(xy 50.8 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "830865ff-54cc-4faa-95de-a20cfcab05ee")
 	)
 	(wire
 		(pts
@@ -4850,17 +4965,6 @@
 	)
 	(wire
 		(pts
-			(xy 47.62 54.92)
-			(xy 50.16 54.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c5c22fe2-3d27-4679-847e-1d74d64c4757")
-	)
-	(wire
-		(pts
 			(xy 70 56.19)
 			(xy 70 53.65)
 		)
@@ -5113,6 +5217,161 @@
 		)
 		(uuid "f5c4ab02-0a1c-46b9-a30f-299e0350b4fd")
 	)
+	(wire
+		(pts
+			(xy 47.62 54.92)
+			(xy 50.16 54.92)
+		)
+		(uuid "51bf5f1c-756f-45a2-8808-be1ad71debe2")
+	)
+	(wire
+		(pts
+			(xy 48.26 101.6)
+			(xy 50.8 101.6)
+		)
+		(uuid "e75fb9c9-20a0-4b4d-8cf1-6ed573c69622")
+	)
+	(wire
+		(pts
+			(xy 48.26 147.32)
+			(xy 50.8 147.32)
+		)
+		(uuid "9fe4c919-b05d-4500-b956-f0e870453b7e")
+	)
+	(wire
+		(pts
+			(xy 48.26 160.02)
+			(xy 50.8 160.02)
+		)
+		(uuid "67c5b23a-6075-438e-adb7-53a2832c9e12")
+	)
+	(wire
+		(pts
+			(xy 48.26 162.56)
+			(xy 50.8 162.56)
+		)
+		(uuid "c0f82f37-0c19-46b2-ab32-13cb22fc893d")
+	)
+	(wire
+		(pts
+			(xy 99.06 121.92)
+			(xy 104.14 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4aedfaf3-8f0f-4aaa-a509-165698e5f2e8")
+	)
+	(wire
+		(pts
+			(xy 99.06 142.24)
+			(xy 104.14 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9406f221-0cc2-49ed-8d8d-6be42f396cde")
+	)
+	(wire
+		(pts
+			(xy 111.76 106.68)
+			(xy 114.3 106.68)
+		)
+		(uuid "82190565-6179-4532-aa77-007901ab0f23")
+	)
+	(wire
+		(pts
+			(xy 111.76 121.92)
+			(xy 114.3 121.92)
+		)
+		(uuid "cd51d57f-1b50-4d76-8d8f-d5acc2e8dcf5")
+	)
+	(wire
+		(pts
+			(xy 111.76 142.24)
+			(xy 114.3 142.24)
+		)
+		(uuid "7d91d85c-33e9-4d9e-9678-59db997354f2")
+	)
+	(wire
+		(pts
+			(xy 104.14 106.68)
+			(xy 99.06 106.68)
+		)
+		(uuid "ad3a185a-18ae-4300-8aba-268c4b0a12d1")
+	)
+	(wire
+		(pts
+			(xy 99.06 121.92)
+			(xy 96.52 121.92)
+		)
+		(uuid "ea041570-f115-4fe7-a6db-2efdbf15f276")
+	)
+	(wire
+		(pts
+			(xy 99.06 142.24)
+			(xy 96.52 142.24)
+		)
+		(uuid "96440ae0-c69f-42af-b3d8-51c1043fe670")
+	)
+	(wire
+		(pts
+			(xy 99.06 170.18)
+			(xy 99.06 172.72)
+		)
+		(uuid "0954cc51-529f-4799-86b2-980c19f98bfd")
+	)
+	(wire
+		(pts
+			(xy 109.22 170.18)
+			(xy 109.22 172.72)
+		)
+		(uuid "a418097c-fd07-4baf-ad4f-601a545c3170")
+	)
+	(wire
+		(pts
+			(xy 99.06 129.54)
+			(xy 99.06 132.08)
+		)
+		(uuid "46e6f873-08b5-46a1-8a68-1fa183417a2a")
+	)
+	(wire
+		(pts
+			(xy 99.06 149.86)
+			(xy 99.06 152.4)
+		)
+		(uuid "40e156f1-80a2-40c1-86f6-f16f2966a59a")
+	)
+	(wire
+		(pts
+			(xy 99.06 162.56)
+			(xy 99.06 160.02)
+		)
+		(uuid "54dacb11-e15b-4abd-9523-b346e1bb7451")
+	)
+	(wire
+		(pts
+			(xy 109.22 162.56)
+			(xy 109.22 160.02)
+		)
+		(uuid "ed4cef18-a33f-4e5e-831c-2b3fc918e9fd")
+	)
+	(wire
+		(pts
+			(xy 124.46 130.81)
+			(xy 124.46 133.35)
+		)
+		(uuid "dc654251-5b03-4ce5-bb3f-895a4eae8e0a")
+	)
+	(wire
+		(pts
+			(xy 124.46 123.19)
+			(xy 124.46 120.65)
+		)
+		(uuid "9addf2a2-9d0a-424d-b950-753a785662fb")
+	)
 	(text "BT1: protected 18650 (NCR18650GA inside, about 69 mm) in an MPD BH-18650-PC holder.\nF1 and D26 guard against a cell put in backwards: D26 conducts and F1 opens."
 		(at 160 104 0)
 		(effects
@@ -5173,15 +5432,25 @@
 		)
 		(uuid "c4f55fb0-0164-484d-b70e-e12510abcbe5")
 	)
-	(text "USB-C socket, build option: fit J1 (USB-B) or J2 with R5, R6, not both.\nR5, R6: 5.1k Rd on CC so a USB-C source turns VBUS on"
-		(at 12.7 92.71 0)
+	(text "TP4056 linear Li-ion charger, 4.2 V.  R4 1.2k = 1 A, 60 % of the cell's 1.675 A (about 5 h for the 18650)\nCHRG low while charging -> D13 on.  TEMP grounded: no temperature cut-off.\nU1's ground pad has a 1.6 mm plated hole: solder it from the battery face"
+		(at 90 30 0)
 		(effects
 			(font
-				(size 1.524 1.524)
+				(size 2 2)
 			)
 			(justify left bottom)
 		)
-		(uuid "d9657926-68b1-4807-ae7a-cabf32d849a4")
+		(uuid "a5bdeed1-acef-4667-9ee8-fced1a64a975")
+	)
+	(text "Same-named labels are connected.  Net names: VBUS, BAT_RAW (cell +), VBAT (after the fuse), VSW (switched), VRED (after D27),\nGND, PROG, CHG_STAT, CHG_A, GRN_A, GRN_B, RED_A, RED_B (A = column at the left edge seen from the USB face, B = right)"
+		(at 25 205 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "1f80811c-9ad1-4a83-aa2c-ede6a822ccb7")
 	)
 	(label "RED_A"
 		(at 235 156.35 270)
@@ -5362,16 +5631,6 @@
 			(justify left bottom)
 		)
 		(uuid "39159e2e-5872-4cf4-8cde-fd510bd5f893")
-	)
-	(label "CC1"
-		(at 50.8 160.02 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3ce88dbb-60a4-46a2-9c1c-b969db5679e3")
 	)
 	(label "GND"
 		(at 280.65 60 180)
@@ -5653,16 +5912,6 @@
 		)
 		(uuid "9dc2994f-f9da-42c0-bc08-0a83d4aa3773")
 	)
-	(label "CC2"
-		(at 50.8 162.56 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a24e80da-d92f-4118-80b7-814301328152")
-	)
 	(label "GND"
 		(at 70 66.35 270)
 		(effects
@@ -5752,16 +6001,6 @@
 			(justify left bottom)
 		)
 		(uuid "b5012e07-7cca-44f6-9166-b6ba09e6a8de")
-	)
-	(label "VBUS"
-		(at 50.8 101.6 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b8d57ac4-497e-4a49-b58a-3d8e7f69e8b0")
 	)
 	(label "GND"
 		(at 29.21 129.54 0)
@@ -5873,16 +6112,6 @@
 		)
 		(uuid "c72d055c-37eb-4540-8f94-3ae572568259")
 	)
-	(label "VBUS"
-		(at 50.16 54.92 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "cf4a3da5-e82b-433e-886c-bf2779282c8c")
-	)
 	(label "GRN_A"
 		(at 235 56.35 270)
 		(effects
@@ -5912,16 +6141,6 @@
 			(justify right bottom)
 		)
 		(uuid "dafcfd88-2811-4bf7-8512-ae2ec27641ec")
-	)
-	(label "VBUS"
-		(at 50.8 147.32 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "df952212-6be2-4e6b-a8be-0f9cb42cb316")
 	)
 	(label "RED_A"
 		(at 293.37 185.42 0)
@@ -6173,16 +6392,206 @@
 		)
 		(uuid "44371d16-3c8c-4947-9be2-f036b07ca17e")
 	)
+	(label "VBUS_J1"
+		(at 50.16 54.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "07e5a4a7-9d3c-41c1-9050-adab486924a0")
+	)
+	(label "VBUS_J2"
+		(at 50.8 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0ab838f5-874c-4c99-ac2f-797276ba1193")
+	)
+	(label "VBUS_J3"
+		(at 50.8 147.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e01f7022-d16b-4100-a1f0-be056108657f")
+	)
+	(label "CC1_J3"
+		(at 50.8 160.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "049f1716-e763-4715-bd50-f96bb90c16e1")
+	)
+	(label "CC2_J3"
+		(at 50.8 162.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "abcddec8-5ab6-4961-bc2a-f1dbf61cd725")
+	)
+	(label "VBUS"
+		(at 114.3 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a2e8270c-7655-445e-9b97-cfc5152b8fba")
+	)
+	(label "VBUS"
+		(at 114.3 121.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "480512dc-51e0-445c-80ba-0f6b5aa8dd3f")
+	)
+	(label "VBUS"
+		(at 114.3 142.24 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5b28d7a8-d865-4227-845d-458b67cb845a")
+	)
+	(label "VBUS_J1"
+		(at 99.06 106.68 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5c919f89-7812-4892-955b-ab518f9f3359")
+	)
+	(label "VBUS_J2"
+		(at 96.52 121.92 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "15177eec-8a78-4935-908e-c46752af868d")
+	)
+	(label "VBUS_J3"
+		(at 96.52 142.24 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3831fd94-3471-4f64-bbbf-6e932c255a58")
+	)
+	(label "GND"
+		(at 99.06 172.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "efbca48d-fd0d-4f65-accb-44d4f1b4d06b")
+	)
+	(label "GND"
+		(at 109.22 172.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7f5ad1be-9f85-4c96-ab53-2c779201c7ed")
+	)
+	(label "GND"
+		(at 99.06 132.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "be5d598f-c0ce-4c55-a85e-9ce7f175adc7")
+	)
+	(label "GND"
+		(at 99.06 152.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "24183187-ac41-4ec3-bcd3-ad0ec54c12a2")
+	)
+	(label "CC1_J3"
+		(at 99.06 160.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a1f923a0-ca0b-4f4e-a289-12cf3b72d47d")
+	)
+	(label "CC2_J3"
+		(at 109.22 160.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "18018f5b-2112-44bb-9a00-bc9edd88bd00")
+	)
+	(label "VBUS"
+		(at 124.46 133.35 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "382a8f00-6c57-4d42-8cf3-6f20b814d4f3")
+	)
+	(label "GND"
+		(at 124.46 120.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "db770013-750f-4342-b090-1d8fa1b40083")
+	)
 	
-  (text "TP4056 linear Li-ion charger, 4.2 V.  R4 1.2k = 1 A, 60 % of the cell's 1.675 A (about 5 h for the 18650)\nCHRG low while charging -> D13 on.  TEMP grounded: no temperature cut-off.\nU1's ground pad has a 1.6 mm plated hole: solder it from the battery face"
-    (at 90 30 0)
-    (effects (font (size 2 2)) (justify left bottom))
-    (uuid "a5bdeed1-acef-4667-9ee8-fced1a64a975")
+  (text "USB-C sockets J2 (with R5, R6) and J3 (spare, with R13, R14).\nR5, R6, R13, R14: 5.1k Rd on CC so a USB-C source turns VBUS on"
+    (at 12.7 92.71 0)
+    (effects (font (size 1.524 1.524)) (justify left bottom))
+    (uuid "1a059502-7546-446a-a6de-b6db48ab316c")
   )
-  (text "Same-named labels are connected.  Net names: VBUS, BAT_RAW (cell +), VBAT (after the fuse), VSW (switched), VRED (after D27),\nGND, PROG, CHG_STAT, CHG_A, GRN_A, GRN_B, RED_A, RED_B (A = column at the left edge seen from the USB face, B = right)"
-    (at 25 205 0)
-    (effects (font (size 2 2)) (justify left bottom))
-    (uuid "1f80811c-9ad1-4a83-aa2c-ede6a822ccb7")
+  (text "One Schottky per socket into VBUS, so chargers on two\nor three sockets are never joined and a faulty spare\nsocket cannot load the one in use. R15, R16 hold an\nidle USB-C socket's VBUS near 0 V. D55 clamps VBUS\nsurges after the diodes. Fit D52 with J1;\nD54, R13, R14, R16 with J3."
+    (at 127 160.02 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "492bc1ef-9517-41c4-8478-c1cb8a0bee27")
   )(symbol
 		(lib_id "Device:R")
 		(at 235 50 0)
@@ -10007,6 +10416,871 @@
 			(project "updatedSimple"
 				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
 					(reference "U1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_Schottky")
+		(at 107.95 106.68 180)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "387408d3-a58c-4000-b231-bc8e63e18a0d")
+		(property "Reference" "D52"
+			(at 107.95 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SS54"
+			(at 107.95 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SMA"
+			(at 107.95 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 107.95 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Schottky diode 5 A 40 V: J1's VBUS into the common VBUS"
+			(at 107.95 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "updatedSimple"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "D52")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "LCSC" "C22452"
+			(at 107.95 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SS54"
+			(at 107.95 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "MDD(Microdiode Semiconductor)"
+			(at 107.95 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Library" "${KIPRJMOD}/../../../../common/models/spice/SS54_generated.lib"
+			(at 107.95 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Name" "SS54_GEN"
+			(at 107.95 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 107.95 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
+	(symbol
+		(lib_id "Device:D_Schottky")
+		(at 107.95 121.92 180)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9e4c9cf9-e276-43bd-a270-521cdd8fe974")
+		(property "Reference" "D53"
+			(at 107.95 124.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SS54"
+			(at 107.95 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SMA"
+			(at 107.95 121.92 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 107.95 121.92 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Schottky diode 5 A 40 V: J2's VBUS into the common VBUS"
+			(at 107.95 121.92 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "updatedSimple"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "D53")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "LCSC" "C22452"
+			(at 107.95 121.92 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SS54"
+			(at 107.95 121.92 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "MDD(Microdiode Semiconductor)"
+			(at 107.95 121.92 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Library" "${KIPRJMOD}/../../../../common/models/spice/SS54_generated.lib"
+			(at 107.95 121.92 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Name" "SS54_GEN"
+			(at 107.95 121.92 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 107.95 121.92 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
+	(symbol
+		(lib_id "Device:D_Schottky")
+		(at 107.95 142.24 180)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b3c5b03b-b3b8-4c4d-9915-5d066d33e389")
+		(property "Reference" "D54"
+			(at 107.95 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SS54"
+			(at 107.95 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SMA"
+			(at 107.95 142.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 107.95 142.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Schottky diode 5 A 40 V: J3's VBUS into the common VBUS"
+			(at 107.95 142.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "updatedSimple"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "D54")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "LCSC" "C22452"
+			(at 107.95 142.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SS54"
+			(at 107.95 142.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "MDD(Microdiode Semiconductor)"
+			(at 107.95 142.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Library" "${KIPRJMOD}/../../../../common/models/spice/SS54_generated.lib"
+			(at 107.95 142.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Name" "SS54_GEN"
+			(at 107.95 142.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 107.95 142.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
+	(symbol
+		(lib_id "Device:R")
+		(at 99.06 125.73 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d7a5dabf-5721-4c72-8a57-b8320619133a")
+		(property "Reference" "R15"
+			(at 101.092 125.73 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "5.1k"
+			(at 99.06 125.73 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 99.06 125.73 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 99.06 125.73 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 99.06 125.73 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "updatedSimple"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "R15")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "LCSC" "C27834"
+			(at 99.06 125.73 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F5101T5E"
+			(at 99.06 125.73 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 99.06 125.73 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
+	(symbol
+		(lib_id "Device:R")
+		(at 99.06 146.05 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "89f2d4f0-c17c-4621-b89a-c3da2adc8881")
+		(property "Reference" "R16"
+			(at 101.092 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "5.1k"
+			(at 99.06 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 99.06 146.05 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 99.06 146.05 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 99.06 146.05 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "updatedSimple"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "R16")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "LCSC" "C27834"
+			(at 99.06 146.05 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F5101T5E"
+			(at 99.06 146.05 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 99.06 146.05 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
+	(symbol
+		(lib_id "Device:R")
+		(at 99.06 166.37 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e814bbd8-4072-4b70-b2cc-32d83af83731")
+		(property "Reference" "R13"
+			(at 101.092 166.37 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "5.1k"
+			(at 99.06 166.37 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 99.06 166.37 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 99.06 166.37 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 99.06 166.37 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "updatedSimple"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "R13")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "LCSC" "C27834"
+			(at 99.06 166.37 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F5101T5E"
+			(at 99.06 166.37 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 99.06 166.37 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
+	(symbol
+		(lib_id "Device:R")
+		(at 109.22 166.37 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3b5f0f1d-14ef-4bc1-bfde-19e03080193a")
+		(property "Reference" "R14"
+			(at 111.252 166.37 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "5.1k"
+			(at 109.22 166.37 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 109.22 166.37 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 109.22 166.37 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 109.22 166.37 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "updatedSimple"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "R14")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "LCSC" "C27834"
+			(at 109.22 166.37 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F5101T5E"
+			(at 109.22 166.37 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 109.22 166.37 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
+	(symbol
+		(lib_id "Diode:SMAJ5.0A")
+		(at 124.46 127 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f0e6cc3a-6d17-4933-9630-197093c30fb9")
+		(property "Reference" "D55"
+			(at 121.92 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SMAJ5.0A"
+			(at 127 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SMA"
+			(at 124.46 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.littelfuse.com/media?resourcetype=datasheets&itemid=75e32973-b177-4ee3-a0ff-cedaf1abdb93&filename=smaj-datasheet"
+			(at 124.46 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "400W unidirectional Transient Voltage Suppressor, 5.0Vr, SMA(DO-214AC)"
+			(at 124.46 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "updatedSimple"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "D55")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "LCSC" "C19077523"
+			(at 124.46 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SMAJ5.0A"
+			(at 124.46 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "hongjiacheng"
+			(at 124.46 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Library" "${KIPRJMOD}/../../../../common/models/spice/SMAJ5.0A_generated.lib"
+			(at 124.46 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Name" "SMAJ5V0A_GEN"
+			(at 124.46 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 124.46 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 114.3 106.68 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e887310b-3489-4312-8934-d0ca74300b79")
+		(property "Reference" "#FLG01"
+			(at 114.3 104.775 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 114.3 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 114.3 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 114.3 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 114.3 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "updatedSimple"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "#FLG01")
 					(unit 1)
 				)
 			)
