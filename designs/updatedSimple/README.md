@@ -65,7 +65,7 @@ The surface-mount board has a 4-hour mode about twice as bright as its 8-hour mo
 - **Heat in the 4-hour mode.** About 3.7 W goes into the tube (LEDs, resistors, D27), against about 1.9 W in the 8-hour mode (on a full cell). A rough estimate puts the cell above 60 C on nights warmer than about 30 C; not simulated. Try it in a tube before relying on it in summer.
 - **Green colour.** Both green parts, old and new, peak at about 525 nm, outside COLREG's green (about 494 to 508 nm). That is worse than the d18650 board, whose OSRAM OSLON green (492-512.5 nm groups) is nominally inside and only at the limit at low current (FR-3): here even a typical part is outside. The red is inside.
 - **Through-hole board unchanged.** No 5 mm oval red rated above 50 mA was found in stock (Broadcom's 70 mA HLMP-HD30 is obsolete and less efficient), and the Cree parts show no stock at LCSC, Newark, Avnet or TME. At most about 1.35x is available there.
-- **Cost.** Not re-quoted. The OSRAM reds cost about $0.27 each against $0.06, so components rise about $2.75 a board; R1 and R8 leave JLCPCB's basic library and R9, R10 and the headers are new, four more extended part numbers at $1.55 each in feeder loading. About $34 more for 10 boards. (2026-12-14: built up from the bow/stern board's quoted line prices instead, the whole board comes to about $155 for 10; see Cost.)
+- **Cost.** Not re-quoted. The OSRAM reds cost about $0.27 each against $0.06, so components rise about $2.75 a board; R1 and R8 leave JLCPCB's basic library and R9, R10 and the headers are new, four more extended part numbers at $1.55 each in feeder loading. About $34 more for 10 boards. (2026-12-14: built up from the bow/stern board's quoted line prices instead, the whole board came to about $155 for 10; quoted the same day with the per-socket diodes at $156.99, the OSRAM reds $24.77 of it; see Cost.)
 
 ## Bow or stern by a jumper (`bowstern_smt`, 2026-12-13)
 
@@ -97,7 +97,7 @@ From `sim/runtime_model.py` (`bowstern_bow`, `bowstern_stern`), on the 3350 mAh 
 **Open.**
 
 - J4 was turned and moved after the quote (now at 129, 104, rotation 180 in `cpl.csv`): its new row was checked in JLCPCB's preview the same day (tails on the pads, pins to the top edge) and the total is still $158.17.
-- Quoted at JLCPCB on 2026-12-14 at 00:56 with the six TUOZHAN reds: **$136.94 for 10 boards assembled** (`bowstern_smt/fab/quote.md`), about $24 a board landed, before the switch, holder and cell. The reds are $3.61 of it; with the twelve OSRAMs it was $158.17, the reds $24.77. Nothing is in the cart.
+- Quoted at JLCPCB on 2026-12-14 at 10:46, with the six TUOZHAN reds and the per-socket diodes and VBUS clamp (UX-15): **$139.63 for 10 boards assembled** (`bowstern_smt/fab/quote.md`; $136.94 at 00:56 before UX-15), about $24.30 a board landed, before the switch, holder and cell. The reds are $3.61 of it; with the twelve OSRAMs it was $158.17, the reds $24.77. Nothing is in the cart.
 - JLCPCB's preview draws no body for the 6.8 ohm part (C3013311), only its pads and a placement mark; its rows are the 10 ohm parts' old ones.
 - JLCPCB's placement preview showed two LED groups reversed, now corrected in `cpl.csv`: the USB-face whites (to 180) and the greens (to 0). The green part's datasheet drawing agrees with the footprint (small pad the anode, large pad the cathode), so the board is right and only the placement rows were wrong. `bow_smt/fab/jlcpcb/cpl.csv` had the same error and its 12 green rows were turned by the same half turn on 2026-12-14, without a preview of that board: an order of `bow_smt` before that date's files would have had its green LEDs fitted backwards.
 - Heat: every row now has two LEDs on each face, but only one set is lit. Stern mode puts 1.4 W in the whites and 0.6 W in the resistors on a full cell; not worked out for the tube.
@@ -105,23 +105,23 @@ From `sim/runtime_model.py` (`bowstern_bow`, `bowstern_stern`), on the 3350 mAh 
 - The white LED's 3D model (`3dmodels/LED_PLCC_2835_white.wrl`) and SPICE model (`models/spice/LED_white_2835_3000K_generated.lib`) are generated, not the maker's; the SPICE model is not assigned to the symbols and was checked in Python, not ngspice. The red's SPICE model (`models/spice/LED_red_2835_TUOZHAN_generated.lib`, 2026-12-14) is generated too, from the TUOZHAN datasheet, and was checked in ngspice; not assigned to the symbols. The red 3D model is the generated 2835 body drawn for the OSRAM.
 - The white-bank part of the schematic is wired; the rest keeps `bow_smt`'s net labels.
 
-## Cost, 10 boards assembled by JLCPCB (2026-12-13)
+## Cost, 10 boards assembled by JLCPCB (2026-12-14)
 
 Quotes in `bow/fab/quote.md` and `bow_smt/fab/quote.md`; RowKraft's in `designs/RowKraft/combined/fab/quote.md` (2026-12-12 15:00). Landed adds shipping, JLCPCB's flat 35 % duty and 8.25 % sales tax. Hand-fitted parts are bought in the US: the switch for all three, the USB-B socket for RowKraft, the cell holder for the two updatedSimple boards. No cell in any figure.
 
 | | RowKraft `jlcpcb` build | `bow` (through-hole) | `bow_smt` |
 | --- | --- | --- | --- |
-| JLCPCB total | $123.21 | $150.84 | $144.93 |
-| of which components | $21.33 | $38.05 | $29.67 |
-| of which hand soldering, manual assembly, fixture | $26.95 | $32.53 | none |
-| of which feeders and stencil | $9.82 | $14.47 | $47.54 |
-| Landed, a board | $21.76 | $25.86 | $24.55 |
+| JLCPCB total | $123.21 | $154.01 | $156.99 |
+| of which components | $21.33 | $38.32 | $46.57 |
+| of which hand soldering, manual assembly, fixture | $26.95 | $32.16 | none |
+| of which feeders and stencil | $9.82 | $17.57 | $42.89 |
+| Landed, a board | $21.76 | $26.32 | $26.69 |
 | Hand-fitted parts, a board | $7.04 | $8.57 | $8.57 |
-| **All-in, a board** | **$28.80** | **about $34.40** | **about $33.10** |
-| Dimmer colour at 8 h | 4.2 cd | 12.8 cd | 6.8 cd (9.3 cd since the mode change, 8-hour mode) |
+| **All-in, a board** | **$28.80** | **about $34.90** | **about $35.30** |
+| Dimmer colour at 8 h | 4.2 cd | 12.8 cd | 9.3 cd (8-hour mode) |
 
-- **The through-hole column is the TP4056 board** (quoted 2026-12-13 22:55, $18.56 less than with the IP2312U: eight fewer part numbers to load and ten fewer parts). **The surface-mount column is still the quote with the IP2312U charger and the older LEDs** (14:15), which the board no longer has. Not re-quoted.
-- As the surface-mount board is now (TP4056, OSRAM red, 2835 green, mode jumpers: 17 BOM lines, 44 parts; 16 lines since R3 became 1.2 kohm on 2026-12-14, $1.55 less), expect **about $155 for 10**, built up from the bow/stern board's quoted line prices (2026-12-14): fixed charges $81.86 (PCB, setup, two-sided stencil, packaging, J2's fee), 17 feeders at $1.55, components about $46 (the OSRAM reds alone about $25) and SMT assembly about $2. That is a little more than the through-hole board's $150.84, not cheaper. As quoted (IP2312U) it was about $4.30 a board dearer than RowKraft's own build.
+- **Both updatedSimple columns are the boards as they are now**, quoted 2026-12-14 at about 10:40 after the per-socket diodes and VBUS clamp (UX-15). The through-hole board was $150.84 before (2026-12-13 22:55) and $169.40 with the IP2312U. The surface-mount one was last quoted at $144.93 with the IP2312U and the older LEDs (2026-12-13 14:15); since then the OSRAM reds ($24.77 of its $46.57 of components) and the mode jumpers have made it the dearer of the two by $2.98, after an estimate of about $153.50 before D55.
+- The surface-mount board has 17 feeders at $1.55 and a two-sided stencil where the through-hole one pays for hand soldering, manual assembly and a fixture; the two come out within $3 of each other. It is about $6.50 a board dearer than RowKraft's own build all-in.
 - In its 8-hour mode it is also the dimmer of the two new boards at 8 hours: 9.3 cd for the dimmer colour, about 75 % of the through-hole build JLCPCB can fit (12.8 cd) and about 60 % of the through-hole board with the Cree ovals (16.1 cd). Its 4-hour mode gives 17.6 cd at 4 hours. It is still above RowKraft at every hour.
 - The JLCPCB quotes for the two new boards include the USB-C socket ($0.75 a board); RowKraft's has its USB-B socket among the hand-fitted parts.
 - Not quoted: the through-hole board as bare PCBs with the Cree parts from Mouser, soldered by hand. Estimated in `bow/fab/quote.md` (2026-12-13): about $23 a board on JLCPCB's bare boards, and about $29 to $37 a board on OSH Park's (US-made, purple, $46.45 for 3 on its upload page or $185.85 for 12 or 20), with 24 LEDs, the charger IC and the USB-C socket to solder on each.

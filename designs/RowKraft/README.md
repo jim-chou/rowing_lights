@@ -38,7 +38,7 @@ One column per build. Each parts list has a row for every part on its board; a p
 - **Before SW1 is bolted on (RR-4, AG-105):** cut flush every lead that comes through under its base on the battery face (J1's four pins and two shell legs; on `combined_usbc` also D13's two leads, which JLCPCB leaves about 1-2 mm long), and put polyimide tape over that area. On the real board the switch rested on J1's cut pins and wore the mask through to copper (`reference/under_switch.jpg`).
 - **Stern light with another socket or switch:** take the D1-D12, R1 and R2 rows from a stern list and the rest from that build's list.
 - **Renders** show only the parts the build fits, from copies of the boards. The `jlcpcb` render is the board as JLCPCB delivers it, before BT1, J1 and SW1 are fitted. The cell BT1 has no model in any of them, and KiCad's model of the yellow LED D13 is red.
-- **`combined_usbc/fab/jlcpcb/`** has the JLCPCB files and the first quote (2026-12-13, $134.69 for 10 assembled boards, `quote.md`). They are the combined board's JLCPCB parts, with the 3 mm D13, plus J2, R5 and R6 fitted by JLCPCB; SW1 and BT1 are fitted by hand afterwards. It has no column above yet.
+- **`combined_usbc/fab/jlcpcb/`** has the JLCPCB files and the quotes (`quote.md`: 2026-12-13, $134.69 for 10 assembled boards; 2026-12-14, $136.96 with J2's diode D14 and bleeder R9, RX-18). They are the combined board's JLCPCB parts, with the 3 mm D13, plus J2, R5, R6, R9 and D14 fitted by JLCPCB; SW1 and BT1 are fitted by hand afterwards. It has no column above yet.
 
 ## What the photos show
 - White two-layer board. It stands upright along a diameter of the tube, USB and switch end under the lid, so the LEDs look abeam.

@@ -2,7 +2,7 @@
 
 The quote page (https://cart.jlcpcb.com/quote) takes files only through its file inputs. An agent
 driving the browser cannot pick local files, so it fetches them from this server inside the page
-and hands them to the input with a DataTransfer (see AGENTS.md, "JLCPCB quotes").
+and hands them to the input with a DataTransfer (see common/fab/JLCPCB_QUOTES.md).
 
 Serves only gerbers.zip, bom.csv and cpl.csv from FAB_DIR, only on 127.0.0.1:8765, and allows only
 https://cart.jlcpcb.com to read them (CORS, including Chrome's private-network preflight).

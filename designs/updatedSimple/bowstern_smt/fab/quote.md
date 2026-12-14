@@ -1,5 +1,29 @@
 # JLCPCB quote, updatedSimple bow/stern board
 
+## 2026-12-14 10:46, with J2's own diode and the VBUS clamp (UX-15), 10 boards
+
+Website, signed in, the same options as below (PCB Qty 10, White, LeadFree HASL, 1.6 mm, 1 oz, tented; PCB Assembly Standard, Both Sides, PCBA Qty 10, edge rails by JLCPCB). Files as committed in 0211fc5 (board stamped 6e05e8f): since the quote below, D53 (J2's SS54) joins D26 on the C22452 line, R15 (J2's bleeder) joins the R5, R6 line, and D55 (SMAJ5.0A, C19077523) is a new line. 16 BOM lines, 66 parts a board; all matched, J2 ticked by hand and the page reloaded for the counting quirk. Draft "updatedSimple_bowstern_gerbers"; **nothing saved to the cart**.
+
+**Placement preview (2D, top side):** D53 (rotation 0) and D55 (rotation 270) as on the through-hole board's preview the same morning (`../../bow/fab/quote.md`): each body's cathode band on the pad the preview marks "−", the board's cathode pad, on the common VBUS; R15 on its pads. The other parts were not looked at again.
+
+| Line | Price | Against 00:56 |
+| --- | --- | --- |
+| PCB (engineering $4.00, finish $1.50, board $7.50) | $13.00 | |
+| Setup fee | $51.50 | |
+| Stencil (two sides) | $16.54 | |
+| Components (16 items) | $30.14 | +$1.03 |
+| Feeders loading (16 x $1.55) | $24.80 | +$1.55 (D55) |
+| SMT assembly | $2.83 | +$0.11 |
+| Packaging | $0.52 | |
+| Special components fee (J2) | $0.30 | |
+| **Total** | **$139.63** | **+$2.69** |
+
+Component lines (quantities with JLCPCB's spares): C1/C2 $0.66 (30), green C440448 $5.88 (124), red C2827313 $3.61 (64), D13 $0.30 (20), **D26/D53 C22452 $1.04 (24)**, D27 $0.20 (20), white C5220765 $5.21 (248), **D55 C19077523 $0.57 (14)**, F1 $0.79 (14), J2 $7.47 (10), J4 $0.78 (12), 10 ohm C2999588 $1.10 (70), 6.8 ohm C3013311 $0.46 (22), R3/R4 $0.13 (30), **R5/R6/R15 C27834 $0.11 (40)**, U1 $1.83 (10); they add to $30.14. Weight 1.12 kg. Build time: PCB 24 hours, assembly 3-4 days (2-3 days for $49.63 more).
+
+**Not in the quote:** SW1 and the cell holder (fitted by hand), the cell, and J1 and J3 with their own diodes and resistors (D52 with J1; D54, R13, R14, R16 with J3).
+
+**Landed, same assumptions as before** (35 % duty, 8.25 % tax, shipping taken as about $40): duty $48.87, tax $14.82, **about $243, $24.33 a board**. With SW1 and the holder ($8.57 a board with tax): about $32.90 a board.
+
 ## 2026-12-14 00:56, six TUOZHAN reds on 6.8 ohm, 10 boards
 
 Website, signed in, the same options as below (PCB Qty 10, White, LeadFree HASL, 1.6 mm, 1 oz, tented; PCB Assembly Standard, Both Sides, PCBA Qty 10, edge rails by JLCPCB). Files stamped ce0fae5: the red LEDs are now 6 x TUOZHAN S2-2835SRTA-150mA (C2827313, D7-D12; D20-D25 not fitted) and R2, R7 6.8 ohm (FOJAN FRC2010F6R80TS, C3013311), and R3 is 1.2 kohm on R4's line (since the quotes below). 15 BOM lines, 63 parts a board; all matched, J2 ticked by hand as before. Draft "updatedSimple_bowstern_gerbers"; **nothing saved to the cart**.

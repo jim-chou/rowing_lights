@@ -1,5 +1,37 @@
 # JLCPCB quote, updatedSimple through-hole board
 
+## 2026-12-14 10:41, assembly, 10 boards, `jlcpcb` build, with J2's own diode and the VBUS clamp (UX-15)
+
+Website, signed in. Files as committed in 0211fc5 (board stamped 6e05e8f): since the quote below, D53 (J2's SS54) joins D26 on the C22452 line, R15 (J2's bleeder) joins the R5, R6 line, D55 (SMAJ5.0A, C19077523) is a new line, and F1 is the 1812 PTC (C18198340, UR-11) in place of the MF-R185. 14 BOM lines, 43 parts a board. JLCPCB read the gerbers as a 2 layer board of 109 x 55 mm. Draft "updatedSimple_th_gerbers"; **nothing saved to the cart**.
+
+**Options:** as below (PCB Qty 10, White, LeadFree HASL, 1.6 mm, 1 oz, tented; PCB Assembly Standard, Both Sides, PCBA Qty 10, edge rails by JLCPCB). All 14 lines matched; J2 came up unticked with quantity 0 and was ticked, then the page reloaded for the counting quirk.
+
+**Placement preview (2D, top side), the first check of these rows:**
+- D53 (`cpl.csv` rotation 0): the cathode band is at the left pad, which the preview marks "−", the board's cathode pad on the common VBUS, with the silkscreen's cathode bar on the same end.
+- D55 (rotation 270): the "−" pad (cathode, VBUS) is at the top, toward the top edge, with the body's band at that end and the silkscreen's cathode bar there; it looks as D26 (also 270, checked 2026-12-13) does.
+- R15 on its pads. The other parts were not looked at again.
+
+| Line | Price | Against 2026-12-13 22:55 |
+| --- | --- | --- |
+| PCB (engineering $4.00, finish $1.50, board $7.50) | $13.00 | |
+| Setup fee | $51.50 | |
+| Stencil | $8.27 | |
+| Components (14 items) | $38.32 | +$0.27 |
+| Feeders loading (6 x $1.55) | $9.30 | +$3.10 (D55, and F1 now surface-mount) |
+| SMT assembly | $0.64 | +$0.17 |
+| Hand-soldering labor | $3.61 | |
+| Manual assembly | $12.01 | -$0.37 (F1 no longer through-hole) |
+| PCB assembly fixture | $16.54 | |
+| Packaging | $0.52 | |
+| Special components fee (J2) | $0.30 | |
+| **Total** | **$154.01** | **+$3.17** |
+
+Component lines (quantity bought): C1/C2 C88807 $1.28 (24), green LEDs C331033 $5.41 (121), red LEDs C6138614 $18.26 (120), D13 C85160 $0.59 (15), **D26/D53 C22452 $1.04 (24)**, D27 C2456 $0.24 (15), **D55 C19077523 $0.57 (14)**, F1 C18198340 $0.79 (14), J2 C5246813 $7.47 (10), R1/R2/R7/R8 C119283 $0.47 (45), R3 C18724297 $0.14 (12), R4 C18724307 $0.12 (12), **R5/R6/R15 C27834 $0.11 (40)**, U1 TP4056 C16581 $1.83 (10); they add to $38.32. Build time: PCB 24 hours, assembly 4-5 days. Weight 1.59 kg.
+
+**Not in the quote:** SW1 and the cell holder BT1 (fitted by hand), the cell, and J1 and J3 with their own diodes and resistors (D52 with J1; D54, R13, R14, R16 with J3), fitted by hand only when those sockets are.
+
+**Landed, same assumptions as below** (35 % duty, 8.25 % tax on the order and shipping, shipping about $39.30 at 1.59 kg): duty $53.90, tax $15.95, **about $263.20, $26.32 a board**. With SW1 and the holder bought in the US ($8.57 a board with tax): **about $34.90 a board**. The cell is extra.
+
 ## 2026-12-13 22:55, assembly, 10 boards, `jlcpcb` build, with the TP4056 charger
 
 Website (cart.jlcpcb.com/quote), signed in. Files: `jlcpcb/gerbers.zip` from `fab_outputs.py` at board commit 2764e72 (the QR codes and new labels), `jlcpcb/bom.csv` (13 lines, 40 parts a board), `jlcpcb/cpl.csv`. JLCPCB read the gerbers as a 2 layer board of 109 x 55 mm. Draft saved by the page as "updatedSimple_th_gerbers"; nothing saved to the cart.
