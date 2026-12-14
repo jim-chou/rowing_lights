@@ -113,6 +113,7 @@ From `sim/runtime_model.py` (`bowstern_bow`, `bowstern_stern`), on the 3350 mAh 
 - `cpl.csv`: the rows of the whites, the moved colour LEDs and the 2010 resistors are from KiCad's positions and have not been through JLCPCB's preview. Not uploaded or quoted; expect a little more than `combined_smt` (24 more LEDs, 4 more resistors, one header fewer, 15 part numbers).
 - Heat: every row now has two LEDs on each face, but only one set is lit. Stern mode puts 1.4 W in the whites and 0.6 W in the resistors on a full cell; not worked out for the tube.
 - The white's colour through the tube is taken from d18650 (3000 K bin, 0.0074 inside the COLREG white region).
+- The reference labels of the eight 2010 resistors are printed between their pads, so the fitted parts cover them; D27's and J4's are beside the parts.
 - The schematic's title block still reads "surface-mount variant, 12 red + 12 green" (Konnect cannot edit it).
 - The white LED's 3D model (`3dmodels/LED_PLCC_2835_white.wrl`) and SPICE model (`models/spice/LED_white_2835_3000K_generated.lib`) are generated, not the maker's; the SPICE model is not assigned to the symbols and was checked in Python, not ngspice.
 - The white-bank part of the schematic is wired; the rest keeps `combined_smt`'s net labels.
