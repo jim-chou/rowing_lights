@@ -1,5 +1,27 @@
 # JLCPCB quote, updatedSimple bow/stern board
 
+## 2026-12-14 00:56, six TUOZHAN reds on 6.8 ohm, 10 boards
+
+Website, signed in, the same options as below (PCB Qty 10, White, LeadFree HASL, 1.6 mm, 1 oz, tented; PCB Assembly Standard, Both Sides, PCBA Qty 10, edge rails by JLCPCB). Files stamped ce0fae5: the red LEDs are now 6 x TUOZHAN S2-2835SRTA-150mA (C2827313, D7-D12; D20-D25 not fitted) and R2, R7 6.8 ohm (FOJAN FRC2010F6R80TS, C3013311), and R3 is 1.2 kohm on R4's line (since the quotes below). 15 BOM lines, 63 parts a board; all matched, J2 ticked by hand as before. Draft "updatedSimple_bowstern_gerbers"; **nothing saved to the cart**.
+
+| Line | Price |
+| --- | --- |
+| PCB (engineering $4.00, finish $1.50, board $7.50) | $13.00 |
+| Setup fee | $51.50 |
+| Stencil (two sides) | $16.54 |
+| Components (15 items) | $29.11 |
+| Feeders loading (15 x $1.55) | $23.25 |
+| SMT assembly | $2.72 |
+| Packaging | $0.52 |
+| Special components fee (J2) | $0.30 |
+| **Total** | **$136.94** |
+
+Component lines (as the BOM page listed them, quantities with JLCPCB's spares): C1/C2 $0.66 (30), green C440448 $5.88 (124), **red C2827313 $3.61 (64)**, D13 $0.30 (20), D26 $0.61 (14), D27 $0.20 (20), white C5220765 $5.21 (248), F1 $0.79 (14), J2 $7.47 (10), J4 $0.78 (12), 10 ohm C2999588 $1.10 (70), **6.8 ohm C3013311 $0.46 (22)**, R3/R4 $0.13 (30), R5/R6 $0.08 (30), U1 $1.83 (10); they add to $29.11. The red LEDs went from $24.77 to $3.61. Against $158.17: $21.23 less, of which $21.02 is components and $0.21 SMT assembly; the feeder count is unchanged (the 6.8 ohm line replaces the 3.3 kohm one that R3's change removed). Weight 1.09 kg. Build time: PCB 24 hours, assembly 3-4 days.
+
+**Placement preview (2D).** The reds at 0: "+" on the large pad at the bow edge, the anode, with the package mark on that corner, as the board has it; so C2827313 sits half a turn from the OSRAM in JLCPCB's library, as d18650's D33 had shown. D20-D25 show as bare pads. R2 and R7 show their pads and a placement mark but no body: JLCPCB's library seems to have no outline for C3013311. Their rows are the same as before, so they are placed where the 10 ohm parts were. The other parts are as in the upload below.
+
+**Landed, same assumptions as before** (35 % duty, 8.25 % tax, shipping taken as about $40, probably less at 1.09 kg): duty $47.93, tax $14.60, **about $240, $24 a board**. With SW1 and the holder ($8.57 a board with tax): about $32.50 a board.
+
 **Since these quotes (2026-12-14):** R3 (charge LED) is 1.2 kohm, R4's part (C17379), in place of 3.3 kohm (C26010): 14 BOM lines, one $1.55 feeder fee fewer, so about $156.60 for 10. Not re-quoted.
 
 ## 2026-12-14 00:14, the same again with J4 turned
