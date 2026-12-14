@@ -110,7 +110,7 @@ From `sim/runtime_model.py` (`bowstern_bow`, `bowstern_stern`), on the 3350 mAh 
 
 **Open.**
 
-- J4 was turned and moved after the quote (now at 129, 104, rotation 180 in `cpl.csv`): its new row has not been through JLCPCB's preview. The price does not change.
+- J4 was turned and moved after the quote (now at 129, 104, rotation 180 in `cpl.csv`): its new row was checked in JLCPCB's preview the same day (tails on the pads, pins to the top edge) and the total is still $158.17.
 - Quoted at JLCPCB on 2026-12-14: **$158.17 for 10 boards assembled** (`combined_smt_bowstern/fab/quote.md`), about $27 a board landed, before the switch, holder and cell. The red LEDs are $24.77 of it. Nothing is in the cart.
 - JLCPCB's placement preview showed two LED groups reversed, now corrected in `cpl.csv`: the USB-face whites (to 180) and the greens (to 0). The green part's datasheet drawing agrees with the footprint (small pad the anode, large pad the cathode), so the board is right and only the placement rows were wrong. `combined_smt/fab/jlcpcb/cpl.csv` had the same error and its 12 green rows were turned by the same half turn on 2026-12-14, without a preview of that board: an order of `combined_smt` before that date's files would have had its green LEDs fitted backwards.
 - Heat: every row now has two LEDs on each face, but only one set is lit. Stern mode puts 1.4 W in the whites and 0.6 W in the resistors on a full cell; not worked out for the tube.

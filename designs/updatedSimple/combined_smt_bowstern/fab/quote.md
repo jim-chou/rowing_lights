@@ -1,5 +1,9 @@
 # JLCPCB quote, updatedSimple bow/stern board
 
+## 2026-12-14 00:14, the same again with J4 turned
+
+Uploaded again with the files stamped 2da2469 (J4 at 129, 104, rotation 180, pins to the top edge; resistor labels moved), same options, all 15 lines matched and ticked (J2 by hand). **J4 in the 2D preview: its three tails sit on the three pads, the body is above them and the pins point at the top edge, as the board has it.** The LEDs show as in the corrected upload below. Total unchanged, **$158.17**, every line the same. Draft "updatedSimple_bowstern_gerbers"; nothing saved to the cart.
+
 ## 2026-12-14 00:00, assembly, 10 boards
 
 Website (cart.jlcpcb.com/quote), signed in. Files: `jlcpcb/gerbers.zip` (stamped f242c6c), `jlcpcb/bom.csv` (15 lines, 69 parts a board), `jlcpcb/cpl.csv` with the two corrections below. JLCPCB read the gerbers as a 2 layer board of 109 x 55 mm. Draft saved by the page as "updatedSimple_bowstern_gerbers"; **nothing saved to the cart**.
