@@ -14,7 +14,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -46,7 +46,9 @@ PARTS = {'C3197714': 'USB-B-TH_897-43-004-90-000000.step'}
 
 
 def get(url):
-    with urllib.request.urlopen(url, timeout=60) as r:
+    # easyeda.com answers Python's default User-Agent with 403 Forbidden (2026-12-13).
+    req = urllib.request.Request(url, headers={'User-Agent': f'fetch_lcsc_models/{VERSION}'})
+    with urllib.request.urlopen(req, timeout=60) as r:
         return r.read()
 
 
