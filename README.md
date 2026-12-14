@@ -23,7 +23,9 @@ The repo includes design files, simulations, fab outputs and the design report.
 | `designs/<design>/review/antigravity_review.md`, `antigravity_review_response.md` | Antigravity's own reviews of that design, newest first, and Claude's check of each finding: verdict, reasons and what was changed. The findings (AG-1 on) are separate from the review summaries. See [Outside reviews](#outside-reviews) for the format |
 | `designs/<design>/review/fable_review.md`, `fable_review_response.md` | The same pair for the reviews by Fable (Claude Fable 5.2): its findings (FR-1 on) and Claude's check of them |
 | `common/antigravity_review.md`, `common/antigravity_review_response.md`, `common/fable_review.md`, `common/fable_review_response.md` | Indexes only: one row per review and design, linking to the files above, and the next free finding number. `common/outside_reviews_backup_2026-12-14/` holds the four files as they were before the reviews moved into the design folders |
-| `AGENTS.md` | Notes for AI agents: ground rules, getting a JLCPCB quote, updating costs after a quote, KiCad through Konnect and its gaps, running the simulations, where to look parts up |
+| `AGENTS.md` | Notes for AI agents: ground rules, KiCad through Konnect and its gaps, where to look parts up. Kept under 24,000 bytes, the most Antigravity loads of a rule file |
+| `common/fab/JLCPCB_QUOTES.md` | Getting a JLCPCB quote and updating the costs and the report after one (part of `AGENTS.md` until 2026-12-14) |
+| `designs/d18650/sim/RUNNING.md` | Which d18650 simulations to run after a change, and in what order (part of `AGENTS.md` until 2026-12-14) |
 | `requirements.txt` | Python packages for the simulations and the report (numpy, matplotlib, numba, pillow, pymupdf, pypdf, with their dependencies) |
 | `requirements-cad.txt` | build123d, for 3D parts; see Python below |
 
