@@ -6522,11 +6522,6 @@
 	)
 	
   
-  (text "STARBOARD - 12 x green 2835 (C440448) on the battery face (B.Cu): two columns of six, one 1R5 1206 resistor each"
-    (at 235 35 0)
-    (effects (font (size 1.8 1.8)) (justify left bottom))
-    (uuid "4094c2a9-cde0-40e8-9d15-afbf2095c595")
-  )
   (text "PORT - 12 x OSRAM red 2835 (C17189008) on the USB face (F.Cu): two columns of six, one 3R9 2010 resistor each,\nfed through D27 so red dims with the cell at the same rate as green"
     (at 235 135 0)
     (effects (font (size 1.8 1.8)) (justify left bottom))
@@ -6539,10 +6534,16 @@
   )
   
   
-  (text "Mode jumpers J4 (red) and J5 (green), one cap each, set both the same:\npins 1-2 short R9 and R10 = 4-hour mode, about 2x the light (5.4 h);\npins 2-3 (cap parked) = 8-hour mode (10.9 h). Hours to 3.0 V."
+  
+  (text "STARBOARD - 12 x green 2835 (C440448) on the battery face (B.Cu): two columns of six, one 5R6 1210 resistor each"
+    (at 235 35 0)
+    (effects (font (size 1.8 1.8)) (justify left bottom))
+    (uuid "f380c1e0-68bf-4319-b22a-dead650dd420")
+  )
+  (text "Mode jumpers J4 (red) and J5 (green), one cap each, set both the same:\npins 1-2 short R9 and R10 = 4-hour mode, about 2x the light (5.5 h);\npins 2-3 (cap parked) = 8-hour mode (10.8 h). Hours to 3.0 V."
     (at 147.32 140.5 0)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid "89a8af9b-19bf-430a-9f56-d19e2c9e9ef0")
+    (uuid "3317c480-ee1b-46d4-9dff-54fda409cffe")
   )(symbol
 		(lib_id "Device:R")
 		(at 235 50 0)
