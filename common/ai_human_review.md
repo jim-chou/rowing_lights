@@ -8,17 +8,17 @@ generator: "python report/review_summary.py"
 
 # AI-Human Review
 
-38 sessions, Dec 5, 11:11 am to Dec 14, 3:20 am, 2026
+40 sessions, Dec 5, 11:11 am to Dec 14, 12:50 pm, 2026
 
 How Jim and the AI (Claude) worked together on the boat light boards: the major design changes, who waited for whom, and what the messages were for. Over the week the AI waited a little longer than it worked.
 
 | What | Amount |
 | --- | --- |
-| AI working, Jim possibly waiting | 62.6 h |
-| AI waiting, in gaps under 2 hours | 67.1 h |
-| Longer breaks (19, eight nights among them) | 78.4 h |
+| AI working, Jim possibly waiting | 64.3 h |
+| AI waiting, in gaps under 2 hours | 68.1 h |
+| Longer breaks (21, nine nights among them) | 85.2 h |
 | Typical AI turn / typical reply time | 36 s / 47 s |
-| Messages from Jim / AI turns | about 1,478 / 1,477 |
+| Messages from Jim / AI turns | about 1,499 / 1,503 |
 
 **Contents**
 
@@ -28,7 +28,7 @@ How Jim and the AI (Claude) worked together on the boat light boards: the major 
 
 Dates and times are when each change was saved to the project.
 
-**Idea** says where each change came from: Human means Jim specified it, AI means an AI review raised it and Jim approved it, and Joint means one side set the need or found the fault and the other chose the form. Fable 5.2 sorted them from the messages and records: 24 human, 3 AI, 19 joint. It is a judgement, and a few could go either way.
+**Idea** says where each change came from: Human means Jim specified it, AI means an AI review raised it and Jim approved it, and Joint means one side set the need or found the fault and the other chose the form. Fable 5.2 sorted them from the messages and records: 25 human, 6 AI, 19 joint. It is a judgement, and a few could go either way.
 
 ### First board (preliminary design)
 
@@ -46,6 +46,7 @@ Dates and times are when each change was saved to the project.
 | Dec 7, 11:18 pm | **Parts kept 4 mm off the long edges** | Human | This became a standing rule for both boards. |
 | Dec 8, 10:19 am | **LEDs moved toward the front edge** | Joint | Calculated to be up to about 40% brighter dead ahead for red and 25% for green. |
 | Dec 8, 1:40 pm | **Two more red LEDs** | AI | Eight red LEDs, run more gently at 40 mA, after the design review. |
+| Dec 14, 8:45 am | **Design archived** | Human | It was only a test of the AI tools: no further work except removing copyrighted material. Its report section is now an appendix. |
 
 ### Second board (18650 cell)
 
@@ -82,6 +83,7 @@ Dates and times are when each change was saved to the project.
 | Dec 12, 10:18 pm | **Six-pin USB-C socket for hand soldering** | Joint | Jim set the needs (hand soldering, firm, corrosion-resistant); the AI and Fable found the GCT part. |
 | Dec 12, 10:46 pm | **Spare USB-C socket, labelled traces** | Human | |
 | Dec 13, 6:42 am | **3 mm charge LED between the sockets** | Human | |
+| Dec 14, 10:29 am | **One diode per USB socket** | AI | An outside AI review found that two chargers plugged in at once could load each other. Jim asked for a fix that also covers a third, USB-B charger; each socket now feeds the board through its own Schottky diode. Quote: $136.96 for 10. |
 
 ### Fourth board (updatedSimple)
 
@@ -95,6 +97,8 @@ Dates and times are when each change was saved to the project.
 | Dec 13, 7:10 pm to 10:52 pm | **Labels, club name and QR codes** | Human | "Designed for: Austin Rowing Club", side and bow labels, a licence note, a warning to use a protected cell, and QR codes for the repository and for the commit the board was made from, filled in by `fab_outputs.py`. The same labels went onto the 18650 board at 11:35 pm. |
 | Dec 13, 11:52 pm | **Bow or stern by one jumper** | Joint | Jim asked for one board for both lights, built by Fable in the background; it uses the 18650 board's white LEDs. Quote: $158.17 for 10. The earlier stern builds were removed. |
 | Dec 14, 12:52 am | **Six stronger reds on the bow/stern board** | Joint | Jim asked for fewer red LEDs run harder; Jim proposed the 18650 board's red; the AI chose six of them at 6.8 ohm rather than 4.7, for 8 hours on an aged cell. Quote: $136.94 for 10. |
+| Dec 14, 9:13 am | **Fixes from an outside AI review** | AI | The through-hole board's fuse became the surface-mount boards' flat one: the radial fuse hit D26 and was too tall for the tube. On the surface-mount board, smaller green resistors hold the greens at 41 mA in the 4-hour mode, with 4H and 8H labels at the jumpers. |
+| Dec 14, 10:29 am | **One diode per USB socket** | AI | As on the RowKraft board, plus a surge clamp on the charger input, on all three boards. Quotes for 10: $154.01 through-hole, $156.99 surface-mount, $139.63 bow/stern. |
 
 ## Day by day
 
@@ -111,7 +115,7 @@ Dates and times are when each change was saved to the project.
 | Dec 11 | 91 | 3.7 h | 10.6 h | Layout turned round so red and green face the right sides. Port side tidied and rewired, wide-track corners rounded. Two Fable reviews: what to check before ordering, and how to work faster. A script now makes board changes on a checked copy. Repository made public. Schematic redrawn by Fable. |
 | Dec 12 | 183 | 7.5 h | 6.4 h | RowKraft board reverse-engineered, moved to KiCad 10, quoted and given stern, USB-C and switch variants. Parts and landed-cost reports. RowKraft tube measured and photographed. |
 | Dec 13 | 175 | 7.6 h | 4.0 h | Models on the measured tube. updatedSimple: charger changed twice, LEDs moved to the bow edge, labels and QR codes, and a bow-or-stern board. Faster light and heat scripts, and every script given help, a version and timing. US board makers priced. |
-| Dec 14 | 26 | 0.9 h | 0.4 h | updatedSimple boards renamed and restamped, six stronger reds on the bow/stern board, an Antigravity consistency check, and outside reviews moved into each design's folder. Counted until 3:20 am. |
+| Dec 14 | 47 | 2.6 h | 1.4 h | updatedSimple boards renamed and restamped, six stronger reds on the bow/stern board, an Antigravity consistency check. Outside reviews moved into each design's folder, four Gemini reviews checked and their fixes made, one diode per USB socket, boards re-quoted. Preliminary design archived. Counted until 12:50 pm. |
 
 ## What the messages were for
 
@@ -119,16 +123,16 @@ One goal per message, sorted by the AI after reading them, so the split is appro
 
 | Goal | Messages |
 | --- | --- |
-| Decisions and approvals | 276 |
-| Tools and housekeeping | 189 |
+| Decisions and approvals | 282 |
+| Tools and housekeeping | 197 |
 | Layout and looks | 148 |
-| Documents, report, pictures | 144 |
-| Questions | 135 |
-| New needs | 130 |
+| Documents, report, pictures | 146 |
+| Questions | 136 |
+| New needs | 131 |
 | Unblocking the AI | 130 |
-| Checks and reviews | 117 |
+| Checks and reviews | 119 |
 | Cost and parts | 115 |
-| Corrections and undo | 94 |
+| Corrections and undo | 95 |
 
 ## What the design changes aimed at
 
@@ -139,10 +143,10 @@ One goal per message, sorted by the AI after reading them, so the split is appro
 
 ## Where Jim waited
 
-- Most turns were short: 889 took under a minute. But 190 turns of 5 minutes or more took 45.2 of the 63 hours.
+- Most turns were short: 900 took under a minute. But 194 turns of 5 minutes or more took 46.6 of the 64 hours.
 - The longest were the brightness and jumper study (108 min), turning the layout round (101 min), one on the evening of Dec 13 (94 min), matching the RowKraft switch model to the photos (83 min, in a side session) and one on Dec 6 (79 min).
 - Up to Dec 11, Jim was probably present for 24 to 33 of those hours, judged by how soon they replied.
-- 341 messages were sent while the AI was still working in some session.
+- 350 messages were sent while the AI was still working in some session.
 
 ## What held the AI up
 
@@ -169,4 +173,4 @@ Counted in the main session up to Dec 11, apart from the approval cards and ques
 
 ## How it was measured
 
-From the time stamps in the histories of all 38 sessions of the project (only the main session before Dec 13). Sessions can run at once: AI working time is the time when any session was working, and waiting is the time when none was, so nothing is counted twice. A gap counts as waiting even if Jim was reading, testing or doing KiCad work. Briefs one session wrote to start another are not counted as Jim's messages. Up to Dec 11, about 2.7 h of the gaps had helper agents running.
+From the time stamps in the histories of all 40 sessions of the project (only the main session before Dec 13). Sessions can run at once: AI working time is the time when any session was working, and waiting is the time when none was, so nothing is counted twice. A gap counts as waiting even if Jim was reading, testing or doing KiCad work. Briefs one session wrote to start another are not counted as Jim's messages. Up to Dec 11, about 2.7 h of the gaps had helper agents running.
