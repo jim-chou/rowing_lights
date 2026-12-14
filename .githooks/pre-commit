@@ -1,5 +1,5 @@
 #!/bin/sh
-# Refuse a commit whose staged schematic changes leave netlist.md, schematic.png or netlabels.png out of date,
+# Refuse a commit whose staged schematic changes leave netlist.md, schematic.png, netlabels.png or wired.png out of date,
 # or that leaves a design variant differing from its base where its board.json does not say so.
 # Enable once per clone:  git config core.hooksPath .githooks
 top=$(git rev-parse --show-toplevel)
@@ -17,7 +17,8 @@ if [ -n "$vars" ]; then
     status=1; }
   echo "$out" | grep '^warning:' | sed 's/^/pre-commit: /'
 fi
-[ -z "$schs$lays" ] && exit $status
+wlays=$(git diff --cached --name-only --diff-filter=ACM -- '*wired.json' '*wired.png')
+[ -z "$schs$lays$wlays" ] && exit $status
 for s in $schs; do
   d=$(dirname "$s")
   # only projects that keep a netlist.md (staged or on disk)
@@ -41,6 +42,21 @@ for d in $(for f in $schs $lays; do dirname "$f"; done | sort -u); do
   out=$("$py" -I "$top/common/fab/netlabels.py" --check "$tmp/$(basename "$s")" 2>&1) || {
     echo "pre-commit: $d: $out"
     echo "  Run: .venv/Scripts/python.exe common/fab/netlabels.py $s   then stage schematic.png and netlabels.png"
+    status=1; }
+  rm -rf "$tmp"
+done
+# projects that keep a wired.png (the wired version of a net-label schematic); check the staged files
+for d in $(for f in $schs $wlays; do dirname "$f"; done | sort -u); do
+  git cat-file -e ":$d/wired.png" 2>/dev/null || continue
+  s=$(git ls-files -- "$d/*.kicad_sch" | head -n 1)
+  [ -z "$s" ] && continue
+  tmp=$(mktemp -d); git show ":$s" > "$tmp/$(basename "$s")"
+  for f in wired.json wired.png; do
+    if git cat-file -e ":$d/$f" 2>/dev/null; then git show ":$d/$f" > "$tmp/$f"; fi
+  done
+  out=$("$py" -I "$top/common/fab/wired.py" --check "$tmp/$(basename "$s")" 2>&1) || {
+    echo "pre-commit: $d: $out"
+    echo "  Run: .venv/Scripts/python.exe common/fab/wired.py $s   then stage wired.png"
     status=1; }
   rm -rf "$tmp"
 done

@@ -105,6 +105,17 @@ When another AI model has reviewed the repository:
 
 **Schematic pictures.** Next to the d18650 schematic, `schematic.png` shows it as drawn and `netlabels.png` shows the same circuit with a net name on every pin and almost no wires. Both are generated, so never edit them: after a schematic change run `.venv/Scripts/python.exe common/fab/netlabels.py <path to .kicad_sch>` (about 45 s; 3840 x 2160 unless `--size` says otherwise; `--check` only says whether they are out of date) and commit them with the schematic; the pre-commit hook refuses a commit where they disagree. For `netlabels.png` the script works on a temporary copy through Konnect, compares the result with the source (parts, settings, nets, ERC, notes, overlapping text) and replaces the picture only if everything passes. `netlabels.json` holds each part's place and the notes' text; a part missing from it goes in the spare area.
 
+**Wired and net-label versions; source of truth.** Every schematic here exists in both forms. One is the `.kicad_sch`, the only file to edit; the other is a generated picture next to it, never edited, checked by the pre-commit hook. To read a circuit, `netlist.md` is still the cheapest.
+
+| Board | Source of truth (edit this) | Generated version | Regenerate |
+|---|---|---|---|
+| `d18650/combined` | `boatlight.kicad_sch`, wired | `netlabels.png`, net labels | `common/fab/netlabels.py <sch>` |
+| `RowKraft/combined`, `RowKraft/combined_usbc` | `RowKraft.kicad_sch`, net labels | `wired.png`, wired | `common/fab/wired.py <sch>` |
+| `updatedSimple/bow`, `bow_smt`, `bowstern_smt` | `updatedSimple.kicad_sch`, net labels | `wired.png`, wired | `common/fab/wired.py <sch>` |
+| `preliminary/combined` | archived: neither is kept up | | |
+
+`wired.py` (about 15 s) works on a temporary copy through Konnect: it removes the labels, routes every net as wires with a maze router, leaves one label per named net so the net keeps its name, and replaces `wired.png` only if parts, nets, unconnected pins and ERC match the source and the drawing adds no overlapping text. The routing is automatic and not always tidy; an optional `wired.json` beside the schematic moves a part, sets the routing order or places a label (see `--help`). `--keep` leaves the wired `.kicad_sch` copy in the temporary folder for opening in KiCad; it is not kept in the repository, so that there is one editable schematic per board. After a schematic change, run it and commit `wired.png` with the schematic.
+
 **Board pictures.** `boatlight_starboard.png` (front, F.Cu) and `boatlight_port.png` (back, B.Cu) next to the board file open each design's section of the report. Nothing checks them, so after a board change render them again from a copy of the KiCad folder that includes `3dmodels` and the `.pretty` folders:
 
     kicad-cli pcb render --side top --quality high --floor --use-board-stackup-colors --background opaque -w 1176 -h 2184 -o boatlight_starboard.png boatlight.kicad_pcb
