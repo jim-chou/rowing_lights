@@ -18,6 +18,42 @@
         "battery_face": "fab/render_battery_face.png"
       },
       "description": "Bow light: USB-C socket J2 (R5, R6), lever switch SW1, 12 red and 12 green Cree ovals. J1 and J3 not fitted."
+    },
+    "stern": {
+      "bom": "fab/stern/bom.csv",
+      "variant_of": "bow",
+      "differs": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8",
+        "D9",
+        "D10",
+        "D11",
+        "D12",
+        "D14",
+        "D15",
+        "D16",
+        "D17",
+        "D18",
+        "D19",
+        "D20",
+        "D21",
+        "D22",
+        "D23",
+        "D24",
+        "D25",
+        "D27",
+        "R1",
+        "R2",
+        "R7",
+        "R8"
+      ],
+      "description": "Stern light, the same board and gerbers: Cree C535A-WJN white in all 24 LED places (both faces lit, so it shows all round, as RowKraft's stern build), a wire link in place of D27, and 8.2 ohm in all four banks (R1 and R8 change from 10 ohm; R2 and R7 are the bow build's part). About 18 mA per LED and 422 mA from the cell on a full cell, 13.1 h to 3.0 V, 19.8 cd per face at the start and 11.7 cd at 8 h (sim/runtime_model.py, stern). No renders: the LEDs' 3D model is clear, so it would look like the bow build. The silkscreen's Red and Green labels do not apply."
     }
   }
 }

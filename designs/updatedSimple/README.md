@@ -36,6 +36,7 @@ From `sim/runtime_model.py` (`sim/results_runtime.json`), +/-15 %. Intensity is 
 | --- | --- | --- | --- | --- |
 | `combined`, parts list as drawn (Cree ovals, 8.2 and 10 ohm) | 409 mA | 13.7 | 28.4 / 16.6 cd | 34.7 / 16.1 cd |
 | `combined`, as JLCPCB can fit it (straw-hat green, 12 and 12 ohm) | 359 mA | 14.6 | 20.8 / 12.8 cd | 21.1 / 13.0 cd |
+| `combined`, stern build (24 Cree white, D27 a wire link, 4 x 8.2 ohm; white, both columns) | 422 mA | 13.1 | 19.8 / 11.7 cd per face | (same LEDs) |
 | `combined_smt`, 8-hour mode (OSRAM red and 2835 green, 9.3 and 9.3 ohm in effect) | 468 mA | 10.9 | 16.9 / 9.3 cd | 19.3 / 9.6 cd |
 | `combined_smt`, 4-hour mode (3.9 and 1.5 ohm) | 963 mA | 5.4 | 32.1 / 17.6 cd at 4 h | 39.3 / 17.7 cd at 4 h |
 | `combined_smt` before the mode change (TUOZHAN red, 3528 green, 6.8 and 10 ohm) | 489 mA | 10.7 | 13.5 / 6.8 cd | 13.7 / 7.0 cd |
@@ -59,6 +60,15 @@ The surface-mount board has a 4-hour mode about twice as bright as its 8-hour mo
 - **Green colour.** Both green parts, old and new, peak at about 525 nm, outside COLREG's green (about 494 to 508 nm), the same accepted risk as on the d18650 board. The red is inside.
 - **Through-hole board unchanged.** No 5 mm oval red rated above 50 mA was found in stock (Broadcom's 70 mA HLMP-HD30 is obsolete and less efficient), and the Cree parts show no stock at LCSC, Newark, Avnet or TME. At most about 1.35x is available there.
 - **Cost.** Not re-quoted. The OSRAM reds cost about $0.27 each against $0.06, so components rise about $2.75 a board; R1 and R8 leave JLCPCB's basic library and R9, R10 and the headers are new, four more extended part numbers at $1.55 each in feeder loading. About $34 more for 10 boards.
+
+## Stern build (through-hole board, 2026-12-13)
+
+The through-hole board can also be built as a white stern light, with the same gerbers: `combined/fab/stern/bom.csv`, listed under `builds` in `combined/board.json`. As in RowKraft's stern build (RX-10), all LED places take the Cree C535A-WJN cool white (5 mm round, 110 deg, CU0 bin 1.52-2.13 cd at 20 mA, 25 mA max), and both faces are lit, so the light shows all round rather than over the 135 degrees of a COLREG stern light.
+
+- **D27 is a wire link.** The diode only matches red to green. White LEDs need about 3.2 V, so on a diode drop below the switch the two USB-face banks would start dim and fade out early. With the link all four banks hang on VSW.
+- **8.2 ohm in all four banks.** R2 and R7 keep the bow build's 8.2 ohm part, and R1 and R8 change from 10 ohm to the same part. From `sim/runtime_model.py --search --variant stern`: 8.2 ohm is the lowest E24 value that keeps a low-voltage batch (0.35 V under the typical curve) under 90 % of the 25 mA rating (22.5 mA). Typical figures: 17.6 mA per LED and 422 mA from the cell on a full cell, 13.1 h to 3.0 V (11.2 h on 85 % of the capacity), 19.8 cd per face at the start and 11.7 cd at 8 h. Each resistor dissipates about 0.09 W.
+- **Silkscreen.** The "Red" and "Green" labels beside the resistors do not apply to this build.
+- **Not quoted, not built.** JLCPCB does not stock the Cree white; its straw-hat white (TOGIALED C331025, 20 mA max) would need a larger resistor and is not worked out.
 
 ## Cost, 10 boards assembled by JLCPCB (2026-12-13)
 

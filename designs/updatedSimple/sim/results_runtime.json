@@ -168,6 +168,86 @@
    },
    "cold_or_aged_cell_hours": 12.4
   },
+  "stern": {
+   "label": "through-hole board, stern build: 24 Cree white, D27 a wire link, 4 x 8.2 ohm (R1, R2, R7, R8)",
+   "hours_to_3V0": 13.1,
+   "meets_8h": true,
+   "start": {
+    "cell_mA": 422,
+    "red_mA_per_led": 17.6,
+    "green_mA_per_led": 17.6,
+    "red_cd": 19.8,
+    "green_cd": 19.8
+   },
+   "points": {
+    "0": {
+     "cell_V": 4.02,
+     "red_mA_per_led": 17.6,
+     "green_mA_per_led": 17.6,
+     "red_cd": 19.8,
+     "green_cd": 19.8,
+     "red_over_green": 1.0
+    },
+    "0.5": {
+     "cell_V": 3.92,
+     "red_mA_per_led": 16.1,
+     "green_mA_per_led": 16.1,
+     "red_cd": 18.5,
+     "green_cd": 18.5,
+     "red_over_green": 1.0
+    },
+    "2": {
+     "cell_V": 3.78,
+     "red_mA_per_led": 14.1,
+     "green_mA_per_led": 14.1,
+     "red_cd": 16.6,
+     "green_cd": 16.6,
+     "red_over_green": 1.0
+    },
+    "4": {
+     "cell_V": 3.64,
+     "red_mA_per_led": 12.1,
+     "green_mA_per_led": 12.1,
+     "red_cd": 14.7,
+     "green_cd": 14.7,
+     "red_over_green": 1.0
+    },
+    "6": {
+     "cell_V": 3.53,
+     "red_mA_per_led": 10.5,
+     "green_mA_per_led": 10.5,
+     "red_cd": 13.1,
+     "green_cd": 13.1,
+     "red_over_green": 1.0
+    },
+    "8": {
+     "cell_V": 3.43,
+     "red_mA_per_led": 9.1,
+     "green_mA_per_led": 9.1,
+     "red_cd": 11.7,
+     "green_cd": 11.7,
+     "red_over_green": 1.0
+    }
+   },
+   "mean_first_8h": {
+    "red_cd": 14.9,
+    "green_cd": 14.9,
+    "cell_mA": 297
+   },
+   "mean_cell_mA": 244,
+   "full_cell": {
+    "diode_drop_V": 0.0,
+    "red_resistor_W": 0.09,
+    "green_resistor_W": 0.09,
+    "diode_W": 0.0,
+    "worst_red_mA": 22.5,
+    "red_max_mA": 25,
+    "worst_green_mA": 22.5,
+    "green_max_mA": 25,
+    "switch_mA": 422
+   },
+   "cold_or_aged_cell_hours": 11.2
+  },
   "rowkraft_bow": {
    "label": "RowKraft bow build: 6 red on 33 ohm, 6 green on 47 ohm, 1000 mAh",
    "hours_to_3V0": 15.6,

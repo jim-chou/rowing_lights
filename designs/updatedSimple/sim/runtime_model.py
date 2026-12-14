@@ -2,6 +2,7 @@
 
     python designs/updatedSimple/sim/runtime_model.py              prints the tables and writes results_runtime.json
     python designs/updatedSimple/sim/runtime_model.py --search     also searches E24 resistor values (about 2 minutes)
+    python designs/updatedSimple/sim/runtime_model.py --search --variant stern     searches one variant only
 
 The circuit (designs/updatedSimple/combined/kicad/netlist.md): the cell, the PTC fuse F1 and the lever
 switch feed VSW. Each colour has two banks, one per column of LEDs, each bank six LEDs in parallel on one
@@ -19,12 +20,17 @@ of the C5SMF-GJE's bins (4.7 cd at 20 mA). Read everything as +/-15 %.
 
 The variants are the builds in ../design.json ("builds"): `main` is the through-hole board, `smt` the
 surface-mount variant board, and `rowkraft_bow` the RowKraft bow build on its 1000 mAh cell, for comparison.
+`stern` is the through-hole board's stern build (combined/fab/stern/bom.csv): Cree C535A-WJN white in all 24
+places, D27 replaced by a wire link so all four banks hang on VSW, and the same resistor in all four banks. The
+white curve is RowKraft's (3.2 V at 20 mA); its intensity is the middle of the CU0 bin (1.52-2.13 cd at 20 mA),
+taken as current to the power 0.8 like the InGaN green. For the "worst LED" check a white batch is taken
+0.35 V under its typical curve, as the green is.
 """
 import argparse
 import os
 import sys
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -39,6 +45,8 @@ def _parse_args(argv=None):
     )
     ap.add_argument("--search", action="store_true",
                     help="also search E24 resistor values (about 2 minutes)")
+    ap.add_argument("--variant", action="append", default=None,
+                    help="search only this variant (repeatable); default every variant but the RowKraft ones")
     ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
     return ap.parse_args(argv)
 
@@ -97,6 +105,8 @@ LEDS = {
     "osram_red":  dict(curve=(1.6865, 0.0515, 1.3601), cd20=(0.89, 1.18, 1.46), power=1.0, max_mA=200,
                        part="OSRAM GR JTLPS1.23-G7H4-45-1-150-R33 (C17189008)"),
     "togi_green_2835": dict(curve=rk.GRN, cd20=(1.53, 2.04, 2.55), power=0.85, max_mA=60, part="TOGIALED TJ-S2835UG2W8TLC2G-A5 (C440448)"),
+    # stern build: Cree C535A-WJN cool white, 5 mm round, 110 deg, CU0 bin, 25 mA max (designs/RowKraft/combined/fab/stern_white.md)
+    "cree_white": dict(curve=rk.WHITE, cd20=(1.52, 1.83, 2.13), power=0.8, max_mA=25, low_dvf=-0.35, part="Cree C535A-WJN-CU0W0231"),
 }
 
 # name: capacity, source resistance, (red LED, LEDs per bank, banks, ohm per bank), (green ...), red-feed diode
@@ -105,6 +115,8 @@ VARIANTS = {
                  diode="1N4001", label="updatedSimple, through-hole: 12 red on 2 x 8.2 ohm after D27, 12 green on 2 x 10 ohm"),
     "main_jlcpcb": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("cree_red", 6, 2, 12.0), green=("togi_green", 6, 2, 12.0),
                         diode="1N4001", label="through-hole board as JLCPCB can fit it: TOGIALED straw-hat green (C331033) in place of the Cree"),
+    "stern": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("cree_white", 6, 2, 8.2), green=("cree_white", 6, 2, 8.2),
+                  diode=None, label="through-hole board, stern build: 24 Cree white, D27 a wire link, 4 x 8.2 ohm (R1, R2, R7, R8)"),
     "rowkraft_bow": dict(cap=1000, r=0.2, red=("cree_red", 6, 1, 33.0), green=("cree_green", 6, 1, 47.0), diode=None,
                          label="RowKraft bow build: 6 red on 33 ohm, 6 green on 47 ohm, 1000 mAh"),
     "rowkraft_original": dict(cap=1000, r=0.2, red=("cree_red", 6, 1, 15.0), green=("togi_green", 6, 1, 27.0), diode=None,
@@ -167,8 +179,8 @@ def summarise(name, var):
     p_red_r = (ir0 * nr) ** 2 * rr
     p_grn_r = (ig0 * ng) ** 2 * rg
     # worst single LED on a full cell: a batch 0.25 V (red) or 0.35 V (green) below the typical curve
-    _, ir_w, _ = operating_point(rk.ocv(0), var, dvf_red=-0.25)
-    _, _, ig_w = operating_point(rk.ocv(0), var, dvf_green=-0.35)
+    _, ir_w, _ = operating_point(rk.ocv(0), var, dvf_red=LEDS[lr].get("low_dvf", -0.25))
+    _, _, ig_w = operating_point(rk.ocv(0), var, dvf_green=LEDS[lg].get("low_dvf", -0.35))
     mean = lambda k: sum(p[k] for p in log) / len(log)
     first8 = [p for p in log if p["h"] <= TARGET_H]
     out = dict(
@@ -212,14 +224,15 @@ def search(name="main"):
     at 8 h."""
     e24 = [1.0, 1.5, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2, 10, 12, 15, 18, 22]
     found = []
+    same = VARIANTS[name]["red"][0] == VARIANTS[name]["green"][0]
     for rr in e24:
-        for rg in e24:
+        for rg in ([rr] if same else e24):
             var = dict(VARIANTS[name]); var["red"] = tuple(var["red"][:3]) + (rr,); var["green"] = tuple(var["green"][:3]) + (rg,)
             log = run(var, dt=180.0)
             if log[-1]["h"] < TARGET_H:
                 continue
-            _, ir_w, _ = operating_point(rk.ocv(0), var, dvf_red=-0.25)
-            _, _, ig_w = operating_point(rk.ocv(0), var, dvf_green=-0.35)
+            _, ir_w, _ = operating_point(rk.ocv(0), var, dvf_red=LEDS[var["red"][0]].get("low_dvf", -0.25))
+            _, _, ig_w = operating_point(rk.ocv(0), var, dvf_green=LEDS[var["green"][0]].get("low_dvf", -0.35))
             if ir_w * 1e3 > 0.9 * LEDS[var["red"][0]]["max_mA"] or ig_w * 1e3 > 0.9 * LEDS[var["green"][0]]["max_mA"]:
                 continue
             pts = [at(log, h) for h in (0.5, 2, 4, 6, 8)]
@@ -243,9 +256,8 @@ if __name__ == "__main__":
             show(name, results[name])
         if _ARGS.search:
             rec.phase("search")
-            for name in VARIANTS:
-                if not name.startswith("rowkraft"):
-                    search(name)
+            for name in (_ARGS.variant or [n for n in VARIANTS if not n.startswith("rowkraft")]):
+                search(name)
         rec.phase("write")
         out = HERE / "results_runtime.json"
         out.write_text(json.dumps(dict(note="Written by runtime_model.py; +/-15 %. cd figures are the sum of on-axis intensities of one face's LEDs, bare, with no tube.",
