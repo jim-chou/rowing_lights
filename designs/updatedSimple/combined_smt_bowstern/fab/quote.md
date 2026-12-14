@@ -33,4 +33,4 @@ Component lines (quantity for 10 boards as the page listed it): C1/C2 $0.66 (20)
 
 **Landed, same assumptions as `combined_smt`'s quote** (35 % duty, 8.25 % tax; shipping not read for 1.56 kg, taken as about $40): duty $55.36, tax $16.35, **about $270, $27 a board**. With SW1 and the holder ($8.57 a board with tax): about $35.60 a board.
 
-**Since the upload:** `cpl.csv` was committed with the two corrections, so `gerbers.zip` was made again with the new commit stamp. The copper, mask and paste are the same; only the commit text and its QR code differ.
+**Since the upload:** `cpl.csv` was committed with the two corrections, so `gerbers.zip` was made again with the new commit stamp. The copper, mask and paste are the same; only the commit text and its QR code differ. Later the same day J4 was turned so its pins face the top edge (row now 129, 104, 180) and the resistor labels moved: the gerbers and J4's row differ from the files quoted, the price should not.
