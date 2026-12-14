@@ -1,5 +1,36 @@
 # JLCPCB quotes, RowKraft USB-C board (`combined_usbc`)
 
+## 2026-12-14, bare boards: parts from Mouser, 10 boards
+
+For the bare boards (no assembly), every part of the USB-C build is bought in the US and fitted by hand. The bare boards are the same outline as the combined board's: $11.20 for 10 at JLCPCB, about $43 landed (`../../../combined/fab/quote.md`, 2026-12-12 13:05).
+
+Prices read on mouser.com in the browser pane. The parts in **bold** were read on 2026-12-14. The others are the combined board's Mouser prices of 2026-12-12, which were not read again. Each price is at the break the quantity reaches.
+
+| Part | Mouser number | Qty | Each | Cost | Stock (2026-12-14) |
+| --- | --- | --- | --- | --- | --- |
+| C1, C2 Rubycon 25TWL10MEFC5X11 | 232-25TWL10MEFC5X11 | 20 | $0.118 | $2.36 | |
+| D1-D6 Cree C5SMF-GJE-CW34Q7T2, green | 941-C5SMFGJECW34Q7T2 | 60 | $0.276 | $16.56 | |
+| D7-D12 Cree C5SMF-RJE-CU14QBB2, red | 941-C5SMFRJECU14QBB2 | 60 | $0.188 | $11.28 | |
+| **D13 Kingbright WP710A10YD, 3 mm yellow diffused** | 604-WP710A10YD | 10 | $0.177 | $1.77 | 21,920 |
+| **D14 onsemi MBRA340T3G, Schottky 3 A 40 V, SMA** | 863-MBRA340T3G | 10 | $0.435 | $4.35 | 105,718 |
+| **J2 GCT USB4125-GF-A-0190, USB-C** | 640-USB4125-GF-A-190 | 10 | $0.518 | $5.18 | 95,481 |
+| R1 Vishay MBA02040C4709FCT00, 47 ohm | 71-MBA02040C4709FCT0 | 10 | $0.147 | $1.47 | |
+| R2 YAGEO MF0207FTE52-33R | 603-MF0207FTE52-33R | 10 | $0.054 | $0.54 | |
+| R3 Vishay MBA02040C3301FCT00, 3.3 kohm | 71-MBA02040C3301FCT0 | 10 | $0.147 | $1.47 | |
+| R4 Vishay MBA02040C2001FCT00, 2.0 kohm | 71-MBA02040C2001FCT0 | 10 | $0.147 | $1.47 | |
+| **R5, R6, R9 YAGEO RC0805FR-075K1L, 5.1 kohm 0805** | 603-RC0805FR-075K1L | 30 | $0.018 | $0.54 | 53,784 |
+| U1 Microchip MCP73831T-2ACI/OT | 579-MCP73831T-2ACIOT | 10 | $0.76 | $7.60 | |
+| SW1 Omron V-154-1C25 | 653-V-154-1C25 | 10 | $4.39 | $43.90 | |
+| **Parts** | | | | **$98.49** | |
+
+- **Total:** shipping is free over $50. Texas tax at 8.25 % is $8.13, so the total is **$106.62, $10.66 a board**.
+- **All-in, 10 bare boards:** about $43 for the landed boards plus $106.62 for the parts makes **about $150, $15 a board**. The cell is not included.
+- **D13:** the BOM's Everlight 204-10UYD/S530-A3-L (Mouser 638-20410UYD/S530A3L) and its other bin 204-10UYD/S530-A3 are not stocked at Mouser: the minimum order is 3,000. The WP710A10YD is a stocked 3 mm diffused yellow at 15 mcd and 10 mA, dimmer than the Everlight; the BOM does not give the Everlight's intensity. The combined board's WP7113SYD is a 5 mm part and does not fit this board's 3 mm footprint.
+- **D14:** Mouser does not carry the BOM's MDD SS54 in SMA, and most other makers' SS54 are SMC. The MBRA340T3G is the BOM's alternate. It is rated 3 A, against the charger's 500 mA.
+- **Tariff surcharge:** Mouser's pages say a surcharge "may be applied" when shipping to the US: 30 % on J2 and 22 % on the LEDs. It is not in the total. If it applied to every part except SW1, it would add about $14.
+- **Not in the list:** BT1, the Jauch LiPo, is listed at Digi-Key only (`../bom.csv`). The spare J3 and its D15, R7, R8 and R10, fitted only in builds that use J3, would add about $1 a board at the prices above.
+- The Mouser numbers for D13, D14-D16, J2, J3 and R5-R10 are in the BOMs (`../bom.csv`, `../stern/bom.csv`, `../sealed/bom.csv`, `../usbb/bom.csv`).
+
 ## 2026-12-14 10:38, assembly, 10 boards, with J2's own diode (RX-18)
 
 Website, signed in. Files as committed in 0211fc5 (board stamped 6e05e8f): since the quote below, D14 (MDD SS54, C22452, J2's VBUS diode) is a new line and R9 (J2's VBUS bleeder, C27834) joins the R5, R6 line. 12 BOM lines, 25 parts a board. JLCPCB read the gerbers as "2 layer board of 109x55mm". Draft "rowkraft_usbc_gerbers"; **nothing saved to the cart**.
