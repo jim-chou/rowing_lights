@@ -24,7 +24,7 @@ Basis: `designs/d18650/design.json` (`power`, `drivers`, `studies`, `cost_review
 
 | ID | Status | Date | Item | Outcome | Source |
 | --- | --- | --- | --- | --- | --- |
-| DA-1 | Decided | 2026-12-08 | Cell | One 18650 in a MYOUNG BH-18650-B1BA002 holder (BT1) on the green face; reference cell NCR18650GA (3300 mAh rated). Fits the 55 mm bore with 1.2–1.5 mm clearance. Moved to (15.38, 64) with the turned layout (DA-27); same clearances | `design.json` `studies.cell_position` |
+| DA-1 | Decided | 2026-12-08 | Cell | One 18650 in a MYOUNG BH-18650-B1BA002 holder (BT1) on the green face; reference cell NCR18650GA (3300 mAh rated). Moved to (15.38, 64) with the turned layout (DA-27). Checked 2026-12-13 against the measured 56.3 mm tube: the cell clears the wall by 2.1 mm with the board centred, 1.6 mm with the board shifted toward the battery edge, 1.1 mm worst case (1.2–1.5 mm before, in an assumed 55 mm bore) | `design.json` `studies.cell_position` |
 | DA-2 | Decided | 2026-12-08 | Charger | IP2312U synchronous buck at 1.5 A replaces the TP4056 at 580 mA: 2.2–2.6 h to full; NTC on the holder stops charging below 0 °C and above about 45 °C (about 11 and 48 °C since DA-19) | `design.json` `power.charger`, commit 97bdca8 |
 | DA-3 | Decided | 2026-12-08 | Cell protection | XB5352A single chip replaces DW01A + S8205A + resistor: same thresholds and about 3 A overcurrent, fewer parts | `design.json` `protection_single_chip`, commit 029b238 |
 | DA-4 | Decided | 2026-12-08 | Recharging a tripped pack | R26 VBAT–BAT_RAW kept (from PR-M2); 100 kΩ since 2026-12-09 (DA-14), 47 kΩ before. Accepted that a newly inserted cell may need one charger connection before the light works | `design.json` `protection_jump_start` |
@@ -167,7 +167,7 @@ Most of these are notes in `designs/d18650/design.json` (key in brackets).
 
 | Study | Where | Result |
 | --- | --- | --- |
-| Cell position and holder fit in a 55 mm bore | `studies.cell_position` | BT1 at (15.38, 64) since DA-27, (41.22, 64) before: holder clears the wall by 1.48 mm, cell by about 1.0–1.5 mm |
+| Cell position and holder fit in the tube | `studies.cell_position` | BT1 at (15.38, 64) since DA-27, (41.22, 64) before. Measured 56.3 mm tube (2026-12-13): cell clears the wall by 2.1 mm centred, 1.6 mm with the board shifted, 1.1 mm worst case; holder 1.6–2.2 mm. The board can move toward the green face until the cell touches (2.7 mm). Before: 55 mm bore assumed, holder 1.48 mm, cell about 1.0–1.5 mm |
 | Sidelight LEDs for 1 nm, then 2 nm | `studies.sidelight_leds`, `studies.sidelight_2nm` | Sized for 2 nm with 10 % margin in the worst wall considered (DA-5) |
 | Stern white LEDs: part, placement, runtime, intensity, chromaticity | `studies.stern_white_leds` | DURIS E 2835 (4000 K, then 3000 K from 2026-12-09, DO-4), about 15 cd dead astern worst case at 3000 K and 117 mA (17 cd at 129 mA, 18 cd at 4000 K); colour margin per bin (DO-4) |
 | Multichannel driver against one TPS61165 per colour | `studies.multichannel_drivers` | Rejected: a shared boost wastes the voltage difference in the current sinks, about 25 % nav runtime (DA-6) |
