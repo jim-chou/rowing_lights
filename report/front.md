@@ -12,6 +12,8 @@ stale when a design changes. Markdown as in report/mdconv.py; # here is the titl
 
 {{date}} · Jim Chou
 
+**Warning: none of these designs has been manufactured or tested.** Every board, schematic, simulation and cost figure in this report is unverified. Do not build or use them as they are: no board here has been made, powered up or tried in a boat.
+
 This project is for designing navigation and stern lights for rowing shells.
 
 The best light of this kind that I know of is the [RowKraft Beacon](https://rowkraft.com/the-kraftlight-beacon/); its [replacement parts page](https://rowkraft.com/shop/beacon-replacement-parts/) has pictures of the boards. This project started as an attempt to recreate it with two changes, to the parts that fail most often: a USB-C socket in place of its USB-B socket, and a switch with an IP rating against water in place of its unsealed one. It grew from there, with Claude's help, into new boards that try to meet more of ABYC C-5 (accepted by the US Coast Guard) and ISO 19009 but still fit the Beacon's enclosure, with their own LED drivers, chargers and batteries. (The simplest solution for this is to attach a 12V USCG-approved light to the top and put a 2P 18650 board with boost converter in the enclosure, and I built one manually, but that requires compromising the enclosure to route the light wires through).
