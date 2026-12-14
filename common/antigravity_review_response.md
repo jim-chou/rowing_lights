@@ -2,12 +2,15 @@
 
 Claude's checks of the findings in the reviews by Antigravity, Google's AI coding agent. This file only links to them. Since 2026-12-14 each review and its response are kept with the design they are about, in `designs/<design>/review/antigravity_review.md` and `designs/<design>/review/antigravity_review_response.md`. A review of a variant (a build or a board variant) goes in its main design's files. A review that covered several designs appears once for each, with that design's findings. `README.md`, "Outside reviews", has the format and the steps.
 
-**Next free finding number: AG-74.** Numbers carry on across all designs, so each means one finding. Raise this line when a review is filed.
+**Next free finding number: AG-169.** Numbers carry on across all designs, so each means one finding. Raise this line when a review is filed.
 
 The undivided files as they stood on 2026-12-14 are in [`outside_reviews_backup_2026-12-14/`](outside_reviews_backup_2026-12-14/).
 
 | Date | Response to | Findings | Design | Response | Review |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-14 | d18650 second independent review | AG-130 to AG-141 | d18650 | [response](../designs/d18650/review/antigravity_review_response.md#2026-12-14-d18650-second-independent-review) | [review](../designs/d18650/review/antigravity_review.md#2026-12-14-d18650-second-independent-review) |
+| 2026-12-14 | RowKraft second independent review | AG-142 to AG-154 | RowKraft | [response](../designs/RowKraft/review/antigravity_review_response.md#2026-12-14-rowkraft-second-independent-review) | [review](../designs/RowKraft/review/antigravity_review.md#2026-12-14-rowkraft-second-independent-review) |
+| 2026-12-14 | updatedSimple second independent review | AG-155 to AG-168 | updatedSimple | [response](../designs/updatedSimple/review/antigravity_review_response.md#2026-12-14-updatedsimple-second-independent-review) | [review](../designs/updatedSimple/review/antigravity_review.md#2026-12-14-updatedsimple-second-independent-review) |
 | 2026-12-14 | d18650 independent review | AG-74 to AG-86 | d18650 | [response](../designs/d18650/review/antigravity_review_response.md#2026-12-14-d18650-independent-review) | [review](../designs/d18650/review/antigravity_review.md#2026-12-14-d18650-independent-review) |
 | 2026-12-14 | preliminary independent review | AG-87 to AG-100 | preliminary | none: the design was archived on 2026-12-14, so the findings were not checked | [review](../designs/preliminary/review/antigravity_review.md#2026-12-14-preliminary-independent-review) |
 | 2026-12-14 | RowKraft independent review | AG-101 to AG-115 | RowKraft | [response](../designs/RowKraft/review/antigravity_review_response.md#2026-12-14-rowkraft-independent-review) | [review](../designs/RowKraft/review/antigravity_review.md#2026-12-14-rowkraft-independent-review) |
