@@ -136,6 +136,8 @@
 			(outputdirectory "gerbers/")
 		)
 	)
+	(property "BOARD_COMMIT" "main")
+	(property "BOARD_COMMIT_DATE" "YYYY-MM-DD")
 	(property "BOARD_DIM" "55.0mm x 109.0mm x 1.6mm")
 	(property "PROJECT_NAME" "Boat Light Dual-Side Beacon Rev2")
 	(footprint "Fiducial:Fiducial_1mm_Mask2mm"
@@ -38236,6 +38238,18 @@
 			)
 		)
 	)
+	(gr_text "${BOARD_COMMIT_DATE}"
+		(at 53.55 115.6 0)
+		(layer "B.SilkS")
+		(uuid "c1f832a7-9b23-48d2-a8e5-91840c105aaa")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
 	(gr_text "Charging"
 		(at 52.5 17.25 0)
 		(layer "B.SilkS")
@@ -38260,7 +38274,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "Commit link:"
+	(gr_text "Github commit:"
 		(at 53.55 88.8 0)
 		(layer "B.SilkS")
 		(uuid "46415199-3223-4ea4-80a9-3520b4e732d6")

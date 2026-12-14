@@ -8,6 +8,8 @@ github.com/jim-chou/rowing_lights/commit/${BOARD_COMMIT}, with BOARD_COMMIT defi
 Text Variables (default "main", so a plot made without this script still links somewhere). The hash is not
 kept in the board file: writing it there would change the board, and the hash would always be one commit
 behind. This script supplies it when plotting, with kicad-cli's --define-var.
+It also supplies BOARD_COMMIT_DATE, the commit's date (YYYY-MM-DD, committer date), for a board that prints
+when it was made (d18650 under its commit QR code); define it in Board Setup too, or DRC reports it.
 
 KiCad does not fill text variables inside a barcode (a QR code), so a QR code whose text holds
 ${BOARD_COMMIT} (for example https://github.com/jim-chou/rowing_lights/commit/${BOARD_COMMIT}) is filled in
@@ -37,7 +39,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -175,14 +177,15 @@ def main(a, rec):
         print(f"stale: {rel(stamp_file)} = {old}, board commit = {sha}; run without --check and commit the outputs")
         return 1
 
-    defines = ["--define-var", f"{a.var}={sha}"]
+    date = git("log", "-1", "--format=%cs", sha)
+    defines = ["--define-var", f"{a.var}={sha}", "--define-var", f"{a.var}_DATE={date}"]
     if dirty:
         if not a.allow_dirty:
             fail(f"uncommitted changes in {', '.join(dirty)}: commit them first (or --allow-dirty for a preview)")
         print(f"WARNING: uncommitted design changes ({', '.join(dirty)}); plotting with the board's default {a.var}")
         defines = []
         sha = None
-    print(f"board commit: {sha or '(default)'}  from {len(files)} design files")
+    print(f"board commit: {sha or '(default)'}{' of ' + date if sha else ''}  from {len(files)} design files")
 
     zpath = jlc / "gerbers.zip"
     if not zpath.exists():
