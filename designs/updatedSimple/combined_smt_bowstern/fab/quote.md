@@ -1,0 +1,40 @@
+# JLCPCB quote, updatedSimple bow/stern board
+
+## 2026-12-14 00:14, the same again with J4 turned
+
+Uploaded again with the files stamped 2da2469 (J4 at 129, 104, rotation 180, pins to the top edge; resistor labels moved), same options, all 15 lines matched and ticked (J2 by hand). **J4 in the 2D preview: its three tails sit on the three pads, the body is above them and the pins point at the top edge, as the board has it.** The LEDs show as in the corrected upload below. Total unchanged, **$158.17**, every line the same. Draft "updatedSimple_bowstern_gerbers"; nothing saved to the cart.
+
+## 2026-12-14 00:00, assembly, 10 boards
+
+Website (cart.jlcpcb.com/quote), signed in. Files: `jlcpcb/gerbers.zip` (stamped f242c6c), `jlcpcb/bom.csv` (15 lines, 69 parts a board), `jlcpcb/cpl.csv` with the two corrections below. JLCPCB read the gerbers as a 2 layer board of 109 x 55 mm. Draft saved by the page as "updatedSimple_bowstern_gerbers"; **nothing saved to the cart**.
+
+**Options:** as `combined_smt`'s quotes: PCB Qty 10, White mask, LeadFree HASL, 1.6 mm, 1 oz; PCB Assembly Standard, Both Sides, PCBA Qty 10, edge rails added by JLCPCB (71 x 109 mm with them). All 15 BOM lines matched; J2 (C5246813) came up unticked and was ticked, both times the files were processed.
+
+| Line | Price |
+| --- | --- |
+| PCB (engineering $4.00, finish $1.50, board $7.50) | $13.00 |
+| Setup fee | $51.50 |
+| Stencil (two sides) | $16.54 |
+| Components (15 items) | $50.13 |
+| Feeders loading (15 x $1.55) | $23.25 |
+| SMT assembly | $2.93 |
+| Packaging | $0.52 |
+| Special components fee (J2) | $0.30 |
+| **Total** | **$158.17** |
+
+Component lines (quantity for 10 boards as the page listed it): C1/C2 $0.66 (20), green LEDs C440448 $5.88 (120), red LEDs C17189008 $24.77 (120), D13 $0.30 (10), D26 $0.61 (10), D27 $0.20 (10), white LEDs C5220765 $5.21 (240), F1 $0.79 (10), J2 $7.47 (10), J4 $0.78 (10), 10 ohm 2010 C2999588 $1.41 (80), R3 $0.06 (10), R4 $0.08 (10), R5/R6 $0.08 (20), U1 TP4056 $1.83 (10). The lines add to $50.13. The red LEDs are half of it: $0.21 each, against $0.02 for the white and $0.05 for the green. Build time: PCB 24 hours, assembly 3-4 days (2-3 days for $49.63 more). Weight 1.56 kg.
+
+**Placement preview (2D, both sides).** The preview marks each LED's anode "+" and cathode "-".
+
+- **White LEDs on the USB face (D28-D39) corrected: 0 to 180.** The first upload drew them with "+" on the cathode pad. This is the offset d18650 found for the same part (its top-side whites are KiCad's rotation plus 180). After the change "-" is on the pad nearer the ground spine, as the board has it.
+- **Green LEDs (D1-D6, D14-D19, battery face) corrected: 180 to 0.** The first upload drew them with "+" on pad 1, the cathode pad. After the change "+" is on the pad at the bow edge, the anode. Settled later on 2026-12-14 from the TOGIALED datasheet's drawing (page 2, LCSC's copy): terminal 1 is the anode and the small pad (1.25 mm), terminal 2 the cathode and the large pad (2.2 mm), with the polarity mark on the cathode corner. So KiCad's `LED_PLCC_2835` fits it as it is (large pad 1 = cathode), and at 0 both the polarity and the pad sizes are right. The part's rotation in JLCPCB's library is half a turn from the white's: on the battery face its `cpl.csv` row is KiCad's rotation plus 180. `combined_smt/fab/jlcpcb/cpl.csv` had the same part at KiCad's own rotation, so its 12 green rows were turned too (outer column to 0, inner to 180), by this rule and not from a preview of that board.
+- White LEDs on the battery face (D40-D51, 0): "+" on the anode pad, as uploaded.
+- Red LEDs (USB face, 180): "+" on the pad at the bow edge, the anode, as uploaded.
+- D27 and D26: the bar is on the cathode pad. J4: pads towards the LEDs, pins towards the board's middle, as the board. The eight 2010 resistors sit on their pads.
+- U1, D13 and J2 are as `combined_smt`'s files and were not looked at closely this time.
+
+**Not in the quote:** SW1 and the cell holder BT1 (fitted by hand), the jumper cap, the cell, and J1 and J3 (not fitted).
+
+**Landed, same assumptions as `combined_smt`'s quote** (35 % duty, 8.25 % tax; shipping not read for 1.56 kg, taken as about $40): duty $55.36, tax $16.35, **about $270, $27 a board**. With SW1 and the holder ($8.57 a board with tax): about $35.60 a board.
+
+**Since the upload:** `cpl.csv` was committed with the two corrections, so `gerbers.zip` was made again with the new commit stamp. The copper, mask and paste are the same; only the commit text and its QR code differ. Later the same day J4 was turned so its pins face the top edge (row now 129, 104, 180) and the resistor labels moved: the gerbers and J4's row differ from the files quoted, the price should not.
