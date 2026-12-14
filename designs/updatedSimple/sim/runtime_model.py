@@ -22,7 +22,7 @@ The variants are defined in VARIANTS below, plus `smt` and `smt_4h` from smt_var
 board, bow_smt, in its 8-hour and 4-hour modes): `main` is the through-hole board (bow) as drawn, `main_jlcpcb` that
 board as JLCPCB can fit it, and `rowkraft_bow` and `rowkraft_original` the RowKraft builds on their 1000 mAh cell,
 for comparison.
-`bowstern_bow` and `bowstern_stern` are the bow/stern board (combined_smt_bowstern) with its jumper J4 on pins 1-2
+`bowstern_bow` and `bowstern_stern` are the bow/stern board (bowstern_smt) with its jumper J4 on pins 1-2
 and on pins 2-3. It has no mode resistors: every bank of six has its own 10 ohm resistor. Bow: the smt board's
 OSRAM red after D27 and TOGIALED 2835 green. Stern: 24 ams OSRAM DURIS E 2835 3000 K (C5220765, the d18650 board's
 white), 12 a face, no diode; the "red" columns are the USB face and the "green" ones the battery face (the same

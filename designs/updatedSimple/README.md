@@ -8,7 +8,7 @@ Three boards:
 | --- | --- |
 | `bow/` | Through-hole: Cree 5 mm oval LEDs, axial resistors, the MPD holder. For hand soldering, or JLCPCB's through-hole assembly |
 | `bow_smt/` | Board variant with surface-mount LEDs, resistors, capacitors, diodes and fuse, for JLCPCB assembly, and two jumpers for a 4-hour and an 8-hour mode (since 2026-12-13, below). The switch and the cell holder are still fitted by hand: no surface-mount holder is specified for protected cells |
-| `combined_smt_bowstern/` | Board variant of `bow_smt` that is the bow light or the stern light, by one jumper: the same red and green LEDs plus 24 white ones, and no 4-hour / 8-hour jumpers (2026-12-13, "Bow or stern by a jumper" below) |
+| `bowstern_smt/` | Board variant of `bow_smt` that is the bow light or the stern light, by one jumper: the same red and green LEDs plus 24 white ones, and no 4-hour / 8-hour jumpers (2026-12-13, "Bow or stern by a jumper" below) |
 
 ## What changed from RowKraft
 
@@ -40,8 +40,8 @@ From `sim/runtime_model.py` (`sim/results_runtime.json`), +/-15 %. Intensity is 
 | `bow_smt`, 8-hour mode (OSRAM red and 2835 green, 9.3 and 9.3 ohm in effect) | 468 mA | 10.9 | 16.9 / 9.3 cd | 19.3 / 9.6 cd |
 | `bow_smt`, 4-hour mode (3.9 and 1.5 ohm) | 963 mA | 5.4 | 32.1 / 17.6 cd at 4 h | 39.3 / 17.7 cd at 4 h |
 | `bow_smt` before the mode change (TUOZHAN red, 3528 green, 6.8 and 10 ohm) | 489 mA | 10.7 | 13.5 / 6.8 cd | 13.7 / 7.0 cd |
-| `combined_smt_bowstern`, jumper on bow (OSRAM red after D27, 2835 green, 10 ohm per bank of six) | 443 mA | 11.5 | 15.9 / 9.1 cd | 18.6 / 9.6 cd |
-| `combined_smt_bowstern`, jumper on stern (24 OSRAM 3000 K white, 10 ohm per bank of six, no diode; white, both columns) | 499 mA | 9.9 | 54.1 / 29.0 cd per face | (same LEDs) |
+| `bowstern_smt`, jumper on bow (OSRAM red after D27, 2835 green, 10 ohm per bank of six) | 443 mA | 11.5 | 15.9 / 9.1 cd | 18.6 / 9.6 cd |
+| `bowstern_smt`, jumper on stern (24 OSRAM 3000 K white, 10 ohm per bank of six, no diode; white, both columns) | 499 mA | 9.9 | 54.1 / 29.0 cd per face | (same LEDs) |
 | RowKraft bow build (33 and 47 ohm, 1000 mAh) | 87 mA | 15.6 | 6.7 / 5.1 cd | 7.0 / 4.2 cd |
 | RowKraft as photographed (15 and 27 ohm) | 180 mA | 7.3 | 13.9 cd at the start | 6.6 cd at the start |
 
@@ -63,7 +63,7 @@ The surface-mount board has a 4-hour mode about twice as bright as its 8-hour mo
 - **Through-hole board unchanged.** No 5 mm oval red rated above 50 mA was found in stock (Broadcom's 70 mA HLMP-HD30 is obsolete and less efficient), and the Cree parts show no stock at LCSC, Newark, Avnet or TME. At most about 1.35x is available there.
 - **Cost.** Not re-quoted. The OSRAM reds cost about $0.27 each against $0.06, so components rise about $2.75 a board; R1 and R8 leave JLCPCB's basic library and R9, R10 and the headers are new, four more extended part numbers at $1.55 each in feeder loading. About $34 more for 10 boards. (2026-12-14: built up from the bow/stern board's quoted line prices instead, the whole board comes to about $155 for 10; see Cost.)
 
-## Bow or stern by a jumper (`combined_smt_bowstern`, 2026-12-13)
+## Bow or stern by a jumper (`bowstern_smt`, 2026-12-13)
 
 One board for both lights, in place of a separate stern parts list. It is a board variant of `bow_smt` (`variant_of` in its `board.json`), with the same outline, charger, fuse, switch, holder and USB sockets.
 
@@ -90,7 +90,7 @@ From `sim/runtime_model.py` (`bowstern_bow`, `bowstern_stern`), on the 3350 mAh 
 **Open.**
 
 - J4 was turned and moved after the quote (now at 129, 104, rotation 180 in `cpl.csv`): its new row was checked in JLCPCB's preview the same day (tails on the pads, pins to the top edge) and the total is still $158.17.
-- Quoted at JLCPCB on 2026-12-14: **$158.17 for 10 boards assembled** (`combined_smt_bowstern/fab/quote.md`), about $27 a board landed, before the switch, holder and cell. The red LEDs are $24.77 of it. Nothing is in the cart.
+- Quoted at JLCPCB on 2026-12-14: **$158.17 for 10 boards assembled** (`bowstern_smt/fab/quote.md`), about $27 a board landed, before the switch, holder and cell. The red LEDs are $24.77 of it. Nothing is in the cart.
 - JLCPCB's placement preview showed two LED groups reversed, now corrected in `cpl.csv`: the USB-face whites (to 180) and the greens (to 0). The green part's datasheet drawing agrees with the footprint (small pad the anode, large pad the cathode), so the board is right and only the placement rows were wrong. `bow_smt/fab/jlcpcb/cpl.csv` had the same error and its 12 green rows were turned by the same half turn on 2026-12-14, without a preview of that board: an order of `bow_smt` before that date's files would have had its green LEDs fitted backwards.
 - Heat: every row now has two LEDs on each face, but only one set is lit. Stern mode puts 1.4 W in the whites and 0.6 W in the resistors on a full cell; not worked out for the tube.
 - The white's colour through the tube is taken from d18650 (3000 K bin, 0.0074 inside the COLREG white region).
