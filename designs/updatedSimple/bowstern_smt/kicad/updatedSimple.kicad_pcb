@@ -2959,7 +2959,7 @@
 				)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.75 1.55)
@@ -3583,7 +3583,7 @@
 				)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.75 1.55)
@@ -4409,7 +4409,7 @@
 				)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.75 1.55)
@@ -5298,7 +5298,7 @@
 				)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.75 1.55)
@@ -5644,7 +5644,7 @@
 				)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.75 1.55)
@@ -6464,7 +6464,7 @@
 				)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.75 1.55)
@@ -8350,7 +8350,7 @@
 				)
 			)
 		)
-		(property "Value" "10R"
+		(property "Value" "6R8"
 			(at 0 2.28 270)
 			(layer "F.Fab")
 			(uuid "5eac43d1-a6bb-4981-ad58-8aaebc3acc96")
@@ -8774,7 +8774,7 @@
 				)
 			)
 		)
-		(property "Value" "10R"
+		(property "Value" "6R8"
 			(at 0 2.28 90)
 			(layer "F.Fab")
 			(uuid "250ac7eb-f872-4d46-afc0-01538b194c41")
@@ -14578,7 +14578,7 @@
 			(justify right)
 		)
 	)
-	(gr_text "12 red, 12 green, 24 white; 18650"
+	(gr_text "6 red, 12 green, 24 white; 18650"
 		(at 142.170346 113.643449 90)
 		(layer "F.SilkS")
 		(uuid "0faebe94-c6ae-48ca-b455-e3316961344a")

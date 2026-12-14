@@ -58,22 +58,22 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **D19** · Green 2835 · `LED_SMD:LED_PLCC_2835`
   - Light emitting diode
   - pins: 1 K → GND; 2 A → GRN_B
-- **D20** · Red 2835 · `RowKraft:LED_PLCC_2835_REV`
+- **D20** · Red 2835 · `RowKraft:LED_PLCC_2835_REV` · DNP
   - Light emitting diode
   - pins: 1 K → GND; 2 A → RED_A
-- **D21** · Red 2835 · `RowKraft:LED_PLCC_2835_REV`
+- **D21** · Red 2835 · `RowKraft:LED_PLCC_2835_REV` · DNP
   - Light emitting diode
   - pins: 1 K → GND; 2 A → RED_A
-- **D22** · Red 2835 · `RowKraft:LED_PLCC_2835_REV`
+- **D22** · Red 2835 · `RowKraft:LED_PLCC_2835_REV` · DNP
   - Light emitting diode
   - pins: 1 K → GND; 2 A → RED_A
-- **D23** · Red 2835 · `RowKraft:LED_PLCC_2835_REV`
+- **D23** · Red 2835 · `RowKraft:LED_PLCC_2835_REV` · DNP
   - Light emitting diode
   - pins: 1 K → GND; 2 A → RED_B
-- **D24** · Red 2835 · `RowKraft:LED_PLCC_2835_REV`
+- **D24** · Red 2835 · `RowKraft:LED_PLCC_2835_REV` · DNP
   - Light emitting diode
   - pins: 1 K → GND; 2 A → RED_B
-- **D25** · Red 2835 · `RowKraft:LED_PLCC_2835_REV`
+- **D25** · Red 2835 · `RowKraft:LED_PLCC_2835_REV` · DNP
   - Light emitting diode
   - pins: 1 K → GND; 2 A → RED_B
 - **D26** · SS54 · `Diode_SMD:D_SMA`
@@ -168,7 +168,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
   - pins: 1 Pin_1 → VBOW; 2 Pin_2 → VSW; 3 Pin_3 → VWHT
 - **R1** · 10R · `Resistor_SMD:R_2010_5025Metric`
   - pins: 1 → VBOW; 2 → GRN_A
-- **R2** · 10R · `Resistor_SMD:R_2010_5025Metric`
+- **R2** · 6R8 · `Resistor_SMD:R_2010_5025Metric`
   - pins: 1 → VRED; 2 → RED_A
 - **R3** · 1.2k · `Resistor_SMD:R_0805_2012Metric`
   - pins: 1 → CHG_STAT; 2 → CHG_A
@@ -180,7 +180,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **R6** · 5.1k · LCSC C27834 · MPN 0805W8F5101T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
   - Resistor
   - pins: 1 → CC2; 2 → GND
-- **R7** · 10R · `Resistor_SMD:R_2010_5025Metric`
+- **R7** · 6R8 · `Resistor_SMD:R_2010_5025Metric`
   - Resistor
   - pins: 1 → VRED; 2 → RED_B
 - **R8** · 10R · `Resistor_SMD:R_2010_5025Metric`

@@ -23,8 +23,9 @@ board, bow_smt, in its 8-hour and 4-hour modes): `main` is the through-hole boar
 board as JLCPCB can fit it, and `rowkraft_bow` and `rowkraft_original` the RowKraft builds on their 1000 mAh cell,
 for comparison.
 `bowstern_bow` and `bowstern_stern` are the bow/stern board (bowstern_smt) with its jumper J4 on pins 1-2
-and on pins 2-3. It has no mode resistors: every bank of six has its own 10 ohm resistor. Bow: the smt board's
-OSRAM red after D27 and TOGIALED 2835 green. Stern: 24 ams OSRAM DURIS E 2835 3000 K (C5220765, the d18650 board's
+and on pins 2-3. It has no mode resistors: every bank has its own resistor. Bow (since 2026-12-14): 6 TUOZHAN
+S2-2835SRTA-150mA red (C2827313, the d18650 board's red), two banks of three on 6.8 ohm after D27 (D20-D25 not
+fitted), and 12 TOGIALED 2835 green on 2 x 10 ohm; before, 12 OSRAM red on 2 x 10 ohm. Stern: 24 ams OSRAM DURIS E 2835 3000 K (C5220765, the d18650 board's
 white), 12 a face, no diode; the "red" columns are the USB face and the "green" ones the battery face (the same
 LEDs). Its curve is the 4000 K part's (same series, same typical 3.05 V at 150 mA); its flux is 64-88 lm at
 150 mA (groups KK-LL), the middle taken as typical.
@@ -33,7 +34,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.6.1"
+VERSION = "0.7.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -105,6 +106,11 @@ LEDS = {
     # the smt variant's parts since 2026-12-13 (two modes). Red: OSRAM's forward-voltage graph fitted (1.82 V at 10 mA,
     # 2.0 V at 70 mA, 2.23 V at 200 mA), 21-34.5 lm at 150 mA taken as linear in current and spread as a Lambert emitter;
     # rated 10-200 mA. Green: 12-20 lm at 60 mA turned into intensity the same way, on the generic green curve.
+    # the bow/stern board's red since 2026-12-14: TUOZHAN S2-2835SRTA-150mA (C2827313), the smd_red part with its own
+    # forward-voltage curve, read off the datasheet's IF-VF graph (2021-01-19 spec): about 1.85 V at 10 mA, 2.0 V at
+    # 100-150 mA, 2.05 V at 200 mA (table: 1.8-2.4 V at 150 mA). smd_red's generic curve is 0.4 V higher at 60 mA.
+    "tuozhan_red": dict(curve=(1.729, 0.0515, 0.24), cd20=(0.68, 0.85, 1.02), power=1.0, max_mA=150,
+                        part="TUOZHAN S2-2835SRTA-150mA (C2827313)"),
     "osram_red":  dict(curve=(1.6865, 0.0515, 1.3601), cd20=(0.89, 1.18, 1.46), power=1.0, max_mA=200,
                        part="OSRAM GR JTLPS1.23-G7H4-45-1-150-R33 (C17189008)"),
     "togi_green_2835": dict(curve=rk.GRN, cd20=(1.53, 2.04, 2.55), power=0.85, max_mA=60, part="TOGIALED TJ-S2835UG2W8TLC2G-A5 (C440448)"),
@@ -118,8 +124,8 @@ VARIANTS = {
                  diode="1N4001", label="updatedSimple, through-hole: 12 red on 2 x 8.2 ohm after D27, 12 green on 2 x 10 ohm"),
     "main_jlcpcb": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("cree_red", 6, 2, 12.0), green=("togi_green", 6, 2, 12.0),
                         diode="1N4001", label="through-hole board as JLCPCB can fit it: TOGIALED straw-hat green (C331033) in place of the Cree"),
-    "bowstern_bow": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("osram_red", 6, 2, 10.0), green=("togi_green_2835", 6, 2, 10.0),
-                         diode="M7", label="bow/stern board, J4 on pins 1-2 (bow): 12 OSRAM red on 2 x 10 ohm after D27, 12 TOGIALED 2835 green on 2 x 10 ohm"),
+    "bowstern_bow": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("tuozhan_red", 3, 2, 6.8), green=("togi_green_2835", 6, 2, 10.0),
+                         diode="M7", label="bow/stern board, J4 on pins 1-2 (bow): 6 TUOZHAN red on 2 x 6.8 ohm after D27, 12 TOGIALED 2835 green on 2 x 10 ohm"),
     "bowstern_stern": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("osram_white_3000", 6, 2, 10.0), green=("osram_white_3000", 6, 2, 10.0),
                            diode=None, label="bow/stern board, J4 on pins 2-3 (stern): 24 OSRAM 3000 K white, 12 a face, on 4 x 10 ohm, no diode"),
     "rowkraft_bow": dict(cap=1000, r=0.2, red=("cree_red", 6, 1, 33.0), green=("cree_green", 6, 1, 47.0), diode=None,
