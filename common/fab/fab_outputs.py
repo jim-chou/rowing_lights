@@ -1,0 +1,235 @@
+"""Make a board's gerbers, drill files and renders, with the board's commit filled in.
+
+    python common/fab/fab_outputs.py designs/updatedSimple/combined            # stamp, regenerate, write
+    python common/fab/fab_outputs.py designs/updatedSimple/combined --check    # is the stamp up to date?
+
+A board can print a link to the commit it was made from: board text such as
+github.com/jim-chou/rowing_lights/commit/${BOARD_COMMIT}, with BOARD_COMMIT defined in Board Setup >
+Text Variables (default "main", so a plot made without this script still links somewhere). The hash is not
+kept in the board file: writing it there would change the board, and the hash would always be one commit
+behind. This script supplies it when plotting, with kicad-cli's --define-var.
+
+The board's commit is the last commit that changed one of its design files: the .kicad_pcb, the .kicad_sch,
+and the bom.csv and cpl.csv files under fab/. So the order after a board, schematic or BOM change is:
+commit that change, run this script, then commit what it wrote (gerbers.zip, the renders and
+fab/jlcpcb/board_commit.txt). None of those are design files, so that second commit leaves the stamp
+correct. If a design file has uncommitted changes the script refuses, unless --allow-dirty, which plots
+with the board's default value instead of a hash (for a look only, never for an order).
+
+What it writes, in <board folder>:
+  fab/jlcpcb/gerbers.zip         12 files with the names already in the zip, flat, made with the options in
+                                 AGENTS.md (drill/place origin); left alone if nothing but dates changed
+  fab/render_usb_face.png        top and bottom renders at the size of the existing pictures (default
+  fab/render_battery_face.png    1120 x 2128), or the paths in board.json "renders"
+  fab/jlcpcb/board_commit.txt    the hash used
+Works on a copy of the kicad folder in a temporary folder; never changes a KiCad file. Needs KiCad 10
+(kicad-cli; set KICAD_CLI if it is not in the default Windows folder) and git.
+
+Exit codes: 0 done (or --check: up to date), 1 --check: stale or missing, 2 refused or failed.
+"""
+import argparse
+import os
+import sys
+
+VERSION = "0.1.0"
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    pass
+
+
+def _parse_args(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Examples:\n"
+               "  .venv/Scripts/python.exe common/fab/fab_outputs.py designs/updatedSimple/combined\n"
+               "  .venv/Scripts/python.exe common/fab/fab_outputs.py designs/updatedSimple/combined --check\n"
+               f"\nVersion: {VERSION}",
+        formatter_class=_HelpFormatter,
+    )
+    ap.add_argument("board_dir", help="board folder holding kicad/ and fab/, e.g. designs/updatedSimple/combined")
+    ap.add_argument("--check", action="store_true", help="only say whether fab/jlcpcb/board_commit.txt matches the board's commit")
+    ap.add_argument("--allow-dirty", action="store_true",
+                    help="plot even if a design file has uncommitted changes, with the board's default value (preview only)")
+    ap.add_argument("--no-render", action="store_true", help="skip the two renders")
+    ap.add_argument("--var", default="BOARD_COMMIT", help="name of the text variable to fill in")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _COMMON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    if _COMMON not in sys.path:
+        sys.path.insert(0, _COMMON)
+    import perflog  # noqa: E402
+    _ARGS = perflog.parse(_parse_args, __file__, VERSION)
+
+import json
+import re
+import shutil
+import struct
+import subprocess
+import tempfile
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+KICAD_CLI = os.environ.get("KICAD_CLI", r"C:/Program Files/KiCad/10.0/bin/kicad-cli.exe")
+GERBER_LAYERS = "F.Cu,B.Cu,F.Mask,B.Mask,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts"
+DEFAULT_RENDER = (1120, 2128)
+RENDER_PAD = 24   # kicad-cli 10 makes a picture 24 px smaller each way than -w/-h ask for
+VOLATILE = re.compile(r"CreationDate|GenerationSoftware|Created by|ProjectId|^;.*DRILL file|\"(CreationDate|GenerationSoftware)\"")
+
+
+def fail(msg):
+    print(f"fab_outputs: {msg}", file=sys.stderr)
+    sys.exit(2)
+
+
+def git(*args):
+    r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode:
+        fail(f"git {' '.join(args)} failed: {r.stderr.strip()}")
+    return r.stdout.strip()
+
+
+def rel(p):
+    return Path(p).resolve().relative_to(ROOT).as_posix()
+
+
+def design_files(board_dir, pcb):
+    files = [pcb, pcb.with_suffix(".kicad_sch")]
+    files += sorted((board_dir / "fab").rglob("bom.csv")) + sorted((board_dir / "fab").rglob("cpl.csv"))
+    return [f for f in files if f.exists()]
+
+
+def board_commit(files):
+    paths = [rel(f) for f in files]
+    sha = git("log", "-1", "--format=%h", "--abbrev=7", "--", *paths)
+    if not sha:
+        fail("none of the design files has a commit yet")
+    dirty = [line.split(None, 1)[1] for line in git("status", "--porcelain", "--", *paths).splitlines() if line.strip()]
+    return sha, dirty
+
+
+def png_size(path):
+    with open(path, "rb") as f:
+        head = f.read(24)
+    return struct.unpack(">II", head[16:24])
+
+
+def cli(*args):
+    r = subprocess.run([KICAD_CLI, *args], capture_output=True, text=True)
+    if r.returncode:
+        fail(f"kicad-cli {args[0]} {args[1]} {args[2]} failed:\n{r.stdout}{r.stderr}")
+
+
+def stable(data):
+    return [ln for ln in data.decode("utf-8", "replace").splitlines() if not VOLATILE.search(ln)]
+
+
+def main(a, rec):
+    board_dir = (ROOT / a.board_dir).resolve() if not os.path.isabs(a.board_dir) else Path(a.board_dir)
+    kicad = board_dir / "kicad"
+    pcbs = [p for p in kicad.glob("*.kicad_pcb")]
+    if len(pcbs) != 1:
+        fail(f"expected one .kicad_pcb in {kicad}, found {len(pcbs)}")
+    pcb = pcbs[0]
+    jlc = board_dir / "fab" / "jlcpcb"
+    stamp_file = jlc / "board_commit.txt"
+    files = design_files(board_dir, pcb)
+    sha, dirty = board_commit(files)
+    rec.work["design_files"] = [rel(f) for f in files]
+
+    if a.check:
+        old = stamp_file.read_text().strip() if stamp_file.exists() else None
+        if dirty:
+            print(f"design files have uncommitted changes ({', '.join(dirty)}): commit them, then run without --check")
+            return 1
+        if old == sha:
+            print(f"up to date: {rel(stamp_file)} = {sha}")
+            return 0
+        print(f"stale: {rel(stamp_file)} = {old}, board commit = {sha}; run without --check and commit the outputs")
+        return 1
+
+    defines = ["--define-var", f"{a.var}={sha}"]
+    if dirty:
+        if not a.allow_dirty:
+            fail(f"uncommitted changes in {', '.join(dirty)}: commit them first (or --allow-dirty for a preview)")
+        print(f"WARNING: uncommitted design changes ({', '.join(dirty)}); plotting with the board's default {a.var}")
+        defines = []
+        sha = None
+    print(f"board commit: {sha or '(default)'}  from {len(files)} design files")
+
+    zpath = jlc / "gerbers.zip"
+    if not zpath.exists():
+        fail(f"{rel(zpath)} not found: its file names are the template")
+    with zipfile.ZipFile(zpath) as z:
+        names = [i.filename for i in z.infolist()]
+        old = {n: z.read(n) for n in names}
+
+    renders = {"usb_face": board_dir / "fab" / "render_usb_face.png",
+               "battery_face": board_dir / "fab" / "render_battery_face.png"}
+    bj = board_dir / "board.json"
+    if bj.exists():
+        for k, v in json.loads(bj.read_text(encoding="utf-8")).get("renders", {}).items():
+            renders[k] = board_dir / v
+
+    rec.phase("copy")
+    with tempfile.TemporaryDirectory(prefix="fab_outputs_") as tmp:
+        work = Path(tmp) / "kicad"
+        shutil.copytree(kicad, work, ignore=shutil.ignore_patterns("*.bak", "*-backups", "_autosave*", "*.lck"))
+        wpcb = work / pcb.name
+        out = Path(tmp) / "out"
+        out.mkdir()
+
+        rec.phase("gerbers")
+        cli("pcb", "export", "gerbers", "--no-protel-ext", "--use-drill-file-origin", "-l", GERBER_LAYERS,
+            *defines, "-o", str(out) + os.sep, str(wpcb))
+        cli("pcb", "export", "drill", "--excellon-separate-th", "--drill-origin", "plot",
+            "-o", str(out) + os.sep, str(wpcb))
+        made = {}
+        for n in names:
+            src = out / n
+            if not src.exists():
+                fail(f"kicad-cli did not make {n} (the zip's names must match the board file's name)")
+            made[n] = src.read_bytes()
+        changed = [n for n in names if stable(made[n]) != stable(old[n])]
+        rec.work["gerber_files"] = len(names)
+        rec.work["gerbers_changed"] = changed
+        if changed:
+            tmpzip = zpath.with_suffix(".zip.new")
+            with zipfile.ZipFile(tmpzip, "w", zipfile.ZIP_DEFLATED) as z:
+                for n in names:
+                    z.writestr(n, made[n])
+            os.replace(tmpzip, zpath)
+            print(f"wrote {rel(zpath)}: changed {', '.join(changed)}")
+        else:
+            print(f"{rel(zpath)}: no change but dates, left alone")
+
+        if not a.no_render:
+            rec.phase("render")
+            for side, key in (("top", "usb_face"), ("bottom", "battery_face")):
+                dst = renders[key]
+                w, h = png_size(dst) if dst.exists() else DEFAULT_RENDER
+                cli("pcb", "render", "--side", side, "--quality", "high", "--floor", "--use-board-stackup-colors",
+                    "--background", "opaque", "-w", str(w + RENDER_PAD), "-h", str(h + RENDER_PAD), *defines,
+                    "-o", str(dst), str(wpcb))
+                got = png_size(dst)
+                note = "" if got == (w, h) else f" (asked {w} x {h})"
+                print(f"wrote {rel(dst)} {got[0]} x {got[1]}{note}")
+            rec.work["renders"] = 2
+
+    if sha:
+        stamp_file.write_text(sha + "\n")
+        print(f"wrote {rel(stamp_file)}: {sha}")
+    else:
+        print(f"{rel(stamp_file)} not written (preview)")
+    return 0
+
+
+if __name__ == "__main__":
+    with perflog.run(__file__, VERSION) as rec:
+        rec.work["board_dir"] = _ARGS.board_dir
+        code = main(_ARGS, rec)
+    sys.exit(code)
