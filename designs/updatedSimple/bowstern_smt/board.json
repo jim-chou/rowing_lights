@@ -36,8 +36,8 @@
       "red_note": "27.9 cd start from sim/results_runtime.json (bowstern_bow) x pi (120 deg Lambertian)",
       "green": 61.3,
       "green_note": "19.5 cd start from sim/results_runtime.json (bowstern_bow) x pi (120 deg Lambertian)",
-      "white_per_face": 170.0,
-      "white_note": "54.1 cd start per face from sim/results_runtime.json (bowstern_stern) x pi (120 deg Lambertian)"
+      "white_per_face": 145.5,
+      "white_note": "46.3 cd start per face from sim/results_runtime.json (bowstern_stern) x pi (120 deg Lambertian)"
     }
   },
   "variant_of": {

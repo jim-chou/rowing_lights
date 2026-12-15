@@ -46,7 +46,7 @@ From `sim/runtime_model.py` (`sim/results_runtime.json`), +/-15 %. Intensity is 
 | `bowstern_smt`, jumper on bow (6 OSRAM red on 2 x 6.8 ohm after D27, an SS54; 6 OSRAM green on 2 x 43 ohm; since the evening of 2026-12-14, UX-17) | 549 mA | 7.8 | 27.9 / 17.8 cd at 6 h | 19.5 / 12.2 cd at 6 h |
 | `bowstern_smt`, jumper on bow, earlier on 2026-12-14 (6 TUOZHAN red on 2 x 6.8 ohm after an M7, 12 TOGIALED green on 2 x 10 ohm; green on its datasheet curve, UR-13) | 580 mA | 8.6 | 15.2 / 5.7 cd | 23.0 / 10.0 cd |
 | `bowstern_smt`, jumper on bow, before 2026-12-14 (12 OSRAM red, 10 ohm per bank of six) | 443 mA | 11.5 | 15.9 / 9.1 cd | 18.6 / 9.6 cd |
-| `bowstern_smt`, jumper on stern (24 OSRAM 3000 K white, 10 ohm per bank of six, no diode; white, both columns) | 499 mA | 9.9 | 54.1 / 29.0 cd per face | (same LEDs) |
+| `bowstern_smt`, jumper on stern (24 OSRAM 3000 K white, 10 ohm per bank of six, no diode; white, both columns) | 499 mA | 9.9 | 46.3 / 23.2 cd per face | (same LEDs) |
 | RowKraft bow build (33 and 47 ohm, 1000 mAh) | 87 mA | 15.6 | 6.7 / 5.1 cd | 7.0 / 4.2 cd |
 | RowKraft as photographed (15 and 27 ohm) | 180 mA | 7.3 | 13.9 cd at the start | 6.6 cd at the start |
 
@@ -87,8 +87,8 @@ From `sim/runtime_model.py` (`bowstern_bow`, `bowstern_stern`), on the 3350 mAh 
 | Cell current, full cell | 549 mA | 499 mA |
 | Hours to 3.0 V (on 85 % of the capacity) | 7.8 (6.6) | 9.9 (8.4) |
 | Per LED, full cell | red 78.7 mA, green 12.8 mA | 20.8 mA |
-| Worst LED, low-voltage batch (rating) | red 88.7 mA (200), green 14.4 mA (200) | 25.9 mA (150) |
-| One face, start / 6 h (bow), 8 h (stern) | red 27.9 / 17.8 cd, green 19.5 / 12.2 cd | 54.1 / 29.0 cd |
+| Worst LED, low-voltage batch (rating) | red 88.7 mA (200), green 14.4 mA (200) | 25.9 mA (250) |
+| One face, start / 6 h (bow), 8 h (stern) | red 27.9 / 17.8 cd, green 19.5 / 12.2 cd | 46.3 / 23.2 cd |
 | One face, at 3.0 V | red 13.2 cd, green 8.9 cd (7.8 h) | |
 | Each resistor, full cell (rated 0.75 W) | red 0.38 W, green 0.06 W | 0.16 W |
 
@@ -108,7 +108,7 @@ From `sim/runtime_model.py` (`bowstern_bow`, `bowstern_stern`), on the 3350 mAh 
 
   - The user wants red brighter than green. With the greens as they are, that takes 3.3 ohm for the reds and leaves 5.7 hours, so red brighter and 8 hours needs less green: 12 reds on 6.8 ohm with 22 ohm for the greens does both.
   - The 60 mA red gives about 1.27 times the light per mA, but on shared resistors one LED 0.06 V low passes its rating. It is only usable with a resistor per LED, which needs the red column rerouted (not tried). The twelve OSRAM reds match best without other changes, but cost about $2 a board more: ruled out by the user.
-  - Currents then, against the maximum: red 59 of 150 mA (40 %), green 19 of 60 mA (31 %), white 21 of 150 mA (14 %, four banks of six). One red 0.10 V below its bank takes about 130 mA.
+  - Currents then, against the maximum: red 59 of 150 mA (40 %), green 19 of 60 mA (31 %), white 21 of 250 mA (8 %, four banks of six). One red 0.10 V below its bank takes about 130 mA.
   - Candela already weights light by the day-adapted eye. A dark-adapted eye sees green better than that from the corner of the eye, one more reason to want red the brighter.
 - **Red brighter than green (evening of 2026-12-14, UX-17): on the board.** The user wants red always brighter than green, LEDs that can also be bought in the USA, at least 6 hours, and then more light in exchange for run time (6 hours on an aged cell). Six OSRAM reds and six OSRAM greens do it, with D27 an SS54 (C22452) in place of the M7. In the model, by the resistors (R2, R7 red / R1, R8 green), LED chips at 25 C unless said otherwise:
 
@@ -130,7 +130,9 @@ From `sim/runtime_model.py` (`bowstern_bow`, `bowstern_stern`), on the 3350 mAh 
   - Full review and check: `review/antigravity_review_response.md`, AG-169 to AG-175.
 - Bow, with the six TUOZHAN reds, on the old generic green curve (2026-12-14): red 0.85-0.91 of green over the 8 hours. The cheaper red draws more current for its light, so the cell runs down faster: 530 mA against 443 mA with the twelve OSRAMs, 9.8 hours to 3.0 V against 11.5, and at 8 hours 7.1 cd red and 7.8 cd green against 9.1 and 9.6 (about a fifth less). Still 8.3 hours on a cell at 85 % of its capacity. The red's brightness is the datasheet's 16-24 lm at 150 mA taken as linear in current, as d18650 does; at 60 mA real LEDs give a little more per mA than that.
 - With the twelve OSRAMs it was `bow_smt`'s 8-hour mode within a few percent, by other resistors: 10 ohm per bank where that board has 3.9 + 2.7 x 2 and 1.5 + 3.9 x 2, red and green within 1.16x.
-- Stern: 10 ohm leaves 8.4 hours on a cell at 85 % of its capacity; a lower value would be brighter and fall short of 8 hours on an aged cell. Astern, where each face is seen edge on, d18650's tube study found roughly a third of one face's on-axis sum: about 10 cd at 8 hours, against the 4.3 cd a 2 nm light needs. That ratio is d18650's, not worked out for this board.
+- Stern: 10 ohm leaves 8.4 hours on a cell at 85 % of its capacity; a lower value would be brighter and fall short of 8 hours on an aged cell. Astern, where each face is seen edge on, d18650's tube study found roughly a third of one face's on-axis sum: about 8 cd at 8 hours, against the 4.3 cd a 2 nm light needs. That ratio is d18650's, not worked out for this board.
+
+- **Fewer whites, sold in the USA (2026-12-14, UX-18): studied, not on the board.** The present white is obsolete at Mouser. For 8 hours on an aged cell, 8 Lumileds L128-4070HA35000H1 (4000 K, 113,968 at Mouser) on the 10 ohm resistors already fitted run 8.2 h aged and give 32.9 cd a face over those 8 hours, against 31.2 cd from the 24 whites now. JLCPCB does not have them. Its colour margin inside the COLREG white is smaller (0.0015 for the whole 4000 K bin, 0.0077 at 3000 K). Table, the OSRAM alternative and the check: `review/antigravity_review_response.md`, AG-176 to AG-182. The white's light figures on this page were corrected the same day (AG-176): they were 54.1 and 29.0 cd.
 
 **Open.**
 
