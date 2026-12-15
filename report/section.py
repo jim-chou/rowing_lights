@@ -12,13 +12,15 @@ overview, or by report/build.py --design NAME (which loads that same script). St
 3. Text: designs/<design>/report/section.md, with its include files and {{values}} filled in from
    design.json and the build, converted to HTML (report/mdconv.py) into build/section.html.
 4. Summary: build/summary.json, the design's row of the overview and the inputs' hash, which
-   report/build.py reads to write the overview and to tell whether the section is out of date.
+   report/build.py reads to write the overview and to tell whether the section is out of date,
+   and the hashes of the design files it was built from (for report/built_from.json).
 
 Needs no packages.
 """
 import hashlib
 import json
 import os
+import posixpath
 import re
 import subprocess
 import sys
@@ -69,11 +71,45 @@ def input_files(design):
     return [f for f in files if f.exists()]
 
 
+def digest(data):
+    """SHA-1 of a file's bytes, with line ends taken as LF: git may check the same file out with either."""
+    return hashlib.sha1(data.replace(b"\r\n", b"\n")).hexdigest()
+
+
+# the design files that the report must be rebuilt after (report/report_check.py), under designs/<design>/
+SOURCES = re.compile(r"design\.json|[^/]+/board\.json|.+\.kicad_(sch|pcb)|(.+/)?bom\.csv|(.+/)?quote(_lines)?\.(md|json)"
+                     r"|sim/results_[^/]+\.json|report/(section\.md|build_section\.py)")
+
+
+def sources(design, paths, read):
+    """{path: digest} of the design's files the report is built from, and the pictures in its section.
+
+    paths: the repository's files, from its root with forward slashes. read(path): a file's bytes.
+    The build passes the working files, report_check.py the staged ones."""
+    top = f"designs/{design}/"
+    paths = {p for p in paths if p.startswith(top)}
+    found = {p for p in paths if SOURCES.fullmatch(p[len(top):])}
+    found |= {top + f for f in getattr(load_script(design), "INPUTS", ())} & paths
+    text = top + "report/section.md"
+    if text in paths:
+        for target in re.findall(r"\]\((\.\./[^)]+)\)", read(text).decode("utf-8")):
+            found |= {posixpath.normpath(posixpath.join(top + "report", target))} & paths
+    return {p: digest(read(p)) for p in sorted(found)}
+
+
+def working_sources(design):
+    """sources() for the files on disk, without those git ignores."""
+    r = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", f"designs/{design}"],
+                       cwd=ROOT, capture_output=True, check=True)
+    return sources(design, [p for p in r.stdout.decode("utf-8").split("\0") if p and (ROOT / p).exists()],
+                   lambda p: (ROOT / p).read_bytes())
+
+
 def inputs_hash(design):
     h = hashlib.sha1()
     for f in input_files(design):
         h.update(f.relative_to(ROOT).as_posix().encode())
-        h.update(f.read_bytes())
+        h.update(digest(f.read_bytes()).encode())
     return h.hexdigest()
 
 
@@ -172,6 +208,7 @@ def build(design, summary_fn=None, prepare_fn=None, force_renders=False):
         s.update(summary_fn(ctx))
     s["build_seconds"] = round(time.time() - t0, 1)
     s["inputs"] = inputs_hash(design)
+    s["sources"] = working_sources(design)
     (out / "summary.json").write_text(json.dumps(s, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"{design}: section built in {s['build_seconds']} s -> {(out / 'section.html').relative_to(ROOT)}")
     return s
