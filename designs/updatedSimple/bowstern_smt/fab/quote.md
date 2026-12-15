@@ -1,6 +1,26 @@
 # JLCPCB quote, updatedSimple bow/stern board
 
-**Out of date since the evening of 2026-12-14 (UX-17), not re-quoted.** The quotes below are for the TUOZHAN reds and TOGIALED greens. `bom.csv` and `cpl.csv` now have 6 OSRAM red (C17189008) and 6 OSRAM green (C17637249), 43 ohm for R1, R8 (C7467404), and D27 on the C22452 line: 16 lines, 60 parts. Expected about $1.70 a board more. Check D1-D12 in the placement preview.
+## 2026-12-14 23:40, OSRAM reds and greens on 6.8 and 43 ohm (UX-17), 10 boards
+
+Website, signed in, the same options as below (PCB Qty 10, White, LeadFree HASL, 1.6 mm, 1 oz, tented; PCB Assembly Standard, Both Sides, PCBA Qty 10, edge rails by JLCPCB). Files as merged in 6e783c5 (board stamped b94d293): 6 OSRAM red (C17189008, D7-D12), 6 OSRAM green (C17637249, D1-D6; D14-D19 not fitted), R1 and R8 43 ohm (C7467404), D27 an SS54 on the C22452 line; J4 is the 2.54 mm header (C5242196). 16 BOM lines, 60 parts a board; all matched, J2 ticked by hand. Draft "updatedSimple_bowstern_gerbers"; **nothing saved to the cart**.
+
+| Line | Price | Against 10:46 |
+| --- | --- | --- |
+| PCB (engineering $4.00, finish $1.50, board $7.50) | $13.00 | |
+| Setup fee | $51.50 | |
+| Stencil (two sides) | $16.54 | |
+| Components (16 items) | $47.97 | +$17.83 |
+| Feeders loading (16 x $1.55) | $24.80 | |
+| SMT assembly | $2.56 | -$0.27 |
+| Packaging | $0.52 | |
+| Special components fee (J2) | $0.30 | |
+| **Total** | **$157.19** | **+$17.56** |
+
+Component lines (quantities with JLCPCB's spares): C1/C2 $0.66 (30), **green C17637249 $13.57 (60)**, **red C17189008 $12.36 (60)**, D13 $0.30 (20), **D26/D27/D53 C22452 $1.48 (34)**, white C5220765 $5.18 (248), D55 $0.57 (14), F1 $0.79 (14), J2 $7.45 (10), J4 $1.93 (10), **43 ohm C7467404 $0.37 (22)**, 6.8 ohm C3013311 $0.46 (22), R3/R4 $0.13 (30), R5/R6/R15 $0.11 (40), 10 ohm C2999588 $0.79 (50), U1 $1.83 (10); they add to $47.97. The two colour LED lines are $25.93, against $9.49. J4 went from $0.78 to $1.93: it is now the 2.54 mm header (C5242196, since c363439), not the 2.0 mm one (C917590). So about $16.40 of the rise is UX-17 and $1.15 the header. Weight 1.32 kg. Build time: PCB 24 hours, assembly 3-4 days (2-3 days for $49.63 more).
+
+**Placement preview (2D).** Reds at 180 (D8, D9 looked at closely): "+" on the large pad at the bow edge, the anode, as the board has it. Greens at 0 (D2, D3 closely, D4 too): "+" on the small pad at the bow edge, so the large pad is the cathode, as the board has it. The other LEDs of each colour have the same rotation in `cpl.csv`. D14-D25 that were in view show as bare pads. D27 (90): cathode band toward the bottom edge, on the silkscreen's bar. J4's tails sit on its pads and its pins point at the top edge. R2 and R7 show no body, as before. No `cpl.csv` row changed.
+
+**Landed, same assumptions as before** (35 % duty, 8.25 % tax, shipping taken as about $40): duty $55.02, tax $16.27, **about $268, $26.85 a board**. With SW1 and the holder ($8.57 a board with tax): about $35.40 a board.
 
 ## 2026-12-14 10:46, with J2's own diode and the VBUS clamp (UX-15), 10 boards
 
