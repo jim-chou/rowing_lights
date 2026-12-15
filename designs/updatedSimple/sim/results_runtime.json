@@ -169,7 +169,7 @@
    "cold_or_aged_cell_hours": 12.4
   },
   "bowstern_bow": {
-   "label": "bow/stern board, J4 on pins 1-2 (bow): 6 TUOZHAN red on 2 x 6.8 ohm after D27, 12 TOGIALED 2835 green on 2 x 10 ohm",
+   "label": "bow/stern board, J4 on pins 2-3 (bow): 6 TUOZHAN red on 2 x 6.8 ohm after D27, 12 TOGIALED 2835 green on 2 x 10 ohm",
    "hours_to_3V0": 8.6,
    "meets_8h": true,
    "start": {
@@ -248,8 +248,88 @@
    },
    "cold_or_aged_cell_hours": 7.3
   },
+  "bowstern_bow_osram": {
+   "label": "PROPOSAL, not the board: bow/stern board, bow, 6 OSRAM red on 2 x 10 ohm after D27 (SS54), 6 OSRAM green on 2 x 62 ohm",
+   "hours_to_3V0": 10.8,
+   "meets_8h": true,
+   "start": {
+    "cell_mA": 400,
+    "red_mA_per_led": 57.4,
+    "green_mA_per_led": 9.3,
+    "red_cd": 20.3,
+    "green_cd": 14.3
+   },
+   "points": {
+    "0": {
+     "cell_V": 4.03,
+     "red_mA_per_led": 57.4,
+     "green_mA_per_led": 9.3,
+     "red_cd": 20.3,
+     "green_cd": 14.3,
+     "red_over_green": 1.42
+    },
+    "0.5": {
+     "cell_V": 3.93,
+     "red_mA_per_led": 54.3,
+     "green_mA_per_led": 8.8,
+     "red_cd": 19.2,
+     "green_cd": 13.5,
+     "red_over_green": 1.43
+    },
+    "2": {
+     "cell_V": 3.78,
+     "red_mA_per_led": 49.9,
+     "green_mA_per_led": 8.1,
+     "red_cd": 17.7,
+     "green_cd": 12.3,
+     "red_over_green": 1.43
+    },
+    "4": {
+     "cell_V": 3.63,
+     "red_mA_per_led": 45.3,
+     "green_mA_per_led": 7.3,
+     "red_cd": 16.0,
+     "green_cd": 11.1,
+     "red_over_green": 1.44
+    },
+    "6": {
+     "cell_V": 3.49,
+     "red_mA_per_led": 41.3,
+     "green_mA_per_led": 6.6,
+     "red_cd": 14.6,
+     "green_cd": 10.1,
+     "red_over_green": 1.45
+    },
+    "8": {
+     "cell_V": 3.36,
+     "red_mA_per_led": 37.4,
+     "green_mA_per_led": 5.9,
+     "red_cd": 13.2,
+     "green_cd": 9.1,
+     "red_over_green": 1.46
+    }
+   },
+   "mean_first_8h": {
+    "red_cd": 16.2,
+    "green_cd": 11.3,
+    "cell_mA": 319
+   },
+   "mean_cell_mA": 296,
+   "full_cell": {
+    "diode_drop_V": 0.33,
+    "red_resistor_W": 0.3,
+    "green_resistor_W": 0.05,
+    "diode_W": 0.11,
+    "worst_red_mA": 64.5,
+    "red_max_mA": 200,
+    "worst_green_mA": 10.4,
+    "green_max_mA": 200,
+    "switch_mA": 400
+   },
+   "cold_or_aged_cell_hours": 9.2
+  },
   "bowstern_stern": {
-   "label": "bow/stern board, J4 on pins 2-3 (stern): 24 OSRAM 3000 K white, 12 a face, on 4 x 10 ohm, no diode",
+   "label": "bow/stern board, J4 on pins 1-2 (stern): 24 OSRAM 3000 K white, 12 a face, on 4 x 10 ohm, no diode",
    "hours_to_3V0": 9.9,
    "meets_8h": true,
    "start": {

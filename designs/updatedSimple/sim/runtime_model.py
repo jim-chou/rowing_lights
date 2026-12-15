@@ -22,19 +22,22 @@ The variants are defined in VARIANTS below, plus `smt` and `smt_4h` from smt_var
 board, bow_smt, in its 8-hour and 4-hour modes): `main` is the through-hole board (bow) as drawn, `main_jlcpcb` that
 board as JLCPCB can fit it, and `rowkraft_bow` and `rowkraft_original` the RowKraft builds on their 1000 mAh cell,
 for comparison.
-`bowstern_bow` and `bowstern_stern` are the bow/stern board (bowstern_smt) with its jumper J4 on pins 1-2
-and on pins 2-3. It has no mode resistors: every bank has its own resistor. Bow (since 2026-12-14): 6 TUOZHAN
+`bowstern_bow` and `bowstern_stern` are the bow/stern board (bowstern_smt) with its jumper J4 on pins 2-3
+and on pins 1-2. It has no mode resistors: every bank has its own resistor. Bow (since 2026-12-14): 6 TUOZHAN
 S2-2835SRTA-150mA red (C2827313, the d18650 board's red), two banks of three on 6.8 ohm after D27 (D20-D25 not
 fitted), and 12 TOGIALED 2835 green on 2 x 10 ohm; before, 12 OSRAM red on 2 x 10 ohm. Stern: 24 ams OSRAM DURIS E 2835 3000 K (C5220765, the d18650 board's
 white), 12 a face, no diode; the "red" columns are the USB face and the "green" ones the battery face (the same
 LEDs). Its curve is the 4000 K part's (same series, same typical 3.05 V at 150 mA); its flux is 64-88 lm at
 150 mA (groups KK-LL), the middle taken as typical.
+`bowstern_bow_osram` is a proposal, not the board (UX-17, 2026-12-14): 6 OSRAM red and 6 OSRAM green 2835 (parts stocked
+in the USA too), D27 an SS54 instead of the M7. All light figures are for 25 C chips; red loses more than green as it
+warms (README, "Red brighter than green").
 """
 import argparse
 import os
 import sys
 
-VERSION = "0.8.0"
+VERSION = "0.9.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -90,6 +93,8 @@ def diode_drop(i, kind):
         return 0.75 + 0.078 * math.log10(max(i, 1e-4) / 0.1)
     if kind == "M7":           # 1N4007 in SMA: the same junction
         return 0.75 + 0.078 * math.log10(max(i, 1e-4) / 0.1)
+    if kind == "SS54":         # 5 A Schottky, SMA: about 0.28 V at 0.1 A, 0.33 V at 0.35 A (typical sheets, not measured)
+        return 0.28 + 0.10 * math.log10(max(i, 1e-4) / 0.1)
     raise ValueError(kind)
 
 
@@ -118,6 +123,13 @@ LEDS = {
     # ln(mA) and 6 ohm in series (2.86 V at 20 mA); the low batch is the datasheet minimum, 2.8 V (-0.40 V). Not measured.
     "togi_green_2835": dict(curve=(2.4715, 0.090, 6.0), cd20=(1.53, 2.04, 2.55), power=0.85, max_mA=60, low_dvf=-0.40,
                             part="TOGIALED TJ-S2835UG2W8TLC2G-A5 (C440448)"),
+    # ams OSRAM GT JTLPS1.13 (datasheet 1.3, 2020-09-02): forward-voltage graph fitted (2.30 V at 10 mA, 2.60 V at 65 mA,
+    # 2.92 V at 150 mA; table 2.7/3.0/3.1 V at 150 mA), relative-flux graph as points (drawn dashed under about 35 mA), 64-96 lm
+    # at 150 mA spread as a Lambert emitter, the middle of the groups taken (the sheet's "typical" is 67.7 lm).
+    # Rated 10-200 mA: "don't use below 10 mA".
+    "osram_green_2835": dict(curve=(2.129, 0.06, 3.3), cd150=(20.4, 25.5, 30.6), max_mA=200, low_dvf=-0.22,
+                             rel_flux=((0, 0), (10, 0.10), (35, 0.35), (60, 0.53), (80, 0.64), (115, 0.83), (150, 1.0), (200, 1.24)),
+                             part="ams OSRAM GT JTLPS1.13-KKLN-25-1-150-R33 (C17637249)"),
     "osram_white_3000": dict(curve=(2.449, 0.09, 1.0), cd20=(3.68, 4.36, 5.06), power=0.85, max_mA=150, low_dvf=-0.35,
                              part="ams OSRAM GW JTLPS1.EM-KKLL-XX57-1, 3000 K (C5220765)"),
 }
@@ -129,9 +141,11 @@ VARIANTS = {
     "main_jlcpcb": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("cree_red", 6, 2, 12.0), green=("togi_green", 6, 2, 12.0),
                         diode="1N4001", label="through-hole board as JLCPCB can fit it: TOGIALED straw-hat green (C331033) in place of the Cree"),
     "bowstern_bow": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("tuozhan_red", 3, 2, 6.8), green=("togi_green_2835", 6, 2, 10.0),
-                         diode="M7", label="bow/stern board, J4 on pins 1-2 (bow): 6 TUOZHAN red on 2 x 6.8 ohm after D27, 12 TOGIALED 2835 green on 2 x 10 ohm"),
+                         diode="M7", label="bow/stern board, J4 on pins 2-3 (bow): 6 TUOZHAN red on 2 x 6.8 ohm after D27, 12 TOGIALED 2835 green on 2 x 10 ohm"),
+    "bowstern_bow_osram": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("osram_red", 3, 2, 10.0), green=("osram_green_2835", 3, 2, 62.0),
+                               diode="SS54", label="PROPOSAL, not the board: bow/stern board, bow, 6 OSRAM red on 2 x 10 ohm after D27 (SS54), 6 OSRAM green on 2 x 62 ohm"),
     "bowstern_stern": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("osram_white_3000", 6, 2, 10.0), green=("osram_white_3000", 6, 2, 10.0),
-                           diode=None, label="bow/stern board, J4 on pins 2-3 (stern): 24 OSRAM 3000 K white, 12 a face, on 4 x 10 ohm, no diode"),
+                           diode=None, label="bow/stern board, J4 on pins 1-2 (stern): 24 OSRAM 3000 K white, 12 a face, on 4 x 10 ohm, no diode"),
     "rowkraft_bow": dict(cap=1000, r=0.2, red=("cree_red", 6, 1, 33.0), green=("cree_green", 6, 1, 47.0), diode=None,
                          label="RowKraft bow build: 6 red on 33 ohm, 6 green on 47 ohm, 1000 mAh"),
     "rowkraft_original": dict(cap=1000, r=0.2, red=("cree_red", 6, 1, 15.0), green=("togi_green", 6, 1, 27.0), diode=None,
@@ -144,6 +158,12 @@ if SMT.exists():
 
 def cd(led, i, which=1):
     d = LEDS[led]
+    if "rel_flux" in d:
+        ma = i * 1e3
+        for (a, x), (b, y) in zip(d["rel_flux"], d["rel_flux"][1:]):
+            if ma <= b:
+                return d["cd150"][which] * (x + (y - x) * (ma - a) / (b - a)) if ma > 0 else 0.0
+        return d["cd150"][which] * d["rel_flux"][-1][1]
     return d["cd20"][which] * (i / 0.020) ** d["power"] if i > 0 else 0.0
 
 
