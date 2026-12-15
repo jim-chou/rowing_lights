@@ -14363,7 +14363,7 @@
 			)
 		)
 	)
-	(gr_text "Based on RowKraft Beacon/Water Buffalo light"
+	(gr_text "Inspired by RowKraft Beacon/Water Buffalo light"
 		(at 136.552724 103.8 90)
 		(layer "F.SilkS")
 		(uuid "0d5e99a6-462e-4a51-9717-08ae91182d0b")
