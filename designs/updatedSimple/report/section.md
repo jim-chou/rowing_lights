@@ -110,7 +110,7 @@ COLREG Annex I asks for 0.9 cd for 1 nm and 4.3 cd for 2 nm. Unlike the 18650 ce
 
 The second column is the full-cell figure scaled by the run-time model's dimming. Red and green are for 6 hours, because the cell runs out before 8.
 
-- **Eights need 2 nm sidelights.** On these figures the red side falls short for most of an outing, though both colours stay above the 1 nm level for 8 hours. The 18650 cell design holds its brightness; this one cannot.
+- **Eights need 2 nm sidelights.** On these figures red keeps that for most of the cell's charge and green for about the first half, and both stay above the 1 nm level until the cell is empty. The 18650 cell design holds its brightness; this one cannot.
 - **The green is the wrong shade for COLREG on all three boards.** The LEDs peak at about 520 to 530 nm, and the COLREG green is about 494 to 508 nm. The reds are inside their range.
 - **The cell holder shades some of the green** toward the stern, from about 29° aft of the beam on the surface-mount boards and about 40° on the through-hole one. How much is not known.
 - **The tube has no screens,** so each colour can be seen past the edge of its sector, as with the other design.
