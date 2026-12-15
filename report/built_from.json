@@ -1,5 +1,5 @@
 {
- "pdf": "4c2a70ab1ad9522c4a1d78d09aa893e3073ee2be",
+ "pdf": "c5215198125db2ee3f73cbcf7586ce9662af1c67",
  "designs": {
   "d18650": {
    "designs/d18650/combined/board.json": "1078f4ec4ea135c481733365d308764acba9f76f",
@@ -63,18 +63,18 @@
    "designs/updatedSimple/sim/results_runtime.json": "7cee177cefd681921d51fc3ab825b2ef2f62b33e"
   },
   "powerOnly": {
-   "designs/powerOnly/board/board.json": "82a388f188a6a77767a0147e37aff82fd8bd67ac",
-   "designs/powerOnly/board/fab/bom.csv": "6709592f5a8c49d4630aaf978b3406cb6a67e17c",
-   "designs/powerOnly/board/fab/jlcpcb/bom.csv": "9c26b8f0db4f0cdf903efae494a8d68ae3075ed1",
-   "designs/powerOnly/board/fab/render_battery_face.png": "8e3794dee54690480d82637fe9f38bb0b01a19a7",
-   "designs/powerOnly/board/fab/render_usb_face.png": "4bd4f123f1935d64e9393d2945146becf55298d8",
-   "designs/powerOnly/board/kicad/powerOnly.kicad_pcb": "998bb6e56642af357119d009a0680d677e67a39e",
-   "designs/powerOnly/board/kicad/powerOnly.kicad_sch": "84b5d406baafe345f9d528eac76b487e6b4bd7e8",
-   "designs/powerOnly/design.json": "ddb8762bfd527a5aac32d749fab62c4a2448e3c2",
+   "designs/powerOnly/board/board.json": "d1a07715ba70d500387cf52919839fea3236438d",
+   "designs/powerOnly/board/fab/bom.csv": "69755bdc9b8a45de7cb4ece9c43bbece479d154d",
+   "designs/powerOnly/board/fab/jlcpcb/bom.csv": "7987a0d89ad1215f6ea2a214caa43de0afb8f081",
+   "designs/powerOnly/board/fab/render_battery_face.png": "b6f1ec3702d1f7c5c7adfd6fc1dd3ffbbab63137",
+   "designs/powerOnly/board/fab/render_usb_face.png": "3e9a0483923546cb023f902f2203ec6e713b2d81",
+   "designs/powerOnly/board/kicad/powerOnly.kicad_pcb": "118a5f6bf45198c19346be3f8f111240044652c1",
+   "designs/powerOnly/board/kicad/powerOnly.kicad_sch": "abe109644b56d9ef0ce0419d20e46ddedbbc0d8e",
+   "designs/powerOnly/design.json": "c2405885c9a9b3b9ce0a0943a86a0daafa0aa897",
    "designs/powerOnly/report/build_section.py": "ce6819c1cbc0e6edd689a707dae7373d3f2518ac",
-   "designs/powerOnly/report/section.md": "1163fdd0bb43573943334028412f09584d797e88",
+   "designs/powerOnly/report/section.md": "77f0d22b84c1ccc44664af1f21f35cc7cab2a475",
    "designs/powerOnly/sim/results_boost.json": "51826258a0fa99f79c0d4671439d2d8f08fb6f22",
-   "designs/powerOnly/sim/results_models.json": "c55a9cabda86dcd39441d08c1357b004550ba801"
+   "designs/powerOnly/sim/results_models.json": "4662a21f498491b81201233e8a61d324df0e894a"
   }
  }
 }
