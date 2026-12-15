@@ -1,5 +1,7 @@
 # JLCPCB quote, updatedSimple bow/stern board
 
+**Out of date since the evening of 2026-12-14 (UX-17), not re-quoted.** The quotes below are for the TUOZHAN reds and TOGIALED greens. `bom.csv` and `cpl.csv` now have 6 OSRAM red (C17189008) and 6 OSRAM green (C17637249), 43 ohm for R1, R8 (C7467404), and D27 on the C22452 line: 16 lines, 60 parts. Expected about $1.70 a board more. Check D1-D12 in the placement preview.
+
 ## 2026-12-14 10:46, with J2's own diode and the VBUS clamp (UX-15), 10 boards
 
 Website, signed in, the same options as below (PCB Qty 10, White, LeadFree HASL, 1.6 mm, 1 oz, tented; PCB Assembly Standard, Both Sides, PCBA Qty 10, edge rails by JLCPCB). Files as committed in 0211fc5 (board stamped 6e05e8f): since the quote below, D53 (J2's SS54) joins D26 on the C22452 line, R15 (J2's bleeder) joins the R5, R6 line, and D55 (SMAJ5.0A, C19077523) is a new line. 16 BOM lines, 66 parts a board; all matched, J2 ticked by hand and the page reloaded for the counting quirk. Draft "updatedSimple_bowstern_gerbers"; **nothing saved to the cart**.

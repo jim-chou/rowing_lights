@@ -40,22 +40,22 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
   - pins: 1 K → GND; 2 A → RED_B
 - **D13** · Yellow 0805, charging · `LED_SMD:LED_0805_2012Metric`
   - pins: 1 K → CHG_A; 2 A → VBUS
-- **D14** · Green 2835 · `LED_SMD:LED_PLCC_2835`
+- **D14** · Green 2835 · `LED_SMD:LED_PLCC_2835` · DNP
   - Light emitting diode
   - pins: 1 K → GND; 2 A → GRN_A
-- **D15** · Green 2835 · `LED_SMD:LED_PLCC_2835`
+- **D15** · Green 2835 · `LED_SMD:LED_PLCC_2835` · DNP
   - Light emitting diode
   - pins: 1 K → GND; 2 A → GRN_A
-- **D16** · Green 2835 · `LED_SMD:LED_PLCC_2835`
+- **D16** · Green 2835 · `LED_SMD:LED_PLCC_2835` · DNP
   - Light emitting diode
   - pins: 1 K → GND; 2 A → GRN_A
-- **D17** · Green 2835 · `LED_SMD:LED_PLCC_2835`
+- **D17** · Green 2835 · `LED_SMD:LED_PLCC_2835` · DNP
   - Light emitting diode
   - pins: 1 K → GND; 2 A → GRN_B
-- **D18** · Green 2835 · `LED_SMD:LED_PLCC_2835`
+- **D18** · Green 2835 · `LED_SMD:LED_PLCC_2835` · DNP
   - Light emitting diode
   - pins: 1 K → GND; 2 A → GRN_B
-- **D19** · Green 2835 · `LED_SMD:LED_PLCC_2835`
+- **D19** · Green 2835 · `LED_SMD:LED_PLCC_2835` · DNP
   - Light emitting diode
   - pins: 1 K → GND; 2 A → GRN_B
 - **D20** · Red 2835 · `RowKraft:LED_PLCC_2835_REV` · DNP
@@ -79,8 +79,8 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **D26** · SS54 · `Diode_SMD:D_SMA`
   - Schottky diode
   - pins: 1 K → VBAT; 2 A → GND
-- **D27** · M7 · `Diode_SMD:D_SMA`
-  - Diode
+- **D27** · SS54 · `Diode_SMD:D_SMA`
+  - Schottky diode
   - pins: 1 K → VRED; 2 A → VBOW
 - **D28** · White 2835 · `LED_SMD:LED_PLCC_2835`
   - Light emitting diode
@@ -178,7 +178,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **J4** · Bow / stern jumper · `RowKraft:PinHeader_1x03_XKB_P2.54_RightAngle_SMD`
   - Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)
   - pins: 1 Pin_1 → VWHT; 2 Pin_2 → VSW; 3 Pin_3 → VBOW
-- **R1** · 10R · `Resistor_SMD:R_2010_5025Metric`
+- **R1** · 43R · `Resistor_SMD:R_2010_5025Metric`
   - pins: 1 → VBOW; 2 → GRN_A
 - **R2** · 6R8 · `Resistor_SMD:R_2010_5025Metric`
   - pins: 1 → VRED; 2 → RED_A
@@ -195,7 +195,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **R7** · 6R8 · `Resistor_SMD:R_2010_5025Metric`
   - Resistor
   - pins: 1 → VRED; 2 → RED_B
-- **R8** · 10R · `Resistor_SMD:R_2010_5025Metric`
+- **R8** · 43R · `Resistor_SMD:R_2010_5025Metric`
   - Resistor
   - pins: 1 → VBOW; 2 → GRN_B
 - **R9** · 10R · `Resistor_SMD:R_2010_5025Metric`

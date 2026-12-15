@@ -31,7 +31,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -118,9 +118,9 @@ def parse_netlist(text):
     """netlist.md -> ({ref: (value, footprint, pins)}, {net: set of 'REF.PIN'})."""
     parts, nets, ref = {}, {}, None
     for line in text.splitlines():
-        if m := re.match(r"- \*\*(\S+)\*\* · (.*) · `([^`]*)`$", line):
+        if m := re.match(r"- \*\*(\S+)\*\* · (.*) · `([^`]*)`( · DNP)?$", line):
             ref = m.group(1)
-            parts[ref] = [m.group(2), m.group(3), ""]
+            parts[ref] = [m.group(2) + (m.group(4) or ""), m.group(3), ""]   # not fitted (DNP) counts as another value
         elif ref and (m := re.match(r"\s+- pins: (.*)$", line)):
             parts[ref][2] = m.group(1)
         elif m := re.match(r"- \*\*(.+?)\*\* \(\d+\): (.*)$", line):

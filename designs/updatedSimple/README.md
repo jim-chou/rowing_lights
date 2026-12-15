@@ -8,7 +8,7 @@ Three boards:
 | --- | --- |
 | `bow/` | Through-hole: Cree 5 mm oval LEDs, axial resistors, the MPD holder. For hand soldering, or JLCPCB's through-hole assembly |
 | `bow_smt/` | Board variant with surface-mount LEDs, resistors, capacitors, diodes and fuse, for JLCPCB assembly, and two jumpers for a 4-hour and an 8-hour mode (since 2026-12-13, below). The switch and the cell holder are still fitted by hand: no surface-mount holder is specified for protected cells |
-| `bowstern_smt/` | Board variant of `bow_smt` that is the bow light or the stern light, by one jumper: the same green LEDs, six of the d18650 board's red in place of twelve OSRAMs (2026-12-14), plus 24 white ones, and no 4-hour / 8-hour jumpers (2026-12-13, "Bow or stern by a jumper" below) |
+| `bowstern_smt/` | Board variant of `bow_smt` that is the bow light or the stern light, by one jumper: six OSRAM red and six OSRAM green LEDs (2026-12-14, UX-17), plus 24 white ones, and no 4-hour / 8-hour jumpers (2026-12-13, "Bow or stern by a jumper" below) |
 
 ## What changed from RowKraft
 
@@ -43,7 +43,8 @@ From `sim/runtime_model.py` (`sim/results_runtime.json`), +/-15 %. Intensity is 
 | `bow_smt`, 4-hour mode (3.9 and 5.6 ohm; since 2026-12-14) | 884 mA | 5.5 | 32.9 / 18.0 cd at 4 h | 31.7 / 18.3 cd at 4 h |
 | `bow_smt` before 2026-12-14 (green 1.5 ohm, R10 3.9 ohm), with the green's datasheet curve | 523 mA (8-hour), 1208 mA (4-hour) | 9.3, 4.0 | | green up to 96 mA a LED in the 4-hour mode (rating 60) |
 | `bow_smt` before the mode change (TUOZHAN red, 3528 green, 6.8 and 10 ohm) | 489 mA | 10.7 | 13.5 / 6.8 cd | 13.7 / 7.0 cd |
-| `bowstern_smt`, jumper on bow (6 TUOZHAN red on 2 x 6.8 ohm after D27, 2835 green on 2 x 10 ohm; since 2026-12-14; green on its datasheet curve, UR-13) | 580 mA | 8.6 | 15.2 / 5.7 cd | 23.0 / 10.0 cd |
+| `bowstern_smt`, jumper on bow (6 OSRAM red on 2 x 6.8 ohm after D27, an SS54; 6 OSRAM green on 2 x 43 ohm; since the evening of 2026-12-14, UX-17) | 549 mA | 7.8 | 27.9 / 17.8 cd at 6 h | 19.5 / 12.2 cd at 6 h |
+| `bowstern_smt`, jumper on bow, earlier on 2026-12-14 (6 TUOZHAN red on 2 x 6.8 ohm after an M7, 12 TOGIALED green on 2 x 10 ohm; green on its datasheet curve, UR-13) | 580 mA | 8.6 | 15.2 / 5.7 cd | 23.0 / 10.0 cd |
 | `bowstern_smt`, jumper on bow, before 2026-12-14 (12 OSRAM red, 10 ohm per bank of six) | 443 mA | 11.5 | 15.9 / 9.1 cd | 18.6 / 9.6 cd |
 | `bowstern_smt`, jumper on stern (24 OSRAM 3000 K white, 10 ohm per bank of six, no diode; white, both columns) | 499 mA | 9.9 | 54.1 / 29.0 cd per face | (same LEDs) |
 | RowKraft bow build (33 and 47 ohm, 1000 mAh) | 87 mA | 15.6 | 6.7 / 5.1 cd | 7.0 / 4.2 cd |
@@ -73,28 +74,30 @@ One board for both lights, in place of a separate stern parts list. It is a boar
 
 - **The jumper.** J4, a 3-pin 2.54 mm right-angle header (C5242196; 2 mm, C917590, before 2026-12-14), beside the LEDs on the USB face, its pins pointing at the top edge (the USB end) so the cap goes on from the lid end (turned on 2026-12-14; it pointed across the board before). Its middle pin is the switched cell (VSW). Seen from the USB face with the top edge up, BOW is the left pair and STERN the right (swapped on 2026-12-14): a cap on pins 2-3, the pair marked BOW, feeds the red and green LEDs; on pins 1-2, marked STERN, the white ones. Since 2026-12-14 it stands 9.5 mm nearer the top edge (pads at y 94.5), as far as it goes before its pin tips (y 82.0) reach the VBAT track at y 81.5; and 2 mm nearer the LEDs (centre x 127), so that pin 1 clears BT1's 3.2 mm peg hole at (133.5, 87.1) by 2.0 mm in plan and the header's body by 1.1 mm, in case the holder's peg comes through the board. Pad 3 sits on the VBOW track at x 124.2. With no cap nothing lights. Only one set can be lit. There are no 4-hour / 8-hour jumpers on this board: one jumper only.
 - **White LEDs.** 24 ams OSRAM DURIS E 2835, 3000 K (GW JTLPS1.EM-KKLL-XX57-1, C5220765, the d18650 board's white, about $0.03 each), 12 on each face. Its large pad is the cathode, so it takes KiCad's `LED_PLCC_2835` as it is. Both faces are lit because the faces point abeam: the stern light's 135 degree arc is centred on the LED edge, pointing aft, and needs both. It also shows forward, except where the holder is in the way, which a stern light on a rowing shell may do (it is then an all-round white).
-- **Where the LEDs stand.** On each face the colour LEDs are now one column, the outer one (x 107.4, 7.4 mm from the edge), and the whites the inner one (x 112.47), 12 rows at 7.1 mm on both. `bow_smt` staggers red and green between the two columns, which it inherited from the through-hole board's hole spacing; with whites in the same rows a stagger would make the colour and white anode rails cross on both layers. So six LEDs of each colour moved out (D20-D25, D14-D19). The colours have the edge because dead ahead is the bow light's weakest bearing, and the white has light to spare. Since 2026-12-14 only six reds are fitted, every other row (D7-D12); D20-D25 keep their pads, not fitted (below).
-- **Feeds.** Bow: pin 3 (VBOW; pin 1 before 2026-12-14) goes straight to the green resistors and through D27 (M7) to the red ones, so red still dims with the cell at green's rate. Stern: pin 1 (VWHT; pin 3 before 2026-12-14) goes to the white resistors with no diode, since there is no second colour to match.
-- **Red LEDs (2026-12-14, user decision).** Six TUOZHAN S2-2835SRTA-150mA (C2827313, the d18650 board's red, $0.057 each) in place of twelve OSRAM GR JTLPS1.23 ($0.21 each at JLCPCB): D7-D12, two banks of three, about 60 mA each, where the twelve OSRAMs ran at 22.5 mA. Same footprint (`LED_PLCC_2835_REV`, large pad the anode), so no copper moved; D20-D25 are marked DNP in the schematic and on the board, and their rows left `bom.csv` and `cpl.csv`. 625-632 nm, inside the COLREG red. Its `cpl.csv` rows are KiCad's rotation plus 180 (0), checked in JLCPCB's preview. Fewer, brighter LEDs give about the same red for the same current in the model, but from six points 14.2 mm apart instead of twelve at 7.1 mm, and one failed LED takes a third of its bank's light.
-- **Resistors.** R2, R7 (red, banks of three) 6.8 ohm 1 % 2010, 0.75 W (FOJAN FRC2010F6R80TS, C3013311); R1, R8 (green) and R9-R12 (white) 10 ohm 1 % 2010 (FOJAN FRC2010F10R0TS, C2999588). Until 2026-12-14 all eight were 10 ohm, one part number. 6.8 ohm comes from the model with a forward-voltage curve read off the TUOZHAN datasheet's graph (about 1.95 V at 60 mA); the generic red curve the model had used for this part sits 0.4 V higher and pointed to 4.7 ohm, which would run the reds at 82 mA and miss 8 hours on an aged cell.
+- **Where the LEDs stand.** On each face the colour LEDs are now one column, the outer one (x 107.4, 7.4 mm from the edge), and the whites the inner one (x 112.47), 12 rows at 7.1 mm on both. `bow_smt` staggers red and green between the two columns, which it inherited from the through-hole board's hole spacing; with whites in the same rows a stagger would make the colour and white anode rails cross on both layers. So six LEDs of each colour moved out (D20-D25, D14-D19). The colours have the edge because dead ahead is the bow light's weakest bearing, and the white has light to spare. Since 2026-12-14 only six reds (D7-D12) and six greens (D1-D6) are fitted, in alternate rows, so no row has both; D14-D25 keep their pads, not fitted (below).
+- **Feeds.** Bow: pin 3 (VBOW; pin 1 before 2026-12-14) goes straight to the green resistors and through D27 (SS54; an M7 before UX-17) to the red ones, so red still dims with the cell at green's rate. Stern: pin 1 (VWHT; pin 3 before 2026-12-14) goes to the white resistors with no diode, since there is no second colour to match.
+- **Red and green LEDs (evening of 2026-12-14, UX-17, user decision).** Six ams OSRAM reds (GR JTLPS1.23-G7H4-45-1-150-R33, C17189008; D7-D12) and six ams OSRAM greens (GT JTLPS1.13-KKLN-25-1-150-R33, C17637249; D1-D6), two banks of three of each. Same footprints (red's large pad the anode, green's the cathode), so no copper moved; D14-D19 are now DNP like D20-D25. `cpl.csv`: the reds went back to 180, as on `bow_smt`, the greens stay at 0. Both follow from JLCPCB's library footprints (the OSRAM red's large pad is on the other side from the TUOZHAN's, the OSRAM green's on the same side as the TOGIALED's); not yet seen in the placement preview. Why these: "Red brighter than green" below.
+- **Red LEDs before that (2026-12-14, UX-14).** Six TUOZHAN S2-2835SRTA-150mA (C2827313, the d18650 board's red, $0.057 each) in place of twelve OSRAM GR JTLPS1.23 ($0.21 each at JLCPCB): D7-D12, two banks of three, about 60 mA each, where the twelve OSRAMs ran at 22.5 mA. Same footprint (`LED_PLCC_2835_REV`, large pad the anode), so no copper moved; D20-D25 are marked DNP in the schematic and on the board, and their rows left `bom.csv` and `cpl.csv`. 625-632 nm, inside the COLREG red. Its `cpl.csv` rows are KiCad's rotation plus 180 (0), checked in JLCPCB's preview. Fewer, brighter LEDs give about the same red for the same current in the model, but from six points 14.2 mm apart instead of twelve at 7.1 mm, and one failed LED takes a third of its bank's light.
+- **Resistors.** All 1 % 2010, 0.75 W: R2, R7 (red) 6.8 ohm (FOJAN FRC2010F6R80TS, C3013311); R1, R8 (green) 43 ohm (FOJAN FRC2010F43R0TS, C7467404; 10 ohm before UX-17); R9-R12 (white) 10 ohm (FOJAN FRC2010F10R0TS, C2999588). Until 2026-12-14 all eight were 10 ohm, one part number. For the TUOZHAN reds, 6.8 ohm came from the model with a forward-voltage curve read off the TUOZHAN datasheet's graph (about 1.95 V at 60 mA); the generic red curve the model had used for this part sits 0.4 V higher and pointed to 4.7 ohm, which would run the reds at 82 mA and miss 8 hours on an aged cell.
 
 From `sim/runtime_model.py` (`bowstern_bow`, `bowstern_stern`), on the 3350 mAh cell:
 
 | | Bow | Stern |
 | --- | --- | --- |
-| Cell current, full cell | 580 mA | 499 mA |
-| Hours to 3.0 V (on 85 % of the capacity) | 8.6 (7.3) | 9.9 (8.4) |
-| Per LED, full cell | red 59.5 mA, green 18.6 mA | 20.8 mA |
-| Worst LED, low-voltage batch (rating) | red 69.8 mA (150), green 23.9 mA (60) | 25.9 mA (150) |
-| One face, start / 8 h | red 15.2 / 5.7 cd, green 23.0 / 10.0 cd | 54.1 / 29.0 cd |
-| Each resistor, full cell (rated 0.75 W) | red 0.22 W, green 0.12 W | 0.16 W |
+| Cell current, full cell | 549 mA | 499 mA |
+| Hours to 3.0 V (on 85 % of the capacity) | 7.8 (6.6) | 9.9 (8.4) |
+| Per LED, full cell | red 78.7 mA, green 12.8 mA | 20.8 mA |
+| Worst LED, low-voltage batch (rating) | red 88.7 mA (200), green 14.4 mA (200) | 25.9 mA (150) |
+| One face, start / 6 h (bow), 8 h (stern) | red 27.9 / 17.8 cd, green 19.5 / 12.2 cd | 54.1 / 29.0 cd |
+| One face, at 3.0 V | red 13.2 cd, green 8.9 cd (7.8 h) | |
+| Each resistor, full cell (rated 0.75 W) | red 0.38 W, green 0.06 W | 0.16 W |
 
-- **Bow, with the green's datasheet curve (2026-12-14, UR-13; the table above):** the 2835 green comes out brighter than the generic curve made it, so red is only 0.57-0.66 of green over 8 hours, past the 1.25x match, and the cell gives 8.6 hours to 3.0 V (7.3 on an 85 % cell), short of 8. On that curve 18 ohm in place of 10 for the green banks would match (red 0.88-1.02 of green, 9.9 hours, 7.3 cd red at 8 hours). Not changed: measure the green first. The rest of this paragraph is from the generic curve.
-- **Options studied for the bow setting (2026-12-14, UX-16). None is adopted: the board stays as in the table above.** `sim/runtime_model.py`'s method, +/-15 %, bare LEDs, green on its datasheet curve. "Margin" is how far one red's forward voltage can be below the others in its bank before it passes its rating on a full cell.
+- **The LEDs before UX-17, with the green's datasheet curve (2026-12-14, UR-13):** the 2835 green comes out brighter than the generic curve made it, so red is only 0.57-0.66 of green over 8 hours, past the 1.25x match, and the cell gives 8.6 hours to 3.0 V (7.3 on an 85 % cell), short of 8. On that curve 18 ohm in place of 10 for the green banks would match (red 0.88-1.02 of green, 9.9 hours, 7.3 cd red at 8 hours). Not changed: measure the green first. The rest of this paragraph is from the generic curve.
+- **Options studied for the bow setting (2026-12-14, UX-16). None was adopted; the board changed later that evening (UX-17, below).** `sim/runtime_model.py`'s method, +/-15 %, bare LEDs, green on its datasheet curve. "Margin" is how far one red's forward voltage can be below the others in its bank before it passes its rating on a full cell.
 
 | Reds | Greens | Cell, full | Hours (aged) | Red, start / 8 h | Green, start / 8 h | Red / green, start to 8 h | Margin |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **6 x 150 mA, 2 x 6.8 ohm (the board)** | **12, 2 x 10 ohm** | 580 mA | 8.6 (7.3) | 15.2 / 5.7 cd | 23.0 / 10.0 cd | 0.66-0.57 | 0.14 V |
+| **6 x 150 mA, 2 x 6.8 ohm (the board then)** | **12, 2 x 10 ohm** | 580 mA | 8.6 (7.3) | 15.2 / 5.7 cd | 23.0 / 10.0 cd | 0.66-0.57 | 0.14 V |
 | the same | 12, 2 x 18 ohm | 502 mA | 9.9 (8.4) | 15.5 / 7.3 cd | 15.2 / 8.3 cd | 1.02-0.88 | 0.14 V |
 | 12 x 150 mA, 2 x 6.8 ohm | 12, 2 x 10 ohm | 590 mA | 8.3 (7.1) | 15.6 / 5.6 cd | 22.9 / 9.4 cd | 0.68-0.60 | 0.18 V |
 | 12 x 150 mA, 2 x 3.3 ohm | 12, 2 x 10 ohm | 864 mA | 5.7 (4.8) | 28.0 cd / empty | 21.4 cd / empty | 1.31-1.06 (at 5.7 h) | 0.10 V |
@@ -105,22 +108,24 @@ From `sim/runtime_model.py` (`bowstern_bow`, `bowstern_stern`), on the 3350 mAh 
 
   - The user wants red brighter than green. With the greens as they are, that takes 3.3 ohm for the reds and leaves 5.7 hours, so red brighter and 8 hours needs less green: 12 reds on 6.8 ohm with 22 ohm for the greens does both.
   - The 60 mA red gives about 1.27 times the light per mA, but on shared resistors one LED 0.06 V low passes its rating. It is only usable with a resistor per LED, which needs the red column rerouted (not tried). The twelve OSRAM reds match best without other changes, but cost about $2 a board more: ruled out by the user.
-  - Currents now, against the maximum: red 59 of 150 mA (40 %), green 19 of 60 mA (31 %), white 21 of 150 mA (14 %, four banks of six). One red 0.10 V below its bank takes about 130 mA.
+  - Currents then, against the maximum: red 59 of 150 mA (40 %), green 19 of 60 mA (31 %), white 21 of 150 mA (14 %, four banks of six). One red 0.10 V below its bank takes about 130 mA.
   - Candela already weights light by the day-adapted eye. A dark-adapted eye sees green better than that from the corner of the eye, one more reason to want red the brighter.
-- **Red brighter than green: proposal, not on the board (2026-12-14, UX-17).** The user wants red always brighter than green, 8 hours preferred and 6 at least, and LEDs that can also be bought in the USA. Six ams OSRAM reds (GR JTLPS1.23-G7H4-45-1-150-R33, C17189008; D7-D12) and six ams OSRAM greens (GT JTLPS1.13-KKLN-25-1-150-R33, C17637249; three a bank) do it, with D27 an SS54 (C22452) in place of the M7 and R2, R7 10 ohm. Their pads match the footprints (red's large pad the anode, green's the cathode). In the model (`bowstern_bow_osram`), by the green resistors R1, R8:
+- **Red brighter than green (evening of 2026-12-14, UX-17): on the board.** The user wants red always brighter than green, LEDs that can also be bought in the USA, at least 6 hours, and then more light in exchange for run time (6 hours on an aged cell). Six OSRAM reds and six OSRAM greens do it, with D27 an SS54 (C22452) in place of the M7. In the model, by the resistors (R2, R7 red / R1, R8 green), LED chips at 25 C unless said otherwise:
 
-| R1, R8 | Hours (aged) | Red / green at 8 h | Red / green, 25 C chips | 45 C chips | 60 C chips |
-| --- | --- | --- | --- | --- | --- |
-| 47 ohm | 10.4 (8.8) | 13.0 / 11.5 cd | 1.10-1.16 | 0.92-0.98 | 0.82-0.87 |
-| 51 ohm | 10.5 (8.9) | 13.0 / 10.7 cd | 1.18-1.25 | 1.00-1.05 | 0.88-0.93 |
-| 56 ohm | 10.6 (9.0) | 13.1 / 9.9 cd | 1.29-1.37 | 1.09-1.15 | 0.96-1.02 |
-| **62 ohm** | **10.8 (9.2)** | **13.2 / 9.1 cd** | **1.42-1.50** | **1.20-1.26** | **1.06-1.12** |
+| Red / green | Cell, full | Hours (aged) | Start, red / green | At 6 h, red / green | Red / green | Red / green, 60 C chips |
+| --- | --- | --- | --- | --- | --- | --- |
+| 10 / 62 ohm (first proposal) | 400 mA | 10.8 (9.2) | 20.3 / 14.3 cd | 14.6 / 10.1 cd | 1.42-1.50 | 1.06-1.12 |
+| 7.5 / 47 ohm | 508 mA | 8.4 (7.2) | 25.8 / 18.1 cd | 17.1 / 11.8 cd | 1.42-1.49 | 1.06-1.11 |
+| **6.8 / 43 ohm (the board)** | **549 mA** | **7.8 (6.6)** | **27.9 / 19.5 cd** | **17.8 / 12.2 cd** | **1.43-1.49** | **1.06-1.11** |
+| 6.2 / 39 ohm | 591 mA | 7.2 (6.1) | 30.0 / 21.2 cd | 18.2 / 12.6 cd | 1.41-1.47 | 1.05-1.10 |
 
+  - A new cell no longer reaches 8 hours: the user chose light over the 8-hour preference. The model is good to about +/-15 %, so the aged cell's 6.6 hours could be 5.6: time a board.
   - Why the diode: this green needs only 2.3 V, so it fades slowly; with the M7's 0.75 V drop red would fade faster. With the SS54 they fade together.
-  - Red dims more than green as it warms (datasheet graphs), so the ratio is set with red clearly ahead when cold. How warm the chips get in the tube has not been worked out.
+  - Red dims more than green as it warms (datasheet graphs): at 45 C chips the ratio is about 1.20-1.25, at 60 C 1.06-1.11, and somewhere near 67 C (extrapolated) green would take the lead. How warm the chips get in the tube has not been worked out; the board now takes 2.2 W from a full cell.
+  - Sharing: one red 0.10 V below its bank takes 114 mA, 0.20 V below 151 mA (rating 200).
   - Part spread: the dimmest red group with the brightest green one gives 0.63 of these ratios, so no balanced value is safe for every batch. Measure red against green on the first boards and change R1, R8 if needed.
-  - The greens run at 9 mA falling to 4, under the 10 mA minimum in their datasheet: they may match each other less well, and their colour is 6 to 8 nm longer than 525 nm, further outside the COLREG green.
-  - US stock, Mouser, 2026-12-14: red 43,425, green 29,559, $0.33 each ($0.16 at 100). JLCPCB: 12,044 and 10,167. The LEDs cost about $2.77 a board against $0.95 now (10 boards); with the M7's line gone, the board about $1.70 more. Not quoted.
+  - The greens run at 13 mA falling to 6, from about the third hour under the 10 mA minimum in their datasheet: they may match each other less well there, and their colour is some nm longer than 525 nm, further outside the COLREG green.
+  - US stock, Mouser, 2026-12-14: red 43,425, green 29,559, $0.33 each ($0.16 at 100). JLCPCB: 12,044 and 10,167. The LEDs cost about $2.77 a board against $0.95 before (10 boards), the board about $1.70 more. Not quoted.
   - A legal green would need a new footprint: the review names ams OSRAM's 495 nm SYNIOS P2222 (C45579806, also at Mouser). Not studied here.
   - Full review and check: `review/antigravity_review_response.md`, AG-169 to AG-175.
 - Bow, with the six TUOZHAN reds, on the old generic green curve (2026-12-14): red 0.85-0.91 of green over the 8 hours. The cheaper red draws more current for its light, so the cell runs down faster: 530 mA against 443 mA with the twelve OSRAMs, 9.8 hours to 3.0 V against 11.5, and at 8 hours 7.1 cd red and 7.8 cd green against 9.1 and 9.6 (about a fifth less). Still 8.3 hours on a cell at 85 % of its capacity. The red's brightness is the datasheet's 16-24 lm at 150 mA taken as linear in current, as d18650 does; at 60 mA real LEDs give a little more per mA than that.
@@ -130,6 +135,7 @@ From `sim/runtime_model.py` (`bowstern_bow`, `bowstern_stern`), on the 3350 mAh 
 **Open.**
 
 - J4 was turned and moved after the quote (now at 129, 104, rotation 180 in `cpl.csv`): its new row was checked in JLCPCB's preview the same day (tails on the pads, pins to the top edge) and the total is still $158.17.
+- **Not quoted since the LED change (UX-17).** Before an order, check the reds (D7-D12, 180) and greens (D1-D6, 0) in JLCPCB's placement preview.
 - Quoted at JLCPCB on 2026-12-14 at 10:46, with the six TUOZHAN reds and the per-socket diodes and VBUS clamp (UX-15): **$139.63 for 10 boards assembled** (`bowstern_smt/fab/quote.md`; $136.94 at 00:56 before UX-15), about $24.30 a board landed, before the switch, holder and cell. The reds are $3.61 of it; with the twelve OSRAMs it was $158.17, the reds $24.77. Nothing is in the cart.
 - JLCPCB's preview draws no body for the 6.8 ohm part (C3013311), only its pads and a placement mark; its rows are the 10 ohm parts' old ones.
 - JLCPCB's placement preview showed two LED groups reversed, now corrected in `cpl.csv`: the USB-face whites (to 180) and the greens (to 0). The green part's datasheet drawing agrees with the footprint (small pad the anode, large pad the cathode), so the board is right and only the placement rows were wrong. `bow_smt/fab/jlcpcb/cpl.csv` had the same error and its 12 green rows were turned by the same half turn on 2026-12-14, without a preview of that board: an order of `bow_smt` before that date's files would have had its green LEDs fitted backwards.
