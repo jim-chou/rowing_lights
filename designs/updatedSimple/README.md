@@ -107,6 +107,22 @@ From `sim/runtime_model.py` (`bowstern_bow`, `bowstern_stern`), on the 3350 mAh 
   - The 60 mA red gives about 1.27 times the light per mA, but on shared resistors one LED 0.06 V low passes its rating. It is only usable with a resistor per LED, which needs the red column rerouted (not tried). The twelve OSRAM reds match best without other changes, but cost about $2 a board more: ruled out by the user.
   - Currents now, against the maximum: red 59 of 150 mA (40 %), green 19 of 60 mA (31 %), white 21 of 150 mA (14 %, four banks of six). One red 0.10 V below its bank takes about 130 mA.
   - Candela already weights light by the day-adapted eye. A dark-adapted eye sees green better than that from the corner of the eye, one more reason to want red the brighter.
+- **Red brighter than green: proposal, not on the board (2026-12-14, UX-17).** The user wants red always brighter than green, 8 hours preferred and 6 at least, and LEDs that can also be bought in the USA. Six ams OSRAM reds (GR JTLPS1.23-G7H4-45-1-150-R33, C17189008; D7-D12) and six ams OSRAM greens (GT JTLPS1.13-KKLN-25-1-150-R33, C17637249; three a bank) do it, with D27 an SS54 (C22452) in place of the M7 and R2, R7 10 ohm. Their pads match the footprints (red's large pad the anode, green's the cathode). In the model (`bowstern_bow_osram`), by the green resistors R1, R8:
+
+| R1, R8 | Hours (aged) | Red / green at 8 h | Red / green, 25 C chips | 45 C chips | 60 C chips |
+| --- | --- | --- | --- | --- | --- |
+| 47 ohm | 10.4 (8.8) | 13.0 / 11.5 cd | 1.10-1.16 | 0.92-0.98 | 0.82-0.87 |
+| 51 ohm | 10.5 (8.9) | 13.0 / 10.7 cd | 1.18-1.25 | 1.00-1.05 | 0.88-0.93 |
+| 56 ohm | 10.6 (9.0) | 13.1 / 9.9 cd | 1.29-1.37 | 1.09-1.15 | 0.96-1.02 |
+| **62 ohm** | **10.8 (9.2)** | **13.2 / 9.1 cd** | **1.42-1.50** | **1.20-1.26** | **1.06-1.12** |
+
+  - Why the diode: this green needs only 2.3 V, so it fades slowly; with the M7's 0.75 V drop red would fade faster. With the SS54 they fade together.
+  - Red dims more than green as it warms (datasheet graphs), so the ratio is set with red clearly ahead when cold. How warm the chips get in the tube has not been worked out.
+  - Part spread: the dimmest red group with the brightest green one gives 0.63 of these ratios, so no balanced value is safe for every batch. Measure red against green on the first boards and change R1, R8 if needed.
+  - The greens run at 9 mA falling to 4, under the 10 mA minimum in their datasheet: they may match each other less well, and their colour is 6 to 8 nm longer than 525 nm, further outside the COLREG green.
+  - US stock, Mouser, 2026-12-14: red 43,425, green 29,559, $0.33 each ($0.16 at 100). JLCPCB: 12,044 and 10,167. The LEDs cost about $2.77 a board against $0.95 now (10 boards); with the M7's line gone, the board about $1.70 more. Not quoted.
+  - A legal green would need a new footprint: the review names ams OSRAM's 495 nm SYNIOS P2222 (C45579806, also at Mouser). Not studied here.
+  - Full review and check: `review/antigravity_review_response.md`, AG-169 to AG-175.
 - Bow, with the six TUOZHAN reds, on the old generic green curve (2026-12-14): red 0.85-0.91 of green over the 8 hours. The cheaper red draws more current for its light, so the cell runs down faster: 530 mA against 443 mA with the twelve OSRAMs, 9.8 hours to 3.0 V against 11.5, and at 8 hours 7.1 cd red and 7.8 cd green against 9.1 and 9.6 (about a fifth less). Still 8.3 hours on a cell at 85 % of its capacity. The red's brightness is the datasheet's 16-24 lm at 150 mA taken as linear in current, as d18650 does; at 60 mA real LEDs give a little more per mA than that.
 - With the twelve OSRAMs it was `bow_smt`'s 8-hour mode within a few percent, by other resistors: 10 ohm per bank where that board has 3.9 + 2.7 x 2 and 1.5 + 3.9 x 2, red and green within 1.16x.
 - Stern: 10 ohm leaves 8.4 hours on a cell at 85 % of its capacity; a lower value would be brighter and fall short of 8 hours on an aged cell. Astern, where each face is seen edge on, d18650's tube study found roughly a third of one face's on-axis sum: about 10 cd at 8 hours, against the 4.3 cd a 2 nm light needs. That ratio is d18650's, not worked out for this board.
