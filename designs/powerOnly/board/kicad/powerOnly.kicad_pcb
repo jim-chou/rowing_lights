@@ -12991,28 +12991,6 @@
 		(layer "Edge.Cuts")
 		(uuid "09f8a9eb-e4b4-43f2-975d-685ae8cc6aea")
 	)
-	(gr_text "VBUS"
-		(at 152.3 64.4 0)
-		(layer "F.SilkS")
-		(uuid "8a00a9be-6176-4525-9e74-8f13da551057")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "GND"
-		(at 153 60.6 0)
-		(layer "F.SilkS")
-		(uuid "851f26ba-9a35-41f9-b6d2-4933d3876a09")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
 	(gr_text "On: Charging"
 		(at 138.9 67.4 0)
 		(layer "F.SilkS")
@@ -13485,7 +13463,7 @@
 		)
 	)
 	(gr_text "TWO 18650 IN PARALLEL\nSAME TYPE, SAME CHARGE\n+ TO THIS END"
-		(at 134.6 72.3 0)
+		(at 137 72.3 0)
 		(layer "B.SilkS")
 		(uuid "d65413ed-45ca-42e8-a795-aef63d70ced7")
 		(effects
