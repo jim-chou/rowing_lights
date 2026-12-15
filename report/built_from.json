@@ -1,5 +1,5 @@
 {
- "pdf": "904b7fe5c82d0b48450e2fbbf7f748b208f1bdbf",
+ "pdf": "29f1480ed85c3bbfc4d7322736b2c8cb4f4e4dd6",
  "designs": {
   "d18650": {
    "designs/d18650/combined/board.json": "1078f4ec4ea135c481733365d308764acba9f76f",
@@ -57,7 +57,7 @@
    "designs/updatedSimple/bowstern_smt/kicad/updatedSimple.kicad_sch": "d35bbed04eea5cc50f7c9de7e8976271112124d3",
    "designs/updatedSimple/design.json": "f5e91347e3ecb2a555f468af5fd4fcc2659dc30e",
    "designs/updatedSimple/report/build_section.py": "43eb9daca2757883d9ec7dd885adc99c29bb31d3",
-   "designs/updatedSimple/report/section.md": "e7e4187b8226899e3573aad4a5a3f34a5a6d3851",
+   "designs/updatedSimple/report/section.md": "b9d442ae3aa12982b3d14f08675396efef658b7f",
    "designs/updatedSimple/review/REVIEWS.md": "297f8d564e61ea165076a1a64286a870d9b110f6",
    "designs/updatedSimple/sim/results_runtime.json": "a5ff81d1bd1309df25bd8bfcb082e7b9c2482943"
   }

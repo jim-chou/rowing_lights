@@ -92,9 +92,9 @@ As a stern light, bowstern_smt draws {{sim.bowstern_stern.start.cell_mA}} mA fro
 
 "Aged" is a cell at 85% of its capacity.
 
-- **The bow/stern board misses its targets as a bow light.** Red is only {{sim.bowstern_bow.points.8.red_over_green}} to {{sim.bowstern_bow.points.0.red_over_green}} of green, where the design asks for within 1.25 times, and an aged cell falls short of 8 hours. That rests on a green LED curve taken from the datasheet's limits. The green has to be measured first; if the curve is right, 18 Ω resistors in place of 10 Ω would fix both.
+- **The bow/stern board misses its targets as a bow light.** Red is only {{sim.bowstern_bow.points.8.red_over_green}} to {{sim.bowstern_bow.points.0.red_over_green}} of green, where the design asks for within 1.25 times, and an aged cell falls short of 8 hours. That rests on a green LED curve taken from the datasheet's limits. The green has to be measured first. If the curve is right, 18 Ω green resistors in place of 10 Ω would fix both, with red and green about equal; red brighter than green needs the 22 Ω change in the next point.
 - **Other LED settings were studied on Dec 14, 2026, and the board was kept as it is.** The aim was red brighter than green. More red current alone (3.3 Ω in place of 6.8 Ω, with 12 reds) does that but leaves 5.7 hours. Twelve of the same reds on 6.8 Ω, with 22 Ω for the greens, would give red 1.23 to 1.08 times green and 10.0 hours (8.5 on an aged cell). A more efficient 60 mA red was turned down: on shared resistors, one LED 0.06 V low would pass its rating. The design's README has all eight settings.
-- **One weak LED takes more than its share.** LEDs in a bank share one resistor, so one that happens to need less voltage takes more current. In the bow/stern board's red banks of three, an LED 0.15 V low would pass its 150 mA rating.
+- **One weak LED takes more than its share.** LEDs in a bank share one resistor, so one that happens to need less voltage takes more current. In the bow/stern board's red banks of three, an LED about 0.14 V low would reach its 150 mA rating.
 - **The surface-mount LEDs spread their light wider** than the ovals, so for the same current they put about 40% as much straight out from the face, and more above and below.
 
 ## Visibility
