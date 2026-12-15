@@ -2315,7 +2315,7 @@
 				)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.2 -1.6)
@@ -3088,7 +3088,7 @@
 				)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.2 -1.6)
@@ -5529,7 +5529,7 @@
 				)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.2 -1.6)
@@ -5743,7 +5743,7 @@
 				)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.2 -1.6)
@@ -8888,7 +8888,7 @@
 				)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.2 -1.6)
@@ -9380,7 +9380,7 @@
 				)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.2 -1.6)
@@ -11679,7 +11679,7 @@
 				(justify mirror)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.2 1.6)
@@ -12555,7 +12555,7 @@
 				(justify mirror)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.2 1.6)
@@ -13212,7 +13212,7 @@
 				(justify mirror)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.2 1.6)
@@ -13650,7 +13650,7 @@
 				(justify mirror)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.2 1.6)
@@ -15834,7 +15834,7 @@
 				(justify mirror)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.2 1.6)
@@ -16053,7 +16053,7 @@
 				(justify mirror)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.2 1.6)
@@ -16639,7 +16639,7 @@
 			(justify right)
 		)
 	)
-	(gr_text "6 red, 6 green, 24 white; 18650"
+	(gr_text "6 red, 6 green, 12 white; 18650"
 		(at 140.070346 113.643449 90)
 		(layer "F.SilkS")
 		(uuid "0faebe94-c6ae-48ca-b455-e3316961344a")

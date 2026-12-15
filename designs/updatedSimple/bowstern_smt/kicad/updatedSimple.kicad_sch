@@ -6,9 +6,9 @@
 	(paper "A3")
 	(title_block
 		(title "updatedSimple bow/stern light - surface-mount")
-		(date "2026-12-14")
+		(date "2026-12-15")
 		(rev "A")
-		(comment 1 "18650; jumper J4: bow 6 red + 6 green, stern 24 white; see README")
+		(comment 1 "18650; jumper J4: bow 6 red + 6 green, stern 12 white; see README")
 	)
 	(lib_symbols
 		(symbol "Battery_Management:MCP73831-2-OT"
@@ -4342,7 +4342,7 @@
 		)
 		(uuid "99985b49-0acf-42f2-9433-e1550f76374c")
 	)
-	(text "STERN - 24 x OSRAM white 2835, 3000 K (C5220765), inner column on both faces: four banks of six, one 10R 2010 resistor each, no series diode.\nR9, R10 with D28-D39 on the USB face (F.Cu); R11, R12 with D40-D51 on the battery face (B.Cu). Lit only with J4's cap on pins 1-2."
+	(text "STERN - 12 x OSRAM white 2835, 3000 K (C17215415), inner column on both faces: four banks of three, one 10R 2010 resistor each, no series diode.\nR9, R10 with even D28-D38 on the USB face (F.Cu); R11, R12 with odd D41-D51 on the battery face (B.Cu). The other 12 not fitted. Lit only with J4's cap on pins 1-2."
 		(exclude_from_sim no)
 		(at 25 207 0)
 		(effects
@@ -4351,7 +4351,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "aee54f26-d4b9-4864-8b00-04daefb49509")
+		(uuid "aab2149a-a464-4b93-b5fc-99f91401269c")
 	)
 	(text "Same-named labels are connected.  Net names: VBUS, BAT_RAW (cell +), VBAT (after the fuse), VSW (switched),\nVBOW (J4 pin 3: bow), VWHT (J4 pin 1: stern), VRED (after D27), GND, PROG, CHG_STAT, CHG_A,\nGRN_A, GRN_B, RED_A, RED_B, WHT_A to WHT_D (A, C = rows 1-6 from the top; B, D = rows 7-12)"
 		(exclude_from_sim no)
@@ -9486,7 +9486,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "55432e59-2c3f-4fbc-8a35-d2f8dbcfb108")
 		(property "Reference" "D39"
 			(at 139.7 234.95 0)
@@ -10543,7 +10543,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "7ad54cef-6a1c-4522-aa7b-3127e7ec759f")
 		(property "Reference" "D29"
 			(at 45.72 234.95 0)
@@ -10701,7 +10701,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "7fb4517e-dd66-4f24-8ca6-f3a9304673c3")
 		(property "Reference" "D44"
 			(at 195.58 234.95 0)
@@ -10780,7 +10780,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "823ea3ce-d076-4b0a-8e99-7a3d6e32b5ba")
 		(property "Reference" "D33"
 			(at 76.2 234.95 0)
@@ -11023,7 +11023,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "8b9182cc-72a4-4c9c-a5ab-f51b42cbd057")
 		(property "Reference" "D48"
 			(at 243.84 234.95 0)
@@ -11306,7 +11306,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "979e83dd-67e4-4366-a761-7373885561b1")
 		(property "Reference" "D46"
 			(at 228.6 234.95 0)
@@ -11464,7 +11464,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "9fe7b1f7-8230-485d-8996-54efce2d9f8f")
 		(property "Reference" "D50"
 			(at 259.08 234.95 0)
@@ -11952,7 +11952,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "b544dd97-34e1-447e-b61d-305cf78e3e5e")
 		(property "Reference" "D37"
 			(at 124.46 234.95 0)
@@ -13054,7 +13054,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "cb57c564-0030-417a-8dcb-579f6cd2460d")
 		(property "Reference" "D35"
 			(at 109.22 234.95 0)
@@ -13327,7 +13327,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "d46f89e8-84cd-4259-b92e-663860c5ebf0")
 		(property "Reference" "D40"
 			(at 165.1 234.95 0)
@@ -13646,7 +13646,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "db2f097b-9130-458c-b880-dfdb1d666459")
 		(property "Reference" "D31"
 			(at 60.96 234.95 0)
@@ -14620,7 +14620,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "fc4602e4-0967-4201-b3cc-11be968fba32")
 		(property "Reference" "D42"
 			(at 180.34 234.95 0)
