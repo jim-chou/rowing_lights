@@ -21,7 +21,7 @@ import json
 import os
 import sys
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -49,7 +49,7 @@ import numpy as np  # noqa: E402
 VOUT, VREF, GEA, REA, RS, RF, L = 1.229 * (1 + 88.7 / 10), 1.229, 440e-6, 10e6, 0.015, 78.7e3, 10e-6
 FSW = 1000 * (57500 / (RF / 1000)) ** (1 / 1.03)
 RDS, DCR, VD = 0.060, 0.068, 0.38            # switch at 3 V, L2 (FXL0630-100-M, maximum), D1 at about 1 A
-R_PATH = 0.050 + 0.020 + 0.005               # half of (PTC + protector), the switch and the copper; two cells share
+R_PATH = 0.050 + 0.035 + 0.005               # half of (PTC + protector), Q1 and the copper; two cells share
 
 
 def duty(vin, iout):
@@ -160,7 +160,7 @@ def runtime(pout, cells, cap_ah=3.35, vmin=2.8):
     spec = importlib.util.spec_from_file_location("rk", os.path.join(ROOT, "designs", "RowKraft", "sim", "runtime_model.py"))
     rk = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(rk)
-    r = (0.045 + 0.050 + 0.045) / cells + 0.025          # cell, PTC, protector in parallel; switch and copper
+    r = (0.045 + 0.050 + 0.045) / cells + 0.040          # cell, PTC, protector in parallel; Q1 (35 mohm) and copper
     used, h, ein, imax, dt = 0.0, 0.0, 0.0, 0.0, 1 / 120
     while used < cap_ah * cells:
         vo, i = rk.ocv(100 * used / (cap_ah * cells)), 0.5

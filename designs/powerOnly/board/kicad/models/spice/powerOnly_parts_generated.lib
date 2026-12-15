@@ -65,9 +65,57 @@ Vb b1 BN {VB}
 Rb BP b1 45m
 .ends
 *
-* TOGGLE_200A_GEN: power switch (SW1, E-Switch 200AWMSP1T1A1M7QE), from datasheet 200A of 4.21.2022: 20 mohm contact,
-* 1000 Mohm open, SPDT. ON=1 is the lever away from the board (2 to 1), ON=0 towards it (2 to 3). No bounce.
-.subckt TOGGLE_200A_GEN T1 COM T3 ON=1
-R1 COM T1 {ON > 0.5 ? 0.02 : 1e9}
-R3 COM T3 {ON > 0.5 ? 1e9 : 0.02}
+* KSC641J_GEN: push button (SW1, C&K KSC641J LFS, C226344), momentary: open 1 Gohm, closed 0.1 ohm (both assumed;
+* DigiKey lists 50 mA at 32 V). Pressed from TP for LEN seconds and, if TP2 > 0, again from TP2. No bounce.
+.subckt KSC641J_GEN A B TP=1m LEN=100m TP2=0
+Bc c 0 V = (time > TP && time < TP+LEN) || (TP2 > 0 && time > TP2 && time < TP2+LEN) ? 1 : 0
+Rc c d 1k
+Cc d 0 1n
+S1 A B d 0 KSW
+.model KSW SW(VT=0.5 VH=0.1 RON=0.1 ROFF=1e9)
+.ends
+*
+* MAX16054_GEN: push-on, push-off latch (U5, C79401), from datasheet 19-4128 Rev 0 (5/08): 63 kohm pull-up at IN, low
+* below 0.65 V, 50 ms debounce, output off below 1.8 V and at power-up, CLEAR high turns it off, 7 uA, outputs 250 ohm low
+* (0.4 V at 1.6 mA) and 2.5 kohm high (1 V down at 0.4 mA), both limits. ESD parts and the IN current at +/-25 V left out.
+* The debounce is an RC delay: good for clean presses, not for judging bounce.
+.subckt MAX16054_GEN IN G CLEAR OUTN OUT VCC
+Rpu VCC IN 63k
+Iq VCC G 7u
+Rcl CLEAR G 10meg
+Bp p0 G V = V(IN,G) < 0.65 ? 1 : 0
+Rp p0 p 72.1k
+Cp p G 1u
+Brun nr G V = (V(VCC,G) < 1.8 || V(CLEAR,G) > 2.0) ? 1 : 0
+* master follows the output while released; the output takes the opposite of the master while pressed
+S1 q m1 G p RELS
+Rm m1 m 1k
+Cm m G 10n IC=0
+Bn n G V = V(m,G) > 0.5 ? 0 : 1
+S2 n q1 p G PRES
+Rq q1 q2 1k
+Cq q2 G 100n IC=0
+S3 q2 G nr G RST
+Bq q G V = V(q2,G) > 0.5 ? 1 : 0
+Bo o G V = V(q,G) > 0.5 ? V(VCC,G) : 0
+Ro o OUT 1k
+Bon on G V = V(q,G) > 0.5 ? 0 : V(VCC,G)
+Bonr on OUTN I = V(on,OUTN)/(V(q,G) > 0.5 ? 250 : 2500)
+.model RELS SW(VT=-0.45 VH=0.02 RON=10 ROFF=1e12)
+.model PRES SW(VT=0.5 VH=0.02 RON=10 ROFF=1e12)
+.model RST SW(VT=0.5 VH=0.1 RON=1 ROFF=1e12)
+.ends
+*
+* DMP2035U_GEN: P-channel MOSFET (Q1, C110499), fitted to datasheet DS31830 Rev. 11 typical figures: threshold 0.7 V;
+* 23, 30 and 41 mohm at 4.5, 2.5 and 1.8 V; Ciss 1610 pF, Crss 145 pF, Coss 157 pF; body diode 0.7 V at 1 A.
+* Maximum on-resistance is about 1.5 times the typical figures used here. The gate's ESD diode is left out.
+.subckt DMP2035U_GEN G S D
+M1 d1 g1 S S PM
+Rg G g1 9.45
+Rd D d1 16.7m
+Cgs g1 S 1465p
+Cgd g1 D 145p
+Db D S BD
+.model PM PMOS(LEVEL=1 VTO=-0.7 KP=41.8 LAMBDA=0.01)
+.model BD D(IS=2e-12 N=1 RS=15m CJO=12p)
 .ends

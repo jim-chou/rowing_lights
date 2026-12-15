@@ -92,18 +92,111 @@
    "ok": true
   },
   {
-   "what": "switch on, drop at 2 A (V)",
-   "model": 0.04,
-   "expected": 0.04,
-   "tolerance": 0.005,
+   "what": "Q1 resistance at 4.5 V on the gate (ohm)",
+   "model": 0.023,
+   "expected": 0.023,
+   "tolerance": 0.004,
    "ok": true
   },
   {
-   "what": "switch off, output (V)",
-   "model": 0.004,
-   "expected": 0.0,
-   "tolerance": 0.005,
+   "what": "Q1 resistance at 2.5 V on the gate (ohm)",
+   "model": 0.03,
+   "expected": 0.03,
+   "tolerance": 0.004,
    "ok": true
+  },
+  {
+   "what": "Q1 resistance at 1.8 V on the gate (ohm)",
+   "model": 0.039,
+   "expected": 0.041,
+   "tolerance": 0.004,
+   "ok": true
+  },
+  {
+   "what": "off after the cells are fitted, 4.2 V, two cells (V)",
+   "model": 0.0,
+   "expected": 0,
+   "tolerance": 0.01,
+   "ok": true
+  },
+  {
+   "what": "on after the first press, 4.2 V, two cells (V)",
+   "model": 4.161,
+   "expected": 4.2,
+   "tolerance": 0.1,
+   "ok": true
+  },
+  {
+   "what": "off after the second press, 4.2 V, two cells (V)",
+   "model": 0.0,
+   "expected": 0,
+   "tolerance": 0.01,
+   "ok": true
+  },
+  {
+   "what": "off after the cells are fitted, 3.0 V, two cells (V)",
+   "model": 0.0,
+   "expected": 0,
+   "tolerance": 0.01,
+   "ok": true
+  },
+  {
+   "what": "on after the first press, 3.0 V, two cells (V)",
+   "model": 2.971,
+   "expected": 3.0,
+   "tolerance": 0.1,
+   "ok": true
+  },
+  {
+   "what": "off after the second press, 3.0 V, two cells (V)",
+   "model": 0.0,
+   "expected": 0,
+   "tolerance": 0.01,
+   "ok": true
+  },
+  {
+   "what": "off after the cells are fitted, 4.2 V, one cell (V)",
+   "model": 0.0,
+   "expected": 0,
+   "tolerance": 0.01,
+   "ok": true
+  },
+  {
+   "what": "on after the first press, 4.2 V, one cell (V)",
+   "model": 4.132,
+   "expected": 4.2,
+   "tolerance": 0.1,
+   "ok": true
+  },
+  {
+   "what": "off after the second press, 4.2 V, one cell (V)",
+   "model": 0.0,
+   "expected": 0,
+   "tolerance": 0.01,
+   "ok": true
+  }
+ ],
+ "power_button": [
+  {
+   "cells_V": 4.2,
+   "source_ohm": 0.07,
+   "delay_ms": 53.5,
+   "peak_A_from_cells": 2.19,
+   "lowest_vbat": 4.05
+  },
+  {
+   "cells_V": 3.0,
+   "source_ohm": 0.07,
+   "delay_ms": 53.8,
+   "peak_A_from_cells": 1.33,
+   "lowest_vbat": 2.91
+  },
+  {
+   "cells_V": 4.2,
+   "source_ohm": 0.14,
+   "delay_ms": 53.5,
+   "peak_A_from_cells": 2.07,
+   "lowest_vbat": 3.91
   }
  ],
  "unequal_cells": [

@@ -1,15 +1,11 @@
 """Write simple VRML models (boxes and prisms) for the parts of the powerOnly board that KiCad 10's 3D library
-has no model for: the sealed toggle switch (SW1), the PTC fuses (F1, F2) and the two-cell holder (BT1).
+has no model for: the PTC fuses (F1, F2) and the two-cell holder (BT1).
 Copied from designs/updatedSimple/bowstern_smt, with the LEDs and the pin headers taken out and the holder added.
 
 These are drawn from the parts'
 published dimensions and the board's own footprints, in each footprint's coordinates (x right, y down,
 z up from the board's top face; KiCad reads VRML in units of 0.1 inch):
 
-  SW_Toggle_E-Switch_200AWMSP_M7.wrl
-                                 E-Switch 200AWMSP1T1A1M7QE sealed toggle: body 8.9 x 5.1 x 8.1 mm, bushing 4.1 mm,
-                                 lever 10.2 mm, drawn in its "on" position (12.5 degrees away from the board), from
-                                 pages 133 and 134 of the 200A datasheet. Generated, not a maker model.
   Fuse_1812_4532Metric.wrl       1812 PTC fuse, 4.5 x 3.2 x 1.0 mm, green body and tinned ends (Littelfuse
                                  1812L200/16GR, C18198340, F1 and F2); the height is a typical value, not checked against
                                  the datasheet's maximum. Generated, not a maker model.
@@ -24,7 +20,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.6.0"
+VERSION = "1.0.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -104,42 +100,9 @@ class Model:
 
 
 BOX_FACES = '0,1,2,3,-1,7,6,5,4,-1,0,4,5,1,-1,1,5,6,2,-1,2,6,7,3,-1,3,7,4,0,-1'
-RED = (0.50, 0.10, 0.10)
-STEEL, BLACK, TIN = (0.75, 0.76, 0.78), (0.08, 0.08, 0.09), (0.82, 0.82, 0.80)
+BLACK, TIN = (0.08, 0.08, 0.09), (0.82, 0.82, 0.80)
 
 CELL, WHITE = (0.16, 0.45, 0.62), (0.93, 0.93, 0.90)
-
-
-def toggle_200a():
-    """E-Switch 200A, M7 terminals: lever along -x, drawn away from the board (on). Pad 1 at the origin."""
-    m = Model()
-    zc, zb = 0.51 + 8.13 / 2, 0.51                    # lever axis and body underside above the board
-    m.box((-4.825, 0, zc), (8.89, 5.08, 8.13), RED, shine=0.15)
-    m.box((-8.9, 0, zc + 0.1), (0.75, 5.84, 8.4), TIN, shine=0.6)                               # switch support
-    m.box((-5.08, 0, -0.9), (0.38, 0.76, 4.0), TIN, shine=0.6)
-    for y in (-2.73, 2.73):
-        m.box((-6.9, y, zb + 0.4), (4.0, 0.38, 0.8), TIN, shine=0.6)
-
-    def rod(x0, z0, x1, z1, r0, r1, colour, n=16, shine=0.4):
-        """Round rod or cone in the plane y = 0 from (x0, z0) to (x1, z1)."""
-        length = math.hypot(x1 - x0, z1 - z0)
-        nx, nz = -(z1 - z0) / length, (x1 - x0) / length
-        pts = [(x + r * nx * math.cos(a), r * math.sin(a), z + r * nz * math.cos(a))
-               for x, z, r in ((x0, z0, r0), (x1, z1, r1)) for a in (2 * math.pi * k / n for k in range(n))]
-        faces = [list(range(n)), list(range(2 * n - 1, n - 1, -1))] + [[k, k + n, (k + 1) % n + n, (k + 1) % n] for k in range(n)]
-        for flip in (1, -1):                          # both windings, so it shows from every side
-            m.shapes.append((pts, ''.join(','.join(map(str, f[::flip])) + ',-1,' for f in faces).rstrip(','), colour, shine))
-
-    rod(-9.27, zc, -13.37, zc, 2.4, 2.4, RED, shine=0.15)
-    c, s = math.cos(math.radians(12.5)), math.sin(math.radians(12.5))
-    rod(-12.6, zc, -13.37 - 9.0 * c, zc + 9.8 * s, 0.9, 1.27, STEEL, shine=0.8)
-    rod(-13.37 - 9.0 * c, zc + 9.8 * s, -13.37 - 10.16 * c, zc + 10.96 * s, 1.27, 0.6, STEEL, shine=0.8)
-    for x, row in ((0.0, -2.54), (2.54, 0.0), (5.08, 2.54)):                                     # leads, cut 1.5 mm below the board
-        z = zc + row
-        if x:
-            m.box(((x - 0.38) / 2, 0, z), (x + 0.38, 0.76, 0.51), TIN, shine=0.6)
-        m.box((x, 0, (z + 0.25 - BOARD - 1.5) / 2), (0.51, 0.76, z + 0.25 + BOARD + 1.5), TIN, shine=0.6)
-    m.write('SW_Toggle_E-Switch_200AWMSP_M7.wrl', 'E-Switch 200AWMSP1T1A1M7QE sealed toggle (generated from the datasheet), SW1')
 
 
 def fuse_1812():
@@ -180,7 +143,6 @@ def holder_1049():
 
 if __name__ == '__main__':
     with perflog.run(__file__, VERSION) as rec:
-        rec.work['models'] = 3
-        toggle_200a()
+        rec.work['models'] = 2
         fuse_1812()
         holder_1049()

@@ -84,28 +84,28 @@
    "load_A": 0.2,
    "step_A": 0.4,
    "start_ms": 4.6,
-   "start_peak_V": 12.14,
-   "start_peak_inductor_A": 3.48,
+   "start_peak_V": 12.15,
+   "start_peak_inductor_A": 3.42,
    "vout_V": 12.127,
    "ripple_mV": 25,
-   "step_low_V": 11.77,
-   "step_high_V": 12.48,
+   "step_low_V": 11.76,
+   "step_high_V": 12.49,
    "end_ripple_mV": 25,
-   "peak_inductor_A": 2.24
+   "peak_inductor_A": 2.27
   },
   {
    "cell_V": 3.6,
    "load_A": 0.2,
    "step_A": 0.4,
    "start_ms": 4.3,
-   "start_peak_V": 12.17,
-   "start_peak_inductor_A": 4.26,
-   "vout_V": 12.125,
-   "ripple_mV": 26,
+   "start_peak_V": 12.14,
+   "start_peak_inductor_A": 4.19,
+   "vout_V": 12.127,
+   "ripple_mV": 25,
    "step_low_V": 11.87,
-   "step_high_V": 12.42,
-   "end_ripple_mV": 26,
-   "peak_inductor_A": 1.81
+   "step_high_V": 12.4,
+   "end_ripple_mV": 25,
+   "peak_inductor_A": 1.82
   },
   {
    "cell_V": 4.2,
@@ -113,70 +113,70 @@
    "step_A": 0.4,
    "start_ms": 4.1,
    "start_peak_V": 12.41,
-   "start_peak_inductor_A": 5.04,
+   "start_peak_inductor_A": 4.96,
    "vout_V": 12.127,
-   "ripple_mV": 40,
+   "ripple_mV": 29,
    "step_low_V": 11.05,
    "step_high_V": 12.65,
-   "end_ripple_mV": 40,
-   "peak_inductor_A": 1.82
+   "end_ripple_mV": 39,
+   "peak_inductor_A": 1.76
   }
  ],
  "runtime": [
   {
    "load_W": 1.5,
    "cells": 2,
-   "hours": 14.4,
-   "efficiency": 0.891,
+   "hours": 14.3,
+   "efficiency": 0.889,
    "max_cell_A": 0.3
   },
   {
    "load_W": 1.5,
    "cells": 1,
    "hours": 7.1,
-   "efficiency": 0.883,
+   "efficiency": 0.881,
    "max_cell_A": 0.6
   },
   {
    "load_W": 2.5,
    "cells": 2,
-   "hours": 8.6,
-   "efficiency": 0.891,
+   "hours": 8.5,
+   "efficiency": 0.888,
    "max_cell_A": 0.5
   },
   {
    "load_W": 2.5,
    "cells": 1,
    "hours": 4.2,
-   "efficiency": 0.876,
+   "efficiency": 0.873,
    "max_cell_A": 1.0
   },
   {
    "load_W": 3.5,
    "cells": 2,
    "hours": 6.0,
-   "efficiency": 0.881,
+   "efficiency": 0.876,
    "max_cell_A": 0.71
   },
   {
    "load_W": 3.5,
    "cells": 1,
    "hours": 2.9,
-   "efficiency": 0.859,
+   "efficiency": 0.855,
    "max_cell_A": 1.41
   },
   {
    "load_W": 5.0,
    "cells": 2,
-   "hours": 4.1,
-   "efficiency": 0.859,
+   "hours": 4.0,
+   "efficiency": 0.852,
    "max_cell_A": 1.03
   },
   {
    "load_W": 5.0,
    "cells": 1,
    "hours": 1.9,
-   "efficiency": 0.827,
+   "efficiency": 0.82,
    "max_cell_A": 2.06
   }
  ]

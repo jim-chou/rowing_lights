@@ -2,8 +2,8 @@
   "name": "powerOnly",
   "title": "powerOnly: a 12 V supply for a light on the cap",
   "label": "powerOnly",
-  "description": "No LEDs: a board for the RowKraft tube that charges two 18650 cells in parallel from USB and gives 12 V to a USCG-certified bow light mounted on the screw cap, through a cable with slack and a JST PH plug. Outline and USB-C socket from updatedSimple/bowstern_smt; a sealed latching toggle switch turns it on.",
-  "status": "Drawn 2026-12-15. ERC 0 errors; DRC, unconnected and parity all 0. Converter, start-up, load step and run time simulated with generated models. Not built, not quoted.",
+  "description": "No LEDs: a board for the RowKraft tube that charges two 18650 cells in parallel from USB and gives 12 V to a USCG-certified bow light mounted on the screw cap, through a cable with slack and a JST PH plug. Outline and USB-C socket from updatedSimple/bowstern_smt; a sealed push button with a latch circuit turns it on and off.",
+  "status": "Drawn 2026-12-15. ERC 0 errors; DRC, unconnected and parity all 0. Converter, start-up, load step, run time and power button simulated with generated models. Not built, not quoted.",
   "boards": ["board"],
   "key_figures": {
     "note": "Calculated; sim/results_boost.json has the run times.",
@@ -11,7 +11,7 @@
     "cells": {"count": 2, "arrangement": "parallel", "reference": "Panasonic NCR18650GA, unprotected, 3350 mAh minimum", "holder": "Keystone 1049"},
     "charger": {"ic": "IP2312U_VSET (C605432)", "current_A": 1.48, "set_by": "R4 91 kohm (135000 / R)", "hours_to_full": "about 5"},
     "protection": "Per cell: XB5352A (C154943) and a 2 A PTC fuse (C18198340)",
-    "switch": "E-Switch 200AWMSP1T1A1M7QE, latching SPDT toggle, IP67, 3 A at 28 V DC",
+    "switch": "C&K KSC641J LFS push button, IP67, with a MAX16054 latch and a DMP2035U MOSFET; 7 uA when off",
     "boost": {"ic": "TPS55340PWPR (C43862)", "fsw_kHz": 600, "compensation": "R12 1 kohm, C13 220 nF"}
   }
 }
