@@ -64,3 +64,10 @@ Ra AP a1 45m
 Vb b1 BN {VB}
 Rb BP b1 45m
 .ends
+*
+* TOGGLE_200A_GEN: power switch (SW1, E-Switch 200AWMSP1T1A1M7QE), from datasheet 200A of 4.21.2022: 20 mohm contact,
+* 1000 Mohm open, SPDT. ON=1 is the lever away from the board (2 to 1), ON=0 towards it (2 to 3). No bounce.
+.subckt TOGGLE_200A_GEN T1 COM T3 ON=1
+R1 COM T1 {ON > 0.5 ? 0.02 : 1e9}
+R3 COM T3 {ON > 0.5 ? 1e9 : 0.02}
+.ends

@@ -6,11 +6,10 @@ C7 C8 C11 C17,4,100nF 50V X7R 0805,C_0805_2012Metric,YAGEO,CC0805KRX7R9BB104,,C4
 C12,1,47nF 0805,C_0805_2012Metric,YAGEO,CC0805KRX7R9BB473,,C107154,
 C13,1,220nF 50V X7R 0805,C_0805_2012Metric,Samsung Electro-Mechanics,CL21B224KBFNNNE,,C5378,
 C14 C15 C16,3,22uF 25V 1206,C_1206_3216Metric,Samsung Electro-Mechanics,CL31A226KAHNNNE,,C12891,
-D1 D26 D52 D53,4,"Schottky diode SS54, 5 A 40 V, SMA",D_SMA,Comchip,CDBA540-HF,Digi-Key 641-1707-1-ND,C22452,"MCC SK54A-LTP (DigiKey SK54A-LTPMSCT-ND), 1 mA max leakage. Many parts sold as SS54 are in the larger SMB or SMC case: check for SMA"
+D1 D26 D53,3,"Schottky diode SS54, 5 A 40 V, SMA",D_SMA,Comchip,CDBA540-HF,Digi-Key 641-1707-1-ND,C22452,"MCC SK54A-LTP (DigiKey SK54A-LTPMSCT-ND), 1 mA max leakage. Many parts sold as SS54 are in the larger SMB or SMC case: check for SMA"
 D13,1,"Yellow LED 0805, charging",LED_0805_2012Metric,Lite-On,LTST-C170KSKT,Digi-Key 160-1416-1-ND,C2296,
 D55,1,"TVS diode SMAJ5.0A, SMA",D_SMA,Littelfuse,SMAJ5.0A,Digi-Key SMAJ5.0ALFCT-ND,C19077523,"SMAJ5.0A from Bourns or Vishay (one-way type, not the CA)"
 F1 F2,2,"2 A resettable fuse, 1812",Fuse_1812_4532Metric,Bel Fuse,0ZCG0200AF2B,Digi-Key 5923-0ZCG0200AF2BCT-ND,C18198340,Littelfuse 1812L200/16DR (DigiKey F11449CT-ND)
-J1,0,"USB-B receptacle: an option, not fitted",USB_B_OST_USB-B1HSxx_Horizontal,Mill-Max,897-43-004-90-000000,,C3197714,
 J2,1,"USB-C receptacle, 6-pin power only",USB_C_Receptacle_GCT_USB4125-xx-x-0190_6P_TopMnt_Horizontal,GCT,USB4125-GF-A-0190,Digi-Key 2073-USB4125-GF-A-0190CT-ND,C5246813,
 J4,1,"JST PH 2-pin side-entry socket, S2B-PH-K-S(LF)(SN), through-hole: 12 V output",JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal,JST,S2B-PH-K-S(LF)(SN),,C173752,
 L1,1,"1 uH inductor, YNR5040",L_Changjiang_FNR5040S,YJYCOIN,YNR5040-1R0N,,C341029,
@@ -25,7 +24,7 @@ R8 R9 R10,3,470 ohm resistor 0805,R_0805_2012Metric,UNI-ROYAL(Uniroyal Elec),080
 R11,1,78.7k resistor 0805 1%,R_0805_2012Metric,UNI-ROYAL(Uniroyal Elec),0805W8F7872T5E,,C26012,
 R13,1,88.7k resistor 0805 1%,R_0805_2012Metric,UNI-ROYAL(Uniroyal Elec),0805W8F8872T5E,,C17850,
 R14,1,10k resistor 0805 1%,R_0805_2012Metric,UNI-ROYAL(Uniroyal Elec),0805W8F1002T5E,,C17414,
-SW1,1,"Lever switch, fitted by hand",SW_Vsize_Flat_Bottom,Omron,V-154-1C25,,C5123508,
+SW1,1,"Latching toggle switch, sealed to IP67, silver contacts 3 A 28 V DC; fitted by hand, leads cut after soldering",SW_Toggle_E-Switch_200AWMSP_M7_Horizontal,E-Switch,200AWMSP1T1A1M7QE,Digi-Key EG5772-ND,,"Same footprint: 200AWMSP1T2A1M7QE (6.1 mm lever). Not the R versions: gold contacts, 0.4 VA only"
 TH1,1,"NTC 100k B3950 0805, cell temperature",R_0805_2012Metric,hongjiacheng,HNTC0805-104F3950FB,,C49247664,
 U1,1,"IP2312U_VSET, 5 V synchronous buck Li-ion charger, SOP-8 with pad",SOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.4x3.2mm,INJOINIC,IP2312U_VSET,,C605432,
 U2 U3,2,"XB5352A one-cell battery protector, SOT-23-5",SOT-23-5,XySemi,XB5352A,,C154943,

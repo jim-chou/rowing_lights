@@ -10,9 +10,10 @@ None is a maker's model: all are generated from datasheet or listing figures and
 | the same file: `PTC_2A_GEN` | F1, F2 | Generated 2026-12-15 from JLCPCB's listing of the 1812L200/16GR (C18198340). |
 | the same file: `NTC100K_3950_GEN` | TH1 | Generated 2026-12-15 from the part's R25 and B value. |
 | the same file: `LED_YELLOW_0805_GEN` | D13 | Generated 2026-12-15 from JLCPCB's listing of the KT-0805Y (C2296), 1.8 to 2.4 V. |
+| the same file: `TOGGLE_200A_GEN` | SW1 | Generated 2026-12-15 from the E-Switch 200A datasheet (4.21.2022): 20 mohm contact, 1000 Mohm insulation. `Sim.Params` ON=1 is on. |
 | the same file: `CELLS_2X18650_GEN` | BT1 | Two voltage sources with 45 mohm each (assumed). |
-| `common/models/spice/SS54_generated.lib`, `SMAJ5.0A_generated.lib` | D1, D26, D52, D53; D55 | See `common/models/SOURCES.md`. |
+| `common/models/spice/SS54_generated.lib`, `SMAJ5.0A_generated.lib` | D1, D26, D53; D55 | See `common/models/SOURCES.md`. |
 
 `designs/powerOnly/sim/models.py` checks every model in `powerOnly_parts_generated.lib` against its figures.
-Resistors, capacitors and inductors use KiCad's built-in models. J1, J2, J4 and SW1 have none.
+Resistors, capacitors and inductors use KiCad's built-in models. J2 and J4 (connectors) have none.
 The 3D models are listed in `../3dmodels/SOURCES.md`.

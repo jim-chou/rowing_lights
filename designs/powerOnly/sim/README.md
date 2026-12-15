@@ -10,7 +10,7 @@ Both scripts use KiCad's `ngspice.dll` through `common/sim/ngs.py` and generated
     .venv/Scripts/python.exe designs/powerOnly/sim/boost.py
     .venv/Scripts/python.exe designs/powerOnly/sim/models.py
 
-Run both again after a change to U4's parts (L2, D1, R11-R14, C12-C17), the cells, fuses or protectors.
+Run both again after a change to U4's parts (L2, D1, R11-R14, C12-C17), the cells, fuses, protectors or switch.
 
 ## Results, 2026-12-15
 

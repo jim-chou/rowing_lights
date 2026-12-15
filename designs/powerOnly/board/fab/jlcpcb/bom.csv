@@ -5,7 +5,7 @@
 "47nF 0805","C12","C_0805_2012Metric","C107154"
 "220nF 50V X7R 0805","C13","C_0805_2012Metric","C5378"
 "22uF 25V 1206","C14,C15,C16","C_1206_3216Metric","C12891"
-"Schottky diode SS54, 5 A 40 V, SMA","D1,D26,D52,D53","D_SMA","C22452"
+"Schottky diode SS54, 5 A 40 V, SMA","D1,D26,D53","D_SMA","C22452"
 "Yellow LED 0805, charging","D13","LED_0805_2012Metric","C2296"
 "TVS diode SMAJ5.0A, SMA","D55","D_SMA","C19077523"
 "2 A resettable fuse, 1812","F1,F2","Fuse_1812_4532Metric","C18198340"
