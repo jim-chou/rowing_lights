@@ -9,17 +9,18 @@ The fuller notes are in ../README.md. Supported Markdown: see report/mdconv.py.
 
 A board with no LEDs. It goes in the RowKraft Beacon's tube in place of the RowKraft board, and powers a ready-made, USCG-certified 12 V bow light mounted on the tube's screw cap. The certificate then belongs to the bought light, and this board only has to keep it fed.
 
-It was drawn on Dec 15, 2026 from the updatedSimple bow/stern board, and keeps that board's outline, USB sockets and lever switch. **It has not been built or quoted.** Its figures come from calculation and simulation.
+It was drawn on Dec 15, 2026 from the updatedSimple bow/stern board, and keeps that board's outline and USB-C socket. **It has not been built or quoted.** Its figures come from calculation and simulation.
 
 ![USB face](../board/fab/render_usb_face.png) ![Battery face](../board/fab/render_battery_face.png)
 
-Left, the USB face: the 12 V socket is at the top left and the USB-C socket at the top right. Right, the battery face, with the lever switch and the two-cell holder. The USB-B socket J1 is an option and is not fitted.
+Left, the USB face: the power switch is at the top left, the 12 V socket in the middle and the USB-C socket at the top right. Right, the battery face, with the two-cell holder.
 
 ## Summary
 
 - **Output:** 12.1 V, up to 0.4 A from two cells or 0.3 A from one.
 - **Run time:** about {{run.w25.two}} hours for a 2.5 W light on two cells, {{run.w25.one}} on one.
-- **Charging:** USB-C, about 5 hours for both cells, with the cap off.
+- **Charging:** USB-C, about 5 hours for both cells, with the cap off and the switch off.
+- **Switch:** a sealed (IP67) toggle that latches. The cap does not work it: switch on, then screw the cap on.
 - **Connection:** a soft cable from the light plugs into the board. It has enough slack to twist about two turns as the cap screws on.
 - **No power-bank chip fitted the job,** so it uses the 18650 cell design's charger and protector with a separate 12 V converter.
 - **Test first:** a cell put in backwards beside a good one. The holder does not prevent it, and it takes the protector past its rating.
@@ -31,9 +32,9 @@ Left, the USB face: the 12 V socket is at the top left and the USB-C socket at t
 | Cells | Two unprotected 18650 cells side by side, in parallel, in a Keystone 1049 holder (BT1) | Plain 65 mm cells. Protected cells are too long for the holder |
 | Protection | One XB5352A protector (U2, U3) and one 2 A resettable fuse (F1, F2) per cell | A shorted or empty cell cannot draw freely on the other one |
 | Charger | IP2312U (U1), 1.48 A shared by the two cells | Stops below about 11 °C and above about 48 °C, sensed between the cells (TH1) |
-| Switch | Lever switch (SW1), pressed by the cap | Cap on, light on. Cap off, light off and ready to charge |
+| Switch | E-Switch 200AWMSP1T1A1M7QE latching toggle (SW1), IP67, 3 A at 28 V DC | Lever away from the board is on, towards it is off. Its tip is level with the top edge, so the cap cannot press on it |
 | 12 V converter | TPS55340 (U4), 600 kHz, 5 A switch | Stays on for as long as the switch is closed, however little the light draws |
-| Output | JST PH two-pin socket (J4) at the top edge | Pin 1 is +, marked on the board |
+| Output | JST PH two-pin socket (J4) at the middle of the top edge | Pin 1 is +, marked on the board |
 
 ## Why not a power-bank chip
 
@@ -66,8 +67,10 @@ The converter is taken to pass on about {{run.w25.eff}}% of the cells' energy at
 - **Shorted cable.** Only the protectors and fuses limit the current, because a boost converter cannot disconnect its output.
 - **Unequal cells.** Two cells 0.3 V apart push about 1 A into each other when fitted. Fit a matched pair, within 0.1 V.
 - **The light and the cap.** No light has been chosen. Its current and start-up surge, the seal where the cable passes through the cap, the cable's life, and keeping the light pointed forward on a screw cap are all open.
+- **Switch surge.** Closing the switch charges the converter's input capacitors, up to about 40 A for a few microseconds by calculation. The switch's datasheet gives no surge rating, so it needs repeated cycling on the bench.
+- **Left on.** With the cap on, nothing shows or stops a forgotten switch except the light itself.
 - **Fit.** The two cells fit the tube on paper, with about 5 mm to spare. It has not been tried.
 
 ## Cost status
 
-Not estimated: the board has not been quoted. JLCPCB lists the parts it would fit at about $6 a board, of which the 12 V converter chip is $3.32. The holder, switch, cells, cable and the 12 V light are extra.
+Not estimated: the board has not been quoted. JLCPCB lists the parts it would fit at about $6 a board, of which the 12 V converter chip is $3.32. The holder, the switch ($5.74 at DigiKey on Dec 15, 2026), cells, cable and the 12 V light are extra.

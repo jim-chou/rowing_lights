@@ -90,6 +90,20 @@
    "expected": 0.1,
    "tolerance": 0.03,
    "ok": true
+  },
+  {
+   "what": "switch on, drop at 2 A (V)",
+   "model": 0.04,
+   "expected": 0.04,
+   "tolerance": 0.005,
+   "ok": true
+  },
+  {
+   "what": "switch off, output (V)",
+   "model": 0.004,
+   "expected": 0.0,
+   "tolerance": 0.005,
+   "ok": true
   }
  ],
  "unequal_cells": [

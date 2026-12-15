@@ -1,7 +1,7 @@
 {
   "name": "board",
   "title": "powerOnly board",
-  "description": "12 V supply in the RowKraft outline: USB-C (USB-B optional), IP2312U charger at 1.48 A, two 18650 cells in parallel in a Keystone 1049 holder with a fuse and an XB5352A protector each, lever switch, TPS55340 boost converter to 12.13 V, JST PH 2-pin output J4 at the top edge. SW1 and BT1 are fitted by hand.",
+  "description": "12 V supply in the RowKraft outline: USB-C, IP2312U charger at 1.48 A, two 18650 cells in parallel in a Keystone 1049 holder with a fuse and an XB5352A protector each, sealed latching toggle switch, TPS55340 boost converter to 12.13 V, JST PH 2-pin output J4 at the middle of the top edge. SW1 and BT1 are fitted by hand.",
   "status": "Drawn 2026-12-15 from updatedSimple/bowstern_smt: schematic through Konnect, board by common/fab/board_apply.py. Both faces rendered and looked at. Not built, not quoted. cpl.csv not yet checked in JLCPCB's preview.",
   "per_boat": 1,
   "kicad": "kicad/powerOnly.kicad_pro",
@@ -10,12 +10,12 @@
     "battery_face": "fab/render_battery_face.png"
   },
   "builds": {
-    "note": "One build. JLCPCB's list leaves out the hand-fitted BT1 and SW1 and the optional J1.",
+    "note": "One build. JLCPCB's list leaves out the hand-fitted BT1 and SW1.",
     "jlcpcb": {
       "bom": "fab/jlcpcb/bom.csv",
       "cpl": "fab/jlcpcb/cpl.csv",
       "gerbers": "fab/jlcpcb/gerbers.zip",
-      "description": "49 placed parts, 28 part numbers, 16 of them not Basic."
+      "description": "48 placed parts, 28 part numbers, 16 of them not Basic."
     }
   }
 }

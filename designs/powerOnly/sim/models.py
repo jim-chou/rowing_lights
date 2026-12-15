@@ -11,7 +11,7 @@ import json
 import os
 import sys
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -105,6 +105,10 @@ def main(rec):
     check("fuse trip time at 8 A (s)", r["time"][np.argmax(r["a"] > 4)], 2.0, 0.5)
     r = run("I1 0 a PWL(0 0 1u 2)\nX1 a 0 PTC_2A_GEN", "10m 60 0 20m", ["a"])
     check("fuse at its 2 A hold current, 60 s (V)", r["a"][-1], 0.10, 0.03)
+
+    for on, want in ((1, 0.04), (0, 0.0)):
+        r = run(f"V1 c 0 4\nX1 a c b TOGGLE_200A_GEN ON={on}\nI1 a 0 {2 * on}\nRl a 0 1meg\nRb b 0 1meg", "1u 10u", ["a", "c"])
+        check(f"switch {'on, drop at 2 A' if on else 'off, output'} (V)", (r["c"] - r["a"])[-1] if on else r["a"][-1], want, 0.005)
 
     # two cells fitted at different charge levels: the fuller one charges the emptier one.
     # Worst case: both protectors already on. The real part may stay off until the charger is connected.
