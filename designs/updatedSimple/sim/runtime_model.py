@@ -23,21 +23,21 @@ board, bow_smt, in its 8-hour and 4-hour modes): `main` is the through-hole boar
 board as JLCPCB can fit it, and `rowkraft_bow` and `rowkraft_original` the RowKraft builds on their 1000 mAh cell,
 for comparison.
 `bowstern_bow` and `bowstern_stern` are the bow/stern board (bowstern_smt) with its jumper J4 on pins 2-3
-and on pins 1-2. It has no mode resistors: every bank has its own resistor. Bow (since 2026-12-14): 6 TUOZHAN
-S2-2835SRTA-150mA red (C2827313, the d18650 board's red), two banks of three on 6.8 ohm after D27 (D20-D25 not
-fitted), and 12 TOGIALED 2835 green on 2 x 10 ohm; before, 12 OSRAM red on 2 x 10 ohm. Stern: 24 ams OSRAM DURIS E 2835 3000 K (C5220765, the d18650 board's
+and on pins 1-2. It has no mode resistors: every bank has its own resistor. Bow (since the evening of
+2026-12-14, UX-17): 6 OSRAM red (C17189008), two banks of three on 6.8 ohm after D27 (an SS54), and 6 OSRAM green
+(C17637249), two banks of three on 43 ohm; D14-D25 not fitted. Before: 6 TUOZHAN red on 2 x 6.8 ohm after an M7 and 12
+TOGIALED green on 2 x 10 ohm. Stern: 24 ams OSRAM DURIS E 2835 3000 K (C5220765, the d18650 board's
 white), 12 a face, no diode; the "red" columns are the USB face and the "green" ones the battery face (the same
 LEDs). Its curve is the 4000 K part's (same series, same typical 3.05 V at 150 mA); its flux is 64-88 lm at
 150 mA (groups KK-LL), the middle taken as typical.
-`bowstern_bow_osram` is a proposal, not the board (UX-17, 2026-12-14): 6 OSRAM red and 6 OSRAM green 2835 (parts stocked
-in the USA too), D27 an SS54 instead of the M7. All light figures are for 25 C chips; red loses more than green as it
-warms (README, "Red brighter than green").
+All light figures are for 25 C chips; red loses more than green as it warms (README, "Red brighter than green").
+A variant that reaches 3.0 V before 8 hours gets one more point, at the hour it stops.
 """
 import argparse
 import os
 import sys
 
-VERSION = "0.9.0"
+VERSION = "0.10.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -140,10 +140,8 @@ VARIANTS = {
                  diode="1N4001", label="updatedSimple, through-hole: 12 red on 2 x 8.2 ohm after D27, 12 green on 2 x 10 ohm"),
     "main_jlcpcb": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("cree_red", 6, 2, 12.0), green=("togi_green", 6, 2, 12.0),
                         diode="1N4001", label="through-hole board as JLCPCB can fit it: TOGIALED straw-hat green (C331033) in place of the Cree"),
-    "bowstern_bow": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("tuozhan_red", 3, 2, 6.8), green=("togi_green_2835", 6, 2, 10.0),
-                         diode="M7", label="bow/stern board, J4 on pins 2-3 (bow): 6 TUOZHAN red on 2 x 6.8 ohm after D27, 12 TOGIALED 2835 green on 2 x 10 ohm"),
-    "bowstern_bow_osram": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("osram_red", 3, 2, 10.0), green=("osram_green_2835", 3, 2, 62.0),
-                               diode="SS54", label="PROPOSAL, not the board: bow/stern board, bow, 6 OSRAM red on 2 x 10 ohm after D27 (SS54), 6 OSRAM green on 2 x 62 ohm"),
+    "bowstern_bow": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("osram_red", 3, 2, 6.8), green=("osram_green_2835", 3, 2, 43.0),
+                         diode="SS54", label="bow/stern board, J4 on pins 2-3 (bow): 6 OSRAM red on 2 x 6.8 ohm after D27 (SS54), 6 OSRAM 2835 green on 2 x 43 ohm"),
     "bowstern_stern": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("osram_white_3000", 6, 2, 10.0), green=("osram_white_3000", 6, 2, 10.0),
                            diode=None, label="bow/stern board, J4 on pins 1-2 (stern): 24 OSRAM 3000 K white, 12 a face, on 4 x 10 ohm, no diode"),
     "rowkraft_bow": dict(cap=1000, r=0.2, red=("cree_red", 6, 1, 33.0), green=("cree_green", 6, 1, 47.0), diode=None,
@@ -208,6 +206,8 @@ def summarise(name, var):
     log = run(var)
     hours = log[-1]["h"]
     pts = {str(h): at(log, h) for h in (0, 0.5, 2, 4, 6, 8) if h <= hours + 0.01}
+    if hours < TARGET_H - 0.01:
+        pts[f"{hours:.1f}"] = log[-1]
     start = log[0]
     v0, ir0, ig0 = start["v"], start["red_mA"] / 1e3, start["green_mA"] / 1e3
     vd0 = diode_drop(ir0 * nr * br, var["diode"])

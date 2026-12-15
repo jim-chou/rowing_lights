@@ -1,0 +1,10 @@
+* GENERATED model, not a manufacturer model.
+* Red LED, ams OSRAM GR JTLPS1.23-G7H4-45-1-150-R33 (LCSC C17189008): D7-D12 of the updatedSimple
+* bow/stern board (D20-D25 not fitted).
+* Fitted to the datasheet's forward-voltage graph, read by eye: about 1.82 V at 10 mA, 2.0 V at 70 mA,
+* 2.23 V at 200 mA. The same curve is "osram_red" in designs/updatedSimple/sim/runtime_model.py:
+* Vf = 1.6865 V + 0.0515 V x ln(I / 1 mA) + 1.36 ohm x I.
+* Rated 10-200 mA. Breakdown, capacitance and transit time assumed. Not yet assigned to the symbols.
+* Checked 2026-12-14 in ngspice (KiCad 10's ngspice.dll): 1.819 V at 10 mA, 2.000 V at 70 mA, 2.231 V at 200 mA.
+* Pins: 1 = K, 2 = A (as the KiCad Device:LED symbol; .model takes anode first).
+.model LED_RED_2835_OSRAM D(IS=5.997e-18 N=1.991 RS=1.3601 BV=5 IBV=10u CJO=50p TT=100n)

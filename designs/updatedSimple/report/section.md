@@ -20,11 +20,11 @@ It was drawn on Dec 13, 2026 and last quoted by JLCPCB on Dec 14, 2026. **None o
 | --- | --- | --- | --- |
 | **bow** | Bow light, through-hole, for hand soldering or JLCPCB's through-hole assembly | 12 red and 12 green 5 mm ovals | {{pcb.bow.footprints}}, {{pcb.bow.tracks}} |
 | **bow_smt** | Bow light, surface-mount, with two jumpers for a 4-hour or an 8-hour mode | 12 red and 12 green 2835 parts | {{pcb.bow_smt.footprints}}, {{pcb.bow_smt.tracks}} |
-| **bowstern_smt** | Bow or stern light, chosen by one jumper | 6 red, 12 green and 24 white 2835 parts | {{pcb.bowstern_smt.footprints}}, {{pcb.bowstern_smt.tracks}} |
+| **bowstern_smt** | Bow or stern light, chosen by one jumper | 6 red, 6 green and 24 white 2835 parts | {{pcb.bowstern_smt.footprints}}, {{pcb.bowstern_smt.tracks}} |
 
 The three share the charger, fuse, switch, holder and USB sockets. The switch and the cell holder are fitted by hand on all of them.
 
-**USB face, which faces port.** Left to right: bow, bow_smt, bowstern_smt. The red LEDs are on this face, along the edge that faces the bow. On bowstern_smt every other red position is left empty on purpose.
+**USB face, which faces port.** Left to right: bow, bow_smt, bowstern_smt. The red LEDs are on this face, along the edge that faces the bow. On bowstern_smt every other red position is left empty on purpose, and on the other face every other green one.
 
 ![bow, USB face](../bow/fab/render_usb_face.png) ![bow_smt, USB face](../bow_smt/fab/render_usb_face.png) ![bowstern_smt, USB face](../bowstern_smt/fab/render_usb_face.png)
 
@@ -37,11 +37,11 @@ These are KiCad 3D renders. They show sockets that the quoted builds leave off: 
 ## Summary
 
 - **Run time:** the bow/stern board runs about {{sim.bowstern_bow.hours_to_3V0}} hours as a bow light and {{sim.bowstern_stern.hours_to_3V0}} as a stern light, down to 3.0 V at the cell. The through-hole bow light runs about {{sim.main.hours_to_3V0}} hours, the surface-mount one {{sim.smt.hours_to_3V0}} hours in its 8-hour mode and {{sim.smt_4h.hours_to_3V0}} in its 4-hour mode.
-- **It dims.** After 8 hours each board gives roughly 35 to 60% of the light it started with.
+- **It dims.** After 8 hours, or when the cell runs out if that is sooner, each board gives roughly 45 to 60% of the light it started with.
 - **Brightness:** at the LEDs, the bow boards start two to five times as bright as the model's figure for RowKraft's bow light. How much of that gets through the tube has not been worked out properly for this design (see Visibility).
 - **Charging:** about 5 hours at 1 A, with the light switched off.
 - **Cost:** {{us.C.10}} per boat delivered at 10 boats with bow/stern boards at both ends, against {{us.RowKraft.10}} for RowKraft's pair of replacement boards. It becomes the cheaper of the two from about {{cross.C}} boats.
-- **Biggest unknowns:** the green LEDs' real voltage, which decides whether red and green match on the bow/stern board; how the holder fits the cell and the tube; and heat, which has not been simulated.
+- **Biggest unknowns:** how warm the LEDs get and how much they vary from batch to batch, which decide whether red stays brighter than green on the bow/stern board; how the holder fits the cell and the tube; and heat, which has not been simulated.
 
 ## Power and charging
 
@@ -67,11 +67,11 @@ These are KiCad 3D renders. They show sockets that the quoted builds leave off: 
 | bow, as JLCPCB can fit it | The same LEDs, 12 Ω per six, {{sim.main_jlcpcb.start.red_mA_per_led}} mA each | 12 straw-hat LEDs, 12 Ω per six, {{sim.main_jlcpcb.start.green_mA_per_led}} mA each | none |
 | bow_smt, 8-hour mode | 12 OSRAM, 9.3 Ω per six in effect, {{sim.smt.start.red_mA_per_led}} mA each | 12 TOGIALED, 15.0 Ω per six in effect, {{sim.smt.start.green_mA_per_led}} mA each | none |
 | bow_smt, 4-hour mode | 3.9 Ω per six, {{sim.smt_4h.start.red_mA_per_led}} mA each | 5.6 Ω per six, {{sim.smt_4h.start.green_mA_per_led}} mA each | none |
-| bowstern_smt | 6 TUOZHAN, 6.8 Ω per three, {{sim.bowstern_bow.start.red_mA_per_led}} mA each | 12 TOGIALED, 10 Ω per six, {{sim.bowstern_bow.start.green_mA_per_led}} mA each | 24 OSRAM 3000 K, 10 Ω per six, {{sim.bowstern_stern.start.red_mA_per_led}} mA each |
+| bowstern_smt | 6 OSRAM, 6.8 Ω per three, {{sim.bowstern_bow.start.red_mA_per_led}} mA each | 6 OSRAM, 43 Ω per three, {{sim.bowstern_bow.start.green_mA_per_led}} mA each | 24 OSRAM 3000 K, 10 Ω per six, {{sim.bowstern_stern.start.red_mA_per_led}} mA each |
 
 Currents are on a full cell, from the run-time model.
 
-- **Red and green fade together.** On plain resistors red would lose brightness more slowly than green. A rectifier diode (D27) in the red feed takes about 0.8 V off it, which makes red fall at about green's rate.
+- **Red and green fade together.** On plain resistors red would lose brightness more slowly than green. A rectifier diode (D27) in the red feed takes about 0.8 V off it, which makes red fall at about green's rate. The bow/stern board's greens need less voltage, so there D27 is a Schottky diode that takes about 0.35 V.
 - **The mode jumpers on bow_smt** (J4 for red, J5 for green) each short out one extra resistor. Both caps on 4H gives about twice the light for half the time. Set both the same, or red and green no longer match.
 - **The bow/stern jumper on bowstern_smt** (J4) sends the switched cell to the red and green LEDs or to the white ones, never both. With no cap nothing lights. The whites are on both faces because the stern light's arc is centred on the board's LED edge.
 
@@ -85,30 +85,30 @@ From designs/updatedSimple/sim/runtime_model.py, ±15%. The intensities are the 
 | bow, as JLCPCB can fit it | {{sim.main_jlcpcb.start.cell_mA}} mA | **{{sim.main_jlcpcb.hours_to_3V0}}** | {{sim.main_jlcpcb.cold_or_aged_cell_hours}} | {{sim.main_jlcpcb.points.0.red_cd}} / {{sim.main_jlcpcb.points.8.red_cd}} cd | {{sim.main_jlcpcb.points.0.green_cd}} / {{sim.main_jlcpcb.points.8.green_cd}} cd |
 | bow_smt, 8-hour mode | {{sim.smt.start.cell_mA}} mA | **{{sim.smt.hours_to_3V0}}** | {{sim.smt.cold_or_aged_cell_hours}} | {{sim.smt.points.0.red_cd}} / {{sim.smt.points.8.red_cd}} cd | {{sim.smt.points.0.green_cd}} / {{sim.smt.points.8.green_cd}} cd |
 | bow_smt, 4-hour mode | {{sim.smt_4h.start.cell_mA}} mA | **{{sim.smt_4h.hours_to_3V0}}** | {{sim.smt_4h.cold_or_aged_cell_hours}} | {{sim.smt_4h.points.0.red_cd}} / {{sim.smt_4h.points.4.red_cd}} cd at 4 h | {{sim.smt_4h.points.0.green_cd}} / {{sim.smt_4h.points.4.green_cd}} cd at 4 h |
-| bowstern_smt, bow | {{sim.bowstern_bow.start.cell_mA}} mA | **{{sim.bowstern_bow.hours_to_3V0}}** | {{sim.bowstern_bow.cold_or_aged_cell_hours}} | {{sim.bowstern_bow.points.0.red_cd}} / {{sim.bowstern_bow.points.8.red_cd}} cd | {{sim.bowstern_bow.points.0.green_cd}} / {{sim.bowstern_bow.points.8.green_cd}} cd |
+| bowstern_smt, bow | {{sim.bowstern_bow.start.cell_mA}} mA | **{{sim.bowstern_bow.hours_to_3V0}}** | {{sim.bowstern_bow.cold_or_aged_cell_hours}} | {{sim.bowstern_bow.points.0.red_cd}} / {{sim.bowstern_bow.points.6.red_cd}} cd at 6 h | {{sim.bowstern_bow.points.0.green_cd}} / {{sim.bowstern_bow.points.6.green_cd}} cd at 6 h |
 | RowKraft's bow light, redrawn | {{sim.rowkraft_bow.start.cell_mA}} mA | **{{sim.rowkraft_bow.hours_to_3V0}}** | {{sim.rowkraft_bow.cold_or_aged_cell_hours}} | {{sim.rowkraft_bow.points.0.red_cd}} / {{sim.rowkraft_bow.points.8.red_cd}} cd | {{sim.rowkraft_bow.points.0.green_cd}} / {{sim.rowkraft_bow.points.8.green_cd}} cd |
 
 As a stern light, bowstern_smt draws {{sim.bowstern_stern.start.cell_mA}} mA from a full cell, runs **{{sim.bowstern_stern.hours_to_3V0}} hours** ({{sim.bowstern_stern.cold_or_aged_cell_hours}} on an aged cell) and gives {{sim.bowstern_stern.points.0.red_cd}} cd a face at the start and {{sim.bowstern_stern.points.8.red_cd}} cd after 8 hours.
 
 "Aged" is a cell at 85% of its capacity.
 
-- **The bow/stern board misses its targets as a bow light.** Red is only {{sim.bowstern_bow.points.8.red_over_green}} to {{sim.bowstern_bow.points.0.red_over_green}} of green, where the design asks for within 1.25 times, and an aged cell falls short of 8 hours. That rests on a green LED curve taken from the datasheet's limits. The green has to be measured first. If the curve is right, 18 Ω green resistors in place of 10 Ω would fix both, with red and green about equal; red brighter than green needs the 22 Ω change in the next point.
-- **Other LED settings were studied on Dec 14, 2026, and the board was kept as it is.** The aim was red brighter than green. More red current alone (3.3 Ω in place of 6.8 Ω, with 12 reds) does that but leaves 5.7 hours. Twelve of the same reds on 6.8 Ω, with 22 Ω for the greens, would give red 1.23 to 1.08 times green and 10.0 hours (8.5 on an aged cell). A more efficient 60 mA red was turned down: on shared resistors, one LED 0.06 V low would pass its rating. The design's README has all eight settings.
-- **A fix for the balance is proposed, not adopted.** Six OSRAM reds and six OSRAM greens, both also sold in the USA, with a lower-drop diode and new resistors would give red {{sim.bowstern_bow_osram.points.0.red_over_green}} to {{sim.bowstern_bow_osram.points.8.red_over_green}} times green over 8 hours and run {{sim.bowstern_bow_osram.hours_to_3V0}} hours ({{sim.bowstern_bow_osram.cold_or_aged_cell_hours}} on an aged cell). Red dims more than green as it warms, so the lead shrinks to about 1.1 with the LED chips at 60 °C. It adds about $1.70 a board.
-- **One weak LED takes more than its share.** LEDs in a bank share one resistor, so one that happens to need less voltage takes more current. In the bow/stern board's red banks of three, an LED about 0.14 V low would reach its 150 mA rating.
+- **On the bow/stern board, red is meant to stay brighter than green.** In the model red is {{sim.bowstern_bow.points.0.red_over_green}} to {{sim.bowstern_bow.points.6.red_over_green}} times green over the first 6 hours, with the LED chips at 25 °C. Red dims more than green as it warms, so the lead shrinks to about 1.1 at 60 °C. How warm the LEDs get in the tube has not been worked out.
+- **It gives up the 8-hour target for light.** It runs {{sim.bowstern_bow.hours_to_3V0}} hours on a new cell and {{sim.bowstern_bow.cold_or_aged_cell_hours}} on an aged one. The same LEDs on 10 and 62 Ω would run 10.8 hours (9.2 aged) with about 30% less light at the start. Until Dec 14, 2026 the board had other LEDs, with red only about 0.6 of green.
+- **LEDs vary.** The dimmest reds sold under this part number with the brightest greens would still put green ahead. Compare them on the first boards and change the two green resistors (R1, R8) if needed. The greens also run below their datasheet's 10 mA minimum from about the third hour, so they may match each other less well.
+- **One weak LED takes more than its share.** LEDs in a bank share one resistor, so one that happens to need less voltage takes more current. In the bow/stern board's red banks of three, an LED 0.2 V low would take about 150 mA, inside its 200 mA rating.
 - **The surface-mount LEDs spread their light wider** than the ovals, so for the same current they put about 40% as much straight out from the face, and more above and below.
 
 ## Visibility
 
 COLREG Annex I asks for 0.9 cd for 1 nm and 4.3 cd for 2 nm. Unlike the 18650 cell design, this one has had no proper study of its light through the tube. The only figures are the render model's, for the bow/stern board in a tube wall that passes 50% and scatters it fully. They are a rough guide, and the real wall has not been measured.
 
-| Render model, bowstern_smt | Full cell | After 8 hours | Stays above 4.3 cd (2 nm) for |
+| Render model, bowstern_smt | Full cell | Later | Stays above 4.3 cd (2 nm) for |
 | --- | --- | --- | --- |
-| Red, dead ahead | {{tube.red.start}} cd | {{tube.red.h8}} cd | {{tube.red.two_nm}} |
-| Green, dead ahead | {{tube.green.start}} cd | {{tube.green.h8}} cd | {{tube.green.two_nm}} |
-| White, dead astern | {{tube.white.start}} cd | {{tube.white.h8}} cd | {{tube.white.two_nm}} |
+| Red, dead ahead | {{tube.red.start}} cd | {{tube.red.later}} | {{tube.red.two_nm}} |
+| Green, dead ahead | {{tube.green.start}} cd | {{tube.green.later}} | {{tube.green.two_nm}} |
+| White, dead astern | {{tube.white.start}} cd | {{tube.white.later}} | {{tube.white.two_nm}} |
 
-The 8-hour column is the full-cell figure scaled by the run-time model's dimming.
+The second column is the full-cell figure scaled by the run-time model's dimming. Red and green are for 6 hours, because the cell runs out before 8.
 
 - **Eights need 2 nm sidelights.** On these figures the red side falls short for most of an outing, though both colours stay above the 1 nm level for 8 hours. The 18650 cell design holds its brightness; this one cannot.
 - **The green is the wrong shade for COLREG on all three boards.** The LEDs peak at about 520 to 530 nm, and the COLREG green is about 494 to 508 nm. The reds are inside their range.
@@ -138,7 +138,7 @@ A boat takes a bow light and a stern light. Only bowstern_smt can be a stern lig
 | Total, before shipping and duty | {{quote.bow}} | {{quote.bow_smt}} | {{quote.bowstern_smt}} |
 | Parts fitted per board | {{boards.bow.cost.parts_count_at_quote}} | {{boards.bow_smt.cost.parts_count_at_quote}} | {{boards.bowstern_smt.cost.parts_count_at_quote}} |
 
-The quotes are from Dec 14, 2026. Labels have changed on all three boards since then, and the bow/stern board's jumper is now a standard 2.54 mm header in a new place. That board has not been quoted again with it, so its price may change slightly. The bow column is the build JLCPCB can fit, with straw-hat greens in place of the Cree ovals.
+The quotes are from Dec 14, 2026. **The bow/stern board's quote is from before its change of LEDs, which should add about $1.70 a board;** the cost tables here don't include that yet. Labels have changed on all three boards since then, and the bow/stern board's jumper is now a standard 2.54 mm header in a new place. That board has not been quoted again with it, so its price may change slightly. The bow column is the build JLCPCB can fit, with straw-hat greens in place of the Cree ovals.
 
 ### Landed cost per boat
 

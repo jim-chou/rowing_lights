@@ -1,0 +1,10 @@
+* GENERATED model, not a manufacturer model.
+* Green LED, ams OSRAM GT JTLPS1.13-KKLN-25-1-150-R33 (LCSC C17637249): D1-D6 of the updatedSimple
+* bow/stern board (D14-D19 not fitted).
+* Fitted to the datasheet (version 1.3, 2020-09-02) forward-voltage graph, read by eye: 2.30 V at 10 mA,
+* 2.60 V at 65 mA, 2.92 V at 150 mA (table: 2.7/3.0/3.1 V at 150 mA). The same curve is "osram_green_2835"
+* in designs/updatedSimple/sim/runtime_model.py: Vf = 2.129 V + 0.06 V x ln(I / 1 mA) + 3.3 ohm x I.
+* Rated 10-200 mA. Breakdown, capacitance and transit time assumed. Not yet assigned to the symbols.
+* Checked 2026-12-14 in ngspice (KiCad 10's ngspice.dll): 2.300 V at 10 mA, 2.594 V at 65 mA, 2.925 V at 150 mA.
+* Pins: 1 = K, 2 = A (as the KiCad Device:LED symbol; .model takes anode first).
+.model LED_GREEN_2835_OSRAM D(IS=3.889e-19 N=2.320 RS=3.3 BV=5 IBV=10u CJO=50p TT=100n)

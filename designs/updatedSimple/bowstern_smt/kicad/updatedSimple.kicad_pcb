@@ -2132,7 +2132,7 @@
 				)
 			)
 		)
-		(property "Value" "10R"
+		(property "Value" "43R"
 			(at 0 2.28 270)
 			(layer "F.Fab")
 			(uuid "cc1e0297-bcd0-4183-a4ae-bd9d9224ecef")
@@ -4741,7 +4741,7 @@
 				)
 			)
 		)
-		(property "Value" "M7"
+		(property "Value" "SS54"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "38245d3f-c44d-4aec-bdb2-2df675135e2a")
@@ -4765,7 +4765,7 @@
 				)
 			)
 		)
-		(property "Description" "Diode"
+		(property "Description" "Schottky diode"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5163,7 +5163,7 @@
 				)
 			)
 		)
-		(property "Value" "10R"
+		(property "Value" "43R"
 			(at 0 2.28 90)
 			(layer "F.Fab")
 			(uuid "7a00a1ad-42fd-41fb-a65e-303956601f3f")
@@ -11460,7 +11460,7 @@
 				(justify mirror)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 1.4 1.6)
@@ -11898,7 +11898,7 @@
 				(justify mirror)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 1.4 1.6)
@@ -12117,7 +12117,7 @@
 				(justify mirror)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 1.4 1.6)
@@ -12774,7 +12774,7 @@
 				(justify mirror)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 1.4 1.6)
@@ -14745,7 +14745,7 @@
 				(justify mirror)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 1.4 1.6)
@@ -15402,7 +15402,7 @@
 				(justify mirror)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 1.4 1.6)
@@ -16639,7 +16639,7 @@
 			(justify right)
 		)
 	)
-	(gr_text "6 red, 12 green, 24 white; 18650"
+	(gr_text "6 red, 6 green, 24 white; 18650"
 		(at 140.070346 113.643449 90)
 		(layer "F.SilkS")
 		(uuid "0faebe94-c6ae-48ca-b455-e3316961344a")

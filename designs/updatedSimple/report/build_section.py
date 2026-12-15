@@ -17,7 +17,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -80,8 +80,10 @@ def tube_figures(sim: dict, render: dict) -> dict:
         points = sim[variant]["points"]
         ratio = start / points["0"][key]
         h = hours_above(points, key, TWO_NM_CD / ratio)
-        out[colour] = {"start": f"{start:.1f}", "h8": f"{ratio * points['8'][key]:.1f}",
-                       "two_nm": "all 8 hours" if h is None else "never" if h == 0 else f"about {h:.1f} h"}
+        at = "8" if "8" in points else "6"   # the bow light's cell runs out before 8 hours
+        life = "all 8 hours" if at == "8" else f"all {sim[variant]['hours_to_3V0']} hours"
+        out[colour] = {"start": f"{start:.1f}", "later": f"{ratio * points[at][key]:.1f} cd after {at} h",
+                       "two_nm": life if h is None else "never" if h == 0 else f"about {h:.1f} h"}
     return out
 
 
@@ -149,13 +151,13 @@ def summary(ctx):
                         f"{kf['holder']['mpn']} holder, fitted after delivery"),
             "Charger": f"TP4056 linear charger at {kf['charger']['current_A']:g} A, USB-C: about 5 h to full",
             "LED drivers": "None: one resistor per bank of LEDs, so brightness follows the cell voltage",
-            "Nav light": (f"Bow/stern board: 6 red at {bow['start']['red_mA_per_led']} mA and 12 green at "
+            "Nav light": (f"Bow/stern board: 6 red at {bow['start']['red_mA_per_led']} mA and 6 green at "
                           f"{bow['start']['green_mA_per_led']} mA each on a full cell. The two bow boards: 12 red, 12 green"),
             "Stern light": f"Bow/stern board: 24 white, 12 per face, at {stern['start']['red_mA_per_led']} mA each on a full cell",
             "Dead ahead (red, green) and astern (white)": (
                 f"Not modelled the same way, so not comparable with the other column. Render model only, bow/stern board, "
-                f"50% fully diffusing wall, full cell then after 8 h: red {t['red']['start']} then {t['red']['h8']} cd, green "
-                f"{t['green']['start']} then {t['green']['h8']} cd, white {t['white']['start']} then {t['white']['h8']} cd"),
+                f"50% fully diffusing wall, full cell, then later: red {t['red']['start']} then {t['red']['later']}, green "
+                f"{t['green']['start']} then {t['green']['later']}, white {t['white']['start']} then {t['white']['later']}"),
             "Runtime": f"Bow/stern board, to 3.0 V, dimming throughout: bow {run(bow)}, stern {run(stern)}",
             "Maturity": ("Three boards laid out and routed ("
                          + ", ".join(f"{ctx['pcb'][b]['footprints']} footprints" for b in ctx["design"]["boards"])
