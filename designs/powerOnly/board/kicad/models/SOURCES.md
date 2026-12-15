@@ -10,7 +10,9 @@ None is a maker's model: all are generated from datasheet or listing figures and
 | the same file: `PTC_2A_GEN` | F1, F2 | Generated 2026-12-15 from JLCPCB's listing of the 1812L200/16GR (C18198340). |
 | the same file: `NTC100K_3950_GEN` | TH1 | Generated 2026-12-15 from the part's R25 and B value. |
 | the same file: `LED_YELLOW_0805_GEN` | D13 | Generated 2026-12-15 from JLCPCB's listing of the KT-0805Y (C2296), 1.8 to 2.4 V. |
-| the same file: `TOGGLE_200A_GEN` | SW1 | Generated 2026-12-15 from the E-Switch 200A datasheet (4.21.2022): 20 mohm contact, 1000 Mohm insulation. `Sim.Params` ON=1 is on. |
+| the same file: `KSC641J_GEN` | SW1 | Generated 2026-12-15 from DigiKey's listing of the C&K KSC641J LFS (50 mA, 32 V DC); contact and insulation resistance assumed, because C&K's datasheet would not load. |
+| the same file: `MAX16054_GEN` | U5 | Generated 2026-12-15 from the [MAX16054 datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX16054.pdf), 19-4128 Rev 0 (5/08). The debounce is an RC delay, so it says nothing about bouncing contacts. |
+| the same file: `DMP2035U_GEN` | Q1 | Generated 2026-12-15 from the [DMP2035U datasheet](https://www.diodes.com/assets/Datasheets/DMP2035U.pdf), DS31830 Rev. 11 (June 2025), typical figures. |
 | the same file: `CELLS_2X18650_GEN` | BT1 | Two voltage sources with 45 mohm each (assumed). |
 | `common/models/spice/SS54_generated.lib`, `SMAJ5.0A_generated.lib` | D1, D26, D53; D55 | See `common/models/SOURCES.md`. |
 

@@ -4,7 +4,7 @@ Generated from `powerOnly.kicad_sch` by `common/fab/netlist_md.py`. Do not edit 
 
 Net names are as KiCad gives them, without the leading `/` of local labels. A pin is written `REF.PIN` and, where the symbol names it, `REF.PIN (NAME)`. Auto-named nets (`Net-(...)`) are wired connections with no label.
 
-50 parts, 28 nets.
+56 parts, 31 nets.
 
 ## Parts
 
@@ -60,6 +60,12 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **C17** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · Manufacturer YAGEO · `Capacitor_SMD:C_0805_2012Metric`
   - Unpolarized capacitor
   - pins: 1 → +12V; 2 → GND
+- **C18** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · Manufacturer YAGEO · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VBAT; 2 → GND
+- **C19** · 220nF · LCSC C5378 · MPN CL21B224KBFNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → PWR_GATE; 2 → VBAT
 - **D1** · SS54 · LCSC C22452 · MPN SS54 · Manufacturer MDD(Microdiode Semiconductor) · `Diode_SMD:D_SMA`
   - Schottky diode
   - pins: 1 K → +12V; 2 A → BOOST_SW
@@ -91,6 +97,9 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **L2** · 10uH · LCSC C167223 · MPN FXL0630-100-M · Manufacturer cjiang(Changjiang Microelectronics Tech) · `Inductor_SMD:L_Changjiang_FXL0630`
   - Inductor
   - pins: 1 1 → VSW; 2 2 → BOOST_SW
+- **Q1** · DMP2035U · LCSC C110499 · MPN DMP2035U-7 · Manufacturer Diodes Incorporated · `Package_TO_SOT_SMD:SOT-23`
+  - P-channel MOSFET, 20 V 4.9 A
+  - pins: 1 G → PWR_GATE; 2 S → VBAT; 3 D → VSW
 - **R1** · 2R2 · LCSC C17521 · MPN 0805W8F220KT5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
   - Resistor
   - pins: 1 → VBUS; 2 → USB_SNB
@@ -136,9 +145,15 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **R15** · 5.1k · LCSC C27834 · MPN 0805W8F5101T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
   - Resistor
   - pins: 1 → VBUS_J2; 2 → GND
-- **SW1** · Power, IP67 toggle · MPN 200AWMSP1T1A1M7QE · Manufacturer E-Switch · `RowKraft:SW_Toggle_E-Switch_200AWMSP_M7_Horizontal`
-  - Switch, single pole double throw
-  - pins: 1 A → VSW; 2 B → VBAT; 3 C → not connected
+- **R16** · 100k · LCSC C149504 · MPN 0805W8F1003T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → PWR_GATE; 2 → VBAT
+- **R17** · 10k · LCSC C17414 · MPN 0805W8F1002T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → PWR_OFF; 2 → PWR_GATE
+- **SW1** · Power button, IP67 · LCSC C226344 · MPN KSC641J LFS · Manufacturer C&K · `Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC6xxJ`
+  - Momentary push button, faces up from the board
+  - pins: 1 1 → PWR_BTN; 2 2 → GND
 - **TH1** · NTC 100k B3950 · LCSC C49247664 · MPN HNTC0805-104F3950FB · Manufacturer hongjiacheng · `Resistor_SMD:R_0805_2012Metric`
   - Temperature dependent resistor, negative temperature coefficient
   - pins: 1 → NTC; 2 → GND
@@ -150,6 +165,9 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
   - pins: 1 VT → not connected; 2 GND → CELL_B-; 3 VDD → PROT_B; 4 VM → GND; 5 VM → GND
 - **U4** · TPS55340 12 V boost · LCSC C43862 · MPN TPS55340PWPR · Manufacturer Texas Instruments · `Package_SO:Texas_HTSSOP-14-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask3.155x3.255mm`
   - pins: 1 SW → BOOST_SW; 2 SW → BOOST_SW; 3 VIN → VSW; 4 EN → VSW; 5 SS → SS; 6 SYNC → GND; 7 AGND → GND; 8 COMP → COMP; 9 FB → FB; 10 FREQ → FREQ; 11 NC → GND; 12 PGND → GND; 13 PGND → GND; 14 PGND → GND; 15 PAD → GND
+- **U5** · MAX16054 on/off latch · LCSC C79401 · MPN MAX16054AZT+T · Manufacturer Analog Devices · `Package_TO_SOT_SMD:TSOT-23-6`
+  - Push-on, push-off controller with debounce
+  - pins: 1 IN → PWR_BTN; 2 GND → GND; 3 CLEAR → GND; 4 ~{OUT} → PWR_OFF; 5 OUT → not connected; 6 VCC → VBAT
 
 ## Nets
 
@@ -170,14 +188,17 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **COMP_Z** (2): C13.1, R12.2
 - **FB** (3): R13.2, R14.1, U4.9 (FB)
 - **FREQ** (2): R11.1, U4.10 (FREQ)
-- **GND** (42): C1.2, C2.2, C3.2, C4.2, C5.2, C6.2, C9.2, C10.2, C11.2, C12.2, C13.2, C14.2, C15.2, C16.2, C17.2, D13.1 (K), D26.2 (A), D55.2 (A2), J2.A12 (GND), J2.B12 (GND), J2.SH (SHIELD), J4.2 (Pin_2), R4.2, R5.2, R6.2, R7.2, R11.2, R14.2, R15.2, TH1.2, U1.9 (GND), U2.4 (VM), U2.5 (VM), U3.4 (VM), U3.5 (VM), U4.6 (SYNC), U4.7 (AGND), U4.11 (NC), U4.12 (PGND), U4.13 (PGND), U4.14 (PGND), U4.15 (PAD)
+- **GND** (46): C1.2, C2.2, C3.2, C4.2, C5.2, C6.2, C9.2, C10.2, C11.2, C12.2, C13.2, C14.2, C15.2, C16.2, C17.2, C18.2, D13.1 (K), D26.2 (A), D55.2 (A2), J2.A12 (GND), J2.B12 (GND), J2.SH (SHIELD), J4.2 (Pin_2), R4.2, R5.2, R6.2, R7.2, R11.2, R14.2, R15.2, SW1.2 (2), TH1.2, U1.9 (GND), U2.4 (VM), U2.5 (VM), U3.4 (VM), U3.5 (VM), U4.6 (SYNC), U4.7 (AGND), U4.11 (NC), U4.12 (PGND), U4.13 (PGND), U4.14 (PGND), U4.15 (PAD), U5.2 (GND), U5.3 (CLEAR)
 - **ICHG** (2): R4.1, U1.6 (ICHG)
 - **NTC** (3): R7.1, TH1.1, U1.4 (NTC)
 - **PROT_A** (3): C7.1, R9.2, U2.3 (VDD)
 - **PROT_B** (3): C8.1, R10.2, U3.3 (VDD)
+- **PWR_BTN** (2): SW1.1 (1), U5.1 (IN)
+- **PWR_GATE** (4): C19.1, Q1.1 (G), R16.1, R17.2
+- **PWR_OFF** (2): R17.1, U5.4 (~{OUT})
 - **SS** (2): C12.1, U4.5 (SS)
 - **USB_SNB** (2): C3.1, R1.2
-- **VBAT** (9): C5.1, C6.1, D26.1 (K), F1.2, F2.2, L1.2 (2), R2.1, R3.2, SW1.2 (B)
+- **VBAT** (13): C5.1, C6.1, C18.1, C19.2, D26.1 (K), F1.2, F2.2, L1.2 (2), Q1.2 (S), R2.1, R3.2, R16.2, U5.6 (VCC)
 - **VBUS** (6): C1.1, C2.1, D53.1 (K), D55.1 (A1), R1.1, U1.8 (VIN)
 - **VBUS_J2** (4): D53.2 (A), J2.A9 (VBUS), J2.B9 (VBUS), R15.1
-- **VSW** (7): C9.1, C10.1, C11.1, L2.1 (1), SW1.1 (A), U4.3 (VIN), U4.4 (EN)
+- **VSW** (7): C9.1, C10.1, C11.1, L2.1 (1), Q1.3 (D), U4.3 (VIN), U4.4 (EN)

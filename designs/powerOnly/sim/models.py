@@ -2,6 +2,7 @@
 
 Runs each model in kicad/models/spice/powerOnly_parts_generated.lib in ngspice (KiCad's ngspice.dll, through
 common/sim/ngs.py), prints its values beside the datasheet figures and exits 1 if one is out of tolerance. Then it
+presses the power button twice in the latch circuit (U5, Q1), for the surge into the converter's input capacitors, and
 works out what flows when the two cells are fitted at different charge levels. Writes results_models.json.
 
   .venv/Scripts/python.exe designs/powerOnly/sim/models.py
@@ -11,7 +12,7 @@ import json
 import os
 import sys
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -74,6 +75,20 @@ Rd d1 a 470
 Dl a 0 LED_YELLOW_0805_GEN"""
 
 
+# SW1, U5, Q1 and the parts round them; 10 ohm stands in for the converter, C9-C11 are 44.1 uF and C5, C6 32 uF
+LATCH = """Vb b 0 {v}
+Rs b vbat {rs}
+Cb vbat 0 32u
+X5 btn 0 0 off on vbat MAX16054_GEN
+XS btn 0 KSC641J_GEN TP=0.1 LEN=0.15 TP2=0.5
+R16 gate vbat 100k
+R17 off gate 10k
+C19 gate vbat 220n
+XQ gate vbat vsw DMP2035U_GEN
+Cs vsw 0 44.1u
+Rl vsw 0 10"""
+
+
 def main(rec):
     rows, bad = [], 0
 
@@ -106,9 +121,26 @@ def main(rec):
     r = run("I1 0 a PWL(0 0 1u 2)\nX1 a 0 PTC_2A_GEN", "10m 60 0 20m", ["a"])
     check("fuse at its 2 A hold current, 60 s (V)", r["a"][-1], 0.10, 0.03)
 
-    for on, want in ((1, 0.04), (0, 0.0)):
-        r = run(f"V1 c 0 4\nX1 a c b TOGGLE_200A_GEN ON={on}\nI1 a 0 {2 * on}\nRl a 0 1meg\nRb b 0 1meg", "1u 10u", ["a", "c"])
-        check(f"switch {'on, drop at 2 A' if on else 'off, output'} (V)", (r["c"] - r["a"])[-1] if on else r["a"][-1], want, 0.005)
+    for vgs, i, want in ((4.5, 4, 0.023), (2.5, 4, 0.030), (1.8, 2, 0.041)):
+        r = run(f"Vs s 0 10\nVg g 0 {10 - vgs}\nX1 g s d DMP2035U_GEN\nI1 d 0 {i}", "1u 10u", ["d"])
+        check(f"Q1 resistance at {vgs} V on the gate (ohm)", (10 - r["d"][-1]) / i, want, 0.004)
+
+    # the power button: press at 0.1 s (on) and 0.5 s (off), through both fuses, protectors and cells (0.07 ohm in all)
+    latch = []
+    for v, rs in ((4.2, 0.07), (3.0, 0.07), (4.2, 0.14)):
+        r = run(LATCH.format(v=v, rs=rs), "5u 0.8 0 5u", ["vsw", "vbat"])
+        t, vsw = r["time"], r["vsw"]
+        at = lambda s: float(vsw[np.searchsorted(t, s)])  # noqa: E731
+        cell_i = (v - r["vbat"]) / rs
+        name = f"{v} V, {'two cells' if rs < 0.1 else 'one cell'}"
+        check(f"off after the cells are fitted, {name} (V)", at(0.05), 0, 0.01)
+        check(f"on after the first press, {name} (V)", at(0.4), v, 0.1)
+        check(f"off after the second press, {name} (V)", at(0.75), 0, 0.01)
+        on = (t > 0.1) & (t < 0.45)
+        half = float(t[np.argmax((t > 0.1) & (vsw > v / 2))])
+        latch.append({"cells_V": v, "source_ohm": rs, "delay_ms": round((half - 0.1) * 1e3, 1),
+                      "peak_A_from_cells": round(float(cell_i[on].max()), 2), "lowest_vbat": round(float(r["vbat"][on].min()), 2)})
+        print("switch-on:", latch[-1])
 
     # two cells fitted at different charge levels: the fuller one charges the emptier one.
     # Worst case: both protectors already on. The real part may stay off until the charger is connected.
@@ -129,7 +161,7 @@ Rl vbat 0 100k""", "10u 50m 0 10u UIC", ["vma#branch"])
         eq.append({"cell_A_V": va, "cell_B_V": vb, "first_A": round(a, 2), "after_50_ms_A": round(b, 2)})
         print("cells at", va, "and", vb, "V: first", round(a, 2), "A, after 50 ms", round(b, 2), "A")
     with open(os.path.join(HERE, "results_models.json"), "w", newline="\n") as f:
-        json.dump({"checks": rows, "unequal_cells": eq}, f, indent=1)
+        json.dump({"checks": rows, "power_button": latch, "unequal_cells": eq}, f, indent=1)
         f.write("\n")
     rec.work.update(checks=len(rows), failed=bad)
     if bad:
