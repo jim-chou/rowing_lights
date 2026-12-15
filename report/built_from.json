@@ -1,5 +1,5 @@
 {
- "pdf": "f9200d709bb900b4032ec9df6ebcf3cb9970171c",
+ "pdf": "2159ee4f53899bfab47dc012ad0a78caad7ed270",
  "designs": {
   "d18650": {
    "designs/d18650/combined/board.json": "1078f4ec4ea135c481733365d308764acba9f76f",
@@ -48,7 +48,7 @@
    "designs/updatedSimple/bow_smt/fab/render_usb_face.png": "ca6658e681e77a993f02feea62d0b54f9eff72d3",
    "designs/updatedSimple/bow_smt/kicad/updatedSimple.kicad_pcb": "2a303e605c6e0dd24f96fcbbf44b3bf1bf64a973",
    "designs/updatedSimple/bow_smt/kicad/updatedSimple.kicad_sch": "cc5152ee62c85bf9e443b248db37e06389b7252a",
-   "designs/updatedSimple/bowstern_smt/board.json": "d7d76dd70f7f4c82fec2465967d0a4154c877361",
+   "designs/updatedSimple/bowstern_smt/board.json": "c5fefbac7d9c88eb1d78cad63336449671e4987e",
    "designs/updatedSimple/bowstern_smt/fab/jlcpcb/bom.csv": "8f856cc9d6a726d98f29ddd9738576360b7368a0",
    "designs/updatedSimple/bowstern_smt/fab/quote.md": "5a5532f0e478c779cd49e40ca6cee6be41bed67c",
    "designs/updatedSimple/bowstern_smt/fab/render_battery_face.png": "8be146e764a23c3b6cdbb18a7753fe8ce93d67b6",
@@ -58,8 +58,8 @@
    "designs/updatedSimple/design.json": "f5e91347e3ecb2a555f468af5fd4fcc2659dc30e",
    "designs/updatedSimple/report/build_section.py": "c2e7320ca971e98c7d883ff570b1203d29bf0ea0",
    "designs/updatedSimple/report/section.md": "6e80638e24d1c7b45b0a06fa772a644b84638f79",
-   "designs/updatedSimple/review/REVIEWS.md": "0438fa5ba9d0246f506fc4050b7b84139355b55e",
-   "designs/updatedSimple/sim/results_runtime.json": "a586c0aba77fb19eb06fb728cc4235a9c2fe2d96"
+   "designs/updatedSimple/review/REVIEWS.md": "e25f51cd674ce271b36eea92a6c9265a5012a73b",
+   "designs/updatedSimple/sim/results_runtime.json": "1f1617a6823fe2a188c3cc723dc23a8ee656b926"
   }
  }
 }

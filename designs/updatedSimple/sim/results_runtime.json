@@ -256,62 +256,62 @@
     "cell_mA": 499,
     "red_mA_per_led": 20.8,
     "green_mA_per_led": 20.8,
-    "red_cd": 54.1,
-    "green_cd": 54.1
+    "red_cd": 46.3,
+    "green_cd": 46.3
    },
    "points": {
     "0": {
      "cell_V": 3.99,
      "red_mA_per_led": 20.8,
      "green_mA_per_led": 20.8,
-     "red_cd": 54.1,
-     "green_cd": 54.1,
+     "red_cd": 46.3,
+     "green_cd": 46.3,
      "red_over_green": 1.0
     },
     "0.5": {
      "cell_V": 3.88,
      "red_mA_per_led": 19.1,
      "green_mA_per_led": 19.1,
-     "red_cd": 50.3,
-     "green_cd": 50.3,
+     "red_cd": 42.7,
+     "green_cd": 42.7,
      "red_over_green": 1.0
     },
     "2": {
      "cell_V": 3.72,
      "red_mA_per_led": 16.7,
      "green_mA_per_led": 16.7,
-     "red_cd": 44.9,
-     "green_cd": 44.9,
+     "red_cd": 37.6,
+     "green_cd": 37.6,
      "red_over_green": 1.0
     },
     "4": {
      "cell_V": 3.56,
      "red_mA_per_led": 14.3,
      "green_mA_per_led": 14.3,
-     "red_cd": 39.4,
-     "green_cd": 39.4,
+     "red_cd": 32.5,
+     "green_cd": 32.5,
      "red_over_green": 1.0
     },
     "6": {
      "cell_V": 3.43,
      "red_mA_per_led": 12.3,
      "green_mA_per_led": 12.3,
-     "red_cd": 34.7,
-     "green_cd": 34.7,
+     "red_cd": 28.2,
+     "green_cd": 28.2,
      "red_over_green": 1.0
     },
     "8": {
      "cell_V": 3.27,
      "red_mA_per_led": 10.0,
      "green_mA_per_led": 10.0,
-     "red_cd": 29.0,
-     "green_cd": 29.0,
+     "red_cd": 23.2,
+     "green_cd": 23.2,
      "red_over_green": 1.0
     }
    },
    "mean_first_8h": {
-    "red_cd": 39.9,
-    "green_cd": 39.9,
+    "red_cd": 33.1,
+    "green_cd": 33.1,
     "cell_mA": 350
    },
    "mean_cell_mA": 321,
@@ -321,12 +321,172 @@
     "green_resistor_W": 0.16,
     "diode_W": 0.0,
     "worst_red_mA": 25.9,
-    "red_max_mA": 150,
+    "red_max_mA": 250,
     "worst_green_mA": 25.9,
-    "green_max_mA": 150,
+    "green_max_mA": 250,
     "switch_mA": 499
    },
    "cold_or_aged_cell_hours": 8.4
+  },
+  "stern_lumileds_8": {
+   "label": "studied for stern (UX-18), not on the board: 8 Lumileds 4000 K white, 4 a face, on 4 x 10 ohm",
+   "hours_to_3V0": 9.7,
+   "meets_8h": true,
+   "start": {
+    "cell_mA": 511,
+    "red_mA_per_led": 63.9,
+    "green_mA_per_led": 63.9,
+    "red_cd": 49.8,
+    "green_cd": 49.8
+   },
+   "points": {
+    "0": {
+     "cell_V": 3.99,
+     "red_mA_per_led": 63.9,
+     "green_mA_per_led": 63.9,
+     "red_cd": 49.8,
+     "green_cd": 49.8,
+     "red_over_green": 1.0
+    },
+    "0.5": {
+     "cell_V": 3.87,
+     "red_mA_per_led": 58.7,
+     "green_mA_per_led": 58.7,
+     "red_cd": 45.9,
+     "green_cd": 45.9,
+     "red_over_green": 1.0
+    },
+    "2": {
+     "cell_V": 3.71,
+     "red_mA_per_led": 51.3,
+     "green_mA_per_led": 51.3,
+     "red_cd": 40.1,
+     "green_cd": 40.1,
+     "red_over_green": 1.0
+    },
+    "4": {
+     "cell_V": 3.55,
+     "red_mA_per_led": 43.9,
+     "green_mA_per_led": 43.9,
+     "red_cd": 34.5,
+     "green_cd": 34.5,
+     "red_over_green": 1.0
+    },
+    "6": {
+     "cell_V": 3.41,
+     "red_mA_per_led": 37.6,
+     "green_mA_per_led": 37.6,
+     "red_cd": 29.7,
+     "green_cd": 29.7,
+     "red_over_green": 1.0
+    },
+    "8": {
+     "cell_V": 3.24,
+     "red_mA_per_led": 29.8,
+     "green_mA_per_led": 29.8,
+     "red_cd": 23.6,
+     "green_cd": 23.6,
+     "red_over_green": 1.0
+    }
+   },
+   "mean_first_8h": {
+    "red_cd": 35.0,
+    "green_cd": 35.0,
+    "cell_mA": 357
+   },
+   "mean_cell_mA": 330,
+   "full_cell": {
+    "diode_drop_V": 0.0,
+    "red_resistor_W": 0.16,
+    "green_resistor_W": 0.16,
+    "diode_W": 0.0,
+    "worst_red_mA": 71.3,
+    "red_max_mA": 240,
+    "worst_green_mA": 71.3,
+    "green_max_mA": 240,
+    "switch_mA": 511
+   },
+   "cold_or_aged_cell_hours": 8.2
+  },
+  "stern_jtlps3_8": {
+   "label": "studied for stern (UX-18), not on the board: 8 OSRAM JTLPS3 3000 K white, 4 a face, on 4 x 9.1 ohm",
+   "hours_to_3V0": 9.6,
+   "meets_8h": true,
+   "start": {
+    "cell_mA": 520,
+    "red_mA_per_led": 65.0,
+    "green_mA_per_led": 65.0,
+    "red_cd": 44.5,
+    "green_cd": 44.5
+   },
+   "points": {
+    "0": {
+     "cell_V": 3.98,
+     "red_mA_per_led": 65.0,
+     "green_mA_per_led": 65.0,
+     "red_cd": 44.5,
+     "green_cd": 44.5,
+     "red_over_green": 1.0
+    },
+    "0.5": {
+     "cell_V": 3.87,
+     "red_mA_per_led": 59.5,
+     "green_mA_per_led": 59.5,
+     "red_cd": 41.2,
+     "green_cd": 41.2,
+     "red_over_green": 1.0
+    },
+    "2": {
+     "cell_V": 3.71,
+     "red_mA_per_led": 51.7,
+     "green_mA_per_led": 51.7,
+     "red_cd": 36.4,
+     "green_cd": 36.4,
+     "red_over_green": 1.0
+    },
+    "4": {
+     "cell_V": 3.55,
+     "red_mA_per_led": 44.1,
+     "green_mA_per_led": 44.1,
+     "red_cd": 31.2,
+     "green_cd": 31.2,
+     "red_over_green": 1.0
+    },
+    "6": {
+     "cell_V": 3.41,
+     "red_mA_per_led": 37.7,
+     "green_mA_per_led": 37.7,
+     "red_cd": 26.8,
+     "green_cd": 26.8,
+     "red_over_green": 1.0
+    },
+    "8": {
+     "cell_V": 3.23,
+     "red_mA_per_led": 29.6,
+     "green_mA_per_led": 29.6,
+     "red_cd": 21.1,
+     "green_cd": 21.1,
+     "red_over_green": 1.0
+    }
+   },
+   "mean_first_8h": {
+    "red_cd": 31.6,
+    "green_cd": 31.6,
+    "cell_mA": 359
+   },
+   "mean_cell_mA": 333,
+   "full_cell": {
+    "diode_drop_V": 0.0,
+    "red_resistor_W": 0.15,
+    "green_resistor_W": 0.15,
+    "diode_W": 0.0,
+    "worst_red_mA": 81.0,
+    "red_max_mA": 250,
+    "worst_green_mA": 81.0,
+    "green_max_mA": 250,
+    "switch_mA": 520
+   },
+   "cold_or_aged_cell_hours": 8.1
   },
   "rowkraft_bow": {
    "label": "RowKraft bow build: 6 red on 33 ohm, 6 green on 47 ohm, 1000 mAh",

@@ -37,7 +37,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.10.0"
+VERSION = "0.11.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -130,8 +130,23 @@ LEDS = {
     "osram_green_2835": dict(curve=(2.129, 0.06, 3.3), cd150=(20.4, 25.5, 30.6), max_mA=200, low_dvf=-0.22,
                              rel_flux=((0, 0), (10, 0.10), (35, 0.35), (60, 0.53), (80, 0.64), (115, 0.83), (150, 1.0), (200, 1.24)),
                              part="ams OSRAM GT JTLPS1.13-KKLN-25-1-150-R33 (C17637249)"),
-    "osram_white_3000": dict(curve=(2.449, 0.09, 1.0), cd20=(3.68, 4.36, 5.06), power=0.85, max_mA=150, low_dvf=-0.35,
+    # ams OSRAM GW JTLPS1.EM (datasheet 1.8, 2021-08-27): relative-flux graph as points since 0.11.0 (AG-176; before, an
+    # exponent of 0.85, which gave 16 % too much light at 20 mA); 64-88 lm at 150 mA as a Lambert emitter, the middle taken.
+    # Rated 10-250 mA (AG-177; 150 mA is the test current). Forward voltage 2.70/3.05/3.30 V at 150 mA.
+    "osram_white_3000": dict(curve=(2.449, 0.09, 1.0), cd150=(20.4, 24.2, 28.0), max_mA=250, low_dvf=-0.35,
+                             rel_flux=((0, 0), (10, 0.08), (50, 0.375), (100, 0.70), (150, 1.0), (200, 1.28), (250, 1.54)),
                              part="ams OSRAM GW JTLPS1.EM-KKLL-XX57-1, 3000 K (C5220765)"),
+    # Candidates for the white, studied 2026-12-14 (UX-18), not on the board. Lumileds LUXEON 2835 HE, 4000 K, 70 CRI:
+    # 37.0 lm min, 39.8 lm typ at 65 mA, 2.54/2.71/2.78 V at 65 mA; voltage graph (fig. 4c) and relative-flux table (fig. 3)
+    # of DS216, edition 2018-10-19, fitted; below 48 mA the voltage is extrapolated. Rated 240 mA. "cd150" here is at 65 mA.
+    "lumileds_he_4000": dict(curve=(2.503, 0.0313, 1.169), cd150=(11.78, 12.67, 12.67), max_mA=240, low_dvf=-0.17,
+                             rel_flux=((0, 0), (30, 0.47), (65, 1.0), (100, 1.52), (120, 1.81), (240, 3.46)),
+                             part="Lumileds L128-4070HA35000H1 (not at JLCPCB)"),
+    # the successor of the white on the board: 68-80 lm and 2.96 V typ at 150 mA (maker's page, Mouser); its graphs were not
+    # read, so it has the JTLPS1's curve moved down 0.09 V and the JTLPS1's relative flux (guessed)
+    "osram_white_jtlps3": dict(curve=(2.359, 0.09, 1.0), cd150=(21.6, 23.55, 25.5), max_mA=250, low_dvf=-0.35,
+                               rel_flux=((0, 0), (10, 0.08), (50, 0.375), (100, 0.70), (150, 1.0), (200, 1.28), (250, 1.54)),
+                               part="ams OSRAM GW JTLPS3.EM-KLKN-XX37-1, 3000 K (not at JLCPCB)"),
 }
 
 # name: capacity, source resistance, (red LED, LEDs per bank, banks, ohm per bank), (green ...), red-feed diode
@@ -144,6 +159,10 @@ VARIANTS = {
                          diode="SS54", label="bow/stern board, J4 on pins 2-3 (bow): 6 OSRAM red on 2 x 6.8 ohm after D27 (SS54), 6 OSRAM 2835 green on 2 x 43 ohm"),
     "bowstern_stern": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("osram_white_3000", 6, 2, 10.0), green=("osram_white_3000", 6, 2, 10.0),
                            diode=None, label="bow/stern board, J4 on pins 1-2 (stern): 24 OSRAM 3000 K white, 12 a face, on 4 x 10 ohm, no diode"),
+    "stern_lumileds_8": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("lumileds_he_4000", 2, 2, 10.0), green=("lumileds_he_4000", 2, 2, 10.0),
+                             diode=None, label="studied for stern (UX-18), not on the board: 8 Lumileds 4000 K white, 4 a face, on 4 x 10 ohm"),
+    "stern_jtlps3_8": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("osram_white_jtlps3", 2, 2, 9.1), green=("osram_white_jtlps3", 2, 2, 9.1),
+                           diode=None, label="studied for stern (UX-18), not on the board: 8 OSRAM JTLPS3 3000 K white, 4 a face, on 4 x 9.1 ohm"),
     "rowkraft_bow": dict(cap=1000, r=0.2, red=("cree_red", 6, 1, 33.0), green=("cree_green", 6, 1, 47.0), diode=None,
                          label="RowKraft bow build: 6 red on 33 ohm, 6 green on 47 ohm, 1000 mAh"),
     "rowkraft_original": dict(cap=1000, r=0.2, red=("cree_red", 6, 1, 15.0), green=("togi_green", 6, 1, 27.0), diode=None,
