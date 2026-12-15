@@ -1,7 +1,7 @@
 {
   "title": "Boat Light Design Report",
   "pdf": "Boat Light Design Report.pdf",
-  "designs": ["d18650", "preliminary"],
+  "designs": ["d18650", "updatedSimple", "preliminary"],
   "archived": ["preliminary"],
   "options": ["combined", "split"],
   "references": {
