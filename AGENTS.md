@@ -64,6 +64,7 @@ When another AI model has reviewed the repository:
 | `d18650/combined` | `boatlight.kicad_sch`, wired | `netlabels.png`, net labels | `common/fab/netlabels.py <sch>` |
 | `RowKraft/combined`, `RowKraft/combined_usbc` | `RowKraft.kicad_sch`, net labels | `wired.png`, wired | `common/fab/wired.py <sch>` |
 | `updatedSimple/bow`, `bow_smt`, `bowstern_smt` | `updatedSimple.kicad_sch`, net labels | `wired.png`, wired | `common/fab/wired.py <sch>` |
+| `powerOnly/board` | `powerOnly.kicad_sch`, net labels | `wired.png`, wired | `common/fab/wired.py <sch>` |
 | `preliminary/combined` | archived: neither is kept up | | |
 
 `wired.py` (about 15 s) works on a temporary copy through Konnect: it removes the labels, routes every net as wires with a maze router, leaves one label per named net so the net keeps its name, and replaces `wired.png` only if parts, nets, unconnected pins and ERC match the source and the drawing adds no overlapping text. The routing is automatic and not always tidy; an optional `wired.json` beside the schematic moves a part, sets the routing order or places a label (see `--help`). `--keep` leaves the wired `.kicad_sch` copy in the temporary folder for opening in KiCad; it is not kept in the repository, so that there is one editable schematic per board. After a schematic change, run it and commit `wired.png` with the schematic.

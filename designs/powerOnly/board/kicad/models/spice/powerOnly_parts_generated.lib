@@ -1,0 +1,66 @@
+* powerOnly_parts_generated.lib -- GENERATED behavioral models, not the makers' own. Approximations.
+* A pin named GND would be tied to node 0 by ngspice, so the ground pins are called G here.
+* Check: designs/powerOnly/sim/models.py. Sources: ../SOURCES.md
+*
+* IP2312U_GEN: averaged model of the Injoinic IP2312U_VSET charger (U1, C605432), from datasheet V1.0 figures recorded in
+* designs/d18650/design.json: ICC = 135000 / RICHG, 4.2 V, 100 mA trickle below 3.0 V, off below 4.5 V at VIN, NTC pin
+* 20 uA with charging between 0.56 V and 1.32 V, efficiency 94 %. No switching, timers, VIN loop or recharge threshold.
+* ICHG is taken to sit at 1 V. SW delivers the charge current; D1 is high (5 V less 40 ohm) while charging.
+.subckt IP2312U_GEN VIN D1 D2 SW BAT TEST ICHG NTC G
+Vich ich1 G 1
+Rich ich1 ICHG 1m
+Bnt G NTC I = V(NTC,G) < 3 ? 20u*u(V(VIN,G)-3) : 0
+Cnt NTC G 10p
+Ben en G V = (V(VIN,G) > 4.5 && V(NTC,G) > 0.56 && V(NTC,G) < 1.32) ? 1 : 0
+Ren en G 1meg
+Bch G SW I = V(en,G)*min(V(BAT,G) < 3.0 ? 0.1 : 135000*I(Vich)*(-1), max(0,(4.2-V(BAT,G))/0.02))
+Bin VIN G I = V(en,G)*I(Bch)*V(SW,G)/(0.94*max(V(VIN,G),1))
+Bd1 d1i G V = V(en,G)*(I(Bch) > 0.02 ? V(VIN,G) : 0)
+Rd1 d1i D1 40
+Rd2 D2 G 100k
+Rte TEST G 10meg
+Rba BAT G 120k
+Rsw SW G 10meg
+.ends
+*
+* XB5352A_GEN: cell protector (U2, U3, C154943), from datasheet REV0.1 figures in designs/d18650/design.json: 45 mohm,
+* over-discharge off at 2.40 V and on again at 3.0 V, overcharge off at 4.30 V and on again at 4.10 V, overcurrent 3.2 A,
+* 2.8 uA. A single switch opens both ways; delays are 50 us here against 10 ms or more in the part, body diodes are left
+* out, and an overcurrent trip holds while VM stays more than 0.1 V from GND. Not valid for a reversed cell.
+.subckt XB5352A_GEN VT G VDD VM1 VM2
+Rvt VT G 100meg
+Rvm VM1 VM2 1m
+Rq VDD G 1.3meg
+Bok ok G V = (V(VDD,G) > 2.4 + 0.6*(1-V(gd,G)) && V(VDD,G) < 4.1 + 0.2*V(gd,G) && abs(V(VM1,G)) < 0.1 + 0.044*V(gd,G)) ? 1 : 0
+Rg ok gd 10k
+Cg gd G 5n IC=1
+S1 VM1 G gd G SWX ON
+.model SWX SW(VT=0.5 VH=0.2 RON=0.045 ROFF=1meg)
+.ends
+*
+* PTC_2A_GEN: 2 A resettable fuse (F1, F2: 1812L200/16GR class, C18198340): 50 mohm cold, trips at 4 A in about 2 s at 8 A
+* (listing: 2 A hold, 4 A trip, 20 to 100 mohm, 2 s, 16 V). The heat balance is fitted to those; 25 C ambient.
+.subckt PTC_2A_GEN A B
+Vs A x 0
+Br x B V = I(Vs)*(0.05 + 20/(1+exp((105-V(th))/2)))
+Bh 0 th I = min(V(A,B)*I(Vs), 50)
+Vamb amb 0 25
+Rt th amb 100
+Ct th amb 0.067
+.ends
+*
+* NTC100K_3950_GEN: HNTC0805-104F3950FB (TH1, C49247664): 100k at 25 C, B 3950. TEMPC sets its temperature.
+.subckt NTC100K_3950_GEN A B TEMPC=25
+R1 A B {100k*exp(3950*(1/(TEMPC+273.15)-1/298.15))}
+.ends
+*
+* LED_YELLOW_0805_GEN: KT-0805Y (D13, C2296): listing 1.8 to 2.4 V; 2.0 V at 20 mA and 1.85 V at 2 mA assumed.
+.model LED_YELLOW_0805_GEN D(IS=1e-18 N=2.0 RS=2.2 BV=5 IBV=10u CJO=30p)
+*
+* CELLS_2X18650_GEN: two 18650 cells (BT1). VA and VB set each cell's open-circuit voltage; 45 mohm each (assumed).
+.subckt CELLS_2X18650_GEN AP AN BP BN VA=3.7 VB=3.7
+Va a1 AN {VA}
+Ra AP a1 45m
+Vb b1 BN {VB}
+Rb BP b1 45m
+.ends

@@ -1,0 +1,188 @@
+# Netlist: powerOnly: 12 V supply for a light on the cap (rev A)
+
+Generated from `powerOnly.kicad_sch` by `common/fab/netlist_md.py`. Do not edit by hand: change the schematic, then rerun the script. `--check` fails if this file is out of date.
+
+Net names are as KiCad gives them, without the leading `/` of local labels. A pin is written `REF.PIN` and, where the symbol names it, `REF.PIN (NAME)`. Auto-named nets (`Net-(...)`) are wired connections with no label.
+
+52 parts, 29 nets.
+
+## Parts
+
+- **BT1** · 2x 18650 in parallel · MPN 1049 · Manufacturer Keystone · `RowKraft:BatteryHolder_Keystone_1049_2x18650`
+  - pins: 1 A+ → CELL_A+; 2 A- → CELL_A-; 3 B+ → CELL_B+; 4 B- → CELL_B-
+- **C1** · 10uF · LCSC C15850 · MPN CL21A106KAYNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+  - pins: 1 → VBUS; 2 → GND
+- **C2** · 22uF · LCSC C98190 · MPN CL21A226MOQNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VBUS; 2 → GND
+- **C3** · 10uF · LCSC C15850 · MPN CL21A106KAYNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → USB_SNB; 2 → GND
+- **C4** · 22uF · LCSC C98190 · MPN CL21A226MOQNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → CHG_BAT; 2 → GND
+- **C5** · 22uF · LCSC C98190 · MPN CL21A226MOQNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VBAT; 2 → GND
+- **C6** · 10uF · LCSC C15850 · MPN CL21A106KAYNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VBAT; 2 → GND
+- **C7** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · Manufacturer YAGEO · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → PROT_A; 2 → CELL_A-
+- **C8** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · Manufacturer YAGEO · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → PROT_B; 2 → CELL_B-
+- **C9** · 22uF · LCSC C98190 · MPN CL21A226MOQNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VSW; 2 → GND
+- **C10** · 22uF · LCSC C98190 · MPN CL21A226MOQNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VSW; 2 → GND
+- **C11** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · Manufacturer YAGEO · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VSW; 2 → GND
+- **C12** · 47nF · LCSC C107154 · MPN CC0805KRX7R9BB473 · Manufacturer YAGEO · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → SS; 2 → GND
+- **C13** · 220nF · LCSC C5378 · MPN CL21B224KBFNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → COMP_Z; 2 → GND
+- **C14** · 22uF 25V · LCSC C12891 · MPN CL31A226KAHNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_1206_3216Metric`
+  - Unpolarized capacitor
+  - pins: 1 → +12V; 2 → GND
+- **C15** · 22uF 25V · LCSC C12891 · MPN CL31A226KAHNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_1206_3216Metric`
+  - Unpolarized capacitor
+  - pins: 1 → +12V; 2 → GND
+- **C16** · 22uF 25V · LCSC C12891 · MPN CL31A226KAHNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_1206_3216Metric`
+  - Unpolarized capacitor
+  - pins: 1 → +12V; 2 → GND
+- **C17** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · Manufacturer YAGEO · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → +12V; 2 → GND
+- **D1** · SS54 · LCSC C22452 · MPN SS54 · Manufacturer MDD(Microdiode Semiconductor) · `Diode_SMD:D_SMA`
+  - Schottky diode
+  - pins: 1 K → +12V; 2 A → BOOST_SW
+- **D13** · Yellow LED, charging · LCSC C2296 · `LED_SMD:LED_0805_2012Metric`
+  - pins: 1 K → GND; 2 A → CHG_A
+- **D26** · SS54 · LCSC C22452 · MPN SS54 · Manufacturer MDD(Microdiode Semiconductor) · `Diode_SMD:D_SMA`
+  - Schottky diode
+  - pins: 1 K → VBAT; 2 A → GND
+- **D52** · SS54 · LCSC C22452 · MPN SS54 · Manufacturer MDD(Microdiode Semiconductor) · `Diode_SMD:D_SMA`
+  - Schottky diode 5 A 40 V: J1's VBUS into the common VBUS
+  - pins: 1 K → VBUS; 2 A → VBUS_J1
+- **D53** · SS54 · LCSC C22452 · MPN SS54 · Manufacturer MDD(Microdiode Semiconductor) · `Diode_SMD:D_SMA`
+  - Schottky diode 5 A 40 V: J2's VBUS into the common VBUS
+  - pins: 1 K → VBUS; 2 A → VBUS_J2
+- **D55** · SMAJ5.0A · LCSC C19077523 · MPN SMAJ5.0A · Manufacturer hongjiacheng · `Diode_SMD:D_SMA`
+  - 400W unidirectional Transient Voltage Suppressor, 5.0Vr, SMA(DO-214AC)
+  - pins: 1 A1 → VBUS; 2 A2 → GND
+- **F1** · 2A PTC · LCSC C18198340 · `Fuse:Fuse_1812_4532Metric`
+  - Resettable fuse, polymeric positive temperature coefficient
+  - pins: 1 → CELL_A+; 2 → VBAT
+- **F2** · 2A PTC · LCSC C18198340 · `Fuse:Fuse_1812_4532Metric`
+  - Resettable fuse, polymeric positive temperature coefficient
+  - pins: 1 → CELL_B+; 2 → VBAT
+- **J1** · USB-B · LCSC C3197714 · MPN 897-43-004-90-000000 · Manufacturer Mill-Max · `Connector_USB:USB_B_OST_USB-B1HSxx_Horizontal`
+  - pins: 1 VBUS → VBUS_J1; 2 D- → not connected; 3 D+ → not connected; 4 GND → GND; 5 Shield → GND
+- **J2** · USB-C · LCSC C5246813 · MPN USB4125-GF-A-0190 · Manufacturer GCT · `Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x-0190_6P_TopMnt_Horizontal`
+  - pins: A5 CC1 → CC1; A9 VBUS → VBUS_J2; A12 GND → GND; B5 CC2 → CC2; B9 VBUS → VBUS_J2; B12 GND → GND; SH SHIELD → GND
+- **J4** · 12 V out, JST PH · LCSC C173752 · MPN S2B-PH-K-S(LF)(SN) · Manufacturer JST · `Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal`
+  - Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)
+  - pins: 1 Pin_1 → +12V; 2 Pin_2 → GND
+- **L1** · 1uH · LCSC C341029 · MPN YNR5040-1R0N · Manufacturer YJYCOIN · `Inductor_SMD:L_Changjiang_FNR5040S`
+  - Inductor
+  - pins: 1 1 → CHG_SW; 2 2 → VBAT
+- **L2** · 10uH · LCSC C167223 · MPN FXL0630-100-M · Manufacturer cjiang(Changjiang Microelectronics Tech) · `Inductor_SMD:L_Changjiang_FXL0630`
+  - Inductor
+  - pins: 1 1 → VSW; 2 2 → BOOST_SW
+- **R1** · 2R2 · LCSC C17521 · MPN 0805W8F220KT5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBUS; 2 → USB_SNB
+- **R2** · 0R5 · LCSC C2934267 · MPN FRL0805FR500TS · Manufacturer FOJAN · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBAT; 2 → CHG_BAT
+- **R3** · 1k · LCSC C17513 · MPN 0805W8F1001T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → CHG_TEST; 2 → VBAT
+- **R4** · 91k · LCSC C17866 · MPN 0805W8F9102T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → ICHG; 2 → GND
+- **R5** · 5.1k · LCSC C27834 · MPN 0805W8F5101T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → CC1; 2 → GND
+- **R6** · 5.1k · LCSC C27834 · MPN 0805W8F5101T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → CC2; 2 → GND
+- **R7** · 100k · LCSC C149504 · MPN 0805W8F1003T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → NTC; 2 → GND
+- **R8** · 470R · LCSC C17710 · MPN 0805W8F4700T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → CHG_D1; 2 → CHG_A
+- **R9** · 470R · LCSC C17710 · MPN 0805W8F4700T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → CELL_A+; 2 → PROT_A
+- **R10** · 470R · LCSC C17710 · MPN 0805W8F4700T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → CELL_B+; 2 → PROT_B
+- **R11** · 78.7k · LCSC C26012 · MPN 0805W8F7872T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → FREQ; 2 → GND
+- **R12** · 1k · LCSC C17513 · MPN 0805W8F1001T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → COMP; 2 → COMP_Z
+- **R13** · 88.7k · LCSC C17850 · MPN 0805W8F8872T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → +12V; 2 → FB
+- **R14** · 10k · LCSC C17414 · MPN 0805W8F1002T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → FB; 2 → GND
+- **R15** · 5.1k · LCSC C27834 · MPN 0805W8F5101T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBUS_J2; 2 → GND
+- **SW1** · V-154-1C25 · LCSC C5123508 · MPN V-154-1C25 · Manufacturer Omron · `RowKraft:SW_Vsize_Flat_Bottom`
+  - pins: 1 A → VSW; 2 B → VBAT; 3 C → not connected
+- **TH1** · NTC 100k B3950 · LCSC C49247664 · MPN HNTC0805-104F3950FB · Manufacturer hongjiacheng · `Resistor_SMD:R_0805_2012Metric`
+  - Temperature dependent resistor, negative temperature coefficient
+  - pins: 1 → NTC; 2 → GND
+- **U1** · IP2312U charger · LCSC C605432 · MPN IP2312U_VSET · Manufacturer INJOINIC · `RowKraft:SOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.4x3.2mm`
+  - pins: 1 D1 → CHG_D1; 2 TEST → CHG_TEST; 3 D2 → not connected; 4 NTC → NTC; 5 BAT → CHG_BAT; 6 ICHG → ICHG; 7 SW → CHG_SW; 8 VIN → VBUS; 9 GND → GND
+- **U2** · XB5352A cell A · LCSC C154943 · MPN XB5352A · Manufacturer XySemi · `Package_TO_SOT_SMD:SOT-23-5`
+  - pins: 1 VT → not connected; 2 GND → CELL_A-; 3 VDD → PROT_A; 4 VM → GND; 5 VM → GND
+- **U3** · XB5352A cell B · LCSC C154943 · MPN XB5352A · Manufacturer XySemi · `Package_TO_SOT_SMD:SOT-23-5`
+  - pins: 1 VT → not connected; 2 GND → CELL_B-; 3 VDD → PROT_B; 4 VM → GND; 5 VM → GND
+- **U4** · TPS55340 12 V boost · LCSC C43862 · MPN TPS55340PWPR · Manufacturer Texas Instruments · `Package_SO:Texas_HTSSOP-14-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask3.155x3.255mm`
+  - pins: 1 SW → BOOST_SW; 2 SW → BOOST_SW; 3 VIN → VSW; 4 EN → VSW; 5 SS → SS; 6 SYNC → GND; 7 AGND → GND; 8 COMP → COMP; 9 FB → FB; 10 FREQ → FREQ; 11 NC → GND; 12 PGND → GND; 13 PGND → GND; 14 PGND → GND; 15 PAD → GND
+
+## Nets
+
+- **+12V** (7): C14.1, C15.1, C16.1, C17.1, D1.1 (K), J4.1 (Pin_1), R13.1
+- **BOOST_SW** (4): D1.2 (A), L2.2 (2), U4.1 (SW), U4.2 (SW)
+- **CC1** (2): J2.A5 (CC1), R5.1
+- **CC2** (2): J2.B5 (CC2), R6.1
+- **CELL_A+** (3): BT1.1 (A+), F1.1, R9.1
+- **CELL_A-** (3): BT1.2 (A-), C7.2, U2.2 (GND)
+- **CELL_B+** (3): BT1.3 (B+), F2.1, R10.1
+- **CELL_B-** (3): BT1.4 (B-), C8.2, U3.2 (GND)
+- **CHG_A** (2): D13.2 (A), R8.2
+- **CHG_BAT** (3): C4.1, R2.2, U1.5 (BAT)
+- **CHG_D1** (2): R8.1, U1.1 (D1)
+- **CHG_SW** (2): L1.1 (1), U1.7 (SW)
+- **CHG_TEST** (2): R3.1, U1.2 (TEST)
+- **COMP** (2): R12.1, U4.8 (COMP)
+- **COMP_Z** (2): C13.1, R12.2
+- **FB** (3): R13.2, R14.1, U4.9 (FB)
+- **FREQ** (2): R11.1, U4.10 (FREQ)
+- **GND** (44): C1.2, C2.2, C3.2, C4.2, C5.2, C6.2, C9.2, C10.2, C11.2, C12.2, C13.2, C14.2, C15.2, C16.2, C17.2, D13.1 (K), D26.2 (A), D55.2 (A2), J1.4 (GND), J1.5 (Shield), J2.A12 (GND), J2.B12 (GND), J2.SH (SHIELD), J4.2 (Pin_2), R4.2, R5.2, R6.2, R7.2, R11.2, R14.2, R15.2, TH1.2, U1.9 (GND), U2.4 (VM), U2.5 (VM), U3.4 (VM), U3.5 (VM), U4.6 (SYNC), U4.7 (AGND), U4.11 (NC), U4.12 (PGND), U4.13 (PGND), U4.14 (PGND), U4.15 (PAD)
+- **ICHG** (2): R4.1, U1.6 (ICHG)
+- **NTC** (3): R7.1, TH1.1, U1.4 (NTC)
+- **PROT_A** (3): C7.1, R9.2, U2.3 (VDD)
+- **PROT_B** (3): C8.1, R10.2, U3.3 (VDD)
+- **SS** (2): C12.1, U4.5 (SS)
+- **USB_SNB** (2): C3.1, R1.2
+- **VBAT** (9): C5.1, C6.1, D26.1 (K), F1.2, F2.2, L1.2 (2), R2.1, R3.2, SW1.2 (B)
+- **VBUS** (7): C1.1, C2.1, D52.1 (K), D53.1 (K), D55.1 (A1), R1.1, U1.8 (VIN)
+- **VBUS_J1** (2): D52.2 (A), J1.1 (VBUS)
+- **VBUS_J2** (4): D53.2 (A), J2.A9 (VBUS), J2.B9 (VBUS), R15.1
+- **VSW** (7): C9.1, C10.1, C11.1, L2.1 (1), SW1.1 (A), U4.3 (VIN), U4.4 (EN)
