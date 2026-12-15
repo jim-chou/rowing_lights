@@ -1,0 +1,11 @@
+* GENERATED model, not a manufacturer model.
+* Red LED, TUOZHAN S2-2835SRTA-60MA (LCSC C2827311): D7-D12 and D20-D25 of the updatedSimple bow/stern board.
+* Fitted 2026-12-14 to the TUOZHAN product specification S28210148 (effective 2021-03-20, LCSC's copy):
+* forward voltage 1.8 / 2.0 / 2.4 V at 60 mA (table); the shape of the 150 mA part's curve moved to 2.0 V at 60 mA.
+* The same curve is "tuozhan_red_60" in designs/updatedSimple/sim/runtime_model.py:
+* Vf = 1.774 V + 0.0515 V x ln(I / 1 mA) + 0.24 ohm x I.
+* Ratings: 60 mA DC, 100 mA pulse, 120 mW, VR 5 V (IR 10 uA max). Capacitance and transit time assumed.
+* Checked 2026-12-14 in ngspice (KiCad 10's ngspice.dll): 1.896 V at 10 mA, 1.957 V at 30 mA, 2.000 V at 60 mA. Not yet
+* assigned to the symbols.
+* Pins: 1 = K, 2 = A (as the KiCad Device:LED symbol; .model takes anode first).
+.model LED_RED_2835_TUOZHAN_60MA D(IS=1.097e-18 N=1.992 RS=0.24 BV=5 IBV=10u CJO=50p TT=100n)

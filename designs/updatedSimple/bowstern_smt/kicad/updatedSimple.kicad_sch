@@ -6206,16 +6206,6 @@
 		)
 		(uuid "019721f1-d03a-47b2-86d4-b635f4814779")
 	)
-	(text "PORT - 6 x TUOZHAN red 2835 (C2827313) on the USB face (F.Cu), outer column:\ntwo banks of three, one 6R8 2010 resistor each, fed through D27\nso red dims with the cell at the same rate as green. D20-D25 not fitted."
-		(at 235 136.5 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left bottom)
-		)
-		(uuid "15c04472-c538-4f18-b44e-3930729a4f65")
-	)
 	(text "STERN - 24 x OSRAM white 2835, 3000 K (C5220765), inner column on both faces: four banks of six, one 10R 2010 resistor each, no series diode.\nR9, R10 with D28-D39 on the USB face (F.Cu); R11, R12 with D40-D51 on the battery face (B.Cu). Lit only with J4's cap on pins 2-3."
 		(at 25 207 0)
 		(effects
@@ -7596,7 +7586,12 @@
 		)
 		(uuid "c1541d7a-2593-463f-8917-2ce939b8c639")
 	)
-	(symbol
+	
+  (text "PORT - 12 x TUOZHAN red 2835, 60 mA (C2827311) on the USB face (F.Cu), outer column:\ntwo banks of six, one 6R8 2010 resistor each, fed through D27\nso red dims with the cell at the same rate as green. Fit all twelve: six would run over 60 mA."
+    (at 235 136.5 0)
+    (effects (font (size 1.8 1.8)) (justify left bottom))
+    (uuid "0ff674dd-e94a-45c6-b23e-97882b5e8eee")
+  )(symbol
 		(lib_id "Device:LED")
 		(at 134.62 234.95 90)
 		(unit 1)
@@ -8014,164 +8009,6 @@
 			(project "updatedSimple"
 				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
 					(reference "D11")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 309.88 185.42 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "1971da7e-ad8c-4264-95d5-dbf4a7bde3b2")
-		(property "Reference" "D22"
-			(at 309.88 182.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Red 2835"
-			(at 309.88 187.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "RowKraft:LED_PLCC_2835_REV"
-			(at 309.88 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 309.88 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 309.88 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(body_style 1)
-		(in_pos_files yes)
-		(pin "2"
-			(uuid "eeb4366c-93e0-46fb-8fb1-2c83ad052471")
-		)
-		(pin "1"
-			(uuid "6b96b822-420c-4fe5-890f-b24da5dd0043")
-		)
-		(instances
-			(project "updatedSimple"
-				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
-					(reference "D22")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 374.65 185.42 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "206a48a5-94d0-4bbc-9b10-6c1693baf218")
-		(property "Reference" "D25"
-			(at 374.65 182.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Red 2835"
-			(at 374.65 187.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "RowKraft:LED_PLCC_2835_REV"
-			(at 374.65 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 374.65 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 374.65 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(body_style 1)
-		(in_pos_files yes)
-		(pin "1"
-			(uuid "9acb37b8-3164-439e-a2ec-09446f25c904")
-		)
-		(pin "2"
-			(uuid "2b2f32c6-bf05-4c95-8f5b-a9d46363578c")
-		)
-		(instances
-			(project "updatedSimple"
-				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
-					(reference "D25")
 					(unit 1)
 				)
 			)
@@ -9156,85 +8993,6 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 264.16 185.42 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "4863bfbb-db7f-4b7e-acc1-3f557952ab1e")
-		(property "Reference" "D20"
-			(at 264.16 182.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Red 2835"
-			(at 264.16 187.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "RowKraft:LED_PLCC_2835_REV"
-			(at 264.16 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 264.16 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 264.16 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(body_style 1)
-		(in_pos_files yes)
-		(pin "2"
-			(uuid "dc34335d-e675-4ca6-905f-94a9cac18d67")
-		)
-		(pin "1"
-			(uuid "a8426aca-ff0c-4765-a0dd-9cdebb3ba0ee")
-		)
-		(instances
-			(project "updatedSimple"
-				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
-					(reference "D20")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:LED")
 		(at 331 60 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9837,85 +9595,6 @@
 			(project "updatedSimple"
 				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
 					(reference "D51")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 287.02 185.42 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "75559162-d71c-4561-89e0-b2b1d5d559ec")
-		(property "Reference" "D21"
-			(at 287.02 182.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Red 2835"
-			(at 287.02 187.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "RowKraft:LED_PLCC_2835_REV"
-			(at 287.02 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 287.02 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 287.02 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(body_style 1)
-		(in_pos_files yes)
-		(pin "1"
-			(uuid "b3871f01-8679-4122-958f-864170e0522b")
-		)
-		(pin "2"
-			(uuid "fff436a1-2718-4ebb-81de-4bfca6b51f78")
-		)
-		(instances
-			(project "updatedSimple"
-				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
-					(reference "D21")
 					(unit 1)
 				)
 			)
@@ -12373,85 +12052,6 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 353.06 185.42 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "c94cabae-a331-43d5-9acc-37532b96d4c7")
-		(property "Reference" "D24"
-			(at 353.06 182.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Red 2835"
-			(at 353.06 187.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "RowKraft:LED_PLCC_2835_REV"
-			(at 353.06 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 353.06 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 353.06 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(body_style 1)
-		(in_pos_files yes)
-		(pin "1"
-			(uuid "b5b98428-8889-4f50-b850-2267a918982b")
-		)
-		(pin "2"
-			(uuid "1e4f6f72-4a5e-4f3a-8b4c-6b6e277a5c34")
-		)
-		(instances
-			(project "updatedSimple"
-				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
-					(reference "D24")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:LED")
 		(at 111.76 234.95 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -13521,85 +13121,6 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 331.47 185.42 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "f49a3ed9-cbd7-454c-a9f9-8350ba4f68c9")
-		(property "Reference" "D23"
-			(at 331.47 182.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Red 2835"
-			(at 331.47 187.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "RowKraft:LED_PLCC_2835_REV"
-			(at 331.47 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 331.47 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 331.47 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(body_style 1)
-		(in_pos_files yes)
-		(pin "2"
-			(uuid "8f09b96a-4891-431e-a6ca-7f390025e929")
-		)
-		(pin "1"
-			(uuid "00039da1-018c-41c8-b9a5-4f41baff2e51")
-		)
-		(instances
-			(project "updatedSimple"
-				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
-					(reference "D23")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:LED")
 		(at 287 60 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -14619,6 +14140,366 @@
 			(project "updatedSimple"
 				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
 					(reference "#FLG01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 264.16 185.42 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a98b68e3-43f0-45cc-bf9d-2e9b13d3d592")
+		(property "Reference" "D20"
+			(at 264.16 182.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Red 2835"
+			(at 264.16 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "RowKraft:LED_PLCC_2835_REV"
+			(at 264.16 185.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 264.16 185.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 264.16 185.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "updatedSimple"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "D20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 287.02 185.42 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ab109628-2c2c-4b46-90ea-77a9071c3441")
+		(property "Reference" "D21"
+			(at 287.02 182.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Red 2835"
+			(at 287.02 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "RowKraft:LED_PLCC_2835_REV"
+			(at 287.02 185.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 287.02 185.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 287.02 185.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "updatedSimple"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "D21")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 309.88 185.42 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4b92b382-23db-4edf-b852-57296265a116")
+		(property "Reference" "D22"
+			(at 309.88 182.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Red 2835"
+			(at 309.88 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "RowKraft:LED_PLCC_2835_REV"
+			(at 309.88 185.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 309.88 185.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 309.88 185.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "updatedSimple"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "D22")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 331.47 185.42 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c768c3f5-049f-45e8-a82f-0073485a0f7e")
+		(property "Reference" "D23"
+			(at 331.47 182.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Red 2835"
+			(at 331.47 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "RowKraft:LED_PLCC_2835_REV"
+			(at 331.47 185.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 331.47 185.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 331.47 185.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "updatedSimple"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "D23")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 353.06 185.42 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e6e4b33f-9357-43ba-9a8a-d8b6e384b255")
+		(property "Reference" "D24"
+			(at 353.06 182.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Red 2835"
+			(at 353.06 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "RowKraft:LED_PLCC_2835_REV"
+			(at 353.06 185.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 353.06 185.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 353.06 185.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "updatedSimple"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "D24")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 374.65 185.42 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "560b9193-7083-4fce-9c8e-451f0c635901")
+		(property "Reference" "D25"
+			(at 374.65 182.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Red 2835"
+			(at 374.65 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "RowKraft:LED_PLCC_2835_REV"
+			(at 374.65 185.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 374.65 185.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 374.65 185.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "updatedSimple"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "D25")
 					(unit 1)
 				)
 			)

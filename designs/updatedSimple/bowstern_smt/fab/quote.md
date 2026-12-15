@@ -1,5 +1,7 @@
 # JLCPCB quote, updatedSimple bow/stern board
 
+**Since these quotes (2026-12-14, evening, UX-16):** the reds are 12 x TUOZHAN S2-2835SRTA-60MA (C2827311) on D7-D12 and D20-D25, in place of 6 x C2827313. Still 16 BOM lines, now 72 parts a board. By JLCPCB's list price ($0.0196, 124 with spares) the line is about $2.43 against $3.61, and six more placements a board add about $0.20: about $1 less for 10. Not re-quoted. **Check the twelve red rows (rotation 0, "+" on the large pad at the bow edge) in the placement preview before ordering.**
+
 ## 2026-12-14 10:46, with J2's own diode and the VBUS clamp (UX-15), 10 boards
 
 Website, signed in, the same options as below (PCB Qty 10, White, LeadFree HASL, 1.6 mm, 1 oz, tented; PCB Assembly Standard, Both Sides, PCBA Qty 10, edge rails by JLCPCB). Files as committed in 0211fc5 (board stamped 6e05e8f): since the quote below, D53 (J2's SS54) joins D26 on the C22452 line, R15 (J2's bleeder) joins the R5, R6 line, and D55 (SMAJ5.0A, C19077523) is a new line. 16 BOM lines, 66 parts a board; all matched, J2 ticked by hand and the page reloaded for the counting quirk. Draft "updatedSimple_bowstern_gerbers"; **nothing saved to the cart**.

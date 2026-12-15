@@ -58,22 +58,22 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **D19** · Green 2835 · `LED_SMD:LED_PLCC_2835`
   - Light emitting diode
   - pins: 1 K → GND; 2 A → GRN_B
-- **D20** · Red 2835 · `RowKraft:LED_PLCC_2835_REV` · DNP
+- **D20** · Red 2835 · `RowKraft:LED_PLCC_2835_REV`
   - Light emitting diode
   - pins: 1 K → GND; 2 A → RED_A
-- **D21** · Red 2835 · `RowKraft:LED_PLCC_2835_REV` · DNP
+- **D21** · Red 2835 · `RowKraft:LED_PLCC_2835_REV`
   - Light emitting diode
   - pins: 1 K → GND; 2 A → RED_A
-- **D22** · Red 2835 · `RowKraft:LED_PLCC_2835_REV` · DNP
+- **D22** · Red 2835 · `RowKraft:LED_PLCC_2835_REV`
   - Light emitting diode
   - pins: 1 K → GND; 2 A → RED_A
-- **D23** · Red 2835 · `RowKraft:LED_PLCC_2835_REV` · DNP
+- **D23** · Red 2835 · `RowKraft:LED_PLCC_2835_REV`
   - Light emitting diode
   - pins: 1 K → GND; 2 A → RED_B
-- **D24** · Red 2835 · `RowKraft:LED_PLCC_2835_REV` · DNP
+- **D24** · Red 2835 · `RowKraft:LED_PLCC_2835_REV`
   - Light emitting diode
   - pins: 1 K → GND; 2 A → RED_B
-- **D25** · Red 2835 · `RowKraft:LED_PLCC_2835_REV` · DNP
+- **D25** · Red 2835 · `RowKraft:LED_PLCC_2835_REV`
   - Light emitting diode
   - pins: 1 K → GND; 2 A → RED_B
 - **D26** · SS54 · `Diode_SMD:D_SMA`
