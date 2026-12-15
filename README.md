@@ -31,7 +31,7 @@ The repo includes design files, simulations, fab outputs and the design report.
 
 ### Inside each design
 
-Each folder in `designs/` is one complete alternative for the lights. There are four: `d18650/` runs from a replaceable 18650 cell, `preliminary/` from an 1800 mAh LiPo pouch, `RowKraft/` is the original RowKraft board traced as a reference, and `updatedSimple/` is the RowKraft circuit on a protected 18650 ([designs/README.md](designs/README.md) describes each). `d18650/` and `preliminary/` have this layout; the other two have their own board folders, listed in their READMEs:
+Each folder in `designs/` is one complete alternative for the lights. There are five: `d18650/` runs from a replaceable 18650 cell, `preliminary/` from an 1800 mAh LiPo pouch, `RowKraft/` is the original RowKraft board traced as a reference, `updatedSimple/` is the RowKraft circuit on a protected 18650, and `powerOnly/` is a 12 V supply for a bought light on the cap ([designs/README.md](designs/README.md) describes each). `d18650/` and `preliminary/` have this layout; the others have their own board folders, listed in their READMEs:
 
 ```
 designs/<design>/

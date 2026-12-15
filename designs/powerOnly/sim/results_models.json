@@ -1,0 +1,121 @@
+{
+ "checks": [
+  {
+   "what": "charge current at 3.7 V, 25 C (A)",
+   "model": 1.483,
+   "expected": 1.48,
+   "tolerance": 0.05,
+   "ok": true
+  },
+  {
+   "what": "trickle at 2.8 V (A)",
+   "model": 0.1,
+   "expected": 0.1,
+   "tolerance": 0.01,
+   "ok": true
+  },
+  {
+   "what": "charge current at 5 C (A)",
+   "model": -0.0,
+   "expected": 0,
+   "tolerance": 0.001,
+   "ok": true
+  },
+  {
+   "what": "charge current at 13 C (A)",
+   "model": 1.483,
+   "expected": 1.48,
+   "tolerance": 0.05,
+   "ok": true
+  },
+  {
+   "what": "charge current at 45 C (A; the part halves it here)",
+   "model": 1.483,
+   "expected": 1.48,
+   "tolerance": 0.05,
+   "ok": true
+  },
+  {
+   "what": "charge current at 50 C (A)",
+   "model": -0.0,
+   "expected": 0,
+   "tolerance": 0.001,
+   "ok": true
+  },
+  {
+   "what": "charge current at 4.2 V (A)",
+   "model": 0.0,
+   "expected": 0,
+   "tolerance": 0.02,
+   "ok": true
+  },
+  {
+   "what": "yellow LED at 20 mA (V)",
+   "model": 1.986,
+   "expected": 2.0,
+   "tolerance": 0.1,
+   "ok": true
+  },
+  {
+   "what": "protector resistance (ohm)",
+   "model": 0.045,
+   "expected": 0.045,
+   "tolerance": 0.005,
+   "ok": true
+  },
+  {
+   "what": "over-discharge cut-off (V)",
+   "model": 2.4,
+   "expected": 2.4,
+   "tolerance": 0.05,
+   "ok": true
+  },
+  {
+   "what": "overcurrent trip (A)",
+   "model": 3.203,
+   "expected": 3.2,
+   "tolerance": 0.2,
+   "ok": true
+  },
+  {
+   "what": "fuse trip time at 8 A (s)",
+   "model": 1.586,
+   "expected": 2.0,
+   "tolerance": 0.5,
+   "ok": true
+  },
+  {
+   "what": "fuse at its 2 A hold current, 60 s (V)",
+   "model": 0.1,
+   "expected": 0.1,
+   "tolerance": 0.03,
+   "ok": true
+  }
+ ],
+ "unequal_cells": [
+  {
+   "cell_A_V": 3.8,
+   "cell_B_V": 3.7,
+   "first_A": 0.36,
+   "after_50_ms_A": 0.36
+  },
+  {
+   "cell_A_V": 4.0,
+   "cell_B_V": 3.7,
+   "first_A": 1.07,
+   "after_50_ms_A": 1.07
+  },
+  {
+   "cell_A_V": 4.2,
+   "cell_B_V": 3.7,
+   "first_A": 1.79,
+   "after_50_ms_A": 1.79
+  },
+  {
+   "cell_A_V": 4.2,
+   "cell_B_V": 3.3,
+   "first_A": 3.21,
+   "after_50_ms_A": 0.0
+  }
+ ]
+}
