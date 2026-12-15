@@ -82,7 +82,7 @@ From `sim/runtime_model.py` (`bowstern_bow`, `bowstern_stern`), on the 3350 mAh 
 
 | | Bow | Stern |
 | --- | --- | --- |
-| Cell current, full cell | 530 mA | 499 mA |
+| Cell current, full cell | 580 mA | 499 mA |
 | Hours to 3.0 V (on 85 % of the capacity) | 8.6 (7.3) | 9.9 (8.4) |
 | Per LED, full cell | red 59.5 mA, green 18.6 mA | 20.8 mA |
 | Worst LED, low-voltage batch (rating) | red 69.8 mA (150), green 23.9 mA (60) | 25.9 mA (150) |
@@ -90,7 +90,24 @@ From `sim/runtime_model.py` (`bowstern_bow`, `bowstern_stern`), on the 3350 mAh 
 | Each resistor, full cell (rated 0.75 W) | red 0.22 W, green 0.12 W | 0.16 W |
 
 - **Bow, with the green's datasheet curve (2026-12-14, UR-13; the table above):** the 2835 green comes out brighter than the generic curve made it, so red is only 0.57-0.66 of green over 8 hours, past the 1.25x match, and the cell gives 8.6 hours to 3.0 V (7.3 on an 85 % cell), short of 8. On that curve 18 ohm in place of 10 for the green banks would match (red 0.88-1.02 of green, 9.9 hours, 7.3 cd red at 8 hours). Not changed: measure the green first. The rest of this paragraph is from the generic curve.
-- Bow, with the six TUOZHAN reds (2026-12-14): red 0.85-0.91 of green over the 8 hours. The cheaper red draws more current for its light, so the cell runs down faster: 530 mA against 443 mA with the twelve OSRAMs, 9.8 hours to 3.0 V against 11.5, and at 8 hours 7.1 cd red and 7.8 cd green against 9.1 and 9.6 (about a fifth less). Still 8.3 hours on a cell at 85 % of its capacity. The red's brightness is the datasheet's 16-24 lm at 150 mA taken as linear in current, as d18650 does; at 60 mA real LEDs give a little more per mA than that.
+- **Options studied for the bow setting (2026-12-14, UX-16). None is adopted: the board stays as in the table above.** `sim/runtime_model.py`'s method, +/-15 %, bare LEDs, green on its datasheet curve. "Margin" is how far one red's forward voltage can be below the others in its bank before it passes its rating on a full cell.
+
+| Reds | Greens | Cell, full | Hours (aged) | Red, start / 8 h | Green, start / 8 h | Red / green, start to 8 h | Margin |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **6 x 150 mA, 2 x 6.8 ohm (the board)** | **12, 2 x 10 ohm** | 580 mA | 8.6 (7.3) | 15.2 / 5.7 cd | 23.0 / 10.0 cd | 0.66-0.57 | 0.14 V |
+| the same | 12, 2 x 18 ohm | 502 mA | 9.9 (8.4) | 15.5 / 7.3 cd | 15.2 / 8.3 cd | 1.02-0.88 | 0.14 V |
+| 12 x 150 mA, 2 x 6.8 ohm | 12, 2 x 10 ohm | 590 mA | 8.3 (7.1) | 15.6 / 5.6 cd | 22.9 / 9.4 cd | 0.68-0.60 | 0.18 V |
+| 12 x 150 mA, 2 x 3.3 ohm | 12, 2 x 10 ohm | 864 mA | 5.7 (4.8) | 28.0 cd / empty | 21.4 cd / empty | 1.31-1.06 (at 5.7 h) | 0.10 V |
+| 12 x 150 mA, 2 x 6.8 ohm | 12, 2 x 22 ohm | 492 mA | 10.0 (8.5) | 16.0 / 7.9 cd | 13.1 / 7.3 cd | 1.23-1.08 | 0.18 V |
+| 12 x 150 mA, 2 x 6.8 ohm | 6, 2 x 13 ohm | 534 mA | 9.3 (7.9) | 15.9 / 7.1 cd | 15.7 / 7.6 cd | 1.01-0.94 | 0.18 V |
+| 12 x 60 mA (C2827311), 2 x 6.8 ohm | 12, 2 x 10 ohm | 579 mA | 8.6 (7.3) | 19.2 / 7.2 cd | 23.0 / 10.1 cd | 0.84-0.71 | 0.06 V |
+| 12 x 60 mA, 43 ohm each | 12, 2 x 15 ohm | 507 mA | 9.8 (8.4) | 18.7 / 8.7 cd | 17.4 / 9.3 cd | 1.08-0.93 | large |
+
+  - The user wants red brighter than green. With the greens as they are, that takes 3.3 ohm for the reds and leaves 5.7 hours, so red brighter and 8 hours needs less green: 12 reds on 6.8 ohm with 22 ohm for the greens does both.
+  - The 60 mA red gives about 1.27 times the light per mA, but on shared resistors one LED 0.06 V low passes its rating. It is only usable with a resistor per LED, which needs the red column rerouted (not tried). The twelve OSRAM reds match best without other changes, but cost about $2 a board more: ruled out by the user.
+  - Currents now, against the maximum: red 59 of 150 mA (40 %), green 19 of 60 mA (31 %), white 21 of 150 mA (14 %, four banks of six). One red 0.10 V below its bank takes about 130 mA.
+  - Candela already weights light by the day-adapted eye. A dark-adapted eye sees green better than that from the corner of the eye, one more reason to want red the brighter.
+- Bow, with the six TUOZHAN reds, on the old generic green curve (2026-12-14): red 0.85-0.91 of green over the 8 hours. The cheaper red draws more current for its light, so the cell runs down faster: 530 mA against 443 mA with the twelve OSRAMs, 9.8 hours to 3.0 V against 11.5, and at 8 hours 7.1 cd red and 7.8 cd green against 9.1 and 9.6 (about a fifth less). Still 8.3 hours on a cell at 85 % of its capacity. The red's brightness is the datasheet's 16-24 lm at 150 mA taken as linear in current, as d18650 does; at 60 mA real LEDs give a little more per mA than that.
 - With the twelve OSRAMs it was `bow_smt`'s 8-hour mode within a few percent, by other resistors: 10 ohm per bank where that board has 3.9 + 2.7 x 2 and 1.5 + 3.9 x 2, red and green within 1.16x.
 - Stern: 10 ohm leaves 8.4 hours on a cell at 85 % of its capacity; a lower value would be brighter and fall short of 8 hours on an aged cell. Astern, where each face is seen edge on, d18650's tube study found roughly a third of one face's on-axis sum: about 10 cd at 8 hours, against the 4.3 cd a 2 nm light needs. That ratio is d18650's, not worked out for this board.
 
