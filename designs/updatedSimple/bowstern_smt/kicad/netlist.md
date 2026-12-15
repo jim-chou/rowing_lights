@@ -14,17 +14,17 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
   - pins: 1 → VBUS; 2 → GND
 - **C2** · 10uF 25V · `Capacitor_SMD:C_0805_2012Metric`
   - pins: 1 → VBAT; 2 → GND
-- **D1** · Green 2835 · `LED_SMD:LED_PLCC_2835`
+- **D1** · Green 2835 · `LED_SMD:LED_PLCC_2835` · DNP
   - pins: 1 K → GND; 2 A → GRN_A
-- **D2** · Green 2835 · `LED_SMD:LED_PLCC_2835`
+- **D2** · Green 2835 · `LED_SMD:LED_PLCC_2835` · DNP
   - pins: 1 K → GND; 2 A → GRN_A
-- **D3** · Green 2835 · `LED_SMD:LED_PLCC_2835`
+- **D3** · Green 2835 · `LED_SMD:LED_PLCC_2835` · DNP
   - pins: 1 K → GND; 2 A → GRN_A
-- **D4** · Green 2835 · `LED_SMD:LED_PLCC_2835`
+- **D4** · Green 2835 · `LED_SMD:LED_PLCC_2835` · DNP
   - pins: 1 K → GND; 2 A → GRN_B
-- **D5** · Green 2835 · `LED_SMD:LED_PLCC_2835`
+- **D5** · Green 2835 · `LED_SMD:LED_PLCC_2835` · DNP
   - pins: 1 K → GND; 2 A → GRN_B
-- **D6** · Green 2835 · `LED_SMD:LED_PLCC_2835`
+- **D6** · Green 2835 · `LED_SMD:LED_PLCC_2835` · DNP
   - pins: 1 K → GND; 2 A → GRN_B
 - **D7** · Red 2835 · `RowKraft:LED_PLCC_2835_REV`
   - pins: 1 K → GND; 2 A → RED_A
@@ -40,22 +40,22 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
   - pins: 1 K → GND; 2 A → RED_B
 - **D13** · Yellow 0805, charging · `LED_SMD:LED_0805_2012Metric`
   - pins: 1 K → CHG_A; 2 A → VBUS
-- **D14** · Green 2835 · `LED_SMD:LED_PLCC_2835` · DNP
+- **D14** · Green 2835 · `LED_SMD:LED_PLCC_2835`
   - Light emitting diode
   - pins: 1 K → GND; 2 A → GRN_A
-- **D15** · Green 2835 · `LED_SMD:LED_PLCC_2835` · DNP
+- **D15** · Green 2835 · `LED_SMD:LED_PLCC_2835`
   - Light emitting diode
   - pins: 1 K → GND; 2 A → GRN_A
-- **D16** · Green 2835 · `LED_SMD:LED_PLCC_2835` · DNP
+- **D16** · Green 2835 · `LED_SMD:LED_PLCC_2835`
   - Light emitting diode
   - pins: 1 K → GND; 2 A → GRN_A
-- **D17** · Green 2835 · `LED_SMD:LED_PLCC_2835` · DNP
+- **D17** · Green 2835 · `LED_SMD:LED_PLCC_2835`
   - Light emitting diode
   - pins: 1 K → GND; 2 A → GRN_B
-- **D18** · Green 2835 · `LED_SMD:LED_PLCC_2835` · DNP
+- **D18** · Green 2835 · `LED_SMD:LED_PLCC_2835`
   - Light emitting diode
   - pins: 1 K → GND; 2 A → GRN_B
-- **D19** · Green 2835 · `LED_SMD:LED_PLCC_2835` · DNP
+- **D19** · Green 2835 · `LED_SMD:LED_PLCC_2835`
   - Light emitting diode
   - pins: 1 K → GND; 2 A → GRN_B
 - **D20** · Red 2835 · `RowKraft:LED_PLCC_2835_REV` · DNP
@@ -118,40 +118,40 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **D39** · White 2835 · `LED_SMD:LED_PLCC_2835` · DNP
   - Light emitting diode
   - pins: 1 K → GND; 2 A → WHT_B
-- **D40** · White 2835 · `LED_SMD:LED_PLCC_2835` · DNP
+- **D40** · White 2835 · `LED_SMD:LED_PLCC_2835`
   - Light emitting diode
   - pins: 1 K → GND; 2 A → WHT_C
-- **D41** · White 2835 · `LED_SMD:LED_PLCC_2835`
+- **D41** · White 2835 · `LED_SMD:LED_PLCC_2835` · DNP
   - Light emitting diode
   - pins: 1 K → GND; 2 A → WHT_C
-- **D42** · White 2835 · `LED_SMD:LED_PLCC_2835` · DNP
+- **D42** · White 2835 · `LED_SMD:LED_PLCC_2835`
   - Light emitting diode
   - pins: 1 K → GND; 2 A → WHT_C
-- **D43** · White 2835 · `LED_SMD:LED_PLCC_2835`
+- **D43** · White 2835 · `LED_SMD:LED_PLCC_2835` · DNP
   - Light emitting diode
   - pins: 1 K → GND; 2 A → WHT_C
-- **D44** · White 2835 · `LED_SMD:LED_PLCC_2835` · DNP
+- **D44** · White 2835 · `LED_SMD:LED_PLCC_2835`
   - Light emitting diode
   - pins: 1 K → GND; 2 A → WHT_C
-- **D45** · White 2835 · `LED_SMD:LED_PLCC_2835`
+- **D45** · White 2835 · `LED_SMD:LED_PLCC_2835` · DNP
   - Light emitting diode
   - pins: 1 K → GND; 2 A → WHT_C
-- **D46** · White 2835 · `LED_SMD:LED_PLCC_2835` · DNP
+- **D46** · White 2835 · `LED_SMD:LED_PLCC_2835`
   - Light emitting diode
   - pins: 1 K → GND; 2 A → WHT_D
-- **D47** · White 2835 · `LED_SMD:LED_PLCC_2835`
+- **D47** · White 2835 · `LED_SMD:LED_PLCC_2835` · DNP
   - Light emitting diode
   - pins: 1 K → GND; 2 A → WHT_D
-- **D48** · White 2835 · `LED_SMD:LED_PLCC_2835` · DNP
+- **D48** · White 2835 · `LED_SMD:LED_PLCC_2835`
   - Light emitting diode
   - pins: 1 K → GND; 2 A → WHT_D
-- **D49** · White 2835 · `LED_SMD:LED_PLCC_2835`
+- **D49** · White 2835 · `LED_SMD:LED_PLCC_2835` · DNP
   - Light emitting diode
   - pins: 1 K → GND; 2 A → WHT_D
-- **D50** · White 2835 · `LED_SMD:LED_PLCC_2835` · DNP
+- **D50** · White 2835 · `LED_SMD:LED_PLCC_2835`
   - Light emitting diode
   - pins: 1 K → GND; 2 A → WHT_D
-- **D51** · White 2835 · `LED_SMD:LED_PLCC_2835`
+- **D51** · White 2835 · `LED_SMD:LED_PLCC_2835` · DNP
   - Light emitting diode
   - pins: 1 K → GND; 2 A → WHT_D
 - **D52** · SS54 · LCSC C22452 · MPN SS54 · Manufacturer MDD(Microdiode Semiconductor) · `Diode_SMD:D_SMA`

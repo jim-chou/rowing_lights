@@ -1,6 +1,6 @@
 * GENERATED model, not a manufacturer model.
-* Green LED, ams OSRAM GT JTLPS1.13-KKLN-25-1-150-R33 (LCSC C17637249): D1-D6 of the updatedSimple
-* bow/stern board (D14-D19 not fitted).
+* Green LED, ams OSRAM GT JTLPS1.13-KKLN-25-1-150-R33 (LCSC C17637249): D14-D19 of the updatedSimple
+* bow/stern board (D1-D6 not fitted).
 * Fitted to the datasheet (version 1.3, 2020-09-02) forward-voltage graph, read by eye: 2.30 V at 10 mA,
 * 2.60 V at 65 mA, 2.92 V at 150 mA (table: 2.7/3.0/3.1 V at 150 mA). The same curve is "osram_green_2835"
 * in designs/updatedSimple/sim/runtime_model.py: Vf = 2.129 V + 0.06 V x ln(I / 1 mA) + 3.3 ohm x I.

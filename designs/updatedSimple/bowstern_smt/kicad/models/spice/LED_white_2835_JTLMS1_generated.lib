@@ -1,6 +1,6 @@
 * GENERATED model, not a manufacturer model.
 * White LED, ams OSRAM GW JTLMS1.EM-GVH3-XX57-1-60-R33, 3000 K (LCSC C17215415): the 12 fitted whites of the
-* updatedSimple bow/stern board (D28-D38 even, D41-D51 odd).
+* updatedSimple bow/stern board (D28-D50 even).
 * Fitted to the datasheet (version 1.11, 2023-03-21) forward-voltage graph, read by eye: 2.64 V at 10 mA,
 * 2.79 V at 30 mA, 3.15 V at 100 mA (table: 2.80/2.95/3.30 V at 60 mA). The same curve is "osram_white_jtlms1"
 * in designs/updatedSimple/sim/runtime_model.py: Vf = 2.4121 V + 0.0803 V x ln(I / 1 mA) + 3.5315 ohm x I.
