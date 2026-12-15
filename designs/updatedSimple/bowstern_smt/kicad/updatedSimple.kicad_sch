@@ -6296,6 +6296,26 @@
 		)
 		(uuid "e6a086b4-158d-474d-b838-9a3685adf85d")
 	)
+	(text "USB-C sockets J2 (with R5, R6) and J3 (spare, with R13, R14).\nR5, R6, R13, R14: 5.1k Rd on CC so a USB-C source turns VBUS on"
+		(at 12.7 92.71 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify left bottom)
+		)
+		(uuid "52fa0dfc-253c-4a64-9655-1837960aca51")
+	)
+	(text "One Schottky per socket into VBUS, so chargers on two\nor three sockets are never joined and a faulty spare\nsocket cannot load the one in use. R15, R16 hold an\nidle USB-C socket's VBUS near 0 V. D55 clamps VBUS\nsurges after the diodes. Fit D52 with J1;\nD54, R13, R14, R16 with J3."
+		(at 127 160.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "09dc01fb-db62-4efd-9e04-da5f08532bf2")
+	)
 	(label "RED_A"
 		(at 235 156.35 270)
 		(effects
@@ -6886,16 +6906,6 @@
 		)
 		(uuid "8c7e36ae-5616-4547-8f79-29a88df69a82")
 	)
-	(label "VBOW"
-		(at 203.2 124.46 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "8e4bbed4-cea3-4e28-af16-381af7cb32d2")
-	)
 	(label "GND"
 		(at 258.65 160 180)
 		(effects
@@ -7175,16 +7185,6 @@
 			(justify left bottom)
 		)
 		(uuid "c72d055c-37eb-4540-8f94-3ae572568259")
-	)
-	(label "VWHT"
-		(at 203.2 129.54 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "cc7d01d5-a13c-41f3-a4ba-b7b985c5b8d9")
 	)
 	(label "GRN_A"
 		(at 235 56.35 270)
@@ -7576,17 +7576,27 @@
 		)
 		(uuid "fc454119-14f5-4cab-9aef-fdcb54ae1a2e")
 	)
-	
-  (text "USB-C sockets J2 (with R5, R6) and J3 (spare, with R13, R14).\nR5, R6, R13, R14: 5.1k Rd on CC so a USB-C source turns VBUS on"
-    (at 12.7 92.71 0)
-    (effects (font (size 1.524 1.524)) (justify left bottom))
-    (uuid "52fa0dfc-253c-4a64-9655-1837960aca51")
-  )
-  (text "One Schottky per socket into VBUS, so chargers on two\nor three sockets are never joined and a faulty spare\nsocket cannot load the one in use. R15, R16 hold an\nidle USB-C socket's VBUS near 0 V. D55 clamps VBUS\nsurges after the diodes. Fit D52 with J1;\nD54, R13, R14, R16 with J3."
-    (at 127 160.02 0)
-    (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid "09dc01fb-db62-4efd-9e04-da5f08532bf2")
-  )(symbol
+	(label "VWHT"
+		(at 203.2 124.46 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3ee47e1a-0821-40d3-84de-76b8b5d0996d")
+	)
+	(label "VBOW"
+		(at 203.2 129.54 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c1541d7a-2593-463f-8917-2ce939b8c639")
+	)
+	(symbol
 		(lib_id "Device:LED")
 		(at 134.62 234.95 90)
 		(unit 1)
@@ -13800,15 +13810,6 @@
 				)
 			)
 		)
-		(instances
-			(project "updatedSimple"
-				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
-					(reference "D52")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C22452"
 			(at 107.95 106.68 0)
 			(hide yes)
@@ -13862,7 +13863,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "updatedSimple"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "D52")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:D_Schottky")
 		(at 107.95 121.92 180)
@@ -13914,15 +13924,6 @@
 				)
 			)
 		)
-		(instances
-			(project "updatedSimple"
-				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
-					(reference "D53")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C22452"
 			(at 107.95 121.92 0)
 			(hide yes)
@@ -13976,7 +13977,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "updatedSimple"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "D53")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:D_Schottky")
 		(at 107.95 142.24 180)
@@ -14028,15 +14038,6 @@
 				)
 			)
 		)
-		(instances
-			(project "updatedSimple"
-				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
-					(reference "D54")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C22452"
 			(at 107.95 142.24 0)
 			(hide yes)
@@ -14090,7 +14091,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "updatedSimple"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "D54")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 99.06 125.73 0)
@@ -14142,15 +14152,6 @@
 				)
 			)
 		)
-		(instances
-			(project "updatedSimple"
-				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
-					(reference "R15")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C27834"
 			(at 99.06 125.73 0)
 			(hide yes)
@@ -14177,7 +14178,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "updatedSimple"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "R15")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 99.06 146.05 0)
@@ -14229,15 +14239,6 @@
 				)
 			)
 		)
-		(instances
-			(project "updatedSimple"
-				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
-					(reference "R16")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C27834"
 			(at 99.06 146.05 0)
 			(hide yes)
@@ -14264,7 +14265,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "updatedSimple"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "R16")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 99.06 166.37 0)
@@ -14316,15 +14326,6 @@
 				)
 			)
 		)
-		(instances
-			(project "updatedSimple"
-				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
-					(reference "R13")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C27834"
 			(at 99.06 166.37 0)
 			(hide yes)
@@ -14351,7 +14352,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "updatedSimple"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "R13")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 109.22 166.37 0)
@@ -14403,15 +14413,6 @@
 				)
 			)
 		)
-		(instances
-			(project "updatedSimple"
-				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
-					(reference "R14")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C27834"
 			(at 109.22 166.37 0)
 			(hide yes)
@@ -14438,7 +14439,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "updatedSimple"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "R14")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Diode:SMAJ5.0A")
 		(at 124.46 127 90)
@@ -14490,15 +14500,6 @@
 				)
 			)
 		)
-		(instances
-			(project "updatedSimple"
-				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
-					(reference "D55")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C19077523"
 			(at 124.46 127 0)
 			(hide yes)
@@ -14552,7 +14553,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "updatedSimple"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "D55")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
 		(at 114.3 106.68 0)
