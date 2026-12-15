@@ -27,7 +27,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -121,7 +121,7 @@ def fmt_cost(s, boats=(10, 20, 50)):
                 "see the design's Cost status")
     parts = []
     for o in c["options"]:
-        name = "two combined boards" if o["option"] == "combined" else "split nav and stern boards"
+        name = {"combined": "two combined boards", "split": "split nav and stern boards"}.get(o["option"], o["option"].lower())
         parts.append(f"{o['letter']} ({name}): " + ", ".join(f"${o['per_boat'][str(n)]:,.2f}" for n in boats))
     refs = "; ".join(f"{r} " + ", ".join(f"${v[str(n)]:,.2f}" for n in boats) for r, v in c["references"].items())
     return (f"Delivered per boat at {', '.join(map(str, boats))} boats: " + "; ".join(parts)

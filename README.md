@@ -98,12 +98,12 @@ The report is compiled from one section per design. Each design builds its own s
     python report/build.py --all               rebuild every section, then recompile
     python report/build.py --design d18650 --renders   also redo that design's renders
 
-A section build updates the design's cost tables from `report/cost_model.py` (if the design has cost data), runs its renders (cached; they only rerun when the light's data or the render scripts change, about 5 minutes per design), converts `designs/<design>/report/section.md` and writes `build/summary.json`, which the overview reads. `report/build.py` warns when a section's inputs have changed since it was built.
+A section build updates the design's cost tables from `report/cost_model.py` (if the design has cost data), runs its renders (cached; they only rerun when the light's data or the render scripts change, about 5 minutes per design), fills in and converts `designs/<design>/report/section.md` and writes `build/summary.json`, which the overview reads. `report/build.py` warns when a section's inputs have changed since it was built.
 
 `report/report.json` selects what the report covers:
 
 - `designs`: folders under `designs/`, in report order.
-- `options`: `combined` (two combined boards per boat), `split` (one nav and one stern board per boat), or both.
+- `options`: `combined` (two combined boards per boat), `split` (one nav and one stern board per boat), or both. A design with options of its own (updatedSimple) names them in its `design.json`, `cost_options`.
 - `references`: bought lights to compare with, priced per pair.
 - `title` and `pdf`: the report's title and the PDF's file name.
 
@@ -117,9 +117,9 @@ A section build updates the design's cost tables from `report/cost_model.py` (if
 | `designs/<design>/report/section.md` | The design's section |
 | `designs/<design>/report/build_section.py` | Builds the section; supplies the design's row of the overview |
 | `designs/<design>/report/build/` | Built section, summary and renders (not in git) |
-| `common/render/` | Renders of the light in its tube and on an eight, from the board's `optics` block in `board.json`. `make_usb_c_step.py` writes the boards' generic USB-C socket 3D model (run it with `.venv-cad`, see Python below) |
+| `common/render/` | Renders of the light in its tube and on an eight, from the board's `optics` block in `board.json`: the combined board's if it has one, else the first board that does (updatedSimple: `bowstern_smt`). `make_usb_c_step.py` writes the boards' generic USB-C socket 3D model (run it with `.venv-cad`, see Python below) |
 
-The sentences in a cost section that quote figures are written for one design with both options and RowKraft; the cost model lists any that no longer match.
+The sentences in a cost section that quote figures are written for one design with both options and RowKraft; the cost model lists any that no longer match. updatedSimple's section takes its figures from the data files instead: its `build_section.py` writes the cost tables, the chart and the list of open items into `report/build/`, and the cost model keeps the tables in `designs/updatedSimple/README.md` in step.
 
 ## KiCad
 

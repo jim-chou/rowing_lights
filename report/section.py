@@ -5,7 +5,8 @@ overview, or by report/build.py --design NAME (which loads that same script). St
 
 1. Cost: if the design has cost data (report/cost_model.py cost_status), rewrite the generated
    tables in its section.md and its chart_landed_cost.json from the model.
-2. Renders: if its combined board.json has an "optics" block, run common/render/run.py with KiCad's
+2. Renders: if a board.json has an "optics" block (the combined board's, else the first board in
+   design.json order that has one), run common/render/run.py on that board with KiCad's
    Python (KICAD_PYTHON, or KiCad 10's default path). The renders are cached: they only rerun when
    their inputs change, or with --renders.
 3. Text: designs/<design>/report/section.md, with its include files and {{values}} filled in from
@@ -64,6 +65,7 @@ def input_files(design):
         k = json.loads(b.read_text(encoding="utf-8")).get("kicad")
         if k:
             files.append((b.parent / k).with_suffix(".kicad_pcb"))
+    files += [d / f for f in getattr(load_script(design), "INPUTS", ())]   # others the script names
     return [f for f in files if f.exists()]
 
 
@@ -96,14 +98,20 @@ def pcb_stats(pcb):
             "outline_mm": [round(x_hi - x_lo, 2), round(y_hi - y_lo, 2)]}
 
 
-def run_renders(design, force):
+def render_board(boards):
+    """The board the renders show: the combined one if it has an "optics" block, else the first that has, else None."""
+    with_optics = [b for b, j in boards.items() if "optics" in j]
+    return "combined" if "combined" in with_optics else next(iter(with_optics), None)
+
+
+def run_renders(design, board, force):
     """Run common/render/run.py with KiCad's Python. Returns the render manifest, or None."""
     script = ROOT / "common" / "render" / "run.py"
     man = build_dir(design) / "renders" / "manifest.json"
     if not Path(KICAD_PYTHON).exists():
         print(f"{design}: no KiCad Python at {KICAD_PYTHON} (set KICAD_PYTHON); keeping the last renders")
     else:
-        cmd = [KICAD_PYTHON, "-I", str(script), design] + (["--force"] if force else [])
+        cmd = [KICAD_PYTHON, "-I", str(script), design, "--board", board] + (["--force"] if force else [])
         r = subprocess.run(cmd, cwd=ROOT)
         if r.returncode:
             print(f"{design}: render step failed (exit {r.returncode}); keeping the last renders")
@@ -137,8 +145,8 @@ def build(design, summary_fn=None, prepare_fn=None, force_renders=False):
 
     # 2. renders
     t1 = time.time()
-    has_optics = "optics" in ctx["boards"].get("combined", {})
-    ctx["render"] = run_renders(design, force_renders) if has_optics else None
+    board = render_board(ctx["boards"])
+    ctx["render"] = run_renders(design, board, force_renders) if board else None
     render_wall = round(time.time() - t1, 1)
 
     # 3. text
