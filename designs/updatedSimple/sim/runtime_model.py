@@ -37,7 +37,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.11.0"
+VERSION = "0.12.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -147,6 +147,12 @@ LEDS = {
     "osram_white_jtlps3": dict(curve=(2.359, 0.09, 1.0), cd150=(21.6, 23.55, 25.5), max_mA=250, low_dvf=-0.35,
                                rel_flux=((0, 0), (10, 0.08), (50, 0.375), (100, 0.70), (150, 1.0), (200, 1.28), (250, 1.54)),
                                part="ams OSRAM GW JTLPS3.EM-KLKN-XX37-1, 3000 K (not at JLCPCB)"),
+    # the US parts list's white (UX-19, bowstern_smt/fab/bom.csv), sold by both JLCPCB and DigiKey. GW JTLMS1.EM datasheet 1.11,
+    # 2023-03-21: 25.5-33 lm at 60 mA as a Lambert emitter, the middle taken; 2.80/2.95/3.30 V at 60 mA; voltage graph (2.64 V at
+    # 10 mA, 2.79 V at 30 mA, 3.15 V at 100 mA) and relative-flux graph read by eye. Rated 10-150 mA. "cd150" here is at 60 mA.
+    "osram_white_jtlms1": dict(curve=(2.4121, 0.0803, 3.5315), cd150=(8.12, 9.31, 10.50), max_mA=150, low_dvf=-0.15,
+                               rel_flux=((0, 0), (10, 0.19), (30, 0.53), (60, 1.0), (100, 1.55), (150, 2.14)),
+                               part="ams OSRAM GW JTLMS1.EM-GVH3-XX57-1-60-R33, 3000 K (C17215415)"),
 }
 
 # name: capacity, source resistance, (red LED, LEDs per bank, banks, ohm per bank), (green ...), red-feed diode
@@ -159,6 +165,10 @@ VARIANTS = {
                          diode="SS54", label="bow/stern board, J4 on pins 2-3 (bow): 6 OSRAM red on 2 x 6.8 ohm after D27 (SS54), 6 OSRAM 2835 green on 2 x 43 ohm"),
     "bowstern_stern": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("osram_white_3000", 6, 2, 10.0), green=("osram_white_3000", 6, 2, 10.0),
                            diode=None, label="bow/stern board, J4 on pins 1-2 (stern): 24 OSRAM 3000 K white, 12 a face, on 4 x 10 ohm, no diode"),
+    "stern_us": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("osram_white_jtlms1", 6, 2, 10.0), green=("osram_white_jtlms1", 6, 2, 10.0),
+        diode=None, label="bow/stern board with the US parts list (UX-19), stern: 24 OSRAM JTLMS1 3000 K white, 12 a face, on 4 x 10 ohm"),
+    "stern_jtlms1_12": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("osram_white_jtlms1", 3, 2, 10.0), green=("osram_white_jtlms1", 3, 2, 10.0),
+        diode=None, label="studied for stern (UX-19), not on the board: 12 OSRAM JTLMS1 3000 K white, 6 a face, on 4 x 10 ohm"),
     "stern_lumileds_8": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("lumileds_he_4000", 2, 2, 10.0), green=("lumileds_he_4000", 2, 2, 10.0),
                              diode=None, label="studied for stern (UX-18), not on the board: 8 Lumileds 4000 K white, 4 a face, on 4 x 10 ohm"),
     "stern_jtlps3_8": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("osram_white_jtlps3", 2, 2, 9.1), green=("osram_white_jtlps3", 2, 2, 9.1),

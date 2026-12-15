@@ -140,6 +140,12 @@ A boat takes a bow light and a stern light. Only bowstern_smt can be a stern lig
 
 The quotes are from Dec 14, 2026. The bow/stern board's was made after its change of LEDs, which with a new jumper header added $1.76 a board. Labels have changed on the two bow boards since their quotes. The bow column is the build JLCPCB can fit, with straw-hat greens in place of the Cree ovals.
 
+### US parts list for bowstern_smt
+
+The same bare bowstern_smt board can be built from parts sold in the USA, with no change to the copper. Every fitted part has a DigiKey part number in the parts list (bowstern_smt/fab/bom.csv), and all were in stock on Dec 15, 2026. They cost $15.24 a board for 10 boards, $6.84 of it the switch and holder. That leaves out the bare board, assembly, shipping, tax and the cell.
+
+The red and green LEDs, USB-C socket, switch and holder are the same parts as in the JLCPCB build. The charger, jumper header, diodes, fuse and white LEDs are other makers' parts, checked against their datasheets but not yet built. With this list's white LEDs the stern light runs {{sim.stern_us.hours_to_3V0}} hours ({{sim.stern_us.cold_or_aged_cell_hours}} on an aged cell) and gives {{sim.stern_us.points.0.red_cd}} cd a face at the start.
+
 ### Landed cost per boat
 
 Both lights, with their cells, switches and holders.

@@ -328,6 +328,166 @@
    },
    "cold_or_aged_cell_hours": 8.4
   },
+  "stern_us": {
+   "label": "bow/stern board with the US parts list (UX-19), stern: 24 OSRAM JTLMS1 3000 K white, 12 a face, on 4 x 10 ohm",
+   "hours_to_3V0": 9.6,
+   "meets_8h": true,
+   "start": {
+    "cell_mA": 503,
+    "red_mA_per_led": 21.0,
+    "green_mA_per_led": 21.0,
+    "red_cd": 42.1,
+    "green_cd": 42.1
+   },
+   "points": {
+    "0": {
+     "cell_V": 3.99,
+     "red_mA_per_led": 21.0,
+     "green_mA_per_led": 21.0,
+     "red_cd": 42.1,
+     "green_cd": 42.1,
+     "red_over_green": 1.0
+    },
+    "0.5": {
+     "cell_V": 3.88,
+     "red_mA_per_led": 19.3,
+     "green_mA_per_led": 19.3,
+     "red_cd": 38.9,
+     "green_cd": 38.9,
+     "red_over_green": 1.0
+    },
+    "2": {
+     "cell_V": 3.72,
+     "red_mA_per_led": 16.9,
+     "green_mA_per_led": 16.9,
+     "red_cd": 34.4,
+     "green_cd": 34.4,
+     "red_over_green": 1.0
+    },
+    "4": {
+     "cell_V": 3.55,
+     "red_mA_per_led": 14.6,
+     "green_mA_per_led": 14.6,
+     "red_cd": 29.9,
+     "green_cd": 29.9,
+     "red_over_green": 1.0
+    },
+    "6": {
+     "cell_V": 3.42,
+     "red_mA_per_led": 12.6,
+     "green_mA_per_led": 12.6,
+     "red_cd": 26.2,
+     "green_cd": 26.2,
+     "red_over_green": 1.0
+    },
+    "8": {
+     "cell_V": 3.24,
+     "red_mA_per_led": 10.1,
+     "green_mA_per_led": 10.1,
+     "red_cd": 21.5,
+     "green_cd": 21.5,
+     "red_over_green": 1.0
+    }
+   },
+   "mean_first_8h": {
+    "red_cd": 30.4,
+    "green_cd": 30.4,
+    "cell_mA": 356
+   },
+   "mean_cell_mA": 331,
+   "full_cell": {
+    "diode_drop_V": 0.0,
+    "red_resistor_W": 0.16,
+    "green_resistor_W": 0.16,
+    "diode_W": 0.0,
+    "worst_red_mA": 23.1,
+    "red_max_mA": 150,
+    "worst_green_mA": 23.1,
+    "green_max_mA": 150,
+    "switch_mA": 503
+   },
+   "cold_or_aged_cell_hours": 8.2
+  },
+  "stern_jtlms1_12": {
+   "label": "studied for stern (UX-19), not on the board: 12 OSRAM JTLMS1 3000 K white, 6 a face, on 4 x 10 ohm",
+   "hours_to_3V0": 10.7,
+   "meets_8h": true,
+   "start": {
+    "cell_mA": 464,
+    "red_mA_per_led": 38.7,
+    "green_mA_per_led": 38.7,
+    "red_cd": 37.2,
+    "green_cd": 37.2
+   },
+   "points": {
+    "0": {
+     "cell_V": 4.0,
+     "red_mA_per_led": 38.7,
+     "green_mA_per_led": 38.7,
+     "red_cd": 37.2,
+     "green_cd": 37.2,
+     "red_over_green": 1.0
+    },
+    "0.5": {
+     "cell_V": 3.9,
+     "red_mA_per_led": 35.7,
+     "green_mA_per_led": 35.7,
+     "red_cd": 34.6,
+     "green_cd": 34.6,
+     "red_over_green": 1.0
+    },
+    "2": {
+     "cell_V": 3.74,
+     "red_mA_per_led": 31.5,
+     "green_mA_per_led": 31.5,
+     "red_cd": 30.9,
+     "green_cd": 30.9,
+     "red_over_green": 1.0
+    },
+    "4": {
+     "cell_V": 3.59,
+     "red_mA_per_led": 27.2,
+     "green_mA_per_led": 27.2,
+     "red_cd": 27.0,
+     "green_cd": 27.0,
+     "red_over_green": 1.0
+    },
+    "6": {
+     "cell_V": 3.46,
+     "red_mA_per_led": 23.7,
+     "green_mA_per_led": 23.7,
+     "red_cd": 23.6,
+     "green_cd": 23.6,
+     "red_over_green": 1.0
+    },
+    "8": {
+     "cell_V": 3.33,
+     "red_mA_per_led": 20.2,
+     "green_mA_per_led": 20.2,
+     "red_cd": 20.3,
+     "green_cd": 20.3,
+     "red_over_green": 1.0
+    }
+   },
+   "mean_first_8h": {
+    "red_cd": 27.4,
+    "green_cd": 27.4,
+    "cell_mA": 333
+   },
+   "mean_cell_mA": 299,
+   "full_cell": {
+    "diode_drop_V": 0.0,
+    "red_resistor_W": 0.13,
+    "green_resistor_W": 0.13,
+    "diode_W": 0.0,
+    "worst_red_mA": 42.7,
+    "red_max_mA": 150,
+    "worst_green_mA": 42.7,
+    "green_max_mA": 150,
+    "switch_mA": 464
+   },
+   "cold_or_aged_cell_hours": 9.1
+  },
   "stern_lumileds_8": {
    "label": "studied for stern (UX-18), not on the board: 8 Lumileds 4000 K white, 4 a face, on 4 x 10 ohm",
    "hours_to_3V0": 9.7,

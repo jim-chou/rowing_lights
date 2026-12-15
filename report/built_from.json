@@ -1,5 +1,5 @@
 {
- "pdf": "3600cd34d2d3cdbd633a7702f62fdb119702ed6b",
+ "pdf": "bfb82620dde609f51866549222bb634ee71a581a",
  "designs": {
   "d18650": {
    "designs/d18650/combined/board.json": "1078f4ec4ea135c481733365d308764acba9f76f",
@@ -49,6 +49,7 @@
    "designs/updatedSimple/bow_smt/kicad/updatedSimple.kicad_pcb": "2a303e605c6e0dd24f96fcbbf44b3bf1bf64a973",
    "designs/updatedSimple/bow_smt/kicad/updatedSimple.kicad_sch": "cc5152ee62c85bf9e443b248db37e06389b7252a",
    "designs/updatedSimple/bowstern_smt/board.json": "55ece0e3cf380740e77d0c4c75cd9f28b901f95c",
+   "designs/updatedSimple/bowstern_smt/fab/bom.csv": "ad5d9dc14a49064b3b5e1bb90b14f5d93cc29117",
    "designs/updatedSimple/bowstern_smt/fab/jlcpcb/bom.csv": "8f856cc9d6a726d98f29ddd9738576360b7368a0",
    "designs/updatedSimple/bowstern_smt/fab/quote.md": "4403fe9b70b01128d272b23c19b89e79663c559e",
    "designs/updatedSimple/bowstern_smt/fab/render_battery_face.png": "8be146e764a23c3b6cdbb18a7753fe8ce93d67b6",
@@ -57,9 +58,9 @@
    "designs/updatedSimple/bowstern_smt/kicad/updatedSimple.kicad_sch": "14bcdb92fa5dac5a9019776492c67fade4c5aadb",
    "designs/updatedSimple/design.json": "28974c517e001f0fb9a8f9e622b9ad3f089462a8",
    "designs/updatedSimple/report/build_section.py": "c2e7320ca971e98c7d883ff570b1203d29bf0ea0",
-   "designs/updatedSimple/report/section.md": "63f967f767f31ea8372a628bd6a2ef278c25989c",
-   "designs/updatedSimple/review/REVIEWS.md": "91f5db9efbae8e40fd768c3f25f254761ec0de30",
-   "designs/updatedSimple/sim/results_runtime.json": "1f1617a6823fe2a188c3cc723dc23a8ee656b926"
+   "designs/updatedSimple/report/section.md": "a2590bd9dd2d4fad3f058ed75403392ac4ce6721",
+   "designs/updatedSimple/review/REVIEWS.md": "b3334f35c45ecd1761844de8bea33d9adfe6e590",
+   "designs/updatedSimple/sim/results_runtime.json": "6af7135e9155d461a5493ba6cbe0e2cee86035b6"
   }
  }
 }
