@@ -1,24 +1,24 @@
 ---
 doc: ai-human-review
 scope: common
-updated: 2026-12-14
+updated: 2026-12-15
 human_version: "AI-Human Review.pdf"
 generator: "python report/review_summary.py"
 ---
 
 # AI-Human Review
 
-49 sessions, Dec 5, 11:11 am to Dec 14, 11:44 pm, 2026
+49 sessions, Dec 5, 11:11 am to Dec 15, 9:57 am, 2026
 
 How Jim and the AI (Claude) worked together on the boat light boards: the major design changes, who waited for whom, and what the messages were for. Over the week the AI worked a little longer than it waited.
 
 | What | Amount |
 | --- | --- |
-| AI working, Jim possibly waiting | 71.7 h |
-| AI waiting, in gaps under 2 hours | 69.6 h |
-| Longer breaks (22, nine nights among them) | 87.2 h |
-| Typical AI turn / typical reply time | 36 s / 48 s |
-| Messages from Jim / AI turns | about 1,568 / 1,579 |
+| AI working, Jim possibly waiting | 72.1 h |
+| AI waiting, in gaps under 2 hours | 69.7 h |
+| Longer breaks (25, ten nights among them) | 97.0 h |
+| Typical AI turn / typical reply time | 36 s / 49 s |
+| Messages from Jim / AI turns | about 1,571 / 1,585 |
 
 **Contents**
 
@@ -28,7 +28,7 @@ How Jim and the AI (Claude) worked together on the boat light boards: the major 
 
 Dates and times are when each change was saved to the project.
 
-**Idea** says where each change came from: Human means Jim specified it, AI means an AI review raised it and Jim approved it, and Joint means one side set the need or found the fault and the other chose the form. Fable 5.2 sorted them from the messages and records: 26 human, 4 AI, 22 joint. It is a judgement, and a few could go either way.
+**Idea** says where each change came from: Human means Jim specified it, AI means an AI review raised it and Jim approved it, and Joint means one side set the need or found the fault and the other chose the form. Fable 5.2 sorted them from the messages and records: 26 human, 4 AI, 23 joint. It is a judgement, and a few could go either way.
 
 ### First board (preliminary design)
 
@@ -101,6 +101,7 @@ Dates and times are when each change was saved to the project.
 | Dec 14, 10:29 am | **One diode per USB socket** | Joint | As on the RowKraft board, plus a surge clamp on the charger input, on all three boards. Quotes for 10: $154.01 through-hole, $156.99 surface-mount, $139.63 bow/stern. |
 | Dec 14, 6:19 pm | **Bow/stern jumper on a standard header, moved up** | Human | J4 became a standard 2.54 mm right-angle header at 5:42 pm (Jim asked Gemini in Antigravity for a more common jumper), then moved 9.5 mm toward the top edge, as far as the cell's track allows, with BOW on the left and STERN on the right. |
 | Dec 14, 11:04 pm | **OSRAM red and green on the bow/stern board** | Joint | Jim asked for red always brighter than green, LEDs also sold in the US, and more light for about 6 hours on an aged cell. A Gemini Neon review recommended an OSRAM pair; Claude checked it, corrected its resistor values and changed the red feed diode to a Schottky so the colours fade together. Jim approved 6.8 and 43 ohm. Six OSRAM reds and six OSRAM greens, instead of six TUOZHAN reds and 12 greens. Calculated: 6.6 hours on an aged cell. Quote: $157.19 for 10. |
+| Dec 15, 7:55 am | **US parts list for the bow/stern board** | Joint | Jim asked for a second parts list that fits the same bare board, with every part but the cell sold in the US, preferably by DigiKey. Claude chose the parts, all 19 lines from DigiKey: other makers' charger chip, fuse, diodes and jumper header, and a different OSRAM white LED; the red and green LEDs, USB-C socket, switch and holder stay. No copper changed. Parts: $15.24 a board for 10. |
 
 ## Day by day
 
@@ -118,6 +119,7 @@ Dates and times are when each change was saved to the project.
 | Dec 12 | 183 | 7.5 h | 6.4 h | RowKraft board reverse-engineered, moved to KiCad 10, quoted and given stern, USB-C and switch variants. Parts and landed-cost reports. RowKraft tube measured and photographed. |
 | Dec 13 | 175 | 7.6 h | 4.0 h | Models on the measured tube. updatedSimple: charger changed twice, LEDs moved to the bow edge, labels and QR codes, and a bow-or-stern board. Faster light and heat scripts, and every script given help, a version and timing. US board makers priced. |
 | Dec 14 | 116 | 10.0 h | 2.9 h | updatedSimple boards renamed and restamped, six stronger reds on the bow/stern board, an Antigravity consistency check. Outside reviews moved into each design's folder, four Gemini reviews checked and their fixes made, one diode per USB socket, boards re-quoted. Preliminary design archived. Second Gemini Neon reviews of three designs, RowKraft USB-C parts priced at Mouser, branches and sessions tidied, and the bow/stern board's jumper put on a standard header and moved up. In the evening, the updatedSimple labels reworded and moved, the jumper moved clear of the cell holder's peg hole, a report section for updatedSimple, a check that the report matches the design, worktrees and pull requests made the rule, and OSRAM red and green LEDs on the bow/stern board after another Neon review, and a Neon review of its white LEDs. |
+| Dec 15 | 3 | 0.3 h | 0.1 h | To 9:57 am: the previous update of this review merged, and a US parts list for the bow/stern board, with a white LED that both JLCPCB and DigiKey stock. |
 
 ## What the messages were for
 
@@ -125,12 +127,12 @@ One goal per message, sorted by the AI after reading them, so the split is appro
 
 | Goal | Messages |
 | --- | --- |
-| Decisions and approvals | 292 |
+| Decisions and approvals | 293 |
 | Tools and housekeeping | 213 |
 | Layout and looks | 152 |
 | Documents, report, pictures | 152 |
 | Questions | 149 |
-| New needs | 140 |
+| New needs | 142 |
 | Unblocking the AI | 130 |
 | Checks and reviews | 123 |
 | Cost and parts | 122 |
@@ -145,10 +147,10 @@ One goal per message, sorted by the AI after reading them, so the split is appro
 
 ## Where Jim waited
 
-- Most turns were short: 940 took under a minute. But 205 turns of 5 minutes or more took 53.5 of the 72 hours.
+- Most turns were short: 942 took under a minute. But 206 turns of 5 minutes or more took 53.7 of the 72 hours.
 - The longest were an earlier update of this review, started by the idle hook at 12:52 pm on Dec 14 (319 min), the brightness and jumper study (108 min), turning the layout round (101 min), one on the evening of Dec 13 (94 min), matching the RowKraft switch model to the photos (83 min, in a side session) and one on Dec 6 (79 min).
 - Up to Dec 11, Jim was probably present for 24 to 33 of those hours, judged by how soon they replied.
-- 381 messages were sent while the AI was still working in some session.
+- 382 messages were sent while the AI was still working in some session.
 
 ## What held the AI up
 
