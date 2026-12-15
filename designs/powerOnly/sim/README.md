@@ -19,6 +19,6 @@ Run both again after a change to U4's parts (L2, D1, R11-R14, C12-C17), the cell
 - **Load step** of 0.2 to 0.4 A and back: 11.8 V at the lowest, 12.5 V at the highest. From 0.05 to 0.4 A on a full cell: 11.05 and 12.65 V.
 - **Ripple** 25 to 40 mV peak to peak, with ideal capacitors of 30 uF in all.
 - **Unequal cells.** With both protectors on, cells 0.1 V apart exchange about 0.4 A when fitted, 0.3 V about 1.1 A, 0.5 V about 1.8 A. At 0.9 V apart a protector trips at 3.2 A. Hence the note to fit cells within 0.1 V of each other.
-- **Run time** is in `../README.md`. It depends on an assumed loss sum for the converter (89 % from the cells to 12 V at 2.5 W) and an assumed constant-power light.
+- **Run time** is in `../README.md`. It depends on an assumed loss sum for the converter (89 % from the cells to 12 V at 2.5 W) and an assumed constant-power light. It counts down to 2.8 V at the converter, a little below the 2.9 V its datasheet rates it for (it switches off at about 2.5 V); little charge is left there.
 
 The time step in ngspice matters: at 60 ns the ripple came out seven times too large, so `boost.py` uses 15 ns.
