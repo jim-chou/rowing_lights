@@ -12,7 +12,8 @@ Render coordinates (mm): X forward (toward the LED edge), Y to port, Z up the tu
 Board plane Y = 0: board y -> Z = half_length - y, and board x -> X = x - centre_x when the optics block's
 "bow_edge" is "x_max" (USB-C end up, green F.Cu face to starboard), centre_x - x when it is "x_min"
 (the default; the preliminary board, whose real faces are mirrored: DA-27).
-Red is on the port face (B.Cu, +Y), green on the starboard face (F.Cu, -Y), white on both faces.
+Red is on the port face (B.Cu, +Y), green on the starboard face (F.Cu, -Y), white on both faces,
+each face's positions its own (they need not be back to back; optics.leds gives one list for both).
 The battery sits on the green face.
 
 Usage:  python common/render/light.py DESIGN    print the design's light as JSON; writes nothing
@@ -21,7 +22,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.1.1"
+VERSION = "0.2.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -103,19 +104,13 @@ def load(design, board="combined"):
     fwd = lambda x: sx * (x - xc)
     zpos = lambda y: hl - (y - oy)
     leds = {k: [tuple(p) for p in o["leds"][k]] for k in ("red", "green", "white")}
+    white = {+1: leds["white"], -1: leds["white"]}      # port, starboard face
     source = "board.json optics.leds"
     if o.get("refs") and bj.get("kicad"):
         pcb = (folder / board / bj["kicad"]).with_suffix(".kicad_pcb")
         if pcb.exists():
-            front = {k: pcb_positions(pcb, o["refs"][k]) for k in ("red", "green")}
-            front["white"] = pcb_positions(pcb, o["refs"]["white_starboard"])
-            back = pcb_positions(pcb, o["refs"]["white_port"])
-            if len(back) != len(front["white"]) or any(
-                abs(bx - fx) > 0.05 or abs(by - fy) > 0.05
-                for (bx, by), (fx, fy) in zip(sorted(back), sorted(front["white"]))
-            ):
-                raise SystemExit(f"{pcb}: the port and starboard white LEDs are not back to back")
-            leds = front
+            leds = {k: pcb_positions(pcb, o["refs"][k]) for k in ("red", "green")}
+            white = {+1: pcb_positions(pcb, o["refs"]["white_port"]), -1: pcb_positions(pcb, o["refs"]["white_starboard"])}
             source = f"{pcb.relative_to(ROOT).as_posix()} ({', '.join(o['refs']['red'][:1])} etc.)"
     f = o["flux_lm"]
     flux = {"red": f["red"], "green": f["green"], "white": f["white_per_face"]}
@@ -140,10 +135,10 @@ def load(design, board="combined"):
         n = len(leds[colour])
         spec["leds"] += [dict(X=fwd(x), Z=zpos(y), side=side, colour=colour, mode="nav", flux=flux[colour] / n)
                          for x, y in leds[colour]]
-    n = len(leds["white"])
     for side in (+1, -1):
+        n = len(white[side])
         spec["leds"] += [dict(X=fwd(x), Z=zpos(y), side=side, colour="white", mode="stern", flux=flux["white"] / n)
-                         for x, y in leds["white"]]
+                         for x, y in white[side]]
     if "battery_cylinder" in o:
         b = o["battery_cylinder"]
         spec["battery"] = {"shape": "cylinder", "X": fwd(b["x"]), "Y": -(BOARD_T / 2 + b["axis_height"]),

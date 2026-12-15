@@ -28,8 +28,9 @@ z up from the board's top face; KiCad reads VRML in units of 0.1 inch):
                                  Both drawn from the common 2835 outline (3.5 x 2.8 mm, 0.7-0.8 mm high): the
                                  cathode corner is chamfered and marked green at -x, the pad-1 (cathode) end of
                                  both footprints, so they are placed with rotation 0. Generated, not maker models.
-  LED_PLCC_2835_white.wrl        The same body with a yellow phosphor lens (ams OSRAM DURIS E 2835, GW JTLPS1.EM-KKLL-XX57-1,
-                                 3000 K, C5220765, D28-D51 of the bow/stern board on footprint LED_SMD:LED_PLCC_2835).
+  LED_PLCC_2835_white.wrl        The same body with a yellow phosphor lens (ams OSRAM GW JTLMS1.EM, 3000 K, C17215415,
+                                 the 12 fitted whites of the bow/stern board on footprint LED_SMD:LED_PLCC_2835;
+                                 drawn for the GW JTLPS1.EM, C5220765, fitted until 2026-12-15, same outline).
   Fuse_1812_4532Metric.wrl       1812 PTC fuse, 4.5 x 3.2 x 1.0 mm, green body and tinned ends (Littelfuse
                                  1812L200/16GR, C18198340, F1); the height is a typical value, not checked against
                                  the datasheet's maximum. Generated, not a maker model.

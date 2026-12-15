@@ -6,9 +6,9 @@
 	(paper "A3")
 	(title_block
 		(title "updatedSimple bow/stern light - surface-mount")
-		(date "2026-12-14")
+		(date "2026-12-15")
 		(rev "A")
-		(comment 1 "18650; jumper J4: bow 6 red + 6 green, stern 24 white; see README")
+		(comment 1 "18650; jumper J4: bow 6 red + 6 green, stern 12 white; see README")
 	)
 	(lib_symbols
 		(symbol "Battery_Management:MCP73831-2-OT"
@@ -4265,6 +4265,17 @@
 		)
 		(uuid "09dc01fb-db62-4efd-9e04-da5f08532bf2")
 	)
+	(text "STARBOARD - 6 x OSRAM green 2835 (C17637249) on the battery face (B.Cu), outer column:\ntwo banks of three, one 43R 2010 resistor each. D14-D19, level with the reds; D1-D6 not fitted."
+		(exclude_from_sim no)
+		(at 235 36.5 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left bottom)
+		)
+		(uuid "41d08b22-7582-4883-957f-99a26029b174")
+	)
 	(text "USB-C sockets J2 (with R5, R6) and J3 (spare, with R13, R14).\nR5, R6, R13, R14: 5.1k Rd on CC so a USB-C source turns VBUS on"
 		(exclude_from_sim no)
 		(at 12.7 92.71 0)
@@ -4275,17 +4286,6 @@
 			(justify left bottom)
 		)
 		(uuid "52fa0dfc-253c-4a64-9655-1837960aca51")
-	)
-	(text "STARBOARD - 6 x OSRAM green 2835 (C17637249) on the battery face (B.Cu), outer column:\ntwo banks of three, one 43R 2010 resistor each. D14-D19 not fitted."
-		(exclude_from_sim no)
-		(at 235 36.5 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left bottom)
-		)
-		(uuid "6eecd908-f009-430b-898f-46569c17cd62")
 	)
 	(text "PORT - 6 x OSRAM red 2835 (C17189008) on the USB face (F.Cu), outer column:\ntwo banks of three, one 6R8 2010 resistor each, fed through D27 (SS54)\nso red dims with the cell at the same rate as green. D20-D25 not fitted."
 		(exclude_from_sim no)
@@ -4342,7 +4342,7 @@
 		)
 		(uuid "99985b49-0acf-42f2-9433-e1550f76374c")
 	)
-	(text "STERN - 24 x OSRAM white 2835, 3000 K (C5220765), inner column on both faces: four banks of six, one 10R 2010 resistor each, no series diode.\nR9, R10 with D28-D39 on the USB face (F.Cu); R11, R12 with D40-D51 on the battery face (B.Cu). Lit only with J4's cap on pins 1-2."
+	(text "STERN - 12 x OSRAM white 2835, 3000 K (C17215415), inner column on both faces: four banks of three, one 10R 2010 resistor each, no series diode.\nR9, R10 with even D28-D38 on the USB face (F.Cu); R11, R12 with even D40-D50, level with them, on the battery face (B.Cu). Odd D29-D51 not fitted. Lit only with J4's cap on pins 1-2."
 		(exclude_from_sim no)
 		(at 25 207 0)
 		(effects
@@ -4351,7 +4351,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "aee54f26-d4b9-4864-8b00-04daefb49509")
+		(uuid "beacfb4c-8533-43cc-993f-9fdef04b6aef")
 	)
 	(text "Same-named labels are connected.  Net names: VBUS, BAT_RAW (cell +), VBAT (after the fuse), VSW (switched),\nVBOW (J4 pin 3: bow), VWHT (J4 pin 1: stern), VRED (after D27), GND, PROG, CHG_STAT, CHG_A,\nGRN_A, GRN_B, RED_A, RED_B, WHT_A to WHT_D (A, C = rows 1-6 from the top; B, D = rows 7-12)"
 		(exclude_from_sim no)
@@ -7693,7 +7693,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "0ba4cefa-7aef-47c7-8a29-6c67c2acd6ac")
 		(property "Reference" "D47"
 			(at 236.22 234.95 0)
@@ -8490,7 +8490,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "26ddec33-8557-4e9c-972e-5dcabb6383be")
 		(property "Reference" "D6"
 			(at 377 58.73 0)
@@ -8654,7 +8654,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "2f92b56f-550d-4de7-abc0-28a033675239")
 		(property "Reference" "D49"
 			(at 251.46 234.95 0)
@@ -8733,7 +8733,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "318e02f4-187a-4ab9-b3d5-07d3310476c1")
 		(property "Reference" "D43"
 			(at 187.96 234.95 0)
@@ -8812,7 +8812,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "32bb6af5-f6ba-4e3a-9e77-d13cbfd5490b")
 		(property "Reference" "D14"
 			(at 264.16 83.82 0)
@@ -9003,7 +9003,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "378d131a-6f6f-491e-a126-b4f7884af8e5")
 		(property "Reference" "D41"
 			(at 172.72 234.95 0)
@@ -9325,7 +9325,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "52981531-c6c6-497d-920b-ee9f4cfebb0b")
 		(property "Reference" "D4"
 			(at 333 58.73 0)
@@ -9486,7 +9486,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "55432e59-2c3f-4fbc-8a35-d2f8dbcfb108")
 		(property "Reference" "D39"
 			(at 139.7 234.95 0)
@@ -9773,7 +9773,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "6971ec02-9a00-40c6-aee7-48cd156f9d6f")
 		(property "Reference" "D1"
 			(at 267 58.73 0)
@@ -10000,7 +10000,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "6f2bd8f8-bede-404a-ac24-1a3572a2f50a")
 		(property "Reference" "D51"
 			(at 266.7 234.95 0)
@@ -10385,7 +10385,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "78224ebf-fe4f-4eb2-aaf3-604f6e46ad36")
 		(property "Reference" "D16"
 			(at 309.88 83.82 0)
@@ -10543,7 +10543,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "7ad54cef-6a1c-4522-aa7b-3127e7ec759f")
 		(property "Reference" "D29"
 			(at 45.72 234.95 0)
@@ -10780,7 +10780,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "823ea3ce-d076-4b0a-8e99-7a3d6e32b5ba")
 		(property "Reference" "D33"
 			(at 76.2 234.95 0)
@@ -10859,7 +10859,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "84a2d561-92e7-4bf2-9195-51ed1adb36d8")
 		(property "Reference" "D5"
 			(at 355 58.73 0)
@@ -11952,7 +11952,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "b544dd97-34e1-447e-b61d-305cf78e3e5e")
 		(property "Reference" "D37"
 			(at 124.46 234.95 0)
@@ -12258,7 +12258,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "bfaba767-82ce-4563-b0ec-b26a5463e8db")
 		(property "Reference" "D17"
 			(at 331.47 83.82 0)
@@ -12659,7 +12659,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "c4ca247a-d478-43a6-be06-b8dd4f8d69cb")
 		(property "Reference" "D15"
 			(at 287.02 83.82 0)
@@ -12817,7 +12817,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "c70e4e7e-05f2-4224-9b40-09a6daa3bc32")
 		(property "Reference" "D19"
 			(at 374.65 83.82 0)
@@ -13054,7 +13054,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "cb57c564-0030-417a-8dcb-579f6cd2460d")
 		(property "Reference" "D35"
 			(at 109.22 234.95 0)
@@ -13406,7 +13406,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "d5086aec-bbcd-4b8e-a483-e0a25ca11b49")
 		(property "Reference" "D3"
 			(at 311 58.73 0)
@@ -13488,7 +13488,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "d77f69ec-224a-474e-aca7-0523555dfe9e")
 		(property "Reference" "D45"
 			(at 203.2 234.95 0)
@@ -13646,7 +13646,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "db2f097b-9130-458c-b880-dfdb1d666459")
 		(property "Reference" "D31"
 			(at 60.96 234.95 0)
@@ -13916,7 +13916,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "e2a18adc-38bf-41d2-8245-b0d116e32ca1")
 		(property "Reference" "D18"
 			(at 353.06 83.82 0)
@@ -14538,7 +14538,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "f973115e-a8a5-4577-8879-24213d65b171")
 		(property "Reference" "D2"
 			(at 289 58.73 0)
