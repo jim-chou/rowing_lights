@@ -1,6 +1,6 @@
 # Designs
 
-Each folder here is one alternative design of the light set. Every alternative has three boards: a combined board that works as either light, and separate nav and stern boards.
+Each folder here is one alternative design of the light set. The `d18650` and `preliminary` alternatives use three board folders (`combined`, `nav`, `stern`); the others have their own board folders as listed in the table below.
 
 ```
 designs/<alternative>/

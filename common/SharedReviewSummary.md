@@ -1,7 +1,7 @@
 ---
 doc: design-reviews-summary
 scope: common
-updated: 2026-12-14
+updated: 2026-12-15
 human_version: "Shared Review Summary.pdf"
 generator: "python report/review_summary.py"
 ---
