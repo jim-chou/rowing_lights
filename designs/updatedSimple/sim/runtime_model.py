@@ -26,10 +26,9 @@ for comparison.
 and on pins 1-2. It has no mode resistors: every bank has its own resistor. Bow (since the evening of
 2026-12-14, UX-17): 6 OSRAM red (C17189008), two banks of three on 6.8 ohm after D27 (an SS54), and 6 OSRAM green
 (C17637249), two banks of three on 43 ohm; D14-D25 not fitted. Before: 6 TUOZHAN red on 2 x 6.8 ohm after an M7 and 12
-TOGIALED green on 2 x 10 ohm. Stern: 24 ams OSRAM DURIS E 2835 3000 K (C5220765, the d18650 board's
-white), 12 a face, no diode; the "red" columns are the USB face and the "green" ones the battery face (the same
-LEDs). Its curve is the 4000 K part's (same series, same typical 3.05 V at 150 mA); its flux is 64-88 lm at
-150 mA (groups KK-LL), the middle taken as typical.
+TOGIALED green on 2 x 10 ohm. Stern (since 2026-12-15, UX-19): 12 ams OSRAM GW JTLMS1.EM 3000 K
+(C17215415), 6 a face, four banks of three on 10 ohm, no diode; before, 24 GW JTLPS1.EM (C5220765). The "red"
+columns are the USB face and the "green" ones the battery face (the same LEDs).
 All light figures are for 25 C chips; red loses more than green as it warms (README, "Red brighter than green").
 A variant that reaches 3.0 V before 8 hours gets one more point, at the hour it stops.
 """
@@ -37,7 +36,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.12.0"
+VERSION = "0.13.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -142,12 +141,12 @@ LEDS = {
     "lumileds_he_4000": dict(curve=(2.503, 0.0313, 1.169), cd150=(11.78, 12.67, 12.67), max_mA=240, low_dvf=-0.17,
                              rel_flux=((0, 0), (30, 0.47), (65, 1.0), (100, 1.52), (120, 1.81), (240, 3.46)),
                              part="Lumileds L128-4070HA35000H1 (not at JLCPCB)"),
-    # the successor of the white on the board: 68-80 lm and 2.96 V typ at 150 mA (maker's page, Mouser); its graphs were not
+    # the successor of the JTLPS1, the board's white until 2026-12-15: 68-80 lm and 2.96 V typ at 150 mA (maker's page, Mouser); its graphs were not
     # read, so it has the JTLPS1's curve moved down 0.09 V and the JTLPS1's relative flux (guessed)
     "osram_white_jtlps3": dict(curve=(2.359, 0.09, 1.0), cd150=(21.6, 23.55, 25.5), max_mA=250, low_dvf=-0.35,
                                rel_flux=((0, 0), (10, 0.08), (50, 0.375), (100, 0.70), (150, 1.0), (200, 1.28), (250, 1.54)),
                                part="ams OSRAM GW JTLPS3.EM-KLKN-XX37-1, 3000 K (not at JLCPCB)"),
-    # the US parts list's white (UX-19, bowstern_smt/fab/bom.csv), sold by both JLCPCB and DigiKey. GW JTLMS1.EM datasheet 1.11,
+    # the bow/stern board's white since 2026-12-15 (UX-19), in both parts lists, sold by JLCPCB and DigiKey. GW JTLMS1.EM datasheet 1.11,
     # 2023-03-21: 25.5-33 lm at 60 mA as a Lambert emitter, the middle taken; 2.80/2.95/3.30 V at 60 mA; voltage graph (2.64 V at
     # 10 mA, 2.79 V at 30 mA, 3.15 V at 100 mA) and relative-flux graph read by eye. Rated 10-150 mA. "cd150" here is at 60 mA.
     "osram_white_jtlms1": dict(curve=(2.4121, 0.0803, 3.5315), cd150=(8.12, 9.31, 10.50), max_mA=150, low_dvf=-0.15,
@@ -163,12 +162,12 @@ VARIANTS = {
                         diode="1N4001", label="through-hole board as JLCPCB can fit it: TOGIALED straw-hat green (C331033) in place of the Cree"),
     "bowstern_bow": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("osram_red", 3, 2, 6.8), green=("osram_green_2835", 3, 2, 43.0),
                          diode="SS54", label="bow/stern board, J4 on pins 2-3 (bow): 6 OSRAM red on 2 x 6.8 ohm after D27 (SS54), 6 OSRAM 2835 green on 2 x 43 ohm"),
-    "bowstern_stern": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("osram_white_3000", 6, 2, 10.0), green=("osram_white_3000", 6, 2, 10.0),
-                           diode=None, label="bow/stern board, J4 on pins 1-2 (stern): 24 OSRAM 3000 K white, 12 a face, on 4 x 10 ohm, no diode"),
-    "stern_us": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("osram_white_jtlms1", 6, 2, 10.0), green=("osram_white_jtlms1", 6, 2, 10.0),
-        diode=None, label="bow/stern board with the US parts list (UX-19), stern: 24 OSRAM JTLMS1 3000 K white, 12 a face, on 4 x 10 ohm"),
-    "stern_jtlms1_12": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("osram_white_jtlms1", 3, 2, 10.0), green=("osram_white_jtlms1", 3, 2, 10.0),
-        diode=None, label="studied for stern (UX-19), not on the board: 12 OSRAM JTLMS1 3000 K white, 6 a face, on 4 x 10 ohm"),
+    "bowstern_stern": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("osram_white_jtlms1", 3, 2, 10.0), green=("osram_white_jtlms1", 3, 2, 10.0),
+                           diode=None, label="bow/stern board, J4 on pins 1-2 (stern): 12 OSRAM JTLMS1 3000 K white, 6 a face, on 4 x 10 ohm, no diode (UX-19)"),
+    "stern_jtlps1_24": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("osram_white_3000", 6, 2, 10.0), green=("osram_white_3000", 6, 2, 10.0),
+                            diode=None, label="bow/stern board until 2026-12-15, stern: 24 OSRAM JTLPS1 3000 K white, 12 a face, on 4 x 10 ohm"),
+    "stern_jtlms1_24": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("osram_white_jtlms1", 6, 2, 10.0), green=("osram_white_jtlms1", 6, 2, 10.0),
+                            diode=None, label="studied for stern (UX-19), not on the board: 24 OSRAM JTLMS1 3000 K white, 12 a face, on 4 x 10 ohm"),
     "stern_lumileds_8": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("lumileds_he_4000", 2, 2, 10.0), green=("lumileds_he_4000", 2, 2, 10.0),
                              diode=None, label="studied for stern (UX-18), not on the board: 8 Lumileds 4000 K white, 4 a face, on 4 x 10 ohm"),
     "stern_jtlps3_8": dict(cap=CAP_MAH, r=R_CELL + R_FUSE + R_SWITCH, red=("osram_white_jtlps3", 2, 2, 9.1), green=("osram_white_jtlps3", 2, 2, 9.1),

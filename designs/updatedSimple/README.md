@@ -8,7 +8,7 @@ Three boards:
 | --- | --- |
 | `bow/` | Through-hole: Cree 5 mm oval LEDs, axial resistors, the MPD holder. For hand soldering, or JLCPCB's through-hole assembly |
 | `bow_smt/` | Board variant with surface-mount LEDs, resistors, capacitors, diodes and fuse, for JLCPCB assembly, and two jumpers for a 4-hour and an 8-hour mode (since 2026-12-13, below). The switch and the cell holder are still fitted by hand: no surface-mount holder is specified for protected cells |
-| `bowstern_smt/` | Board variant of `bow_smt` that is the bow light or the stern light, by one jumper: six OSRAM red and six OSRAM green LEDs (2026-12-14, UX-17), plus 24 white ones, and no 4-hour / 8-hour jumpers (2026-12-13, "Bow or stern by a jumper" below) |
+| `bowstern_smt/` | Board variant of `bow_smt` that is the bow light or the stern light, by one jumper: six OSRAM red and six OSRAM green LEDs (2026-12-14, UX-17), plus 12 white ones (2026-12-15, UX-19; 24 before), and no 4-hour / 8-hour jumpers (2026-12-13, "Bow or stern by a jumper" below) |
 
 ## What changed from RowKraft
 
@@ -46,7 +46,8 @@ From `sim/runtime_model.py` (`sim/results_runtime.json`), +/-15 %. Intensity is 
 | `bowstern_smt`, jumper on bow (6 OSRAM red on 2 x 6.8 ohm after D27, an SS54; 6 OSRAM green on 2 x 43 ohm; since the evening of 2026-12-14, UX-17) | 549 mA | 7.8 | 27.9 / 17.8 cd at 6 h | 19.5 / 12.2 cd at 6 h |
 | `bowstern_smt`, jumper on bow, earlier on 2026-12-14 (6 TUOZHAN red on 2 x 6.8 ohm after an M7, 12 TOGIALED green on 2 x 10 ohm; green on its datasheet curve, UR-13) | 580 mA | 8.6 | 15.2 / 5.7 cd | 23.0 / 10.0 cd |
 | `bowstern_smt`, jumper on bow, before 2026-12-14 (12 OSRAM red, 10 ohm per bank of six) | 443 mA | 11.5 | 15.9 / 9.1 cd | 18.6 / 9.6 cd |
-| `bowstern_smt`, jumper on stern (24 OSRAM 3000 K white, 10 ohm per bank of six, no diode; white, both columns) | 499 mA | 9.9 | 46.3 / 23.2 cd per face | (same LEDs) |
+| `bowstern_smt`, jumper on stern (12 OSRAM JTLMS1 3000 K white, 10 ohm per bank of three, no diode; white, both columns; since 2026-12-15, UX-19) | 464 mA | 10.7 | 37.2 / 20.3 cd per face | (same LEDs) |
+| `bowstern_smt`, jumper on stern, before 2026-12-15 (24 OSRAM JTLPS1 3000 K white, 10 ohm per bank of six) | 499 mA | 9.9 | 46.3 / 23.2 cd per face | (same LEDs) |
 | RowKraft bow build (33 and 47 ohm, 1000 mAh) | 87 mA | 15.6 | 6.7 / 5.1 cd | 7.0 / 4.2 cd |
 | RowKraft as photographed (15 and 27 ohm) | 180 mA | 7.3 | 13.9 cd at the start | 6.6 cd at the start |
 
@@ -73,24 +74,24 @@ The surface-mount board has a 4-hour mode about twice as bright as its 8-hour mo
 One board for both lights, in place of a separate stern parts list. It is a board variant of `bow_smt` (`variant_of` in its `board.json`), with the same outline, charger, fuse, switch, holder and USB sockets.
 
 - **The jumper.** J4, a 3-pin 2.54 mm right-angle header (C5242196; 2 mm, C917590, before 2026-12-14), beside the LEDs on the USB face, its pins pointing at the top edge (the USB end) so the cap goes on from the lid end (turned on 2026-12-14; it pointed across the board before). Its middle pin is the switched cell (VSW). Seen from the USB face with the top edge up, BOW is the left pair and STERN the right (swapped on 2026-12-14): a cap on pins 2-3, the pair marked BOW, feeds the red and green LEDs; on pins 1-2, marked STERN, the white ones. Since 2026-12-14 it stands 9.5 mm nearer the top edge (pads at y 94.5), as far as it goes before its pin tips (y 82.0) reach the VBAT track at y 81.5; and 2 mm nearer the LEDs (centre x 127), so that pin 1 clears BT1's 3.2 mm peg hole at (133.5, 87.1) by 2.0 mm in plan and the header's body by 1.1 mm, in case the holder's peg comes through the board. Pad 3 sits on the VBOW track at x 124.2. With no cap nothing lights. Only one set can be lit. There are no 4-hour / 8-hour jumpers on this board: one jumper only.
-- **White LEDs.** 24 ams OSRAM DURIS E 2835, 3000 K (GW JTLPS1.EM-KKLL-XX57-1, C5220765, the d18650 board's white, about $0.03 each), 12 on each face. Its large pad is the cathode, so it takes KiCad's `LED_PLCC_2835` as it is. Both faces are lit because the faces point abeam: the stern light's 135 degree arc is centred on the LED edge, pointing aft, and needs both. It also shows forward, except where the holder is in the way, which a stern light on a rowing shell may do (it is then an all-round white).
-- **Where the LEDs stand.** On each face the colour LEDs are now one column, the outer one (x 107.4, 7.4 mm from the edge), and the whites the inner one (x 112.47), 12 rows at 7.1 mm on both. `bow_smt` staggers red and green between the two columns, which it inherited from the through-hole board's hole spacing; with whites in the same rows a stagger would make the colour and white anode rails cross on both layers. So six LEDs of each colour moved out (D20-D25, D14-D19). The colours have the edge because dead ahead is the bow light's weakest bearing, and the white has light to spare. Since 2026-12-14 only six reds (D7-D12) and six greens (D1-D6) are fitted, in alternate rows, so no row has both; D14-D25 keep their pads, not fitted (below).
+- **White LEDs (2026-12-15, UX-19, user decision).** 12 ams OSRAM GW JTLMS1.EM-GVH3-XX57-1-60-R33, 3000 K (C17215415, about $0.02 each at JLCPCB; also at DigiKey), 6 on each face: D28-D38 even on the USB face, D40-D50 even on the battery face (UX-20; D41-D51 odd for a few hours before), so each white has one at the same height on the other face. Those are the rows whose red or green position is empty, so no colour LED stands between a lit white and the edge. The other 12 positions keep their pads, not fitted. Until then it was 24 GW JTLPS1.EM-KKLL-XX57-1 (C5220765, the d18650 board's white), which Mouser lists as obsolete. Its large pad is the cathode, so it takes KiCad's `LED_PLCC_2835` as it is. Both faces are lit because the faces point abeam: the stern light's 135 degree arc is centred on the LED edge, pointing aft, and needs both. It also shows forward, except where the holder is in the way, which a stern light on a rowing shell may do (it is then an all-round white).
+- **Where the LEDs stand.** On each face the colour LEDs are now one column, the outer one (x 107.4, 7.4 mm from the edge), and the whites the inner one (x 112.47), 12 rows at 7.1 mm on both. `bow_smt` staggers red and green between the two columns, which it inherited from the through-hole board's hole spacing; with whites in the same rows a stagger would make the colour and white anode rails cross on both layers. So six LEDs of each colour moved out (D20-D25, D14-D19). The colours have the edge because dead ahead is the bow light's weakest bearing, and the white has light to spare. Since 2026-12-14 only six of each are fitted. **Red and green are at the same heights, and so are the whites of the two faces (2026-12-15, UX-20, user request):** reds D7-D12 and greens D14-D19 back to back in rows 2, 4, 6, 8, 10 and 12 from the top, whites D28-D38 and D40-D50 (even) back to back in rows 1, 3, 5, 7, 9 and 11. D1-D6, D20-D25 and the odd ones of D29-D51 keep their pads, not fitted. From UX-17 to UX-20 the greens were on D1-D6, 7.1 mm above the reds. No copper moved, and every resistor still feeds three LEDs.
 - **Feeds.** Bow: pin 3 (VBOW; pin 1 before 2026-12-14) goes straight to the green resistors and through D27 (SS54; an M7 before UX-17) to the red ones, so red still dims with the cell at green's rate. Stern: pin 1 (VWHT; pin 3 before 2026-12-14) goes to the white resistors with no diode, since there is no second colour to match.
-- **Red and green LEDs (evening of 2026-12-14, UX-17, user decision).** Six ams OSRAM reds (GR JTLPS1.23-G7H4-45-1-150-R33, C17189008; D7-D12) and six ams OSRAM greens (GT JTLPS1.13-KKLN-25-1-150-R33, C17637249; D1-D6), two banks of three of each. Same footprints (red's large pad the anode, green's the cathode), so no copper moved; D14-D19 are now DNP like D20-D25. `cpl.csv`: the reds went back to 180, as on `bow_smt`, the greens stay at 0. Both follow from JLCPCB's library footprints (the OSRAM red's large pad is on the other side from the TUOZHAN's, the OSRAM green's on the same side as the TOGIALED's); not yet seen in the placement preview. Why these: "Red brighter than green" below.
+- **Red and green LEDs (evening of 2026-12-14, UX-17, user decision).** Six ams OSRAM reds (GR JTLPS1.23-G7H4-45-1-150-R33, C17189008; D7-D12) and six ams OSRAM greens (GT JTLPS1.13-KKLN-25-1-150-R33, C17637249; D1-D6 then, D14-D19 since UX-20), two banks of three of each. Same footprints (red's large pad the anode, green's the cathode), so no copper moved; D14-D19 became DNP like D20-D25 (D1-D6 in their place since UX-20). `cpl.csv`: the reds went back to 180, as on `bow_smt`, the greens stay at 0. Both follow from JLCPCB's library footprints (the OSRAM red's large pad is on the other side from the TUOZHAN's, the OSRAM green's on the same side as the TOGIALED's); not yet seen in the placement preview. Why these: "Red brighter than green" below.
 - **Red LEDs before that (2026-12-14, UX-14).** Six TUOZHAN S2-2835SRTA-150mA (C2827313, the d18650 board's red, $0.057 each) in place of twelve OSRAM GR JTLPS1.23 ($0.21 each at JLCPCB): D7-D12, two banks of three, about 60 mA each, where the twelve OSRAMs ran at 22.5 mA. Same footprint (`LED_PLCC_2835_REV`, large pad the anode), so no copper moved; D20-D25 are marked DNP in the schematic and on the board, and their rows left `bom.csv` and `cpl.csv`. 625-632 nm, inside the COLREG red. Its `cpl.csv` rows are KiCad's rotation plus 180 (0), checked in JLCPCB's preview. Fewer, brighter LEDs give about the same red for the same current in the model, but from six points 14.2 mm apart instead of twelve at 7.1 mm, and one failed LED takes a third of its bank's light.
-- **Resistors.** All 1 % 2010, 0.75 W: R2, R7 (red) 6.8 ohm (FOJAN FRC2010F6R80TS, C3013311); R1, R8 (green) 43 ohm (FOJAN FRC2010F43R0TS, C7467404; 10 ohm before UX-17); R9-R12 (white) 10 ohm (FOJAN FRC2010F10R0TS, C2999588). Until 2026-12-14 all eight were 10 ohm, one part number. For the TUOZHAN reds, 6.8 ohm came from the model with a forward-voltage curve read off the TUOZHAN datasheet's graph (about 1.95 V at 60 mA); the generic red curve the model had used for this part sits 0.4 V higher and pointed to 4.7 ohm, which would run the reds at 82 mA and miss 8 hours on an aged cell.
+- **Resistors.** All 1 % 2010, 0.75 W: R2, R7 (red) 6.8 ohm (FOJAN FRC2010F6R80TS, C3013311); R1, R8 (green) 43 ohm (FOJAN FRC2010F43R0TS, C7467404; 10 ohm before UX-17); R9-R12 (white) 10 ohm (FOJAN FRC2010F10R0TS, C2999588), one per three whites since UX-19. Until 2026-12-14 all eight were 10 ohm, one part number. For the TUOZHAN reds, 6.8 ohm came from the model with a forward-voltage curve read off the TUOZHAN datasheet's graph (about 1.95 V at 60 mA); the generic red curve the model had used for this part sits 0.4 V higher and pointed to 4.7 ohm, which would run the reds at 82 mA and miss 8 hours on an aged cell.
 
 From `sim/runtime_model.py` (`bowstern_bow`, `bowstern_stern`), on the 3350 mAh cell:
 
 | | Bow | Stern |
 | --- | --- | --- |
-| Cell current, full cell | 549 mA | 499 mA |
-| Hours to 3.0 V (on 85 % of the capacity) | 7.8 (6.6) | 9.9 (8.4) |
-| Per LED, full cell | red 78.7 mA, green 12.8 mA | 20.8 mA |
-| Worst LED, low-voltage batch (rating) | red 88.7 mA (200), green 14.4 mA (200) | 25.9 mA (250) |
-| One face, start / 6 h (bow), 8 h (stern) | red 27.9 / 17.8 cd, green 19.5 / 12.2 cd | 46.3 / 23.2 cd |
+| Cell current, full cell | 549 mA | 464 mA |
+| Hours to 3.0 V (on 85 % of the capacity) | 7.8 (6.6) | 10.7 (9.1) |
+| Per LED, full cell | red 78.7 mA, green 12.8 mA | 38.7 mA |
+| Worst LED, low-voltage batch (rating) | red 88.7 mA (200), green 14.4 mA (200) | 42.7 mA (150) |
+| One face, start / 6 h (bow), 8 h (stern) | red 27.9 / 17.8 cd, green 19.5 / 12.2 cd | 37.2 / 20.3 cd |
 | One face, at 3.0 V | red 13.2 cd, green 8.9 cd (7.8 h) | |
-| Each resistor, full cell (rated 0.75 W) | red 0.38 W, green 0.06 W | 0.16 W |
+| Each resistor, full cell (rated 0.75 W) | red 0.38 W, green 0.06 W | 0.13 W |
 
 - **The LEDs before UX-17, with the green's datasheet curve (2026-12-14, UR-13):** the 2835 green comes out brighter than the generic curve made it, so red is only 0.57-0.66 of green over 8 hours, past the 1.25x match, and the cell gives 8.6 hours to 3.0 V (7.3 on an 85 % cell), short of 8. On that curve 18 ohm in place of 10 for the green banks would match (red 0.88-1.02 of green, 9.9 hours, 7.3 cd red at 8 hours). Not changed: measure the green first. The rest of this paragraph is from the generic curve.
 - **Options studied for the bow setting (2026-12-14, UX-16). None was adopted; the board changed later that evening (UX-17, below).** `sim/runtime_model.py`'s method, +/-15 %, bare LEDs, green on its datasheet curve. "Margin" is how far one red's forward voltage can be below the others in its bank before it passes its rating on a full cell.
@@ -125,29 +126,30 @@ From `sim/runtime_model.py` (`bowstern_bow`, `bowstern_stern`), on the 3350 mAh 
   - Sharing: one red 0.10 V below its bank takes 114 mA, 0.20 V below 151 mA (rating 200).
   - Part spread: the dimmest red group with the brightest green one gives 0.63 of these ratios, so no balanced value is safe for every batch. Measure red against green on the first boards and change R1, R8 if needed.
   - The greens run at 13 mA falling to 6, from about the third hour under the 10 mA minimum in their datasheet: they may match each other less well there, and their colour is some nm longer than 525 nm, further outside the COLREG green.
-  - US stock, Mouser, 2026-12-14: red 43,425, green 29,559, $0.33 each ($0.16 at 100). JLCPCB: 12,044 and 10,167. The LEDs cost about $2.77 a board against $0.95 before (10 boards), the whole board $1.76 more, $0.12 of it J4's 2.54 mm header: $157.19 for 10, quoted 2026-12-14 23:40, with the LEDs' directions checked in the preview (`bowstern_smt/fab/quote.md`).
+  - US stock, Mouser, 2026-12-14: red 43,425, green 29,559, $0.33 each ($0.16 at 100). JLCPCB: 12,044 and 10,167. The LEDs cost about $2.77 a board against $0.95 before (10 boards), the whole board $1.76 more, $0.12 of it J4's 2.54 mm header: $157.19 for 10, quoted 2026-12-14 23:40 ($154.54 since UX-19), with the LEDs' directions checked in the preview (`bowstern_smt/fab/quote.md`).
   - A legal green would need a new footprint: the review names ams OSRAM's 495 nm SYNIOS P2222 (C45579806, also at Mouser). Not studied here.
   - Full review and check: `review/antigravity_review_response.md`, AG-169 to AG-175.
 - Bow, with the six TUOZHAN reds, on the old generic green curve (2026-12-14): red 0.85-0.91 of green over the 8 hours. The cheaper red draws more current for its light, so the cell runs down faster: 530 mA against 443 mA with the twelve OSRAMs, 9.8 hours to 3.0 V against 11.5, and at 8 hours 7.1 cd red and 7.8 cd green against 9.1 and 9.6 (about a fifth less). Still 8.3 hours on a cell at 85 % of its capacity. The red's brightness is the datasheet's 16-24 lm at 150 mA taken as linear in current, as d18650 does; at 60 mA real LEDs give a little more per mA than that.
 - With the twelve OSRAMs it was `bow_smt`'s 8-hour mode within a few percent, by other resistors: 10 ohm per bank where that board has 3.9 + 2.7 x 2 and 1.5 + 3.9 x 2, red and green within 1.16x.
-- Stern: 10 ohm leaves 8.4 hours on a cell at 85 % of its capacity; a lower value would be brighter and fall short of 8 hours on an aged cell. Astern, where each face is seen edge on, d18650's tube study found roughly a third of one face's on-axis sum: about 8 cd at 8 hours, against the 4.3 cd a 2 nm light needs. That ratio is d18650's, not worked out for this board.
+- Stern (since UX-19): 10 ohm leaves 9.1 hours on a cell at 85 % of its capacity, an hour more than the 8 asked for. Astern, where each face is seen edge on, d18650's tube study found roughly a third of one face's on-axis sum: about 7 cd at 8 hours, against the 4.3 cd a 2 nm light needs. That ratio is d18650's, not worked out for this board.
 
-- **Fewer whites, sold in the USA (2026-12-14, UX-18): studied, not on the board.** The present white is obsolete at Mouser. For 8 hours on an aged cell, 8 Lumileds L128-4070HA35000H1 (4000 K, 113,968 at Mouser) on the 10 ohm resistors already fitted run 8.2 h aged and give 32.9 cd a face over those 8 hours, against 31.2 cd from the 24 whites now. JLCPCB does not have them. Its colour margin inside the COLREG white is smaller (0.0015 for the whole 4000 K bin, 0.0077 at 3000 K). Table, the OSRAM alternative and the check: `review/antigravity_review_response.md`, AG-176 to AG-182. The white's light figures on this page were corrected the same day (AG-176): they were 54.1 and 29.0 cd.
-- **US parts list for the same bare board (2026-12-15, UX-19).** `bowstern_smt/fab/bom.csv` lists a part sold by DigiKey for every fitted position, with no change to the copper; `fab/jlcpcb/bom.csv` stays the list for boards JLCPCB assembles. All 19 lines were in stock at DigiKey on 2026-12-15: $15.24 a board for 10 boards ($21.43 for one), $6.84 of it the switch and holder; without bare board, assembly, shipping, tax and the cell. Both lists use the same red and green LEDs, USB-C socket, switch and holder.
-  - Different parts: the white LED, the charger (3PEAK TPB4056B2X for the TP4056, which DigiKey sells only on modules), J4 (Harwin M20-8890345), the Schottky diodes (Comchip CDBA540-HF, true SMA case), the fuse (Bel 0ZCG0200AF2B), and the resistors, capacitors and charge LED by brand only.
+- **Fewer whites, sold in the USA (2026-12-14, UX-18): studied, not on the board.** Superseded by UX-19 below. The white of that day (24 GW JTLPS1.EM) is obsolete at Mouser. For 8 hours on an aged cell, 8 Lumileds L128-4070HA35000H1 (4000 K, 113,968 at Mouser) on the 10 ohm resistors already fitted run 8.2 h aged and give 32.9 cd a face over those 8 hours, against 31.2 cd from the 24 whites now. JLCPCB does not have them. Its colour margin inside the COLREG white is smaller (0.0015 for the whole 4000 K bin, 0.0077 at 3000 K). Table, the OSRAM alternative and the check: `review/antigravity_review_response.md`, AG-176 to AG-182. The white's light figures on this page were corrected the same day (AG-176): they were 54.1 and 29.0 cd.
+- **US parts list for the same bare board (2026-12-15, UX-19).** `bowstern_smt/fab/bom.csv` lists a part sold by DigiKey for every fitted position, with no change to the copper; `fab/jlcpcb/bom.csv` stays the list for boards JLCPCB assembles. All 19 lines were in stock at DigiKey on 2026-12-15: $14.93 a board for 10 boards ($20.98 for one), $6.84 of it the switch and holder; without bare board, assembly, shipping, tax and the cell. Both lists use the same red, green and white LEDs, USB-C socket, switch and holder.
+  - Different parts: the charger (3PEAK TPB4056B2X for the TP4056, which DigiKey sells only on modules), J4 (Harwin M20-8890345), the Schottky diodes (Comchip CDBA540-HF, true SMA case), the fuse (Bel 0ZCG0200AF2B), and the resistors, capacitors and charge LED by brand only.
   - Checked against the makers' datasheets: the white's pads and polarity, the charger's pinout, charge-current formula, float voltage and pad, J4's land and pin length, the diodes' case, and the fuse's land and ratings. Not checked: no board has been built with these parts.
-  - **White LED sold by both (proposed for the JLCPCB build too, not changed there).** OSRAM GW JTLMS1.EM-GVH3-XX57-1-60-R33, 3000 K: C17215415, 14,288 at JLCPCB (live page), 84,010 at DigiKey, both 2026-12-15. 24 on the fitted 10 ohm resistors run 8.2 h on an aged cell and give 28.7 cd a face over those 8 hours (the present white: 8.4 h, 31.2 cd). 12 of them, three a bank, on the same resistors: 9.1 h and 26.1 cd. Its colour bin keeps 0.013 inside the COLREG white. The Cree JE2835 2700 K fits too, but JLCPCB had 58. The Lumileds of UX-18 is not at JLCPCB, so it is dropped.
+  - **White LED sold by both: on the board since 2026-12-15, 12 of them (user decision).** OSRAM GW JTLMS1.EM-GVH3-XX57-1-60-R33, 3000 K: C17215415, 14,288 at JLCPCB (live page), 84,010 at DigiKey, both 2026-12-15. 24 on the fitted 10 ohm resistors run 8.2 h on an aged cell and give 28.7 cd a face over those 8 hours (the white before: 8.4 h, 31.2 cd). 12 of them, three a bank, on the same resistors: 9.1 h and 26.1 cd, so half the LEDs and 0.7 hours more for a sixth less light than the 24 before. Its colour bin keeps 0.013 inside the COLREG white. The Cree JE2835 2700 K fits too, but JLCPCB had 58. The Lumileds of UX-18 is not at JLCPCB, so it is dropped.
 
 **Open.**
 
 - J4 was turned and moved after the quote (now at 129, 104, rotation 180 in `cpl.csv`): its new row was checked in JLCPCB's preview the same day (tails on the pads, pins to the top edge) and the total is still $158.17.
-- **Not quoted since the LED change (UX-17).** Before an order, check the reds (D7-D12, 180) and greens (D1-D6, 0) in JLCPCB's placement preview.
-- Quoted at JLCPCB on 2026-12-14 at 10:46, with the six TUOZHAN reds and the per-socket diodes and VBUS clamp (UX-15): **$139.63 for 10 boards assembled** (`bowstern_smt/fab/quote.md`; $136.94 at 00:56 before UX-15), about $24.30 a board landed, before the switch, holder and cell. The reds are $3.61 of it; with the twelve OSRAMs it was $158.17, the reds $24.77. Nothing is in the cart.
+- Quoted at JLCPCB on 2026-12-15 at 11:03 with the 12 new whites (UX-19): **$154.54 for 10 boards assembled** (`bowstern_smt/fab/quote.md`; the LEDs moved to the same heights afterwards, UX-20, with the same parts, not uploaded again), about $26.50 a board landed, before the switch, holder and cell. Nothing is in the cart.
+- **The whites' direction is not confirmed by JLCPCB's preview**, which draws no body for C17215415. Their `cpl.csv` rows (USB face 0, battery face 180) follow from the part's library footprint, whose large cathode pad is on the other side from the old white's, and agree with the greens, which the preview did confirm. Before an order, choose "Confirm Parts Placement: Yes" and check them.
+- Earlier: quoted at JLCPCB on 2026-12-14 at 10:46, with the six TUOZHAN reds and the per-socket diodes and VBUS clamp (UX-15): **$139.63 for 10 boards assembled** (`bowstern_smt/fab/quote.md`; $136.94 at 00:56 before UX-15), about $24.30 a board landed, before the switch, holder and cell. The reds are $3.61 of it; with the twelve OSRAMs it was $158.17, the reds $24.77. Nothing is in the cart.
 - JLCPCB's preview draws no body for the 6.8 ohm part (C3013311), only its pads and a placement mark; its rows are the 10 ohm parts' old ones.
-- JLCPCB's placement preview showed two LED groups reversed, now corrected in `cpl.csv`: the USB-face whites (to 180) and the greens (to 0). The green part's datasheet drawing agrees with the footprint (small pad the anode, large pad the cathode), so the board is right and only the placement rows were wrong. `bow_smt/fab/jlcpcb/cpl.csv` had the same error and its 12 green rows were turned by the same half turn on 2026-12-14, without a preview of that board: an order of `bow_smt` before that date's files would have had its green LEDs fitted backwards.
-- Heat: every row now has two LEDs on each face, but only one set is lit. Stern mode puts 1.4 W in the whites and 0.6 W in the resistors on a full cell; not worked out for the tube.
-- The white's colour through the tube is taken from d18650 (3000 K bin, 0.0074 inside the COLREG white region).
-- The white LED's 3D model (`3dmodels/LED_PLCC_2835_white.wrl`) and SPICE model (`models/spice/LED_white_2835_3000K_generated.lib`) are generated, not the maker's; the SPICE model is not assigned to the symbols and was checked in Python, not ngspice. The red's SPICE model (`models/spice/LED_red_2835_TUOZHAN_generated.lib`, 2026-12-14) is generated too, from the TUOZHAN datasheet, and was checked in ngspice; not assigned to the symbols. The red 3D model is the generated 2835 body drawn for the OSRAM.
+- JLCPCB's placement preview showed two LED groups reversed, now corrected in `cpl.csv`: the USB-face whites (to 180, for the white of that time) and the greens (to 0). The green part's datasheet drawing agrees with the footprint (small pad the anode, large pad the cathode), so the board is right and only the placement rows were wrong. `bow_smt/fab/jlcpcb/cpl.csv` had the same error and its 12 green rows were turned by the same half turn on 2026-12-14, without a preview of that board: an order of `bow_smt` before that date's files would have had its green LEDs fitted backwards.
+- Heat: in every row the two faces' LEDs are back to back (colour and white rows alternate), so a lit pair heats the same spot of the board from both sides; only one set is lit. Stern mode puts 1.3 W in the whites and 0.5 W in the resistors on a full cell; not worked out for the tube.
+- The white's colour through the tube is taken from d18650, whose white is another 3000 K part (0.0074 inside the COLREG white region there; the new white's bin is 0.013 inside on its own, bare).
+- The white LED's 3D model (`3dmodels/LED_PLCC_2835_white.wrl`) and SPICE model (`models/spice/LED_white_2835_JTLMS1_generated.lib`) are generated, not the maker's; the SPICE model is not assigned to the symbols and was checked in ngspice (2026-12-15). The red's SPICE model (`models/spice/LED_red_2835_TUOZHAN_generated.lib`, 2026-12-14) is generated too, from the TUOZHAN datasheet, and was checked in ngspice; not assigned to the symbols. The red 3D model is the generated 2835 body drawn for the OSRAM.
 - The white-bank part of the schematic is wired; the rest keeps `bow_smt`'s net labels.
 
 ## Cost, 10 boards assembled by JLCPCB (2026-12-14)
@@ -182,11 +184,11 @@ A boat takes a bow and a stern light. `bow` and `bow_smt` are bow lights only, s
 <!-- model: per_board -->
 | Boards per order | A: updatedSimple board, through-hole | A: updatedSimple board, bow or stern by a jumper (stern) | B: updatedSimple board, surface-mount variant (bow) | B: updatedSimple board, bow or stern by a jumper (stern) | C: updatedSimple board, bow or stern by a jumper |
 | --- | --- | --- | --- | --- | --- |
-| 5 | $7.62 | $7.21 | $7.04 | $7.21 | $7.21 |
-| 10 | $6.84 | $6.43 | $6.26 | $6.43 | $6.43 |
-| 20 | $6.58 | $6.17 | $6.00 | $6.17 | $6.17 |
-| 50 | $6.32 | $5.92 | $5.74 | $5.92 | $5.92 |
-| 100 | $6.19 | $5.79 | $5.61 | $5.79 | $5.79 |
+| 5 | $7.62 | $6.95 | $7.04 | $6.95 | $6.95 |
+| 10 | $6.84 | $6.17 | $6.26 | $6.17 | $6.17 |
+| 20 | $6.58 | $5.91 | $6.00 | $5.91 | $5.91 |
+| 50 | $6.32 | $5.65 | $5.74 | $5.65 | $5.65 |
+| 100 | $6.19 | $5.52 | $5.61 | $5.52 | $5.52 |
 <!-- end model -->
 
 <!-- model: breakdown -->
@@ -194,53 +196,53 @@ A boat takes a bow and a stern light. `bow` and `bow_smt` are bow lights only, s
 
 | Boats | Boards | Factory price | Shipping | Brokerage | Tariffs | Sales tax | **Total** |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 5 | 10 | $449 | $49 | $40 | $102 | $41 | **$682** |
-| 10 | 20 | $705 | $60 | $40 | $123 | $63 | **$990** |
-| 15 | 30 | $963 | $70 | $40 | $144 | $85 | **$1,302** |
-| 20 | 40 | $1,221 | $80 | $40 | $165 | $107 | **$1,614** |
-| 25 | 50 | $1,477 | $91 | $40 | $186 | $129 | **$1,923** |
-| 30 | 60 | $1,733 | $101 | $40 | $207 | $151 | **$2,232** |
-| 50 | 100 | $2,758 | $142 | $40 | $290 | $239 | **$3,470** |
-| 100 | 200 | $5,311 | $246 | $40 | $495 | $458 | **$6,551** |
+| 5 | 10 | $448 | $49 | $40 | $102 | $41 | **$680** |
+| 10 | 20 | $702 | $60 | $40 | $122 | $63 | **$986** |
+| 15 | 30 | $959 | $70 | $40 | $143 | $85 | **$1,296** |
+| 20 | 40 | $1,215 | $80 | $40 | $164 | $107 | **$1,606** |
+| 25 | 50 | $1,470 | $91 | $40 | $184 | $129 | **$1,914** |
+| 30 | 60 | $1,725 | $101 | $40 | $204 | $151 | **$2,221** |
+| 50 | 100 | $2,745 | $142 | $40 | $286 | $238 | **$3,451** |
+| 100 | 200 | $5,285 | $246 | $40 | $486 | $456 | **$6,513** |
 
 **Option B (Surface-mount bow, bow/stern board at the stern): cost breakdown per order**
 
 | Boats | Boards | Factory price | Shipping | Brokerage | Tariffs | Sales tax | **Total** |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 5 | 10 | $455 | $49 | $40 | $109 | $42 | **$695** |
-| 10 | 20 | $708 | $60 | $40 | $128 | $63 | **$999** |
-| 15 | 30 | $963 | $70 | $40 | $149 | $85 | **$1,307** |
-| 20 | 40 | $1,218 | $80 | $40 | $169 | $107 | **$1,614** |
-| 25 | 50 | $1,471 | $91 | $40 | $189 | $129 | **$1,919** |
-| 30 | 60 | $1,724 | $101 | $40 | $209 | $151 | **$2,225** |
-| 50 | 100 | $2,738 | $142 | $40 | $288 | $238 | **$3,445** |
-| 100 | 200 | $5,262 | $246 | $40 | $483 | $454 | **$6,485** |
+| 5 | 10 | $454 | $49 | $40 | $108 | $42 | **$693** |
+| 10 | 20 | $705 | $60 | $40 | $127 | $63 | **$995** |
+| 15 | 30 | $959 | $70 | $40 | $147 | $85 | **$1,301** |
+| 20 | 40 | $1,213 | $80 | $40 | $167 | $107 | **$1,607** |
+| 25 | 50 | $1,464 | $91 | $40 | $186 | $128 | **$1,910** |
+| 30 | 60 | $1,716 | $101 | $40 | $206 | $150 | **$2,213** |
+| 50 | 100 | $2,724 | $142 | $40 | $283 | $237 | **$3,427** |
+| 100 | 200 | $5,236 | $246 | $40 | $473 | $452 | **$6,447** |
 
 **Option C (Bow/stern board at both ends): cost breakdown per order**
 
 | Boats | Boards | Factory price | Shipping | Brokerage | Tariffs | Sales tax | **Total** |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 5 | 10 | $354 | $49 | $40 | $64 | $33 | **$541** |
-| 10 | 20 | $610 | $60 | $40 | $85 | $55 | **$850** |
-| 15 | 30 | $864 | $70 | $40 | $105 | $77 | **$1,156** |
-| 20 | 40 | $1,118 | $80 | $40 | $125 | $99 | **$1,463** |
-| 25 | 50 | $1,372 | $91 | $40 | $145 | $121 | **$1,769** |
-| 30 | 60 | $1,626 | $101 | $40 | $165 | $142 | **$2,074** |
-| 50 | 100 | $2,639 | $142 | $40 | $244 | $229 | **$3,295** |
-| 100 | 200 | $5,159 | $246 | $40 | $437 | $446 | **$6,329** |
+| 5 | 10 | $351 | $49 | $40 | $63 | $33 | **$537** |
+| 10 | 20 | $605 | $60 | $40 | $83 | $55 | **$842** |
+| 15 | 30 | $856 | $70 | $40 | $102 | $76 | **$1,145** |
+| 20 | 40 | $1,108 | $80 | $40 | $121 | $98 | **$1,447** |
+| 25 | 50 | $1,359 | $91 | $40 | $140 | $120 | **$1,750** |
+| 30 | 60 | $1,610 | $101 | $40 | $159 | $141 | **$2,051** |
+| 50 | 100 | $2,613 | $142 | $40 | $235 | $227 | **$3,257** |
+| 100 | 200 | $5,106 | $246 | $40 | $419 | $442 | **$6,253** |
 
 **All options, delivered**
 
 | Boats | A: bow board | A: stern board | A: order total | B: bow board | B: stern board | B: order total | C: per board | C: order total | Lowest-cost option |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 5 | $66.89 | $69.50 | $682 | $69.60 | $69.38 | $695 | $54.07 | $541 | C, by $141 |
-| 10 | $49.02 | $49.98 | $990 | $49.93 | $49.96 | $999 | $42.48 | $850 | C, by $140 |
-| 15 | $43.19 | $43.61 | $1,302 | $43.50 | $43.61 | $1,307 | $38.54 | $1,156 | C, by $146 |
-| 20 | $40.26 | $40.42 | $1,614 | $40.28 | $40.43 | $1,614 | $36.56 | $1,463 | C, by $151 |
-| 25 | $38.46 | $38.46 | $1,923 | $38.30 | $38.48 | $1,919 | $35.38 | $1,769 | C, by $150 |
-| 30 | $37.26 | $37.16 | $2,232 | $36.98 | $37.17 | $2,225 | $34.57 | $2,074 | C, by $151 |
-| 50 | $34.85 | $34.55 | $3,470 | $34.35 | $34.56 | $3,445 | $32.95 | $3,295 | C, by $150 |
-| 100 | $32.98 | $32.53 | $6,551 | $32.31 | $32.54 | $6,485 | $31.64 | $6,329 | C, by $156 |
+| 5 | $66.91 | $69.10 | $680 | $69.63 | $68.98 | $693 | $53.69 | $537 | C, by $143 |
+| 10 | $49.04 | $49.58 | $986 | $49.95 | $49.56 | $995 | $42.10 | $842 | C, by $144 |
+| 15 | $43.20 | $43.21 | $1,296 | $43.51 | $43.21 | $1,301 | $38.16 | $1,145 | C, by $151 |
+| 20 | $40.28 | $40.03 | $1,606 | $40.30 | $40.04 | $1,607 | $36.18 | $1,447 | C, by $159 |
+| 25 | $38.47 | $38.07 | $1,914 | $38.32 | $38.08 | $1,910 | $35.00 | $1,750 | C, by $160 |
+| 30 | $37.27 | $36.77 | $2,221 | $37.00 | $36.78 | $2,213 | $34.19 | $2,051 | C, by $162 |
+| 50 | $34.86 | $34.16 | $3,451 | $34.36 | $34.17 | $3,427 | $32.57 | $3,257 | C, by $170 |
+| 100 | $32.99 | $32.14 | $6,513 | $32.31 | $32.16 | $6,447 | $31.26 | $6,253 | C, by $194 |
 <!-- end model -->
 
 **Delivered cost per boat**, both lights with their cells and hand-fitted parts (the lowest in each row in bold)
@@ -248,14 +250,14 @@ A boat takes a bow and a stern light. `bow` and `bow_smt` are bow lights only, s
 <!-- model: per_boat -->
 | Boats | A: Through-hole bow, bow/stern board at the stern | B: Surface-mount bow, bow/stern board at the stern | C: Bow/stern board at both ends | RowKraft |
 | --- | --- | --- | --- | --- |
-| 5 | $136.39 | $138.99 | $108.14 | **$77.94** |
-| 10 | $99.01 | $99.89 | $84.96 | **$76.86** |
-| 15 | $86.79 | $87.11 | $77.07 | **$76.50** |
-| 20 | $80.69 | $80.71 | **$73.13** | $76.32 |
-| 25 | $76.92 | $76.78 | **$70.76** | $76.21 |
-| 30 | $74.42 | $74.16 | **$69.14** | $76.14 |
-| 50 | $69.40 | $68.91 | **$65.90** | $75.99 |
-| 100 | $65.51 | $64.85 | **$63.29** | $75.88 |
+| 5 | $136.01 | $138.61 | $107.38 | **$77.94** |
+| 10 | $98.63 | $99.51 | $84.20 | **$76.86** |
+| 15 | $86.41 | $86.73 | **$76.31** | $76.50 |
+| 20 | $80.31 | $80.33 | **$72.37** | $76.32 |
+| 25 | $76.54 | $76.40 | **$70.00** | $76.21 |
+| 30 | $74.04 | $73.78 | **$68.38** | $76.14 |
+| 50 | $69.02 | $68.53 | **$65.14** | $75.99 |
+| 100 | $65.13 | $64.47 | **$62.53** | $75.88 |
 <!-- end model -->
 
 ## Open

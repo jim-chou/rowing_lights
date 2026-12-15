@@ -153,7 +153,7 @@ def summary(ctx):
             "LED drivers": "None: one resistor per bank of LEDs, so brightness follows the cell voltage",
             "Nav light": (f"Bow/stern board: 6 red at {bow['start']['red_mA_per_led']} mA and 6 green at "
                           f"{bow['start']['green_mA_per_led']} mA each on a full cell. The two bow boards: 12 red, 12 green"),
-            "Stern light": f"Bow/stern board: 24 white, 12 per face, at {stern['start']['red_mA_per_led']} mA each on a full cell",
+            "Stern light": f"Bow/stern board: 12 white, 6 per face, at {stern['start']['red_mA_per_led']} mA each on a full cell",
             "Dead ahead (red, green) and astern (white)": (
                 f"Not modelled the same way, so not comparable with the other column. Render model only, bow/stern board, "
                 f"50% fully diffusing wall, full cell, then later: red {t['red']['start']} then {t['red']['later']}, green "

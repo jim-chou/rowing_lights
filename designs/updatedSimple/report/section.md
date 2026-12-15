@@ -12,7 +12,7 @@ Supported Markdown: see report/mdconv.py. # starts this design's major section.
 
 The RowKraft Beacon's circuit with more energy and more LEDs, and nothing cleverer: no controller, no boost converter and no LED drivers. It keeps RowKraft's 55 × 109 mm outline, lever switch and USB sockets, puts a protected 18650 cell in a holder where the 1000 mAh pouch cell was, and has 24 LEDs in place of 12. Each bank of LEDs runs from the cell through one resistor, so the light dims as the cell runs down, as RowKraft's does.
 
-It was drawn on Dec 13, 2026 and last quoted by JLCPCB on Dec 14, 2026. **None of its boards has been built.**
+It was drawn on Dec 13, 2026 and last quoted by JLCPCB on Dec 15, 2026. **None of its boards has been built.**
 
 ## The three boards
 
@@ -20,11 +20,11 @@ It was drawn on Dec 13, 2026 and last quoted by JLCPCB on Dec 14, 2026. **None o
 | --- | --- | --- | --- |
 | **bow** | Bow light, through-hole, for hand soldering or JLCPCB's through-hole assembly | 12 red and 12 green 5 mm ovals | {{pcb.bow.footprints}}, {{pcb.bow.tracks}} |
 | **bow_smt** | Bow light, surface-mount, with two jumpers for a 4-hour or an 8-hour mode | 12 red and 12 green 2835 parts | {{pcb.bow_smt.footprints}}, {{pcb.bow_smt.tracks}} |
-| **bowstern_smt** | Bow or stern light, chosen by one jumper | 6 red, 6 green and 24 white 2835 parts | {{pcb.bowstern_smt.footprints}}, {{pcb.bowstern_smt.tracks}} |
+| **bowstern_smt** | Bow or stern light, chosen by one jumper | 6 red, 6 green and 12 white 2835 parts | {{pcb.bowstern_smt.footprints}}, {{pcb.bowstern_smt.tracks}} |
 
 The three share the charger, fuse, switch, holder and USB sockets. The switch and the cell holder are fitted by hand on all of them.
 
-**USB face, which faces port.** Left to right: bow, bow_smt, bowstern_smt. The red LEDs are on this face, along the edge that faces the bow. On bowstern_smt every other red position is left empty on purpose, and on the other face every other green one.
+**USB face, which faces port.** Left to right: bow, bow_smt, bowstern_smt. The red LEDs are on this face, along the edge that faces the bow. On bowstern_smt half the LED positions are left empty on purpose. The red and green LEDs sit back to back at the same heights, and so do the white LEDs of the two faces, in the rows between.
 
 ![bow, USB face](../bow/fab/render_usb_face.png) ![bow_smt, USB face](../bow_smt/fab/render_usb_face.png) ![bowstern_smt, USB face](../bowstern_smt/fab/render_usb_face.png)
 
@@ -67,7 +67,7 @@ These are KiCad 3D renders. They show sockets that the quoted builds leave off: 
 | bow, as JLCPCB can fit it | The same LEDs, 12 Ω per six, {{sim.main_jlcpcb.start.red_mA_per_led}} mA each | 12 straw-hat LEDs, 12 Ω per six, {{sim.main_jlcpcb.start.green_mA_per_led}} mA each | none |
 | bow_smt, 8-hour mode | 12 OSRAM, 9.3 Ω per six in effect, {{sim.smt.start.red_mA_per_led}} mA each | 12 TOGIALED, 15.0 Ω per six in effect, {{sim.smt.start.green_mA_per_led}} mA each | none |
 | bow_smt, 4-hour mode | 3.9 Ω per six, {{sim.smt_4h.start.red_mA_per_led}} mA each | 5.6 Ω per six, {{sim.smt_4h.start.green_mA_per_led}} mA each | none |
-| bowstern_smt | 6 OSRAM, 6.8 Ω per three, {{sim.bowstern_bow.start.red_mA_per_led}} mA each | 6 OSRAM, 43 Ω per three, {{sim.bowstern_bow.start.green_mA_per_led}} mA each | 24 OSRAM 3000 K, 10 Ω per six, {{sim.bowstern_stern.start.red_mA_per_led}} mA each |
+| bowstern_smt | 6 OSRAM, 6.8 Ω per three, {{sim.bowstern_bow.start.red_mA_per_led}} mA each | 6 OSRAM, 43 Ω per three, {{sim.bowstern_bow.start.green_mA_per_led}} mA each | 12 OSRAM 3000 K, 10 Ω per three, {{sim.bowstern_stern.start.red_mA_per_led}} mA each |
 
 Currents are on a full cell, from the run-time model.
 
@@ -88,7 +88,7 @@ From designs/updatedSimple/sim/runtime_model.py, ±15%. The intensities are the 
 | bowstern_smt, bow | {{sim.bowstern_bow.start.cell_mA}} mA | **{{sim.bowstern_bow.hours_to_3V0}}** | {{sim.bowstern_bow.cold_or_aged_cell_hours}} | {{sim.bowstern_bow.points.0.red_cd}} / {{sim.bowstern_bow.points.6.red_cd}} cd at 6 h | {{sim.bowstern_bow.points.0.green_cd}} / {{sim.bowstern_bow.points.6.green_cd}} cd at 6 h |
 | RowKraft's bow light, redrawn | {{sim.rowkraft_bow.start.cell_mA}} mA | **{{sim.rowkraft_bow.hours_to_3V0}}** | {{sim.rowkraft_bow.cold_or_aged_cell_hours}} | {{sim.rowkraft_bow.points.0.red_cd}} / {{sim.rowkraft_bow.points.8.red_cd}} cd | {{sim.rowkraft_bow.points.0.green_cd}} / {{sim.rowkraft_bow.points.8.green_cd}} cd |
 
-As a stern light, bowstern_smt draws {{sim.bowstern_stern.start.cell_mA}} mA from a full cell, runs **{{sim.bowstern_stern.hours_to_3V0}} hours** ({{sim.bowstern_stern.cold_or_aged_cell_hours}} on an aged cell) and gives {{sim.bowstern_stern.points.0.red_cd}} cd a face at the start and {{sim.bowstern_stern.points.8.red_cd}} cd after 8 hours.
+As a stern light, bowstern_smt draws {{sim.bowstern_stern.start.cell_mA}} mA from a full cell, runs **{{sim.bowstern_stern.hours_to_3V0}} hours** ({{sim.bowstern_stern.cold_or_aged_cell_hours}} on an aged cell) and gives {{sim.bowstern_stern.points.0.red_cd}} cd a face at the start and {{sim.bowstern_stern.points.8.red_cd}} cd after 8 hours. Until Dec 15, 2026 it had 24 of another OSRAM white: {{sim.stern_jtlps1_24.points.0.red_cd}} and {{sim.stern_jtlps1_24.points.8.red_cd}} cd, with {{sim.stern_jtlps1_24.hours_to_3V0}} hours ({{sim.stern_jtlps1_24.cold_or_aged_cell_hours}} aged). The 12 new ones use fewer parts, run longer and are sold in the USA too, for a little less light.
 
 "Aged" is a cell at 85% of its capacity.
 
@@ -138,13 +138,13 @@ A boat takes a bow light and a stern light. Only bowstern_smt can be a stern lig
 | Total, before shipping and duty | {{quote.bow}} | {{quote.bow_smt}} | {{quote.bowstern_smt}} |
 | Parts fitted per board | {{boards.bow.cost.parts_count_at_quote}} | {{boards.bow_smt.cost.parts_count_at_quote}} | {{boards.bowstern_smt.cost.parts_count_at_quote}} |
 
-The quotes are from Dec 14, 2026. The bow/stern board's was made after its change of LEDs, which with a new jumper header added $1.76 a board. Labels have changed on the two bow boards since their quotes. The bow column is the build JLCPCB can fit, with straw-hat greens in place of the Cree ovals.
+The two bow boards' quotes are from Dec 14, 2026. The bow/stern board's is from Dec 15, after its change to 12 new white LEDs, which took $0.27 off a board. JLCPCB's placement preview cannot show which way round it would fit those whites, so check that with JLCPCB before an order. The green and half the white LEDs moved to other positions after the quote, with the same parts and numbers. Labels have changed on the two bow boards since their quotes. The bow column is the build JLCPCB can fit, with straw-hat greens in place of the Cree ovals.
 
 ### US parts list for bowstern_smt
 
-The same bare bowstern_smt board can be built from parts sold in the USA, with no change to the copper. Every fitted part has a DigiKey part number in the parts list (bowstern_smt/fab/bom.csv), and all were in stock on Dec 15, 2026. They cost $15.24 a board for 10 boards, $6.84 of it the switch and holder. That leaves out the bare board, assembly, shipping, tax and the cell.
+The same bare bowstern_smt board can be built from parts sold in the USA, with no change to the copper. Every fitted part has a DigiKey part number in the parts list (bowstern_smt/fab/bom.csv), and all were in stock on Dec 15, 2026. They cost $14.93 a board for 10 boards, $6.84 of it the switch and holder. That leaves out the bare board, assembly, shipping, tax and the cell.
 
-The red and green LEDs, USB-C socket, switch and holder are the same parts as in the JLCPCB build. The charger, jumper header, diodes, fuse and white LEDs are other makers' parts, checked against their datasheets but not yet built. With this list's white LEDs the stern light runs {{sim.stern_us.hours_to_3V0}} hours ({{sim.stern_us.cold_or_aged_cell_hours}} on an aged cell) and gives {{sim.stern_us.points.0.red_cd}} cd a face at the start.
+All the light's LEDs (red, green and white), the USB-C socket, switch and holder are the same parts as in the JLCPCB build. The charger, jumper header, diodes and fuse are other makers' parts, checked against their datasheets but not yet built. Run time and light are the same as for the JLCPCB build.
 
 ### Landed cost per boat
 

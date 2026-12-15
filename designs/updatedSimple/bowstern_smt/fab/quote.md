@@ -1,5 +1,29 @@
 # JLCPCB quote, updatedSimple bow/stern board
 
+## 2026-12-15 11:03, 12 OSRAM JTLMS1 whites (UX-19), 10 boards
+
+**Changed since, not uploaded again (UX-20, the same day):** the greens moved from D1-D6 to D14-D19 and the battery-face whites from D41-D51 odd to D40-D50 even, so that red and green, and the two faces' whites, are at the same heights. Same part numbers, quantities, sides and rotations (greens 0, battery-face whites 180), so the price should not change. Before an order, upload the present files and look at the battery face in the preview.
+
+Website, signed in, the same options as below (PCB Qty 10, White, LeadFree HASL, 1.6 mm, 1 oz, tented; PCB Assembly Standard, Both Sides, PCBA Qty 10, edge rails by JLCPCB). Files stamped e496c75: 12 ams OSRAM GW JTLMS1.EM whites (C17215415, D28-D38 even and D41-D51 odd) in place of 24 GW JTLPS1.EM (C5220765); nothing else changed. 16 BOM lines, 48 parts a board; all matched, J2 ticked by hand. Draft "updatedSimple_bowstern_12white_e496c75"; **nothing saved to the cart**.
+
+| Line | Price | Against 2026-12-14 23:40 |
+| --- | --- | --- |
+| PCB (engineering $4.00, finish $1.50, board $7.50) | $13.00 | |
+| Setup fee | $51.50 | |
+| Stencil (two sides) | $16.54 | |
+| Components (16 items) | $45.72 | -$2.25 |
+| Feeders loading (16 x $1.55) | $24.80 | |
+| SMT assembly | $2.16 | -$0.40 |
+| Packaging | $0.52 | |
+| Special components fee (J2) | $0.30 | |
+| **Total** | **$154.54** | **-$2.65** |
+
+Component lines: **white C17215415 $2.93 (128)**, against $5.18 (248) for the old one; the other 15 as below, to the cent. Weight 1.26 kg. Build time: PCB 24 hours, assembly 3-4 days (2-3 days for $49.63 more).
+
+**The whites' direction cannot be seen in the preview.** JLCPCB draws no body for C17215415, only its pads and a placement mark (as for R2 and R7). The rows were set from the part's library footprint instead (EasyEDA's, read 2026-12-15): its large pad, the cathode, is on the left, where the old white's was on the right. So all 12 rows were turned by 180 degrees: the USB face to 0, the battery face to 180. Two checks agree: the board's own pads (D28 and D41: pad 1, GND, the large one at -0.9 mm), and the greens, whose library footprint is the same way round and whose direction the preview did confirm. A first upload with the old rows gave the same price. **Before an order, choose "Confirm Parts Placement: Yes" and check the whites in JLCPCB's drawing.** The preview otherwise looks as before.
+
+**Landed, same assumptions as before** (35 % duty, 8.25 % tax, shipping taken as about $40): duty $54.09, tax $16.05, **about $265, $26.47 a board**. With SW1 and the holder ($8.57 a board with tax): about $35.00 a board.
+
 ## 2026-12-14 23:40, OSRAM reds and greens on 6.8 and 43 ohm (UX-17), 10 boards
 
 Website, signed in, the same options as below (PCB Qty 10, White, LeadFree HASL, 1.6 mm, 1 oz, tented; PCB Assembly Standard, Both Sides, PCBA Qty 10, edge rails by JLCPCB). Files as merged in 6e783c5 (board stamped b94d293): 6 OSRAM red (C17189008, D7-D12), 6 OSRAM green (C17637249, D1-D6; D14-D19 not fitted), R1 and R8 43 ohm (C7467404), D27 an SS54 on the C22452 line; J4 is the 2.54 mm header (C5242196). 16 BOM lines, 60 parts a board; all matched, J2 ticked by hand. Draft "updatedSimple_bowstern_gerbers"; **nothing saved to the cart**.
