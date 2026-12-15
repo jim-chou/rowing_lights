@@ -11,7 +11,7 @@
   },
   "variant_of": {
     "board": "bow",
-    "base_commit": "794a81c",
+    "base_commit": "0644b77",
     "note": "Made on 2026-12-13 from the base as first committed (9f1ded4); in step with the base at d4cf851 (the TP4056 charger at 1 A, D13 between J1 and J2, the LEDs on the bow edge with the cell off-centre, and the side and bow labels, same changes on both boards), at 0e13a2b (the Austin Rowing Club label) and at 69dec45 (the QR code, the design link, \"Designed for\" and BT1's stand-in 3D model; J4 and J5's reference positions are this board's own). At c4036dc only the through-hole board's label column was centred and given the commit link (${BOARD_COMMIT}, filled in by common/fab/fab_outputs.py); this board keeps its own label layout. At 34b9f83 the \"updatedSimple\" line went from both boards and the through-hole column was centred between the long edges. At 2764e72 both boards got the same new labels (two QR codes, the Gentium and Rubik labels, the battery warnings, the bigger + and new -, STARBOARD and the BOW arrows); this board's text column is its own, fitted between J4/J5 and D26/U1. At 4d55efb SW1's reference label moved onto the board (below the switch's COM tab) on both boards. common/fab/variant_check.py compares this board with combined; only the refs listed here may differ (their footprints, values and positions). The mode jumpers (J4, J5, R9, R10) are this board's alone, and so are the nets they join: VGRN and VRED_D are new, VSW and VRED gain their pins. In step with the base at f4f0f85 (2026-12-14): bow's F1 is now this board's 1812 PTC in the same place (UR-11), so F1 left the differs list.",
     "differs": {
       "refs": [
