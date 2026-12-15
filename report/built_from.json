@@ -1,5 +1,5 @@
 {
- "pdf": "7a2daae178efbe42966d6328b906b52730a711cb",
+ "pdf": "518debaf84b9b11cab1459470683bd93a2e5b7ed",
  "designs": {
   "d18650": {
    "designs/d18650/combined/board.json": "1078f4ec4ea135c481733365d308764acba9f76f",
@@ -61,6 +61,20 @@
    "designs/updatedSimple/report/section.md": "a2590bd9dd2d4fad3f058ed75403392ac4ce6721",
    "designs/updatedSimple/review/REVIEWS.md": "b3334f35c45ecd1761844de8bea33d9adfe6e590",
    "designs/updatedSimple/sim/results_runtime.json": "6af7135e9155d461a5493ba6cbe0e2cee86035b6"
+  },
+  "powerOnly": {
+   "designs/powerOnly/board/board.json": "82a388f188a6a77767a0147e37aff82fd8bd67ac",
+   "designs/powerOnly/board/fab/bom.csv": "6709592f5a8c49d4630aaf978b3406cb6a67e17c",
+   "designs/powerOnly/board/fab/jlcpcb/bom.csv": "9c26b8f0db4f0cdf903efae494a8d68ae3075ed1",
+   "designs/powerOnly/board/fab/render_battery_face.png": "7f5cb681fcc381e7971b461bd0c102c558b7882a",
+   "designs/powerOnly/board/fab/render_usb_face.png": "9d0fe5c35bac0203fc0c447c331181a12bb5a67e",
+   "designs/powerOnly/board/kicad/powerOnly.kicad_pcb": "04b4751025d968b68e749584222b89ad0986f8f7",
+   "designs/powerOnly/board/kicad/powerOnly.kicad_sch": "84b5d406baafe345f9d528eac76b487e6b4bd7e8",
+   "designs/powerOnly/design.json": "ddb8762bfd527a5aac32d749fab62c4a2448e3c2",
+   "designs/powerOnly/report/build_section.py": "ce6819c1cbc0e6edd689a707dae7373d3f2518ac",
+   "designs/powerOnly/report/section.md": "1163fdd0bb43573943334028412f09584d797e88",
+   "designs/powerOnly/sim/results_boost.json": "51826258a0fa99f79c0d4671439d2d8f08fb6f22",
+   "designs/powerOnly/sim/results_models.json": "c55a9cabda86dcd39441d08c1357b004550ba801"
   }
  }
 }
