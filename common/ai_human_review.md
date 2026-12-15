@@ -28,7 +28,7 @@ How Jim and the AI (Claude) worked together on the boat light boards: the major 
 
 Dates and times are when each change was saved to the project.
 
-**Idea** says where each change came from: Human means Jim specified it, AI means an AI review raised it and Jim approved it, and Joint means one side set the need or found the fault and the other chose the form. Fable 5.2 sorted them from the messages and records: 25 human, 6 AI, 19 joint. It is a judgement, and a few could go either way.
+**Idea** says where each change came from: Human means Jim specified it, AI means an AI review raised it and Jim approved it, and Joint means one side set the need or found the fault and the other chose the form. Fable 5.2 sorted them from the messages and records: 25 human, 4 AI, 21 joint. It is a judgement, and a few could go either way.
 
 ### First board (preliminary design)
 
@@ -83,7 +83,7 @@ Dates and times are when each change was saved to the project.
 | Dec 12, 10:18 pm | **Six-pin USB-C socket for hand soldering** | Joint | Jim set the needs (hand soldering, firm, corrosion-resistant); the AI and Fable found the GCT part. |
 | Dec 12, 10:46 pm | **Spare USB-C socket, labelled traces** | Human | |
 | Dec 13, 6:42 am | **3 mm charge LED between the sockets** | Human | |
-| Dec 14, 10:29 am | **One diode per USB socket** | AI | An outside AI review found that two chargers plugged in at once could load each other. Jim asked for a fix that also covers a third, USB-B charger; each socket now feeds the board through its own Schottky diode. Quote: $136.96 for 10. |
+| Dec 14, 10:29 am | **One diode per USB socket** | Joint | An outside AI review found that two chargers plugged in at once would be joined, and suggested a note to fit only one. Jim asked for a fix instead, for two or three chargers (the third on the USB-B socket); each socket now feeds the board through its own Schottky diode. Quote: $136.96 for 10. |
 
 ### Fourth board (updatedSimple)
 
@@ -98,7 +98,7 @@ Dates and times are when each change was saved to the project.
 | Dec 13, 11:52 pm | **Bow or stern by one jumper** | Joint | Jim asked for one board for both lights, built by Fable in the background; it uses the 18650 board's white LEDs. Quote: $158.17 for 10. The earlier stern builds were removed. |
 | Dec 14, 12:52 am | **Six stronger reds on the bow/stern board** | Joint | Jim asked for fewer red LEDs run harder; Jim proposed the 18650 board's red; the AI chose six of them at 6.8 ohm rather than 4.7, for 8 hours on an aged cell. Quote: $136.94 for 10. |
 | Dec 14, 9:13 am | **Fixes from an outside AI review** | AI | The through-hole board's fuse became the surface-mount boards' flat one: the radial fuse hit D26 and was too tall for the tube. On the surface-mount board, smaller green resistors hold the greens at 41 mA in the 4-hour mode, with 4H and 8H labels at the jumpers. |
-| Dec 14, 10:29 am | **One diode per USB socket** | AI | As on the RowKraft board, plus a surge clamp on the charger input, on all three boards. Quotes for 10: $154.01 through-hole, $156.99 surface-mount, $139.63 bow/stern. |
+| Dec 14, 10:29 am | **One diode per USB socket** | Joint | As on the RowKraft board, plus a surge clamp on the charger input, on all three boards. Quotes for 10: $154.01 through-hole, $156.99 surface-mount, $139.63 bow/stern. |
 
 ## Day by day
 
