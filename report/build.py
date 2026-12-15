@@ -16,8 +16,12 @@ build_section.py directly does the same as --design and then recompiles.
 
 The front matter is report/front.md. Its "<!-- designs -->" is replaced by the list of designs and its
 "<!-- overview table -->" by the comparison table, both written from every design's build/summary.json, so rebuilding one design's section updates the overview.
-A section whose inputs changed since it was built is reported as out of date (and is still used);
+A section whose inputs changed since it was built is reported as out of date (and is still used), unless
+its design is archived;
 a design with no built section yet is built.
+
+With the PDF it writes report/built_from.json, the hashes of the design files each section was built from.
+Commit both: report/report_check.py, which the pre-commit hook runs, compares them with the staged files.
 
 No packages to install: the Markdown subset is converted by report/mdconv.py, charts are drawn as
 SVG, and Microsoft Edge (or Chrome) prints the HTML to PDF in headless mode. Set BROWSER to use
@@ -27,7 +31,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.2.1"
+VERSION = "0.3.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -75,6 +79,7 @@ import section  # noqa: E402
 
 FRONT = HERE / "front.md"
 HTML_OUT = HERE / "build" / "report.html"
+BUILT_FROM = HERE / "built_from.json"
 
 CSS = """
 @page { size: Letter; margin: 0.8in 0.85in 0.75in 0.85in;
@@ -206,7 +211,7 @@ def compile_report(html_only=False):
             print(f"{d}: no built section yet; building it")
             section.build_design(d)
         s = json.loads((out / "summary.json").read_text(encoding="utf-8"))
-        if s.get("inputs") != section.inputs_hash(d):
+        if d not in archived and s.get("inputs") != section.inputs_hash(d):
             print(f"{d}: section is out of date (its inputs changed since {s['built']}); "
                   f"run python report/build.py --design {d}")
         summaries.append(s)
@@ -235,7 +240,10 @@ def compile_report(html_only=False):
         sys.exit("No Edge or Chrome found; set BROWSER to a Chromium-based browser.")
     pdf = ROOT / c.get("pdf", f"{title}.pdf")
     print_pdf(browser, HTML_OUT, pdf)
-    print(f"wrote {pdf.relative_to(ROOT)} (compiled in {time.time() - t0:.1f} s)")
+    record = {"pdf": section.digest(pdf.read_bytes()),
+              "designs": {s["design"]: s.get("sources", {}) for s in current}}
+    BUILT_FROM.write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(f"wrote {pdf.relative_to(ROOT)} and {BUILT_FROM.relative_to(ROOT)} (compiled in {time.time() - t0:.1f} s)")
 
 
 def main(args=None, rec=None):
