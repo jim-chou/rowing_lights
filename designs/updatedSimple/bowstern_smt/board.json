@@ -42,7 +42,7 @@
   },
   "variant_of": {
     "board": "bow_smt",
-    "base_commit": "6e05e8f",
+    "base_commit": "7fe5ee4",
     "note": "Copied from bow_smt at c4a9c5f on 2026-12-13. Only the refs listed may differ. The six inner colour LEDs of each face (D20-D25 red, D14-D19 green) moved to the outer column, so each face has one colour column and one white column and no anode rail crosses another; D28-D51 are the whites; R1 and R8 became 2010; R9 and R10 are white-bank resistors here, not mode resistors, with R11 and R12; J5 is gone and J4 is the bow / stern jumper; D27 moved. Nets: VBOW (J4 pin 3, pin 1 before 2026-12-14, to D27 and the green resistors), VWHT (J4 pin 1, pin 3 before 2026-12-14, to the white resistors) and WHT_A to WHT_D are new; VGRN and VRED_D are gone; VSW and VRED have other pins. Tracks and silkscreen text are not compared: the Red and Green labels went, STERN and BOW stand under J4's pads (J4 itself is turned half a turn from bow_smt's, pins to the top edge, since 2026-12-14), and the LED line reads \"6 red, 12 green, 24 white; 18650\". Since 2026-12-14 the red LEDs differ too: D7-D12 are TUOZHAN S2-2835SRTA-150mA (C2827313) in place of bow_smt's OSRAM (same footprint and value), D20-D25 are not fitted, and R2, R7 are 6.8 ohm. Checked against bow_smt at f4f0f85 (2026-12-14): bow_smt's R1, R8 5.6 ohm, R10 4.7 ohm (UR-7) and its 4H/8H jumper labels (UR-10) not ported: this board has no R10 or mode jumpers, and its own green resistors wait on UR-13.",
     "differs": {
       "refs": [
