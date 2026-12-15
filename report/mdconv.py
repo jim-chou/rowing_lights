@@ -185,6 +185,10 @@ def chart_svg(c):
         p.append(f'<line x1="{x(m["x"]):.1f}" x2="{x(m["x"]):.1f}" y1="{ly - 10:.1f}" y2="{bot}" '
                  f'stroke="#999" stroke-dasharray="4 4"/>'
                  f'<text x="{x(m["x"]) + 6:.1f}" y="{ly + 4:.1f}" fill="#555">{e(m["label"])}</text>')
+    # End labels sit level with their line's last point, pushed down where two would overlap.
+    end_y, floor = {}, float("-inf")
+    for s in sorted(c["series"], key=lambda s: -c["rows"][-1][s["name"]]):
+        end_y[s["name"]] = floor = max(y(c["rows"][-1][s["name"]]) + 4, floor + 15)
     for s in c["series"]:
         pts = [(r["boats"], r[s["name"]]) for r in c["rows"]]
         d = " ".join(f'{"L" if k else "M"}{x(b):.1f},{y(v):.1f}' for k, (b, v) in enumerate(pts))
@@ -192,7 +196,7 @@ def chart_svg(c):
         p.append(f'<path d="{d}" fill="none" stroke="{s["color"]}" stroke-width="2.5"{dash}/>')
         p += [f'<circle cx="{x(b):.1f}" cy="{y(v):.1f}" r="3.5" fill="{s["color"]}"/>' for b, v in pts]
         b, v = pts[-1]
-        p.append(f'<text x="{x(b) + 10:.1f}" y="{y(v) + 4:.1f}" fill="{s["color"]}">{e(s["name"])} ${v:.2f}</text>')
+        p.append(f'<text x="{x(b) + 10:.1f}" y="{end_y[s["name"]]:.1f}" fill="{s["color"]}">{e(s["name"])} ${v:.2f}</text>')
         if s.get("label_start"):
             b, v = pts[0]
             p.append(f'<text x="{x(b) + 64:.1f}" y="{y(v) + 4:.1f}" fill="{s["color"]}">{e(s["name"])} ${v:.2f}</text>')

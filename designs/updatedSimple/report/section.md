@@ -131,14 +131,14 @@ A boat takes a bow light and a stern light. Only bowstern_smt can be a stern lig
 
 - **Option A:** the through-hole bow board, with a bow/stern board at the stern.
 - **Option B:** the surface-mount bow board, with a bow/stern board at the stern.
-- **Option C:** bow/stern boards at both ends. It is the cheapest of the three at every size: there is only one design to set up, and the bow/stern board is the cheapest to make.
+- **Option C:** bow/stern boards at both ends. It is the cheapest of the three at every size: there is only one design to set up.
 
 | JLCPCB quote, 10 boards assembled | bow | bow_smt | bowstern_smt |
 | --- | --- | --- | --- |
 | Total, before shipping and duty | {{quote.bow}} | {{quote.bow_smt}} | {{quote.bowstern_smt}} |
 | Parts fitted per board | {{boards.bow.cost.parts_count_at_quote}} | {{boards.bow_smt.cost.parts_count_at_quote}} | {{boards.bowstern_smt.cost.parts_count_at_quote}} |
 
-The quotes are from Dec 14, 2026. **The bow/stern board's quote is from before its change of LEDs, which should add about $1.70 a board;** the cost tables here don't include that yet. Labels have changed on all three boards since then, and the bow/stern board's jumper is now a standard 2.54 mm header in a new place. That board has not been quoted again with it, so its price may change slightly. The bow column is the build JLCPCB can fit, with straw-hat greens in place of the Cree ovals.
+The quotes are from Dec 14, 2026. The bow/stern board's was made after its change of LEDs, which with a new jumper header added $1.76 a board. Labels have changed on the two bow boards since their quotes. The bow column is the build JLCPCB can fit, with straw-hat greens in place of the Cree ovals.
 
 ### Landed cost per boat
 

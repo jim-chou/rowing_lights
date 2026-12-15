@@ -31,7 +31,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
