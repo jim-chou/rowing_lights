@@ -10,6 +10,7 @@ Studies that are not tied to one design: what the enclosure and LEDs need for CO
 | [tube_measurements_2026-12-12.md](tube_measurements_2026-12-12.md) | The RowKraft tube measured (59.4 / 56.3 mm, 113.5 mm long, cap overlap 15.9 mm) and photos of its board in the tube with locked exposure (`photos_2026-12-12/`): hot spots about 2 : 1, red and green split cleanly by the board |
 | [luxeon_iii_star_2026-12-13.md](luxeon_iii_star_2026-12-13.md) | A Lumileds Luxeon III Star (LXHL-LW3C, white, Lambertian, c.2005) on hand: identification from its markings, DS46 datasheet figures (65 lm typ at 700 mA, 1 A max, 17 °C/W) and photos (`photos_2026-12-13/`) |
 | [switch_lever_height_2026-12-12.md](switch_lever_height_2026-12-12.md) | How far the lid-switch lever reaches above the top edge of the two old boards (Water Buffalo and RowKraft): free, operating and fully pressed heights, from photos and Omron's lever data |
+| [cap_spring_pins_2026-12-15.md](cap_spring_pins_2026-12-15.md) | Powering a certified 12 V bow light on the RowKraft cap from a battery in the tube: spring pins, cycle life, reliability and manufacture, one-piece cap against a two-piece keyed lid (Gemini Carbon, with Claude's corrections; paper study, untested) |
 | `calc/` | The scripts behind the enclosure report (pure Python, no packages, except `photo_uniformity.py` and `photo_brightness.py`, which need numpy and Pillow) |
 
 ## Scripts
