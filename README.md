@@ -111,6 +111,7 @@ A section build updates the design's cost tables from `report/cost_model.py` (if
 | --- | --- |
 | `report/front.md` | Title, contents, the overview's hand-written text; the list of designs and the comparison table are generated |
 | `report/build.py` | The compiler and the command line |
+| `report/report_check.py`, `report/built_from.json` | The pre-commit check that the report was built from the design files being committed, and the build's record of them (generated; commit it with the PDF) |
 | `report/section.py` | The steps of a section build, shared by every design |
 | `report/mdconv.py` | The Markdown subset the report uses, and the charts |
 | `report/cost_model.py` | The landed-cost model; `python report/cost_model.py --design NAME` prints a design's tables |

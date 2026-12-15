@@ -1,12 +1,16 @@
 #!/bin/sh
 # Refuse a commit whose staged schematic changes leave netlist.md, schematic.png, netlabels.png or wired.png out of date,
-# or that leaves a design variant differing from its base where its board.json does not say so.
+# or that leaves a design variant differing from its base where its board.json does not say so,
+# or that changes a design without rebuilding the design report (REPORT_LATER=1 git commit ... puts that off).
 # Enable once per clone:  git config core.hooksPath .githooks
 top=$(git rev-parse --show-toplevel)
 py="$top/.venv/Scripts/python.exe"; [ -x "$py" ] || py="$top/.venv/bin/python"; [ -x "$py" ] || py=python
 schs=$(git diff --cached --name-only --diff-filter=ACM -- '*.kicad_sch' | grep -v '/.history/')
 lays=$(git diff --cached --name-only --diff-filter=ACM -- '*netlabels.json')
 status=0
+# the design report (report/report_check.py): built from the design files as staged
+out=$("$py" -I "$top/report/report_check.py" --staged 2>&1) || status=1
+[ -z "$out" ] || { echo "pre-commit: design report check:"; echo "$out" | sed 's/^/  /'; }
 # design variants (designs/README.md, "Variants"): check the staged boards, netlists and parts lists
 vars=$(git diff --cached --name-only -- 'designs/*/*/board.json' 'designs/*netlist.md' 'designs/*.kicad_pcb' 'designs/*bom.csv')
 if [ -n "$vars" ]; then
