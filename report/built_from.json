@@ -1,8 +1,8 @@
 {
- "pdf": "666047dbb493b77b871f02b8021e5401150b1404",
+ "pdf": "4418b8d2c820632c3f23ff6d6efead533ff1b32c",
  "designs": {
   "d18650": {
-   "designs/d18650/combined/board.json": "1078f4ec4ea135c481733365d308764acba9f76f",
+   "designs/d18650/combined/board.json": "f19834e7d91b7f3a87beb29af461c329645cacad",
    "designs/d18650/combined/fab/jlcpcb/bom.csv": "6c6bb12e579c9ad24ee27fbc3bba5c4ef6756fa0",
    "designs/d18650/combined/fab/jlcpcb/quote.md": "1808acf7ced674c3d1e2b6d09f6fc46a858db4ab",
    "designs/d18650/combined/fab/jlcpcb/quote_lines.json": "b7019a0cae36efb3f8c00969adb4b4098d5ccb7d",
