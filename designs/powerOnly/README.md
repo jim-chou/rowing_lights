@@ -26,10 +26,10 @@ USB-C feeds an IP2312U charger at 1.48 A. Two 18650 cells in parallel sit in one
 
 | Light at 12 V | Two cells | One cell |
 | --- | --- | --- |
-| 1.5 W | 14.4 h | 7.1 h |
-| 2.5 W | 8.6 h | 4.2 h |
+| 1.5 W | 14.3 h | 7.1 h |
+| 2.5 W | 8.5 h | 4.2 h |
 | 3.5 W | 6.0 h | 2.9 h |
-| 5.0 W | 4.1 h | 1.9 h (above the one-cell limit) |
+| 5.0 W | 4.0 h | 1.9 h (above the one-cell limit) |
 
 - **Charging** takes about 5 hours (two cells at 0.74 A each), with the switch off. D13 is lit while charging. No charging below about 11 C or above about 48 C at TH1.
 

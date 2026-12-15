@@ -15,7 +15,7 @@ Run both again after a change to U4's parts (L2, D1, R11-R14, C12-C17), the cell
 ## Results, 2026-12-15
 
 - **Compensation.** The first choice, 2 kohm and 100 nF, left a phase margin of 18 degrees in the worst case (2.8 V at the converter, 0.5 A, output capacitors down to 20 uF). R12 is now 1 kohm and C13 220 nF: 43 degrees in the worst case, 53 at 3.6 V and 0.2 A, crossover about 4 kHz.
-- **Start-up** into 0.2 A takes about 4.5 ms and peaks at 12.2 V. The inductor peaks at 3.5 to 5.0 A, highest from a full cell; L2 is listed at 5.5 A saturation.
+- **Start-up** into 0.2 A takes about 4.5 ms and peaks at 12.2 V. The inductor peaks at 3.4 to 5.0 A, highest from a full cell; L2 is listed at 5.5 A saturation.
 - **Load step** of 0.2 to 0.4 A and back: 11.8 V at the lowest, 12.5 V at the highest. From 0.05 to 0.4 A on a full cell: 11.05 and 12.65 V.
 - **Ripple** 25 to 40 mV peak to peak, with ideal capacitors of 30 uF in all.
 - **Power button.** The first press turns the converter's supply on after the 50 ms debounce, the second turns it off, and it is off after cells are fitted. The surge into C9-C11 peaks at 2.2 A from full cells (2.1 A from one), under the 3.2 A at which a protector trips. The debounce model is an RC delay, and a 10 ohm load stands in for the converter.
