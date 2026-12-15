@@ -177,7 +177,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
   - pins: A5 CC1 → CC1_J3; A9 VBUS → VBUS_J3; A12 GND → GND; B5 CC2 → CC2_J3; B9 VBUS → VBUS_J3; B12 GND → GND; SH SHIELD → GND
 - **J4** · Bow / stern jumper · `RowKraft:PinHeader_1x03_XKB_P2.54_RightAngle_SMD`
   - Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)
-  - pins: 1 Pin_1 → VBOW; 2 Pin_2 → VSW; 3 Pin_3 → VWHT
+  - pins: 1 Pin_1 → VWHT; 2 Pin_2 → VSW; 3 Pin_3 → VBOW
 - **R1** · 10R · `Resistor_SMD:R_2010_5025Metric`
   - pins: 1 → VBOW; 2 → GRN_A
 - **R2** · 6R8 · `Resistor_SMD:R_2010_5025Metric`
@@ -244,14 +244,14 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **RED_A** (7): D7.2 (A), D8.2 (A), D9.2 (A), D20.2 (A), D21.2 (A), D22.2 (A), R2.2
 - **RED_B** (7): D10.2 (A), D11.2 (A), D12.2 (A), D23.2 (A), D24.2 (A), D25.2 (A), R7.2
 - **VBAT** (5): C2.1, D26.1 (K), F1.2, SW1.2 (B), U1.5 (BAT)
-- **VBOW** (4): D27.2 (A), J4.1 (Pin_1), R1.1, R8.1
+- **VBOW** (4): D27.2 (A), J4.3 (Pin_3), R1.1, R8.1
 - **VBUS** (8): C1.1, D13.2 (A), D52.1 (K), D53.1 (K), D54.1 (K), D55.1 (A1), U1.4 (V_{CC}), U1.8 (CE)
 - **VBUS_J1** (2): D52.2 (A), J1.1 (VBUS)
 - **VBUS_J2** (4): D53.2 (A), J2.A9 (VBUS), J2.B9 (VBUS), R15.1
 - **VBUS_J3** (4): D54.2 (A), J3.A9 (VBUS), J3.B9 (VBUS), R16.1
 - **VRED** (3): D27.1 (K), R2.1, R7.1
 - **VSW** (2): J4.2 (Pin_2), SW1.1 (A)
-- **VWHT** (5): J4.3 (Pin_3), R9.1, R10.1, R11.1, R12.1
+- **VWHT** (5): J4.1 (Pin_1), R9.1, R10.1, R11.1, R12.1
 - **WHT_A** (7): D28.2 (A), D29.2 (A), D30.2 (A), D31.2 (A), D32.2 (A), D33.2 (A), R9.2
 - **WHT_B** (7): D34.2 (A), D35.2 (A), D36.2 (A), D37.2 (A), D38.2 (A), D39.2 (A), R10.2
 - **WHT_C** (7): D40.2 (A), D41.2 (A), D42.2 (A), D43.2 (A), D44.2 (A), D45.2 (A), R11.2
