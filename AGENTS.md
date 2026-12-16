@@ -65,22 +65,17 @@ The steps are in `common/fab/JLCPCB_QUOTES.md`: the fab files and how each is ma
 
 ## Outside reviews
 
-When another AI model has reviewed the repository:
+When another AI model is to review, or has reviewed, a design: **read `common/OUTSIDE_REVIEWS.md` first** (starting one, where the files go, checking the findings, the scorecard). The rules that hold everywhere:
 
-1. Review one design at a time (user, 2026-12-14). The review goes in that design's folder, `designs/<design>/review/<reviewer>_review.md`, never in `common/` or at the top level, with finding numbers that carry on across all designs (AG for Antigravity, FR for Fable; the next free number is in `common/<reviewer>_review.md`). A review of a variant (a build or a board variant) goes in its main design's file. `README.md`, "Outside reviews", has the format. Ask for the model and effort level to be written in it.
-   **Keep the review files small (user, 2026-12-15).** Before adding a review, run `python common/rotate_reviews.py --apply`: the newest review stays in `<reviewer>_review.md` and `_response.md`, older ones move to `review/archive/<file>_<date>-<name>.md`, links are rewritten, and `<reviewer>_findings_index.md` (one line per finding: id, title, verdict) is regenerated. Never read the archive whole; give a reviewer the index to avoid repeating findings, not the history. To start an outside review, `python common/review_brief.py <design> --out <folder outside the repository> [--since <commit>]` writes a short `brief.md` (rules, key figures, ERC/DRC counts, open rows, report format, the first free finding number) and an `evidence/` folder, and prints the `agy_run.py` command; it replaces writing the prompt by hand. Run it from the main checkout after merging, so the reviewer sees the merged files. After adding the new review and its response, run the script again so the previous one moves out and the index gains the new rows. The index and archive files are generated or moved text: never edit them by hand, except a verdict in a response, which you change in its archive file and then regenerate the index.
-2. Check every finding and write the verdicts in `designs/<design>/review/<reviewer>_review_response.md`. Add a row for the review to both indexes, `common/<reviewer>_review.md` and `common/<reviewer>_review_response.md`, and raise the next free number there. The indexes hold links only.
-3. Update the rows in the review summaries with `report/records.py`.
-4. Update **"How each AI model did on reviews"** in `common/SharedReviewSummary.md`: a row of counts and a note on the model. The counting rules are there. The user wants this kept up to date after every review.
-5. Run `python report/review_summary.py --changed` and commit the PDFs with the Markdown. It rebuilds `common/Shared Review Summary.pdf`, which the main report links to above its contents (`report/front.md`): keep that file name and the heading "How each AI model did on reviews", or fix the links.
+- One design at a time, started from `common/review_brief.py`. Once a design has had a full review, use `--since last`; a full review again only before an order or after a redesign.
+- What a script can check, no AI model is asked to: ERC, DRC, `common/fab/fab_check.py`, `variant_check.py`, `report_check.py`. When a review finds a kind of mistake a script could have caught, add it to the script.
+- Never read `review/archive/` whole, or edit the generated indexes by hand.
 
 ## KiCad
 
 **Reading a schematic.** Read `netlist.md` next to the schematic (for d18650, `designs/d18650/combined/kicad/netlist.md`), not the `.kicad_sch`: it lists every part (value, LCSC, MPN, footprint, each pin and its net) and every net with its pins. It is generated, so never edit it. After any schematic change, run `python common/fab/netlist_md.py <path to .kicad_sch>` and commit `netlist.md` with the schematic. The pre-commit hook in `.githooks/` refuses a commit where they disagree (enable it once per clone with `git config core.hooksPath .githooks`). The schematic is wired within each block, with one net label per wired group; keep it that way when adding parts.
 
-**Schematic pictures.** Next to the d18650 schematic, `schematic.png` shows it as drawn and `netlabels.png` shows the same circuit with a net name on every pin and almost no wires. Both are generated, so never edit them: after a schematic change run `.venv/Scripts/python.exe common/fab/netlabels.py <path to .kicad_sch>` (about 45 s; 3840 x 2160 unless `--size` says otherwise; `--check` only says whether they are out of date) and commit them with the schematic; the pre-commit hook refuses a commit where they disagree. For `netlabels.png` the script works on a temporary copy through Konnect, compares the result with the source (parts, settings, nets, ERC, notes, overlapping text) and replaces the picture only if everything passes. `netlabels.json` holds each part's place and the notes' text; a part missing from it goes in the spare area.
-
-**Wired and net-label versions; source of truth.** Every schematic here exists in both forms. One is the `.kicad_sch`, the only file to edit; the other is a generated picture next to it, never edited, checked by the pre-commit hook. To read a circuit, `netlist.md` is still the cheapest.
+**Wired and net-label versions; source of truth.** Every schematic here exists in both forms: the `.kicad_sch`, the only file to edit, and a generated picture next to it, never edited. After a schematic change run the script in the table and commit the picture with the schematic; the pre-commit hook refuses a commit where they disagree. How the scripts work, and what `netlabels.json` and `wired.json` do: `common/fab/KICAD_NOTES.md`, "Schematic pictures".
 
 | Board | Source of truth (edit this) | Generated version | Regenerate |
 |---|---|---|---|
@@ -89,8 +84,6 @@ When another AI model has reviewed the repository:
 | `updatedSimple/bow`, `bow_smt`, `bowstern_smt` | `updatedSimple.kicad_sch`, net labels | `wired.png`, wired | `common/fab/wired.py <sch>` |
 | `powerOnly/board` | `powerOnly.kicad_sch`, net labels | `wired.png`, wired | `common/fab/wired.py <sch>` |
 | `preliminary/combined` | archived: neither is kept up | | |
-
-`wired.py` (about 15 s) works on a temporary copy through Konnect: it removes the labels, routes every net as wires with a maze router, leaves one label per named net so the net keeps its name, and replaces `wired.png` only if parts, nets, unconnected pins and ERC match the source and the drawing adds no overlapping text. The routing is automatic and not always tidy; an optional `wired.json` beside the schematic moves a part, sets the routing order or places a label (see `--help`). `--keep` leaves the wired `.kicad_sch` copy in the temporary folder for opening in KiCad; it is not kept in the repository, so that there is one editable schematic per board. After a schematic change, run it and commit `wired.png` with the schematic.
 
 **Board pictures.** `boatlight_starboard.png` (front, F.Cu) and `boatlight_port.png` (back, B.Cu) next to the board file open each design's section of the report. Nothing checks them, so after a board change render them again from a copy of the KiCad folder that includes `3dmodels` and the `.pretty` folders:
 

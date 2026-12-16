@@ -1,6 +1,7 @@
 """Make a short, self-contained brief (and its evidence folder) for an outside review of ONE design.
 
     python common/review_brief.py d18650 --out C:/Users/Jim/AppData/Local/Temp/rv/d18650
+    python common/review_brief.py d18650 --out <folder> --since last         only what changed since the newest review
     python common/review_brief.py d18650 --out <folder> --since b0237db      only what changed since that commit
     python common/review_brief.py updatedSimple --out <folder> --focus "the white LEDs" --max-findings 10
 
@@ -11,6 +12,8 @@ does that exploring once, in plain code, and writes into --out:
   brief.md              the prompt: rules, the design's facts (boards, key figures, ERC/DRC counts, open review
                         rows), what to read and what not to, the report format and the first free finding number
   evidence/             git_log.txt, files.txt, <board>_erc.rpt and <board>_drc.rpt (kicad-cli, run on copies),
+                        fab_check.txt (bom.csv, cpl.csv and gerbers against the board, common/fab/fab_check.py),
+                        open_rows.md (the open review rows in full),
                         and with --since changes_since.txt (a stat and the text diff of small files)
 
 The reviewer is told to read each board's netlist.md instead of the .kicad_sch, to search the .kicad_pcb instead
@@ -22,7 +25,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -34,7 +37,7 @@ def _parse_args(argv=None):
     ap.add_argument("design", help="folder name under designs/ (not preliminary)")
     ap.add_argument("--out", required=True, metavar="FOLDER", help="folder for brief.md and evidence/ (outside the repository)")
     ap.add_argument("--reviewer", default="antigravity", choices=["antigravity", "fable"], help="whose findings index and numbering")
-    ap.add_argument("--since", metavar="COMMIT", help="review only what changed since this commit (adds changes_since.txt)")
+    ap.add_argument("--since", metavar="COMMIT", help="review only what changed since this commit, or \"last\" for the commit of the reviewer's newest review (adds changes_since.txt)")
     ap.add_argument("--focus", metavar="TEXT", help="one extra thing to concentrate on")
     ap.add_argument("--max-findings", type=int, default=15, help="most findings to report")
     ap.add_argument("--model", default="ag-n", help="shorthand used in the printed agy_run.py command")
@@ -113,6 +116,15 @@ def _next_number(reviewer):
     return (m.group(1), int(m.group(2))) if m else ("AG" if reviewer == "antigravity" else "FR", 1)
 
 
+def _last_review(design, reviewer):
+    """(commit, title, date) of the first row of the review file's contents table, or None."""
+    f = ROOT / "designs" / design / "review" / f"{reviewer}_review.md"
+    if not f.exists():
+        return None
+    m = re.search(r"^\| (\d{4}-\d\d-\d\d) \| \[([^\]]+)\].*\| `([0-9a-f]{7,40})`[^|]*\|\s*$", f.read_text(encoding="utf-8"), re.M)
+    return (m.group(3), m.group(2), m.group(1)) if m else None
+
+
 def _changes(since, design, ev):
     d = f"designs/{design}"
     stat = _git("diff", "--stat=140", since, "HEAD", "--", d, ":!*/review/*", ":!*/report/*", ":!*.png", ":!*.pdf", ":!*.bak")
@@ -132,6 +144,12 @@ def _changes(since, design, ev):
     return len(names), len(text.encode("utf-8"))
 
 
+def _script(path, *args):
+    r = subprocess.run([sys.executable, str(ROOT / path), *args], cwd=ROOT, capture_output=True, text=True,
+                       encoding="utf-8", errors="replace")
+    return r.stdout.strip() or (f"({path} failed: {r.stderr.strip()[-300:]})" if r.returncode else "")
+
+
 def _size(p):
     return f"{p.stat().st_size / 1024:.0f} KB" if p.exists() else "missing"
 
@@ -147,6 +165,15 @@ def main(rec):
     out = Path(a.out).resolve()
     if ROOT in out.parents or out == ROOT:
         sys.exit("--out must be outside the repository")
+    since = a.since
+    if since == "last":
+        last = _last_review(design, a.reviewer)
+        if not last:
+            sys.exit(f"{design} has no {a.reviewer} review with a commit in its contents table: give a commit, or leave --since out for a full review")
+        since = last[0]
+        print(f"since {since}: \"{last[1]}\", {last[2]}. If that review covered only one board, give an older commit for the others.")
+    if since and not _git("rev-parse", "--verify", "--quiet", since + "^{commit}").strip():
+        sys.exit(f"no commit {since} in this repository")
     ev = out / "evidence"
     ev.mkdir(parents=True, exist_ok=True)
     rec.phase("evidence")
@@ -164,10 +191,16 @@ def main(rec):
                 problems.append(f"{label}: {err}")
     rec.phase("digest")
     changes = None
-    if a.since:
-        changes = _changes(a.since, design, ev)
-    rows = subprocess.run([sys.executable, str(ROOT / "report" / "records.py"), "list", "--design", design],
-                          capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.strip()
+    if since:
+        changes = _changes(since, design, ev)
+        if not changes[0]:
+            sys.exit(f"nothing in designs/{design} changed since {since} (reviews and the report aside): no review needed")
+    rows = _script("report/records.py", "list", "--design", design)
+    ids = re.findall(r"^([A-Z]+-\d+) ", rows, re.M)
+    (ev / "open_rows.md").write_text(_script("report/records.py", "show", *ids) if ids else "(none)", encoding="utf-8")
+    fab = _script("common/fab/fab_check.py", design, "--known") or "(no board with JLCPCB files)"
+    (ev / "fab_check.txt").write_text(fab, encoding="utf-8")
+    fab = "\n".join(x for x in fab.splitlines() if not x.startswith("  known"))
     try:
         dj = json.loads((ddir / "design.json").read_text(encoding="utf-8"))
         kf = json.dumps({"description": dj.get("description"), "status": dj.get("status"), "key_figures": dj.get("key_figures"),
@@ -184,7 +217,7 @@ def main(rec):
         f"{pcb.name} ({_size(pcb)}, search it, do not open it), `{pcb.parent.parent.relative_to(ROOT).as_posix()}/board.json`, `fab/` "
         f"(bom.csv, cpl.csv, quote.md where they exist). ERC: {_count(ev / (lab + '_erc.rpt'))}; DRC with parity: {_count(ev / (lab + '_drc.rpt'))}."
         for lab, pcb, sch in boards) or "- (no KiCad boards found: read the design's files)"
-    scope = (f"\n## What changed\n\nReview **only what changed since commit {a.since}**: read `{out.as_posix()}/evidence/changes_since.txt` "
+    scope = (f"\n## What changed\n\nReview **only what changed since commit {since}**: read `{out.as_posix()}/evidence/changes_since.txt` "
              f"({changes[0]} files, {changes[1] // 1024} KB) first, then open only what those changes touch, including what they could break "
              f"elsewhere. Do not repeat a full review of untouched parts.\n") if changes else ""
     focus = f"\n## Focus\n\n{a.focus}\n" if a.focus else ""
@@ -203,7 +236,7 @@ The repository holds rowing-shell navigation lights (a red and green bow light a
 
 {btab}
 
-Evidence files, already made for you in `{out.as_posix()}/evidence/`: `git_log.txt` (last 25 commits touching the design), `files.txt`, and each board's `*_erc.rpt` and `*_drc.rpt` (KiCad 10, all severities, run today on copies). {'Not run: ' + '; '.join(problems) if problems else ''}
+Evidence files, already made for you in `{out.as_posix()}/evidence/`: `git_log.txt` (last 25 commits touching the design), `files.txt`, `fab_check.txt`, `open_rows.md`, and each board's `*_erc.rpt` and `*_drc.rpt` (KiCad 10, all severities, run today on copies). {'Not run: ' + '; '.join(problems) if problems else ''}
 
 Key figures from `designs/{design}/design.json` (the file has more):
 
@@ -211,7 +244,7 @@ Key figures from `designs/{design}/design.json` (the file has more):
 {kf}
 ```
 
-Open or optional rows of the review summaries for this design (id, status, date, title; read `designs/{design}/review/REVIEWS.md` only for a row you need):
+Open or optional rows of the review summaries for this design (id, status, date, title; the full rows are in `evidence/open_rows.md`, so do not open `REVIEWS.md`). They are known: do not report them again unless you can settle one or show it is wrong:
 
 ```text
 {rows or '(none)'}
@@ -221,7 +254,12 @@ Open or optional rows of the review summaries for this design (id, status, date,
 
 1. Schematic (from `netlist.md`): every IC's pins against its datasheet, power path, charging and cell protection, reversed cell or plug, LED currents and driver settings, on/off, absolute maximum ratings, flat cell and first power-up.
 2. Board (search the `.kicad_pcb`): placement against the tube and the edges, LED faces and sides, parts under the cap, courtyards, track width against current, thermal, connectors, silkscreen and polarity marks, the ERC and DRC reports.
-3. Fab files: `bom.csv` against `netlist.md` (LCSC, MPN, value, footprint), `cpl.csv` designators, positions and rotations against the board, `quote.md` against the BOM.
+3. Fab files. A script has already compared them, so do not do it again: part numbers and footprints in `bom.csv` with `netlist.md`, designators, sides and positions in `cpl.csv` with the board, and the age of the gerbers. Its result is below (the reasons for the known ones are in `evidence/fab_check.txt`). Check only what it cannot: the part numbers of parts listed as "not compared", whether a difference matters, that the chosen parts suit their value and rating, rotations of polarized parts, and `quote.md` against the BOM.
+
+```text
+{fab}
+```
+
 4. Requirements: brightness and range, sector cut-offs, run time, charge time and cost as the design's documents state them, and whether the simulation results support them.
 5. Variants: differences from the base board not listed in `board.json`, and fixes made to one board and not the others.
 
@@ -242,7 +280,7 @@ Give the whole report as your final answer (it is saved from there), in Markdown
 5. **Found sound, and could not check**, at most 8 lines.
 """
     (out / "brief.md").write_text(brief, encoding="utf-8")
-    rec.work.update({"boards": len(boards), "brief_bytes": len(brief.encode("utf-8")), "since": a.since})
+    rec.work.update({"boards": len(boards), "brief_bytes": len(brief.encode("utf-8")), "since": since})
     total = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
     print(f"wrote {out / 'brief.md'} ({len(brief.encode('utf-8')) / 1024:.1f} KB) and evidence/ ({total / 1024:.0f} KB in all)")
     if problems:
