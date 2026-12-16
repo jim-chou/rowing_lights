@@ -30,6 +30,7 @@ Editing rules, ID prefixes and project conventions are in the repo-root [REVIEWS
 | POX-6 | Open | 2026-12-15 | Certified light, cap seal, cable life, alignment and tube fit | No 12 V light chosen yet (current, surge, 12.1 V tolerance unknown); cap cable pass-through seal, twist slack (~2 turns) and forward alignment on a screw cap are open; tube fit (~23.3 mm cell reach vs 28.15 mm bore radius) is calculated only | `designs/powerOnly/README.md`, `common/enclosure/cap_spring_pins_2026-12-15.md` |
 | POX-7 | Open | 2026-12-15 | Moisture around SW1/U5 and no on-board power indicator | U5's 63 kΩ pull-up means a ~10 kΩ wet path from SW1's pad to ground acts as a press: conformally coat around SW1 and U5. Nothing on the board indicates power-on (only the light itself) | `designs/powerOnly/README.md` |
 | POX-8 | Open | 2026-12-15 | JLCPCB quote, `cpl.csv` preview check and radio noise | Not yet quoted at JLCPCB; U1, U4, U5 and J4 rotations in `cpl.csv` have not been verified in JLCPCB's 2D preview (check U5 pin 1 first). Radio noise from the 600 kHz converter along the cap cable not yet studied | `designs/powerOnly/README.md`, `designs/powerOnly/board/fab/jlcpcb/cpl.csv` |
+| POX-9 | Done | 2026-12-15 | 5.1 kohm resistor out of stock in the US | User request, after the same find on `updatedSimple/bowstern_smt` (UR-20, AG-187). R5, R6, R15 in `fab/bom.csv`: YAGEO RC0805FR-075K1L, none in cut tape at DigiKey, replaced by Stackpole RMCF0805FT5K10 (98,698 in stock), with Vishay CRCW08055K10FKEA as the alternate. Same value, tolerance, size and power rating; the JLCPCB list is unchanged | `designs/powerOnly/board/fab/bom.csv` |
 
 ## Appendix: work done on this design
 
@@ -47,3 +48,4 @@ Editing rules, ID prefixes and project conventions are in the repo-root [REVIEWS
 | 2026-12-15 | Initial 12 V supply board drawn from `updatedSimple/bowstern_smt`, simulations, gerbers, renders and report section; battery pour at switch widened from 0.8 to 2 mm; cell warning moved clear of switch tab | 381f1fc, 9373f04, 284d2eb, 3105b50, c399507, 8f5e745 |
 | 2026-12-15 | USB-B removed, 12 V socket J4 moved to top centre, lever switch replaced by sealed toggle; gerbers, renders and report rebuilt | 2d615c3, 9ddc2dd |
 | 2026-12-15 | Sealed toggle replaced by IP67 C&K KSC641J push button with MAX16054 latch and DMP2035U soft-start MOSFET; gerbers, renders and report rebuilt | 668aad8, b0cea47 |
+| 2026-12-15 | Parts list: 5.1 kohm resistors R5, R6, R15 to Stackpole RMCF0805FT5K10 (POX-9) | branch `poweronly-resistor` |
