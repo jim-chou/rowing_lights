@@ -13,7 +13,7 @@ J4,1,"3-pin right-angle header 2.54 mm, surface mount, 3 A a contact. Maker's la
 R1 R8,2,"43 ohm 1% 2010 0.75 W, one per bank of three green LEDs",R_2010_5025Metric,YAGEO,AC2010FK-0743RL,Digi-Key 13-AC2010FK-0743RLCT-ND,C7467404,
 R2 R7,2,"6.8 ohm 1% 2010 0.75 W, one per bank of three red LEDs",R_2010_5025Metric,YAGEO,RC2010FK-076R8L,Digi-Key 13-RC2010FK-076R8LCT-ND,C3013311,
 R3 R4,2,"1.2 kohm 1% 0805: charge LED (R3), charge current 1 A (R4)",R_0805_2012Metric,YAGEO,RC0805FR-071K2L,Digi-Key 311-1.20KCRCT-ND,C17379,
-R5 R6 R15,3,5.1 kohm 1% 0805: CC pull-downs and J2's VBUS bleeder,R_0805_2012Metric,YAGEO,RC0805FR-075K1L,Digi-Key 311-5.10KCRCT-ND,C27834,
+R5 R6 R15,3,5.1 kohm 1% 0805: CC pull-downs and J2's VBUS bleeder,R_0805_2012Metric,Stackpole,RMCF0805FT5K10,Digi-Key RMCF0805FT5K10CT-ND,C27834,Vishay CRCW08055K10FKEA (DigiKey 541-5.10KCCT-ND)
 R9 R10 R11 R12,4,"10 ohm 1% 2010 0.75 W, one per bank of three white LEDs",R_2010_5025Metric,Vishay Dale,CRCW201010R0FKEF,Digi-Key 541-10.0ACCT-ND,C2999588,Stackpole RMCF2010FT10R0
 SW1,1,"Snap switch, V size, simulated roller lever; same part on both builds, bolted and wired by hand",SW_Vsize_Flat_Bottom,Omron,V-154-1C25,Digi-Key Z4619-ND,,Mouser 653-V-154-1C25
 U1,1,"Li-ion linear charger, 4.2 V, 1 A with R4 = 1.2 kohm, ESOP-8 with exposed ground pad. DigiKey has no TP4056 chip; this one has the same eight pins, the same current formula and TEMP to GND turning the temperature monitor off. Operating input 4.55 to 9.8 V. Solder the pad through the hole from the battery face",ESOP-8_3.9x4.9mm_P1.27mm_EP2.3x3.1mm_SolderHole1.6mm,3PEAK,TPB4056B2X-ES1R,Digi-Key 5503-TPB4056B2X-ES1RCT-ND,C16581,"Order B2X (4.20 V), never B3X (4.35 V). TOPPOWER TP4056-42-ESOP8, not sold by DigiKey"
