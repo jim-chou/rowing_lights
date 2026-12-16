@@ -39,7 +39,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.4.0"
+VERSION = "0.4.1"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -200,8 +200,11 @@ def main(a, rec):
     if bj.exists():
         side_of = {"top": "top", "bottom": "bottom", "usb_face": "top", "battery_face": "bottom"}
         for k, v in json.loads(bj.read_text(encoding="utf-8")).get("renders", {}).items():
-            if k in side_of:
+            if k in side_of and str(v).lower().endswith(".png"):
                 renders[side_of[k]] = board_dir / v
+            elif k in side_of:
+                # a report picture (e.g. kicad/board_top.svg) is not a fab render: keep the fab/ default
+                print(f"note: board.json renders.{k} = {v} is not a PNG; fab render stays in fab/")
 
     rec.phase("copy")
     with tempfile.TemporaryDirectory(prefix="fab_outputs_") as tmp:
