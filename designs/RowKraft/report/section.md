@@ -1,0 +1,74 @@
+<!--
+The RowKraft design's section of "Boat Light Design Report.pdf". Edit this file, then run:
+    python report/build.py --design RowKraft
+The pictures are the boards' own renders and the schematics' pictures. The fuller notes are in ../README.md.
+Supported Markdown: see report/mdconv.py.
+-->
+
+# RowKraft: the original bow light, reverse engineered
+
+The c.2012 RowKraft Beacon's board, traced from six photographs of a real one and drawn on its measured 55 x 109 mm outline. It is a reference for the other designs, not a proposal: it shows what the original light does, with replacement parts chosen for corrosion resistance. It has two boards, and each has several builds (one board, a different set of parts).
+
+- **combined:** the original's USB-B socket and an unsealed lever switch. Its builds are the bow light, the stern light (white LEDs), and the bow light as JLCPCB delivers it.
+- **combined_usbc:** the same circuit with holes for a USB-C socket as well. Each socket has its own diode into VBUS, so two chargers are never joined. Its builds are the USB-B bow, the sealed-switch bow, and the stern light.
+
+Both boards are laid out with JLCPCB fab files, and the USB-C board is quoted. **Neither has been built.**
+
+## Pictures of the boards
+
+The USB face carries the red LEDs and the USB socket; the battery face carries the green LEDs and the cell. The battery face is the view from the cell side.
+
+**Bow light, combined (USB-B, lever switch):**
+
+![USB face, combined bow](../combined/fab/render_usb_face.png) ![Battery face, combined bow](../combined/fab/render_battery_face.png)
+
+**Bow light as JLCPCB delivers it, combined/fab/jlcpcb (before the cell, USB-B and the switch are fitted):**
+
+![USB face, JLCPCB](../combined/fab/jlcpcb/render_usb_face.png) ![Battery face, JLCPCB](../combined/fab/jlcpcb/render_battery_face.png)
+
+**Bow light, combined_usbc (USB-C board, parts for the bow build):**
+
+![USB face, combined_usbc](../combined_usbc/fab/render_usb_face.png) ![Battery face, combined_usbc](../combined_usbc/fab/render_battery_face.png)
+
+**USB-B build of combined_usbc (usbb):**
+
+![USB face, usbb](../combined_usbc/fab/usbb/render_usb_face.png) ![Battery face, usbb](../combined_usbc/fab/usbb/render_battery_face.png)
+
+The stern light (combined/fab/stern, combined_usbc/fab/stern) and the sealed-switch build (combined_usbc/fab/sealed) have no pictures of their own: they differ from the bow builds only in LED colour and in the switch, and the renders show the copper and silkscreen of the boards they share. The renders also show the pads of any socket a build leaves out (J2 and J3 on usbb, for instance), because the copper stays on the board; the parts lists are what say which parts are fitted.
+
+## Schematics
+
+The schematic is drawn with net labels and is the source of truth: RowKraft.kicad_sch in each board's kicad/ folder. The second picture is the same circuit drawn with wires, generated from it by common/fab/wired.py, so the two can be checked against each other by eye. Each has its netlist in kicad/netlist.md.
+
+**combined, the USB-B bow board.** Net labels (source), then wired (generated):
+
+![combined, net labels](../combined/kicad/schematic.png)
+
+![combined, wired](../combined/kicad/wired.png)
+
+**combined_usbc, the USB-C board.** Net labels (source), then wired (generated):
+
+![combined_usbc, net labels](../combined_usbc/kicad/schematic.png)
+
+![combined_usbc, wired](../combined_usbc/kicad/wired.png)
+
+## How it works
+
+- **Charger:** an MCP73831 single-cell charger at 500 mA (its PROG resistor, 2.0 kohm, sets the current). Its yellow LED, D13, is on while charging and off when the cell is full.
+- **LEDs:** six red on the USB face, six green on the battery face, each colour on one shared ballast resistor (33 ohm red and 47 ohm green on the bow build). The original's values were 15 and 27 ohm; the board uses the Cree LEDs chosen for their brightness.
+- **Switch:** a lever switch on the battery face, pressed by the lid, in series with the LED rails. The combined_usbc board also has holes for a sealed lever switch (the sealed build) and for a latching push button, which no build fits.
+- **USB-C:** each socket feeds VBUS through its own SS54 Schottky diode. Socket J2 has its CC pull-downs R5 and R6; the spare J3 has R7, R8 and R10.
+
+## Runtime and cost
+
+- **Runtime:** about 15.6 h on a full 1000 mAh cell at about 87 mA, modelled with the Cree LEDs and the 33 and 47 ohm resistors (sim/runtime_model.py, +/-15 %). The model is not a measurement.
+- **Cost:** JLCPCB quotes are in each board's fab/quote.md. The combined board was quoted on 2026-12-12 at $123.21 for 10 assembled boards in its JLCPCB build. The USB-C board was quoted on 2026-12-14 at $136.96 for 10 assembled boards, with the per-socket diodes. The cell, the hand-fitted USB-B socket and the switch are extra.
+
+## How sure the design is
+
+- **Board outline and part positions:** good to about half a millimetre, from photographs rectified to the measured outline.
+- **Charger, LEDs and resistors:** good; read from the colour bands and pad pairs of the original.
+- **Switch and its mounting:** good as to its fitting, probable as to the throw used.
+- **Copper:** the tracks were copied from a predecessor board whose copper shows; those under the cell and the LED bodies are inferred.
+
+The fuller notes, the review of the design and the parts sources are in designs/RowKraft/README.md and designs/RowKraft/review/.
