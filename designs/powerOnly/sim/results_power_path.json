@@ -1,0 +1,292 @@
+{
+ "output": [
+  {
+   "case": "converter light 3 W, cells 4.2 V",
+   "J4_highest_while_VBUS_is_5V": 0.0,
+   "times_on": 1,
+   "switch_closes_at_V": 11.09,
+   "J4_V_at_0.9_s": 11.96,
+   "J4_V_at_1.45_s": 11.96,
+   "peak_A_from_VBUS": 0.58,
+   "lowest_VBUS_after_closing": 11.36,
+   "trigger_CC_V": 1.68,
+   "J4_V_at_end": 0.11
+  },
+  {
+   "case": "converter light 3 W, cells 3.7 V",
+   "J4_highest_while_VBUS_is_5V": 0.0,
+   "times_on": 1,
+   "switch_closes_at_V": 11.09,
+   "J4_V_at_0.9_s": 11.96,
+   "J4_V_at_1.45_s": 11.96,
+   "peak_A_from_VBUS": 0.58,
+   "lowest_VBUS_after_closing": 11.36,
+   "trigger_CC_V": 1.68,
+   "J4_V_at_end": 0.11
+  },
+  {
+   "case": "converter light 3 W, cells 3.1 V",
+   "J4_highest_while_VBUS_is_5V": 0.0,
+   "times_on": 1,
+   "switch_closes_at_V": 11.09,
+   "J4_V_at_0.9_s": 11.96,
+   "J4_V_at_1.45_s": 11.96,
+   "peak_A_from_VBUS": 0.58,
+   "lowest_VBUS_after_closing": 11.36,
+   "trigger_CC_V": 1.68,
+   "J4_V_at_end": 0.11
+  },
+  {
+   "case": "plain light 3 W, cells 3.7 V",
+   "J4_highest_while_VBUS_is_5V": 0.02,
+   "times_on": 1,
+   "switch_closes_at_V": 11.07,
+   "J4_V_at_0.9_s": 11.96,
+   "J4_V_at_1.45_s": 11.96,
+   "peak_A_from_VBUS": 0.25,
+   "lowest_VBUS_after_closing": 11.34,
+   "trigger_CC_V": 1.68,
+   "J4_V_at_end": 0.33
+  },
+  {
+   "case": "converter light 10 W, cells 3.7 V",
+   "J4_highest_while_VBUS_is_5V": 0.0,
+   "times_on": 1,
+   "switch_closes_at_V": 11.09,
+   "J4_V_at_0.9_s": 11.87,
+   "J4_V_at_1.45_s": 11.87,
+   "peak_A_from_VBUS": 1.42,
+   "lowest_VBUS_after_closing": 11.36,
+   "trigger_CC_V": 1.68,
+   "J4_V_at_end": 0.11
+  },
+  {
+   "case": "plain light 0.5 W, cells 3.7 V",
+   "J4_highest_while_VBUS_is_5V": 0.02,
+   "times_on": 1,
+   "switch_closes_at_V": 11.07,
+   "J4_V_at_0.9_s": 11.99,
+   "J4_V_at_1.45_s": 0.34,
+   "peak_A_from_VBUS": 0.11,
+   "lowest_VBUS_after_closing": 0.0,
+   "trigger_CC_V": 1.68,
+   "J4_V_at_end": 0.3
+  },
+  {
+   "case": "converter light 3 W, switch at its highest threshold",
+   "J4_highest_while_VBUS_is_5V": 0.0,
+   "times_on": 1,
+   "switch_closes_at_V": 11.32,
+   "J4_V_at_0.9_s": 11.96,
+   "J4_V_at_1.45_s": 11.96,
+   "peak_A_from_VBUS": 0.59,
+   "lowest_VBUS_after_closing": 11.52,
+   "trigger_CC_V": 1.68,
+   "J4_V_at_end": 0.11
+  },
+  {
+   "case": "converter light 3 W, switch at its lowest threshold",
+   "J4_highest_while_VBUS_is_5V": 0.0,
+   "times_on": 1,
+   "switch_closes_at_V": 10.89,
+   "J4_V_at_0.9_s": 11.96,
+   "J4_V_at_1.45_s": 11.96,
+   "peak_A_from_VBUS": 0.58,
+   "lowest_VBUS_after_closing": 11.22,
+   "trigger_CC_V": 1.68,
+   "J4_V_at_end": 0.11
+  }
+ ],
+ "charging": [
+  {
+   "limit_factor": 0.75,
+   "charger_V": 4.75,
+   "cable_ohm": 0.1,
+   "USB_A": 0.33,
+   "USB_V": 4.72,
+   "VIN_V": 4.58,
+   "cells_A": 0.38,
+   "U6_W": 0.01,
+   "R2_W": 0.04
+  },
+  {
+   "limit_factor": 0.75,
+   "charger_V": 5.1,
+   "cable_ohm": 0.1,
+   "USB_A": 0.9,
+   "USB_V": 5.01,
+   "VIN_V": 4.64,
+   "cells_A": 1.04,
+   "U6_W": 0.07,
+   "R2_W": 0.27
+  },
+  {
+   "limit_factor": 0.75,
+   "charger_V": 5.1,
+   "cable_ohm": 0.3,
+   "USB_A": 0.68,
+   "USB_V": 4.9,
+   "VIN_V": 4.62,
+   "cells_A": 0.78,
+   "U6_W": 0.04,
+   "R2_W": 0.15
+  },
+  {
+   "limit_factor": 0.75,
+   "charger_V": 5.25,
+   "cable_ohm": 0.05,
+   "USB_A": 1.0,
+   "USB_V": 5.2,
+   "VIN_V": 4.65,
+   "cells_A": 1.16,
+   "U6_W": 0.22,
+   "R2_W": 0.33
+  },
+  {
+   "limit_factor": 1.0,
+   "charger_V": 4.75,
+   "cable_ohm": 0.1,
+   "USB_A": 0.33,
+   "USB_V": 4.72,
+   "VIN_V": 4.58,
+   "cells_A": 0.38,
+   "U6_W": 0.01,
+   "R2_W": 0.04
+  },
+  {
+   "limit_factor": 1.0,
+   "charger_V": 5.1,
+   "cable_ohm": 0.1,
+   "USB_A": 0.9,
+   "USB_V": 5.01,
+   "VIN_V": 4.64,
+   "cells_A": 1.04,
+   "U6_W": 0.07,
+   "R2_W": 0.27
+  },
+  {
+   "limit_factor": 1.0,
+   "charger_V": 5.1,
+   "cable_ohm": 0.3,
+   "USB_A": 0.68,
+   "USB_V": 4.9,
+   "VIN_V": 4.62,
+   "cells_A": 0.78,
+   "U6_W": 0.04,
+   "R2_W": 0.15
+  },
+  {
+   "limit_factor": 1.0,
+   "charger_V": 5.25,
+   "cable_ohm": 0.05,
+   "USB_A": 1.25,
+   "USB_V": 5.19,
+   "VIN_V": 4.67,
+   "cells_A": 1.45,
+   "U6_W": 0.13,
+   "R2_W": 0.52
+  },
+  {
+   "limit_factor": 1.25,
+   "charger_V": 4.75,
+   "cable_ohm": 0.1,
+   "USB_A": 0.33,
+   "USB_V": 4.72,
+   "VIN_V": 4.58,
+   "cells_A": 0.38,
+   "U6_W": 0.01,
+   "R2_W": 0.04
+  },
+  {
+   "limit_factor": 1.25,
+   "charger_V": 5.1,
+   "cable_ohm": 0.1,
+   "USB_A": 0.9,
+   "USB_V": 5.01,
+   "VIN_V": 4.64,
+   "cells_A": 1.04,
+   "U6_W": 0.07,
+   "R2_W": 0.27
+  },
+  {
+   "limit_factor": 1.25,
+   "charger_V": 5.1,
+   "cable_ohm": 0.3,
+   "USB_A": 0.68,
+   "USB_V": 4.9,
+   "VIN_V": 4.62,
+   "cells_A": 0.78,
+   "U6_W": 0.04,
+   "R2_W": 0.15
+  },
+  {
+   "limit_factor": 1.25,
+   "charger_V": 5.25,
+   "cable_ohm": 0.05,
+   "USB_A": 1.25,
+   "USB_V": 5.19,
+   "VIN_V": 4.67,
+   "cells_A": 1.45,
+   "U6_W": 0.13,
+   "R2_W": 0.52
+  }
+ ],
+ "runtime": [
+  {
+   "load_W": 1.5,
+   "cells": 2,
+   "hours": 12.9,
+   "efficiency": 0.82,
+   "max_cell_A": 0.3
+  },
+  {
+   "load_W": 1.5,
+   "cells": 1,
+   "hours": 6.4,
+   "efficiency": 0.812,
+   "max_cell_A": 0.61
+  },
+  {
+   "load_W": 3.0,
+   "cells": 2,
+   "hours": 6.9,
+   "efficiency": 0.882,
+   "max_cell_A": 0.56
+  },
+  {
+   "load_W": 3.0,
+   "cells": 1,
+   "hours": 3.3,
+   "efficiency": 0.865,
+   "max_cell_A": 1.12
+  },
+  {
+   "load_W": 3.5,
+   "cells": 2,
+   "hours": 5.9,
+   "efficiency": 0.889,
+   "max_cell_A": 0.64
+  },
+  {
+   "load_W": 3.5,
+   "cells": 1,
+   "hours": 2.8,
+   "efficiency": 0.87,
+   "max_cell_A": 1.29
+  },
+  {
+   "load_W": 5.0,
+   "cells": 2,
+   "hours": 4.2,
+   "efficiency": 0.897,
+   "max_cell_A": 0.91
+  },
+  {
+   "load_W": 5.0,
+   "cells": 1,
+   "hours": 1.9,
+   "efficiency": 0.869,
+   "max_cell_A": 1.82
+  }
+ ]
+}

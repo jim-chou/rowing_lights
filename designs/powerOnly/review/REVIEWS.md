@@ -1,7 +1,7 @@
 ---
 doc: design-reviews-summary
 scope: powerOnly
-updated: 2026-12-15
+updated: 2026-12-16
 human_version: "powerOnly Design Review Summary.pdf"
 generator: "python report/review_summary.py"
 ---
@@ -14,23 +14,26 @@ Editing rules, ID prefixes and project conventions are in the repo-root [REVIEWS
 
 ## Design
 
-| Design | Folder | Summary | State on 2026-12-15 |
+| Design | Folder | Summary | State on 2026-12-16 |
 | --- | --- | --- | --- |
-| powerOnly | `designs/powerOnly/` | No LEDs: two unprotected 18650 cells in parallel in a Keystone 1049 holder, per-cell 2 A resettable fuse and XB5352A protector, IP2312U 1.48 A USB-C charger, sealed IP67 push button (KSC641J) with MAX16054 latch and DMP2035U soft-start MOSFET, and TPS55340 12.13 V boost converter feeding a JST PH 2-pin socket for a certified bow light on the screw cap | `board` laid out 2026-12-15 with fab files, renders and report section. ERC 0, DRC 0, parity 0. Not quoted, not built, no outside review yet |
+| powerOnly | `designs/powerOnly/` | No LEDs: two unprotected 18650 cells in parallel in a Keystone 1049 holder, per-cell 2 A resettable fuse and XB5352A protector, IP5356M power-bank chip with a CH224A USB PD trigger for 12 V, output switch that closes above 10.6 V, SY6280 USB input limit, sealed IP67 push button (KSC641J) with MAX16054 latch, JST PH 2-pin socket for a bow light on the screw cap | `board` rev B (power-bank circuit) 2026-12-16 with fab files, renders and report section. ERC 0, DRC 0, parity 0. Not quoted, not built, no outside review yet |
 
 ## Work and open items
 
 | ID | Status | Date | Item | Outcome | Source |
 | --- | --- | --- | --- | --- | --- |
 | POX-1 | Done | 2026-12-15 | Initial 12 V supply board drawn from `updatedSimple/bowstern_smt` | User request. Keeps the 55 × 109 mm outline and USB-C socket J2; adds dual-18650 Keystone 1049 holder (BT1), per-cell fuses/protectors (F1/F2, U2/U3), IP2312U charger (U1), TPS55340 12.13 V boost converter (U4) and JST PH output socket (J4). Power-bank chips (IP5356M, IP5328P, IP5306) ruled out because 12 V requires USB PD/QC negotiation or light-load shutoff applies | `designs/powerOnly/README.md`, 381f1fc, 9373f04, c399507 |
-| POX-2 | Done | 2026-12-15 | Converter compensation tuned from simulation | Initial 2 kΩ / 100 nF left 18° worst-case phase margin; changed R12 to 1 kΩ and C13 to 220 nF (43° worst-case, 53° typical). Start-up 4.5 ms, peak inductor current 5.0 A (inside 5.5 A rating) | `designs/powerOnly/sim/README.md`, `designs/powerOnly/sim/boost.py`, 381f1fc |
+| POX-2 | Superseded | 2026-12-16 | Converter compensation tuned from simulation | Initial 2 kΩ / 100 nF left 18° worst-case phase margin; changed R12 to 1 kΩ and C13 to 220 nF (43° worst-case, 53° typical). Start-up 4.5 ms, peak inductor current 5.0 A (inside 5.5 A rating) | `designs/powerOnly/sim/README.md`, `designs/powerOnly/sim/boost.py`, 381f1fc |
 | POX-3 | Done | 2026-12-15 | Sealed push button with latch and soft-start MOSFET; USB-B removed | User request: first replaced the lever switch with a sealed toggle and removed USB-B, moving J4 to the top centre (2d615c3); then replaced the toggle with an IP67 C&K KSC641J push button (SW1), MAX16054 latch (U5) and DMP2035U MOSFET (Q1) with R17/C19 soft start (2.2 A surge vs ~40 A plain switch; 7 µA off draw; starts off when cells are fitted). Gerbers, renders and report rebuilt | `designs/powerOnly/README.md`, 2d615c3, 668aad8, b0cea47 |
 | POX-4 | Open | 2026-12-15 | Reversed cell beside a good cell | Keystone 1049 is not keyed; one reversed cell beside a good one puts about −8 V across its XB5352A protector (rated −6 V), with F1/F2 limiting follow-on current. Bench test before anyone else fits cells | `designs/powerOnly/README.md` |
-| POX-5 | Open | 2026-12-15 | Protector wake-up, nearly empty pulsing, shorted cable, unequal cells | Protectors may stay off after cell insertion until USB is plugged in once; converter stops around 2.5 V with no clean cut-off (light may pulse); boost topology cannot disconnect a shorted cable; cells 0.3 V apart exchange ~1.1 A (fit matched pair within 0.1 V). Verify on bench | `designs/powerOnly/README.md`, `designs/powerOnly/sim/models.py` |
-| POX-6 | Open | 2026-12-15 | Certified light, cap seal, cable life, alignment and tube fit | No 12 V light chosen yet (current, surge, 12.1 V tolerance unknown); cap cable pass-through seal, twist slack (~2 turns) and forward alignment on a screw cap are open; tube fit (~23.3 mm cell reach vs 28.15 mm bore radius) is calculated only | `designs/powerOnly/README.md`, `common/enclosure/cap_spring_pins_2026-12-15.md` |
-| POX-7 | Open | 2026-12-15 | Moisture around SW1/U5 and no on-board power indicator | U5's 63 kΩ pull-up means a ~10 kΩ wet path from SW1's pad to ground acts as a press: conformally coat around SW1 and U5. Nothing on the board indicates power-on (only the light itself) | `designs/powerOnly/README.md` |
-| POX-8 | Open | 2026-12-15 | JLCPCB quote, `cpl.csv` preview check and radio noise | Not yet quoted at JLCPCB; U1, U4, U5 and J4 rotations in `cpl.csv` have not been verified in JLCPCB's 2D preview (check U5 pin 1 first). Radio noise from the 600 kHz converter along the cap cable not yet studied | `designs/powerOnly/README.md`, `designs/powerOnly/board/fab/jlcpcb/cpl.csv` |
+| POX-5 | Open | 2026-12-16 | Locked after cells are fitted, light-load shutoff, unequal cells | Rev B: U1 is locked after cells are first fitted and after its 3.0 V shutoff until a charger is connected, and a protector may stay off too. It turns off when a light draws under about 60 mA for 16 s. It now cuts off cleanly when empty and protects against a shorted cable, by its datasheet. Cells 0.3 V apart exchange about 1.1 A (fit a matched pair within 0.1 V). Verify on bench | `designs/powerOnly/README.md`, `designs/powerOnly/sim/models.py` |
+| POX-6 | Open | 2026-12-16 | The light on the cap: start-up surge, cap seal, cable life, alignment and tube fit | One light measured (about 3 W, 10-30 V); its start-up surge and its certification are unknown. Cap cable pass-through seal, twist slack (about 2 turns) and forward alignment on a screw cap are open; tube fit (about 23.3 mm cell reach against 28.15 mm bore radius) is calculated only | `designs/powerOnly/README.md`, `common/enclosure/cap_spring_pins_2026-12-15.md` |
+| POX-7 | Open | 2026-12-16 | Moisture around SW1/U5 | U5's 63 kΩ pull-up means a wet path of about 10 kΩ from SW1's pad to ground acts as a press: conformally coat around SW1 and U5. The missing on-board power indicator is settled in rev B: the charge gauge D2-D5 is lit while the light is on, by the datasheet | `designs/powerOnly/README.md` |
+| POX-8 | Open | 2026-12-16 | JLCPCB quote, `cpl.csv` preview check and radio noise | Not yet quoted at JLCPCB. Rotations of U1, U4, U5, U6, U7, Q1 and Q2 in cpl.csv have not been checked in JLCPCB's preview (look at pin 1 of U1 and U4 first). Radio noise from the 350 kHz converter along the cap cable not yet studied | `designs/powerOnly/README.md`, `designs/powerOnly/board/fab/jlcpcb/cpl.csv` |
 | POX-9 | Done | 2026-12-15 | 5.1 kohm resistor out of stock in the US | User request, after the same find on `updatedSimple/bowstern_smt` (UR-20, AG-187). R5, R6, R15 in `fab/bom.csv`: YAGEO RC0805FR-075K1L, none in cut tape at DigiKey, replaced by Stackpole RMCF0805FT5K10 (98,698 in stock), with Vishay CRCW08055K10FKEA as the alternate. Same value, tolerance, size and power rating; the JLCPCB list is unchanged | `designs/powerOnly/board/fab/bom.csv` |
+| POX-10 | Done | 2026-12-16 | Charger and boost converter replaced by a power-bank chip with a USB PD trigger (rev B) | User request: work with plain bow lights and ones with their own converter. IP5356M (U1) charges and makes 12 V; a CH224A (U4) on the board asks for it; TLV431 and AO3401A (U7, Q1) pass it to J4 only above 10.6 V; SY6280 (U6) limits USB input to 1.3 A. The latch now switches the CC line through Q2. Replaces IP2312U, TPS55340 and DMP2035U; supersedes the ruling-out in POX-1 and the converter work in POX-2. Simulated without the PD messages; not built | `designs/powerOnly/README.md`, `designs/powerOnly/sim/power_path.py` |
+| POX-11 | Open | 2026-12-16 | Bench test of the power-bank circuit | Not shown by simulation: U1 and U4 agreeing on 12 V, staying on for hours at 0.25 A, staying off after the second press, waking after cells are fitted (a charger is needed once), the input limit working with U1's own regulation, and what the suffix of IP5356M_LBZ_CB means | `designs/powerOnly/README.md` |
+| POX-12 | Done | 2026-12-16 | Bow light measured (Amazon B07WSBFBH8) | Jim's measurements: 0.34 A at 9 V, 0.25 A at 12 V, 0.17 A at 18 V, 0.10 A at 30 V: about 3 W at any voltage, so it has its own converter; runs down to about 8 V. Calculated run time 6.9 h on two cells, 3.3 h on one. Certification unknown | `designs/powerOnly/README.md`, `designs/powerOnly/design.json` |
 
 ## Appendix: work done on this design
 
@@ -38,8 +41,8 @@ Editing rules, ID prefixes and project conventions are in the repo-root [REVIEWS
 
 | Script | What it checks | Main result | Last run |
 | --- | --- | --- | --- |
-| `designs/powerOnly/sim/boost.py` | TPS55340 loop stability, start-up, load step, ripple and run time (`results_boost.json`) | 43° worst-case / 53° typical phase margin; 4.5 ms start-up, 5.0 A max inductor peak; 11.8–12.5 V on 0.2–0.4 A step; 8.5 h at 2.5 W on two cells (4.2 h on one) | 2026-12-15 |
-| `designs/powerOnly/sim/models.py` | Part models, KSC641J + MAX16054 + DMP2035U soft-start circuit, unequal-cell equalization (`results_models.json`) | 2.2 A max turn-on surge into C9–C11; starts off on cell insert; 0.4 A at 0.1 V delta, 1.1 A at 0.3 V, trips protector at 0.9 V | 2026-12-15 |
+| `designs/powerOnly/sim/power_path.py` | Button, 5 V to 12 V hand-over, output switch, loads, charging and run time (`results_power_path.json`); PD messages not simulated | J4 stays at 0 V during the 5 V step, comes on once, 11.9–12.0 V; 0.58 A peak for a 3 W light; 0.8–1.45 A charge from 5.1–5.25 V; 6.9 h at 3 W on two cells (3.3 h on one) | 2026-12-16 |
+| `designs/powerOnly/sim/models.py` | Part models against datasheet figures, unequal-cell equalization (`results_models.json`) | All 21 checks pass; 0.4 A at 0.1 V delta, 1.1 A at 0.3 V, trips protector at 0.9 V | 2026-12-16 |
 
 ### Design changes
 
@@ -49,3 +52,4 @@ Editing rules, ID prefixes and project conventions are in the repo-root [REVIEWS
 | 2026-12-15 | USB-B removed, 12 V socket J4 moved to top centre, lever switch replaced by sealed toggle; gerbers, renders and report rebuilt | 2d615c3, 9ddc2dd |
 | 2026-12-15 | Sealed toggle replaced by IP67 C&K KSC641J push button with MAX16054 latch and DMP2035U soft-start MOSFET; gerbers, renders and report rebuilt | 668aad8, b0cea47 |
 | 2026-12-15 | Parts list: 5.1 kohm resistors R5, R6, R15 to Stackpole RMCF0805FT5K10 (POX-9) | branch `poweronly-resistor` |
+| 2026-12-16 | Rev B: power-bank chip with PD trigger in place of charger, boost converter and load switch; new placement and routing; measured light added; gerbers, renders, simulations and report rebuilt | branch `powerbank-board` |

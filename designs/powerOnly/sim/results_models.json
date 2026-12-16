@@ -1,42 +1,42 @@
 {
  "checks": [
   {
-   "what": "charge current at 3.7 V, 25 C (A)",
-   "model": 1.483,
-   "expected": 1.48,
+   "what": "charge current into the cells at 3.7 V, 5 V 2 A in (A)",
+   "model": 2.54,
+   "expected": 2.54,
    "tolerance": 0.05,
    "ok": true
   },
   {
    "what": "trickle at 2.8 V (A)",
-   "model": 0.1,
-   "expected": 0.1,
+   "model": 0.2,
+   "expected": 0.2,
    "tolerance": 0.01,
    "ok": true
   },
   {
-   "what": "charge current at 5 C (A)",
+   "what": "charge current at -3 C (A)",
    "model": -0.0,
    "expected": 0,
    "tolerance": 0.001,
    "ok": true
   },
   {
-   "what": "charge current at 13 C (A)",
-   "model": 1.483,
-   "expected": 1.48,
+   "what": "charge current at 3 C (A)",
+   "model": 2.54,
+   "expected": 2.54,
    "tolerance": 0.05,
    "ok": true
   },
   {
-   "what": "charge current at 45 C (A; the part halves it here)",
-   "model": 1.483,
-   "expected": 1.48,
+   "what": "charge current at 42 C (A)",
+   "model": 2.54,
+   "expected": 2.54,
    "tolerance": 0.05,
    "ok": true
   },
   {
-   "what": "charge current at 50 C (A)",
+   "what": "charge current at 48 C (A)",
    "model": -0.0,
    "expected": 0,
    "tolerance": 0.001,
@@ -44,9 +44,30 @@
   },
   {
    "what": "charge current at 4.2 V (A)",
-   "model": 0.0,
+   "model": -0.0,
    "expected": 0,
    "tolerance": 0.02,
+   "ok": true
+  },
+  {
+   "what": "U6 current limit with 5.1 kohm (A)",
+   "model": 1.333,
+   "expected": 1.3333333333333333,
+   "tolerance": 0.02,
+   "ok": true
+  },
+  {
+   "what": "U6 resistance (ohm)",
+   "model": 0.08,
+   "expected": 0.08,
+   "tolerance": 0.005,
+   "ok": true
+  },
+  {
+   "what": "U7 threshold (V)",
+   "model": 1.24,
+   "expected": 1.24,
+   "tolerance": 0.01,
    "ok": true
   },
   {
@@ -92,111 +113,39 @@
    "ok": true
   },
   {
+   "what": "Q1 resistance at 10 V on the gate (ohm)",
+   "model": 0.044,
+   "expected": 0.047,
+   "tolerance": 0.005,
+   "ok": true
+  },
+  {
    "what": "Q1 resistance at 4.5 V on the gate (ohm)",
-   "model": 0.023,
-   "expected": 0.023,
-   "tolerance": 0.004,
+   "model": 0.058,
+   "expected": 0.06,
+   "tolerance": 0.006,
    "ok": true
   },
   {
    "what": "Q1 resistance at 2.5 V on the gate (ohm)",
-   "model": 0.03,
-   "expected": 0.03,
-   "tolerance": 0.004,
-   "ok": true
-  },
-  {
-   "what": "Q1 resistance at 1.8 V on the gate (ohm)",
-   "model": 0.039,
-   "expected": 0.041,
-   "tolerance": 0.004,
-   "ok": true
-  },
-  {
-   "what": "off after the cells are fitted, 4.2 V, two cells (V)",
-   "model": 0.0,
-   "expected": 0,
+   "model": 0.089,
+   "expected": 0.085,
    "tolerance": 0.01,
    "ok": true
   },
   {
-   "what": "on after the first press, 4.2 V, two cells (V)",
-   "model": 4.161,
-   "expected": 4.2,
-   "tolerance": 0.1,
+   "what": "Q2 resistance at 4.5 V on the gate (ohm)",
+   "model": 0.3,
+   "expected": 0.3,
+   "tolerance": 0.04,
    "ok": true
   },
   {
-   "what": "off after the second press, 4.2 V, two cells (V)",
-   "model": 0.0,
-   "expected": 0,
-   "tolerance": 0.01,
+   "what": "Q2 resistance at 2.5 V on the gate (ohm)",
+   "model": 0.409,
+   "expected": 0.4,
+   "tolerance": 0.06,
    "ok": true
-  },
-  {
-   "what": "off after the cells are fitted, 3.0 V, two cells (V)",
-   "model": 0.0,
-   "expected": 0,
-   "tolerance": 0.01,
-   "ok": true
-  },
-  {
-   "what": "on after the first press, 3.0 V, two cells (V)",
-   "model": 2.971,
-   "expected": 3.0,
-   "tolerance": 0.1,
-   "ok": true
-  },
-  {
-   "what": "off after the second press, 3.0 V, two cells (V)",
-   "model": 0.0,
-   "expected": 0,
-   "tolerance": 0.01,
-   "ok": true
-  },
-  {
-   "what": "off after the cells are fitted, 4.2 V, one cell (V)",
-   "model": 0.0,
-   "expected": 0,
-   "tolerance": 0.01,
-   "ok": true
-  },
-  {
-   "what": "on after the first press, 4.2 V, one cell (V)",
-   "model": 4.132,
-   "expected": 4.2,
-   "tolerance": 0.1,
-   "ok": true
-  },
-  {
-   "what": "off after the second press, 4.2 V, one cell (V)",
-   "model": 0.0,
-   "expected": 0,
-   "tolerance": 0.01,
-   "ok": true
-  }
- ],
- "power_button": [
-  {
-   "cells_V": 4.2,
-   "source_ohm": 0.07,
-   "delay_ms": 53.5,
-   "peak_A_from_cells": 2.19,
-   "lowest_vbat": 4.05
-  },
-  {
-   "cells_V": 3.0,
-   "source_ohm": 0.07,
-   "delay_ms": 53.8,
-   "peak_A_from_cells": 1.33,
-   "lowest_vbat": 2.91
-  },
-  {
-   "cells_V": 4.2,
-   "source_ohm": 0.14,
-   "delay_ms": 53.5,
-   "peak_A_from_cells": 2.07,
-   "lowest_vbat": 3.91
   }
  ],
  "unequal_cells": [

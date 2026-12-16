@@ -2,16 +2,19 @@
   "name": "powerOnly",
   "title": "powerOnly: a 12 V supply for a light on the cap",
   "label": "powerOnly",
-  "description": "No LEDs: a board for the RowKraft tube that charges two 18650 cells in parallel from USB and gives 12 V to a USCG-certified bow light mounted on the screw cap, through a cable with slack and a JST PH plug. Outline and USB-C socket from updatedSimple/bowstern_smt; a sealed push button with a latch circuit turns it on and off.",
-  "status": "Drawn 2026-12-15. ERC 0 errors; DRC, unconnected and parity all 0. Converter, start-up, load step, run time and power button simulated with generated models. Not built, not quoted.",
+  "description": "No LEDs: a board for the RowKraft tube that charges two 18650 cells in parallel from USB and gives 12 V to a ready-made bow light mounted on the screw cap, through a cable with slack and a JST PH plug. A power-bank chip with USB PD makes the 12 V and a PD trigger chip on the board asks for it, so plain lights and lights with their own converter both work. Outline and USB-C socket from updatedSimple/bowstern_smt; a sealed push button with a latch circuit turns it on and off.",
+  "status": "Rev B, 2026-12-16: power-bank circuit. ERC 0 errors; DRC, unconnected and parity all 0. Switching, loads, charging and run time simulated with generated models, without the PD messages. Not built, not quoted.",
   "boards": ["board"],
   "key_figures": {
-    "note": "Calculated; sim/results_boost.json has the run times.",
-    "output": {"volts": 12.13, "amps_two_cells": 0.4, "amps_one_cell": 0.3},
+    "note": "Calculated; sim/results_power_path.json has the run times.",
+    "output": {"volts": 12.0, "volts_range": [11.6, 12.4], "amps_two_cells": 0.4, "amps_one_cell": 0.3, "shuts_off_below_mA": 60},
     "cells": {"count": 2, "arrangement": "parallel", "reference": "Panasonic NCR18650GA, unprotected, 3350 mAh minimum", "holder": "Keystone 1049"},
-    "charger": {"ic": "IP2312U_VSET (C605432)", "current_A": 1.48, "set_by": "R4 91 kohm (135000 / R)", "hours_to_full": "about 5"},
+    "power_bank": {"ic": "IP5356M_LBZ_CB (C46550232)", "standby_uA": 80, "cutoff_V": 3.0},
+    "pd_trigger": {"ic": "CH224A (C42459160)", "set_by": "R12 24 kohm: 12 V"},
+    "output_switch": {"parts": "TLV431 (C127592) and AO3401A (C15127)", "on_V": 10.63, "off_V": 9.89},
+    "charging": {"input_limit_A": 1.33, "set_by": "SY6280AAC, R4 5.1 kohm (6800 / R)", "hours_to_full": "about 5 to 9, simulated"},
     "protection": "Per cell: XB5352A (C154943) and a 2 A PTC fuse (C18198340)",
-    "switch": "C&K KSC641J LFS push button, IP67, with a MAX16054 latch and a DMP2035U MOSFET; 7 uA when off",
-    "boost": {"ic": "TPS55340PWPR (C43862)", "fsw_kHz": 600, "compensation": "R12 1 kohm, C13 220 nF"}
+    "switch": "C&K KSC641J LFS push button, IP67, with a MAX16054 latch and a DMG1012T MOSFET on the CC line",
+    "measured_light": {"asin": "B07WSBFBH8", "listing": "IP66, 10-30 V DC, 3.4 W", "measured_by": "Jim, recorded 2026-12-16", "amps_at_volts": {"9": 0.34, "12": 0.25, "18": 0.17, "30": 0.10}, "runs_down_to_V": 8}
   }
 }
