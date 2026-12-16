@@ -110,7 +110,7 @@ def merge_main():
     bad = git("diff", "--name-only", "--diff-filter=U")
     if bad:
         sys.exit("stopped: merging origin/main conflicts in these files. Resolve them, git add them, "
-                 f"git commit --no-edit, then run open again without files:\n{bad}")
+                 f"git commit --no-edit, then run the same open command again:\n{bad}")
     return False
 
 
@@ -131,7 +131,8 @@ def open_pr(a):
     merged = merge_main()
     if a.files:
         git("add", "--", *a.files)
-        git("commit", "-q", "-F", a.message)
+        if git("diff", "--cached", "--name-only"):   # empty when an earlier run already committed them
+            git("commit", "-q", "-F", a.message)
     if not merged and not merge_main():
         sys.exit("stopped: git will not merge origin/main over uncommitted changes:\n" + git("status", "--short"))
     git("push", "-q", "-u", "origin", branch)
