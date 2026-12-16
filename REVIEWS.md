@@ -13,6 +13,7 @@ generator: "python report/review_summary.py"
 This file is the index of the review summaries. Each design keeps its own summary of every review, study and optimization, with the status of each finding, in `designs/<design>/review/REVIEWS.md`; items that apply to every design are in `common/SharedReviewSummary.md`. They are written to be read and edited by AI agents. Each has a human-readable PDF next to it, generated from it. Never edit the PDFs by hand.
 
 - **Rows are records.** Every finding, decision or optimization is one table row: `| ID | Status | Date | Item | Outcome | Source |`. Keep one row per item, and keep all six columns in that order.
+- **Read and change single rows** with `python report/records.py` (`list`, `show`, `set`, `add`; see `--help`) instead of reading a whole summary.
 - **IDs are stable** and unique across all the summaries, so rows can refer to each other (for example PR-F7 to CM-2). Never renumber or reuse an ID, and never move an ID to another file. Add new rows with the next free number in that table's prefix:
   - `PR-` preliminary pre-fab review (keep the review's own M/S/N/F numbers);
   - `PX-` other preliminary work;
@@ -37,7 +38,7 @@ This file is the index of the review summaries. Each design keeps its own summar
   - `Superseded`: replaced by a later row (name it in Outcome).
 - **Date** is ISO (`2026-12-09`): when the status last changed.
 - **Source** gives repo paths (relative to the repo root, in backticks) and/or commit hashes. The facts live in those files. Update the source document first, then this row.
-- **After any edit**, regenerate the PDFs with `python report/review_summary.py` (it builds every summary in the index below) and commit the Markdown and PDF together.
+- **After any edit**, regenerate the PDFs with `python report/review_summary.py --changed` (it builds the summaries that differ from `origin/main`; without `--changed`, every summary in the index below) and commit the Markdown and PDF together.
 - **Each design's summary ends with "Appendix: work done on this design"**: every simulation (script, what it checks, main result, last run), every study or analysis, and every design change in date order with its commits. Add a line whenever a simulation is run or rerun, a study is made, or the design changes; findings still go in the record tables.
 - **Outside reviews** (Antigravity, Fable or another model) and Claude's responses to them are kept per design too, in `designs/<design>/review/<reviewer>_review.md` and `<reviewer>_review_response.md`; a variant's review goes in its main design's files. `common/<reviewer>_review.md` and `common/<reviewer>_review_response.md` only link to them. `README.md`, "Outside reviews", has the format.
 - **After an outside review has been checked**, update "How each AI model did on reviews" in `common/SharedReviewSummary.md`. Its counting rules are there.

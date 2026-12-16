@@ -18,13 +18,14 @@ The repo includes design files, simulations, fab outputs and the design report.
 | `report/` | The report compiler, its front matter and overview, the cost model, and `report.json`, which lists the designs the report covers. Each design's own section is in `designs/<design>/report/` |
 | `Boat Light Design Report.pdf` | The built report (until Dec 9, 2026 it was the cost-only "Boat Light Production Cost Report.pdf") |
 | `REVIEWS.md` | Index of the review summaries, with the rules for editing them. Each design keeps its summary of every review, study and optimization (one row per item, with status and source) in `designs/<design>/review/REVIEWS.md`; shared items are in `common/SharedReviewSummary.md`. Written for AI agents |
-| `designs/<design>/review/*Design Review Summary.pdf`, `common/Shared Review Summary.pdf` | Human-readable versions of the summaries, open items first. Built by `python report/review_summary.py`; never edit them by hand |
+| `designs/<design>/review/*Design Review Summary.pdf`, `common/Shared Review Summary.pdf` | Human-readable versions of the summaries, open items first. Built by `python report/review_summary.py` (`--changed` for only the changed ones); `report/records.py` lists and edits single rows; never edit them by hand |
 | `common/AI-Human Review.pdf`, `common/ai_human_review.md` | How Jim and the AI worked together, Dec 5 to 15, 2026: the major design changes, who waited for whom, and what the messages were for. The report links to the PDF. Built from the Markdown by `python report/review_summary.py` |
 | `designs/<design>/review/antigravity_review.md`, `antigravity_review_response.md` | Antigravity's own reviews of that design, newest first, and Claude's check of each finding: verdict, reasons and what was changed. The findings (AG-1 on) are separate from the review summaries. See [Outside reviews](#outside-reviews) for the format |
 | `designs/<design>/review/fable_review.md`, `fable_review_response.md` | The same pair for the reviews by Fable (Claude Fable 5.2): its findings (FR-1 on) and Claude's check of them |
 | `common/antigravity_review.md`, `common/antigravity_review_response.md`, `common/fable_review.md`, `common/fable_review_response.md` | Indexes only: one row per review and design, linking to the files above, and the next free finding number. `common/outside_reviews_backup_2026-12-14/` holds the four files as they were before the reviews moved into the design folders |
 | `AGENTS.md` | Notes for AI agents: ground rules, KiCad through Konnect and its gaps, where to look parts up. Kept under 24,000 bytes, the most Antigravity loads of a rule file |
 | `common/fab/JLCPCB_QUOTES.md` | Getting a JLCPCB quote and updating the costs and the report after one (part of `AGENTS.md` until 2026-12-14) |
+| `common/land.py` | Takes a change from a new worktree to a merged pull request in three calls: `new`, `open`, `merge` (see `--help`) |
 | `common/fab/KICAD_NOTES.md` | Konnect MCP gaps, `pcbnew` pitfalls and KiCad GUI workarounds (part of `AGENTS.md` until 2026-12-15) |
 | `designs/d18650/sim/RUNNING.md` | Which d18650 simulations to run after a change, and in what order (part of `AGENTS.md` until 2026-12-14) |
 | `requirements.txt` | Python packages for the simulations and the report (numpy, matplotlib, numba, pillow, pymupdf, pypdf, with their dependencies) |
@@ -113,6 +114,7 @@ A section build updates the design's cost tables from `report/cost_model.py` (if
 | `report/front.md` | Title, contents, the overview's hand-written text; the list of designs and the comparison table are generated |
 | `report/build.py` | The compiler and the command line |
 | `report/report_check.py`, `report/built_from.json` | The pre-commit check that the report was built from the design files being committed, and the build's record of them (generated; commit it with the PDF) |
+| `report/page_diff.py` | The changed text and pictures of only the changed pages of a generated PDF, against a commit |
 | `report/section.py` | The steps of a section build, shared by every design |
 | `report/mdconv.py` | The Markdown subset the report uses, and the charts |
 | `report/cost_model.py` | The landed-cost model; `python report/cost_model.py --design NAME` prints a design's tables |
