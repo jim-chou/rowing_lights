@@ -16,7 +16,7 @@ Editing rules, ID prefixes and project conventions are in the repo-root [REVIEWS
 
 | Design | Folder | Summary | State on 2026-12-16 |
 | --- | --- | --- | --- |
-| powerOnly | `designs/powerOnly/` | No LEDs: two unprotected 18650 cells in parallel in a Keystone 1049 holder, per-cell 2 A resettable fuse and XB5352A protector, IP5356M power-bank chip with a CH224A USB PD trigger for 12 V, output switch that closes above 10.6 V, SY6280 USB input limit, sealed IP67 push button (KSC641J) with MAX16054 latch, JST PH 2-pin socket for a bow light on the screw cap | `board` laid out 2026-12-15 with fab files, renders and report section. ERC 0, DRC 0, parity 0. Not quoted, not built, no outside review yet |
+| powerOnly | `designs/powerOnly/` | No LEDs: two unprotected 18650 cells in parallel in a Keystone 1049 holder, per-cell 2 A resettable fuse and XB5352A protector, IP5356M power-bank chip with a CH224A USB PD trigger for 12 V, output switch that closes above 10.6 V, SY6280 USB input limit, sealed IP67 push button (KSC641J) with MAX16054 latch, JST PH 2-pin socket for a bow light on the screw cap | `board` rev B (power-bank circuit) 2026-12-16 with fab files, renders and report section. ERC 0, DRC 0, parity 0. Not quoted, not built, no outside review yet |
 
 ## Work and open items
 
