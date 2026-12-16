@@ -2,25 +2,112 @@
 * A pin named GND would be tied to node 0 by ngspice, so the ground pins are called G here.
 * Check: designs/powerOnly/sim/models.py. Sources: ../SOURCES.md
 *
-* IP2312U_GEN: averaged model of the Injoinic IP2312U_VSET charger (U1, C605432), from datasheet V1.0 figures recorded in
-* designs/d18650/design.json: ICC = 135000 / RICHG, 4.2 V, 100 mA trickle below 3.0 V, off below 4.5 V at VIN, NTC pin
-* 20 uA with charging between 0.56 V and 1.32 V, efficiency 94 %. No switching, timers, VIN loop or recharge threshold.
-* ICHG is taken to sit at 1 V. SW delivers the charge current; D1 is high (5 V less 40 ohm) while charging.
-.subckt IP2312U_GEN VIN D1 D2 SW BAT TEST ICHG NTC G
-Vich ich1 G 1
-Rich ich1 ICHG 1m
-Bnt G NTC I = V(NTC,G) < 3 ? 20u*u(V(VIN,G)-3) : 0
-Cnt NTC G 10p
-Ben en G V = (V(VIN,G) > 4.5 && V(NTC,G) > 0.56 && V(NTC,G) < 1.32) ? 1 : 0
+* IP5356M_GEN: averaged model of the Injoinic IP5356M power-bank chip (U1, C46550232), from datasheet V1.00 (2023).
+* Output: 5.12 V at the VBUS pin once a USB-C load is seen on CC1 (0.2 to 2.6 V there), then 12.0 V; off when the load goes
+* away; 1.9 A limit at 12 V; 92 % efficient; shut off after TLIGHT seconds under 60 mA (30 to 100 mA in the part) until
+* the load is taken away. Charger: 2.0 A at VIN (typical), 94 % efficient, 4.2 V, trickle 200 mA below 3.0 V, off below
+* 4.5 V at VIN, charging between 0 and 45 C at the NTC pin (10k, B 3380: 27.1k and 4.9k; the comparison is mine).
+* 80 uA from BAT at rest. Assumed, not in the datasheet: the times TATT and TPD, 330 uA out of CC1, VIN regulation from
+* 4.75 down to 4.55 V, 0.1 ohm output resistance, 500 ohm discharge when off.
+* LEFT OUT: the USB PD messages. The model gives 12 V to ANY load with a pull-down on CC1, so it says nothing about
+* whether the real chips agree on 12 V. Also left out: switching, loop response, gauge, KEY pin, the lock after cells are
+* first fitted, charge timers and charging while the output is on.
+.subckt IP5356M_GEN VIN VBUS BAT CC1 NTC KEY VSYS VCC G TATT=0.15 TPD=0.3 TLIGHT=16
+Bcc G CC1 I = V(BAT,G) > 2.9 ? min(330u, max(0, (3.3-V(CC1,G))/1k)) : 0
+Ccc CC1 G 300p
+Rcc CC1 G 10meg
+Bat at G V = (V(CC1,G) > 0.2 && V(CC1,G) < 2.6 && V(BAT,G) > 2.9) ? 1 : 0
+Rat at G 1meg
+* ta counts the seconds since the load was seen, tl the seconds at light load
+Bta G ta I = V(at,G) > 0.5 ? (V(ta,G) < 100 ? 1 : 0) : -1000*V(ta,G)
+Cta ta G 1 IC=0
+Rta ta G 1e9
+Btl G tl I = V(at,G) < 0.5 ? -1000*V(tl,G) : (V(tl,G) > {TLIGHT} ? 0 : (V(ta,G) > {TATT+TPD} && I(Vs) < 60m ? 1 : -1000*V(tl,G)))
+Ctl tl G 1 IC=0
+Rtl tl G 1e9
+Btg tg0 G V = (V(at,G) < 0.5 || V(ta,G) < {TATT} || V(tl,G) > {TLIGHT}) ? 0 : (V(ta,G) < {TATT+TPD} ? 5.12 : 12.0)
+Rtg tg0 tg 1k
+Ctg tg G 2u
+Bo G o1 I = V(tg0,G) > 1 ? min(1.9, max(0, (V(tg,G)-V(VBUS,G))/0.1)) : 0
+Vs o1 VBUS 0
+Bdi VBUS G I = V(tg0,G) > 1 ? 0 : V(VBUS,G)/500
+Rvb VBUS G 1meg
+Ben en G V = (V(VIN,G) > 4.5 && V(NTC,G)/V(VCC,G) > 0.329 && V(NTC,G)/V(VCC,G) < 0.731) ? 1 : 0
 Ren en G 1meg
-Bch G SW I = V(en,G)*min(V(BAT,G) < 3.0 ? 0.1 : 135000*I(Vich)*(-1), max(0,(4.2-V(BAT,G))/0.02))
-Bin VIN G I = V(en,G)*I(Bch)*V(SW,G)/(0.94*max(V(VIN,G),1))
-Bd1 d1i G V = V(en,G)*(I(Bch) > 0.02 ? V(VIN,G) : 0)
-Rd1 d1i D1 40
-Rd2 D2 G 100k
-Rte TEST G 10meg
-Rba BAT G 120k
-Rsw SW G 10meg
+Bin VIN G I = V(en,G)*(V(BAT,G) < 3.0 ? 0.2*V(BAT,G)/(0.94*V(VIN,G)) : min(min(2.0, max(0, (V(VIN,G)-4.55)/0.2*2.0)), max(0, (4.2-V(BAT,G))/0.01)))
+Bba BAT G I = 80u + V(VBUS,G)*I(Vs)/(0.92*max(V(BAT,G),1)) - 0.94*V(VIN,G)*V(inm,G)/max(V(BAT,G),1)
+Bim inm G V = V(en,G)*(V(BAT,G) < 3.0 ? 0.2*V(BAT,G)/(0.94*V(VIN,G)) : min(min(2.0, max(0, (V(VIN,G)-4.55)/0.2*2.0)), max(0, (4.2-V(BAT,G))/0.01)))
+Rim inm G 1meg
+Vc vc0 G 3.3
+Rvc vc0 VCC 10
+Rnt VCC NTC 10k
+Rke KEY G 10meg
+Bsy vs0 G V = max(V(BAT,G), V(tg,G))
+Rsy vs0 VSYS 1
+.ends
+*
+* CH224A_GEN: USB PD sink controller (U4, C42459160), from the CH224 datasheet. Only its 5.1 kohm pull-down on CC1 and
+* 1 uF-friendly supply pins are here: the PD messages and the voltage chosen by CFG1 are LEFT OUT (see IP5356M_GEN).
+.subckt CH224A_GEN VHV VBUS CC1 CFG1 G
+Rcc CC1 G 5.1k
+Rvh VHV G 10meg
+Rvb VBUS G 10meg
+Rcf CFG1 G 10meg
+.ends
+*
+* SY6280_GEN: current-limited load switch (U6, C55136), from the Silergy SY6280 datasheet: 80 mohm, limit 6800/Rset A,
+* on from 2.4 V at IN and 1.5 V at EN (assumed). The limit's +/-25 % spread: parameter K. Thermal shutdown, short-circuit
+* response and reverse blocking are left out. The ISET pin is taken to sit at 1 V.
+.subckt SY6280_GEN OUT G ISET EN IN K=1
+Vis is1 G 1
+Ris is1 ISET 1m
+Bc lim G V = (V(IN,G) > 2.4 && V(EN,G) > 1.5) ? -I(Vis)*6800*{K} : 0
+Rl lim li 1k
+Cl li G 100n
+Bs IN OUT I = min(max(V(li,G),0), max(0, (V(IN,G)-V(OUT,G))/0.08))
+Rin IN G 1meg
+Ren EN G 10meg
+Rou OUT G 10meg
+.ends
+*
+* TLV431_GEN: 1.24 V shunt regulator used as a comparator (U7, C127592), from the onsemi TLV431 datasheet and listing:
+* 1.24 V reference, 20 mA at most, cathode no lower than about the reference. Transconductance 0.2 S and 0.15 uA into REF
+* are typical figures; 0.05 uA leaks when off. The part's extra cathode current just below the threshold is left out.
+.subckt TLV431_GEN REF K A VR=1.24
+Bk K A I = 0.05u*tanh(max(V(K,A),0)) + min(20m, max(0, 0.2*(V(REF,A)-{VR}))) * max(0, min(1, (V(K,A)-1.0)/0.2))
+Rr REF A 8.3meg
+Ca K A 20p
+.ends
+*
+* AO3401A_GEN: P-channel MOSFET (Q1, C15127), fitted to the listing: threshold 0.9 V; 47, 60 and 85 mohm at 10, 4.5 and
+* 2.5 V; Ciss 645 pF, Crss 55 pF, Coss 80 pF. Body diode 0.75 V at 1 A assumed.
+.subckt AO3401A_GEN G S D
+M1 d1 g1 S S PM
+Rg G g1 5
+Rd D d1 35m
+Cgs g1 S 590p
+Cgd g1 D 55p
+Db D S BD
+.model PM PMOS(LEVEL=1 VTO=-0.9 KP=12 LAMBDA=0.01)
+.model BD D(IS=1e-12 N=1 RS=35m CJO=25p)
+.ends
+*
+* DMG1012T_GEN: small N-channel MOSFET (Q2, C20512), fitted to the listing: threshold taken at its 1.0 V maximum (the worst
+* case here); 0.3 and 0.4 ohm at 4.5 and 2.5 V; Ciss 61 pF, Crss 5.4 pF, Coss 9.7 pF. Gate ESD diodes left out.
+.subckt DMG1012T_GEN G S D VT=1.0
+M1 d1 g1 S S NM
+Rg G g1 70
+Rd D d1 0.22
+Cgs g1 S 55p
+Cgd g1 D 5.4p
+Db S D BD
+.model NM NMOS(LEVEL=1 VTO={VT} KP=3.6 LAMBDA=0.01)
+.model BD D(IS=1e-12 N=1 RS=0.3 CJO=4p)
+.ends
+*
+* NTC10K_3380_GEN: Murata NCP18XH103F03RB (TH1, C13564): 10k at 25 C, B 3380. TEMPC sets its temperature.
+.subckt NTC10K_3380_GEN A B TEMPC=25
+R1 A B {10k*exp(3380*(1/(TEMPC+273.15)-1/298.15))}
 .ends
 *
 * XB5352A_GEN: cell protector (U2, U3, C154943), from datasheet REV0.1 figures in designs/d18650/design.json: 45 mohm,
@@ -49,12 +136,7 @@ Rt th amb 100
 Ct th amb 0.067
 .ends
 *
-* NTC100K_3950_GEN: HNTC0805-104F3950FB (TH1, C49247664): 100k at 25 C, B 3950. TEMPC sets its temperature.
-.subckt NTC100K_3950_GEN A B TEMPC=25
-R1 A B {100k*exp(3950*(1/(TEMPC+273.15)-1/298.15))}
-.ends
-*
-* LED_YELLOW_0805_GEN: KT-0805Y (D13, C2296): listing 1.8 to 2.4 V; 2.0 V at 20 mA and 1.85 V at 2 mA assumed.
+* LED_YELLOW_0805_GEN: KT-0805Y (D2-D5, C2296): listing 1.8 to 2.4 V; 2.0 V at 20 mA and 1.85 V at 2 mA assumed.
 .model LED_YELLOW_0805_GEN D(IS=1e-18 N=2.0 RS=2.2 BV=5 IBV=10u CJO=30p)
 *
 * CELLS_2X18650_GEN: two 18650 cells (BT1). VA and VB set each cell's open-circuit voltage; 45 mohm each (assumed).
@@ -104,18 +186,4 @@ Bonr on OUTN I = V(on,OUTN)/(V(q,G) > 0.5 ? 250 : 2500)
 .model RELS SW(VT=-0.45 VH=0.02 RON=10 ROFF=1e12)
 .model PRES SW(VT=0.5 VH=0.02 RON=10 ROFF=1e12)
 .model RST SW(VT=0.5 VH=0.1 RON=1 ROFF=1e12)
-.ends
-*
-* DMP2035U_GEN: P-channel MOSFET (Q1, C110499), fitted to datasheet DS31830 Rev. 11 typical figures: threshold 0.7 V;
-* 23, 30 and 41 mohm at 4.5, 2.5 and 1.8 V; Ciss 1610 pF, Crss 145 pF, Coss 157 pF; body diode 0.7 V at 1 A.
-* Maximum on-resistance is about 1.5 times the typical figures used here. The gate's ESD diode is left out.
-.subckt DMP2035U_GEN G S D
-M1 d1 g1 S S PM
-Rg G g1 9.45
-Rd D d1 16.7m
-Cgs g1 S 1465p
-Cgd g1 D 145p
-Db D S BD
-.model PM PMOS(LEVEL=1 VTO=-0.7 KP=41.8 LAMBDA=0.01)
-.model BD D(IS=2e-12 N=1 RS=15m CJO=12p)
 .ends

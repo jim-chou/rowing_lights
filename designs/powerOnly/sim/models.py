@@ -1,9 +1,9 @@
 """Check the generated part models of the powerOnly board, and the whole battery side with two cells in parallel.
 
 Runs each model in kicad/models/spice/powerOnly_parts_generated.lib in ngspice (KiCad's ngspice.dll, through
-common/sim/ngs.py), prints its values beside the datasheet figures and exits 1 if one is out of tolerance. Then it
-presses the power button twice in the latch circuit (U5, Q1), for the surge into the converter's input capacitors, and
-works out what flows when the two cells are fitted at different charge levels. Writes results_models.json.
+common/sim/ngs.py), prints its values beside the datasheet figures and exits 1 if one is out of tolerance. Then it works
+out what flows when the two cells are fitted at different charge levels. Writes results_models.json. The button, the
+output switch, charging and run time are in power_path.py.
 
   .venv/Scripts/python.exe designs/powerOnly/sim/models.py
 """
@@ -12,7 +12,7 @@ import json
 import os
 import sys
 
-VERSION = "0.3.0"
+VERSION = "1.0.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -52,6 +52,8 @@ def run(text, tran, names):
     ngs.LOG.clear()
     ngs.circ(f"check\n.include {LIB}\n{text}\n.tran {tran}")
     ngs.cmd("run")
+    if any("aborted" in x for x in ngs.LOG):
+        sys.exit("ngspice stopped early: " + " | ".join(ngs.LOG[-4:]))
     out = {}
     for n in ["time", *names]:
         p = f(n.encode())
@@ -61,32 +63,11 @@ def run(text, tran, names):
     return out
 
 
-CHG = """Vu vin 0 5
-Xu vin d1 d2 sw bat test ich ntc 0 IP2312U_GEN
-Ri ich 0 91k
-Rn ntc 0 100k
-Xt ntc 0 NTC100K_3950_GEN TEMPC={t}
-Rl sw b2 13m
-Rs b2 bat 0.5
-Vm b2 b3 0
-Rb b3 b4 30m
-Vb b4 0 {v}
-Rd d1 a 470
-Dl a 0 LED_YELLOW_0805_GEN"""
-
-
-# SW1, U5, Q1 and the parts round them; 10 ohm stands in for the converter, C9-C11 are 44.1 uF and C5, C6 32 uF
-LATCH = """Vb b 0 {v}
-Rs b vbat {rs}
-Cb vbat 0 32u
-X5 btn 0 0 off on vbat MAX16054_GEN
-XS btn 0 KSC641J_GEN TP=0.1 LEN=0.15 TP2=0.5
-R16 gate vbat 100k
-R17 off gate 10k
-C19 gate vbat 220n
-XQ gate vbat vsw DMP2035U_GEN
-Cs vsw 0 44.1u
-Rl vsw 0 10"""
+CHG = """Vu vin 0 {vin}
+X1 vin out bat cc ntc key vsys vcc 0 IP5356M_GEN
+Xt ntc 0 NTC10K_3380_GEN TEMPC={t}
+Vm bat b4 0
+Vb b4 0 {v}"""
 
 
 def main(rec):
@@ -99,12 +80,18 @@ def main(rec):
         rows.append({"what": what, "model": round(float(got), 3), "expected": want, "tolerance": tol, "ok": bool(ok)})
         print("ok  " if ok else "BAD ", what, round(float(got), 3), "expected", want, "+/-", tol)
 
-    for t, v, want, tol, what in ((25, 3.7, 1.48, 0.05, "charge current at 3.7 V, 25 C (A)"), (25, 2.8, 0.1, 0.01, "trickle at 2.8 V (A)"),
-                                  (5, 3.7, 0, 0.001, "charge current at 5 C (A)"), (13, 3.7, 1.48, 0.05, "charge current at 13 C (A)"),
-                                  (45, 3.7, 1.48, 0.05, "charge current at 45 C (A; the part halves it here)"),
-                                  (50, 3.7, 0, 0.001, "charge current at 50 C (A)"), (25, 4.2, 0, 0.02, "charge current at 4.2 V (A)")):
-        r = run(CHG.format(t=t, v=v), "1u 1m 0 2u", ["vm#branch"])
+    for t, v, want, tol, what in ((25, 3.7, 2.54, 0.05, "charge current into the cells at 3.7 V, 5 V 2 A in (A)"),
+                                  (25, 2.8, 0.2, 0.01, "trickle at 2.8 V (A)"), (-3, 3.7, 0, 0.001, "charge current at -3 C (A)"),
+                                  (3, 3.7, 2.54, 0.05, "charge current at 3 C (A)"), (42, 3.7, 2.54, 0.05, "charge current at 42 C (A)"),
+                                  (48, 3.7, 0, 0.001, "charge current at 48 C (A)"), (25, 4.2, 0, 0.02, "charge current at 4.2 V (A)")):
+        r = run(CHG.format(t=t, v=v, vin=5), "1u 5m 0 5u", ["vm#branch"])
         check(what, r["vm#branch"][-1], want, tol)
+    r = run("V1 in 0 5\nX1 out 0 set in in SY6280_GEN\nR1 set 0 5.1k\nV2 out 0 4", "1u 2m 0 2u", ["v1#branch"])
+    check("U6 current limit with 5.1 kohm (A)", -r["v1#branch"][-1], 6800 / 5100, 0.02)
+    r = run("V1 in 0 5\nX1 out 0 set in in SY6280_GEN\nR1 set 0 5.1k\nR2 out 0 5", "1u 2m 0 2u", ["out"])
+    check("U6 resistance (ohm)", (5 - r["out"][-1]) / (r["out"][-1] / 5), 0.08, 0.005)
+    r = run("V1 ref 0 PWL(0 1.1 10m 1.4)\nV2 s 0 12\nR1 s k 100k\nX1 ref k 0 TLV431_GEN", "10u 10m 0 10u", ["ref", "k"])
+    check("U7 threshold (V)", r["ref"][np.argmax(r["k"] < 6)], 1.24, 0.01)
     r = run("I1 0 a 2m\nD1 a 0 LED_YELLOW_0805_GEN\nI2 0 b 20m\nD2 b 0 LED_YELLOW_0805_GEN", "1u 10u", ["a", "b"])
     check("yellow LED at 20 mA (V)", r["b"][-1], 2.0, 0.1)
 
@@ -121,26 +108,12 @@ def main(rec):
     r = run("I1 0 a PWL(0 0 1u 2)\nX1 a 0 PTC_2A_GEN", "10m 60 0 20m", ["a"])
     check("fuse at its 2 A hold current, 60 s (V)", r["a"][-1], 0.10, 0.03)
 
-    for vgs, i, want in ((4.5, 4, 0.023), (2.5, 4, 0.030), (1.8, 2, 0.041)):
-        r = run(f"Vs s 0 10\nVg g 0 {10 - vgs}\nX1 g s d DMP2035U_GEN\nI1 d 0 {i}", "1u 10u", ["d"])
-        check(f"Q1 resistance at {vgs} V on the gate (ohm)", (10 - r["d"][-1]) / i, want, 0.004)
-
-    # the power button: press at 0.1 s (on) and 0.5 s (off), through both fuses, protectors and cells (0.07 ohm in all)
-    latch = []
-    for v, rs in ((4.2, 0.07), (3.0, 0.07), (4.2, 0.14)):
-        r = run(LATCH.format(v=v, rs=rs), "5u 0.8 0 5u", ["vsw", "vbat"])
-        t, vsw = r["time"], r["vsw"]
-        at = lambda s: float(vsw[np.searchsorted(t, s)])  # noqa: E731
-        cell_i = (v - r["vbat"]) / rs
-        name = f"{v} V, {'two cells' if rs < 0.1 else 'one cell'}"
-        check(f"off after the cells are fitted, {name} (V)", at(0.05), 0, 0.01)
-        check(f"on after the first press, {name} (V)", at(0.4), v, 0.1)
-        check(f"off after the second press, {name} (V)", at(0.75), 0, 0.01)
-        on = (t > 0.1) & (t < 0.45)
-        half = float(t[np.argmax((t > 0.1) & (vsw > v / 2))])
-        latch.append({"cells_V": v, "source_ohm": rs, "delay_ms": round((half - 0.1) * 1e3, 1),
-                      "peak_A_from_cells": round(float(cell_i[on].max()), 2), "lowest_vbat": round(float(r["vbat"][on].min()), 2)})
-        print("switch-on:", latch[-1])
+    for vgs, i, want, tol in ((10, 4, 0.047, 0.005), (4.5, 3, 0.060, 0.006), (2.5, 2, 0.085, 0.01)):
+        r = run(f"Vs s 0 12\nVg g 0 {12 - vgs}\nX1 g s d AO3401A_GEN\nI1 d 0 {i}", "1u 10u", ["d"])
+        check(f"Q1 resistance at {vgs} V on the gate (ohm)", (12 - r["d"][-1]) / i, want, tol)
+    for vgs, i, want, tol in ((4.5, 0.4, 0.3, 0.04), (2.5, 0.3, 0.4, 0.06)):
+        r = run(f"Vg g 0 {vgs}\nX1 g 0 d DMG1012T_GEN\nI1 0 d {i}", "1u 10u", ["d"])
+        check(f"Q2 resistance at {vgs} V on the gate (ohm)", r["d"][-1] / i, want, tol)
 
     # two cells fitted at different charge levels: the fuller one charges the emptier one.
     # Worst case: both protectors already on. The real part may stay off until the charger is connected.
@@ -161,7 +134,7 @@ Rl vbat 0 100k""", "10u 50m 0 10u UIC", ["vma#branch"])
         eq.append({"cell_A_V": va, "cell_B_V": vb, "first_A": round(a, 2), "after_50_ms_A": round(b, 2)})
         print("cells at", va, "and", vb, "V: first", round(a, 2), "A, after 50 ms", round(b, 2), "A")
     with open(os.path.join(HERE, "results_models.json"), "w", newline="\n") as f:
-        json.dump({"checks": rows, "power_button": latch, "unequal_cells": eq}, f, indent=1)
+        json.dump({"checks": rows, "unequal_cells": eq}, f, indent=1)
         f.write("\n")
     rec.work.update(checks=len(rows), failed=bad)
     if bad:

@@ -1,5 +1,5 @@
 """Write simple VRML models (boxes and prisms) for the parts of the powerOnly board that KiCad 10's 3D library
-has no model for: the PTC fuses (F1, F2) and the two-cell holder (BT1).
+has no model for: the PTC fuses (F1, F2), the two-cell holder (BT1) and the SOT-523 transistor (Q2).
 Copied from designs/updatedSimple/bowstern_smt, with the LEDs and the pin headers taken out and the holder added.
 
 These are drawn from the parts'
@@ -13,6 +13,8 @@ z up from the board's top face; KiCad reads VRML in units of 0.1 inch):
                                  Keystone 1049 holder, 77.1 x 39.8 mm, with two 18650 cells in it (18.0 mm to the
                                  top of the cells, 19.1 mm apart, + ends at +x), drawn from page 27 of Keystone's
                                  battery catalog. Wall heights are read by eye. Generated, not a maker model.
+  SOT-523.wrl                    SOT-523 package, 1.6 x 0.8 x 0.75 mm body, leads to 1.6 mm (Diodes DMG1012T, Q2), from
+                                 the typical package dimensions. Generated, not a maker model.
 
 Usage:  python make_models.py          (writes the .wrl files next to this script)
 """
@@ -20,7 +22,7 @@ import argparse
 import os
 import sys
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -141,8 +143,20 @@ def holder_1049():
             'Keystone 1049 holder with two 18650 cells (generated from the catalog drawing)')
 
 
+def sot_523():
+    """Pins 1 and 2 on the left (x < 0) at y = -0.5 and 0.5, pin 3 on the right, as KiCad's SOT-523 footprint."""
+    m = Model()
+    m.box((0, 0, 0.40), (0.8, 1.6, 0.70), BLACK, shine=0.1)
+    for x, y, w in ((-1, -0.5, 0.22), (-1, 0.5, 0.22), (1, 0.0, 0.30)):
+        m.box((x * 0.65, y, 0.06), (0.30, w, 0.12), TIN, shine=0.6)      # foot
+        m.box((x * 0.47, y, 0.22), (0.14, w, 0.40), TIN, shine=0.6)      # riser
+    m.prism((-0.22, -0.60), 0.07, 12, 0.75, 0.755, WHITE)                # pin 1 mark
+    m.write('SOT-523.wrl', 'SOT-523 package, 1.6 x 0.8 x 0.75 mm body (generated, typical dimensions)')
+
+
 if __name__ == '__main__':
     with perflog.run(__file__, VERSION) as rec:
-        rec.work['models'] = 2
+        rec.work['models'] = 3
         fuse_1812()
         holder_1049()
+        sot_523()

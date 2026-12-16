@@ -1,8 +1,8 @@
 {
   "name": "board",
   "title": "powerOnly board",
-  "description": "12 V supply in the RowKraft outline: USB-C, IP2312U charger at 1.48 A, two 18650 cells in parallel in a Keystone 1049 holder with a fuse and an XB5352A protector each, sealed push button with a latch and MOSFET, TPS55340 boost converter to 12.13 V, JST PH 2-pin output J4 at the middle of the top edge. BT1 is fitted by hand.",
-  "status": "Drawn 2026-12-15 from updatedSimple/bowstern_smt: schematic through Konnect, board by common/fab/board_apply.py. Both faces rendered and looked at. Not built, not quoted. cpl.csv not yet checked in JLCPCB's preview.",
+  "description": "12 V supply in the RowKraft outline: USB-C, IP5356M power-bank chip with a CH224A USB PD trigger set to 12 V, two 18650 cells in parallel in a Keystone 1049 holder with a fuse and an XB5352A protector each, sealed push button with a latch, output switch that closes above 10.6 V, JST PH 2-pin output J4 at the middle of the top edge, four-LED charge gauge. BT1 is fitted by hand.",
+  "status": "Rev B, 2026-12-16: schematic by sch_apply.py, board by common/fab/board_apply.py. Both faces rendered and looked at. Not built, not quoted. cpl.csv not yet checked in JLCPCB's preview.",
   "per_boat": 1,
   "kicad": "kicad/powerOnly.kicad_pro",
   "renders": {
@@ -15,7 +15,7 @@
       "bom": "fab/jlcpcb/bom.csv",
       "cpl": "fab/jlcpcb/cpl.csv",
       "gerbers": "fab/jlcpcb/gerbers.zip",
-      "description": "55 placed parts, 31 part numbers, 19 of them not Basic."
+      "description": "69 placed parts, 35 part numbers, 18 of them not Basic."
     }
   }
 }

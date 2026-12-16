@@ -4,15 +4,15 @@ Usage:  python designs/powerOnly/report/build_section.py [--no-compile] [--html-
         (the same as: python report/build.py --design powerOnly)
 
 See report/section.py for the steps. This file supplies what section.md takes from the design's data,
-sim/results_boost.json: {{run.*}} (run times and efficiency), {{loop.*}} (phase margins) and {{sw.*}}
-(start-up and load step), and the design's row of the report's overview. The design has no LEDs, so
+sim/results_power_path.json: {{run.*}} (run times and efficiency), {{sw.*}} (switch-on) and {{chg.*}}
+(charging), and the design's row of the report's overview. The design has no LEDs, so
 there are no renders of the light, and no quote, so there are no cost tables.
 """
 import argparse
 import os
 import sys
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -39,12 +39,11 @@ from pathlib import Path
 
 DESIGN = "powerOnly"
 FOLDER = Path(__file__).resolve().parents[1]
-INPUTS = ("sim/results_boost.json",)
-FITTED = (1000, 220)      # R12 in ohm, C13 in nF
+INPUTS = ("sim/results_power_path.json",)
 
 
 def prepare(ctx, out):
-    r = json.loads((FOLDER / "sim" / "results_boost.json").read_text(encoding="utf-8"))
+    r = json.loads((FOLDER / "sim" / "results_power_path.json").read_text(encoding="utf-8"))
     run = {}
     for x in r["runtime"]:
         e = run.setdefault("w" + f"{x['load_W']:.1f}".replace(".", ""), {})
@@ -52,28 +51,26 @@ def prepare(ctx, out):
         if x["cells"] == 2:
             e["eff"] = f"{100 * x['efficiency']:.0f}"
     ctx["run"] = run
-    row = next(x for x in r["loop"] if (x["worst"]["Rc"], x["worst"]["Cc_nF"]) == FITTED)
-    ctx["loop"] = {"worst": f"{row['worst']['margin_deg']:.0f}",
-                   "typical": f"{row['typical_3.6V_0.2A_30uF']['margin_deg']:.0f}"}
-    sw = r["switching"]
-    steps = [x for x in sw if x["load_A"] == 0.2]
-    ctx["sw"] = {"il": f"{max(x['start_peak_inductor_A'] for x in sw):.1f}",
-                 "low": f"{min(x['step_low_V'] for x in steps):.1f}", "high": f"{max(x['step_high_V'] for x in steps):.1f}"}
+    w3 = [x for x in r["output"] if " 3 W" in x["case"]]
+    out_v = sorted({f"{x['J4_V_at_1.45_s']:.1f}" for x in w3})
+    ctx["sw"] = {"out": " to ".join(out_v), "peak": f"{max(x['peak_A_from_VBUS'] for x in w3):.1f}"}
+    amps = [x["cells_A"] for x in r["charging"] if x["charger_V"] >= 5.1]
+    ctx["chg"] = {"low": f"{min(amps):.1f}", "high": f"{max(amps):.1f}"}
 
 
 def summary(ctx):
-    w = ctx["run"]["w25"]
+    w = ctx["run"]["w30"]
     return {"overview": {
-        "what": ("A board with no LEDs: two 18650 cells, a USB charger and a 12 V converter, to power a ready-made certified "
+        "what": ("A board with no LEDs: two 18650 cells and a power-bank chip that gives 12 V, to power a ready-made "
                  "12 V bow light mounted on the tube's screw cap. One board laid out; not quoted."),
         "rows": {
             "Battery": "Two 18650 Li-ion cells in parallel (3350 mAh each) in a Keystone 1049 holder, fitted after delivery",
-            "Charger": "IP2312U switching charger at 1.48 A, USB-C: about 5 h to full",
-            "LED drivers": "None. A TPS55340 boost converter gives 12.1 V at up to 0.4 A",
+            "Charger": "IP5356M power-bank chip, USB-C: about 5 to 9 h to full",
+            "LED drivers": "None. The IP5356M gives 12 V at up to 0.4 A, asked for by a CH224A trigger chip",
             "Nav light": "None on the board: a bought 12 V light on the cap",
             "Stern light": "None",
-            "Runtime": f"{w['two']} h for a 2.5 W light, {w['one']} h on one cell",
-            "Maturity": f"One board laid out and routed ({ctx['pcb']['board']['footprints']} footprints); JLCPCB fab files 2026-12-15, no quote",
+            "Runtime": f"{w['two']} h for a 3 W light, {w['one']} h on one cell",
+            "Maturity": f"One board laid out and routed ({ctx['pcb']['board']['footprints']} footprints); JLCPCB fab files 2026-12-16, no quote",
         }}}
 
 

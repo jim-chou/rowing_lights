@@ -1,6 +1,6 @@
 # powerOnly: a 12 V supply for a light on the cap
 
-A board with no LEDs. It goes in the RowKraft Beacon's tube in place of the RowKraft board and gives 12 V to a ready-made, USCG-certified 12 V bow light mounted on the screw cap. Drawn 2026-12-15 from `updatedSimple/bowstern_smt`, whose outline and USB-C socket it keeps. The same day the USB-B socket was taken off, the 12 V socket moved to the middle of the top edge, and the lever switch gave way first to a sealed toggle and then to a sealed push button with a latch circuit. **Not built, not quoted.**
+A board with no LEDs. It goes in the RowKraft Beacon's tube in place of the RowKraft board and gives 12 V to a ready-made 12 V bow light mounted on the screw cap. First drawn 2026-12-15 from `updatedSimple/bowstern_smt`, whose outline and USB-C socket it keeps. On 2026-12-16 (rev B) the charger and boost converter were replaced by a power-bank chip and a USB PD trigger chip; the earlier circuit is in git history (40c769f). **Not built, not quoted.** Before ordering more than a few, test on the bench the points under "Not proven".
 
 | | |
 | --- | --- |
@@ -12,57 +12,84 @@ A board with no LEDs. It goes in the RowKraft Beacon's tube in place of the RowK
 
 ## How it works
 
-USB-C feeds an IP2312U charger at 1.48 A. Two 18650 cells in parallel sit in one Keystone 1049 holder, each behind its own 2 A resettable fuse and XB5352A protector. A push button works a latch, which turns a P-channel MOSFET on and off, and that feeds a TPS55340 boost converter set to 12.13 V. The light plugs into J4, a JST PH 2-pin side-entry socket at the middle of the top edge.
+USB-C charges two 18650 cells in parallel through an IP5356M power-bank chip. The same chip makes 12 V, but only for a load that asks for it over USB PD. A CH224A trigger chip on the board does the asking, so any 12 V light works: a plain one, or one with its own converter. The light plugs into J4, a JST PH 2-pin side-entry socket at the middle of the top edge.
 
-- **The button (SW1)** is a C&K KSC641J LFS, sealed to IP67, 7.7 mm tall, facing up from the board at the top left. One press turns the light on, the next turns it off. It carries only about 70 uA; the current goes through Q1. **The cap does not work it:** press it before screwing the cap on, and the light stays on until it is pressed again.
-- **The latch (U5, MAX16054)** ignores contact bounce (50 ms) and drives Q1 (DMP2035U, 23 to 45 mohm). It always starts off when cells are fitted, or after a protector has cut off and come back.
-- **Off is not quite zero.** U5 stays on the cells and draws 7 uA typical, 20 uA at most: under 0.2 Ah a year from 6.7 Ah of cells.
-- **Soft start.** R17 and C19 turn Q1 on over about a millisecond, so charging C9 and C10 takes 2.2 A at most from the cells in simulation, not the 40 A or so calculated for a plain switch.
+1. A press on SW1 sets the latch (U5), which turns on Q2. Q2 joins the trigger chip (U4) to the CC1 pin of the power-bank chip (U1), as if a cable had been plugged in.
+2. U1 gives 5 V, U4 asks for 12 V, and U1 steps up.
+3. U7 (TLV431) and Q1 (AO3401A) pass the supply to J4 only above 10.6 V, and cut it again below 9.9 V. The light never sees the 5 V step, which could make a light with a converter draw double the current or hang.
+4. A second press opens Q2. U1 sees the cable gone and turns its output off.
+
+- **Cells:** each sits behind its own 2 A resettable fuse and XB5352A protector, in one Keystone 1049 holder.
+- **The button (SW1)** is a C&K KSC641J LFS, sealed to IP67, 7.7 mm tall, facing up from the board at the top left. One press turns the light on, the next turns it off. **The cap does not work it:** press it before screwing the cap on.
+- **The latch (U5, MAX16054)** ignores contact bounce (50 ms) and always starts off when cells are fitted.
+- **Off is not quite zero.** U1 rests at 80 uA typical, 350 uA at most, and U5 at 7 uA: about 0.8 Ah a year typical, 3 Ah at most, from 6.7 Ah of cells. Take the cells out for the winter.
+- **Output:** 11.6 to 12.4 V, 0.4 A continuous from two cells, 0.3 A from one (design limits, not measured). Pin 1 of J4 is +, marked on the board.
+- **Gauge (D2-D5):** four yellow LEDs at the top edge, lit while charging and while the light is on. The lowest blinks below 3.2 V at the cells.
+- **Empty:** U1 turns off at 3.0 V and then stays locked until a charger is connected.
 - **Finger room:** about 14 mm between the button and the tube wall, calculated.
-
-- **Output:** 12.13 V, 0.4 A continuous from two cells, 0.3 A from one (design limits, not measured). Pin 1 of J4 is +, marked on the board. JST rates a PH contact at 2 A.
 - **The cable.** The cap takes about two turns to screw on, so the cable needs enough slack to twist twice, and a soft two-wire cable (silicone, stranded). Unplug it at J4 to take the cap right off. Its length, how it seals through the cap and how many openings it survives have not been tried.
 - **Run time,** calculated, +/-15 %, with two 3350 mAh cells and a light of constant power:
 
 | Light at 12 V | Two cells | One cell |
 | --- | --- | --- |
-| 1.5 W | 14.3 h | 7.1 h |
-| 2.5 W | 8.5 h | 4.2 h |
-| 3.5 W | 6.0 h | 2.9 h |
-| 5.0 W | 4.0 h | 1.9 h (above the one-cell limit) |
+| 1.5 W | 12.9 h | 6.4 h |
+| 3.0 W (the light below) | 6.9 h | 3.3 h |
+| 3.5 W | 5.9 h | 2.8 h |
+| 5.0 W | 4.2 h | 1.9 h (above the one-cell limit) |
 
-- **Charging** takes about 5 hours (two cells at 0.74 A each), with the switch off. D13 is lit while charging. No charging below about 11 C or above about 48 C at TH1.
+- **Charging** takes about 5 to 9 hours for two empty cells, from simulation. U6 (SY6280) limits what is drawn from USB to about 1.3 A, because the sockets' 5.1 kohm resistors promise no more than the charger offers. With an ordinary 5.1 V charger and cable the limit is not reached: U1 cuts back by itself as its input sags, to about 0.8 to 1.0 A into the cells. **Charge with the light off:** with it on, the output falls to 5 V, so the light goes out. Charging stops below 0 C and above 45 C at TH1, between the cells.
+
+## A light measured
+
+[Amazon B07WSBFBH8](https://www.amazon.com/dp/B07WSBFBH8), a bow light listed as IP66, 10-30 V DC, 3.4 W. Jim's bench measurements, recorded 2026-12-16:
+
+| Supply | Current | Power |
+| --- | --- | --- |
+| 9 V | 0.34 A | 3.06 W |
+| 12 V | 0.25 A | 3.00 W |
+| 18 V | 0.17 A | 3.06 W |
+| 30 V | 0.10 A | 3.00 W |
+
+It draws about 3 W whatever the voltage, so it has its own converter. It runs down to about 8 V. At 12 V it takes 0.25 A, well inside the 0.4 A limit and well above the 60 mA at which U1 turns off. Its start-up surge has not been measured. Whether it is USCG- or ABYC-certified is unknown; the listing details we have do not say.
 
 ## Why these chips
 
-Asked for: a power-bank chip that charges and protects, or one chip with a 12 V output. None fitted.
-
-| Looked at | Why not |
+| Looked at | Outcome |
 | --- | --- |
-| IP5356M, IP5328P (power-bank chips with 12 V) | Their 12 V is a fast-charging voltage: the load has to ask for it over USB, and a plain light cannot. The IP5356M also turns its output off below about 60 mA. The IP5328P is from a search summary; its datasheet was not read |
-| IP5306 (common power-bank chip) | 5 V output only, so a 12 V converter is needed anyway, and it turns off at light load (from a secondary source) |
+| **IP5356M** (Injoinic, power bank with PD) | Chosen, $1.10. Charges, makes 12 V, protects against shorts and shows the charge. Gives 12 V only on request: the CH224A solves that |
+| **CH224A** (WCH, PD trigger) | Chosen, $0.44. R12, 24 kohm, sets it to 12 V |
+| TPS55340 with an IP2312U charger and a DMP2035U switch | On this board until 2026-12-16. Runs at any load, but the main chips cost about $6.80 against about $1.55 |
+| IP5328P | From a search summary; its datasheet was not read |
+| IP5306 | 5 V output only (from a secondary source) |
 
-So: the charger and protector already used on d18650, and a separate boost converter that runs as long as the power is on. The TPS55340 has a 5 A switch, works from 2.9 V and is the costliest part, $3.32 at JLCPCB.
+## Not proven: test on the bench first
+
+The simulation's power-bank model hands over 12 V to any load it sees; it does not exchange PD messages.
+
+1. **Getting 12 V.** Whether U1 and U4 agree on 12 V every time, and how fast. If they do not, the light stays off.
+2. **Staying on** for hours at 0.25 A.
+3. **Staying off** after the second press, and the current then.
+4. **Waking up.** U1 is locked when cells are first fitted, and a protector may be off too. Connect a charger once.
+5. **Charging.** How U6's limit works together with U1's own input regulation, whose curve is assumed in the simulation.
+6. **The order code.** U1 is bought as `IP5356M_LBZ_CB`; what the suffix means is not known. It may change the charge gauge or the voltages offered.
 
 ## Limits and open points
 
-1. **A reversed cell beside a good one.** The holder is not keyed. The good cell then puts about -8 V across the reversed cell's protector, which is rated to -6 V. The fuses limit what follows. One reversed cell on its own stays inside the rating. Test on the bench before anyone else fits cells.
-2. **Waking up.** A protector may stay off after its cell is fitted until USB is connected once. Bench test.
-3. **Nearly empty.** Nothing turns the light off cleanly: the converter stops at about 2.5 V and the cells recover, so the light may pulse. Below that the protectors cut off at 2.4 V, and U5 between 2.4 V and 1.8 V; after either the light stays off until the button is pressed.
-4. **A shorted 12 V cable** is limited only by the protectors and fuses: a boost converter cannot disconnect its output.
-5. **Unequal cells** push current into each other: 1.1 A at 0.3 V apart. Fit two of the same type within 0.1 V, and keep them together.
-6. **Fit in the tube** is calculated only: the cells reach about 23.3 mm from the tube's axis, against a 28.15 mm bore radius. The holder's drawing is for plain 18650 cells, about 65 mm long; protected cells (69 mm) do not fit, and are not needed.
-7. **The certified light decides a lot:** its current, its start-up surge and whether it minds 12.1 V are unknown until one is chosen. Mounting it on the cap also has to keep it pointing forward: the tube cannot turn in the bow number holder (`common/enclosure/cap_spring_pins_2026-12-15.md`).
-8. **Radio noise** from the 600 kHz converter along the cable has not been looked at.
-9. **Placement file:** U2, U3, J2 and the diodes turn as on boards already checked in JLCPCB's preview. SW1 and Q1 turn as on d18650, which was checked too. U1, U4, U5 and J4 are my best reading and have not been checked there: look at U5's pin 1 first.
-10. **Water on the board can press the button.** U5's input has a weak pull-up (63 kohm): a wet path of about 10 kohm or less from SW1's pad to ground counts as a press. Coat the board round SW1 and U5; the button itself is sealed.
-11. **Nothing on the board shows that it is on.** A toggle's lever did; now only the light does.
+1. **Small lights may go out.** U1 turns off when a light draws less than about 60 mA (30 to 100 mA) for 16 seconds: under about 1 W.
+2. **A reversed cell beside a good one.** The holder is not keyed. The good cell then puts about -8 V across the reversed cell's protector, which is rated to -6 V. The fuses limit what follows. One reversed cell on its own stays inside the rating. Test on the bench before anyone else fits cells.
+3. **USB surges.** U6 is rated to 6 V, and the surge clamp D55 lets about 9 V through at full surge current. R1, C3 and C1 damp the overshoot of plugging in; that has not been measured. Use 5 V chargers (a PD charger gives 5 V here).
+4. **Unequal cells** push current into each other: 1.1 A at 0.3 V apart. Fit two of the same type within 0.1 V, and keep them together.
+5. **Fit in the tube** is calculated only: the cells reach about 23.3 mm from the tube's axis, against a 28.15 mm bore radius. The holder's drawing is for plain 18650 cells, about 65 mm long; protected cells (69 mm) do not fit, and are not needed.
+6. **Mounting the light on the cap** has to keep it pointing forward: the tube cannot turn in the bow number holder (`common/enclosure/cap_spring_pins_2026-12-15.md`).
+7. **Radio noise** from the 350 kHz converter along the cable has not been looked at.
+8. **Placement file:** the rotations of U1, U4, U6, U7, Q1, Q2 and U5 are my best reading and have not been checked in JLCPCB's preview. Look at pin 1 of U1 and U4 first.
+9. **Water on the board can press the button.** U5's input has a weak pull-up (63 kohm): a wet path of about 10 kohm or less from SW1's pad to ground counts as a press. Coat the board round SW1 and U5; the button itself is sealed.
 
 ERC, DRC and the schematic-to-board check show no errors.
 
 ## Fitted by hand
 
-BT1 (Keystone 1049) and the cells. JLCPCB fits everything else.
+BT1 (Keystone 1049) and the cells. JLCPCB fits everything else: 69 parts, about $8.20 a board at its Dec 8 list prices, before assembly and part fees.
 
 ## Switches looked at
 

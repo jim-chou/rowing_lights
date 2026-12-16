@@ -1,15 +1,15 @@
 <!--
 The powerOnly design's section of "Boat Light Design Report.pdf". Edit this file, then run:
     python report/build.py --design powerOnly
-The {{...}} values come from sim/results_boost.json and the board file, through build_section.py.
+The {{...}} values come from sim/results_power_path.json and the board file, through build_section.py.
 The fuller notes are in ../README.md. Supported Markdown: see report/mdconv.py.
 -->
 
 # powerOnly: a 12 V supply for a light on the cap
 
-A board with no LEDs. It goes in the RowKraft Beacon's tube in place of the RowKraft board, and powers a ready-made, USCG-certified 12 V bow light mounted on the tube's screw cap. The certificate then belongs to the bought light, and this board only has to keep it fed.
+A board with no LEDs. It goes in the RowKraft Beacon's tube in place of the RowKraft board, and powers a ready-made 12 V bow light mounted on the tube's screw cap. If that light is certified, the certificate belongs to the bought light, and this board only has to keep it fed.
 
-It was drawn on Dec 15, 2026 from the updatedSimple bow/stern board, and keeps that board's outline and USB-C socket. **It has not been built or quoted.** Its figures come from calculation and simulation.
+It was first drawn on Dec 15, 2026 from the updatedSimple bow/stern board, and keeps that board's outline and USB-C socket. On Dec 16 its charger and 12 V converter were replaced by a power-bank chip. **It has not been built or quoted.** Its figures come from calculation and simulation, except the light's, which were measured.
 
 ![USB face](../board/fab/render_usb_face.png) ![Battery face](../board/fab/render_battery_face.png)
 
@@ -17,13 +17,13 @@ Left, the USB face: the power button is at the top left, the 12 V socket in the 
 
 ## Summary
 
-- **Output:** 12.1 V, up to 0.4 A from two cells or 0.3 A from one.
-- **Run time:** about {{run.w25.two}} hours for a 2.5 W light on two cells, {{run.w25.one}} on one.
-- **Charging:** USB-C, about 5 hours for both cells, with the cap off and the power off.
+- **Output:** 12 V, up to 0.4 A from two cells or 0.3 A from one.
+- **Lights:** plain 12 V lights and lights with their own converter, from about 1 W up. Smaller ones may be turned off.
+- **Run time:** about {{run.w30.two}} hours on two cells for the 3 W light measured below, {{run.w30.one}} on one.
+- **Charging:** USB-C, about 5 to 9 hours for both cells depending on the charger and cable, with the cap off and the light off.
 - **Switch:** a sealed (IP67) push button facing up from the board. One press turns the light on, the next turns it off. The cap does not work it: switch on, then screw the cap on.
 - **Connection:** a soft cable from the light plugs into the board. It has enough slack to twist about two turns as the cap screws on.
-- **No power-bank chip fitted the job,** so it uses the 18650 cell design's charger and protector with a separate 12 V converter.
-- **Test first:** a cell put in backwards beside a good one. The holder does not prevent it, and it takes the protector past its rating.
+- **Test first:** that the two main chips agree on 12 V. The simulation takes it for granted, and if they do not, the light stays off.
 
 ## How it works
 
@@ -31,14 +31,32 @@ Left, the USB face: the power button is at the top left, the 12 V socket in the 
 | --- | --- | --- |
 | Cells | Two unprotected 18650 cells side by side, in parallel, in a Keystone 1049 holder (BT1) | Plain 65 mm cells. Protected cells are too long for the holder |
 | Protection | One XB5352A protector (U2, U3) and one 2 A resettable fuse (F1, F2) per cell | A shorted or empty cell cannot draw freely on the other one |
-| Charger | IP2312U (U1), 1.48 A shared by the two cells | Stops below about 11 °C and above about 48 °C, sensed between the cells (TH1) |
-| Switch | C&K KSC641J push button (SW1), IP67, with a MAX16054 latch (U5) and a DMP2035U MOSFET (Q1) | The button only signals; Q1 carries the current and turns on softly. Always off after cells are fitted. Draws about 7 µA when off. About 14 mm of finger room in the tube, calculated |
-| 12 V converter | TPS55340 (U4), 600 kHz, 5 A switch | Stays on until the button is pressed again, however little the light draws |
+| Charger and 12 V | IP5356M power-bank chip (U1) | Turns off cleanly at 3.0 V. Charges from 0 to 45 °C, sensed between the cells (TH1) |
+| Asking for 12 V | CH224A USB PD trigger (U4) | Stands in for the phone or laptop that a power bank expects |
+| Output switch | TLV431 (U7) and AO3401A (Q1) | Passes the supply to the light above 10.6 V and cuts it below 9.9 V, so the light never sees the 5 V a power bank starts at |
+| USB input limit | SY6280 (U6), about 1.3 A | Keeps a weak charger from being overloaded |
+| Switch | C&K KSC641J push button (SW1), IP67, with a MAX16054 latch (U5) and a DMG1012T MOSFET (Q2) | The button "plugs in" and "unplugs" the trigger chip. Always off after cells are fitted. About 14 mm of finger room in the tube, calculated |
+| Charge gauge | Four yellow LEDs (D2 to D5) at the top edge | Lit while charging and while the light is on |
 | Output | JST PH two-pin socket (J4) at the middle of the top edge | Pin 1 is +, marked on the board |
 
-## Why not a power-bank chip
+## Why a power-bank chip with a trigger
 
-Power-bank chips combine the charger, the protection and a converter, so they were the first choice. Those with a 12 V output (Injoinic IP5356M and IP5328P) give it as a fast-charging voltage, which the load has to request over USB, and a plain light cannot. The IP5356M also turns off below about 60 mA. The simpler IP5306 gives only 5 V. The IP5328P's datasheet was not read; its entry rests on a search summary. No single chip was found that charges a cell and gives a fixed 12 V.
+Power-bank chips combine the charger, the converter and short-circuit protection at a low price, but give 12 V only to a load that asks for it over USB, which a light cannot do. The first version of this board therefore used a separate charger and converter. A $0.44 trigger chip on the board does the asking instead. The main chips now cost about $1.55, against about $6.80 before.
+
+The price is a chip that decides for itself when to turn off: below about 60 mA for 16 seconds, at low battery, or when a charger is connected.
+
+## The light measured
+
+Jim measured a bow light sold as 10–30 V, 3.4 W, IP66 (Amazon B07WSBFBH8):
+
+| Supply | Current | Power |
+| --- | --- | --- |
+| 9 V | 0.34 A | 3.06 W |
+| 12 V | 0.25 A | 3.00 W |
+| 18 V | 0.17 A | 3.06 W |
+| 30 V | 0.10 A | 3.00 W |
+
+It draws about 3 W at any voltage, so it has its own converter, and it runs down to about 8 V. At 12 V it is well inside what this board gives. Whether it is certified is not known.
 
 ## Run time
 
@@ -47,31 +65,31 @@ For a light that takes constant power, with two 3350 mAh cells, ±15%:
 | Light at 12 V | Two cells | One cell |
 | --- | --- | --- |
 | 1.5 W | {{run.w15.two}} h | {{run.w15.one}} h |
-| 2.5 W | {{run.w25.two}} h | {{run.w25.one}} h |
+| 3.0 W | {{run.w30.two}} h | {{run.w30.one}} h |
 | 3.5 W | {{run.w35.two}} h | {{run.w35.one}} h |
 | 5.0 W | {{run.w50.two}} h | {{run.w50.one}} h, above the one-cell limit |
 
-The converter is taken to pass on about {{run.w25.eff}}% of the cells' energy at 2.5 W. That is calculated from its parts' ratings, not measured.
+The chip is taken to pass on about {{run.w30.eff}}% of the cells' energy at 3 W. That is calculated from its datasheet, not measured.
 
-## Simulation of the converter
+## Simulation
 
-- **Stability:** the first choice of R12 and C13 left a phase margin of only 18° in the worst case. With 1 kΩ and 220 nF it is {{loop.worst}}° in the worst case and {{loop.typical}}° in ordinary use.
-- **Start-up:** 12 V is reached in about 4.5 ms. The inductor peaks at {{sw.il}} A, inside its 5.5 A rating.
-- **A step from 0.2 to 0.4 A and back** moves the output between {{sw.low}} and {{sw.high}} V.
-- **Switch-on surge:** charging the converter's input capacitors takes 2.2 A at most from the cells. A plain switch would have let through about 40 A for a few microseconds.
+- **Switch-on:** with a 3 W light of either kind, the light's socket stays at 0 V while the supply is at 5 V, then comes on once and settles at {{sw.out}} V. It does the same from full and nearly empty cells, and with the parts at their tolerance limits.
+- **Surge:** {{sw.peak}} A at most for a 3 W light with 22 µF at its input. The chip's limit is at least 1.7 A.
+- **Charging:** {{chg.low}} to {{chg.high}} A into the cells from chargers of 5.1 to 5.25 V. The chip cuts back as its input sags; how sharply is assumed.
+- **Not covered:** the USB messages by which the two chips agree on 12 V.
 
 ## Open points
 
+- **The 12 V request.** Whether the two chips agree every time, stay on for hours and stay off when told to needs a bench test.
+- **First use.** The chip is locked when cells are first fitted, and after it has turned off at low battery, until a charger is connected.
+- **Standby.** It draws about 0.8 Ah a year when off, and up to 3 Ah at the datasheet's limit, from 6.7 Ah. Take the cells out for the winter.
+- **Small lights.** Below about 1 W the chip may take the light for nothing connected and turn off.
 - **Reversed cell.** A reversed cell beside a good one puts about −8 V on a protector rated to −6 V. The fuses limit what follows. To be tested on the bench.
-- **First use.** A protector may stay off after its cell is fitted, until USB is connected once.
-- **Nearly empty cells.** There is no clean cut-off, so the light may pulse at the very end.
-- **Shorted cable.** Only the protectors and fuses limit the current, because a boost converter cannot disconnect its output.
 - **Unequal cells.** Two cells 0.3 V apart push about 1 A into each other when fitted. Fit a matched pair, within 0.1 V.
-- **The light and the cap.** No light has been chosen. Its current and start-up surge, the seal where the cable passes through the cap, the cable's life, and keeping the light pointed forward on a screw cap are all open.
+- **The light and the cap.** The light's start-up surge, the seal where the cable passes through the cap, the cable's life, and keeping the light pointed forward on a screw cap are all open.
 - **Moisture.** The button is sealed but the board is not. A wet path from its pad to ground could act as a press, so the board needs coating round SW1 and U5.
-- **Left on.** Nothing on the board shows that it is on; only the light itself does.
 - **Fit.** The two cells fit the tube on paper, with about 5 mm to spare. It has not been tried.
 
 ## Cost status
 
-The board has not been quoted. JLCPCB lists the parts it would fit at about $10 a board (Dec 8, 2026 prices), of which the 12 V converter chip is $3.32 and the button's latch chip $3.14. A rough estimate, not a quote, puts 10 boards at about $41 each with the holder, duty, shipping and tax, without cells. The holder, cells, cable and the 12 V light are extra.
+The board has not been quoted. JLCPCB lists the parts it would fit at about $8.20 a board (Dec 8, 2026 prices), about $2 less than the first version. The largest are the button's latch chip at $3.14 and the power-bank chip at $1.10. Assembly, part fees, the holder, cells, cable and the 12 V light are extra.
