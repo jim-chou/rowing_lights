@@ -2,12 +2,13 @@
 
 Claude's checks of the findings in the reviews by Antigravity, Google's AI coding agent. This file only links to them. Since 2026-12-14 each review and its response are kept with the design they are about, in `designs/<design>/review/antigravity_review.md` and `designs/<design>/review/antigravity_review_response.md`. A review of a variant (a build or a board variant) goes in its main design's files. A review that covered several designs appears once for each, with that design's findings. `README.md`, "Outside reviews", has the format and the steps.
 
-**Next free finding number: AG-183.** Numbers carry on across all designs, so each means one finding. Raise this line when a review is filed.
+**Next free finding number: AG-196.** Numbers carry on across all designs, so each means one finding. Raise this line when a review is filed.
 
 The undivided files as they stood on 2026-12-14 are in [`outside_reviews_backup_2026-12-14/`](outside_reviews_backup_2026-12-14/).
 
 | Date | Response to | Findings | Design | Response | Review |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-15 | bowstern_smt production review | AG-183 to AG-195 | updatedSimple | not checked yet | [review](../designs/updatedSimple/review/antigravity_review.md#2026-12-15-bowstern-production-review) |
 | 2026-12-14 | bowstern_smt white LEDs | AG-176 to AG-182 | updatedSimple | [response](../designs/updatedSimple/review/antigravity_review_response.md#2026-12-14-bowstern-white-leds) | [review](../designs/updatedSimple/review/antigravity_review.md#2026-12-14-bowstern-white-leds) |
 | 2026-12-14 | bowstern_smt red/green LED balance | AG-169 to AG-175 | updatedSimple | [response](../designs/updatedSimple/review/antigravity_review_response.md#2026-12-14-bowstern-red-green-balance) | [review](../designs/updatedSimple/review/antigravity_review.md#2026-12-14-bowstern-red-green-balance) |
 | 2026-12-14 | d18650 second independent review | AG-130 to AG-141 | d18650 | [response](../designs/d18650/review/antigravity_review_response.md#2026-12-14-d18650-second-independent-review) | [review](../designs/d18650/review/antigravity_review.md#2026-12-14-d18650-second-independent-review) |
