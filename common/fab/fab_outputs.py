@@ -25,7 +25,9 @@ with the board's default value instead of a hash (for a look only, never for an 
 
 What it writes, in <board folder>:
   fab/jlcpcb/gerbers.zip         12 files with the names already in the zip, flat, made with the options in
-                                 AGENTS.md (drill/place origin); left alone if nothing but dates changed
+                                 AGENTS.md (drill/place origin); left alone if nothing but dates changed.
+                                 --new-names: take the names kicad-cli gives instead, for a zip with the old
+                                 names (.gbl, .gtl, one .drl) or a board that has no zip yet
   fab/render_usb_face.png        top and bottom renders at the size of the existing pictures (default
   fab/render_battery_face.png    1120 x 2128), or the paths in board.json "renders": "top" and "bottom"
                                  (or "usb_face" and "battery_face", the names on the updatedSimple boards)
@@ -39,7 +41,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.4.1"
+VERSION = "0.5.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -59,6 +61,7 @@ def _parse_args(argv=None):
     ap.add_argument("--check", action="store_true", help="only say whether fab/jlcpcb/board_commit.txt matches the board's commit")
     ap.add_argument("--allow-dirty", action="store_true",
                     help="plot even if a design file has uncommitted changes, with the board's default value (preview only)")
+    ap.add_argument("--new-names", action="store_true", help="name the files in the zip as kicad-cli does now, not as in the existing zip")
     ap.add_argument("--no-render", action="store_true", help="skip the two renders")
     ap.add_argument("--var", default="BOARD_COMMIT", help="name of the text variable to fill in")
     ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
@@ -188,11 +191,13 @@ def main(a, rec):
     print(f"board commit: {sha or '(default)'}{' of ' + date if sha else ''}  from {len(files)} design files")
 
     zpath = jlc / "gerbers.zip"
-    if not zpath.exists():
-        fail(f"{rel(zpath)} not found: its file names are the template")
-    with zipfile.ZipFile(zpath) as z:
-        names = [i.filename for i in z.infolist()]
-        old = {n: z.read(n) for n in names}
+    names, old = [], {}
+    if zpath.exists():
+        with zipfile.ZipFile(zpath) as z:
+            names = [i.filename for i in z.infolist()]
+            old = {n: z.read(n) for n in names}
+    elif not a.new_names:
+        fail(f"{rel(zpath)} not found: its file names are the template (or give --new-names)")
 
     renders = {"top": board_dir / "fab" / "render_usb_face.png",
                "bottom": board_dir / "fab" / "render_battery_face.png"}
@@ -229,13 +234,16 @@ def main(a, rec):
             *defines, "-o", str(out) + os.sep, str(wpcb))
         cli("pcb", "export", "drill", "--excellon-separate-th", "--drill-origin", "plot",
             "-o", str(out) + os.sep, str(wpcb))
+        if a.new_names:
+            names = sorted(f.name for f in out.iterdir())
         made = {}
         for n in names:
             src = out / n
             if not src.exists():
-                fail(f"kicad-cli did not make {n} (the zip's names must match the board file's name)")
+                fail(f"kicad-cli did not make {n} (the zip's names must match the board file's name; --new-names replaces old names)")
             made[n] = src.read_bytes()
-        changed = [n for n in names if stable(made[n]) != stable(old[n])]
+        changed = [n for n in names if n not in old or stable(made[n]) != stable(old[n])]
+        changed += [f"{n} (gone)" for n in old if n not in made]
         rec.work["gerber_files"] = len(names)
         rec.work["gerbers_changed"] = changed
         if changed:
