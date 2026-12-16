@@ -1,1 +1,3 @@
 .githooks/* text eol=lf
+# generated; git takes them for text and prints thousands of lines of PDF code in a diff
+*.pdf -diff

@@ -1,6 +1,7 @@
 """Build the review-summary PDFs (for people) from the review summary files (for agents).
 
     python report/review_summary.py            # HTML and PDF for every summary
+    python report/review_summary.py --changed  # only the ones whose Markdown differs from origin/main
     python report/review_summary.py --html     # HTML only (report/build/review_summary_<scope>.html)
 
 The repo-root REVIEWS.md is an index: its "Review summaries" table links each summary, one per design
@@ -19,7 +20,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.1.1"
+VERSION = "0.2.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -33,6 +34,9 @@ def _parse_args(argv=None):
         formatter_class=_HelpFormatter,
     )
     ap.add_argument("--html", action="store_true", help="write HTML only (report/build/review_summary_<scope>.html)")
+    ap.add_argument("--changed", action="store_true",
+                    help="build only the summaries whose Markdown changed since the branch left origin/main "
+                         "(all of them if the index's \"Project context\" section changed)")
     ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
     return ap.parse_args(argv)
 
@@ -46,6 +50,7 @@ if __name__ == "__main__":
 
 import html
 import re
+import subprocess
 import time
 from pathlib import Path
 
@@ -194,7 +199,24 @@ def build_plain(src, browser):
         print(f"wrote {pdf.relative_to(ROOT)} ({time.time() - t0:.1f} s)")
 
 
-def build(html_only=False, rec=None):
+def git(*args):
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True).stdout
+
+
+def changed_only(srcs):
+    """Those of srcs that differ from the commit where the branch left origin/main, or are new."""
+    base = git("merge-base", "origin/main", "HEAD").strip()
+    section = r"^## Project context\n.*?(?=^## )"
+    old, new = (re.search(section, t, flags=re.M | re.S) for t in
+                (git("show", f"{base}:REVIEWS.md"), INDEX.read_text(encoding="utf-8")))
+    if (old and old.group(0)) != (new and new.group(0)):
+        return srcs
+    names = set(git("-c", "core.quotePath=false", "diff", "--name-only", base).splitlines())
+    names |= set(git("-c", "core.quotePath=false", "ls-files", "--others", "--exclude-standard").splitlines())
+    return [s for s in srcs if s.relative_to(ROOT).as_posix() in names]
+
+
+def build(html_only=False, rec=None, changed=False):
     browser = None
     if not html_only:
         browser = find_browser()
@@ -202,19 +224,24 @@ def build(html_only=False, rec=None):
             sys.exit("No Edge or Chrome found; set BROWSER to a Chromium-based browser.")
     if rec is not None:
         rec.phase("summaries")
-    srcs = summaries()
+    srcs, plain = summaries(), PLAIN
+    if changed:
+        srcs, plain = changed_only(srcs), changed_only(plain)
+        if not srcs and not plain:
+            print("no summary changed; nothing built")
     if rec is not None:
         rec.work["summaries"] = len(srcs)
-        rec.work["plain"] = len(PLAIN)
+        rec.work["plain"] = len(plain)
     for src in srcs:
         build_one(src, browser)
     if rec is not None:
         rec.phase("plain")
-    for src in PLAIN:
+    for src in plain:
         build_plain(src, browser)
 
 
 if __name__ == "__main__":
     with perflog.run(__file__, VERSION) as rec:
         rec.work["html_only"] = _ARGS.html
-        build(html_only=_ARGS.html, rec=rec)
+        rec.work["changed_only"] = _ARGS.changed
+        build(html_only=_ARGS.html, rec=rec, changed=_ARGS.changed)
