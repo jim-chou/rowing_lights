@@ -142,9 +142,9 @@ The two bow boards' quotes are from Dec 14, 2026. The bow/stern board's is from 
 
 ### US parts list for bowstern_smt
 
-The same bare bowstern_smt board can be built from parts sold in the USA, with no change to the copper. Every fitted part has a DigiKey part number in the parts list (bowstern_smt/fab/bom.csv), and all were in stock on Dec 15, 2026. They cost $14.90 a board for 10 boards, $6.84 of it the switch and holder. That leaves out the bare board, assembly, shipping, tax and the cell.
+The same bare bowstern_smt board can be built from parts sold in the USA, with no change to the copper. Every fitted part has a DigiKey part number in the parts list (bowstern_smt/fab/bom.csv), and all were in stock on Dec 15, 2026. They cost $15.80 a board for 10 boards, $7.74 of it the switch and holder. That leaves out the bare board, assembly, shipping, tax and the cell.
 
-All the light's LEDs (red, green and white), the USB-C socket, switch and holder are the same parts as in the JLCPCB build. The charger, jumper header, diodes and fuse are other makers' parts, checked against their datasheets but not yet built. Run time and light are the same as for the JLCPCB build.
+All the light's LEDs (red, green and white), the USB-C socket and the holder are the same parts as in the JLCPCB build. The lever switch is a sealed one (IP67), about $0.90 more than the unsealed switch counted for the JLCPCB builds. It bolts to the same holes and is wired to the same two pads, and its solder joints need coating. The charger, jumper header, diodes and fuse are other makers' parts, checked against their datasheets but not yet built. Run time and light are the same as for the JLCPCB build.
 
 ### Landed cost per boat
 
