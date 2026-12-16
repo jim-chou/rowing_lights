@@ -8,7 +8,7 @@ The undivided files as they stood on 2026-12-14 are in [`outside_reviews_backup_
 
 | Date | Response to | Findings | Design | Response | Review |
 | --- | --- | --- | --- | --- | --- |
-| 2026-12-15 | bowstern_smt production review | AG-183 to AG-195 | updatedSimple | not checked yet | [review](../designs/updatedSimple/review/antigravity_review.md#2026-12-15-bowstern-production-review) |
+| 2026-12-15 | bowstern_smt production review | AG-183 to AG-195 | updatedSimple | [response](../designs/updatedSimple/review/antigravity_review_response.md#2026-12-15-bowstern-production-review) | [review](../designs/updatedSimple/review/antigravity_review.md#2026-12-15-bowstern-production-review) |
 | 2026-12-14 | bowstern_smt white LEDs | AG-176 to AG-182 | updatedSimple | [response](../designs/updatedSimple/review/antigravity_review_response.md#2026-12-14-bowstern-white-leds) | [review](../designs/updatedSimple/review/antigravity_review.md#2026-12-14-bowstern-white-leds) |
 | 2026-12-14 | bowstern_smt red/green LED balance | AG-169 to AG-175 | updatedSimple | [response](../designs/updatedSimple/review/antigravity_review_response.md#2026-12-14-bowstern-red-green-balance) | [review](../designs/updatedSimple/review/antigravity_review.md#2026-12-14-bowstern-red-green-balance) |
 | 2026-12-14 | d18650 second independent review | AG-130 to AG-141 | d18650 | [response](../designs/d18650/review/antigravity_review_response.md#2026-12-14-d18650-second-independent-review) | [review](../designs/d18650/review/antigravity_review.md#2026-12-14-d18650-second-independent-review) |

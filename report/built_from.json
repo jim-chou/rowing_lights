@@ -1,5 +1,5 @@
 {
- "pdf": "4418b8d2c820632c3f23ff6d6efead533ff1b32c",
+ "pdf": "8b47e5d167d42025767444a0cfc226ab3980c53a",
  "designs": {
   "d18650": {
    "designs/d18650/combined/board.json": "f19834e7d91b7f3a87beb29af461c329645cacad",
@@ -59,7 +59,7 @@
    "designs/updatedSimple/design.json": "256d3cdbf16b7a9342d3976983f29c21af57d3fd",
    "designs/updatedSimple/report/build_section.py": "0f3794493f613cede41f71caba9a9ed736994c66",
    "designs/updatedSimple/report/section.md": "e71fc090757a8b07d3a9c30e403eefedc1ca7264",
-   "designs/updatedSimple/review/REVIEWS.md": "faf8496b4e3b6bccbbdf921e67a723fa0e9d720c",
+   "designs/updatedSimple/review/REVIEWS.md": "928171ddd51f85370e8edb6e0d68713fabe9e29f",
    "designs/updatedSimple/sim/results_runtime.json": "7cee177cefd681921d51fc3ab825b2ef2f62b33e"
   },
   "powerOnly": {
