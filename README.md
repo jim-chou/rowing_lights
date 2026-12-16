@@ -26,6 +26,9 @@ The repo includes design files, simulations, fab outputs and the design report.
 | `AGENTS.md` | Notes for AI agents: ground rules, KiCad through Konnect and its gaps, where to look parts up. Kept under 24,000 bytes, the most Antigravity loads of a rule file |
 | `common/fab/JLCPCB_QUOTES.md` | Getting a JLCPCB quote and updating the costs and the report after one (part of `AGENTS.md` until 2026-12-14) |
 | `common/land.py` | Takes a change from a new worktree to a merged pull request in three calls: `new`, `open`, `merge` (see `--help`) |
+| `common/OUTSIDE_REVIEWS.md` | Starting a review by another AI model, how much to review, and what to do with its findings (part of `AGENTS.md` until 2026-12-16) |
+| `common/fab/fab_check.py` | Compares each board's JLCPCB files (`bom.csv`, `cpl.csv`, the gerbers' commit) with its board and netlist. Differences that are meant are in `fab/jlcpcb/fab_check.json` |
+| `.ignore` | Keeps old review text out of AI agents' searches (ripgrep reads it, git does not). The files are still there to open by name |
 | `common/fab/KICAD_NOTES.md` | Konnect MCP gaps, `pcbnew` pitfalls and KiCad GUI workarounds (part of `AGENTS.md` until 2026-12-15) |
 | `designs/d18650/sim/RUNNING.md` | Which d18650 simulations to run after a change, and in what order (part of `AGENTS.md` until 2026-12-14) |
 | `requirements.txt` | Python packages for the simulations and the report (numpy, matplotlib, numba, pillow, pymupdf, pypdf, with their dependencies) |

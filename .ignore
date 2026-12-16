@@ -1,0 +1,5 @@
+# Read by ripgrep (and so by Claude's Grep tool), not by git: old review text that only costs tokens in a search.
+# To search it anyway: rg --no-ignore, or name the folder's file.
+**/review/archive/
+common/outside_reviews_backup_2026-12-14/
+designs/preliminary/review/
