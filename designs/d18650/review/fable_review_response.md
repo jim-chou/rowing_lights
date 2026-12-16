@@ -16,7 +16,7 @@ Claude's checks of the findings in [fable_review.md](fable_review.md), newest fi
 
 ## 2026-12-10: d18650 (FR-1 to FR-16)
 
-Claude's check of the 16 findings (FR-1 to FR-16) in [Fable's review](fable_review.md#2026-12-10-d18650), made on 2026-12-11 against commit 99999e4 plus uncommitted changes. [Antigravity's final review](antigravity_review.md#2026-12-10-d18650-final-review-before-the-prototype-order) of the same files (AG-31 to AG-44) was checked at the same time, and where both found the same thing both numbers are given. Nothing was measured on hardware.
+Claude's check of the 16 findings (FR-1 to FR-16) in [Fable's review](fable_review.md#2026-12-10-d18650), made on 2026-12-11 against commit 99999e4 plus uncommitted changes. [Antigravity's final review](archive/antigravity_review_2026-12-10-d18650-final-review-before-the-prototype-order.md#2026-12-10-d18650-final-review-before-the-prototype-order) of the same files (AG-31 to AG-44) was checked at the same time, and where both found the same thing both numbers are given. Nothing was measured on hardware.
 
 ### Summary
 
@@ -70,4 +70,4 @@ The user asked for this file on 2026-12-11, after the fixes had been made:
 add the review response file for fable like the antigravity one
 ````
 
-The messages that settled what to change are the same as in the [response to Antigravity's final review](antigravity_review_response.md#2026-12-10-d18650-final-review-before-the-prototype-order).
+The messages that settled what to change are the same as in the [response to Antigravity's final review](archive/antigravity_review_response_2026-12-10-d18650-final-review-before-the-prototype-order.md#2026-12-10-d18650-final-review-before-the-prototype-order).
