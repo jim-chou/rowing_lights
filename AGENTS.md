@@ -39,6 +39,7 @@ Every tool call sends the whole conversation again (about 190,000 tokens on aver
 - **Combine steps.** Put independent commands and file reads in one message, and steps that don't need a decision in between in one command.
 - **Read rows and sections, not whole files.** Use `python report/records.py list` / `show <ID>` for the review summaries, and `set` / `add` to change them. In `netlist.md`, a design's `README.md` and the `*_review.md` files, find the heading or part with a search and read that range; for a new outside review, read only that review's section.
 - **Keep output short.** Send long logs to a file and print the end or the errors.
+- **Claude Code summarizes the conversation at 200,000 tokens here (user, 2026-12-15)**: `autoCompactWindow` in `.claude/settings.json`. Write decisions and results to the repository's notes as you go, so a summary loses nothing that matters.
 
 ## Words the user uses
 
