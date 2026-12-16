@@ -1,24 +1,24 @@
 ---
 doc: ai-human-review
 scope: common
-updated: 2026-12-15
+updated: 2026-12-16
 human_version: "AI-Human Review.pdf"
 generator: "python report/review_summary.py"
 ---
 
 # AI-Human Review
 
-50 sessions, Dec 5, 11:11 am to Dec 15, 3:11 pm, 2026
+55 sessions, Dec 5, 11:11 am to Dec 15, 11:56 pm, 2026
 
 How Jim and the AI (Claude) worked together on the boat light boards: the major design changes, who waited for whom, and what the messages were for. Over the week the AI worked a little longer than it waited.
 
 | What | Amount |
 | --- | --- |
-| AI working, Jim possibly waiting | 73.9 h |
-| AI waiting, in gaps under 2 hours | 71.1 h |
-| Longer breaks (26, ten nights among them) | 99.0 h |
-| Typical AI turn / typical reply time | 38 s / 49 s |
-| Messages from Jim / AI turns | about 1,594 / 1,612 |
+| AI working, Jim possibly waiting | 74.7 h |
+| AI waiting, in gaps under 2 hours | 71.8 h |
+| Longer breaks (28) | 116.0 h |
+| Typical AI turn / typical reply time | 39 s / 49 s |
+| Messages from Jim / AI turns | about 1,611 / 1,631 |
 
 **Contents**
 
@@ -28,7 +28,7 @@ How Jim and the AI (Claude) worked together on the boat light boards: the major 
 
 Dates and times are when each change was saved to the project.
 
-**Idea** says where each change came from: Human means Jim specified it, AI means an AI review raised it and Jim approved it, and Joint means one side set the need or found the fault and the other chose the form. Fable 5.2 sorted them from the messages and records: 28 human, 4 AI, 26 joint. It is a judgement, and a few could go either way.
+**Idea** says where each change came from: Human means Jim specified it, AI means an AI review raised it and Jim approved it, and Joint means one side set the need or found the fault and the other chose the form. Fable 5.2 sorted them from the messages and records: 29 human, 4 AI, 26 joint. It is a judgement, and a few could go either way.
 
 ### First board (preliminary design)
 
@@ -104,6 +104,7 @@ Dates and times are when each change was saved to the project.
 | Dec 15, 7:55 am | **US parts list for the bow/stern board** | Joint | Jim asked for a second parts list that fits the same bare board, with every part but the cell sold in the US, preferably by DigiKey. Claude chose the parts, all 19 lines from DigiKey: other makers' charger chip, fuse, diodes and jumper header, and a different OSRAM white LED; the red and green LEDs, USB-C socket, switch and holder stay. No copper changed. Parts: $15.24 a board for 10. |
 | Dec 15, 10:57 am | **12 new whites on the bow/stern board** | Joint | Claude proposed 12 of the OSRAM white LED that JLCPCB and DigiKey both stock, in place of 24 of one that is obsolete at Mouser, and Jim agreed. Calculated: 9.1 hours on an aged cell. Quote: $154.54 for 10. |
 | Dec 15, 11:17 am | **LEDs level on the bow/stern board** | Human | Jim asked for red and green at the same heights, and the two faces' whites too. The greens and one face's whites moved to spare pads, so no copper changed. |
+| Dec 15, 11:09 pm | **Sealed switch in the US parts list** | Human | Jim asked for the sealed IP67 Omron D2VW-5L3-1HS as SW1 in the bowstern_smt US list, with the unsealed V-154-1C25 as its alternate. $15.80 a board for 10, from $14.90. Its solder joints are to be coated by hand. |
 
 ### Fifth board (powerOnly, a 12 V supply)
 
@@ -129,7 +130,7 @@ Dates and times are when each change was saved to the project.
 | Dec 12 | 183 | 7.5 h | 6.4 h | RowKraft board reverse-engineered, moved to KiCad 10, quoted and given stern, USB-C and switch variants. Parts and landed-cost reports. RowKraft tube measured and photographed. |
 | Dec 13 | 175 | 7.6 h | 4.0 h | Models on the measured tube. updatedSimple: charger changed twice, LEDs moved to the bow edge, labels and QR codes, and a bow-or-stern board. Faster light and heat scripts, and every script given help, a version and timing. US board makers priced. |
 | Dec 14 | 116 | 10.0 h | 2.9 h | updatedSimple boards renamed and restamped, six stronger reds on the bow/stern board, an Antigravity consistency check. Outside reviews moved into each design's folder, four Gemini reviews checked and their fixes made, one diode per USB socket, boards re-quoted. Preliminary design archived. Second Gemini Neon reviews of three designs, RowKraft USB-C parts priced at Mouser, branches and sessions tidied, and the bow/stern board's jumper put on a standard header and moved up. In the evening, the updatedSimple labels reworded and moved, the jumper moved clear of the cell holder's peg hole, a report section for updatedSimple, a check that the report matches the design, worktrees and pull requests made the rule, and OSRAM red and green LEDs on the bow/stern board after another Neon review, and a Neon review of its white LEDs. |
-| Dec 15 | 26 | 2.1 h | 1.5 h | To 3:11 pm: a US parts list, 12 new white LEDs and level LED rows for the bow/stern board. A spring-pin study, then the powerOnly board drawn, laid out and given two switch designs. Text edits of schematics tested against past changes, and a script that makes them on a checked copy. The AI's rules and scripts put under version control. |
+| Dec 15 | 43 | 2.9 h | 2.2 h | To 3:11 pm: a US parts list, 12 new white LEDs and level LED rows for the bow/stern board. A spring-pin study, then the powerOnly board drawn, laid out and given two switch designs. Text edits of schematics tested against past changes, and a script that makes them on a checked copy. The AI's rules and scripts put under version control. After 3:11 pm: the sealed IP67 switch in the bowstern_smt US list, conformal coating priced and dropped, and out-of-date outputs regenerated, with a fix to the fab script. |
 
 ## What the messages were for
 
@@ -137,16 +138,16 @@ One goal per message, sorted by the AI after reading them, so the split is appro
 
 | Goal | Messages |
 | --- | --- |
-| Decisions and approvals | 297 |
-| Tools and housekeeping | 217 |
+| Decisions and approvals | 303 |
+| Tools and housekeeping | 219 |
 | Documents, report, pictures | 155 |
 | Layout and looks | 154 |
-| Questions | 150 |
-| New needs | 148 |
+| Questions | 151 |
+| New needs | 149 |
 | Unblocking the AI | 130 |
-| Checks and reviews | 125 |
-| Cost and parts | 123 |
-| Corrections and undo | 95 |
+| Checks and reviews | 126 |
+| Cost and parts | 126 |
+| Corrections and undo | 98 |
 
 ## What the design changes aimed at
 
@@ -157,10 +158,10 @@ One goal per message, sorted by the AI after reading them, so the split is appro
 
 ## Where Jim waited
 
-- Most turns were short: 953 took under a minute. But 215 turns of 5 minutes or more took 55.8 of the 74 hours.
+- Most turns were short: 960 took under a minute. But 218 turns of 5 minutes or more took 56.5 of the 74.7 hours.
 - The longest were an earlier update of this review, started by the idle hook at 12:52 pm on Dec 14 (319 min), the brightness and jumper study (108 min), turning the layout round (101 min), one on the evening of Dec 13 (94 min), matching the RowKraft switch model to the photos (83 min, in a side session) and one on Dec 6 (79 min).
 - Up to Dec 11, Jim was probably present for 24 to 33 of those hours, judged by how soon they replied.
-- 394 messages were sent while the AI was still working in some session.
+- 404 messages were sent while the AI was still working in some session.
 
 ## What held the AI up
 
@@ -187,4 +188,4 @@ Counted in the main session up to Dec 11, apart from the approval cards and ques
 
 ## How it was measured
 
-From the time stamps in the histories of all 50 sessions of the project (only the main session before Dec 13). Sessions can run at once: AI working time is the time when any session was working, and waiting is the time when none was, so nothing is counted twice. A gap counts as waiting even if Jim was reading, testing or doing KiCad work. Briefs one session wrote to start another are not counted as Jim's messages. Up to Dec 11, about 2.7 h of the gaps had helper agents running.
+From the time stamps in the histories of all 55 sessions of the project (only the main session before Dec 13). Sessions can run at once: AI working time is the time when any session was working, and waiting is the time when none was, so nothing is counted twice. A gap counts as waiting even if Jim was reading, testing or doing KiCad work. Briefs one session wrote to start another are not counted as Jim's messages. Up to Dec 11, about 2.7 h of the gaps had helper agents running.
