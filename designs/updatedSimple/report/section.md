@@ -32,7 +32,7 @@ The three share the charger, fuse, switch, holder and USB sockets. The switch an
 
 ![bow, battery face](../bow/fab/render_battery_face.png) ![bow_smt, battery face](../bow_smt/fab/render_battery_face.png) ![bowstern_smt, battery face](../bowstern_smt/fab/render_battery_face.png)
 
-These are KiCad 3D renders. They show sockets that the builds leave off: the USB-C socket J2 is fitted, and on the bow/stern board also the USB-B socket J1, by hand; the second USB-C socket J3 is not. The holder is drawn with a sister part's model, which is 19.0 mm tall against the real part's 21.3 mm.
+These are KiCad 3D renders. The two bow boards are drawn with sockets their builds leave off: only the USB-C socket J2 is fitted there. On the bow/stern board the USB-B socket J1 is fitted by hand but not drawn (only its holes show), and the second USB-C socket J3 is drawn but not fitted. The holder is drawn with a sister part's model, which is 19.0 mm tall against the real part's 21.3 mm.
 
 ## Summary
 
