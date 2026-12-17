@@ -56,7 +56,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -865,6 +865,13 @@ def summarise(res):
     return out
 
 
+def dump(doc: dict) -> str:
+    """JSON with one line per case, so that the file stays short and a diff shows which cases changed."""
+    head = json.dumps({k: v for k, v in doc.items() if k != "cases"}, indent=1)
+    lines = ",\n".join(f"  {json.dumps(k)}: {json.dumps(v)}" for k, v in doc["cases"].items())
+    return head[:-2] + ',\n "cases": {\n' + lines + "\n }\n}\n"
+
+
 if __name__ == "__main__":
     with perflog.run(__file__, VERSION) as rec:
         rec.phase("load")
@@ -891,7 +898,7 @@ if __name__ == "__main__":
                          "vt_plus": VTP, "vt_minus": VTM, "bounce_ms": BOUNCE},
                "summary": summarise(res), "cases": dict(sorted(res.items()))}
         with open(out_path, "w") as f:
-            json.dump(doc, f, indent=1)
+            f.write(dump(doc))
         errs = [k for k, v in res.items() if "error" in v]
         if errs:
             rec.error = f"{len(errs)} cases failed"

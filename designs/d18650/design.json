@@ -3,7 +3,7 @@
   "title": "18650 cell design",
   "label": "18650",
   "description": "Alternative to the preliminary design that runs from one 18650 Li-ion cell in a holder instead of the 1800 mAh LiPo pouch. Same board size, edges and enclosure as the preliminary design. Started from a copy of the preliminary combined board; now its own schematic and layout, routed and quoted.",
-  "status": "Started 2026-12-08. combined board: since 2026-12-17 the top area is laid out as on updatedSimple/bowstern_smt (DA-30, DL-31): USB-C J1 and J2 in the two top corners, USB-B J5 in the middle, the lever switch SW3 over J5 and SW1 (now bow/stern) beside J2; before that SW1 at its preliminary position and J1 and J2 (USB-C) side by side at the top edge (new sockets 2026-12-10, DA-26), and the 18650 holder BT1 on the green face; all charger, power-path, protection, mode and driver parts placed 2026-12-09 (see manufacturing.placement) and routed 2026-12-09 (see manufacturing.routing); fiducials and test pads placed 2026-12-09. First priced 2026-12-09, latest JLCPCB online quote 2026-12-10 (combined/fab/jlcpcb/quote.md). Layout turned round 2026-12-11 so the sidelights face the right way (DA-27), with R24, R45, R46 and footprint changes (DA-28, DA-29, DF-9, DF-10), and the port side tidied the same day (DL-24); not yet re-quoted. Lever switch, USB-B and bow/stern button added 2026-12-17 (DA-30, DL-31, DF-12).",
+  "status": "Started 2026-12-08. combined board: since 2026-12-17 the top area is laid out as on updatedSimple/bowstern_smt (DA-30, DL-31): USB-C J1 and J2 in the two top corners, USB-B J5 in the middle, the lever switch SW3 over J5 and SW1 (now bow/stern) beside J2; before that SW1 at its preliminary position and J1 and J2 (USB-C) side by side at the top edge (new sockets 2026-12-10, DA-26), and the 18650 holder BT1 on the green face; all charger, power-path, protection, mode and driver parts placed 2026-12-09 (see manufacturing.placement) and routed 2026-12-09 (see manufacturing.routing); fiducials and test pads placed 2026-12-09. First priced 2026-12-09, latest JLCPCB online quote 2026-12-17 (combined/fab/jlcpcb/quote.md). Layout turned round 2026-12-11 so the sidelights face the right way (DA-27), with R24, R45, R46 and footprint changes (DA-28, DA-29, DF-9, DF-10), and the port side tidied the same day (DL-24). Lever switch, USB-B and bow/stern button added 2026-12-17 (DA-30, DL-31, DF-12) and re-quoted the same day.",
   "based_on": "preliminary",
   "boards": [
     "combined",
@@ -85,7 +85,7 @@
       "dead_astern_cd": 12,
       "source": "drivers.green_white; intensity from sim/screens.py, 2026-12-13: least in the arc, 90 lm a face for the lowest brightness group, the tube's opaque cap included (13 cd before, scaled from studies.stern_white_leds, not modelled)"
     },
-    "intensity_basis": "Worst case considered: 75% wall that scatters mostly forward; both sidelights at their dimmest grade and at the chip temperature calculated for 25 C still air (red gives 67% of its cold light)",
+    "intensity_basis": "Worst case considered: 75% wall that scatters mostly forward; both sidelights at their dimmest grade and at the chip temperature calculated for 25 C still air (red gives 66% of its cold light)",
     "charge": {
       "current_A": 1.5,
       "hours_to_full": [
@@ -136,7 +136,7 @@
   "open_decisions": [
     "Nav runtime (DO-1): about 4.7 h (4.4-4.9) on the NCR18650GA at full brightness, short of the 6 h target. 6 h needs about 14.8 Wh and the cell gives about 11.6 Wh; no 18650 reaches it. Boats under 12 m get about 8.4 h with the 8 hour jumper (DA-22); longer boats would need a bigger cell format; stern mode about 7.5 h at 105 mA",
     "Holder fit (DO-2): confirm the B1BA002 holder's 68.9 mm inside length with a sample NCR18650GA; the 65 mm cell fits on paper",
-    "Tube wall (DO-3): measure transmission and diffusion; it decides whether 2 nm (12 m and over) is met dead ahead: at 25 C a fully diffusing wall of 50% or more passes and a 75% forward-scattering one fails (red 1.8-3.4 cd); 1 nm is met either way (review/heat_and_brightness_2026-12-10.md)",
+    "Tube wall (DO-3): measure transmission and diffusion; it decides whether 2 nm (12 m and over) is met dead ahead: at 25 C a fully diffusing wall of 50% or more passes and a 75% forward-scattering one fails (red 1.7-3.4 cd); 1 nm is met either way (review/heat_and_brightness_2026-12-10.md)",
     "White colour through the tube (DO-4): check the 3000 K C5220765 (bin XX57) on the first boards",
     "Bench checks on the first boards (DO-5): stern-to-nav mode change on U4 (simulated, sim/swap.py), cell insertion without USB, TPS61165 regulation with the cell at 3.0-3.3 V (DL-15), sense-resistor trim after measuring light output (1.79 ohm red, 3.04 ohm green), current and run time with the 8 hour jumper, charge end voltage and both charge LEDs (DO-20), VBUS at USB plug-in (DO-18), green colour (DO-19), a reversed cell",
     "Light outside its sector (DO-16): with no screens in the tube, red and green both show well across the bow and the stern light shows all round; COLREG asks for a cut-off 1-3 degrees across the bow. Tape with a 90 degree window fixes most of the stern light, and a 40 mm black fin ahead on the centreline most of the bow light (sim/screens.py); a strict cut-off also needs a clearer tube. Or an all-round white light instead, which a rowed boat may show",
@@ -202,11 +202,11 @@
   },
   "quote": {
     "source": "combined/fab/jlcpcb/quote.md",
-    "note": "JLCPCB online quote of 2026-12-10, about 10:30 pm, for 10 combined boards: parts $130.10, total $279.61 (124 parts on 39 JLCPCB part numbers, 354 joints: 346 SMD pads and the 8 shell legs of J1 and J2; no hand-soldering charged). Earlier quotes: $278.52, $278.79 and $276.53 on 2026-12-09, $269.93 at 8 am and $261.90 at 3 pm on 2026-12-10. Standard PCBA charges a feeder-loading fee of $1.55 per part number per order, Basic and Extended alike; it is entered here as extended_fee with extended_part_sides = 39. No fixture, hand-soldering or manual-assembly charges. Conformal coating is not included: $38.07 more for 10 boards (quote.md).",
+    "note": "JLCPCB online quote of 2026-12-17 for 10 combined boards: parts $128.64, total $283.00 (129 parts on 42 JLCPCB part numbers, 363 joints: 355 SMD pads and the 8 shell legs of J1 and J2; no hand-soldering charged). Earlier quotes: $278.52, $278.79 and $276.53 on 2026-12-09, $269.93 at 8 am, $261.90 at 3 pm and $279.61 at 10:30 pm on 2026-12-10. Standard PCBA charges a feeder-loading fee of $1.55 per part number per order, Basic and Extended alike; it is entered here as extended_fee with extended_part_sides = 42. No fixture, hand-soldering or manual-assembly charges. Conformal coating is not included: $38.07 more for 10 boards (fifth quote, 2026-12-10). The lever switch SW3 and the USB-B socket J5 are fitted by hand and not in the quote (combined/board.json, cost.hand_fitted).",
     "boards": 10,
-    "parts": 130.1,
-    "smt": 6.9,
-    "smt_joints": 354,
+    "parts": 128.64,
+    "smt": 7.1,
+    "smt_joints": 363,
     "per_board_fees": {
       "packaging": 0.52,
       "usb_c_fee": 0.6
@@ -218,22 +218,11 @@
     "lines": "combined/fab/jlcpcb/quote_lines.json"
   },
   "added_after_quote": {
-    "note": "Parts added after the quote, at JLCPCB's catalogue price (DA-29): R45 and R46, 220 ohm, on one new part number. The jumper caps (2.0 mm pitch, for example C5664, about $0.01 each) are fitted by hand and not priced.",
-    "parts": {
-      "R45": {
-        "jlcpcb": "C17557",
-        "price": 0.003,
-        "joints": 2
-      },
-      "R46": {
-        "jlcpcb": "C17557",
-        "price": 0.003,
-        "joints": 2
-      }
-    }
+    "note": "No parts added since the quote of 2026-12-17. The jumper cap for J3 (2.0 mm pitch, for example C5664, about $0.01) is fitted by hand and not priced.",
+    "parts": {}
   },
   "changed_after_quote": {
-    "note": "No parts changed since the quote of 2026-12-10, 10:30 pm.",
+    "note": "No parts changed since the quote of 2026-12-17.",
     "parts": {}
   },
   "cost_text_checked": false

@@ -12,18 +12,39 @@
 
 **Soldering order (DF-11).**
 
-> J1 and J2 (C3197666, bottom side) have shell legs 2.10 mm long, so they stick out about 0.5 mm on the top side, where the cell holder BT1 (C2988620) sits. Which side do you solder first? Will the legs keep the stencil off the board, and does BT1 need glue, a fixture or hand soldering? Please confirm any extra cost.
+> J1 and J2 (C3197666, bottom side) have shell legs 2.10 mm long, so they stick out about 0.5 mm on the top side, where J2's legs stand around the push button SW1 and the cell holder BT1 (C2988620) is also fitted. Which side do you solder first? Will the legs keep the stencil off the board, and does BT1 need glue, a fixture or hand soldering? Please confirm any extra cost.
 
-## Changed since the last quote (2026-12-11, not yet re-quoted)
+## Online quote, 2026-12-17 (seventh quote)
 
-- The layout is turned round so the sidelights face the right way (DA-27). 78 rows of `cpl.csv` changed, and R35 and C26 moved to the bottom side. The J1 and J2 rows did not change.
-- R45 and R46 added: 220 ohm, C17557, on the bottom side (DA-29). Now 126 parts, 42 BOM lines, 40 part numbers.
+**Status:** JLCPCB's website, signed in, same options as before: 10 boards, white mask, black silkscreen, lead-free HASL, 1.6 mm, 1 oz, tented vias, Standard PCBA on both sides. Not saved to the cart. Files: `gerbers.zip` (stamped 1ea9854), `bom.csv` and `cpl.csv` from this folder as committed in a002b23.
+
+**Changed since the sixth quote:**
+
+- The layout is turned round so the sidelights face the right way (DA-27), and the port side was tidied (DL-24), both on 2026-12-11. Nearly every row of `cpl.csv` changed.
+- R46 (220 ohm, C17557) added on J3's supply pin (DA-29). Its twin on J4, R45, is now a 100k bleeder (C149504).
 - R24 takes its supply from VBAT (DA-28). No part changed.
 - The USB-C footprint has no extra mask opening, a round 0.80 mm peg hole and longer rear shell pads (DF-9); U1's ground pad and paste are smaller (DF-10).
-- The port side was tidied later the same day (DL-24): 51 bottom parts moved, 49 rows of `cpl.csv` changed. No part was added or removed. D30, Q8 and U6 were also turned: look at them first in the placement preview.
-- `gerbers.zip` is new.
+- The top area is laid out as on updatedSimple/bowstern_smt (DL-31) and the lid turns the light on through a lever switch, with SW1 choosing bow or stern (DA-30). Added: D37 SS54 (C22452), D38 SD103AWS (C7420360), C27 1 uF (C28323), R47 1k (C17513). Removed: the jumper J4.
+- SW3 (lever switch) and J5 (USB-B) are fitted by hand and are not in these files (DF-12).
 
-By `report/cost_model.py`, about $1.70 more for 10 boards. At the next quote check every polarised part in the placement preview, not only the new ones: nearly all of them moved.
+JLCPCB matched all 44 BOM lines (129 parts, 42 part numbers). The same five lines came up unticked and were ticked. Every line's cost is in `quote_lines.json`; they add up to the $128.64 below.
+
+**Placement preview:** both sides compared with the board's pin-1 and cathode marks. Every polarised part that could be seen fully is right. D29, D30, Q10 and U1 were only partly in view; nothing looked wrong, but check them again before ordering. No change to `cpl.csv`.
+
+| Item | Price | Change |
+| --- | --- | --- |
+| **PCB (10 boards)** | **$13.00** | none |
+| **Assembly (10 boards)** | **$270.00** | +$3.39 |
+| Setup fee | $51.50 | |
+| Stencil | $16.54 | |
+| Components (42 items, with JLCPCB's spares) | $128.64 | -$1.46 |
+| Feeders loading fee ($1.55 × 42) | $65.10 | +$4.65 (three more part numbers) |
+| SMT assembly | $7.10 | +$0.20 (363 joints, were 354) |
+| Packaging | $0.52 | |
+| Special components fee | $0.60 | |
+| **Total before shipping** | **$283.00** ($28.30 per board) | +$3.39 |
+
+Build time PCB 24 hours at no charge, assembly 3-4 days ($49.63 more for 2-3 days). Weight 1.73 kg. Not included: conformal coating (about $38, priced in the fifth quote), soldering the sockets' shell legs by hand (order note above), and SW3 and J5, bought and fitted by hand: $4.06 and $0.98 at DigiKey for 10 on 2026-12-17, $5.04 a board before tax, plus two M3 screws and nuts for SW3.
 
 ## Online quote, 2026-12-10 about 10:30 pm Austin time (sixth quote)
 
@@ -202,6 +223,7 @@ JLCPCB's note on the feeder fee: for Standard PCBA, every component, Basic or Ex
 ## Before ordering
 
 - **BT1 rotation (fixed 2026-12-09):** at the board's 90° JLCPCB's model lay across the outline. `cpl.csv` now gives BT1 0°, and a second upload showed it along the outline with its + end, tab and pin-1 mark at the top, at the board's + silkscreen. JLCPCB's model for C2988620 is 90° off KiCad's footprint, so re-exporting the CPL from KiCad brings back 90°: set BT1 to 0° again. Check the other parts' rotations and polarity in the preview.
+- **Rotations in `cpl.csv` on 2026-12-17, against KiCad's own position export:** BT1 270° more; 180° more for D20-D23, D33, U2 (top), D30, D31, D35, D36, D38, J1, J2, Q1-Q4, Q8-Q10, U6, U9 and ten resistors and capacitors (bottom); 270° more for U1 and U5 (bottom). J1 and J2 are also moved 1.1 mm in Y. All other parts are the same. The next item is the list before the layout was turned round.
 - **Other rotations (as in `cpl.csv` on 2026-12-10):** 21 more parts differ from KiCad, so `cpl.csv` adds to the board's rotation: 180° for D20-D23, D33 and U2 (top), and Q1-Q4, Q6, Q9, Q10, U6, U9, D28, D32, D35 and D36 (bottom); 270° for U1 and U5 (bottom, giving 0°). Every other part keeps the board's rotation, D31 included. D31 and D33 swapped places in this list when they became the sidelight red LED (DA-24). Each was checked in JLCPCB's preview against the board's pads and pin-1 marks (for the white LEDs, the OSRAM datasheet: large pad = cathode). Re-exporting the CPL from KiCad undoes all of these.
 - Add an assembly note on diode and LED polarity, as for the preliminary board.
 - Customs description: JLCPCB asks for one before the cart. "Office Appliance and Accessories / LED Board - HS Code 853190" was used on 2026-12-10.

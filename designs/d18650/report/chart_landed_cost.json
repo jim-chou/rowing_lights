@@ -1,5 +1,5 @@
 {
-  "title": "Option A beats RowKraft from about 12 boats; Option B is cheapest from about 21",
+  "title": "RowKraft is cheapest below about 19 boats, Option B from about 19",
   "subtitle": "Delivered cost per boat (USD): lights, batteries, shipping, tariffs and sales tax",
   "x_label": "Boats ordered (each boat gets one nav light and one stern light)",
   "caption": "Landed-cost model in this report · 5–100 boats",
@@ -43,68 +43,68 @@
   "rows": [
     {
       "boats": 5,
-      "A: Combined": 108.77,
-      "B: Split": 137.44,
+      "A: Combined": 120.16,
+      "B: Split": 145.91,
       "RowKraft": 77.94
     },
     {
       "boats": 10,
-      "A: Combined": 80.43,
-      "B: Split": 89.76,
+      "A: Combined": 91.39,
+      "B: Split": 98.22,
       "RowKraft": 76.86
     },
     {
       "boats": 15,
-      "A: Combined": 70.86,
-      "B: Split": 74.05,
+      "A: Combined": 81.67,
+      "B: Split": 82.52,
       "RowKraft": 76.5
     },
     {
       "boats": 20,
-      "A: Combined": 66.08,
-      "B: Split": 66.2,
+      "A: Combined": 76.81,
+      "B: Split": 74.67,
       "RowKraft": 76.32
     },
     {
       "boats": 25,
-      "A: Combined": 63.2,
-      "B: Split": 61.41,
+      "A: Combined": 73.89,
+      "B: Split": 69.88,
       "RowKraft": 76.21
     },
     {
       "boats": 30,
-      "A: Combined": 61.26,
-      "B: Split": 58.22,
+      "A: Combined": 71.92,
+      "B: Split": 66.69,
       "RowKraft": 76.14
     },
     {
       "boats": 50,
-      "A: Combined": 57.37,
-      "B: Split": 51.84,
+      "A: Combined": 67.96,
+      "B: Split": 60.3,
       "RowKraft": 75.99
     },
     {
       "boats": 100,
-      "A: Combined": 54.3,
-      "B: Split": 46.96,
+      "A: Combined": 64.86,
+      "B: Split": 55.42,
       "RowKraft": 75.88
     }
   ],
   "markers": [
     {
-      "x": 12,
+      "x": 17,
       "label_y": 98,
-      "label": "A beats RowKraft from ≈ 12 boats"
+      "label": "B beats A from ≈ 17 boats"
     },
     {
-      "x": 14,
+      "x": 19,
       "label_y": 91,
-      "label": "B beats RowKraft from ≈ 14 boats"
+      "label": "B beats RowKraft from ≈ 19 boats"
     },
     {
       "x": 21,
       "label_y": 84,
-      "label": "B beats A from ≈ 21 boats"
+      "label": "A beats RowKraft from ≈ 21 boats"
     }
   ]
 }

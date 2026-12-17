@@ -5,8 +5,8 @@
       "design": "d18650",
       "board": "combined",
       "name": "18650 cell design, combined board (bow or stern)",
-      "parts": "One NCR18650GA cell, unprotected flat top ({cell}). Two 2.0 mm jumper caps, about a cent each",
-      "work": "Push the cell into its holder. Put a cap on the mode jumper (bow or stern) and one on the 4/8-hour jumper. Solder the USB-C sockets' shell legs, unless JLCPCB agrees to do it (about $5 for 10 boards, not in the quote)"
+      "parts": "Lever switch and USB-B socket ({hand} for both). Two M3 screws and nuts for the switch (not priced). One NCR18650GA cell, unprotected flat top ({cell}). One 2.0 mm jumper cap, about a cent",
+      "work": "Solder in the USB-B socket and trim its pins flush, then screw on the lever switch and solder it. Push the cell into its holder, put the cap on the 4/8-hour jumper, and choose bow or stern with the button. Solder the USB-C sockets' shell legs, unless JLCPCB agrees to do it (about $5 for 10 boards, not in the quote)"
     },
     {
       "design": "updatedSimple",
