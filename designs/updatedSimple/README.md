@@ -75,7 +75,7 @@ One board for both lights, in place of a separate stern parts list. It is a boar
 
 - **The jumper.** J4, a 3-pin 2.54 mm right-angle header (C5242196; 2 mm, C917590, before 2026-12-14), beside the LEDs on the USB face, its pins pointing at the top edge (the USB end) so the cap goes on from the lid end (turned on 2026-12-14; it pointed across the board before). Its middle pin is the switched cell (VSW). Seen from the USB face with the top edge up, BOW is the left pair and STERN the right (swapped on 2026-12-14): a cap on pins 2-3, the pair marked BOW, feeds the red and green LEDs; on pins 1-2, marked STERN, the white ones. Since 2026-12-14 it stands 9.5 mm nearer the top edge (pads at y 94.5), as far as it goes before its pin tips (y 82.0) reach the VBAT track at y 81.5; and 2 mm nearer the LEDs (centre x 127), so that pin 1 clears BT1's 3.2 mm peg hole at (133.5, 87.1) by 2.0 mm in plan and the header's body by 1.1 mm, in case the holder's peg comes through the board. Pad 3 sits on the VBOW track at x 124.2. With no cap nothing lights. Only one set can be lit. There are no 4-hour / 8-hour jumpers on this board: one jumper only.
 - **USB-B socket fitted (2026-12-16, UX-21, user request).** J1, the full-size USB-B socket, is fitted as well as the USB-C socket J2: Mill-Max 897-43-004-90-000000 (stainless shell, as on RowKraft), soldered by hand after assembly like SW1 and BT1, since JLCPCB has none in stock (C3197714). Its SS54 D52 is placed by JLCPCB, on the line D26, D27 and D53 already use. Both were on the board and in the schematic, not flagged as not fitted, only left out of the parts lists, so no copper changed. J1's pads stay under SW1, as on RowKraft (the 6 accepted DRC errors). J3, the second USB-C, is still not fitted.
-- **USB-B socket placed by JLCPCB (2026-12-16, UX-22, user request).** J1 is now TE Connectivity's 292304-1 (LCSC C86462, 7,277 in stock at JLCPCB on 2026-12-16, $0.58), on JLCPCB's parts list and placement file, so it is no longer fitted by hand. TE's customer drawing (292304, rev D4, 2017) gives a stainless steel shell, tin-plated, and contacts of gold over palladium-nickel over nickel, so it resists corrosion as the Mill-Max part does. Its holes are those of J1's footprint (contacts 0.92 mm on 2.5 x 2.0 mm, shell pegs 2.3 mm, 12.04 mm apart, 4.71 mm behind the contacts), and its front face is 10.28 mm in front of the pegs, 0.02 mm short of the footprint's outline, so the mouth sits where the Mill-Max's did. J1's pins under SW1 must be cut flush before SW1 is fitted, as on RowKraft. Not quoted yet: the through-hole fees it brings (hand soldering, manual assembly, a fixture) are not in the costs below, and its rotation in `cpl.csv` (90, as the board) was not checked in JLCPCB's preview. Other stocked sockets checked: Würth 61400416121 has a nickel-plated brass shell; Amphenol 61729-1011BLF (C254704) and Molex 67068-8000 (C114097) are the alternates.
+- **USB-B socket placed by JLCPCB (2026-12-16, UX-22, user request).** J1 is now TE Connectivity's 292304-1 (LCSC C86462, 7,277 in stock at JLCPCB on 2026-12-16, $0.58), on JLCPCB's parts list and placement file, so it is no longer fitted by hand. TE's customer drawing (292304, rev D4, 2017) gives a stainless steel shell, tin-plated, and contacts of gold over palladium-nickel over nickel, so it resists corrosion as the Mill-Max part does. Its holes are those of J1's footprint (contacts 0.92 mm on 2.5 x 2.0 mm, shell pegs 2.3 mm, 12.04 mm apart, 4.71 mm behind the contacts), and its front face is 10.28 mm in front of the pegs, 0.02 mm short of the footprint's outline, so the mouth sits where the Mill-Max's did. J1's pins under SW1 must be cut flush before SW1 is fitted, as on RowKraft. Quoted the same night: the through-hole fees it brings are $3.61 hand soldering, $0.99 manual assembly and a $16.54 fixture for 10 boards. In JLCPCB's preview its `cpl.csv` rotation had to be 180, not the board's 90; after that the body sat on its holes with the mouth at the top edge. Other stocked sockets checked: Würth 61400416121 has a nickel-plated brass shell; Amphenol 61729-1011BLF (C254704) and Molex 67068-8000 (C114097) are the alternates.
 - **White LEDs (2026-12-15, UX-19, user decision).** 12 ams OSRAM GW JTLMS1.EM-GVH3-XX57-1-60-R33, 3000 K (C17215415, about $0.02 each at JLCPCB; also at DigiKey), 6 on each face: D28-D38 even on the USB face, D40-D50 even on the battery face (UX-20; D41-D51 odd for a few hours before), so each white has one at the same height on the other face. Those are the rows whose red or green position is empty, so no colour LED stands between a lit white and the edge. The other 12 positions keep their pads, not fitted. Until then it was 24 GW JTLPS1.EM-KKLL-XX57-1 (C5220765, the d18650 board's white), which Mouser lists as obsolete. Its large pad is the cathode, so it takes KiCad's `LED_PLCC_2835` as it is. Both faces are lit because the faces point abeam: the stern light's 135 degree arc is centred on the LED edge, pointing aft, and needs both. It also shows forward, except where the holder is in the way, which a stern light on a rowing shell may do (it is then an all-round white).
 - **Where the LEDs stand.** On each face the colour LEDs are now one column, the outer one (x 107.4, 7.4 mm from the edge), and the whites the inner one (x 112.47), 12 rows at 7.1 mm on both. `bow_smt` staggers red and green between the two columns, which it inherited from the through-hole board's hole spacing; with whites in the same rows a stagger would make the colour and white anode rails cross on both layers. So six LEDs of each colour moved out (D20-D25, D14-D19). The colours have the edge because dead ahead is the bow light's weakest bearing, and the white has light to spare. Since 2026-12-14 only six of each are fitted. **Red and green are at the same heights, and so are the whites of the two faces (2026-12-15, UX-20, user request):** reds D7-D12 and greens D14-D19 back to back in rows 2, 4, 6, 8, 10 and 12 from the top, whites D28-D38 and D40-D50 (even) back to back in rows 1, 3, 5, 7, 9 and 11. D1-D6, D20-D25 and the odd ones of D29-D51 keep their pads, not fitted. From UX-17 to UX-20 the greens were on D1-D6, 7.1 mm above the reds. No copper moved, and every resistor still feeds three LEDs.
 - **Feeds.** Bow: pin 3 (VBOW; pin 1 before 2026-12-14) goes straight to the green resistors and through D27 (SS54; an M7 before UX-17) to the red ones, so red still dims with the cell at green's rate. Stern: pin 1 (VWHT; pin 3 before 2026-12-14) goes to the white resistors with no diode, since there is no second colour to match.
@@ -144,7 +144,7 @@ From `sim/runtime_model.py` (`bowstern_bow`, `bowstern_stern`), on the 3350 mAh 
 **Open.**
 
 - J4 was turned and moved after the quote (now at 129, 104, rotation 180 in `cpl.csv`): its new row was checked in JLCPCB's preview the same day (tails on the pads, pins to the top edge) and the total is still $158.17.
-- Quoted at JLCPCB on 2026-12-15 at 11:03 with the 12 new whites (UX-19): **$154.54 for 10 boards assembled** (`bowstern_smt/fab/quote.md`; the LEDs moved to the same heights afterwards, UX-20, with the same parts, not uploaded again), about $26.50 a board landed, before the switch, holder and cell. Nothing is in the cart.
+- Quoted at JLCPCB on 2026-12-16 at 23:23, with the USB-B socket J1 and its diode (UX-22) and the LEDs as they stand (UX-20): **$180.69 for 10 boards assembled** (`bowstern_smt/fab/quote.md`; $154.54 on 2026-12-15 without J1 and D52), about $30.20 a board landed, before the switch, holder and cell. Nothing is in the cart.
 - **The whites' direction is not confirmed by JLCPCB's preview**, which draws no body for C17215415. Their `cpl.csv` rows (USB face 0, battery face 180) follow from the part's library footprint, whose large cathode pad is on the other side from the old white's, and agree with the greens, which the preview did confirm. Before an order, choose "Confirm Parts Placement: Yes" and check them.
 - Earlier: quoted at JLCPCB on 2026-12-14 at 10:46, with the six TUOZHAN reds and the per-socket diodes and VBUS clamp (UX-15): **$139.63 for 10 boards assembled** (`bowstern_smt/fab/quote.md`; $136.94 at 00:56 before UX-15), about $24.30 a board landed, before the switch, holder and cell. The reds are $3.61 of it; with the twelve OSRAMs it was $158.17, the reds $24.77. Nothing is in the cart.
 - JLCPCB's preview draws no body for the 6.8 ohm part (C3013311), only its pads and a placement mark; its rows are the 10 ohm parts' old ones.
@@ -179,18 +179,18 @@ Quotes in `bow/fab/quote.md` and `bow_smt/fab/quote.md`; RowKraft's in `designs/
 
 Generated by `report/cost_model.py` from each board's JLCPCB quote (its `board.json` "quote" and "cost") and the design's battery and options (`design.json` "battery", "cost_options", "cost_note"); the tables between the model markers are rewritten by `.venv/Scripts/python.exe report/cost_model.py --design updatedSimple --write`, so don't edit them by hand. The same assumptions as the d18650 report's cost model: bare boards at JLCPCB's prices for each batch size (scaled to the $13.00 these quotes showed for 10), duty at JLCPCB's flat 35 % on the boards and 90 % on the stencil, 8.25 % sales tax on everything and the shipping, JLCPCB shipping at $30 + $1 a board, and $40 brokerage per order. Parts, assembly and fees scale from the quote: one setup, stencil, fixture and feeder charge per assembly order, the rest per board. Hand-fitted parts bought in the US pay sales tax but no duty. The reference, RowKraft's pair of boards, is $70 a pair plus $10 shipping a order, with tax.
 
-A boat takes a bow and a stern light. `bow` and `bow_smt` are bow lights only, so their options use a `bowstern_smt` board as the stern light, set by its jumper, in its own assembly order. Option C uses `bowstern_smt` at both ends, one order of twice as many boards. Every board adds SW1 and the cell holder ($7.92 before tax) and the protected cell ($11.99, $11.76 at 3-24; no price known for more; shipping $9.00 + $0.035 a cell). Quotes: `bow/fab/quote.md` 10:41, `bow_smt/fab/quote.md` 10:43, `bowstern_smt/fab/quote.md` 10:46, all 2026-12-14.
+A boat takes a bow and a stern light. `bow` and `bow_smt` are bow lights only, so their options use a `bowstern_smt` board as the stern light, set by its jumper, in its own assembly order. Option C uses `bowstern_smt` at both ends, one order of twice as many boards. Every board adds SW1 and the cell holder ($7.92 before tax) and the protected cell ($11.99, $11.76 at 3-24; no price known for more; shipping $9.00 + $0.035 a cell). Quotes: `bow/fab/quote.md` 10:41, `bow_smt/fab/quote.md` 10:43, all 2026-12-14; `bowstern_smt/fab/quote.md` 23:23, 2026-12-16.
 
 **JLCPCB cost per board, without the setup fees** (bare board, parts and assembly; no cell, no hand-fitted parts, no shipping or duty)
 
 <!-- model: per_board -->
 | Boards per order | A: updatedSimple board, through-hole | A: updatedSimple board, bow or stern by a jumper (stern) | B: updatedSimple board, surface-mount variant (bow) | B: updatedSimple board, bow or stern by a jumper (stern) | C: updatedSimple board, bow or stern by a jumper |
 | --- | --- | --- | --- | --- | --- |
-| 5 | $7.62 | $7.58 | $7.04 | $7.58 | $7.58 |
-| 10 | $6.84 | $6.80 | $6.26 | $6.80 | $6.80 |
-| 20 | $6.58 | $6.54 | $6.00 | $6.54 | $6.54 |
-| 50 | $6.32 | $6.28 | $5.74 | $6.28 | $6.28 |
-| 100 | $6.19 | $6.15 | $5.61 | $6.15 | $6.15 |
+| 5 | $7.62 | $7.91 | $7.04 | $7.91 | $7.91 |
+| 10 | $6.84 | $7.13 | $6.26 | $7.13 | $7.13 |
+| 20 | $6.58 | $6.87 | $6.00 | $6.87 | $6.87 |
+| 50 | $6.32 | $6.61 | $5.74 | $6.61 | $6.61 |
+| 100 | $6.19 | $6.48 | $5.61 | $6.48 | $6.48 |
 <!-- end model -->
 
 <!-- model: breakdown -->
@@ -198,53 +198,53 @@ A boat takes a bow and a stern light. `bow` and `bow_smt` are bow lights only, s
 
 | Boats | Boards | Factory price | Shipping | Brokerage | Tariffs | Sales tax | **Total** |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 5 | 10 | $453 | $49 | $40 | $103 | $41 | **$687** |
-| 10 | 20 | $710 | $60 | $40 | $124 | $63 | **$997** |
-| 15 | 30 | $970 | $70 | $40 | $146 | $86 | **$1,312** |
-| 20 | 40 | $1,229 | $80 | $40 | $168 | $108 | **$1,626** |
-| 25 | 50 | $1,487 | $91 | $40 | $190 | $130 | **$1,938** |
-| 30 | 60 | $1,745 | $101 | $40 | $211 | $152 | **$2,250** |
-| 50 | 100 | $2,777 | $142 | $40 | $297 | $241 | **$3,498** |
-| 100 | 200 | $5,349 | $246 | $40 | $508 | $462 | **$6,605** |
+| 5 | 10 | $469 | $49 | $40 | $109 | $43 | **$711** |
+| 10 | 20 | $728 | $60 | $40 | $131 | $65 | **$1,024** |
+| 15 | 30 | $990 | $70 | $40 | $153 | $87 | **$1,341** |
+| 20 | 40 | $1,251 | $80 | $40 | $176 | $110 | **$1,657** |
+| 25 | 50 | $1,511 | $91 | $40 | $198 | $132 | **$1,972** |
+| 30 | 60 | $1,770 | $101 | $40 | $220 | $154 | **$2,286** |
+| 50 | 100 | $2,809 | $142 | $40 | $308 | $244 | **$3,543** |
+| 100 | 200 | $5,397 | $246 | $40 | $525 | $466 | **$6,674** |
 
 **Option B (Surface-mount bow, bow/stern board at the stern): cost breakdown per order**
 
 | Boats | Boards | Factory price | Shipping | Brokerage | Tariffs | Sales tax | **Total** |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 5 | 10 | $459 | $49 | $40 | $110 | $42 | **$700** |
-| 10 | 20 | $713 | $60 | $40 | $130 | $64 | **$1,006** |
-| 15 | 30 | $970 | $70 | $40 | $151 | $86 | **$1,317** |
-| 20 | 40 | $1,227 | $80 | $40 | $172 | $108 | **$1,627** |
-| 25 | 50 | $1,482 | $91 | $40 | $192 | $130 | **$1,935** |
-| 30 | 60 | $1,737 | $101 | $40 | $213 | $152 | **$2,242** |
-| 50 | 100 | $2,757 | $142 | $40 | $295 | $239 | **$3,474** |
-| 100 | 200 | $5,300 | $246 | $40 | $496 | $458 | **$6,539** |
+| 5 | 10 | $475 | $49 | $40 | $116 | $43 | **$724** |
+| 10 | 20 | $731 | $60 | $40 | $136 | $65 | **$1,033** |
+| 15 | 30 | $990 | $70 | $40 | $158 | $87 | **$1,345** |
+| 20 | 40 | $1,248 | $80 | $40 | $180 | $110 | **$1,658** |
+| 25 | 50 | $1,505 | $91 | $40 | $201 | $132 | **$1,968** |
+| 30 | 60 | $1,762 | $101 | $40 | $222 | $154 | **$2,278** |
+| 50 | 100 | $2,789 | $142 | $40 | $306 | $242 | **$3,519** |
+| 100 | 200 | $5,348 | $246 | $40 | $513 | $462 | **$6,608** |
 
 **Option C (Bow/stern board at both ends): cost breakdown per order**
 
 | Boats | Boards | Factory price | Shipping | Brokerage | Tariffs | Sales tax | **Total** |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 5 | 10 | $359 | $49 | $40 | $66 | $34 | **$548** |
-| 10 | 20 | $619 | $60 | $40 | $88 | $56 | **$862** |
-| 15 | 30 | $876 | $70 | $40 | $109 | $78 | **$1,174** |
-| 20 | 40 | $1,134 | $80 | $40 | $131 | $100 | **$1,485** |
-| 25 | 50 | $1,392 | $91 | $40 | $152 | $122 | **$1,797** |
-| 30 | 60 | $1,649 | $101 | $40 | $173 | $144 | **$2,107** |
-| 50 | 100 | $2,677 | $142 | $40 | $257 | $233 | **$3,349** |
-| 100 | 200 | $5,233 | $246 | $40 | $463 | $452 | **$6,434** |
+| 5 | 10 | $377 | $49 | $40 | $72 | $35 | **$574** |
+| 10 | 20 | $640 | $60 | $40 | $95 | $58 | **$893** |
+| 15 | 30 | $901 | $70 | $40 | $118 | $80 | **$1,210** |
+| 20 | 40 | $1,163 | $80 | $40 | $141 | $103 | **$1,526** |
+| 25 | 50 | $1,424 | $91 | $40 | $163 | $125 | **$1,843** |
+| 30 | 60 | $1,684 | $101 | $40 | $185 | $147 | **$2,158** |
+| 50 | 100 | $2,725 | $142 | $40 | $274 | $237 | **$3,418** |
+| 100 | 200 | $5,315 | $246 | $40 | $492 | $459 | **$6,552** |
 
 **All options, delivered**
 
 | Boats | A: bow board | A: stern board | A: order total | B: bow board | B: stern board | B: order total | C: per board | C: order total | Lowest-cost option |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 5 | $66.82 | $70.53 | $687 | $69.53 | $70.41 | $700 | $54.81 | $548 | C, by $139 |
-| 10 | $48.99 | $50.76 | $997 | $49.89 | $50.74 | $1,006 | $43.11 | $862 | C, by $135 |
-| 15 | $43.16 | $44.30 | $1,312 | $43.47 | $44.30 | $1,317 | $39.13 | $1,174 | C, by $138 |
-| 20 | $40.24 | $41.07 | $1,626 | $40.26 | $41.08 | $1,627 | $37.14 | $1,485 | C, by $141 |
-| 25 | $38.44 | $39.09 | $1,938 | $38.28 | $39.10 | $1,935 | $35.94 | $1,797 | C, by $138 |
-| 30 | $37.24 | $37.77 | $2,250 | $36.97 | $37.78 | $2,242 | $35.12 | $2,107 | C, by $135 |
-| 50 | $34.84 | $35.12 | $3,498 | $34.33 | $35.14 | $3,474 | $33.49 | $3,349 | C, by $125 |
-| 100 | $32.97 | $33.08 | $6,605 | $32.30 | $33.09 | $6,539 | $32.17 | $6,434 | C, by $105 |
+| 5 | $66.49 | $75.63 | $711 | $69.21 | $75.51 | $724 | $57.44 | $574 | C, by $137 |
+| 10 | $48.86 | $53.52 | $1,024 | $49.76 | $53.49 | $1,033 | $44.66 | $893 | C, by $131 |
+| 15 | $43.08 | $46.29 | $1,341 | $43.39 | $46.29 | $1,345 | $40.32 | $1,210 | C, by $131 |
+| 20 | $40.19 | $42.68 | $1,657 | $40.20 | $42.69 | $1,658 | $38.15 | $1,526 | C, by $131 |
+| 25 | $38.40 | $40.47 | $1,972 | $38.24 | $40.48 | $1,968 | $36.85 | $1,843 | C, by $125 |
+| 30 | $37.20 | $39.00 | $2,286 | $36.93 | $39.01 | $2,278 | $35.96 | $2,158 | C, by $120 |
+| 50 | $34.81 | $36.06 | $3,543 | $34.31 | $36.07 | $3,519 | $34.18 | $3,418 | C, by $101 |
+| 100 | $32.96 | $33.79 | $6,674 | $32.28 | $33.80 | $6,608 | $32.76 | $6,552 | C, by $56 |
 <!-- end model -->
 
 **Delivered cost per boat**, both lights with their cells and hand-fitted parts (the lowest in each row in bold)
@@ -252,14 +252,14 @@ A boat takes a bow and a stern light. `bow` and `bow_smt` are bow lights only, s
 <!-- model: per_boat -->
 | Boats | A: Through-hole bow, bow/stern board at the stern | B: Surface-mount bow, bow/stern board at the stern | C: Bow/stern board at both ends | RowKraft |
 | --- | --- | --- | --- | --- |
-| 5 | $137.35 | $139.95 | $109.62 | **$77.94** |
-| 10 | $99.75 | $100.63 | $86.22 | **$76.86** |
-| 15 | $87.46 | $87.77 | $78.25 | **$76.50** |
-| 20 | $81.32 | $81.34 | **$74.27** | $76.32 |
-| 25 | $77.53 | $77.38 | **$71.88** | $76.21 |
-| 30 | $75.01 | $74.75 | **$70.25** | $76.14 |
-| 50 | $69.96 | $69.47 | **$66.98** | $75.99 |
-| 100 | $66.05 | $65.39 | **$64.34** | $75.88 |
+| 5 | $142.13 | $144.72 | $114.87 | **$77.94** |
+| 10 | $102.37 | $103.26 | $89.33 | **$76.86** |
+| 15 | $89.37 | $89.68 | $80.65 | **$76.50** |
+| 20 | $82.87 | $82.89 | **$76.31** | $76.32 |
+| 25 | $78.87 | $78.72 | **$73.70** | $76.21 |
+| 30 | $76.20 | $75.94 | **$71.92** | $76.14 |
+| 50 | $70.87 | $70.38 | **$68.37** | $75.99 |
+| 100 | $66.74 | $66.08 | **$65.52** | $75.88 |
 <!-- end model -->
 
 ## Open

@@ -1,6 +1,29 @@
 # JLCPCB quote, updatedSimple bow/stern board
 
-**Since the last quote (2026-12-16, UX-21 and UX-22):** the USB-B socket J1, TE Connectivity 292304-1 (C86462, $0.578 at the catalogue price, a new line and so one more feeder fee), is placed by JLCPCB (fitted by hand, Mill-Max 897-43-004-90-000000, earlier the same day), and its diode D52 is placed by JLCPCB on the C22452 line, about $0.04 a board at the catalogue price, with no new feeder fee. Not re-quoted: J1 is the board's first through-hole part for JLCPCB, so the next quote will add hand soldering, manual assembly and a fixture (the through-hole bow board's quote had $3.61, $12.01 and $16.54 for 10 boards), and its preview must show J1's mouth at the top edge (`cpl.csv` rotation 90, as the board, not yet checked).
+## 2026-12-16 23:23, with the USB-B socket J1 placed by JLCPCB (UX-22), 10 boards
+
+Website, signed in, the same options as below (PCB Qty 10, White, LeadFree HASL, 1.6 mm, 1 oz, tented; PCB Assembly Standard, Both Sides, PCBA Qty 10, edge rails by JLCPCB, Confirm Parts Placement: No). Files stamped 3519b22: since the quote below, J1 (TE Connectivity 292304-1, C86462) is a new line, its diode D52 joins the C22452 line, and the LEDs stand as UX-20 left them. 17 BOM lines, 50 parts a board; all matched, J2 ticked by hand and the page reloaded for the counting quirk. Draft "updatedSimple_bowstern_gerbers"; **nothing saved to the cart**.
+
+| Line | Price | Against 2026-12-15 11:03 |
+| --- | --- | --- |
+| PCB (engineering $4.00, finish $1.50, board $7.50) | $13.00 | |
+| Setup fee | $51.50 | |
+| Stencil (two sides) | $16.54 | |
+| Components (17 items) | $50.70 | +$4.98 |
+| Feeders loading (16 x $1.55; none for J1) | $24.80 | |
+| SMT assembly | $2.19 | +$0.03 |
+| Hand-soldering labor (J1) | $3.61 | +$3.61 |
+| Manual assembly | $0.99 | +$0.99 |
+| PCB assembly fixture | $16.54 | +$16.54 |
+| Packaging | $0.52 | |
+| Special components fee (J2) | $0.30 | |
+| **Total** | **$180.69** | **+$26.15** |
+
+Component lines (quantities with JLCPCB's spares): C1/C2 $0.66 (30), red C17189008 $12.32 (60), D13 $0.30 (20), green C17637249 $13.54 (60), **D26/D27/D52/D53 C22452 $1.91 (44)**, white C17215415 $2.92 (128), D55 $0.57 (14), F1 $0.79 (14), **J1 C86462 $4.67 (10)**, J2 $7.43 (10), J4 $1.93 (10), 43 ohm $0.37 (22), 6.8 ohm $0.46 (22), R3/R4 $0.13 (30), R5/R6/R15 $0.11 (40), 10 ohm $0.79 (50), U1 $1.82 (10); they add to $50.70. Weight 1.35 kg. Build time: PCB 24 hours, assembly 4-5 days (3-4 before).
+
+**Placement preview.** J1 first went in at the board's own rotation, 90, and the preview drew its body lying sideways, off its holes. Its `cpl.csv` row is now 180, at the same position (the centre of all its pads). After a second upload the body sat on its footprint, overhanging the top edge as the drawing predicts, and the 3D view from the top edge showed the Type-B mouth facing out, beside J2's USB-C mouth. The whites still have no body in the preview (see below). **Before an order, choose "Confirm Parts Placement: Yes".**
+
+**Landed, same assumptions as before** (35 % duty, 8.25 % tax, shipping taken as about $40): duty $63.24, tax $18.21, **about $302, $30.21 a board**. With SW1 and the holder ($8.57 a board with tax): about $38.80 a board.
 
 ## 2026-12-15 11:03, 12 OSRAM JTLMS1 whites (UX-19), 10 boards
 
