@@ -1,6 +1,6 @@
 # JLCPCB quote, updatedSimple bow/stern board
 
-**Since the last quote (2026-12-16, UX-21):** the USB-B socket J1 is fitted by hand (Mill-Max 897-43-004-90-000000, $1.83 for 10 at DigiKey, not in the quote) and its diode D52 is placed by JLCPCB on the C22452 line, about $0.04 a board at the catalogue price, with no new feeder fee. Not re-quoted.
+**Since the last quote (2026-12-16, UX-21 and UX-22):** the USB-B socket J1, TE Connectivity 292304-1 (C86462, $0.578 at the catalogue price, a new line and so one more feeder fee), is placed by JLCPCB (fitted by hand, Mill-Max 897-43-004-90-000000, earlier the same day), and its diode D52 is placed by JLCPCB on the C22452 line, about $0.04 a board at the catalogue price, with no new feeder fee. Not re-quoted: J1 is the board's first through-hole part for JLCPCB, so the next quote will add hand soldering, manual assembly and a fixture (the through-hole bow board's quote had $3.61, $12.01 and $16.54 for 10 boards), and its preview must show J1's mouth at the top edge (`cpl.csv` rotation 90, as the board, not yet checked).
 
 ## 2026-12-15 11:03, 12 OSRAM JTLMS1 whites (UX-19), 10 boards
 

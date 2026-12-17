@@ -142,7 +142,7 @@ Alternatives:
 
 It is the only stainless-shell socket found (README), so for corrosion it is worth the pre-order or buying it elsewhere (Digi-Key ED90064-ND) and fitting it by hand.
 
-Stocked fallback: **C86462, TE Connectivity 292304-1.** Extended, Wave Soldering. 6,953 in stock, $0.58 (2026-12-12). Full-size USB-B, right angle, through hole, 4 contacts, 1 A 30 V, -55 to +85 C. Its shell is not stainless. **Drawing checked against `USB_B_OST_USB-B1HSxx_Horizontal` (2026-12-12): the hole pattern is the same.** TE's recommended layout has contact holes 0.92 mm on a 2.5 x 2.0 mm grid, shell-peg holes 2.3 mm, 12.04 mm apart, 4.77 mm from the pin-1 line and 4.71 mm from the pin-1 row (2.71 mm from the second row). The KiCad footprint has the same numbers (drills 0.92 and 2.33 mm). Not checked: where its mouth sits against the board's top edge (TE's body is 15.71 mm long; the Mill-Max is about 16.5). Place its 3D model and render before using it.
+Stocked fallback: **C86462, TE Connectivity 292304-1.** Extended, Wave Soldering. 6,953 in stock, $0.58 (2026-12-12). Full-size USB-B, right angle, through hole, 4 contacts, 1 A 30 V, -55 to +85 C. Its shell is not stainless. **Wrong (corrected 2026-12-16): TE's customer drawing 292304 (rev D4, 2017) gives the shell as stainless steel, tin-plated, and the contacts as gold over palladium-nickel over nickel, for -1, -2 and -3; updatedSimple's bowstern_smt uses it as J1 since UX-22.** **Drawing checked against `USB_B_OST_USB-B1HSxx_Horizontal` (2026-12-12): the hole pattern is the same.** TE's recommended layout has contact holes 0.92 mm on a 2.5 x 2.0 mm grid, shell-peg holes 2.3 mm, 12.04 mm apart, 4.77 mm from the pin-1 line and 4.71 mm from the pin-1 row (2.71 mm from the second row). The KiCad footprint has the same numbers (drills 0.92 and 2.33 mm). Not checked: where its mouth sits against the board's top edge (TE's body is 15.71 mm long; the Mill-Max is about 16.5). Place its 3D model and render before using it.
 
 Other alternatives (same kind of part, check the drawing likewise):
 
@@ -161,7 +161,7 @@ Stock read live on jlcpcb.com/partdetail, 2026-12-12 afternoon (the page's "In S
 | C397338 | XKB U241-041N-1BR85-1 | 11,181 | $0.29 | drawing not checked |
 | C720549 | XUNPU USB-B10-BRW | 84,765 | $0.14 | generic; drawing not checked |
 
-None of these lists a stainless shell; the Mill-Max part is still the only one. The TE part is the safe stocked choice because its pattern is the one the footprint copies.
+None of these lists a stainless shell; the Mill-Max part is still the only one (but see the correction above: TE 292304-1 has one too). The TE part is the safe stocked choice because its pattern is the one the footprint copies.
 
 ## SW1, V-size snap switch
 

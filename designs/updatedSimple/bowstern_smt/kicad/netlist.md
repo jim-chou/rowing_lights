@@ -169,7 +169,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **F1** · 2A PTC 1812 · `Fuse:Fuse_1812_4532Metric`
   - Resettable fuse, polymeric positive temperature coefficient
   - pins: 1 → BAT_RAW; 2 → VBAT
-- **J1** · USB-B · LCSC C3197714 · MPN 897-43-004-90-000000 · Manufacturer Mill-Max · `Connector_USB:USB_B_OST_USB-B1HSxx_Horizontal`
+- **J1** · USB-B · LCSC C86462 · MPN 292304-1 · Manufacturer TE Connectivity · `Connector_USB:USB_B_OST_USB-B1HSxx_Horizontal`
   - pins: 1 VBUS → VBUS_J1; 2 D- → not connected; 3 D+ → not connected; 4 GND → GND; 5 Shield → GND
 - **J2** · USB-C · LCSC C5246813 · MPN USB4125-GF-A-0190 · Manufacturer GCT · `Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x-0190_6P_TopMnt_Horizontal`
   - pins: A5 CC1 → CC1; A9 VBUS → VBUS_J2; A12 GND → GND; B5 CC2 → CC2; B9 VBUS → VBUS_J2; B12 GND → GND; SH SHIELD → GND
