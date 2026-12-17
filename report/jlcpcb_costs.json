@@ -1,5 +1,5 @@
 {
-  "note": "The boards of the overview's JLCPCB cost tables (report/build.py, jlcpcb_costs_md()), in order. Figures come from report/cost_model.py. 'finish' is hand-written: what the board still needs after delivery. {cell} is the price of the design's battery at 10 boards and {hand} that of the hand-fitted parts of one board, both before shipping, tax and duty. Only boards with their own JLCPCB quote belong here: the d18650 nav and stern boards are estimates.",
+  "note": "The boards of the overview's JLCPCB cost tables (report/build.py, jlcpcb_costs_md()), in order. Figures come from report/cost_model.py. 'parts' and 'work' are hand-written: what the board still needs after delivery. {cell} is the price of the design's battery at 10 boards and {hand} that of the hand-fitted parts of one board, both before shipping, tax and duty. Only boards with their own JLCPCB quote belong here: the d18650 nav and stern boards are estimates.",
   "boards": [
     {
       "design": "d18650",
