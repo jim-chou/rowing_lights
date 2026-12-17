@@ -4,7 +4,8 @@ Front matter of "Boat Light Design Report.pdf": title, contents and overview. Bu
     python report/build.py --design NAME    (rebuild that design's section first)
 {{date}} becomes the build date. "designs" below is replaced by the list of designs and "overview
 table" by the comparison table, both written from each design's designs/<design>/report/build/summary.json
-(see the summary() function in that design's build_section.py). The hand-written text here should carry no figures, so it does not go
+(see the summary() function in that design's build_section.py). "jlcpcb cost table" and "after
+delivery table" are replaced by the costs per board and what each still needs, from report/cost_model.py and report/jlcpcb_costs.json. The hand-written text here should carry no figures, so it does not go
 stale when a design changes. Markdown as in report/mdconv.py; # here is the title, then # Overview.
 -->
 
@@ -47,3 +48,21 @@ These are the three designs the report covers. All use boards that fit the Beaco
 **Main figures.** The sections that follow explain them. The preliminary design's figures are in its appendix.
 
 <!-- overview table -->
+
+## What each board costs from JLCPCB
+
+Each row is one board design, ordered on its own from JLCPCB, parts fitted. None has been ordered.
+
+- **Landed** is everything paid to get the boards to Austin: JLCPCB's price, shipping, duty, customs brokerage and sales tax. It leaves out the battery and the parts fitted by hand, which are in the second table.
+- **Per board without fees** is the bare board, its parts and the per-board assembly charges, at the 10-board price.
+- **Setup** is what an order costs once, whatever its size: setup, stencils, any fixture and the feeder-loading fees. **Assembly** is the charges that grow with the number of boards: soldering, manual assembly and packaging. Setup, assembly, parts and bare boards add up to JLCPCB's price before shipping.
+
+<!-- jlcpcb cost table -->
+
+**How firm these are.** Only the 10-board prices before shipping come from JLCPCB quotes. The 5- and 20-board figures, and all shipping, duty, brokerage and tax, are estimates from the cost model, on the assumptions in the 18650 cell design's section. There is an allowance for brokerage, which may not be charged when JLCPCB collects the duty itself. The 18650 board's row also adds two resistors chosen after its quote, and takes a slightly lower bare-board price than that quote. Conformal coating is not included for any board. Every board goes in a Beacon enclosure, which is not priced.
+
+### What each board needs after delivery
+
+Prices are before shipping and tax, when buying for 10 boards.
+
+<!-- after delivery table -->

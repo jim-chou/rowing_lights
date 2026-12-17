@@ -1,0 +1,54 @@
+{
+  "note": "The boards of the overview's JLCPCB cost tables (report/build.py, jlcpcb_costs_md()), in order. Figures come from report/cost_model.py. 'parts' and 'work' are hand-written: what the board still needs after delivery. {cell} is the price of the design's battery at 10 boards and {hand} that of the hand-fitted parts of one board, both before shipping, tax and duty. Only boards with their own JLCPCB quote belong here: the d18650 nav and stern boards are estimates.",
+  "boards": [
+    {
+      "design": "d18650",
+      "board": "combined",
+      "name": "18650 cell design, combined board (bow or stern)",
+      "parts": "One NCR18650GA cell, unprotected flat top ({cell}). Two 2.0 mm jumper caps, about a cent each",
+      "work": "Push the cell into its holder. Put a cap on the mode jumper (bow or stern) and one on the 4/8-hour jumper. Solder the USB-C sockets' shell legs, unless JLCPCB agrees to do it (about $5 for 10 boards, not in the quote)"
+    },
+    {
+      "design": "updatedSimple",
+      "board": "bow",
+      "name": "updatedSimple, through-hole bow light",
+      "parts": "Lever switch and cell holder ({hand} for both). One protected 18650 cell ({cell})",
+      "work": "Solder in the holder. Bolt on the switch and wire it to its pads. Fit the cell"
+    },
+    {
+      "design": "updatedSimple",
+      "board": "bow_smt",
+      "name": "updatedSimple, surface-mount bow light",
+      "parts": "Lever switch and cell holder ({hand} for both). One protected 18650 cell ({cell}). Two 2.0 mm jumper caps, about a cent each",
+      "work": "As above, then set both jumpers the same, to 4 or 8 hours"
+    },
+    {
+      "design": "updatedSimple",
+      "board": "bowstern_smt",
+      "name": "updatedSimple, bow/stern board",
+      "parts": "Lever switch and cell holder ({hand} for both). One protected 18650 cell ({cell}). One 2.54 mm jumper cap, about a cent",
+      "work": "As above, then put the cap on BOW or STERN. Without it nothing lights"
+    },
+    {
+      "design": "powerOnly",
+      "board": "board",
+      "name": "powerOnly, 12 V supply",
+      "parts": "Two-cell holder ({hand}). Two NCR18650GA cells, unprotected ({cell} for the pair). A 12 V bow light, its cable with a JST PH plug, and a seal for the cable (not priced)",
+      "work": "Solder in the holder. Coat the board round the button and its latch chip. Fit two cells within 0.1 V of each other. Connect a USB charger once to unlock the power chip. Run the light's cable through the cap, seal it and plug it in"
+    },
+    {
+      "design": "RowKraft",
+      "board": "combined",
+      "name": "RowKraft Beacon copy, USB-B, bow light",
+      "parts": "USB-B socket and lever switch ({hand} for both). One 1200 mAh LiPo pouch, YDL603450 ({cell}, before freight and duty from China)",
+      "work": "Solder in the USB-B socket. Cut its leads flush under the switch and cover them with polyimide tape, then bolt on the switch and solder it. Cut the plug off the battery's leads and solder them to the board"
+    },
+    {
+      "design": "RowKraft",
+      "board": "combined_usbc",
+      "name": "RowKraft Beacon copy, USB-C, bow light",
+      "parts": "Lever switch ({hand}). The same LiPo pouch ({cell}, before freight and duty)",
+      "work": "Cut the charge LED's leads flush under the switch and cover them with polyimide tape, then bolt on the switch and solder it. Cut the plug off the battery's leads and solder them to the board"
+    }
+  ]
+}
