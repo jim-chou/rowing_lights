@@ -71,10 +71,9 @@ Frame: the drill origin (outline x 0.8 to 55.8, y 0 to 109; KiCad absolute = +40
 ## Order of work
 
 1. Schematic, then the simulation, then the board: ERC, DRC, `fab_check.py`, renders of both faces.
-2. Fab files (`cpl.csv` rows by hand, `bom.csv`, gerbers), notes, records, simulation results, report.
-3. Review of the whole diff, pull request.
-
-A new JLCPCB quote is not part of this: the costs stay those of the last quote and are marked so.
+2. Fab files (`cpl.csv` rows by hand, `bom.csv`, gerbers), notes, records, simulation results.
+3. New JLCPCB quote from the committed fab files (user, 2026-12-16; quote only, nothing in the cart), then `quote.md`, `quote_lines.json`, the costs and the report.
+4. Review of the whole diff, pull request.
 
 ## What the user should know
 
