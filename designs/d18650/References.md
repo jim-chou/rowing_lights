@@ -105,8 +105,8 @@ D32's datasheet draws pin 1 as the anode in its symbol. Its package drawing and 
 | SW3 | Omron V-154-1C25 | Lever switch pressed by the lid: turns the light on and carries its current; not sealed (fitted by hand) | [LCSC C5123508](https://www.lcsc.com/datasheet/C5123508.pdf) |
 | SW1 | C&K KSC641JLFS | Sealed (IP67) bow/stern button | [LCSC C226344](https://www.lcsc.com/datasheet/C226344.pdf) |
 | U5 | Nexperia 74HC14D | Schmitt inverters: button debounce, the low-battery cut-off latch and the power-on bow setting | [LCSC C5605](https://www.lcsc.com/datasheet/C5605.pdf) |
-| U6 | Wuxi I-core AiP74LVC1G74YA8 | Bow/stern flip-flop |
-| D38 | SD103AWS | Schottky diode that keeps the logic supply (VLOGIC, with C27 1 µF) up through short cell-contact gaps | [LCSC C7420360](https://www.lcsc.com/datasheet/C7420360.pdf) | [LCSC C7425509](https://www.lcsc.com/datasheet/C7425509.pdf) |
+| U6 | Wuxi I-core AiP74LVC1G74YA8 | Bow/stern flip-flop | [LCSC C7425509](https://www.lcsc.com/datasheet/C7425509.pdf) |
+| D38 | SD103AWS | Schottky diode that keeps the logic supply (VLOGIC, with C27 1 µF) up through short cell-contact gaps | [LCSC C7420360](https://www.lcsc.com/datasheet/C7420360.pdf) |
 
 ### Not on the board
 
