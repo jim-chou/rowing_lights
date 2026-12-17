@@ -41,11 +41,11 @@
   "cost_report": "README.md",
   "cost_note": "Priced by report/cost_model.py (python report/cost_model.py --design RowKraft --write rewrites the tables in README.md, \"Cost\"). A boat takes two boards, a bow and a stern build of the same board; each build is its own parts list, so its own JLCPCB assembly order with its own setup, stencil, fixture and feeder fees. Only the bow builds are quoted: the stern build (white Cree LEDs, 8.25 ohm R1 and R2) is priced here as its bow build. Each board's quote is in its board.json \"quote\"; the hand-fitted parts bought in the US are in its \"cost\".hand_fitted. The reference, RowKraft's own pair of boards at $70, is in report/report.json.",
   "battery": {
-    "part": "Jauch LP523450JU+PCM+2 WIRES 70MM (BT1), 1000 mAh typical, soldered by hand (README.md, BOM)",
-    "price": 9.52,
+    "part": "YDL Battery YDL603450 LiPo pouch (BT1), 3.7 V 1200 mAh, at most 52 x 34 x 6 mm, protection board included, 50 mm leads with a PH 2.0 plug to cut off, soldered by hand (README.md, BOM)",
+    "price": 2.40,
+    "price_breaks": {"10": 2.10, "50": 1.95, "100": 1.65},
     "shipping_base": 0.0,
     "shipping_each": 0.0,
-    "tariff": 0.0,
-    "price_note": "About $9.52 each at 10 from Digi-Key, from cached listings (README.md, BOM; Digi-Key's site blocks automated reading). Bought in the US, so no duty. Shipping not known and left out."
+    "price_note": "ydlbattery.com, 2026-12-16 (chosen by the user, RX-20): $2.40 at 4 (the minimum order) to 9, $2.10 at 10, $1.95 at 50, $1.65 at 100. Ships from Dongguan, China, so the model's battery duty applies. Freight is by weight at checkout: not known and left out. Until 2026-12-16: Jauch LP523450JU+PCM, $9.52 from Digi-Key."
   }
 }

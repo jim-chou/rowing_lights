@@ -23,7 +23,7 @@ Nothing here changes `bom.csv` or the schematic. These are proposals.
 | J1 | **none: Digi-Key, hand-soldered** (C3197714 has 0 stock; fallback C86462) | Mill-Max 897-43-004-90-000000 | 0 at JLCPCB | Digi-Key price | n/a | No (TE fallback: pattern matches) |
 | SW1 | **none: hand-fitted, from a distributor** (C5123508 has 0 stock) | Omron V-154-1C25 | 0 at JLCPCB | about $2.20-2.80 (distributors) | n/a | No |
 | U1 | keep C424093 | Microchip MCP73831T-2ACI/OT | 10,525 (db) | $0.77 (db) | Yes | No |
-| BT1 | **none**: JLCPCB has no cells | Jauch LP523450JU+PCM+2 WIRES 70MM (Digi-Key) | - | - | - | Hand-solder |
+| BT1 | **none**: JLCPCB has no cells | YDL Battery YDL603450 (ydlbattery.com) | - | - | - | Hand-solder |
 
 Stock changed between the database copy (2026-12-08) and today: **R3's C1364631 went from 100 to 0** (pre-order only, minimum 22), and C1580384 went from 86 to 76.
 
@@ -200,7 +200,7 @@ C424093, MCP73831T-2ACI/OT: 10,525 in stock (db, 2026-12-08), $0.77. No change. 
 
 JLCPCB's database has no lithium cells at all (no 603450, 523450 or any 950-1000 mAh pouch cell). JLCPCB does not ship lithium cells on boards, and a wire-lead pouch cell is not an assembled part anyway.
 
-What to do: buy the cell separately (bom.csv: Jauch LP523450JU+PCM+2 WIRES 70MM, Digi-Key; or a generic 603450 1000 mAh PCM wire-lead cell) and solder its leads to the RED/BLACK pads by hand after delivery, then fit the wire strap, as on the original. Leave BT1 out of the JLCPCB BOM, or mark it "do not place".
+What to do: buy the cell separately (bom.csv: YDL Battery YDL603450) and solder its leads to the RED/BLACK pads by hand after delivery, then fit the wire strap, as on the original. Leave BT1 out of the JLCPCB BOM, or mark it "do not place".
 
 ## What JLCPCB would and would not do
 

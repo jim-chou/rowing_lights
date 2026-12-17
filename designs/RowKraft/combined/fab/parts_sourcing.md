@@ -4,6 +4,8 @@ Written 2026-12-12 for 10 hand-assembled boards: **5 bow lights** (red and green
 
 Each part row links to the page where it can be bought. Quantities are exactly what 10 boards need (no spares), rounded up only where a larger price break costs less.
 
+**Since 2026-12-16 the cell is the YDL Battery YDL603450** ($2.10 at 10 before duty and freight; README.md, BT1), not the Jauch cell priced below. The plans and totals here were not worked out again.
+
 ## Summary
 
 | | Total, 10 boards | Bow light, each | Stern light, each | Against the cheapest |

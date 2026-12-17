@@ -61,8 +61,8 @@ The schematic is drawn with net labels and is the source of truth: RowKraft.kica
 
 ## Runtime and cost
 
-- **Runtime:** about 15.6 h on a full 1000 mAh cell at about 87 mA, modelled with the Cree LEDs and the 33 and 47 ohm resistors (sim/runtime_model.py, +/-15 %). The model is not a measurement.
-- **Cost:** JLCPCB quotes are in each board's fab/quote.md. The combined board was quoted on 2026-12-12 at $123.21 for 10 assembled boards in its JLCPCB build. The USB-C board was quoted on 2026-12-14 at $136.96 for 10 assembled boards, with the per-socket diodes. The cell, the hand-fitted USB-B socket and the switch are extra.
+- **Runtime:** about 15.6 h on a full 1000 mAh cell (the original's capacity; the cell now chosen is rated 1200 mAh, so this is on the safe side) at about 87 mA, modelled with the Cree LEDs and the 33 and 47 ohm resistors (sim/runtime_model.py, +/-15 %). The model is not a measurement.
+- **Cost:** JLCPCB quotes are in each board's fab/quote.md. The combined board was quoted on 2026-12-12 at $123.21 for 10 assembled boards in its JLCPCB build. The USB-C board was quoted on 2026-12-14 at $136.96 for 10 assembled boards, with the per-socket diodes. The hand-fitted USB-B socket and the switch are extra, and so is the cell: YDL Battery YDL603450, 1200 mAh, $2.10 at 10 before duty and freight from China. Its low-voltage cutoff, which the board relies on, is still to be confirmed with the seller.
 
 ## How sure the design is
 

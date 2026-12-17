@@ -6,12 +6,12 @@
   "status": "Rev B, 2026-12-16: power-bank circuit. ERC 0 errors; DRC, unconnected and parity all 0. Switching, loads, charging and run time simulated with generated models, without the PD messages. Quoted at JLCPCB 2026-12-16 ($183.56 for 10 assembled boards). Not built.",
   "boards": ["board"],
   "battery": {
-    "part": "YDL Battery YDL603450 LiPo pouch, 3.7 V 1200 mAh, 52 x 34 x 6 mm, protection board included, 50 mm lead with JST PH 2.0 plug",
-    "price": 2.40,
-    "price_breaks": {"10": 2.10, "50": 1.95, "100": 1.65},
-    "shipping_base": 0.0,
-    "shipping_each": 0.0,
-    "price_note": "ydlbattery.com, 2026-12-16 (chosen by the user): $2.40 at 4 (the minimum order) to 9, $2.10 at 10, $1.95 at 50, $1.65 at 100. Ships from Dongguan, China, so the model's battery duty applies. Freight is by weight at checkout: not known and left out. The page says a protection board is included; the protection values printed under its description are for another cell (602030, 300 mAh), and the linked datasheet has not been read, so the protection functions and trip values of this cell are not confirmed. A stand-in for costing: the board as designed holds two 18650 cells and has no socket for this lead."
+    "part": "Two Panasonic/Sanyo NCR18650GA, 3350 mAh minimum, unprotected, 65 mm, in the Keystone 1049 holder",
+    "price": 7.88,
+    "shipping_base": 9.0,
+    "shipping_each": 0.07,
+    "tariff": 0.0,
+    "price_note": "Price and shipping are for the two cells of one board: $3.94 and $0.035 a cell plus $9.00 an order, Li-ion Wholesale (liionwholesale.com), as checked for the d18650 design on 2026-12-09 (its design.json \"battery\"). $3.94 was a marked-down price; check it again before buying. Bought in the US, so no duty."
   },
   "cost_options": {
     "One board a boat": {
