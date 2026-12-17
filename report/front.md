@@ -55,14 +55,15 @@ Each row is one board design, ordered on its own from JLCPCB, parts fitted. None
 
 - **Landed** is everything paid to get the boards to Austin: JLCPCB's price, shipping, duty, customs brokerage and sales tax. It leaves out the battery and the parts fitted by hand, which are in the second table.
 - **Per board without fees** is the bare board, its parts and the per-board assembly charges, at the 10-board price.
-- **Setup** is what an order costs once, whatever its size: setup, stencils, any fixture and the feeder-loading fees. **Assembly** is the charges that grow with the number of boards: soldering, manual assembly and packaging. Setup, assembly, parts and bare boards add up to JLCPCB's price before shipping.
+- **Setup, assembly, parts and bare boards** split the price of one order of 10 boards. The first figure is for all 10 boards together; the one in brackets is per board. The four add up to JLCPCB's price before shipping.
+- **Setup** is paid once per order, whatever its size: setup, stencils, any fixture and the feeder-loading fees. **Assembly** is the charges that grow with the number of boards: soldering, manual assembly and packaging.
 
 <!-- jlcpcb cost table -->
 
-**How firm these are.** Only the 10-board prices before shipping come from JLCPCB quotes. The 5- and 20-board figures, and all shipping, duty, brokerage and tax, are estimates from the cost model, on the assumptions in the 18650 cell design's section. There is an allowance for brokerage, which may not be charged when JLCPCB collects the duty itself. The 18650 board's row also adds two resistors chosen after its quote, and takes a slightly lower bare-board price than that quote. Conformal coating is not included for any board. Every board goes in a Beacon enclosure, which is not priced.
-
 ### What each board needs after delivery
 
-Prices are before shipping and tax, when buying for 10 boards.
+Parts and prices are for one board, at the price when buying for 10, before shipping and tax.
 
 <!-- after delivery table -->
+
+**How firm the costs are.** Only the 10-board prices before shipping are quoted. The rest are estimates from the cost model (assumptions in the 18650 cell design's section), with a brokerage allowance that may not be charged. The 18650 board's row adds two resistors chosen after its quote and uses a slightly lower bare-board price. Conformal coating and the Beacon enclosure are not included.
