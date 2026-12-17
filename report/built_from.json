@@ -1,10 +1,10 @@
 {
- "pdf": "cc532d53613602ab9a2e37de21093da18a962d10",
+ "pdf": "230c7ca274d1eae8632a29dd7b00eff5a03151a5",
  "designs": {
   "d18650": {
    "designs/d18650/combined/board.json": "2aa24f931d6fba3a4869b12c73a3f359ebd2478b",
    "designs/d18650/combined/fab/jlcpcb/bom.csv": "c68cef88ce29186e9fdadec5ffaf8b622bad709c",
-   "designs/d18650/combined/fab/jlcpcb/quote.md": "4535da0b722d8d4dffa1c70dd53f48367e193066",
+   "designs/d18650/combined/fab/jlcpcb/quote.md": "ed3d79628292f5137fce2a0e9d8d8c060ec91b36",
    "designs/d18650/combined/fab/jlcpcb/quote_lines.json": "4ca153aef6af95cf3afc9f55cae9f574ead0512e",
    "designs/d18650/combined/kicad/boatlight.kicad_pcb": "72f67f4a27e0ff6e6e86c47beba09e09c0cc9204",
    "designs/d18650/combined/kicad/boatlight.kicad_sch": "513dc32253e9369ddcfa703f098e254ce8854eee",
@@ -13,7 +13,7 @@
    "designs/d18650/design.json": "b8d288299e72657be74437c8bcd7e4105a1da8bd",
    "designs/d18650/nav/board.json": "a13df4fa65b99848c8afccb73ba9ea1faaf71504",
    "designs/d18650/report/build_section.py": "fa18ca2be696a1b3e0a70d9ef9d7a3e6fe2578e9",
-   "designs/d18650/report/section.md": "a7b200b0f16cd1875a8ebfb73f380849d767b286",
+   "designs/d18650/report/section.md": "e5545e9cf76e6ca781dd96d1b1f8d0cccc8b7c11",
    "designs/d18650/review/heat_map_2026-12-10.png": "d192b90f95ec92efad5a1f496c9678b4c4b19fd8",
    "designs/d18650/review/sidelight_brightness_2026-12-10.png": "39122eade70e6801a9329f82ee8a86b717d504e1",
    "designs/d18650/sim/results_brightness.json": "cc4bc1664d6a498ddad0635a38b89e108bc715ea",
