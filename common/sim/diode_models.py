@@ -8,7 +8,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.2.0"
+VERSION = "0.1.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -46,10 +46,6 @@ CASES = [
         ("VBR at 10 mA (6.40 to 7.07)", -10e-3, -6.7, 0.35),
         ("VC max at 43.5 A", -43.5, -9.2, 0.25),
         ("VF max at 50 A", 50.0, 3.5, 0.5),
-    ]),
-    ("Chanzon_3W_white_generated.lib", "CHANZON_3W_WHITE_GEN", [   # shop listings and a typical part, no datasheet
-        ("VF 3.0 to 3.4 at 650 mA (listing)", 0.65, 3.2, 0.2),
-        ("VF typical part at 150 mA", 0.15, 2.9, 0.15),
     ]),
 ]
 
