@@ -46,7 +46,7 @@ def summary(ctx):
         "what": ("A re-drawing of the c.2012 RowKraft Beacon bow light's board, traced from photographs. "
                  "Two boards: the original's USB-B, and a USB-C variant with a sealed switch option. Not built."),
         "rows": {
-            "Battery": "One 603450 1000 mAh pouch cell (the RowKraft's), soldered on the board",
+            "Battery": "One 603450 pouch cell (YDL Battery, 1200 mAh; the original's is 1000 mAh), soldered on the board",
             "Charger": "MCP73831 single-cell charger, 500 mA",
             "LED drivers": "None: one shared ballast resistor per colour (15 or 33 ohm red, 27 or 47 ohm green)",
             "Nav light": "Red and green LEDs on the board, 6 of each",

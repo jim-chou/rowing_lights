@@ -28,7 +28,7 @@ Prices read on mouser.com in the browser pane. The parts in **bold** were read o
 - **D13:** the BOM's Everlight 204-10UYD/S530-A3-L (Mouser 638-20410UYD/S530A3L) and its other bin 204-10UYD/S530-A3 are not stocked at Mouser: the minimum order is 3,000. The WP710A10YD is a stocked 3 mm diffused yellow at 15 mcd and 10 mA, dimmer than the Everlight; the BOM does not give the Everlight's intensity. The combined board's WP7113SYD is a 5 mm part and does not fit this board's 3 mm footprint.
 - **D14:** Mouser does not carry the BOM's MDD SS54 in SMA, and most other makers' SS54 are SMC. The MBRA340T3G is the BOM's alternate. It is rated 3 A, against the charger's 500 mA.
 - **Tariff surcharge:** Mouser's pages say a surcharge "may be applied" when shipping to the US: 30 % on J2 and 22 % on the LEDs. It is not in the total. If it applied to every part except SW1, it would add about $14.
-- **Not in the list:** BT1, the Jauch LiPo, is listed at Digi-Key only (`../bom.csv`). The spare J3 and its D15, R7, R8 and R10, fitted only in builds that use J3, would add about $1 a board at the prices above.
+- **Not in the list:** BT1, the LiPo cell, is bought from YDL Battery (`../bom.csv`). The spare J3 and its D15, R7, R8 and R10, fitted only in builds that use J3, would add about $1 a board at the prices above.
 - The Mouser numbers for D13, D14-D16, J2, J3 and R5-R10 are in the BOMs (`../bom.csv`, `../stern/bom.csv`, `../sealed/bom.csv`, `../usbb/bom.csv`).
 
 ## 2026-12-14 10:38, assembly, 10 boards, with J2's own diode (RX-18)
