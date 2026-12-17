@@ -29,7 +29,7 @@
 
 JLCPCB matched all 44 BOM lines (129 parts, 42 part numbers). The same five lines came up unticked and were ticked. Every line's cost is in `quote_lines.json`; they add up to the $128.64 below.
 
-**Placement preview:** both sides compared with the board's pin-1 and cathode marks. Every polarised part that could be seen fully is right. D29, D30, Q10 and U1 were only partly in view; nothing looked wrong, but check them again before ordering. No change to `cpl.csv`.
+**Placement preview:** both sides compared with the board's pin-1 and cathode marks. Every polarised part that could be seen fully is right. D29, D30, Q10 and U1 were only partly in view, so they were checked again the same day in a second upload of the same files, zoomed in on the bottom side: all four are right. U1's pin-1 dot and Q10's are on pad 1; D29's and D30's cathode bands and "−" marks are on pad 1 (VBUS), inside the closed end of the silkscreen bracket. No change to `cpl.csv`.
 
 | Item | Price | Change |
 | --- | --- | --- |
