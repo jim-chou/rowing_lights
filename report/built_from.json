@@ -1,5 +1,5 @@
 {
- "pdf": "88b117aef92bbb107e82645f80b69c36d80de5cf",
+ "pdf": "8bee8800ac69503122de14d17edce15efc5b3edf",
  "designs": {
   "d18650": {
    "designs/d18650/combined/board.json": "f19834e7d91b7f3a87beb29af461c329645cacad",
@@ -107,7 +107,7 @@
    "designs/RowKraft/combined_usbc/kicad/RowKraft.kicad_sch": "15cd8542d0bdbcc9c3d963245520d990448d8e0d",
    "designs/RowKraft/combined_usbc/kicad/schematic.png": "66e2cd6ad76781abb71e7ca25420af2dac2d32e0",
    "designs/RowKraft/combined_usbc/kicad/wired.png": "a6a894b3e2ef809e51c2beb77c0eae5a58d247ee",
-   "designs/RowKraft/design.json": "3ef39f6d796738e564de20c96ffcf38e484e2b4e",
+   "designs/RowKraft/design.json": "6c4743dbf474952423c9203ad86af69255ceae2f",
    "designs/RowKraft/report/build_section.py": "1f1b393899c0d9b5237c8052f45013222818d76d",
    "designs/RowKraft/report/section.md": "16bf43ee5b17ae8f3a1819fe8627f9d3da8f5c5c"
   }
