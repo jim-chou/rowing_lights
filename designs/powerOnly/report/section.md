@@ -9,7 +9,7 @@ The fuller notes are in ../README.md. Supported Markdown: see report/mdconv.py.
 
 A board with no LEDs. It goes in the RowKraft Beacon's tube in place of the RowKraft board, and powers a ready-made 12 V bow light mounted on the tube's screw cap. If that light is certified, the certificate belongs to the bought light, and this board only has to keep it fed.
 
-It was first drawn on Dec 15, 2026 from the updatedSimple bow/stern board, and keeps that board's outline and USB-C socket. On Dec 16 its charger and 12 V converter were replaced by a power-bank chip. **It has not been built or quoted.** Its figures come from calculation and simulation, except the light's, which were measured.
+It was first drawn on Dec 15, 2026 from the updatedSimple bow/stern board, and keeps that board's outline and USB-C socket. On Dec 16 its charger and 12 V converter were replaced by a power-bank chip. **It has been quoted but not built.** Its figures come from calculation and simulation, except the light's, which were measured.
 
 ![USB face](../board/fab/render_usb_face.png) ![Battery face](../board/fab/render_battery_face.png)
 
@@ -92,4 +92,10 @@ The chip is taken to pass on about {{run.w30.eff}}% of the cells' energy at 3 W.
 
 ## Cost status
 
-The board has not been quoted. JLCPCB lists the parts it would fit at about $8.20 a board (Dec 8, 2026 prices), about $2 less than the first version. The largest are the button's latch chip at $3.14 and the power-bank chip at $1.10. Assembly, part fees, the holder, cells, cable and the 12 V light are extra.
+JLCPCB quoted 10 boards on Dec 16, 2026 at **$183.56 assembled**, before shipping: $13.00 for the bare boards, $74.76 for parts and $95.80 in assembly charges and fees. Parts are fitted on the top side only, and nothing was ordered.
+
+| Boats (one board each) | 5 | 10 | 20 | 50 | 100 |
+| --- | --- | --- | --- | --- | --- |
+| Delivered cost per boat | $71.04 | $49.80 | $39.37 | $32.96 | $30.76 |
+
+These figures add the two-cell holder ($5.62, Digi-Key), one cell and estimated shipping, duty, brokerage and sales tax. The cell is a stand-in for costing: a protected 1100 mAh pouch at $7.98, although the board is designed for two 18650 cells. **The 12 V light, its cable and the cable's seal are not included**, so these totals cannot be compared with the price of a complete pair of lights.

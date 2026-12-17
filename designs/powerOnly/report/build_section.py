@@ -6,13 +6,13 @@ Usage:  python designs/powerOnly/report/build_section.py [--no-compile] [--html-
 See report/section.py for the steps. This file supplies what section.md takes from the design's data,
 sim/results_power_path.json: {{run.*}} (run times and efficiency), {{sw.*}} (switch-on) and {{chg.*}}
 (charging), and the design's row of the report's overview. The design has no LEDs, so
-there are no renders of the light, and no quote, so there are no cost tables.
+there are no renders of the light, and the cost tables are in the design's README.md.
 """
 import argparse
 import os
 import sys
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -62,7 +62,7 @@ def summary(ctx):
     w = ctx["run"]["w30"]
     return {"overview": {
         "what": ("A board with no LEDs: two 18650 cells and a power-bank chip that gives 12 V, to power a ready-made "
-                 "12 V bow light mounted on the tube's screw cap. One board laid out; not quoted."),
+                 "12 V bow light mounted on the tube's screw cap. One board laid out and quoted; not built."),
         "rows": {
             "Battery": "Two 18650 Li-ion cells in parallel (3350 mAh each) in a Keystone 1049 holder, fitted after delivery",
             "Charger": "IP5356M power-bank chip, USB-C: about 5 to 9 h to full",
@@ -70,7 +70,7 @@ def summary(ctx):
             "Nav light": "None on the board: a bought 12 V light on the cap",
             "Stern light": "None",
             "Runtime": f"{w['two']} h for a 3 W light, {w['one']} h on one cell",
-            "Maturity": f"One board laid out and routed ({ctx['pcb']['board']['footprints']} footprints); JLCPCB fab files 2026-12-16, no quote",
+            "Maturity": f"One board laid out and routed ({ctx['pcb']['board']['footprints']} footprints); JLCPCB quote 2026-12-16; not built",
         }}}
 
 
