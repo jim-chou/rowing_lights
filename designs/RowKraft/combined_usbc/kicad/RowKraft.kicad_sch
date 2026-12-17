@@ -10,6 +10,235 @@
 		(comment 1 "Traced from photographs; see README for confidence levels")
 	)
 	(lib_symbols
+		(symbol "Device:LED_Pad"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 5.715 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "LED_Pad"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Light emitting diode with pad"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "LED diode pad"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "LED_Pad_0_1"
+				(polyline
+					(pts
+						(xy -2.032 -0.508) (xy -2.032 -2.032) (xy 2.032 -2.032) (xy 2.032 -0.508)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 0) (xy 1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 -1.27) (xy -1.27 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.889 1.397) (xy 0.635 2.921) (xy -0.127 2.921) (xy 0.635 2.921) (xy 0.635 2.159)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -2.54) (xy 0 -2.032)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.381 1.397) (xy 1.905 2.921) (xy 1.143 2.921) (xy 1.905 2.921) (xy 1.905 2.159)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "LED_Pad_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "PAD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Battery_Management:MCP73831-2-OT"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -7268,6 +7497,234 @@
 				)
 			)
 		)
+	)
+		(symbol
+		(lib_id "Device:R")
+		(at 234.95 187.96 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "a873fa38-a311-4165-8c42-1caf6bb3d81c")
+		(property "Reference" "R11"
+			(at 236.95 186.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "8R25"
+			(at 236.95 189.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 234.95 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 234.95 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor of the optional 3 W stern LED D17, 0.6 W: about 154 mA and 0.2 W on a full cell"
+			(at 234.95 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MF0207FTE52-8R25"
+			(at 234.95 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 234.95 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "86993ed2-b628-422d-89d6-98cebe542a84")
+		)
+		(pin "2"
+			(uuid "cbbe4d9e-21db-4b85-8e7f-219f2bf82bd0")
+		)
+		(instances
+			(project "RowKraft"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "R11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 234.95 184.15) (xy 234.95 181.61)) (stroke (width 0) (type default)) (uuid "f4ef0bd8-31fd-4b51-b2f4-0a7fb65b8948"))
+	(label "VSW" (at 234.95 181.61 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f04aede3-9968-4e6b-a2be-5bb830c9f0c3"))
+	(wire (pts (xy 234.95 191.77) (xy 234.95 194.31)) (stroke (width 0) (type default)) (uuid "199707a8-77bc-4d1e-81b7-c97fde0bb70c"))
+	(label "STERN_A" (at 234.95 194.31 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "a1bab331-712c-48a3-8e0b-47d09bf2fac7"))
+		(symbol
+		(lib_id "Device:LED_Pad")
+		(at 274.32 187.96 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "0fa80019-ab76-4f13-9545-ba5003e7edf6")
+		(property "Reference" "D17"
+			(at 274.32 179.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "White LED 3W, stern"
+			(at 274.32 181.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "RowKraft:LED_3W_Emitter_WideLeadPads"
+			(at 274.32 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 274.32 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Optional stern light: one 3 W white LED emitter on the USB face. Polarity and lead positions not confirmed: measure before soldering"
+			(at 274.32 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "10DGL-DZ-3W-WH"
+			(at 274.32 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Chanzon"
+			(at 274.32 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Library" "${KIPRJMOD}/../../../../common/models/spice/Chanzon_3W_white_generated.lib"
+			(at 274.32 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Name" "CHANZON_3W_WHITE_GEN"
+			(at 274.32 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 274.32 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8ef812d1-0269-45f0-be0e-c102b2e0627c")
+		)
+		(pin "2"
+			(uuid "f5f03587-b261-44ae-8a6d-e31c25ef1ebc")
+		)
+		(pin "3"
+			(uuid "2cd33732-46e6-4cb5-9355-39c86dc36275")
+		)
+		(instances
+			(project "RowKraft"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "D17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 270.51 187.96) (xy 267.97 187.96)) (stroke (width 0) (type default)) (uuid "5a01b715-ed4b-4682-b41c-2c3077b2ce90"))
+	(label "GND" (at 267.97 187.96 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "cd40c09b-dea6-4e63-9a11-210b67698a51"))
+	(wire (pts (xy 278.13 187.96) (xy 280.67 187.96)) (stroke (width 0) (type default)) (uuid "c788c91e-f55a-444c-a230-5ae4f7f7e997"))
+	(label "STERN_A" (at 280.67 187.96 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7f27b1b4-a4a7-455c-b7d9-98ae2698ff6f"))
+		(no_connect
+		(at 274.32 193.04)
+		(uuid "65cf3e64-1ef5-4cd3-af60-ce58692408a6")
+	)
+		(text "STERN OPTION, not fitted (DNP) - one 3 W white LED on the USB face (F.Cu), its own 8.25 ohm resistor.\nTo use: fit D17 and R11, leave out D1-D12, R1 and R2, and turn the tube so the USB face looks aft.\nThe slug may be live: its pad and copper stay unconnected."
+		(at 235 175.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "638b7864-ce7c-4f43-9a40-854a61f36a87")
 	)
 	(embedded_fonts no)
 	(sheet_instances

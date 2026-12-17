@@ -10,7 +10,7 @@ Supported Markdown: see report/mdconv.py.
 The c.2012 RowKraft Beacon's board, traced from six photographs of a real one and drawn on its measured 55 x 109 mm outline. It is a reference for the other designs, not a proposal: it shows what the original light does, with replacement parts chosen for corrosion resistance. It has two boards, and each has several builds (one board, a different set of parts).
 
 - **combined:** the original's USB-B socket and an unsealed lever switch. Its builds are the bow light, the stern light (white LEDs), and the bow light as JLCPCB delivers it.
-- **combined_usbc:** the same circuit with holes for a USB-C socket as well. Each socket has its own diode into VBUS, so two chargers are never joined. Its builds are the USB-B bow, the sealed-switch bow, and the stern light.
+- **combined_usbc:** the same circuit with holes for a USB-C socket as well. Each socket has its own diode into VBUS, so two chargers are never joined. Its builds are the USB-B bow, the sealed-switch bow, and the stern light. It also has pads for one 3 W white LED as another way to make a stern light; no build fits it.
 
 Both boards are laid out with JLCPCB fab files, and the USB-C board is quoted. **Neither has been built.**
 
@@ -58,6 +58,7 @@ The schematic is drawn with net labels and is the source of truth: RowKraft.kica
 - **LEDs:** six red on the USB face, six green on the battery face, each colour on one shared ballast resistor (33 ohm red and 47 ohm green on the bow build). The original's values were 15 and 27 ohm; the board uses the Cree LEDs chosen for their brightness.
 - **Switch:** a lever switch on the battery face, pressed by the lid, in series with the LED rails. The combined_usbc board also has holes for a sealed lever switch (the sealed build) and for a latching push button, which no build fits.
 - **USB-C:** each socket feeds VBUS through its own SS54 Schottky diode. Socket J2 has its CC pull-downs R5 and R6; the spare J3 has R7, R8 and R10.
+- **Stern option:** the combined_usbc board has pads in the middle of the USB face for one 3 W white LED (D17, Chanzon 10DGL-DZ-3W-WH) and its 8.25 ohm resistor (R11), both marked not fitted. A stern light made this way leaves out the twelve 5 mm LEDs and their resistors, and its tube is turned so that the USB face looks aft. By simulation the LED takes about 160 mA on a full cell. Its slug sits on a patch of copper that spreads the heat and is connected to nothing.
 
 ## Runtime and cost
 
@@ -70,5 +71,6 @@ The schematic is drawn with net labels and is the source of truth: RowKraft.kica
 - **Charger, LEDs and resistors:** good; read from the colour bands and pad pairs of the original.
 - **Switch and its mounting:** good as to its fitting, probable as to the throw used.
 - **Copper:** the tracks were copied from a predecessor board whose copper shows; those under the cell and the LED bodies are inferred.
+- **Stern option:** untested. No datasheet was found for the 3 W LED, so its pads use typical dimensions and its simulation model the shop listings' figures. The LED has to be measured, and its polarity checked, before one is soldered on.
 
 The fuller notes, the review of the design and the parts sources are in designs/RowKraft/README.md and designs/RowKraft/review/.

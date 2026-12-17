@@ -2,7 +2,7 @@
   "name": "combined_usbc",
   "title": "RowKraft Beacon board, USB-B or USB-C, lever switch or push button",
   "description": "The RowKraft board with build options on one PCB: the USB-B socket J1 or a USB-C socket J2 (with R5, R6); and for the switch the original lever switch SW1, the sealed Omron/Aratas D2VW-5L3-1HS on the same holes, or an upright latching push button in three holes of its own (SW2; no build uses them since the push build was dropped on 2026-12-12). Everything else stays as on the combined board.",
-  "status": "Laid out 2026-12-12 (RX-12): J2 with R5, R6 5.1k beside J1 (J2 since RX-13 a GCT USB4125-GF-A-0190, power-only 6-pin, soldered by hand, its body front flush with the top edge; it was an Amphenol 12401598E4#2A); since RX-14 a spare J3, the same GCT socket wired in parallel, at the top-left corner (not fitted), with both top corners rounded to 1.5 mm in place of 3.7 mm so its body sits inside the board, and D13 3.4 mm lower so J2's traces run longer (since RX-15 a 3 mm yellow LED, Everlight 204-10UYD/S530-A3-L, standing between J1 and J2 at the top edge, its leads inside SW1's courtyard: two accepted pth_inside_courtyard errors), labelled VBUS and GND on the USB face and CC1 and CC2 on the battery face; SW1 moved 0.5 mm toward the edge and 1.3 mm down, so its body no longer overhangs the top edge (it did by 1.26 mm), and D13 10.5 mm; three holes marked SW2 below J1 for a 700C push button, wired to VBAT and VSW. ERC 0; DRC shows only what the combined board already had, and D13's two pth_inside_courtyard errors (RX-15). One switch only (see switch_options); the sockets may be fitted in any combination since the per-socket diodes (below). Parts lists for four builds plus the JLCPCB files (gerbers, bom.csv, cpl.csv) and quote in fab/jlcpcb (2026-12-13, $134.69 for 10 assembled, RX-16); OSH Park price for bare boards in fab/oshpark (RX-17). 2026-12-14: switch-base keep-out extended to the base's outline and the B.Cu copper under it moved out (/CC1, both /VBUS vias and row, /VSW corner; RR-9), by board_apply.py; no new DRC findings; board_top.svg, board_bottom.svg and jlcpcb/gerbers.zip regenerated after RX-18 (6e05e8f, 0211fc5); fab/ build renders still await RR-13 (RX-19). 2026-12-14, two-charger fix: one SS54 Schottky per socket into the common VBUS (D16 for J1, D14 for J2, D15 for J3), 5.1k bleeders on the USB-C sockets' own VBUS (R9 J2, R10 J3), and J3's own CC pull-downs R7, R8 beside it in place of its long CC runs to R5, R6; D13's legend moved below R5, R6. By board_apply.py; ERC 0; no new DRC findings. Re-quoted 2026-12-14 10:38 with D14 and R9 in the JLCPCB build: $136.96 for 10 assembled (fab/jlcpcb/quote.md), D14's cpl.csv row (0) checked in the 2D preview; nothing in the cart.",
+  "status": "Laid out 2026-12-12 (RX-12): J2 with R5, R6 5.1k beside J1 (J2 since RX-13 a GCT USB4125-GF-A-0190, power-only 6-pin, soldered by hand, its body front flush with the top edge; it was an Amphenol 12401598E4#2A); since RX-14 a spare J3, the same GCT socket wired in parallel, at the top-left corner (not fitted), with both top corners rounded to 1.5 mm in place of 3.7 mm so its body sits inside the board, and D13 3.4 mm lower so J2's traces run longer (since RX-15 a 3 mm yellow LED, Everlight 204-10UYD/S530-A3-L, standing between J1 and J2 at the top edge, its leads inside SW1's courtyard: two accepted pth_inside_courtyard errors), labelled VBUS and GND on the USB face and CC1 and CC2 on the battery face; SW1 moved 0.5 mm toward the edge and 1.3 mm down, so its body no longer overhangs the top edge (it did by 1.26 mm), and D13 10.5 mm; three holes marked SW2 below J1 for a 700C push button, wired to VBAT and VSW. ERC 0; DRC shows only what the combined board already had, and D13's two pth_inside_courtyard errors (RX-15). One switch only (see switch_options); the sockets may be fitted in any combination since the per-socket diodes (below). Parts lists for four builds plus the JLCPCB files (gerbers, bom.csv, cpl.csv) and quote in fab/jlcpcb (2026-12-13, $134.69 for 10 assembled, RX-16); OSH Park price for bare boards in fab/oshpark (RX-17). 2026-12-14: switch-base keep-out extended to the base's outline and the B.Cu copper under it moved out (/CC1, both /VBUS vias and row, /VSW corner; RR-9), by board_apply.py; no new DRC findings; board_top.svg, board_bottom.svg and jlcpcb/gerbers.zip regenerated after RX-18 (6e05e8f, 0211fc5); fab/ build renders still await RR-13 (RX-19). 2026-12-14, two-charger fix: one SS54 Schottky per socket into the common VBUS (D16 for J1, D14 for J2, D15 for J3), 5.1k bleeders on the USB-C sockets' own VBUS (R9 J2, R10 J3), and J3's own CC pull-downs R7, R8 beside it in place of its long CC runs to R5, R6; D13's legend moved below R5, R6. By board_apply.py; ERC 0; no new DRC findings. Re-quoted 2026-12-14 10:38 with D14 and R9 in the JLCPCB build: $136.96 for 10 assembled (fab/jlcpcb/quote.md), D14's cpl.csv row (0) checked in the 2D preview; nothing in the cart. 2026-12-16, stern option (RX-21): footprints and wiring for one 3 W white LED D17 and its 8.25 ohm resistor R11 on the USB face, both DNP and fitted in no build; the silkscreen credit text turned and moved below it. By sch_apply.py and board_apply.py; no new ERC or DRC findings. The gerbers are regenerated; the quote predates it, but the parts JLCPCB fits are the same.",
   "per_boat": 1,
   "kicad": "kicad/RowKraft.kicad_pro",
   "renders": {
@@ -107,7 +107,9 @@
         "R7",
         "R8",
         "R9",
-        "R10"
+        "R10",
+        "D17",
+        "R11"
       ],
       "nets": [
         "CC1",
@@ -120,7 +122,8 @@
         "VBUS_J2",
         "VBUS_J3",
         "VBAT",
-        "VSW"
+        "VSW",
+        "STERN_A"
       ]
     }
   },

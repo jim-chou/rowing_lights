@@ -1,5 +1,7 @@
 # JLCPCB quotes, RowKraft USB-C board (`combined_usbc`)
 
+**The quotes below predate the 2026-12-16 board change (RX-21):** it added unfitted pads for a stern LED (D17) and its resistor (R11). The parts JLCPCB fits are the same, so the prices should hold, but the gerbers are new: upload the current `gerbers.zip` for the next quote.
+
 ## 2026-12-14, bare boards: parts from Mouser, 10 boards
 
 For the bare boards (no assembly), every part of the USB-C build is bought in the US and fitted by hand. The bare boards are the same outline as the combined board's: $11.20 for 10 at JLCPCB, about $43 landed (`../../../combined/fab/quote.md`, 2026-12-12 13:05).

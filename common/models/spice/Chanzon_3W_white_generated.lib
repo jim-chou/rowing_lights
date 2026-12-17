@@ -1,0 +1,11 @@
+* Chanzon_3W_white_generated.lib -- GENERATED model, not the maker's. A rough approximation.
+* Part: Chanzon 10DGL-DZ-3W-WH, 3 W white (6000-6500 K) LED emitter with a metal slug.
+* No datasheet was found. Fitted on 2026-12-16 to the figures in the shops' listings:
+*   VF 3.0 to 3.4 V at IF 600 to 700 mA       -> 3.14 V at 650 mA
+* and, for the low currents this board uses, to a typical white power LED: about 2.9 V at 150 mA.
+*   N*VT 60 mV, RS 0.35 ohm, VF 2.52 V + RS drop at 1 mA. Expect +/-0.15 V from part to part.
+* Not modelled: reverse breakdown (never reverse biased here), capacitance, light (listed: 260-280 lm at
+* 600-700 mA), temperature. The slug (pin 3) is not connected; whether it is live is not known.
+* Pins: anode, cathode (KiCad Sim.Pins "1=K 2=A" on Device:LED_Pad).
+* Check: common/sim/diode_models.py
+.model CHANZON_3W_WHITE_GEN D(IS=5.8e-22 N=2.32 RS=0.35 EG=2.7)
