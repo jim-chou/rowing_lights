@@ -1,6 +1,6 @@
 (footprint "LiPo_603450_WirePads" (version 20221018) (generator kgen)
  (layer "F.Cu")
- (descr "603450 1000 mAh Li-polymer pouch cell with PCM on the bottom side, flying leads to two wire pads, held by a wire strap through two holes. Drawn as viewed from the top side. Origin = midpoint of wire pads.")
+ (descr "603450 1200 mAh Li-polymer pouch cell with PCM on the bottom side, flying leads to two wire pads, held by a wire strap through two holes. Drawn as viewed from the top side. Origin = midpoint of wire pads.")
  (attr through_hole)
  (fp_text reference "REF**" (at 0.000 30.000 0) (layer "B.Fab") (effects (font (size 1 1) (thickness 0.15)) (justify mirror)))
  (fp_text value "VAL" (at 0.000 33.000 0) (layer "B.Fab") (effects (font (size 1 1) (thickness 0.15)) (justify mirror)))
