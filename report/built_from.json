@@ -1,5 +1,5 @@
 {
- "pdf": "e83bd6c9a38ea41ded6a87265aaded64fa0fadd1",
+ "pdf": "c7177fb8b8ffd88948855b404a164f611840d6aa",
  "designs": {
   "d18650": {
    "designs/d18650/combined/board.json": "f19834e7d91b7f3a87beb29af461c329645cacad",
@@ -48,18 +48,18 @@
    "designs/updatedSimple/bow_smt/fab/render_usb_face.png": "ca6658e681e77a993f02feea62d0b54f9eff72d3",
    "designs/updatedSimple/bow_smt/kicad/updatedSimple.kicad_pcb": "2a303e605c6e0dd24f96fcbbf44b3bf1bf64a973",
    "designs/updatedSimple/bow_smt/kicad/updatedSimple.kicad_sch": "cc5152ee62c85bf9e443b248db37e06389b7252a",
-   "designs/updatedSimple/bowstern_smt/board.json": "2acc294e8f914511e343f32aecfe28c869c630ae",
-   "designs/updatedSimple/bowstern_smt/fab/bom.csv": "95b5e30d28fbea257f99b1fbdc3f886d3d8b6721",
-   "designs/updatedSimple/bowstern_smt/fab/jlcpcb/bom.csv": "6bc22c8ed32c4d0929a3bf9c38d6bb75a9387b59",
-   "designs/updatedSimple/bowstern_smt/fab/quote.md": "8de79dbe559ed72f48c3b785640c97e21249ce9e",
-   "designs/updatedSimple/bowstern_smt/fab/render_battery_face.png": "833fd879dab7e22da9615796053d507386c73f27",
-   "designs/updatedSimple/bowstern_smt/fab/render_usb_face.png": "79fdc7c6f15334d5c7157325ed3cf41febb25935",
+   "designs/updatedSimple/bowstern_smt/board.json": "30da9d549614cf309ad09af2fba4629b3257ce1f",
+   "designs/updatedSimple/bowstern_smt/fab/bom.csv": "e9d37a83fe3b91ff6070664b60f36bb8096f615c",
+   "designs/updatedSimple/bowstern_smt/fab/jlcpcb/bom.csv": "4da850f4cd1871d44aa4255ffd0105bfad93ff05",
+   "designs/updatedSimple/bowstern_smt/fab/quote.md": "88880fed80345aea98bfb1ff1b3f2d177dbf967f",
+   "designs/updatedSimple/bowstern_smt/fab/render_battery_face.png": "335bb5b52f18944c09f4b6ee5161bdaac3c185b7",
+   "designs/updatedSimple/bowstern_smt/fab/render_usb_face.png": "4ce628870e12937235b31cf85ec4623d8d309a2f",
    "designs/updatedSimple/bowstern_smt/kicad/updatedSimple.kicad_pcb": "7337458c8a1ea9c5c1dfe9a7da4f23754c394638",
    "designs/updatedSimple/bowstern_smt/kicad/updatedSimple.kicad_sch": "d24c6a8e9d157b3d4579dbdd2ead8c9b68e55a4f",
-   "designs/updatedSimple/design.json": "b61869b5f4a7d5dbffb36ff8ff6fb2abe6ea35ef",
+   "designs/updatedSimple/design.json": "2590494f44aa152ccc592ecb920a26b9e38a626a",
    "designs/updatedSimple/report/build_section.py": "0f3794493f613cede41f71caba9a9ed736994c66",
-   "designs/updatedSimple/report/section.md": "0247db48614cb0c2053d59432e1d70dfdd020525",
-   "designs/updatedSimple/review/REVIEWS.md": "be426ebd1ded230053ffc570dc8702dc0740f00a",
+   "designs/updatedSimple/report/section.md": "6a720d108415d4eb96db7449d6808e9732ef4e1b",
+   "designs/updatedSimple/review/REVIEWS.md": "09543bae53fc432b9e3def63369754d2f013965f",
    "designs/updatedSimple/sim/results_runtime.json": "7cee177cefd681921d51fc3ab825b2ef2f62b33e"
   },
   "powerOnly": {
