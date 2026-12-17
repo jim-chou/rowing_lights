@@ -16,6 +16,9 @@ build_section.py directly does the same as --design and then recompiles.
 
 The front matter is report/front.md. Its "<!-- designs -->" is replaced by the list of designs and its
 "<!-- overview table -->" by the comparison table, both written from every design's build/summary.json, so rebuilding one design's section updates the overview.
+Its "<!-- jlcpcb cost table -->" is replaced by what each board costs from JLCPCB, priced by
+report/cost_model.py, and its "<!-- after delivery table -->" by what each still needs after delivery,
+from report/jlcpcb_costs.json.
 A section whose inputs changed since it was built is reported as out of date (and is still used), unless
 its design is archived;
 a design with no built section yet is built.
@@ -31,7 +34,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.3.1"
+VERSION = "0.4.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -74,10 +77,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 
+import cost_model  # noqa: E402
 import mdconv  # noqa: E402
 import section  # noqa: E402
 
 FRONT = HERE / "front.md"
+JLCPCB_COSTS = HERE / "jlcpcb_costs.json"
 HTML_OUT = HERE / "build" / "report.html"
 BUILT_FROM = HERE / "built_from.json"
 
@@ -156,6 +161,31 @@ def overview_md(summaries):
     return "\n".join(rows) + "\n"
 
 
+def jlcpcb_costs_md(summaries):
+    """Two tables for the boards in report/jlcpcb_costs.json: their cost from JLCPCB, and what they need after delivery."""
+    cm = cost_model
+    d0, d2 = cm.d0, cm.d2
+    shown = {s["design"] for s in summaries}
+    costs, finish = [], []
+    for e in json.loads(JLCPCB_COSTS.read_text(encoding="utf-8"))["boards"]:
+        if e["design"] not in shown:
+            continue
+        cm.use(e["design"])
+        alt = cm.ALTS[0]
+        b = alt["boards"][e["board"]]
+        # the same board without its battery and hand-fitted parts, so order() prices JLCPCB's share only
+        bare = dict(b, hand_fitted=0.0, alt=dict(alt, battery=dict(price=0.0, shipping_base=0.0, shipping_each=0.0)))
+        landed = {n: cm.order([(bare, n)])["total"] for n in (5, 10, 20)}
+        costs.append(f"| {e['name']} | " + " | ".join(f"**{d0(v)}** ({d2(v / n)} each)" for n, v in landed.items())
+                     + f" | {d2(cm.board_pcb(b, 10) / 10 + cm.per_board(b))} | {d0(cm.fixed(b))} | "
+                     f"{d0(10 * cm.assembly(b))} | {d0(10 * cm.parts(b))} | {d0(cm.board_pcb(b, 10))} |")
+        price = dict(cell=d2(cm.battery_price(alt, 10)), hand=d2(b["hand_fitted"]))
+        finish.append(f"| {e['name']} | {e['parts'].format(**price)} | {e['work'].format(**price)} |")
+    return (cm.table(["Board", "Landed, 5 boards", "Landed, 10 boards", "Landed, 20 boards", "Per board without fees",
+                      "Setup, order of 10", "Assembly, order of 10", "Parts, order of 10", "Bare boards, order of 10"], costs)
+            + "\n", cm.table(["Board", "Parts to buy, per board", "Work to do"], finish) + "\n")
+
+
 def toc(body):
     """Contents: each major (#) heading with its ## headings under it."""
     out, cur = [], None
@@ -219,7 +249,9 @@ def compile_report(html_only=False):
     md = FRONT.read_text(encoding="utf-8")
     md = md.replace("{{date}}", time.strftime("%b %d, %Y").replace(" 0", " "))
     current = [s for s in summaries if s["design"] not in archived]
-    for mark, text in (("<!-- designs -->", designs_md(current)), ("<!-- overview table -->", overview_md(current))):
+    costs, finish = jlcpcb_costs_md(current)
+    for mark, text in (("<!-- designs -->", designs_md(current)), ("<!-- overview table -->", overview_md(current)),
+                       ("<!-- jlcpcb cost table -->", costs), ("<!-- after delivery table -->", finish)):
         if mark not in md:
             sys.exit(f"{FRONT.name} has no {mark}")
         md = md.replace(mark, text)
