@@ -5684,7 +5684,7 @@
 		(layer "F.Cu")
 		(uuid "4e81d96e-ec11-4f2c-b2cf-a66cf046eff3")
 		(at 127.5 100.05)
-		(descr "603450 1000 mAh Li-polymer pouch cell with PCM on the bottom side, flying leads to two wire pads, held by a wire strap through two holes. Drawn as viewed from the top side. Origin = midpoint of wire pads.")
+		(descr "603450 1200 mAh Li-polymer pouch cell with PCM on the bottom side, flying leads to two wire pads, held by a wire strap through two holes. Drawn as viewed from the top side. Origin = midpoint of wire pads.")
 		(property "Reference" "BT1"
 			(at 0 30 0)
 			(layer "B.Fab")
@@ -5697,7 +5697,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "603450 LiPo 1000mAh +PCM"
+		(property "Value" "603450 LiPo 1200mAh +PCM"
 			(at 0 33 0)
 			(layer "B.Fab")
 			(uuid "a5b41d93-3ee2-47d6-ae72-e86e5ac75f04")

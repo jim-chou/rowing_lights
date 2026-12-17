@@ -4616,7 +4616,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "603450 LiPo 1000mAh +PCM"
+		(property "Value" "603450 LiPo 1200mAh +PCM"
 			(at 172 81.27 0)
 			(show_name no)
 			(do_not_autoplace no)

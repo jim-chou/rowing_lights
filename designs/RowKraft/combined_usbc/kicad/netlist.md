@@ -8,7 +8,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 
 ## Parts
 
-- **BT1** · 603450 LiPo 1000mAh +PCM · `RowKraft:LiPo_603450_WirePads`
+- **BT1** · 603450 LiPo 1200mAh +PCM · `RowKraft:LiPo_603450_WirePads`
   - pins: 1 + → VBAT; 2 - → GND
 - **C1** · 10uF 25V · `Capacitor_THT:CP_Radial_D5.0mm_P2.50mm`
   - pins: 1 → VBUS; 2 → GND
