@@ -1,8 +1,7 @@
 {
   "known": {
-    "bom D52:": "goes with J1",
     "bom D54:": "goes with J3, the spare USB-C socket, which is fitted by hand only in a build that uses it (quote.md)",
-    "bom J1:": "USB-B socket, fitted by hand only in a build that uses it (quote.md, \"Not in the quote\")",
+    "bom J1:": "USB-B socket, fitted by hand on every build since 2026-12-16, UX-21 (quote.md); no stock at JLCPCB",
     "bom J3:": "goes with J3, the spare USB-C socket, which is fitted by hand only in a build that uses it (quote.md)",
     "bom R13:": "goes with J3, the spare USB-C socket, which is fitted by hand only in a build that uses it (quote.md)",
     "bom R14:": "goes with J3, the spare USB-C socket, which is fitted by hand only in a build that uses it (quote.md)",

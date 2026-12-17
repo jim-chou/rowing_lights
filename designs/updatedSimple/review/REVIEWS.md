@@ -1,7 +1,7 @@
 ---
 doc: design-reviews-summary
 scope: updatedSimple
-updated: 2026-12-15
+updated: 2026-12-16
 human_version: "updatedSimple Design Review Summary.pdf"
 generator: "python report/review_summary.py"
 ---
@@ -92,6 +92,7 @@ Antigravity (Gemini 4 Carbon, medium) reviewed `bowstern_smt` for production: AG
 | UX-18 | Superseded | 2026-12-14 | Bow/stern board: fewer white LEDs, sold in the USA; studied, board unchanged | User request; Neon review AG-176 to AG-182. The present white is obsolete at Mouser. 8 Lumileds L128-4070HA35000H1 (4000 K) on the fitted 10 ohm resistors give 8.2 h on an aged cell and 32.9 cd a face over 8 h, against 8.4 h and 31.2 cd for the 24 now fitted; 11 ohm holds 8 h with LEDs 0.10 V low. Not at JLCPCB: consign or fit by hand. Other choice: 8 OSRAM JTLPS3 3000 K on 9.1 ohm, 29.6 cd. The model's white was 16 % too bright at 20 mA: corrected. 2026-12-15: the user wants LEDs JLCPCB stocks, so the Lumileds is out; continued as UX-19 | `designs/updatedSimple/review/antigravity_review_response.md`, AG-176 to AG-182 |
 | UX-19 | Done | 2026-12-15 | Bow/stern board: US parts list for the same bare board, and 12 whites sold by both JLCPCB and DigiKey | User request. `fab/bom.csv` has a DigiKey part for every fitted position, 19 lines, all in stock 2026-12-15, $14.93 a board at 10 without board, assembly, shipping, tax and cell. No copper changed. New parts: 3PEAK TPB4056B2X charger, Harwin J4, Comchip diodes, Bel fuse, OSRAM JTLMS1 3000 K white. Pads, pinouts and ratings checked on datasheets; not built. The white (C17215415, 14,288 at JLCPCB) gives 8.2 h aged and 28.7 cd a face with 24 fitted, 9.1 h and 26.1 cd with 12. The user chose 12, in both lists: D28-D38 even, D41-D51 odd (D40-D50 even since UX-20), three to each 10 ohm resistor, the other 12 DNP. `cpl.csv`: their rows turned by 180, as the library footprint is the other way round from the old white's; the preview draws no body for the part, so confirm the placement before an order. JLCPCB $154.54 for 10 | `designs/updatedSimple/README.md`, `designs/updatedSimple/bowstern_smt/fab/bom.csv` |
 | UX-20 | Done | 2026-12-15 | Bow/stern board: red and green at the same heights, and the whites of both faces | User request. Greens on D14-D19 in place of D1-D6, back to back with the reds D7-D12; battery-face whites on D40-D50 even in place of D41-D51 odd, back to back with D28-D38. Spare pads used: no copper moved, same nets, three LEDs a resistor. Netlist identical, ERC 0, DRC no new finding. Same parts and counts as the 11:03 quote; not uploaded again | `designs/updatedSimple/README.md`, "Bow or stern by a jumper" |
+| UX-21 | Done | 2026-12-16 | Bow/stern board: USB-B socket J1 fitted, with its diode D52 | User request. J1, the full-size USB-B socket (Mill-Max 897-43-004-90-000000, stainless, as on RowKraft), fitted by hand on both builds since JLCPCB has none in stock; its SS54 D52 placed by JLCPCB on the C22452 line. Both were on the board and in the schematic and not flagged as not fitted, only left out of the parts lists: no copper or schematic change. D52 cpl.csv row at 90, as D27, not seen in the preview. Not re-quoted: about $0.04 a board at JLCPCB, J1 $1.83 by hand; US list 20 lines, $18.11 a board for 10 | `designs/updatedSimple/README.md`, "Bow or stern by a jumper" |
 
 ## Appendix: work done on this design
 
