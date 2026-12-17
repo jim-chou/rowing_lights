@@ -1479,6 +1479,240 @@
 			)
 		)
 	)
+	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+		(layer "F.Cu")
+		(uuid "10d64362-5fc4-4f81-b361-e845ed9d1b98")
+		(at 115.5 87 -90)
+		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=7.62mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
+		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 7.62mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
+		(property "Reference" "R11"
+			(at 3.81 -2.37 270)
+			(layer "F.SilkS")
+			(uuid "87a45afd-89b6-4f0e-b1ac-bfb9dbb6be6c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "8R25"
+			(at 3.81 2.37 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "189514a4-67cc-463b-82c9-7eed4ec652fb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5f32b362-835f-48c6-9340-00c01ac5accd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor of the optional 3 W stern LED D17, 0.6 W: about 154 mA and 0.2 W on a full cell"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c863b4b0-c187-4ddf-88c2-ef44e4890de7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "resistor/THT"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "49581017-d5f4-45a8-82ad-5f0f955c9960")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "MF0207FTE52-8R25"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "62cb5e13-7119-472b-b0ac-c1d82e639e2e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1c08e866-8158-4788-9554-30b15c725217")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/a873fa38-a311-4165-8c42-1caf6bb3d81c")
+		(attr through_hole dnp)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start 0.54 1.37)
+			(end 7.08 1.37)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "eb74ca28-5e56-4695-af11-59bc4dd64af3")
+		)
+		(fp_line
+			(start 7.08 1.37)
+			(end 7.08 1.04)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "0be377dd-97ea-4f98-ae0e-c463bceb41ca")
+		)
+		(fp_line
+			(start 0.54 1.04)
+			(end 0.54 1.37)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "63cb9530-816b-4b03-88b9-c3595d9dd390")
+		)
+		(fp_line
+			(start 0.54 -1.04)
+			(end 0.54 -1.37)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "5fd475a1-e2fc-427a-b962-92c233bf634b")
+		)
+		(fp_line
+			(start 0.54 -1.37)
+			(end 7.08 -1.37)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "78996b0c-e49f-4279-8c2e-10b2cf1f63b3")
+		)
+		(fp_line
+			(start 7.08 -1.37)
+			(end 7.08 -1.04)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "0ba602b4-6564-4dd7-99db-947ae2627b51")
+		)
+		(fp_rect
+			(start -1.05 -1.5)
+			(end 8.67 1.5)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "c83fb9bd-a420-4305-9898-7100c8ba461a")
+		)
+		(fp_line
+			(start 0 0)
+			(end 0.66 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "7d66f9ec-1abf-4d16-b058-aff25a4983d3")
+		)
+		(fp_line
+			(start 7.62 0)
+			(end 6.96 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "76eb2f56-eca2-43e8-9ee3-aa53606637d5")
+		)
+		(fp_rect
+			(start 0.66 -1.25)
+			(end 6.96 1.25)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "515a6956-7f41-410e-b108-079d198808f4")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 3.81 0 270)
+			(layer "F.Fab")
+			(uuid "85e01096-23b7-41e2-90f0-4ce43137d3c8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole circle
+			(at 0 0 270)
+			(size 1.6 1.6)
+			(drill 0.8)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/VSW")
+			(uuid "5d913dbd-3aad-45b9-a8c0-c236a90102ca")
+		)
+		(pad "2" thru_hole circle
+			(at 7.62 0 270)
+			(size 1.6 1.6)
+			(drill 0.8)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/STERN_A")
+			(uuid "05665e8f-a523-43cb-8615-48b5ff449283")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Package_TO_SOT_SMD:SOT-23-5"
 		(layer "F.Cu")
 		(uuid "14416881-e959-4ed1-96d2-78c7bd53a34f")
@@ -8675,6 +8909,255 @@
 			)
 		)
 	)
+	(footprint "RowKraft:LED_3W_Emitter_WideLeadPads"
+		(layer "F.Cu")
+		(uuid "c30d77e4-8b5c-40a3-bb48-9639f0598bbe")
+		(at 127.5 134.8 180)
+		(descr "1 W / 3 W round LED emitter, 8 mm body, 14.5 mm over the leads, metal slug. Lead pads 5.4 mm tall so that centred and offset leads both fit. No solder paste: soldered by hand. Generic sizes (KiCad LED_1W_3W_R8), not from a maker drawing: measure the part first. Pad 1 cathode, 2 anode, 3 slug")
+		(tags "LED emitter 1W 3W slug")
+		(property "Reference" "D17"
+			(at 0 -5.4 180)
+			(layer "F.SilkS")
+			(uuid "c077327d-4d8e-4c7d-a92a-1f5e8c04cca0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "White LED 3W, stern"
+			(at 0 5.6 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "23654868-4ff1-4aac-91b3-1807d8fbc4a8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1ea1430e-9669-41ce-89e5-faf095a5997b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Optional stern light: one 3 W white LED emitter on the USB face. Polarity and lead positions not confirmed: measure before soldering"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "790e6c86-040d-4613-9d49-2ca472f67edf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "10DGL-DZ-3W-WH"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "af3a3dcd-b4b5-4789-8ee7-f1c722aed514")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Chanzon"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1e2dce14-f1db-41de-bd35-6168a516884f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Library" "${KIPRJMOD}/../../../../common/models/spice/Chanzon_3W_white_generated.lib"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9d0f57e4-2636-4dda-8ec6-c66982bf7518")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Name" "CHANZON_3W_WHITE_GEN"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "96a0c271-ed9e-48d2-8e38-4bcff2d7388e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fe20db60-350b-421c-81c3-ba1a428db032")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/0fa80019-ab76-4f13-9545-ba5003e7edf6")
+		(attr smd dnp)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -8.4 -2.7)
+			(end -8.4 2.7)
+			(stroke
+				(width 0.15)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "60c3666a-e771-417b-abdd-ed9258321142")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 4.2 0)
+			(stroke
+				(width 0.15)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "c18f826f-0430-4bb8-bb56-5a043aea8060")
+		)
+		(fp_rect
+			(start -8.75 -4.5)
+			(end 8.75 4.5)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "eac9748a-2c75-481d-b99a-4deffbf8464e")
+		)
+		(fp_rect
+			(start 4 -0.8)
+			(end 7.25 0.8)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "cb657efa-1add-4d5a-a348-850f9fd3fc5b")
+		)
+		(fp_rect
+			(start -7.25 -0.8)
+			(end -4 0.8)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "177f7a82-49a7-41eb-9a6e-da80d483be8c")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 4 0)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "29bb9149-a889-4ebe-ab49-438d9e8cbe3c")
+		)
+		(fp_text user "A"
+			(at 6.35 -3.7 180)
+			(layer "F.SilkS")
+			(uuid "cfd9285d-1ab1-4896-97ba-a9cd6a5acd1b")
+			(effects
+				(font
+					(size 1.2 1.2)
+					(thickness 0.15)
+				)
+			)
+		)
+		(fp_text user "K"
+			(at -6.35 -3.7 180)
+			(layer "F.SilkS")
+			(uuid "c75e9cf8-7d88-424f-8344-2247d4acd257")
+			(effects
+				(font
+					(size 1.2 1.2)
+					(thickness 0.15)
+				)
+			)
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(uuid "87e92ccd-f654-473d-871c-8e4f672f39a9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd rect
+			(at -6.35 0 180)
+			(size 3.5 5.4)
+			(layers "F.Cu" "F.Mask")
+			(net "/GND")
+			(thermal_bridge_angle 45)
+			(uuid "cce58874-1d0a-4a5b-9686-d00517091c1a")
+		)
+		(pad "2" smd rect
+			(at 6.35 0 180)
+			(size 3.5 5.4)
+			(layers "F.Cu" "F.Mask")
+			(net "/STERN_A")
+			(thermal_bridge_angle 45)
+			(uuid "3afd8087-59c4-46f6-8cb0-3e12ebd1a656")
+		)
+		(pad "3" smd circle
+			(at 0 0 180)
+			(size 5.7 5.7)
+			(layers "F.Cu" "F.Mask")
+			(net "unconnected-(D17-PAD-Pad3)")
+			(zone_connect 2)
+			(uuid "6a0b2ebf-9056-40f4-a064-a21c3d354a8b")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/3dmodels/LED_3W_Emitter_generated.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "LED_THT:LED_D5.0mm_Clear"
 		(layer "F.Cu")
 		(uuid "f83a9a65-aa05-4591-8117-ef4d1be2b69d")
@@ -10630,6 +11113,17 @@
 			)
 		)
 	)
+	(gr_text "Stern"
+		(at 127.5 142.7 0)
+		(layer "F.SilkS")
+		(uuid "a5587f78-d578-4137-b156-9e1abc2d653f")
+		(effects
+			(font
+				(size 1.9 1.9)
+				(thickness 0.25)
+			)
+		)
+	)
 	(gr_text "Green"
 		(at 115.4 80.7 90)
 		(layer "F.SilkS")
@@ -10653,7 +11147,7 @@
 		)
 	)
 	(gr_text "Reverse-Engineered from\nRowKraft Beacon and\nWater Buffalo lights"
-		(at 127.5 128 90)
+		(at 127.5 151.2 0)
 		(layer "F.SilkS")
 		(uuid "daa16a96-9f2a-4dac-bca3-84c6cb9e951a")
 		(effects
@@ -11324,6 +11818,14 @@
 		(uuid "c812b339-e314-4766-8e03-d19635c0f000")
 	)
 	(segment
+		(start 133.85 134.8)
+		(end 146.33 134.8)
+		(width 0.8)
+		(layer "F.Cu")
+		(net "/GND")
+		(uuid "c9c04a81-6833-484c-ad07-38089bea066d")
+	)
+	(segment
 		(start 111.3 78)
 		(end 109.6 79.7)
 		(width 0.8)
@@ -11892,6 +12394,102 @@
 		(uuid "fad10c0e-5f26-48f8-8778-b51b02660af3")
 	)
 	(segment
+		(start 121.5 82.7)
+		(end 121.5 84.17)
+		(width 0.8)
+		(layer "F.Cu")
+		(net "/VSW")
+		(uuid "18d208d1-458d-4bba-988f-3160bffbdc1b")
+	)
+	(segment
+		(start 115.5 84.17)
+		(end 115.5 87)
+		(width 0.8)
+		(layer "F.Cu")
+		(net "/VSW")
+		(uuid "7be5ba5b-6532-419e-81ae-c92b2872cb4e")
+	)
+	(segment
+		(start 112.5 84.17)
+		(end 142.59 84.17)
+		(width 0.8)
+		(layer "F.Cu")
+		(net "/VSW")
+		(uuid "dd132514-5041-4825-91cf-ee7f43edc30e")
+	)
+	(segment
+		(start 112.5 83.1)
+		(end 112.5 84.17)
+		(width 0.8)
+		(layer "B.Cu")
+		(net "/VSW")
+		(uuid "3170b178-cf15-4efd-9f5d-778958af913a")
+	)
+	(segment
+		(start 114.6 81)
+		(end 112.5 83.1)
+		(width 0.8)
+		(layer "B.Cu")
+		(net "/VSW")
+		(uuid "a7bc9fba-32ad-43de-b544-e1d5c403d38e")
+	)
+	(segment
+		(start 107.5 64.66)
+		(end 107.5 65.05)
+		(width 0.8)
+		(layer "B.Cu")
+		(net "/VSW")
+		(uuid "aafc1207-f5ca-435b-b348-9b18b1fc5977")
+	)
+	(segment
+		(start 105.45 64.66)
+		(end 107.5 64.66)
+		(width 0.8)
+		(layer "B.Cu")
+		(net "/VSW")
+		(uuid "b4a7d09d-e38b-400a-9068-de4b8664c196")
+	)
+	(segment
+		(start 114.6 72.15)
+		(end 114.6 81)
+		(width 0.8)
+		(layer "B.Cu")
+		(net "/VSW")
+		(uuid "b7e8a7a9-d88b-4224-95e2-28ef5c687416")
+	)
+	(segment
+		(start 107.5 65.05)
+		(end 114.6 72.15)
+		(width 0.8)
+		(layer "B.Cu")
+		(net "/VSW")
+		(uuid "fa78d0b9-af64-4ead-93bb-610ab741543c")
+	)
+	(segment
+		(start 116.5 134.8)
+		(end 121.15 134.8)
+		(width 0.8)
+		(layer "F.Cu")
+		(net "/STERN_A")
+		(uuid "0e5c28c7-6ffa-4e80-905c-762594bda5dd")
+	)
+	(segment
+		(start 115.5 94.62)
+		(end 115.5 133.8)
+		(width 0.8)
+		(layer "F.Cu")
+		(net "/STERN_A")
+		(uuid "4a1f2420-b903-4b9c-b504-676ff0b10f6d")
+	)
+	(segment
+		(start 115.5 133.8)
+		(end 116.5 134.8)
+		(width 0.8)
+		(layer "F.Cu")
+		(net "/STERN_A")
+		(uuid "773f07af-b30c-46bc-a155-08f42505cfb6")
+	)
+	(segment
 		(start 138.65 56.27)
 		(end 138.65 58.3)
 		(width 0.3)
@@ -12170,70 +12768,6 @@
 		(layer "F.Cu")
 		(net "/VBUS_J1")
 		(uuid "3b2ebc13-40f7-4157-9da8-5ddac05cccd5")
-	)
-	(segment
-		(start 121.5 82.7)
-		(end 121.5 84.17)
-		(width 0.8)
-		(layer "F.Cu")
-		(net "/VSW")
-		(uuid "18d208d1-458d-4bba-988f-3160bffbdc1b")
-	)
-	(segment
-		(start 112.5 84.17)
-		(end 142.59 84.17)
-		(width 0.8)
-		(layer "F.Cu")
-		(net "/VSW")
-		(uuid "dd132514-5041-4825-91cf-ee7f43edc30e")
-	)
-	(segment
-		(start 112.5 83.1)
-		(end 112.5 84.17)
-		(width 0.8)
-		(layer "B.Cu")
-		(net "/VSW")
-		(uuid "3170b178-cf15-4efd-9f5d-778958af913a")
-	)
-	(segment
-		(start 114.6 81)
-		(end 112.5 83.1)
-		(width 0.8)
-		(layer "B.Cu")
-		(net "/VSW")
-		(uuid "a7bc9fba-32ad-43de-b544-e1d5c403d38e")
-	)
-	(segment
-		(start 107.5 64.66)
-		(end 107.5 65.05)
-		(width 0.8)
-		(layer "B.Cu")
-		(net "/VSW")
-		(uuid "aafc1207-f5ca-435b-b348-9b18b1fc5977")
-	)
-	(segment
-		(start 105.45 64.66)
-		(end 107.5 64.66)
-		(width 0.8)
-		(layer "B.Cu")
-		(net "/VSW")
-		(uuid "b4a7d09d-e38b-400a-9068-de4b8664c196")
-	)
-	(segment
-		(start 114.6 72.15)
-		(end 114.6 81)
-		(width 0.8)
-		(layer "B.Cu")
-		(net "/VSW")
-		(uuid "b7e8a7a9-d88b-4224-95e2-28ef5c687416")
-	)
-	(segment
-		(start 107.5 65.05)
-		(end 114.6 72.15)
-		(width 0.8)
-		(layer "B.Cu")
-		(net "/VSW")
-		(uuid "fa78d0b9-af64-4ead-93bb-610ab741543c")
 	)
 	(segment
 		(start 141.17 57.72)
@@ -12578,6 +13112,64 @@
 		(layer "B.Cu")
 		(net "/CC2")
 		(uuid "97458eef-c5cf-4a89-be5b-76221e84b815")
+	)
+	(zone
+		(net "unconnected-(D17-PAD-Pad3)")
+		(layer "F.Cu")
+		(uuid "2060bd70-2e9e-409c-abd4-d95ca88c584d")
+		(name "D17 slug heat spreader, not connected")
+		(hatch edge 0.5)
+		(connect_pads yes
+			(clearance 0.4)
+		)
+		(min_thickness 0.5)
+		(fill yes
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 118 126) (xy 137 126) (xy 137 145) (xy 118 145)
+			)
+		)
+		(filled_polygon
+			(layer "F.Cu")
+			(pts
+				(xy 136.846288 126.018954) (xy 136.92707 126.07293) (xy 136.981046 126.153712) (xy 137 126.249)
+				(xy 137 133.7505) (xy 136.981046 133.845788) (xy 136.92707 133.92657) (xy 136.846288 133.980546)
+				(xy 136.751 133.9995) (xy 136.249499 133.9995) (xy 136.154211 133.980546) (xy 136.073429 133.92657)
+				(xy 136.019453 133.845788) (xy 136.000499 133.7505) (xy 136.000499 132.068484) (xy 136.000497 132.068469)
+				(xy 135.985646 131.974696) (xy 135.92805 131.861658) (xy 135.838342 131.77195) (xy 135.838339 131.771948)
+				(xy 135.725303 131.714353) (xy 135.725299 131.714352) (xy 135.63153 131.699501) (xy 135.631522 131.6995)
+				(xy 135.631519 131.6995) (xy 135.631514 131.6995) (xy 132.068484 131.6995) (xy 131.974695 131.714354)
+				(xy 131.861659 131.771949) (xy 131.771948 131.86166) (xy 131.714353 131.974696) (xy 131.714352 131.9747)
+				(xy 131.699501 132.068469) (xy 131.6995 132.068485) (xy 131.6995 137.531515) (xy 131.714353 137.625299)
+				(xy 131.714354 137.625304) (xy 131.77195 137.738342) (xy 131.861658 137.82805) (xy 131.86166 137.828051)
+				(xy 131.974696 137.885646) (xy 131.9747 137.885647) (xy 132.048462 137.897329) (xy 132.068481 137.9005)
+				(xy 135.631518 137.900499) (xy 135.725304 137.885646) (xy 135.838342 137.82805) (xy 135.92805 137.738342)
+				(xy 135.985646 137.625304) (xy 136.0005 137.531519) (xy 136.0005 135.8495) (xy 136.019454 135.754212)
+				(xy 136.07343 135.67343) (xy 136.154212 135.619454) (xy 136.2495 135.6005) (xy 136.751 135.6005)
+				(xy 136.846288 135.619454) (xy 136.92707 135.67343) (xy 136.981046 135.754212) (xy 137 135.8495)
+				(xy 137 144.751) (xy 136.981046 144.846288) (xy 136.92707 144.92707) (xy 136.846288 144.981046)
+				(xy 136.751 145) (xy 118.249 145) (xy 118.153712 144.981046) (xy 118.07293 144.92707) (xy 118.018954 144.846288)
+				(xy 118 144.751) (xy 118 135.8495) (xy 118.018954 135.754212) (xy 118.07293 135.67343) (xy 118.153712 135.619454)
+				(xy 118.249 135.6005) (xy 118.750501 135.6005) (xy 118.845789 135.619454) (xy 118.926571 135.67343)
+				(xy 118.980547 135.754212) (xy 118.999501 135.8495) (xy 118.999501 137.531518) (xy 119.014354 137.625304)
+				(xy 119.07195 137.738342) (xy 119.161658 137.82805) (xy 119.16166 137.828051) (xy 119.274696 137.885646)
+				(xy 119.2747 137.885647) (xy 119.348462 137.897329) (xy 119.368481 137.9005) (xy 122.931518 137.900499)
+				(xy 123.025304 137.885646) (xy 123.138342 137.82805) (xy 123.22805 137.738342) (xy 123.285646 137.625304)
+				(xy 123.3005 137.531519) (xy 123.300499 132.068482) (xy 123.285646 131.974696) (xy 123.22805 131.861658)
+				(xy 123.138342 131.77195) (xy 123.138339 131.771948) (xy 123.025303 131.714353) (xy 123.025299 131.714352)
+				(xy 122.93153 131.699501) (xy 122.931522 131.6995) (xy 122.931519 131.6995) (xy 122.931514 131.6995)
+				(xy 119.368484 131.6995) (xy 119.274695 131.714354) (xy 119.161659 131.771949) (xy 119.071948 131.86166)
+				(xy 119.014353 131.974696) (xy 119.014352 131.9747) (xy 118.999501 132.068469) (xy 118.9995 132.068485)
+				(xy 118.9995 133.7505) (xy 118.980546 133.845788) (xy 118.92657 133.92657) (xy 118.845788 133.980546)
+				(xy 118.7505 133.9995) (xy 118.249 133.9995) (xy 118.153712 133.980546) (xy 118.07293 133.92657)
+				(xy 118.018954 133.845788) (xy 118 133.7505) (xy 118 126.249) (xy 118.018954 126.153712) (xy 118.07293 126.07293)
+				(xy 118.153712 126.018954) (xy 118.249 126) (xy 136.751 126)
+			)
+		)
 	)
 	(zone
 		(net "/GND")
