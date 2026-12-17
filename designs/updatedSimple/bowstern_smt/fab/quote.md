@@ -1,5 +1,7 @@
 # JLCPCB quote, updatedSimple bow/stern board
 
+**Since the last quote (2026-12-16, UX-21):** the USB-B socket J1 is fitted by hand (Mill-Max 897-43-004-90-000000, $1.83 for 10 at DigiKey, not in the quote) and its diode D52 is placed by JLCPCB on the C22452 line, about $0.04 a board at the catalogue price, with no new feeder fee. Not re-quoted.
+
 ## 2026-12-15 11:03, 12 OSRAM JTLMS1 whites (UX-19), 10 boards
 
 **Changed since, not uploaded again (UX-20, the same day):** the greens moved from D1-D6 to D14-D19 and the battery-face whites from D41-D51 odd to D40-D50 even, so that red and green, and the two faces' whites, are at the same heights. Same part numbers, quantities, sides and rotations (greens 0, battery-face whites 180), so the price should not change. Before an order, upload the present files and look at the battery face in the preview.
