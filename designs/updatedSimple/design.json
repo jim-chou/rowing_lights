@@ -94,12 +94,18 @@
     "price_note": "$11.99 each, $11.76 at 3-24 (2026-12-12); no price known for more, so $11.76 is used above 24. Shipping as the d18650 design's fit for the same seller's bare NCR18650GA cells ($9.00 + $0.035 a cell, UPS Ground to Austin, 2026-12-09). Bought in the US, so no duty."
   },
   "added_after_quote": {
-    "note": "Parts added after a board's quote, at JLCPCB's catalogue price. bowstern_smt: D52, J1's SS54 VBUS diode (2026-12-16, UX-21), on the C22452 line the quote already had.",
+    "note": "Parts added after a board's quote, at JLCPCB's catalogue price. bowstern_smt: D52, J1's SS54 VBUS diode (2026-12-16, UX-21), on the C22452 line the quote already had. J1, the USB-B socket TE 292304-1 (C86462), placed by JLCPCB since 2026-12-16 (UX-22): a new line, so one more feeder-loading fee; its six through-hole joints are not SMT joints, and the hand-soldering, manual-assembly and fixture fees a through-hole part brings (the through-hole bow board's quote had $3.61, $12.01 and $16.54 for 10) are not in the model until the board is quoted again.",
     "parts": {
       "D52": {
         "jlcpcb": "C22452",
         "price": 0.044,
         "joints": 2
+      },
+      "J1": {
+        "jlcpcb": "C86462",
+        "price": 0.578,
+        "joints": 0,
+        "new_line": true
       }
     }
   }

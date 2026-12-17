@@ -32,7 +32,7 @@ The three share the charger, fuse, switch, holder and USB sockets. The switch an
 
 ![bow, battery face](../bow/fab/render_battery_face.png) ![bow_smt, battery face](../bow_smt/fab/render_battery_face.png) ![bowstern_smt, battery face](../bowstern_smt/fab/render_battery_face.png)
 
-These are KiCad 3D renders. The two bow boards are drawn with sockets their builds leave off: only the USB-C socket J2 is fitted there. On the bow/stern board the USB-B socket J1 is fitted by hand but not drawn (only its holes show), and the second USB-C socket J3 is drawn but not fitted. The holder is drawn with a sister part's model, which is 19.0 mm tall against the real part's 21.3 mm.
+These are KiCad 3D renders. The two bow boards are drawn with sockets their builds leave off: only the USB-C socket J2 is fitted there. On the bow/stern board the USB-B socket J1 is fitted but not drawn (only its holes show), and the second USB-C socket J3 is drawn but not fitted. The holder is drawn with a sister part's model, which is 19.0 mm tall against the real part's 21.3 mm.
 
 ## Summary
 
@@ -51,7 +51,7 @@ These are KiCad 3D renders. The two bow boards are drawn with sockets their buil
 | Cell holder | MPD BH-18650-PC (BT1) | The only one-piece holder found whose maker says it takes protected cells. Its drawing does not give the length of the cavity, so check a sample with the cell first. It stands 6 mm off-centre, away from the LEDs |
 | Cell put in backwards | Fuse F1 (resettable, 2 A hold) and Schottky diode D26 (5 A) | The diode conducts and the fuse opens. Until it does, the charger sees about −0.6 V, past its −0.3 V limit. Not tested |
 | Charger | TP4056 (U1), linear, set to 1 A | About 5 hours to full (4.5 to 5.5), against 8 for RowKraft's 0.5 A charger. It needs a USB source that can give 1 A, and slows down below about 5.2 V at the socket |
-| USB sockets | USB-C (J2) fitted, and on the bow/stern board a full-size USB-B (J1), soldered by hand; a place for a second USB-C (J3) | Each has its own diode, so chargers on two sockets are never joined. D55 clamps surges |
+| USB sockets | USB-C (J2) fitted, and on the bow/stern board a full-size USB-B (J1), TE 292304-1 with a stainless steel shell, placed by JLCPCB; a place for a second USB-C (J3) | Each has its own diode, so chargers on two sockets are never joined. D55 clamps surges |
 | Charge light | D13, at the top edge | On while charging, off when full or unplugged |
 | Switch | Lever switch (SW1), as on the RowKraft board | Bolted on and wired by hand |
 
@@ -142,7 +142,7 @@ The two bow boards' quotes are from Dec 14, 2026. The bow/stern board's is from 
 
 ### US parts list for bowstern_smt
 
-The same bare bowstern_smt board can be built from parts sold in the USA, with no change to the copper. Every fitted part has a DigiKey part number in the parts list (bowstern_smt/fab/bom.csv), and all were in stock on Dec 15, 2026. They cost $18.11 a board for 10 boards, $7.74 of it the switch and holder and $1.83 the USB-B socket (prices of Dec 15, and Dec 16 for the USB-B socket and its diode). That leaves out the bare board, assembly, shipping, tax and the cell.
+The same bare bowstern_smt board can be built from parts sold in the USA, with no change to the copper. Every fitted part has a DigiKey part number in the parts list (bowstern_smt/fab/bom.csv), and all were in stock on Dec 15, 2026. They cost $17.26 a board for 10 boards, $7.74 of it the switch and holder and $0.98 the USB-B socket (prices of Dec 15, and Dec 16 for the USB-B socket and its diode). That leaves out the bare board, assembly, shipping, tax and the cell.
 
 All the light's LEDs (red, green and white), the USB-C socket and the holder are the same parts as in the JLCPCB build. The lever switch is a sealed one (IP67), about $0.90 more than the unsealed switch counted for the JLCPCB builds. It bolts to the same holes and is wired to the same two pads, and its solder joints need coating. The charger, jumper header, diodes and fuse are other makers' parts, checked against their datasheets but not yet built. Run time and light are the same as for the JLCPCB build.
 
@@ -173,7 +173,8 @@ The rates for bare boards, shipping, brokerage, tariffs, sales tax and RowKraft'
 | Item | Assumption |
 | --- | --- |
 | Parts and assembly | From each board's own JLCPCB quote for 10. Each board is a separate assembly order with its own setup, stencil and feeder charges |
-| Fitted by hand | The lever switch and the cell holder, {{hand_fitted}} a board before sales tax, bought in the US; on the bow/stern board also the USB-B socket, $1.83 more. The labour is not counted, nor is the jumper cap |
+| Added since the quote | On the bow/stern board, the USB-B socket J1 and its diode D52 at JLCPCB's catalogue prices, with one more feeder fee. J1 is the board's first through-hole part for JLCPCB, and the fees that brings (hand soldering, manual assembly and a fixture: $3.61, $12.01 and $16.54 for 10 on the through-hole bow board's quote, about $3.20 a board) are not counted until the board is quoted again |
+| Fitted by hand | The lever switch and the cell holder, {{hand_fitted}} a board before sales tax, bought in the US. The labour is not counted, nor is the jumper cap |
 | Cell | $11.99 each, $11.76 from 3. No price is known for larger quantities, so $11.76 is used there too. Shipping $9.00 + $0.035 a cell, no tariff |
 
 ## The light in its enclosure

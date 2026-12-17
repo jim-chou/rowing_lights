@@ -1663,7 +1663,7 @@
 				)
 			)
 		)
-		(property "Distributor" "Digi-Key ED90064-ND"
+		(property "Distributor" "Digi-Key A31725-ND"
 			(at 190.93 -62.37 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1675,7 +1675,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C3197714"
+		(property "LCSC" "C86462"
 			(at 190.93 -62.37 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1687,7 +1687,7 @@
 				)
 			)
 		)
-		(property "MPN" "897-43-004-90-000000"
+		(property "MPN" "292304-1"
 			(at 190.93 -62.37 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1699,7 +1699,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Mill-Max"
+		(property "Manufacturer" "TE Connectivity"
 			(at 190.93 -62.37 0)
 			(layer "F.Fab")
 			(hide yes)
