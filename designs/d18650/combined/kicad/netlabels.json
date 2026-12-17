@@ -11,7 +11,7 @@
  ],
  "source_notes": [
   "8 HOUR JUMPER: cap on J3 2-3 = 8 h, boats under 12 m only.\nCap on 1-2 (VLED) = full brightness; no cap = full too,\nthrough R44.\nQ9 and Q10 dim red and green together.",
-  "Button: SW1 power (PWR_BTN)",
+  "Button: SW1 bow/stern (PWR_BTN)",
   "CHARGING & PROTECTION",
   "Cell protection: XB5352A single chip (low side)",
   "Charger: IP2312U buck, 4.2 V\nRICHG = R5 100k || R30 1M = 90.9k: 1.49 A\nTH1 100k B3950 NTC at the cell || R31 100k:\n  11 C no charge, 45 C half rate, 48 C stop\nR32 0.5 + C24 BAT filter, R29 TEST to VBAT\nR28 2.2 + C23 10uF VBUS snubber",
@@ -19,7 +19,7 @@
   "GREEN SIDELIGHT (STARBOARD)",
   "Green/white driver: one TPS61165. Green 66 mA (R16 || R17), 39 mA in 8 hour mode\nWhite 105 mA (R9 added by Q1), 78 mA in 8 hour mode\nQ4 switches green (NAV_EN), Q5 switches white (STERN_EN)",
   "MODE LOGIC",
-  "Mode control: SW1 toggles U6, which switches VLED through Q6; U9 clears it below 3.0 V at VBAT\n(U9 VIN is taken behind Q2, so a reversed cell cannot pull it below GND).\nMODE JUMPER: cap on J4 2-3 = stern. Cap on 1-2 (VBAT) = nav; no cap = nav too, through R21.\nU5B makes STERN_EN (white), U5C inverts it to NAV_EN (red + green). R45, R46: limit a short at J4, J3 pin 1.",
+  "Power: lever SW3 (COM to VBAT, NO to VSW; its NC terminal is not connected) feeds Q6's source; R45 bleeds VSW. Below 3.0 V at VBAT,\nU9 pulls PWR_CLR low and latch U5E + U5F sets PWR_OFF (Q6 off); R23 holds it, C13 from VSW (through R47) frees it.\n(U9 VIN is taken behind Q2, so a reversed cell cannot pull it below GND.)\nMode: SW1 toggles U6 (~Q = MODE_SEL, high = bow); at power-up C11, R21 and U5D clear U6 to bow.\nU5B makes STERN_EN (white), U5C inverts it to NAV_EN (red + green). R46: limits a short at J3 pin 1.\nU5 and U6 run on VLOGIC (D38 from VBAT, C27): a knock on the cell contact cannot reset the mode.",
   "R39, R40: bleed an unused port's VBUS to 0 V",
   "R41, D36: hold U2's VM near 0 V\nwith a reversed cell and USB in",
   "RED SIDELIGHT (PORT)",
@@ -29,8 +29,9 @@
   "String 2: D21, D23 (F.Cu), D25, D27 (B.Cu)",
   "String A: D4-D9",
   "String B: D12-D17",
-  "U5C inverts STERN_EN to NAV_EN. U5D is spare (input grounded).\nReset squaring: U5E + U5F turn PWR_CLR into a fast clear edge for U6.",
+  "U5B makes STERN_EN from MODE_SEL; U5C inverts it to NAV_EN. U5D: U6 power-on reset.\nCut-off latch: U5E + U5F hold PWR_OFF high (Q6 off) after U9 pulls PWR_CLR low.",
   "USB INPUT & CONTROLS",
+  "USB-B in: J5 (fitted by hand), D37 SS54 OR,\nno CC resistors, data pins open",
   "USB-C in: 5.1k Rd on CC, SS54 OR, SMF5.0A TVS",
   "WHITE STERN LIGHT"
  ],
@@ -73,7 +74,7 @@
  ],
  "notes": [
   [
-   "USB-C in: 5.1k Rd on CC, SS54 OR, SMF5.0A TVS\nR39, R40: bleed an unused port's VBUS to 0 V\nSW1 power (PWR_BTN)",
+   "USB-C in: 5.1k Rd on CC, SS54 OR, SMF5.0A TVS\nR39, R40: bleed an unused port's VBUS to 0 V\nUSB-B in: J5 (fitted by hand), D37 SS54 OR, data pins open\nSW1 bow/stern (PWR_BTN)",
    14,
    24
   ],
@@ -83,7 +84,7 @@
    24
   ],
   [
-   "SW1 toggles U6, which switches VLED through Q6; U9 clears it below 3.0 V at VBAT (VIN behind Q2).\nMODE JUMPER: cap on J4 2-3 = stern; on 1-2 (VBAT through R45) or no cap (R21) = nav. U5B makes STERN_EN (white), U5C inverts it to NAV_EN\n(red + green). U5D is spare. U5E + U5F turn PWR_CLR into a fast clear edge for U6.",
+   "Lever SW3 (COM to VBAT, NO to VSW) feeds Q6's source; R45 bleeds VSW. Below 3.0 V at VBAT (U9 VIN behind Q2) U9 pulls PWR_CLR low:\nlatch U5E + U5F sets PWR_OFF (Q6 off), R23 from PWR_CLR_S holds it, C13 from VSW (via R47 1k) frees it. SW1 toggles U6 (~Q = MODE_SEL, high = bow);\nat power-up C11, R21 and U5D clear U6 to bow (MODE_RST). U5B makes STERN_EN (white), U5C inverts it to NAV_EN (red + green).\nU5, U6, C11, R20 run on VLOGIC (D38 from VBAT, C27 1uF), so a knock on the cell contact cannot reset the mode.",
    246.38,
    24
   ],
@@ -121,6 +122,10 @@
   "J2": [
    33.02,
    81
+  ],
+  "J5": [
+   96,
+   95
   ],
   "U1": [
    140,
@@ -242,7 +247,7 @@
    58,
    238
   ],
-  "J4": [
+  "SW3": [
    316,
    91
   ]
@@ -259,7 +264,8 @@
     "R3",
     "R4",
     "R40",
-    "D29"
+    "D29",
+    "D37"
    ]
   },
   {
@@ -269,8 +275,7 @@
     "D30",
     "C1",
     "SW1",
-    "flag:VBUS",
-    "flag:GND"
+    "flag:VBUS"
    ]
   },
   {
@@ -315,6 +320,7 @@
     "R20",
     "C10",
     "R23",
+    "R47",
     "C13",
     "R25",
     "C15",
@@ -331,6 +337,8 @@
     "R45",
     "R46",
     "C11",
+    "D38",
+    "C27",
     "C18",
     "C19",
     "flag:VLED"
@@ -477,6 +485,9 @@
   "J2": [
    "A12",
    "B12",
+   "SH"
+  ],
+  "J5": [
    "SH"
   ]
  },

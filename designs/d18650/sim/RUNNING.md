@@ -14,8 +14,9 @@ d18650: `designs/d18650/sim/README.md` lists the scripts and commands. Run from 
     ../../../.venv/Scripts/python.exe -I drivers.py cases_drv.json results_drivers.json   (about 3 minutes)
     ../../../.venv/Scripts/python.exe -I revpol.py   (prints only)
     ../../../.venv/Scripts/python.exe -I hotplug.py   (prints only)
+    ../../../.venv/Scripts/python.exe -I lever.py --workers 12   (lever switch and latch, about 20 s)
 
-Run the set in the background. Then `git diff --stat sim/results_*.json`: only the files that changed need checking against `sim/README.md` and the review notes (`review/power_paths_2026-12-09.md` quotes the paths results). A routing change moves `paths`; the others depend on the circuit, not the copper.
+Run the set in the background. Then `git diff --stat sim/results_*.json`: only the files that changed need checking against `sim/README.md` and the review notes (`review/power_paths_2026-12-09.md` quotes the paths results). A routing change moves `paths`; the others depend on the circuit, not the copper. `lever.py` depends only on the circuit around SW3, Q6, U5, U6 and U9: after a change there, check that `summary.final.final_failures` in `results_lever.json` is empty and compare the pin peaks and standby figures with `README.md`, "Lever switch". `paths.py` has the lever path's copper (VBAT to SW3, VSW to Q6) but not SW3's contact, about 20 mΩ; `drivers.py` has neither.
 
 The heat and brightness set, in this order, when LEDs, currents or the copper change much (about 3 minutes in all, plus `thermal_dump.py`):
 

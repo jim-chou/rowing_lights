@@ -1,6 +1,6 @@
 """DC and analog analysis of the routed power paths of the d18650 board.
 
-Paths: cell -> reverse-polarity FET Q2 -> load switch Q6 -> VLED -> boost drivers U3/U4 (inductors L1/L2),
+Paths: cell -> reverse-polarity FET Q2 -> lever switch SW3 (VSW) -> load switch Q6 -> VLED -> boost drivers U3/U4 (inductors L1/L2),
 the GND return through the pours to the protection IC U2 and BAT_N to the cell, and each driver's
 output -> LED strings -> ballast -> sense resistors.
 
@@ -23,7 +23,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.1.1"
+VERSION = "0.2.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -340,7 +340,9 @@ def main(rec=None):
         itot = m['red'] + m['gw'] + LOGIC_mA / 1e3
         sup = [
             analyse('cell + (BT1) -> Q2', '/BAT_RAW', [('BT1', '1')], [(('Q2', '3'), itot)]),
-            analyse('Q2 -> Q6 (VBAT)', '/VBAT', [('Q2', '2')], [(('Q6', '2'), itot)]),
+            # Since the lever switch (2026-12-17): VBAT -> SW3 -> VSW -> Q6. SW3's contact (about 20 mohm) is not in PARTS.
+            analyse('Q2 -> SW3 (VBAT)', '/VBAT', [('Q2', '2')], [(('SW3', '2'), itot)]),
+            analyse('SW3 -> Q6 (VSW)', '/VSW', [('SW3', '1')], [(('Q6', '2'), itot)]),
             analyse('Q6 -> L1 / L2 (VLED)', '/VLED', [('Q6', '3')],
                     [(p, a) for p, a in ((('L1', '1'), m['red']), (('L2', '1'), m['gw'])) if a > 0]),
             analyse('U2 -> cell - (BAT_N)', '/BAT_N', [('U2', '2')], [(('BT1', '2'), itot)]),

@@ -18,7 +18,7 @@ New references are SW3 and J5, so that SW2 (the old mode button) and J4 keep the
 
 ## Circuit
 
-**Power path.** VBAT → SW3 → VSW (new net) → Q6 source → VLED. Take the contact pair that closes when the lever is pressed (pin 1 COM, pin 2 NO; pin 3 NC is not brought to the board, as on bowstern_smt). The contacts are silver and want about 160 mA or more at 5 V, so they carry the load and not a logic signal.
+**Power path.** VBAT → SW3 → VSW (new net) → Q6 source → VLED. Take the contact pair that closes when the lever is pressed (pin 2 COM on VBAT, pin 1 NO on VSW; corrected 2026-12-17, the first version had them swapped; pin 3 NC is not brought to the board, as on bowstern_smt). The contacts are silver and want about 160 mA or more at 5 V, so they carry the load and not a logic signal.
 
 **Q6 gate.** C15 moves from VBAT to VSW (gate to source), so each closing of the lever starts softly whatever the latch holds. R25 goes to the cut-off latch instead of PWR_N.
 
@@ -39,6 +39,8 @@ New references are SW3 and J5, so that SW2 (the old mode button) and J4 keep the
 
 **Simulate** (ngspice, new `sim/lever.py`, in the style of the others): lever closing with bounce; inrush through the lever and dip on VBAT; cut-off latched with the cell rebounding; reset by opening the lever; closing with a cell under 3.0 V; cell fitted with the lever open and pressed; cell-contact gaps; mode button with bounce; pin currents on U5, U6 and U9. Standby current with the lever open, and with the cut-off latched.
 
+**After the first simulation (2026-12-17).** The circuit above turned stern into bow after a cell-contact gap of 5 ms or more, and put up to 288 mA into U5.11. Two changes: a 1k in series with C13, and a supply VLOGIC for U5 and U6 (SD103AWS from VBAT, 1 uF to GND), which also feeds U6 ~PRE, C11 and R20. With the Schottky and the capacitor the mode was kept in every gap from 1 to 100 ms. Not taken: pulling VSW to GND through SW3's NC contact, because the footprint has no pad for it and the 100k bleeder resets the latch within 30 ms.
+
 ## Parts
 
 - **SW3:** Omron V-154-1C25, by hand, two M3 screws, on the battery face. Footprint: a copy of `RowKraft:SW_Vsize_Flat_Bottom` in `bow_light_fp`, without its two spare 1.0 mm holes (unused on RowKraft, and one would hit J1's peg) and with a courtyard circle round each nut on the USB face (AG-142).
@@ -55,7 +57,7 @@ Frame: the drill origin (outline x 0.8 to 55.8, y 0 to 109; KiCad absolute = +40
 | J1 USB-C, bow | B | centre x 49.5, mouth flush with the top edge as now (y 5.23) |
 | J2 USB-C, aft | B | centre x 9.3, y 5.23 |
 | J5 USB-B | B | pins 1 (29.15, 14.28), 2 (26.65, 14.28), 3 (26.65, 12.28), 4 (29.15, 12.28); shell (21.88, 9.57) and (33.92, 9.57) |
-| SW3 lever | body on F | footprint on B; screws (40.75, 5.44) and (17.6, 13.36); COM (50.35, 14.66); NO (37.35, 21.9). Body about x 14 to 44, y 0 to 19 |
+| SW3 lever | body on F | footprint on B; screws (40.75, 5.44) and (17.6, 13.36); pin 1 NO (50.35, 14.66); pin 2 COM (37.35, 21.9). Body about x 14 to 44, y 0 to 19 |
 | SW1 button | F | x about 9.3, **turned 90°**, y about 4.9 (now 9.4, 4) |
 
 **SW1.** Turned 90° it fits between J2's four shell legs, which come through at x ±4.5 and ±4.1 of J2's centre. Then it moves down only about 1 mm. Left as it is, its pads would hit the legs and it would have to go down about 7 mm. Check the pads against the legs, the solder on them (DF-6) and J2's two pegs (y about 9.6).

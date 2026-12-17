@@ -1,5 +1,7 @@
 {
   "known": {
+    "bom J5:": "USB-B socket, fitted by hand after assembly, off the JLCPCB files as on bowstern_smt (UX-24); DF-12",
+    "bom SW3:": "lever switch, fitted by hand with two M3 screws after assembly; DF-12",
     "cpl J1: +0.00, +1.10 mm": "JLCPCB's model has its reference point 1.1 mm from KiCad's; checked in JLCPCB's preview (DF-8)",
     "cpl J2: +0.00, +1.10 mm": "JLCPCB's model has its reference point 1.1 mm from KiCad's; checked in JLCPCB's preview (DF-8)"
   }

@@ -1,0 +1,281 @@
+(footprint "USB_B_OST_USB-B1HSxx_Horizontal_Trimmed"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "USB B receptacle, Horizontal, through-hole, http://www.on-shore.com/wp-content/uploads/2015/09/usb-b1hsxx.pdf. bow_light_fp copy for d18650 J5 (2026-12-17): silkscreen past the board's top edge removed (the body overhangs the edge by about 0.7 mm), and the courtyard on the long sides brought in to 0.25 mm outside the body and the shell pads, so that the M3 nut of the lever switch beside it (courtyard r 3.25) does not overlap it. Pads and holes unchanged; 3D model: the project's generated USB_B_MillMax_897-43-004.wrl, as on the board.")
+	(tags "USB-B receptacle horizontal through-hole")
+	(property "Reference" "REF**"
+		(at 6.76 -7.77 0)
+		(layer "F.SilkS")
+		(uuid "cdc23fe5-9a9e-4229-b794-415dbf7ee86d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "USB_B_OST_USB-B1HSxx_Horizontal"
+		(at 6.76 10.27 0)
+		(layer "F.Fab")
+		(uuid "0bef5d25-e19e-41b9-bf87-8ab60243e5f5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5a3b10dd-8922-422a-b9d8-974ddd06a702")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "33766488-75b0-4917-9e19-b0b3221bc919")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -2.32 -0.5)
+		(end -2.32 0.5)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "cb3340f6-af1f-4af8-a5f3-92423b3a1f05")
+	)
+	(fp_line
+		(start -2.32 0.5)
+		(end -1.82 0)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b0bce7b9-d091-4344-ad79-f338969257a3")
+	)
+	(fp_line
+		(start -1.82 0)
+		(end -2.32 -0.5)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "42f6ece6-1de4-43d1-8c79-ddd17507334d")
+	)
+	(fp_line
+		(start -1.6 -4.91)
+		(end -1.6 7.41)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a5e01a69-061b-474b-9325-0b0949b809c4")
+	)
+	(fp_line
+		(start -1.6 7.41)
+		(end 2.66 7.41)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "48b73243-a015-40e9-8f83-90ce1ed10f57")
+	)
+	(fp_line
+		(start 2.66 -4.91)
+		(end -1.6 -4.91)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f40a7f5b-91e2-44ea-83af-3e22fda2589e")
+	)
+	(fp_line
+		(start 6.76 -4.91)
+		(end 13.78 -4.91)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "bb649b10-5a7c-47a3-b3c5-c5d6a01bb04e")
+	)
+	(fp_line
+		(start 13.78 7.41)
+		(end 6.76 7.41)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "922e8c61-22fb-4cd5-8df5-f2ea68b9350c")
+	)
+	(fp_poly
+		(pts
+			(xy -1.99 -5.05) (xy 2.774003 -5.05) (xy 2.774003 -5.288748) (xy 2.858276 -5.537009) (xy 2.974232 -5.772145)
+			(xy 3.119888 -5.990135) (xy 3.292752 -6.187247) (xy 3.489864 -6.360111) (xy 3.707854 -6.505767) (xy 3.94299 -6.621723)
+			(xy 4.191251 -6.705996) (xy 4.448387 -6.757144) (xy 4.71 -6.774291) (xy 4.971612 -6.757144) (xy 5.228748 -6.705996)
+			(xy 5.477009 -6.621723) (xy 5.712145 -6.505767) (xy 5.930135 -6.360111) (xy 6.127247 -6.187247) (xy 6.300111 -5.990135)
+			(xy 6.445767 -5.772145) (xy 6.561723 -5.537009) (xy 6.645996 -5.288748) (xy 6.645996 -5.05) (xy 15.51 -5.05)
+			(xy 15.51 7.55) (xy 6.645996 7.55) (xy 6.645996 7.788748) (xy 6.561723 8.037009) (xy 6.445767 8.272145)
+			(xy 6.300111 8.490135) (xy 6.127247 8.687247) (xy 5.930135 8.860111) (xy 5.712145 9.005767) (xy 5.477009 9.121723)
+			(xy 5.228748 9.205996) (xy 4.971612 9.257144) (xy 4.71 9.274291) (xy 4.448387 9.257144) (xy 4.191251 9.205996)
+			(xy 3.94299 9.121723) (xy 3.707854 9.005767) (xy 3.489864 8.860111) (xy 3.292752 8.687247) (xy 3.119888 8.490135)
+			(xy 2.974232 8.272145) (xy 2.858276 8.037009) (xy 2.774003 7.788748) (xy 2.774003 7.55) (xy -1.99 7.55)
+		)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "27396555-4094-4954-96a8-7fb5012ad7ff")
+	)
+	(fp_line
+		(start -1.49 -3.8)
+		(end -0.49 -4.8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "8b9d2ed6-024a-4000-b0cd-16e349da3d74")
+	)
+	(fp_line
+		(start -1.49 7.3)
+		(end -1.49 -3.8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "2e19c9d5-805a-4e86-aac3-9ec408696c65")
+	)
+	(fp_line
+		(start -0.49 -4.8)
+		(end 15.01 -4.8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "03a7e03e-194f-459f-a420-434a25e66c8b")
+	)
+	(fp_line
+		(start 15.01 -4.8)
+		(end 15.01 7.3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "6c2be1f8-f178-42c4-8424-479c97cf5c36")
+	)
+	(fp_line
+		(start 15.01 7.3)
+		(end -1.49 7.3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "127d2a7b-cd9c-4fc4-9dfc-8d8358dc0750")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 6.76 1.25 0)
+		(layer "F.Fab")
+		(uuid "1e5ec3d6-42d5-4953-abc8-11a01232d379")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole roundrect
+		(at 0 0)
+		(size 1.7 1.7)
+		(drill 0.92)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(roundrect_rratio 0.1470588235)
+		(uuid "4416bb1f-974b-4a52-9507-2abde10e4db8")
+	)
+	(pad "2" thru_hole circle
+		(at 0 2.5)
+		(size 1.7 1.7)
+		(drill 0.92)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "22e96950-c54b-4dd2-bba3-fa9d9a95e36a")
+	)
+	(pad "3" thru_hole circle
+		(at 2 2.5)
+		(size 1.7 1.7)
+		(drill 0.92)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "09c87fbd-2619-4f97-a277-8d32552d6f5b")
+	)
+	(pad "4" thru_hole circle
+		(at 2 0)
+		(size 1.7 1.7)
+		(drill 0.92)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "ca7fd276-37b5-40f5-95d9-1a5560a1cfdf")
+	)
+	(pad "SH" thru_hole circle
+		(at 4.71 -4.77)
+		(size 3.5 3.5)
+		(drill 2.33)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "1649e9f2-e8ff-4b34-9583-133096497f44")
+	)
+	(pad "SH" thru_hole circle
+		(at 4.71 7.27)
+		(size 3.5 3.5)
+		(drill 2.33)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "b964ef0f-dc13-4168-802a-4bed41c1ed79")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/3dmodels/USB_B_MillMax_897-43-004.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

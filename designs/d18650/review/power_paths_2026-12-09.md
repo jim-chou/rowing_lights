@@ -2,6 +2,8 @@
 
 Scripts: `sim/paths_dump.py` reads the routed board (KiCad python, read-only) and `sim/paths.py` (repo venv) solves it. Results are in `sim/results_paths.json`.
 
+**Update 2026-12-17 (lever switch, DA-30, DL-31), from `sim/results_paths.json`:** the supply now goes from Q2 to the lever switch SW3 on VBAT (40 mm) and from SW3 to Q6 on VSW (60 mm), in place of 6 mm from Q2 to Q6. At a 3.0 V cell the drivers see 2.76 V in nav and 2.84 V in stern; the copper drops 56 mV in nav and 44 mV in stern. SW3's contact, about 20 mΩ (15 mV in nav), is not modelled. While charging, the hottest track rises 4.1 °C and no via carries more than 0.57 A. The tables below are from older layouts.
+
 **Update 2026-12-11, later (port side tidied, DL-24), from `sim/results_paths.json`:** at a 3.0 V cell the drivers see 2.79 V in nav and 2.85 V in stern. The copper drops 28 mV in nav and 26 mV in stern. The narrowest supply track to a driver is 0.8 mm (0.3 mm before). While charging, the hottest track rises 5.0 °C and no via carries more than 0.50 A. The LED current error from the GND offset is at most 0.2 %.
 
 **Update 2026-12-11 (layout turned round, DA-27):** at a 3.0 V cell the drivers see 2.79 V in nav and 2.84 V in stern. The copper drops 35 mV in nav and 39 mV in stern, and cell + to Q2 only 2.7 mV, because Q2 is now next to the cell's contact. While charging, the hottest track rises 8.0 °C (a 0.6 mm piece of BAT_N) and no via carries more than 0.51 A. The two red strings differ by 0.4 %, and the LED current error from the GND offset is at most 0.74 %. Positions and lengths below are from the older layouts.
