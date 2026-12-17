@@ -68,9 +68,10 @@ The LCSC links use LCSC's part number, which is also the JLCPCB part number.
 | R32 | FOJAN FRL0805FR500TS | 0.5 Ω resistor at the charger's BAT pin | [LCSC C2934267](https://www.lcsc.com/datasheet/C2934267.pdf) |
 | U2 | XySemi XB5352A | Cell protection: overcharge, over-discharge, overcurrent | [LCSC C154943](https://www.lcsc.com/datasheet/C154943.pdf) |
 | U9 | Siproin SSP61CN3002MR | 3.0 V low-battery cutoff | [LCSC C277905](https://www.lcsc.com/datasheet/C277905.pdf) |
-| Q2, Q6 | AOS AO3401A | Reverse-cell switch and power switch (P-channel) | [AOS](http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf), [LCSC C15127](https://www.lcsc.com/datasheet/C15127.pdf) |
+| Q2, Q6 | AOS AO3401A | Reverse-cell switch and power switch behind SW3 (P-channel) | [AOS](http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf), [LCSC C15127](https://www.lcsc.com/datasheet/C15127.pdf) |
 | J1, J2 | Amphenol 12401598E4#2A | USB-C sockets, 30 µin gold contacts, four 2.10 mm shell legs | [LCSC C3197666](https://www.lcsc.com/datasheet/C3197666.pdf) |
-| D28, D29 | MDD SS54 | Schottky diodes joining the two USB inputs | [LCSC C22452](https://www.lcsc.com/datasheet/C22452.pdf) |
+| J5 | TE 292304-1 | USB-B socket, power only, stainless shell (fitted by hand) | [LCSC C86462](https://www.lcsc.com/datasheet/C86462.pdf) |
+| D28, D29, D37 | MDD SS54 | Schottky diodes joining the three USB inputs | [LCSC C22452](https://www.lcsc.com/datasheet/C22452.pdf) |
 | D30 | SMF5.0A | Surge protection (TVS) on the USB supply | [LCSC C19077497](https://www.lcsc.com/datasheet/C19077497.pdf) |
 
 ### LED drivers
@@ -83,8 +84,8 @@ The LCSC links use LCSC's part number, which is also the JLCPCB part number.
 | C5, C8 | Samsung CL21A225KBQNNNE | Boost output capacitors, 2.2 µF 50 V | [LCSC C377773](https://www.lcsc.com/datasheet/C377773.pdf) |
 | Q4, Q5 | AOS AO3422 | Switch the green and white strings | [AOS](http://www.aosmd.com/pdfs/datasheet/AO3422.pdf), [LCSC C37130](https://www.lcsc.com/datasheet/C37130.pdf) |
 | Q1, Q3, Q7–Q10 | UMW AO3400A | Stern current step, reverse-cell gate, red disable, "Full" LED (N-channel) | [LCSC C347475](https://www.lcsc.com/datasheet/C347475.pdf) |
-| J3, J4 | XKB X4611WRS-03I-C40D28, 2.0 mm 3-pin right-angle SMD header | 8 hour and mode jumpers; lies flat, about 2 mm high, pins 4.0 mm long | [LCSC C917590](https://www.lcsc.com/datasheet/C917590.pdf) |
-| Caps for J3 and J4 (fitted by hand) | 2.0 mm open jumper cap, 4.0 x 2.0 x 3.5 mm | 8 hour and mode jumpers | [LCSC C5664](https://www.lcsc.com/datasheet/C5664.pdf) |
+| J3 | XKB X4611WRS-03I-C40D28, 2.0 mm 3-pin right-angle SMD header | 8 hour jumper (J4, the mode jumper, was removed 2026-12-17); lies flat, about 2 mm high, pins 4.0 mm long | [LCSC C917590](https://www.lcsc.com/datasheet/C917590.pdf) |
+| Cap for J3 (fitted by hand) | 2.0 mm open jumper cap, 4.0 x 2.0 x 3.5 mm | 8 hour jumper | [LCSC C5664](https://www.lcsc.com/datasheet/C5664.pdf) |
 
 ### LEDs
 
@@ -101,9 +102,11 @@ D32's datasheet draws pin 1 as the anode in its symbol. Its package drawing and 
 
 | Ref | Part | Used for | Datasheet |
 | --- | --- | --- | --- |
-| SW1 | C&K KSC641JLFS | Sealed (IP67) power button | [LCSC C226344](https://www.lcsc.com/datasheet/C226344.pdf) |
-| U5 | Nexperia 74HC14D | Schmitt inverters: button debounce and reset shaping | [LCSC C5605](https://www.lcsc.com/datasheet/C5605.pdf) |
-| U6 | Wuxi I-core AiP74LVC1G74YA8 | On/off flip-flop | [LCSC C7425509](https://www.lcsc.com/datasheet/C7425509.pdf) |
+| SW3 | Omron V-154-1C25 | Lever switch pressed by the lid: turns the light on and carries its current; not sealed (fitted by hand) | [LCSC C5123508](https://www.lcsc.com/datasheet/C5123508.pdf) |
+| SW1 | C&K KSC641JLFS | Sealed (IP67) bow/stern button | [LCSC C226344](https://www.lcsc.com/datasheet/C226344.pdf) |
+| U5 | Nexperia 74HC14D | Schmitt inverters: button debounce, the low-battery cut-off latch and the power-on bow setting | [LCSC C5605](https://www.lcsc.com/datasheet/C5605.pdf) |
+| U6 | Wuxi I-core AiP74LVC1G74YA8 | Bow/stern flip-flop | [LCSC C7425509](https://www.lcsc.com/datasheet/C7425509.pdf) |
+| D38 | SD103AWS | Schottky diode that keeps the logic supply (VLOGIC, with C27 1 µF) up through short cell-contact gaps | [LCSC C7420360](https://www.lcsc.com/datasheet/C7420360.pdf) |
 
 ### Not on the board
 

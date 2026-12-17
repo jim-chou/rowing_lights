@@ -5,7 +5,7 @@ Date: 2026-12-09. Sources are RowKraft's own pages and images only. Nothing was 
 - **[inferred]**: follows from what is seen, plus normal engineering practice.
 - **[guess]**: plausible, but not supported by direct evidence.
 
-Context: every design in this repo is a drop-in replacement for this board, in RowKraft's enclosure. The one deliberate change is that the lid-pressed lever microswitch is replaced by a sealed manual switch.
+Context: every design in this repo is a drop-in replacement for this board, in RowKraft's enclosure. The one deliberate change is that the lid-pressed lever microswitch is replaced by a sealed manual switch. (Since 2026-12-17 d18650 uses a lid-pressed lever switch again, an Omron V-154-1C25: DA-30.)
 
 This report complements the Rowkraft section of `enclosure_optics_2026-12-09.md` (§R1–R6). Several items here corrected that report (§9); the corrections have been applied there and its §R3 figures regenerated.
 
@@ -175,7 +175,7 @@ This report complements the Rowkraft section of `enclosure_optics_2026-12-09.md`
 ## 10. Design choices, weaknesses, and ideas
 
 **Worth borrowing**
-- **The lid is the switch.** Sealing the light turns it on and opening it turns it off. No hole through the enclosure for a switch, and the light cannot be charged while on. Our replacement boards drop this in favour of a sealed manual switch, because the lever switch is the second most common failure (below). A reed switch with a magnet in the cap would keep the lid-as-switch behaviour while sealed, if that is ever wanted.
+- **The lid is the switch.** Sealing the light turns it on and opening it turns it off. No hole through the enclosure for a switch, and the light cannot be charged while on. Our replacement boards dropped this at first in favour of a sealed manual switch (d18650 went back to a lid-pressed lever switch on 2026-12-17, DA-30), because the lever switch is the second most common failure (below). A reed switch with a magnet in the cap would keep the lid-as-switch behaviour while sealed, if that is ever wanted.
 - **The board is the septum.** LEDs on both faces of one white-mask PCB:
   - the board itself separates red from green;
   - it acts as a reflector (+20–35 %, enclosure report §R3);
@@ -189,7 +189,7 @@ This report complements the Rowkraft section of `enclosure_optics_2026-12-09.md`
 2. **The lid switch fails.** This fits the bent-wire lever microswitch, unsealed and held with tape.
 3. **The battery fails**, a distant third.
 
-So the two parts that wear and corrode, the charge port and the switch, matter far more than the cell. Our drop-in boards replace the lever switch with a sealed manual switch. The charge port still sits inside RowKraft's enclosure, so it should be a sturdier, better-sealed socket than the bare USB-B.
+So the two parts that wear and corrode, the charge port and the switch, matter far more than the cell. Our drop-in boards first replaced the lever switch with a sealed manual switch; d18650 has had a lever switch again since 2026-12-17 (DA-30). The charge port still sits inside RowKraft's enclosure, so it should be a sturdier, better-sealed socket than the bare USB-B.
 
 **Weaknesses (avoid)**
 - **Resistor drive from Li-ion.** About 55–60 % efficient, and brightness falls through the run, worst for green and white. This is the main reason the 1 nm compliance is marginal at the end of the charge. Our CC driver, or a linear CCS with low headroom, fixes it.

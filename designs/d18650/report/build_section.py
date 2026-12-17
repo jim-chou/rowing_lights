@@ -11,7 +11,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.1.2"
+VERSION = "0.1.3"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -64,7 +64,7 @@ def summary(ctx):
     r, g, w = kf["red"], kf["green"], kf["white"]
     started = [k for k in ("nav", "stern") if not b[k]["status"].lower().startswith(("not started", "cost estimate only"))]
     maturity = (f"Combined board: laid out and routed, {p.get('footprints', '?')} footprints and "
-                f"{p.get('tracks', '?')} tracks; JLCPCB fab files and quote 2026-12-10. Nav and stern boards: "
+                f"{p.get('tracks', '?')} tracks; JLCPCB fab files and quote 2026-12-17. Nav and stern boards: "
                 + ("not drawn; priced as the combined board with parts removed." if not started else "started."))
     return {"overview": {
         "what": ("One 18650 Li-ion cell in an SMT holder instead of the LiPo pouch, on the same board and in the "
@@ -73,7 +73,7 @@ def summary(ctx):
         "rows": {
             "Battery": (f"One 18650 Li-ion cell ({kf['cell']['reference'].split(',')[0]}, unprotected, "
                         f"{kf['cell']['rated_mAh']} mAh rated) in a MYOUNG BH-18650-B1BA002 holder, fitted after delivery"),
-            "Charger": (f"IP2312U switching charger at {kf['charge']['current_A']} A, USB-C: "
+            "Charger": (f"IP2312U switching charger at {kf['charge']['current_A']} A, USB-C or USB-B: "
                         f"{kf['charge']['hours_to_full'][0]}–{kf['charge']['hours_to_full'][1]} h to full"),
             "LED drivers": "2 TPS61165 boost drivers: one for red, one shared by green (nav) and white (stern)",
             "Nav light": (f"{r['leds']} red in {r['strings']} strings at {r['string_mA']} mA each ({r['total_mA']} mA), "

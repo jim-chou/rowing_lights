@@ -1,0 +1,260 @@
+(footprint "SW_Vsize_Flat_Bottom"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "V-size (Omron V/D3V/D2VW, Honeywell V7/V15W) snap-action switch bolted flat on the bottom side, 22.2 x 10.3 mm hole pattern, tilted about 6 degrees as on the original RowKraft board. Tabs are bent to the COM and NO pads. Drawn as viewed from the top side. d18650 copy: spare 1.0 mm pads removed; F.CrtYd circles r 3.25 mm mark the M3 nuts (3.175 mm to the corners; was 3.5, cut to clear J1) (USB face once flipped to B.Cu). Body courtyard (B.CrtYd) has cut-outs, 0.25 mm outside the pads and joined to its edge by 0.2 mm slits (KiCad takes no holes in a courtyard), round the four pins and two shell pins of the USB-B socket J5 that stands under the switch with its pins cut flush (lever switch plan, 2026-12-16), so that the rest of the body is still checked against other parts.")
+	(property "Reference" "REF**"
+		(at 0 -10.5 0)
+		(layer "B.SilkS")
+		(uuid "d42e9bbc-87e5-4827-91be-8bef8c552002")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(property "Value" "VAL"
+		(at 0 0 6.00293)
+		(layer "B.Fab")
+		(uuid "67f1dbc3-000c-4536-a00c-9c66549ff263")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "682758f6-9c5e-4f68-a6d4-821dd69245c0")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e9728d47-e446-444a-96ae-3f425c3e93b0")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -13.249 6.923)
+		(end -12.992 9.36)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "B.SilkS")
+		(uuid "126d6324-eca8-4d6e-8a45-63723d0e5a13")
+	)
+	(fp_line
+		(start -12.992 9.36)
+		(end -11.103 9.161)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "B.SilkS")
+		(uuid "06105757-7a12-44e4-b929-28d43de52d8b")
+	)
+	(fp_line
+		(start 14.399 4.016)
+		(end 14.655 6.453)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "B.SilkS")
+		(uuid "80a2222b-4859-406a-8740-3bc585a0f62d")
+	)
+	(fp_line
+		(start 14.655 6.453)
+		(end 12.766 6.651)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "B.SilkS")
+		(uuid "62fc93f2-e0a5-406d-b225-2a4b413a37c9")
+	)
+	(fp_poly
+		(pts
+			(xy 15.205 6.898) (xy 1.374999 8.352366) (xy 1.375 5.98) (xy 3.625 5.98) (xy 3.625 2.1) (xy 6.767571 2.1)
+			(xy 6.902931 2.141061) (xy 7.295 2.179677) (xy 7.687068 2.141061) (xy 8.06407 2.026699) (xy 8.411516 1.840985)
+			(xy 8.716056 1.591056) (xy 8.965985 1.286516) (xy 9.151699 0.93907) (xy 9.266061 0.562068) (xy 9.304677 0.17)
+			(xy 9.266061 -0.222068) (xy 9.151699 -0.59907) (xy 8.965985 -0.946516) (xy 8.716056 -1.251056) (xy 8.411516 -1.500985)
+			(xy 8.06407 -1.686699) (xy 7.687068 -1.801061) (xy 7.295 -1.839677) (xy 6.902931 -1.801061) (xy 6.525929 -1.686699)
+			(xy 6.178483 -1.500985) (xy 5.873943 -1.251056) (xy 5.624014 -0.946516) (xy 5.4383 -0.59907) (xy 5.323938 -0.222068)
+			(xy 5.285322 0.17) (xy 5.323938 0.562068) (xy 5.4383 0.93907) (xy 5.624014 1.286516) (xy 5.873943 1.591056)
+			(xy 6.178483 1.840985) (xy 6.288892 1.9) (xy 3.625 1.9) (xy 3.625 1.78) (xy -1.075 1.78) (xy -1.075 1.9)
+			(xy -3.738892 1.9) (xy -3.628483 1.840985) (xy -3.323943 1.591056) (xy -3.074014 1.286516) (xy -2.8883 0.93907)
+			(xy -2.773938 0.562068) (xy -2.735322 0.17) (xy -2.773938 -0.222068) (xy -2.8883 -0.59907) (xy -3.074014 -0.946516)
+			(xy -3.323943 -1.251056) (xy -3.628483 -1.500985) (xy -3.975929 -1.686699) (xy -4.352931 -1.801061)
+			(xy -4.745 -1.839677) (xy -5.137068 -1.801061) (xy -5.51407 -1.686699) (xy -5.861516 -1.500985) (xy -6.166056 -1.251056)
+			(xy -6.415985 -0.946516) (xy -6.601699 -0.59907) (xy -6.716061 -0.222068) (xy -6.754677 0.17) (xy -6.716061 0.562068)
+			(xy -6.601699 0.93907) (xy -6.415985 1.286516) (xy -6.166056 1.591056) (xy -5.861516 1.840985) (xy -5.51407 2.026699)
+			(xy -5.137068 2.141061) (xy -4.745 2.179677) (xy -4.352931 2.141061) (xy -4.217571 2.1) (xy -1.075 2.1)
+			(xy -1.075 5.98) (xy 1.175 5.98) (xy 1.175 8.373398) (xy -13.437 9.91) (xy -15.205 -6.898) (xy 13.437 -9.91)
+		)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "B.CrtYd")
+		(uuid "cfe28b16-5ef3-41f9-9199-29761cb5bad9")
+	)
+	(fp_circle
+		(center -11.578 -3.961)
+		(end -8.328 -3.961)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "8e71a23a-b8a2-49b9-aae2-4b529ed95565")
+	)
+	(fp_circle
+		(center 11.578 3.961)
+		(end 14.828 3.961)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "1de1262a-8bce-43e0-857c-055692a0cc04")
+	)
+	(fp_line
+		(start -14.655 -6.453)
+		(end 12.992 -9.36)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "B.Fab")
+		(uuid "da48af20-1e38-4bf8-8d59-7e48c41771db")
+	)
+	(fp_line
+		(start -12.992 9.36)
+		(end -14.655 -6.453)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "B.Fab")
+		(uuid "1df6e3f4-7ea0-43bf-b70b-f7c476339726")
+	)
+	(fp_line
+		(start -12.813 -7.099)
+		(end 19.86 -13.853)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "B.Fab")
+		(uuid "c2d09c45-c5cc-4e74-be8d-98f6d0c7abc6")
+	)
+	(fp_line
+		(start 12.992 -9.36)
+		(end 14.655 6.453)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "B.Fab")
+		(uuid "5b5a27f0-78ec-4cb7-8420-2b2d09d7c2a5")
+	)
+	(fp_line
+		(start 14.655 6.453)
+		(end -12.992 9.36)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "B.Fab")
+		(uuid "53d36253-d8ca-4ad6-8137-1a311e8606ce")
+	)
+	(fp_text user "NO"
+		(at -21.175 8.16 0)
+		(layer "B.Fab")
+		(uuid "aa830413-ad33-44b2-bab1-e51733ccd7c2")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.135)
+			)
+			(justify mirror)
+		)
+	)
+	(fp_text user "COM"
+		(at -8.175 15.5 0)
+		(layer "B.Fab")
+		(uuid "3efe2a8e-1873-47e8-b04d-314d577ac8bf")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.135)
+			)
+			(justify mirror)
+		)
+	)
+	(pad "" np_thru_hole circle
+		(at -11.578 -3.961)
+		(size 3.2 3.2)
+		(drill 3.2)
+		(layers "*.Cu" "*.Mask")
+		(uuid "ac1a830c-028c-4ebb-b0a2-aeca3d7681d9")
+	)
+	(pad "" np_thru_hole circle
+		(at 11.578 3.961)
+		(size 3.2 3.2)
+		(drill 3.2)
+		(layers "*.Cu" "*.Mask")
+		(uuid "63aa1ec2-ffa8-488d-8e62-ad3ceb072571")
+	)
+	(pad "1" thru_hole circle
+		(at -21.175 5.26)
+		(size 3.2 3.2)
+		(drill 1.6)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "839b8c2f-deed-4b0c-8b19-19d1ebdf8787")
+	)
+	(pad "2" thru_hole circle
+		(at -8.175 12.5)
+		(size 3.2 3.2)
+		(drill 1.6)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "43a832da-f96a-4fd3-9e52-d9bd157fdf72")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/3dmodels/SW_V_SimRoller_Bottom.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

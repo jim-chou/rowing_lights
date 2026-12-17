@@ -47,7 +47,7 @@ Every tool call sends the whole conversation again (about 190,000 tokens on aver
 - "visa" in a PCB request means **vias** (autocorrect).
 - The boards are drop-in replacements for the RowKraft light's board, in RowKraft's enclosure. The $35 target is for the board alone.
 
-- **Edge zone (d18650):** every part's courtyard stays at least 4 mm from the two long edges, x 4.8–51.8 (`design.json`, `edge_keepout`). DRC does not check it: check the courtyards after placing or moving a part. The cell holder BT1 (x 4.76) is the only one past it, on purpose (FID2 moved inside on 2026-12-12, DL-27). The top and bottom edges have no such zone: the USB-C mouths sit flush with the top edge.
+- **Edge zone (d18650):** every part's courtyard stays at least 4 mm from the two long edges, x 4.8–51.8 (`design.json`, `edge_keepout`). DRC does not check it: check the courtyards after placing or moving a part. Past it on purpose: the cell holder BT1 (x 4.76), and since 2026-12-17 the USB-C sockets in the top corners, J1 (x 44.06–54.94) and J2 (x 3.87–14.73), placed as on bowstern_smt (DL-31). The top and bottom edges have no such zone: the USB-C mouths sit flush with the top edge.
 
 ## Variants
 

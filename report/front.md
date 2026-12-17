@@ -66,4 +66,4 @@ Parts and prices are for one board, at the price when buying for 10, before ship
 
 <!-- after delivery table -->
 
-**How firm the costs are.** Only the 10-board prices before shipping are quoted. The rest are estimates from the cost model (assumptions in the 18650 cell design's section), with a brokerage allowance that may not be charged. The 18650 board's row adds two resistors chosen after its quote and uses a slightly lower bare-board price. Conformal coating and the Beacon enclosure are not included.
+**How firm the costs are.** Only the 10-board prices before shipping are quoted. The rest are estimates from the cost model (assumptions in the 18650 cell design's section), with a brokerage allowance that may not be charged. The 18650 board's row uses a slightly lower bare-board price than its quote. Conformal coating and the Beacon enclosure are not included.

@@ -8,8 +8,8 @@
 		(title "Bow Light Dual-Side Navigation Beacon")
 		(date "2026-12-08")
 		(rev "2.0")
-		(comment 1 "B.Cu (PORT): 12x red 2835 (D4-D9, D12-D17), 4x white 3000K (D24-D27), USB-C J1/J2")
-		(comment 2 "F.Cu (STBD): 3x green (D1-D3), 4x white 3000K (D20-D23), SW1, jumpers J3/J4, BT1")
+		(comment 1 "B.Cu (PORT): 12x red (D4-D9, D12-D17), 4x white (D24-D27), USB J1, J2, J5")
+		(comment 2 "F.Cu (STBD): 3x green (D1-D3), 4x white (D20-D23), SW1, SW3, J3, BT1")
 		(comment 3 "IP2312U charger, XB5352A protection, reverse polarity, 2x TPS61165, mode control")
 		(comment 4 "55mm x 109mm x 1.6mm 2-Layer PCB")
 	)
@@ -1872,6 +1872,348 @@
 						)
 					)
 					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Connector:USB_B"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at -5.08 11.43 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "USB_B"
+				(at -5.08 8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 3.81 -1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 3.81 -1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "USB Type B connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector USB"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "USB*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "USB_B_0_1"
+				(rectangle
+					(start -5.08 -7.62)
+					(end 5.08 7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -4.064 4.318) (xy -2.286 4.318) (xy -2.286 5.715) (xy -2.667 6.096) (xy -3.683 6.096) (xy -4.064 5.715)
+						(xy -4.064 4.318)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -3.81 5.588)
+					(end -2.54 4.572)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center -3.81 2.159)
+					(radius 0.635)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -3.175 2.159) (xy -2.54 2.159) (xy -1.27 3.429) (xy -0.635 3.429)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 2.159) (xy -1.905 2.159) (xy -1.27 0.889) (xy 0 0.889)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.905 2.159) (xy 0.635 2.159)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center -0.635 3.429)
+					(radius 0.381)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start -0.127 -7.62)
+					(end 0.127 -6.858)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 0.254 1.27)
+					(end -0.508 0.508)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 2.794) (xy 0.635 1.524) (xy 1.905 2.159) (xy 0.635 2.794)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start 5.08 4.953)
+					(end 4.318 5.207)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 5.08 -0.127)
+					(end 4.318 0.127)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 5.08 -2.667)
+					(end 4.318 -2.413)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "USB_B_1_1"
+				(pin power_out line
+					(at 7.62 5.08 180)
+					(length 2.54)
+					(name "VBUS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 7.62 -2.54 180)
+					(length 2.54)
+					(name "D-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "D+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 0 -10.16 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -2.54 -10.16 90)
+					(length 2.54)
+					(name "Shield"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "SH"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4596,7 +4938,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Switch:SW_SPDT"
+		(symbol "Switch:SW_SPST"
 			(pin_names
 				(offset 0)
 				(hide yes)
@@ -4607,7 +4949,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "SW"
-				(at 0 5.08 0)
+				(at 0 3.175 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -4616,8 +4958,8 @@
 					)
 				)
 			)
-			(property "Value" "SW_SPDT"
-				(at 0 -5.08 0)
+			(property "Value" "SW_SPST"
+				(at 0 -2.54 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -4638,17 +4980,6 @@
 				)
 			)
 			(property "Datasheet" ""
-				(at 0 -7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Switch, single pole double throw"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4659,7 +4990,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "switch single-pole double-throw spdt ON-ON"
+			(property "Description" "Single Pole Single Throw (SPST) switch"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4670,10 +5001,21 @@
 					)
 				)
 			)
-			(symbol "SW_SPDT_0_1"
+			(property "ki_keywords" "switch lever"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "SW_SPST_0_0"
 				(circle
 					(center -2.032 0)
-					(radius 0.4572)
+					(radius 0.508)
 					(stroke
 						(width 0)
 						(type default)
@@ -4684,8 +5026,7 @@
 				)
 				(polyline
 					(pts
-						(xy -1.651 0.254)
-						(xy 1.651 2.286)
+						(xy -1.524 0.254) (xy 1.524 1.778)
 					)
 					(stroke
 						(width 0)
@@ -4696,19 +5037,8 @@
 					)
 				)
 				(circle
-					(center 2.032 2.54)
-					(radius 0.4572)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 2.032 -2.54)
-					(radius 0.4572)
+					(center 2.032 0)
+					(radius 0.508)
 					(stroke
 						(width 0)
 						(type default)
@@ -4718,20 +5048,9 @@
 					)
 				)
 			)
-			(symbol "SW_SPDT_1_1"
-				(rectangle
-					(start -3.175 3.81)
-					(end 3.175 -3.81)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
+			(symbol "SW_SPST_1_1"
 				(pin passive line
-					(at 5.08 2.54 180)
+					(at -5.08 0 0)
 					(length 2.54)
 					(name "A"
 						(effects
@@ -4749,7 +5068,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 0 0)
+					(at 5.08 0 180)
 					(length 2.54)
 					(name "B"
 						(effects
@@ -4759,24 +5078,6 @@
 						)
 					)
 					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 -2.54 180)
-					(length 2.54)
-					(name "C"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -8179,12 +8480,6 @@
 		(uuid "db7a1248-57fa-48e8-b5bd-c5acc98f8831")
 	)
 	(junction
-		(at 292.1 229.87)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "de31375a-33c9-4ec6-9016-58125b0c44c6")
-	)
-	(junction
 		(at 25.4 76.2)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8322,10 +8617,6 @@
 	(no_connect
 		(at 373.38 175.26)
 		(uuid "263b2a3d-cf74-4982-b7b8-5ba906009171")
-	)
-	(no_connect
-		(at 149.86 50.8)
-		(uuid "6e020091-3993-47c7-8c79-1d8073a650ef")
 	)
 	(wire
 		(pts
@@ -8689,17 +8980,6 @@
 			(type default)
 		)
 		(uuid "0e6111db-083e-4f1b-a22c-b67a194209cb")
-	)
-	(wire
-		(pts
-			(xy 373.38 185.42)
-			(xy 373.38 179.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0ea9c746-ceb2-4e26-95ac-86035f8f247c")
 	)
 	(wire
 		(pts
@@ -9187,8 +9467,7 @@
 	)
 	(wire
 		(pts
-			(xy 287.02 229.87)
-			(xy 299.72 229.87)
+			(xy 292.1 229.87) (xy 299.72 229.87)
 		)
 		(stroke
 			(width 0)
@@ -9283,17 +9562,6 @@
 			(type default)
 		)
 		(uuid "3c39d75a-09e0-44f9-a513-111f2cd898cf")
-	)
-	(wire
-		(pts
-			(xy 238.76 30.48)
-			(xy 238.76 33.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3c73fbdc-b9e4-4b80-b3e7-65b00b200f14")
 	)
 	(wire
 		(pts
@@ -9638,17 +9906,6 @@
 	)
 	(wire
 		(pts
-			(xy 287.02 217.17)
-			(xy 292.1 217.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "538d1a53-a794-44ee-94c3-79310ac06f49")
-	)
-	(wire
-		(pts
 			(xy 177.8 50.8)
 			(xy 180.34 50.8)
 		)
@@ -9756,17 +10013,6 @@
 			(type default)
 		)
 		(uuid "591b2ba2-ad3c-4a05-b57e-27153ad6d683")
-	)
-	(wire
-		(pts
-			(xy 287.02 232.41)
-			(xy 287.02 234.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5b94e55c-ba76-4431-9491-9d33189d4af0")
 	)
 	(wire
 		(pts
@@ -11156,8 +11402,7 @@
 	)
 	(wire
 		(pts
-			(xy 373.38 179.07)
-			(xy 386.08 179.07)
+			(xy 379.73 179.07) (xy 386.08 179.07)
 		)
 		(stroke
 			(width 0)
@@ -11571,17 +11816,6 @@
 			(type default)
 		)
 		(uuid "d316f290-3b29-4633-97f0-243cc239dc96")
-	)
-	(wire
-		(pts
-			(xy 287.02 224.79)
-			(xy 287.02 227.33)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d3729202-fe83-4778-80e3-cbd4788b2328")
 	)
 	(wire
 		(pts
@@ -12036,8 +12270,8 @@
 	)
 	(wire
 		(pts
-			(xy 337.82 209.55)
-			(xy 337.82 212.09)
+			(xy 337.82 217.17)
+			(xy 337.82 219.71)
 		)
 		(stroke
 			(width 0)
@@ -12264,7 +12498,7 @@
 		)
 		(uuid "36caa949-9b3f-4e5f-ad70-a8611f40f7a7")
 	)
-	(text "Button: SW1 power (PWR_BTN)"
+	(text "Button: SW1 bow/stern (PWR_BTN)"
 		(at 25.4 93.98 0)
 		(effects
 			(font
@@ -12429,7 +12663,7 @@
 		)
 		(uuid "ca083a7b-f0d7-4d74-93b1-fafa32ae058e")
 	)
-	(text "U5C inverts STERN_EN to NAV_EN. U5D is spare (input grounded).\nReset squaring: U5E + U5F turn PWR_CLR into a fast clear edge for U6."
+	(text "U5B makes STERN_EN from MODE_SEL; U5C inverts it to NAV_EN. U5D: U6 power-on reset.\nCut-off latch: U5E + U5F hold PWR_OFF high (Q6 off) after U9 pulls PWR_CLR low."
 		(at 121.92 64.26 0)
 		(effects
 			(font
@@ -12451,8 +12685,8 @@
 		)
 		(uuid "e35ebb0e-b98b-45a7-aa24-d4e22761522e")
 	)
-	(text "Mode control: SW1 toggles U6, which switches VLED through Q6; U9 clears it below 3.0 V at VBAT\n(U9 VIN is taken behind Q2, so a reversed cell cannot pull it below GND).\nMODE JUMPER: cap on J4 2-3 = stern. Cap on 1-2 (VBAT) = nav; no cap = nav too, through R21.\nU5B makes STERN_EN (white), U5C inverts it to NAV_EN (red + green). R45, R46: limit a short at J4, J3 pin 1."
-		(at 281.94 160.02 0)
+	(text "Power: lever SW3 (COM to VBAT, NO to VSW; its NC terminal is not connected) feeds Q6's source; R45 bleeds VSW. Below 3.0 V at VBAT,\nU9 pulls PWR_CLR low and latch U5E + U5F sets PWR_OFF (Q6 off); R23 holds it, C13 from VSW (through R47) frees it.\n(U9 VIN is taken behind Q2, so a reversed cell cannot pull it below GND.)\nMode: SW1 toggles U6 (~Q = MODE_SEL, high = bow); at power-up C11, R21 and U5D clear U6 to bow.\nU5B makes STERN_EN (white), U5C inverts it to NAV_EN (red + green). R46: limits a short at J3 pin 1.\nU5 and U6 run on VLOGIC (D38 from VBAT, C27): a knock on the cell contact cannot reset the mode."
+		(at 281.94 162.56 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12502,7 +12736,7 @@
 		)
 		(uuid "02bfbc1a-f6fa-4906-a6f1-1f7618a8f9db")
 	)
-	(label "VBAT"
+	(label "PWR_CLR_S"
 		(at 330.2 196.85 0)
 		(effects
 			(font
@@ -12652,7 +12886,7 @@
 		)
 		(uuid "18bfe301-4df4-4dba-ae7f-5f84e06fe179")
 	)
-	(label "VBAT"
+	(label "VLOGIC"
 		(at 114.3 29.21 0)
 		(effects
 			(font
@@ -12802,16 +13036,6 @@
 		)
 		(uuid "35812ea2-c974-400b-a70e-6abab994758b")
 	)
-	(label "GND"
-		(at 287.02 234.95 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "369655b6-cd54-40db-8fda-1161872e2b2b")
-	)
 	(label "STERN_EN"
 		(at 129.54 148.59 180)
 		(effects
@@ -12912,7 +13136,7 @@
 		)
 		(uuid "499061de-9245-4fa2-952e-204a5cc0ddfe")
 	)
-	(label "VBAT"
+	(label "VLOGIC"
 		(at 393.7 224.79 0)
 		(effects
 			(font
@@ -12982,7 +13206,7 @@
 		)
 		(uuid "5dece8b5-ab92-415f-ae78-37094766f589")
 	)
-	(label "PWR_N"
+	(label "PWR_OFF"
 		(at 379.73 179.07 0)
 		(effects
 			(font
@@ -13022,17 +13246,7 @@
 		)
 		(uuid "628d6078-6ed8-45cd-ace8-f0813d80e169")
 	)
-	(label "GND"
-		(at 238.76 33.02 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "62bcf2df-6144-44f4-b61e-67de4cd48020")
-	)
-	(label "GND"
+	(label "MODE_SEL"
 		(at 132.08 50.8 180)
 		(effects
 			(font
@@ -13142,8 +13356,8 @@
 		)
 		(uuid "6ecb1be4-dea0-4540-acaf-325a23513e13")
 	)
-	(label "GND"
-		(at 337.82 212.09 0)
+	(label "VSW"
+		(at 337.82 219.71 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13322,7 +13536,7 @@
 		)
 		(uuid "8bde5fa8-712b-4507-a067-8d778c3added")
 	)
-	(label "VBAT"
+	(label "VSW"
 		(at 393.7 163.83 0)
 		(effects
 			(font
@@ -13422,7 +13636,7 @@
 		)
 		(uuid "93fa9f87-c0ac-459a-a9b6-6e6ce81b554b")
 	)
-	(label "PWR_N"
+	(label "MODE_SEL"
 		(at 345.44 175.26 180)
 		(effects
 			(font
@@ -13432,7 +13646,7 @@
 		)
 		(uuid "94fee7fc-ca3f-4ce3-8f83-123e9ab1ba6c")
 	)
-	(label "MODE_SEL"
+	(label "MODE_POR"
 		(at 292.1 229.87 270)
 		(effects
 			(font
@@ -13672,7 +13886,7 @@
 		)
 		(uuid "bd871a19-d1ea-459c-87ff-d27d2e0415b7")
 	)
-	(label "VBAT"
+	(label "VSW"
 		(at 403.86 187.96 180)
 		(effects
 			(font
@@ -13682,7 +13896,7 @@
 		)
 		(uuid "c0185a2a-9d73-457b-b00c-c87dfec30aec")
 	)
-	(label "VBAT"
+	(label "VLOGIC"
 		(at 292.1 217.17 0)
 		(effects
 			(font
@@ -13692,7 +13906,7 @@
 		)
 		(uuid "c049fd3f-709a-484d-9973-68573e7ec20d")
 	)
-	(label "STERN_EN"
+	(label "MODE_RST"
 		(at 337.82 228.6 0)
 		(effects
 			(font
@@ -13702,7 +13916,7 @@
 		)
 		(uuid "c0c24dcb-392e-49e5-bd22-0cb9eab61b2c")
 	)
-	(label "VBAT"
+	(label "VLOGIC"
 		(at 363.22 165.1 0)
 		(effects
 			(font
@@ -13772,7 +13986,7 @@
 		)
 		(uuid "ce9e44ad-0097-44a9-a1f0-f547c90d3e1b")
 	)
-	(label "VBAT"
+	(label "VLOGIC"
 		(at 292.1 168.91 0)
 		(effects
 			(font
@@ -13862,7 +14076,7 @@
 		)
 		(uuid "dc132c37-7597-4964-9af7-51c0e78987e3")
 	)
-	(label "PWR_CLR_S"
+	(label "MODE_RST"
 		(at 355.6 193.04 180)
 		(effects
 			(font
@@ -14313,122 +14527,6 @@
 			(project "boatlight"
 				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
 					(reference "D26")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x03")
-		(at 281.94 229.87 0)
-		(mirror y)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "02eb1aa2-777c-4f2b-af3b-01536017e262")
-		(property "Reference" "J4"
-			(at 281.94 220.98 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Mode jumper"
-			(at 278.5 223.52 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "bow_light_fp:PinHeader_1x03_XKB_P2.00_RightAngle_SMD"
-			(at 281.94 229.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 281.94 229.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 281.94 229.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C917590"
-			(at 281.94 229.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "X4611WRS-03I-C40D28"
-			(at 281.94 229.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "XKB Connection"
-			(at 281.94 229.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(body_style 1)
-		(in_pos_files yes)
-		(pin "1"
-			(uuid "e89e369c-5785-4ea7-981b-c8a2b42db430")
-		)
-		(pin "2"
-			(uuid "faaaaf7d-7592-4c7c-a79a-23ef448d094c")
-		)
-		(pin "3"
-			(uuid "8b970fe6-450d-4c9c-ab27-2c4cb7ed488c")
-		)
-		(instances
-			(project "boatlight"
-				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
-					(reference "J4")
 					(unit 1)
 				)
 			)
@@ -16082,7 +16180,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 299.72 236.22 0)
+		(at 292.1 223.52 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -16090,7 +16188,7 @@
 		(dnp no)
 		(uuid "1e36d8c1-47e3-47c6-a051-26ec3495b912")
 		(property "Reference" "C11"
-			(at 300.355 233.68 0)
+			(at 292.735 220.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16101,7 +16199,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 300.355 238.76 0)
+			(at 292.735 226.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16112,7 +16210,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 299.72 236.22 0)
+			(at 292.1 223.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16123,7 +16221,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 299.72 236.22 0)
+			(at 292.1 223.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16134,7 +16232,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 299.72 236.22 0)
+			(at 292.1 223.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16145,7 +16243,7 @@
 			)
 		)
 		(property "LCSC" "C49678"
-			(at 299.72 236.22 0)
+			(at 292.1 223.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16156,7 +16254,7 @@
 			)
 		)
 		(property "MPN" "CC0805KRX7R9BB104"
-			(at 299.72 236.22 0)
+			(at 292.1 223.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16167,7 +16265,7 @@
 			)
 		)
 		(property "Manufacturer" "YAGEO"
-			(at 299.72 236.22 0)
+			(at 292.1 223.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20229,7 +20327,7 @@
 	)
 	(symbol
 		(lib_id "74xx:74HC14")
-		(at 314.96 228.6 0)
+		(at 142.24 50.8 0)
 		(unit 2)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -20237,7 +20335,7 @@
 		(dnp no)
 		(uuid "63fa1bdf-6d96-41a2-b4b6-4777e0101216")
 		(property "Reference" "U5"
-			(at 314.96 223.52 0)
+			(at 142.24 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20247,7 +20345,7 @@
 			)
 		)
 		(property "Value" "74HC14"
-			(at 314.96 233.68 0)
+			(at 142.24 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20257,7 +20355,7 @@
 			)
 		)
 		(property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
-			(at 314.96 228.6 0)
+			(at 142.24 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20268,7 +20366,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.ti.com/lit/gpn/sn74HC14"
-			(at 314.96 228.6 0)
+			(at 142.24 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20279,7 +20377,7 @@
 			)
 		)
 		(property "Description" "Hex inverter schmitt trigger"
-			(at 314.96 228.6 0)
+			(at 142.24 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20290,7 +20388,7 @@
 			)
 		)
 		(property "LCSC" "C5605"
-			(at 314.96 228.6 0)
+			(at 142.24 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20301,7 +20399,7 @@
 			)
 		)
 		(property "MPN" "74HC14D,653"
-			(at 314.96 228.6 0)
+			(at 142.24 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20312,7 +20410,7 @@
 			)
 		)
 		(property "Manufacturer" "Nexperia"
-			(at 314.96 228.6 0)
+			(at 142.24 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23582,83 +23680,6 @@
 			(project "boatlight"
 				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
 					(reference "FID6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 238.76 30.48 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "99335bef-92ec-42e6-9e1a-392d4286eb75")
-		(property "Reference" "#PWR04"
-			(at 238.76 28.575 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 238.76 26.67 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 238.76 30.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 238.76 30.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 238.76 30.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(body_style 1)
-		(in_pos_files yes)
-		(pin "1"
-			(uuid "252b8e83-2479-4890-b8af-fc0fd200616d")
-		)
-		(instances
-			(project "boatlight"
-				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
-					(reference "#PWR04")
 					(unit 1)
 				)
 			)
@@ -28815,7 +28836,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 337.82 205.74 0)
+		(at 337.82 213.36 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -28823,7 +28844,7 @@
 		(dnp no)
 		(uuid "de3696f2-9b9c-4692-b4df-5cf2a98758b1")
 		(property "Reference" "C13"
-			(at 338.455 203.2 0)
+			(at 338.455 210.82 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28834,7 +28855,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 338.455 208.28 0)
+			(at 338.455 215.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28845,7 +28866,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 337.82 205.74 0)
+			(at 337.82 213.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28856,7 +28877,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 337.82 205.74 0)
+			(at 337.82 213.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28867,7 +28888,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 337.82 205.74 0)
+			(at 337.82 213.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28878,7 +28899,7 @@
 			)
 		)
 		(property "LCSC" "C49678"
-			(at 337.82 205.74 0)
+			(at 337.82 213.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28889,7 +28910,7 @@
 			)
 		)
 		(property "MPN" "CC0805KRX7R9BB104"
-			(at 337.82 205.74 0)
+			(at 337.82 213.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28900,7 +28921,7 @@
 			)
 		)
 		(property "Manufacturer" "YAGEO"
-			(at 337.82 205.74 0)
+			(at 337.82 213.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29117,7 +29138,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 292.1 223.52 0)
+		(at 299.72 236.22 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -29125,7 +29146,7 @@
 		(dnp no)
 		(uuid "e244adc5-c0c9-4609-a56d-d51ed8c471a5")
 		(property "Reference" "R21"
-			(at 294.132 223.52 90)
+			(at 301.752 236.22 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -29135,7 +29156,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 292.1 223.52 90)
+			(at 299.72 236.22 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -29145,7 +29166,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 292.1 223.52 0)
+			(at 299.72 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29156,7 +29177,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 292.1 223.52 0)
+			(at 299.72 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29167,7 +29188,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 292.1 223.52 0)
+			(at 299.72 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29178,7 +29199,7 @@
 			)
 		)
 		(property "LCSC" "C149504"
-			(at 292.1 223.52 0)
+			(at 299.72 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29189,7 +29210,7 @@
 			)
 		)
 		(property "MPN" "0805W8F1003T5E"
-			(at 292.1 223.52 0)
+			(at 299.72 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29200,7 +29221,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
-			(at 292.1 223.52 0)
+			(at 299.72 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30050,7 +30071,7 @@
 	)
 	(symbol
 		(lib_id "74xx:74HC14")
-		(at 142.24 50.8 0)
+		(at 314.96 228.6 0)
 		(unit 4)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -30058,7 +30079,7 @@
 		(dnp no)
 		(uuid "f2a2d1ee-55ee-4db5-9179-cb81c7175782")
 		(property "Reference" "U5"
-			(at 142.24 45.72 0)
+			(at 314.96 223.52 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -30068,7 +30089,7 @@
 			)
 		)
 		(property "Value" "74HC14"
-			(at 142.24 55.88 0)
+			(at 314.96 233.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -30078,7 +30099,7 @@
 			)
 		)
 		(property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
-			(at 142.24 50.8 0)
+			(at 314.96 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30089,7 +30110,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.ti.com/lit/gpn/sn74HC14"
-			(at 142.24 50.8 0)
+			(at 314.96 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30100,7 +30121,7 @@
 			)
 		)
 		(property "Description" "Hex inverter schmitt trigger"
-			(at 142.24 50.8 0)
+			(at 314.96 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30111,7 +30132,7 @@
 			)
 		)
 		(property "LCSC" "C5605"
-			(at 142.24 50.8 0)
+			(at 314.96 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30122,7 +30143,7 @@
 			)
 		)
 		(property "MPN" "74HC14D,653"
-			(at 142.24 50.8 0)
+			(at 314.96 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30133,7 +30154,7 @@
 			)
 		)
 		(property "Manufacturer" "Nexperia"
-			(at 142.24 50.8 0)
+			(at 314.96 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30310,7 +30331,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 287.02 220.98 0)
+		(at 370.84 215.9 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -30318,7 +30339,7 @@
 		(dnp no)
 		(uuid "f440ed49-5210-423c-853d-fbba146a72e1")
 		(property "Reference" "R45"
-			(at 289.052 220.98 90)
+			(at 372.872 215.9 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -30327,8 +30348,8 @@
 				)
 			)
 		)
-		(property "Value" "220R"
-			(at 287.02 220.98 90)
+		(property "Value" "100k"
+			(at 370.84 215.9 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -30338,7 +30359,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 287.02 220.98 0)
+			(at 370.84 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30349,7 +30370,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 287.02 220.98 0)
+			(at 370.84 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30360,7 +30381,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 287.02 220.98 0)
+			(at 370.84 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30370,8 +30391,8 @@
 				)
 			)
 		)
-		(property "LCSC" "C17557"
-			(at 287.02 220.98 0)
+		(property "LCSC" "C149504"
+			(at 370.84 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30381,8 +30402,8 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F2200T5E"
-			(at 287.02 220.98 0)
+		(property "MPN" "0805W8F1003T5E"
+			(at 370.84 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30393,7 +30414,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
-			(at 287.02 220.98 0)
+			(at 370.84 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31126,6 +31147,863 @@
 			)
 		)
 	)
+	(label "STERN_EN" (at 149.86 50.8 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e8421efc-8a00-41d4-8343-a4ae01f5589b"))
+	(wire (pts (xy 373.38 185.42) (xy 377.19 185.42)) (stroke (width 0) (type default)) (uuid "e2d4e8ee-acb1-4908-b161-17c506914492"))
+	(label "MODE_SEL" (at 377.19 185.42 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b79adf0b-a631-4f77-acb5-59b164741764"))
+	(label "PWR_OFF" (at 177.8 41.91 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a599e584-5e87-47f3-8f6a-1fd90fdf6015"))
+	(symbol
+		(lib_id "Switch:SW_SPST")
+		(at 360.68 213.36 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ed39adfd-56e6-40c7-9aa3-b079afd92630")
+		(property "Reference" "SW3"
+			(at 355.6 205.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "V-154-1C25"
+			(at 355.6 208.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "bow_light_fp:SW_Vsize_Flat_Bottom"
+			(at 360.68 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 360.68 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" ""
+			(at 360.68 213.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "V-154-1C25"
+			(at 360.68 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "Omron"
+			(at 360.68 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "LCSC" "C5123508"
+			(at 360.68 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "e7e3f3c4-01d3-49da-bb3b-4060153fd4e5")
+		)
+		(pin "2"
+			(uuid "b36dd62f-7ced-4a08-962d-4961c3b4e42e")
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "SW3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 355.6 213.36) (xy 353.06 213.36)) (stroke (width 0) (type default)) (uuid "cfd91117-bdbf-4f7c-8848-6cbd99b3da22"))
+	(label "VBAT" (at 353.06 213.36 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "d1117f00-6891-4120-9c0f-c68b141a3855"))
+	(wire (pts (xy 365.76 210.82) (xy 375.92 210.82)) (stroke (width 0) (type default)) (uuid "355d60cb-51c5-47e6-8fa9-7559b99f9e47"))
+	(label "VSW" (at 375.92 210.82 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3ed1736b-1db3-48b8-845f-a94208b8346e"))
+	(wire (pts (xy 370.84 210.82) (xy 370.84 212.09)) (stroke (width 0) (type default)) (uuid "1ba032e1-e2f0-42b5-afa8-924ae33ee592"))
+	(junction (at 370.84 210.82) (diameter 0) (color 0 0 0 0) (uuid "6f6d719f-84c6-465c-824f-907a46b5a03d"))
+	(wire (pts (xy 370.84 219.71) (xy 370.84 222.25)) (stroke (width 0) (type default)) (uuid "000c843f-753d-4fc1-9332-edf2737ae4c7"))
+	(label "GND" (at 370.84 222.25 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "0891840d-1efc-459d-a876-dc852c4bc2bf"))
+	(symbol
+		(lib_id "Connector:USB_B")
+		(at 66.04 99.06 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "11fe5ab9-56af-4224-b12f-a2a69604feb4")
+		(property "Reference" "J5"
+			(at 60.96 89.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "USB-B"
+			(at 64.77 89.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "bow_light_fp:USB_B_OST_USB-B1HSxx_Horizontal_Trimmed"
+			(at 66.04 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 66.04 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" ""
+			(at 66.04 99.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "292304-1"
+			(at 66.04 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "TE Connectivity"
+			(at 66.04 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "LCSC" "C86462"
+			(at 66.04 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "7d88ff00-1597-4d7d-994b-c1f1d689756b")
+		)
+		(pin "2"
+			(uuid "377a544f-e78a-4224-8bcd-5830874fbf1d")
+		)
+		(pin "3"
+			(uuid "d28727c8-3851-420d-8a63-1752a66c22af")
+		)
+		(pin "4"
+			(uuid "3b30dc4b-d114-4f2f-a14a-1182c0a03e88")
+		)
+		(pin "SH"
+			(uuid "7318d5ec-a6f7-4069-a512-a2ae227a2403")
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "J5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 73.66 93.98) (xy 90.17 93.98)) (stroke (width 0) (type default)) (uuid "55594254-fee0-4b40-b417-4a1430101ac4"))
+	(label "VBUS_J5" (at 74.93 93.98 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7e858b6c-8132-4d55-877d-c2e7953f8fed"))
+	(no_connect (at 73.66 99.06) (uuid "e936e5cf-64da-4cac-bf9b-e9aea1fbb4b8"))
+	(no_connect (at 73.66 101.6) (uuid "ecc7e91c-9a18-42a6-b93d-b8875d93b020"))
+	(wire (pts (xy 63.5 109.22) (xy 66.04 109.22)) (stroke (width 0) (type default)) (uuid "190a4dde-008c-4283-9184-624d9d5950e7"))
+	(label "GND" (at 66.04 109.22 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9af03cbf-b0a2-4847-9090-5538e89751ec"))
+	(wire (pts (xy 97.79 93.98) (xy 100.33 93.98)) (stroke (width 0) (type default)) (uuid "52425b25-a4fd-48c1-92e0-6c72d97aeaf4"))
+	(label "VBUS" (at 100.33 93.98 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "8d052ecd-b4b8-45f3-a07b-6fff8a8fe3b9"))
+	(text "USB-B in: J5 (fitted by hand), D37 SS54 OR,\nno CC resistors, data pins open" (exclude_from_sim no) (at 78.74 104.14 0) (effects (font (size 1.27 1.27) (italic yes)) (justify left bottom)) (uuid "0f25e471-61bd-4dda-9b00-1e8c2bb5e6e5"))
+	(symbol
+		(lib_id "Device:D")
+		(at 93.98 93.98 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "524b38a6-0c5d-421e-a227-15a87cd7bd1f")
+		(property "Reference" "D37"
+			(at 93.98 96.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Schottky 40V 5A"
+			(at 93.98 91.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SMA"
+			(at 93.98 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 93.98 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Diode"
+			(at 93.98 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" "D"
+			(at 93.98 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 93.98 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22452"
+			(at 93.98 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SS54"
+			(at 93.98 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "MDD(Microdiode Semiconductor)"
+			(at 93.98 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(body_style 1)
+		(in_pos_files yes)
+		(pin "2"
+			(uuid "9f4cc9a5-cacd-4793-8a5b-11910d315cfa")
+		)
+		(pin "1"
+			(uuid "4f82d8a6-57df-408e-9f7b-c0ef102e71f8")
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "D37")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 337.82 205.74 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c45e89df-e567-47e8-afc4-23eac8691963")
+		(property "Reference" "R47"
+			(at 339.852 205.74 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 337.82 205.74 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 337.82 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 337.82 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 337.82 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17513"
+			(at 337.82 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1001T5E"
+			(at 337.82 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 337.82 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(body_style 1)
+		(in_pos_files yes)
+		(pin "1"
+			(uuid "5503e409-773f-4d0a-9cb6-3d5a5d1ec708")
+		)
+		(pin "2"
+			(uuid "e2cbc02e-d0cf-4fb9-9c9c-c3bdb4bccd13")
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "R47")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 365.76 224.79 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5fc184b8-c91a-4b48-854e-4f03845e684d")
+		(property "Reference" "D38"
+			(at 365.76 227.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Schottky 40V"
+			(at 365.76 222.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 365.76 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 365.76 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Diode"
+			(at 365.76 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" "D"
+			(at 365.76 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 365.76 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C7420360"
+			(at 365.76 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SD103AWS"
+			(at 365.76 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "hongjiacheng"
+			(at 365.76 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(body_style 1)
+		(in_pos_files yes)
+		(pin "2"
+			(uuid "ea84e5e0-7c08-4f7e-a5c1-b7555e2688b6")
+		)
+		(pin "1"
+			(uuid "51e90bac-958e-428a-8f30-9e8ac7726ddf")
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "D38")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 375.92 228.6 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "56b4bd7c-aeed-4741-a732-406a0e8b99dc")
+		(property "Reference" "C27"
+			(at 376.555 226.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1uF"
+			(at 376.555 231.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 375.92 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 375.92 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 375.92 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C28323"
+			(at 375.92 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21B105KBFNNNE"
+			(at 375.92 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 375.92 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(body_style 1)
+		(in_pos_files yes)
+		(pin "1"
+			(uuid "3ff144c0-171c-4fc5-8577-34a91bfcaf45")
+		)
+		(pin "2"
+			(uuid "880c5bab-436c-49e0-82ef-1528c8421135")
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "C27")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 369.57 224.79) (xy 375.92 224.79)) (stroke (width 0) (type default)) (uuid "06b1d3cc-9478-4521-8cb3-cffc16379a6f"))
+	(wire (pts (xy 375.92 224.79) (xy 386.08 224.79)) (stroke (width 0) (type default)) (uuid "36fcd66d-7c90-442d-b8ea-4ef5a16f196f"))
+	(wire (pts (xy 375.92 232.41) (xy 386.08 232.41)) (stroke (width 0) (type default)) (uuid "962df870-39a7-4756-b52a-83cca9afa107"))
+		(junction
+		(at 386.08 224.79)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "42d1b1da-d9ea-4b20-bc52-79b9e9eaf141")
+	)
+
+		(junction
+		(at 386.08 232.41)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "426cef44-e782-41b6-90c5-ecf4789e49aa")
+	)
+
+	(label "VBAT" (at 361.95 224.79 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "b5fe113e-8f68-4503-b649-7672027a4ee0"))
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 386.08 224.79 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ea1ad451-7417-42d7-b427-d2088d4bd41b")
+		(property "Reference" "#PWR09"
+			(at 386.08 222.885 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 385.12 220.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 386.08 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 386.08 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 386.08 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(body_style 1)
+		(in_pos_files yes)
+		(pin "1"
+			(uuid "af2b0d18-74f8-40f3-bd5a-2d16e58d224e")
+		)
+		(instances
+			(project "boatlight"
+				(path "/786104c7-00db-492b-8d5b-85e0b831bdb8"
+					(reference "#PWR09")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 365.76 213.36) (xy 365.76 210.82)) (stroke (width 0) (type default)) (uuid "31799d06-1584-45ea-b132-db7653b109b1"))
 	(embedded_fonts no)
 	(sheet_instances
 		(path "/"
