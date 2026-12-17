@@ -44,4 +44,3 @@ An earlier read, before the top-side choice, showed a PCB price of $11.20 (engin
 ## Notes
 
 - Battery is not in the quote (not on the assembly BOM).
-- `quote_lines.json` not written: it is a per-line cost file that the main session should write from the Components table above if the cost model needs it.
