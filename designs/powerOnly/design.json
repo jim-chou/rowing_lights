@@ -6,12 +6,12 @@
   "status": "Rev B, 2026-12-16: power-bank circuit. ERC 0 errors; DRC, unconnected and parity all 0. Switching, loads, charging and run time simulated with generated models, without the PD messages. Quoted at JLCPCB 2026-12-16 ($183.56 for 10 assembled boards). Not built.",
   "boards": ["board"],
   "battery": {
-    "part": "Sensor Maestros smLiPo-603450 LiPo pouch, 3.7 V 1100 mAh, about 51 x 34 x 6 mm, OV/UV protected, Molex 51021 lead",
-    "price": 7.98,
+    "part": "YDL Battery YDL603450 LiPo pouch, 3.7 V 1200 mAh, 52 x 34 x 6 mm, protection board included, 50 mm lead with JST PH 2.0 plug",
+    "price": 2.40,
+    "price_breaks": {"10": 2.10, "50": 1.95, "100": 1.65},
     "shipping_base": 0.0,
     "shipping_each": 0.0,
-    "tariff": 0.0,
-    "price_note": "sensormaestros.com, $7.98 at 3 (the minimum order), $7.58 at 10, 234 in stock, 2026-12-16. Cheapest protected 603450 cell of 1000 mAh or more found in stock. The page states over-voltage and under-voltage protection, no over-current or short-circuit protection, no trip values; it states no country, so a US seller is not confirmed. TinyCircuits ASR00012, recorded before, is now listed as 40 x 30 x 8 mm and is not this size. A stand-in for costing: the board as designed holds two 18650 cells and has no socket for this lead. Shipping and any duty not known and left out."
+    "price_note": "ydlbattery.com, 2026-12-16 (chosen by the user): $2.40 at 4 (the minimum order) to 9, $2.10 at 10, $1.95 at 50, $1.65 at 100. Ships from Dongguan, China, so the model's battery duty applies. Freight is by weight at checkout: not known and left out. The page says a protection board is included; the protection values printed under its description are for another cell (602030, 300 mAh), and the linked datasheet has not been read, so the protection functions and trip values of this cell are not confirmed. A stand-in for costing: the board as designed holds two 18650 cells and has no socket for this lead."
   },
   "cost_options": {
     "One board a boat": {

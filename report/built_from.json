@@ -1,5 +1,5 @@
 {
- "pdf": "1a79c72078f00bf491e33e0e52aa98b2c383a493",
+ "pdf": "aa83f14ac72024bde68d436aac46458eeeb6744c",
  "designs": {
   "d18650": {
    "designs/d18650/combined/board.json": "f19834e7d91b7f3a87beb29af461c329645cacad",
@@ -71,9 +71,9 @@
    "designs/powerOnly/board/fab/render_usb_face.png": "258dde1525486fa44605b1693713c1dc33101381",
    "designs/powerOnly/board/kicad/powerOnly.kicad_pcb": "90878495a236cc72b2ddf242473b03a3931f73a2",
    "designs/powerOnly/board/kicad/powerOnly.kicad_sch": "066a11f658e7b3b6dc4efedfbfc1155c46d36294",
-   "designs/powerOnly/design.json": "2084ca836f9f501770a9e5f792983a5d879b74cc",
+   "designs/powerOnly/design.json": "4e82766e54c81ab4231c7841742fbcae03e71950",
    "designs/powerOnly/report/build_section.py": "6f8adb3907515274494896d41191ce58957dd7bc",
-   "designs/powerOnly/report/section.md": "42761b83f323cfe1e710a10f1204f48c1202ff84",
+   "designs/powerOnly/report/section.md": "33ef11b66410cbf8b9808c625548dc13614d02e3",
    "designs/powerOnly/sim/results_models.json": "3c15aeca7892d496ca3373629c7c7cb509133fd0",
    "designs/powerOnly/sim/results_power_path.json": "a0fe47892b41d1fb1376d8664e8f9269ed98b113"
   },
