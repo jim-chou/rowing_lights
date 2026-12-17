@@ -1,0 +1,3 @@
+(fp_lib_table
+  (lib (name "RowKraft")(type "KiCad")(uri "${KIPRJMOD}/RowKraft.pretty")(options "")(descr ""))
+)

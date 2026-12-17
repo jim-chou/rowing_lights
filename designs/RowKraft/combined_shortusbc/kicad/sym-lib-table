@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "bow_light") (type "KiCad") (uri "${KIPRJMOD}/bow_light_symbols.kicad_sym") (options "") (descr ""))
+)

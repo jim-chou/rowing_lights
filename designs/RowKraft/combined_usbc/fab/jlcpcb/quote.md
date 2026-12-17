@@ -1,5 +1,16 @@
 # JLCPCB quotes, RowKraft USB-C board (`combined_usbc`)
 
+## 2026-12-17 17:45, bare boards, 5 and 10 (JLCONE)
+
+JLCONE desktop app, signed in. Gerbers as committed (`gerbers.zip`). JLCPCB read them as 2 layers, 55 x 109 mm. Bare boards only, nothing saved to the cart. Options: FR-4, 1.6 mm, White, LeadFree HASL (JLCONE now defaults to OSP), 1 oz, tented, everything else default.
+
+| Qty | Board | Engineering fee | Surface finish | **Total** |
+| --- | --- | --- | --- | --- |
+| 5 | $2.90 | $4.00 | $1.20 | **$8.10** |
+| 10 | $5.80 | $4.00 | $1.40 | **$11.20** |
+
+Shipping UPS Express Saver (DDP) $24.82. Compared with the 99 mm `combined_shortusbc` ($3.20 and $6.30), which fits the 100 x 100 mm special offer: `../../../combined_shortusbc/fab/jlcpcb/quote.md`.
+
 ## 2026-12-14, bare boards: parts from Mouser, 10 boards
 
 For the bare boards (no assembly), every part of the USB-C build is bought in the US and fitted by hand. The bare boards are the same outline as the combined board's: $11.20 for 10 at JLCPCB, about $43 landed (`../../../combined/fab/quote.md`, 2026-12-12 13:05).
