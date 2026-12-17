@@ -34,7 +34,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.4.0"
+VERSION = "0.4.1"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -178,11 +178,11 @@ def jlcpcb_costs_md(summaries):
         landed = {n: cm.order([(bare, n)])["total"] for n in (5, 10, 20)}
         costs.append(f"| {e['name']} | " + " | ".join(f"**{d0(v)}** ({d2(v / n)} each)" for n, v in landed.items())
                      + f" | {d2(cm.board_pcb(b, 10) / 10 + cm.per_board(b))} | {d0(cm.fixed(b))} | "
-                     f"{d0(10 * cm.assembly(b))} | {d0(10 * cm.parts(b))} | {d0(cm.board_pcb(b, 10))} |")
+                     + " | ".join(f"{d0(10 * v)} ({d2(v)} each)" for v in (cm.assembly(b), cm.parts(b), cm.board_pcb(b, 10) / 10)) + " |")
         price = dict(cell=d2(cm.battery_price(alt, 10)), hand=d2(b["hand_fitted"]))
         finish.append(f"| {e['name']} | {e['parts'].format(**price)} | {e['work'].format(**price)} |")
     return (cm.table(["Board", "Landed, 5 boards", "Landed, 10 boards", "Landed, 20 boards", "Per board without fees",
-                      "Setup, order of 10", "Assembly, order of 10", "Parts, order of 10", "Bare boards, order of 10"], costs)
+                      "Setup, once per order", "Assembly, all 10 boards", "Parts, all 10 boards", "Bare boards, all 10"], costs)
             + "\n", cm.table(["Board", "Parts to buy, per board", "Work to do"], finish) + "\n")
 
 
