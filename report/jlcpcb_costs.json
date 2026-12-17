@@ -26,8 +26,8 @@
       "design": "updatedSimple",
       "board": "bowstern_smt",
       "name": "updatedSimple, bow/stern board",
-      "parts": "Lever switch and cell holder ({hand} for both). One protected 18650 cell ({cell}). One 2.54 mm jumper cap, about a cent",
-      "work": "As above, then put the cap on BOW or STERN. Without it nothing lights"
+      "parts": "Lever switch, cell holder and USB-B socket ({hand} for all three). One protected 18650 cell ({cell}). One 2.54 mm jumper cap, about a cent",
+      "work": "As above. Solder in the USB-B socket and trim its pins flush before the switch goes on, then put the cap on BOW or STERN. Without it nothing lights"
     },
     {
       "design": "powerOnly",

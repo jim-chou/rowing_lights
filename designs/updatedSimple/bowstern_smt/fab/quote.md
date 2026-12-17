@@ -1,5 +1,29 @@
 # JLCPCB quote, updatedSimple bow/stern board
 
+## 2026-12-16 23:41, with the USB-B socket J1 fitted by hand (UX-24), 10 boards
+
+Website, signed in, the same options as below. Files stamped 46f01f6: J1 is off `bom.csv` and `cpl.csv` (it stays on the board and in the schematic, not marked DNP), and the bank resistors are staggered (UX-23). 16 BOM lines, 49 parts a board; all matched, J2 ticked by hand and the page reloaded for the counting quirk. Draft "updatedSimple_bowstern_gerbers"; **nothing saved to the cart**.
+
+| Line | Price | Against 2026-12-16 23:23 |
+| --- | --- | --- |
+| PCB (engineering $4.00, finish $1.50, board $7.50) | $13.00 | |
+| Setup fee | $51.50 | |
+| Stencil (two sides) | $16.54 | |
+| Components (16 items) | $46.03 | -$4.67 |
+| Feeders loading (16 x $1.55) | $24.80 | |
+| SMT assembly | $2.19 | |
+| Packaging | $0.52 | |
+| Special components fee (J2) | $0.30 | |
+| **Total** | **$154.88** | **-$25.81** |
+
+Hand-soldering labor ($3.61), manual assembly ($0.99) and the PCB assembly fixture ($16.54) are gone. Component lines: as below without J1, to the cent; they add to $46.03. Weight 1.26 kg. Build time: PCB 24 hours, assembly 3-4 days (2-3 days for $49.63 more).
+
+**Placement preview.** Both sides looked at: no J1, the other parts on their footprints, as before. The whites still have no body (see below). **Before an order, choose "Confirm Parts Placement: Yes".**
+
+**Not in the quote:** SW1 and the cell holder BT1, J1 (fitted by hand; its diode D52 is placed by JLCPCB), the jumper cap, the cell, and J3 with its diode and resistors (not fitted). If J1 goes back to JLCPCB, its `cpl.csv` row needs rotation 180, not the board's 90.
+
+**Landed, same assumptions as before** (35 % duty, 8.25 % tax, shipping taken as about $40): duty $54.21, tax $16.08, **about $265, $26.52 a board**. With SW1, the holder and J1 ($9.63 a board with tax): about $36.15 a board. Against J1 placed by JLCPCB that saves $3.70 a board delivered, $2.64 after buying J1.
+
 ## 2026-12-16 23:23, with the USB-B socket J1 placed by JLCPCB (UX-22), 10 boards
 
 Website, signed in, the same options as below (PCB Qty 10, White, LeadFree HASL, 1.6 mm, 1 oz, tented; PCB Assembly Standard, Both Sides, PCBA Qty 10, edge rails by JLCPCB, Confirm Parts Placement: No). Files stamped 3519b22: since the quote below, J1 (TE Connectivity 292304-1, C86462) is a new line, its diode D52 joins the C22452 line, and the LEDs stand as UX-20 left them. 17 BOM lines, 50 parts a board; all matched, J2 ticked by hand and the page reloaded for the counting quirk. Draft "updatedSimple_bowstern_gerbers"; **nothing saved to the cart**.
