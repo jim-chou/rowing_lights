@@ -96,6 +96,6 @@ JLCPCB quoted 10 boards on Dec 16, 2026 at **$183.56 assembled**, before shippin
 
 | Boats (one board each) | 5 | 10 | 20 | 50 | 100 |
 | --- | --- | --- | --- | --- | --- |
-| Delivered cost per boat | $71.04 | $49.80 | $39.37 | $32.96 | $30.76 |
+| Delivered cost per boat | $66.07 | $44.37 | $33.93 | $27.29 | $24.64 |
 
-These figures add the two-cell holder ($5.62, Digi-Key), one cell and estimated shipping, duty, brokerage and sales tax. The cell is a stand-in for costing: a protected 1100 mAh pouch at $7.98, although the board is designed for two 18650 cells. **The 12 V light, its cable and the cable's seal are not included**, so these totals cannot be compared with the price of a complete pair of lights.
+These figures add the two-cell holder ($5.62, Digi-Key), one cell and estimated shipping, duty, brokerage and sales tax. The cell is a stand-in for costing: a 1200 mAh pouch with a protection board from YDL Battery in China, $2.40 each at 4 to 9 and $2.10 at 10 before freight, which is not included. It stands in although the board is designed for two 18650 cells. **The 12 V light, its cable and the cable's seal are not included**, so these totals cannot be compared with the price of a complete pair of lights.
