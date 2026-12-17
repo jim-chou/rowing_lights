@@ -12,7 +12,7 @@ Supported Markdown: see report/mdconv.py. # starts this design's major section.
 
 The RowKraft Beacon's circuit with more energy and more LEDs, and nothing cleverer: no controller, no boost converter and no LED drivers. It keeps RowKraft's 55 × 109 mm outline, lever switch and USB sockets, puts a protected 18650 cell in a holder where the 1000 mAh pouch cell was, and has 24 LEDs in place of 12. Each bank of LEDs runs from the cell through one resistor, so the light dims as the cell runs down, as RowKraft's does.
 
-It was drawn on Dec 13, 2026 and last quoted by JLCPCB on Dec 15, 2026. **None of its boards has been built.**
+It was drawn on Dec 13, 2026 and last quoted by JLCPCB on Dec 16, 2026. **None of its boards has been built.**
 
 ## The three boards
 
@@ -138,7 +138,7 @@ A boat takes a bow light and a stern light. Only bowstern_smt can be a stern lig
 | Total, before shipping and duty | {{quote.bow}} | {{quote.bow_smt}} | {{quote.bowstern_smt}} |
 | Parts fitted per board | {{boards.bow.cost.parts_count_at_quote}} | {{boards.bow_smt.cost.parts_count_at_quote}} | {{boards.bowstern_smt.cost.parts_count_at_quote}} |
 
-The two bow boards' quotes are from Dec 14, 2026. The bow/stern board's is from Dec 15, after its change to 12 new white LEDs, which took $0.27 off a board. JLCPCB's placement preview cannot show which way round it would fit those whites, so check that with JLCPCB before an order. The green and half the white LEDs moved to other positions after the quote, with the same parts and numbers. Labels have changed on the two bow boards since their quotes. The bow column is the build JLCPCB can fit, with straw-hat greens in place of the Cree ovals.
+The two bow boards' quotes are from Dec 14, 2026. The bow/stern board's is from Dec 16, with the USB-B socket J1 and its diode placed by JLCPCB, which added $2.62 a board. J1 is its only through-hole part for JLCPCB, and brings hand soldering, manual assembly and a fixture. JLCPCB's placement preview cannot show which way round it would fit the white LEDs, so check that with JLCPCB before an order. Labels have changed on the two bow boards since their quotes. The bow column is the build JLCPCB can fit, with straw-hat greens in place of the Cree ovals.
 
 ### US parts list for bowstern_smt
 
@@ -173,7 +173,6 @@ The rates for bare boards, shipping, brokerage, tariffs, sales tax and RowKraft'
 | Item | Assumption |
 | --- | --- |
 | Parts and assembly | From each board's own JLCPCB quote for 10. Each board is a separate assembly order with its own setup, stencil and feeder charges |
-| Added since the quote | On the bow/stern board, the USB-B socket J1 and its diode D52 at JLCPCB's catalogue prices, with one more feeder fee. J1 is the board's first through-hole part for JLCPCB, and the fees that brings (hand soldering, manual assembly and a fixture: $3.61, $12.01 and $16.54 for 10 on the through-hole bow board's quote, about $3.20 a board) are not counted until the board is quoted again |
 | Fitted by hand | The lever switch and the cell holder, {{hand_fitted}} a board before sales tax, bought in the US. The labour is not counted, nor is the jumper cap |
 | Cell | $11.99 each, $11.76 from 3. No price is known for larger quantities, so $11.76 is used there too. Shipping $9.00 + $0.035 a cell, no tariff |
 
