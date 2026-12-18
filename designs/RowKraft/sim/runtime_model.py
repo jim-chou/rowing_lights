@@ -5,7 +5,7 @@
     python designs/RowKraft/sim/runtime_model.py --study 18650      only the protected-18650 study
 
 The builds are the RowKraft board's parts lists (designs/RowKraft/combined/board.json, "builds"; the USB-C board,
-combined_usbc, takes the same LED builds): each bank is six LEDs in parallel on one resistor, on the 1000 mAh cell
+combined_usbc, takes the same LED builds): each bank is six LEDs in parallel on one resistor, on the 1200 mAh cell (the YDL603450, RX-20)
 with 0.2 ohm in the cell and switch.
   original  as photographed: red bank on 15 ohm, green on 27 ohm, the original's LEDs
   bow       fab/bom.csv: Cree C5SMF-RJE red on R2 33 ohm, Cree C5SMF-GJE green on R1 47 ohm (green curve 0.3 V up)
@@ -29,7 +29,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 BUILDS = ('original', 'bow', 'jlcpcb', 'stern')
 STUDIES = ('18650',)
 
@@ -114,8 +114,8 @@ SWITCHES = (                                 # combined_usbc/board.json "switch_
 
 def run_build(key):
     label, red, nr, rr, grn, ng, rg, banks = BUILD[key]
-    log = run(1000, nr, rr, ng, rg, r_int=0.2, shared=True, red=red, grn=grn)
-    report('RowKraft 1000 mAh, ' + label, log, nr, ng, banks)
+    log = run(1200, nr, rr, ng, rg, r_int=0.2, shared=True, red=red, grn=grn)
+    report('RowKraft 1200 mAh, ' + label, log, nr, ng, banks)
     i_sw = log[0][2] + log[0][3]
     for name, kind, limit, why in SWITCHES:
         ok = i_sw <= limit if kind == 'max' else i_sw >= limit

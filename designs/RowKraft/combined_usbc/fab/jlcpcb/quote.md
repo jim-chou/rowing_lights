@@ -1,5 +1,7 @@
 # JLCPCB quotes, RowKraft USB-C board (`combined_usbc`)
 
+**After the 2026-12-17 quotes (2026-12-18, AG-218, RR-13):** D14, R5 and R6 moved 1.7 mm down (RR-13), so their `cpl.csv` rows changed and the gerbers were made again. R1 in `bom.csv` changed from C119150 (CCO 47 ohm, 125 mW) to C385516 (UniOhm RN1/2WS 47 ohm 1 %, 500 mW, D2.4 x L6.5 mm body, Extended, 2,642 in stock, $0.016 against $0.011), because a shorted green LED puts 0.37 W in R1. Its body is longer than the old part's (6.5 against 3.2 mm) but fits the 7.62 mm hole pitch and clears the LEDs. Not requoted: the part is about $0.005 dearer and both are Extended, so the totals below should not change by more than a few cents.
+
 ## 2026-12-17 19:00, assembled boards, 5 and 10, compared with `combined_shortusbc`
 
 JLCONE desktop app, same options as the 2026-12-17 quote of the 99 mm board (Standard PCBA, both sides, 24 hours, edge rails by JLCPCB, J2 ticked by hand): **$117.69 for 5 and $136.85 for 10** (PCB $9.10 and $13.00, Standard PCBA $108.59 and $123.85). The 99 mm board is $111.89 and $130.25. Full table: `../../../combined_shortusbc/fab/jlcpcb/quote.md`. Nothing saved to the cart.
