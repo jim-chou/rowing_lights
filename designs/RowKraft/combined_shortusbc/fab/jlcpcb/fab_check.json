@@ -1,0 +1,12 @@
+{
+  "known": {
+    "bom D15:": "goes with J3, the spare USB-C socket, which is fitted by hand only in a build that uses it (quote.md)",
+    "bom D16:": "goes with J1",
+    "bom J1:": "USB-B socket, fitted by hand only in a build that uses it (quote.md, \"Not in the quote\")",
+    "bom J3:": "goes with J3, the spare USB-C socket, which is fitted by hand only in a build that uses it (quote.md)",
+    "bom R7:": "goes with J3, the spare USB-C socket, which is fitted by hand only in a build that uses it (quote.md)",
+    "bom R8:": "goes with J3, the spare USB-C socket, which is fitted by hand only in a build that uses it (quote.md)",
+    "bom R10:": "goes with J3, the spare USB-C socket, which is fitted by hand only in a build that uses it (quote.md)",
+    "bom SW1:": "fitted by hand (quote.md, \"Not in the quote\")"
+  }
+}
