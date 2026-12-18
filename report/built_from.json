@@ -1,5 +1,5 @@
 {
- "pdf": "fd16bcd503bdb8da41c3fe3aa8c500307edaa5b0",
+ "pdf": "af18648e4116ca455c9f06c29e922a00ceed6cb1",
  "designs": {
   "d18650": {
    "designs/d18650/combined/board.json": "2aa24f931d6fba3a4869b12c73a3f359ebd2478b",
@@ -79,7 +79,7 @@
    "designs/powerOnly/sim/results_power_path.json": "a0fe47892b41d1fb1376d8664e8f9269ed98b113"
   },
   "RowKraft": {
-   "designs/RowKraft/README.md": "d92d877221b4183bf16489761341dbf2abfd04e1",
+   "designs/RowKraft/README.md": "05359d12580f876e14d6c24c8435d941c0cfd59d",
    "designs/RowKraft/combined/board.json": "cf35d25f6aa57175d05504bd152d931ce5e44a21",
    "designs/RowKraft/combined/fab/bom.csv": "74963385f80afd4af2fac31a7b7b8f361d3eeb3b",
    "designs/RowKraft/combined/fab/jlcpcb/bom.csv": "6866e4237db8e97e634e707f4e0403eea19028d4",
@@ -100,22 +100,22 @@
    "designs/RowKraft/combined_shortusbc/fab/render_usb_face.png": "223fb793ae9ac6b5e09e00575d98625ae73e205e",
    "designs/RowKraft/combined_shortusbc/kicad/RowKraft.kicad_pcb": "8b9f546b4938b13664f815c5797587902f8add2a",
    "designs/RowKraft/combined_shortusbc/kicad/RowKraft.kicad_sch": "c5ecafedb1fe52d9d76942b92cf287b38728d0a4",
-   "designs/RowKraft/combined_usbc/board.json": "0282416fb69ab8bd675c1ac92a412348a3eca301",
+   "designs/RowKraft/combined_usbc/board.json": "9e5a9f97eb1dccac0c449b9768caf3f5b7124d4b",
    "designs/RowKraft/combined_usbc/fab/bom.csv": "c39e3c121afa076a7ee48172c34dbd91462c2b5b",
    "designs/RowKraft/combined_usbc/fab/jlcpcb/bom.csv": "dbb686d331532e9c751dac5c47d403b5e4402479",
-   "designs/RowKraft/combined_usbc/fab/jlcpcb/quote.md": "31fdd5a08e62b81c6594813fe4aa92500c6f94f7",
+   "designs/RowKraft/combined_usbc/fab/jlcpcb/quote.md": "bf3338e78bb2a2f81ee3b176948570a8cb3e3b75",
    "designs/RowKraft/combined_usbc/fab/oshpark/quote.md": "9352999b9d28999562fa8dcf3446f9734f1c1406",
-   "designs/RowKraft/combined_usbc/fab/render_battery_face.png": "ff272f40328205e8293624ceb79658468122fdf8",
-   "designs/RowKraft/combined_usbc/fab/render_usb_face.png": "70ac7fc36dddfe5c2256815a79125ed3d45eb615",
+   "designs/RowKraft/combined_usbc/fab/render_battery_face.png": "cfe174f41def71d10b68ad05a743072d6424bd80",
+   "designs/RowKraft/combined_usbc/fab/render_usb_face.png": "0a9baf95a51994300332ef8156a2eda83b0f8187",
    "designs/RowKraft/combined_usbc/fab/sealed/bom.csv": "743c7a055c44cf05ee3f5d7c7ca69f7ca9241372",
    "designs/RowKraft/combined_usbc/fab/stern/bom.csv": "f8d361c460dda9902d308da8719344e580528e05",
    "designs/RowKraft/combined_usbc/fab/usbb/bom.csv": "3a556d9076612d7920e4369a98a7fb6607e2bd9b",
-   "designs/RowKraft/combined_usbc/fab/usbb/render_battery_face.png": "263679da68459827d842651a14d911160374ddfe",
-   "designs/RowKraft/combined_usbc/fab/usbb/render_usb_face.png": "3a894acbb6a2417f6d4e4822f7d79274ca8f08d5",
-   "designs/RowKraft/combined_usbc/kicad/RowKraft.kicad_pcb": "6b7a0023382ef5dea441bd3ae078aa695791d7bd",
-   "designs/RowKraft/combined_usbc/kicad/RowKraft.kicad_sch": "c5ecafedb1fe52d9d76942b92cf287b38728d0a4",
-   "designs/RowKraft/combined_usbc/kicad/schematic.png": "f50de49688744627553cb19ed51e2ba71264a5e6",
-   "designs/RowKraft/combined_usbc/kicad/wired.png": "6eefe89c13d5caace86096bab7e16dda29719a83",
+   "designs/RowKraft/combined_usbc/fab/usbb/render_battery_face.png": "e1e3d9f27695849253e6730850838715c9535809",
+   "designs/RowKraft/combined_usbc/fab/usbb/render_usb_face.png": "386359628038af07dac714ffc6c78204bd995dbc",
+   "designs/RowKraft/combined_usbc/kicad/RowKraft.kicad_pcb": "d0a7e4b0a241449ea630a1dea30b2a4cd333989c",
+   "designs/RowKraft/combined_usbc/kicad/RowKraft.kicad_sch": "938b2d1606344f8b5e10718bab9477a41a4f66d1",
+   "designs/RowKraft/combined_usbc/kicad/schematic.png": "2bf75182b1cd7d6e39f2b7362a8dfc103a30d93b",
+   "designs/RowKraft/combined_usbc/kicad/wired.png": "e050939a85ab2b6d9a7e1bf23ab8ab4304c7ef43",
    "designs/RowKraft/design.json": "e09eaf160043c443df1502b68745d319d5816e38",
    "designs/RowKraft/report/build_section.py": "f93dc400d62f0d4315f3a81ec83271d91de0271d",
    "designs/RowKraft/report/section.md": "7ae2b6978e3aea45df0f5149fc953ce56079d9a4"

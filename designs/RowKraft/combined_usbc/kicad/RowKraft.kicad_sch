@@ -3359,7 +3359,7 @@
 		)
 		(uuid "99985b49-0acf-42f2-9433-e1550f76374c")
 	)
-	(text "Second build option for the switch: E-Switch 700C latching push button\n(700CSP7B60M2RE, upright) in the three holes marked SW2 below J1,\nwired on the board to VBAT and VSW. Fit SW1 or the 700C, never both."
+	(text "Not used, was a second option for the switch: E-Switch 700C latching push button\n(700CSP7B60M2RE, upright) in the three holes marked SW2 below J1.\nDropped 2026-12-12; holes unconnected since 2026-12-18. Fit SW1."
 		(at 186.69 101.6 0)
 		(effects
 			(font

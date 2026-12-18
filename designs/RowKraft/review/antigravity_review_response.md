@@ -34,13 +34,13 @@ Method: positions, pads, zones and silkscreen text were read from a copy of `com
 - **The reviewer's verdict (not ready to order) is justified, by a known open row and not by a new finding.** RR-13 was open at the time of the review (fixed 2026-12-18, after it): D14's body was 2.69 mm from the centre of SW1's right-hand screw hole (measured today; RR-13 has 2.74 mm), and an M3 nut's corner reaches 3.18 mm. Nothing has changed since the response to AG-142. That was the one board change needed before an order.
 - **The second "blocker" (AG-214, the cell's protection board) is already written down** as a check before ordering, in README line 92 and in the BOM. It is a check before buying cells, not a fault in the board.
 - **The two optics findings (AG-215, AG-216) rest on a tube model that has never been compared with a measurement.** Their arithmetic is right. Their conclusions (green brighter than red in the tube; 3.1 cd astern) are predictions, not proven, so no resistor should change before the first board is measured in its tube.
-- **Worth doing at the RR-13 board edit:** the unused SW2 footprint keeps a /VBAT pad inside a /GND pour with 0.5 mm clearance (AG-217), and the board has no mark saying which face is which colour's side (AG-223). Both are the user's choice.
+- **Worth doing at the RR-13 board edit:** the unused SW2 footprint keeps a /VBAT pad inside a /GND pour with 0.5 mm clearance (AG-217), and the board has no mark saying which face is which colour's side (AG-223). The user chose both; done 2026-12-18.
 - **What the review missed:** nothing new was noticed in this check.
 
 ### What to do next
 
 1. Done 2026-12-18: RR-13 (D14 moved, `cpl.csv` row, gerbers and renders, RX-19).
-2. In the same board edit, if the user agrees: take the nets off SW2's pads or remove the footprint (AG-217); add a port or starboard mark in silkscreen (AG-223).
+2. Done 2026-12-18 (the user agreed; a second board edit the same day): in the same board edit: take the nets off SW2's pads or remove the footprint (AG-217); add a port or starboard mark in silkscreen (AG-223).
 3. Done 2026-12-18: parts lists only: R1 in `fab/jlcpcb/bom.csv` to a 0.25 W part in the same body (AG-218); fill the `US distributor` column (AG-222).
 4. Done 2026-12-18 (except the AG-216 stern-cost line): text and simulation: the 1000 mAh leftovers (AG-221); `section.md` line 13 (AG-222); a line under the stern cost saying its JLCPCB list does not exist yet (AG-216).
 5. Before buying cells: the protection board's trip values and the lead polarity (AG-214).
@@ -53,13 +53,13 @@ Method: positions, pads, zones and silkscreen text were read from a copy of `com
 | AG-214 YDL603450's protection board not confirmed | **Already known** (README line 92, RX-20) | The README says the board has no low-voltage cut-off and the listing's trip values belong to another cell | Ask the seller or test sample cells | Open (before buying cells) |
 | AG-215 Solid angle: JLCPCB green brighter than red in the tube | **Partly confirmed** (arithmetic right; the in-tube result is not shown) | 110 degree round: 2.80 sr, checked. The lumen figures follow. The tube model behind "in tube" is unvalidated | Measure on the first board; no change to R1 now | Open (measurement) |
 | AG-216 Stern build has no JLCPCB list; 3.1 cd in the tube | **Partly confirmed** (list: right; cost model "broken": overstated; shortfall: known, RX-10) | `stern/bom.csv` has no JLCPCB numbers for D1 to D12, R1, R2. `design.json` says outright that the stern is priced as its bow build | Say so beside the cost; make a stern JLCPCB list when one is to be ordered | Open (text) |
-| AG-217 SW2's /VBAT pad inside the /GND pour | **Partly confirmed** (geometry right; risk overstated) | Pad 2 at (121.5, 78.0), 2.6 mm, inside the F.Cu ground zone, 0.5 mm clearance. The pour is under mask. SW2 is fitted in no build | Remove SW2's nets or the footprint at the RR-13 edit | Open (user's decision) |
+| AG-217 SW2's /VBAT pad inside the /GND pour | **Partly confirmed** (geometry right; risk overstated) | Pad 2 at (121.5, 78.0), 2.6 mm, inside the F.Cu ground zone, 0.5 mm clearance. The pour is under mask. SW2 is fitted in no build | Remove SW2's nets or the footprint at the RR-13 edit | Done 2026-12-18 (user agreed) |
 | AG-218 R1 is 1/8 W; a shorted green LED puts 0.37 W in it | **Confirmed**, low (fault case only) | C119150 is 125 mW in JLCPCB's database. 4.18 V squared over 47.2 ohm is 0.37 W | A 0.25 W or larger part in the same body | Done 2026-12-18: C385516 (0.5 W, longer body) |
 | AG-219 Spare socket J3 nearer the edge; plug binds on the tube | **Partly confirmed** (positions right; "binds" not shown) | J2 is 19.0 mm from the centre line, J3 21.2 mm. The review's own worst case, 27.95 mm, is inside its 28.03 mm tube radius. J3 is fitted in no build | A note if J3 is ever fitted | Closed (information) |
 | AG-220 Sealed build: gold-contact switch instead of silver | **Partly confirmed** (fact right; decided by the user on 2026-12-12) | `sealed/bom.csv` has D2VW-5L3-1HS, silver, 160 mA reference minimum. The suggested part was not verified | None unless the user reopens the choice | Closed (decided) |
 | AG-221 1000 mAh left in text and the run-time model | **Confirmed** | `design.json` line 10, `combined/board.json` line 4, `runtime_model.py` lines 8, 117, 118 | Correct; run the model again | Done 2026-12-18 |
 | AG-222 `US distributor` column blank; `section.md` omits the USB-C bow build | **Confirmed** | 12 rows are blank in `fab/bom.csv` (the review counts 11); Mouser numbers sit in `Alternate` or nowhere | Fill the column; correct line 13 | Done 2026-12-18 |
-| AG-223 No bow, port or starboard mark on the board | **Confirmed**, information | Silkscreen has "Green" and "Red" beside the LED banks only | Optional silkscreen at the RR-13 edit | Open (user's decision) |
+| AG-223 No bow, port or starboard mark on the board | **Confirmed**, information | Silkscreen has "Green" and "Red" beside the LED banks only | Optional silkscreen at the RR-13 edit | Done 2026-12-18 (user agreed) |
 
 ### AG-214: the YDL603450's protection board
 
@@ -89,7 +89,7 @@ To do: add the clause to the cost note; when a stern is to be assembled by JLCPC
 
 The risk is less than stated: the pour is under solder mask and the board is coated or dry in a sealed tube, so it takes a bridge of water or flux across mask to matter. But an unprotected cell is behind that pad, the holes serve no build, and the fix is free while the board is open for RR-13.
 
-To do: at the RR-13 edit, either remove SW2 from the schematic and board, or keep the holes and take the nets off its pads. The user kept the holes on purpose, so it is the user's decision. Open.
+Done 2026-12-18 (the user agreed): the holes stay, and pads 2 and 3 are off /VBAT and /VSW. The /VBAT stub to pad 2 and the /VSW stub to pad 3 are gone, and the /VSW track from R1 to R2, which overlapped pad 3, goes round it with 0.67 mm to spare. DRC and parity: 31 findings before and after, none new.
 
 ### AG-218: R1's power rating in the JLCPCB build
 
@@ -125,7 +125,7 @@ To do: fill the column in the four lists from the sources above, correct line 13
 
 **Confirmed, information.** The board's silkscreen texts are "VBUS", "GND", "On: Charging", "Off: Complete", "Green" at (115.4, 80.7), "Red" at (139.8, 80.7) and the title line on the front, and "CC1", "CC2" and "ET" on the back. Nothing says which way the board faces in the tube. The tube's fin fixes how the tube sits in its holder, but not how the board is put into the tube, so a board put in back to front shows red to starboard.
 
-To do: optional: a short "this face forward" or "port" and "starboard" mark in silkscreen at the RR-13 edit. The user's decision. Open.
+Done 2026-12-18 (the user agreed), on `combined_usbc`: the USB face (F.Cu, red LEDs) says "Bow light: this side to PORT" and the battery face (B.Cu, green LEDs) says "Bow light: this side to STARBOARD", above the cell so that it does not cover it. The marks name the bow light because the stern build uses the same board with white LEDs. `combined`, which the finding also names, was left as it is: a copy of the original.
 
 ### Could not be checked
 
