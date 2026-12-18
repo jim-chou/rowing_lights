@@ -1,5 +1,9 @@
 # JLCPCB quotes, RowKraft USB-C board (`combined_usbc`)
 
+## 2026-12-17 19:00, assembled boards, 5 and 10, compared with `combined_shortusbc`
+
+JLCONE desktop app, same options as the 2026-12-17 quote of the 99 mm board (Standard PCBA, both sides, 24 hours, edge rails by JLCPCB, J2 ticked by hand): **$117.69 for 5 and $136.85 for 10** (PCB $9.10 and $13.00, Standard PCBA $108.59 and $123.85). The 99 mm board is $111.89 and $130.25. Full table: `../../../combined_shortusbc/fab/jlcpcb/quote.md`. Nothing saved to the cart.
+
 ## 2026-12-17 17:45, bare boards, 5 and 10 (JLCONE)
 
 JLCONE desktop app, signed in. Gerbers as committed (`gerbers.zip`). JLCPCB read them as 2 layers, 55 x 109 mm. Bare boards only, nothing saved to the cart. Options: FR-4, 1.6 mm, White, LeadFree HASL (JLCONE now defaults to OSP), 1 oz, tented, everything else default.
