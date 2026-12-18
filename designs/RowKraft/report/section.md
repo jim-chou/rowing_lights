@@ -7,12 +7,13 @@ Supported Markdown: see report/mdconv.py.
 
 # RowKraft: the original bow light, reverse engineered
 
-The c.2012 RowKraft Beacon's board, traced from six photographs of a real one and drawn on its measured 55 x 109 mm outline. It is a reference for the other designs, not a proposal: it shows what the original light does, with replacement parts chosen for corrosion resistance. It has two boards, and each has several builds (one board, a different set of parts).
+The c.2012 RowKraft Beacon's board, traced from six photographs of a real one and drawn on its measured 55 x 109 mm outline. It is a reference for the other designs, not a proposal: it shows what the original light does, with replacement parts chosen for corrosion resistance. It has three boards, two of them with several builds (one board, a different set of parts).
 
 - **combined:** the original's USB-B socket and an unsealed lever switch. Its builds are the bow light, the stern light (white LEDs), and the bow light as JLCPCB delivers it.
 - **combined_usbc:** the same circuit with holes for a USB-C socket as well. Each socket has its own diode into VBUS, so two chargers are never joined. Its builds are the USB-B bow, the sealed-switch bow, and the stern light.
+- **combined_shortusbc:** combined_usbc shortened to 55 x 99 mm (2026-12-17): the charger, the cell pads and the bottom LEDs moved up by 7 to 10 mm, the copper rerouted to suit. Same circuit and parts. Quoted as bare boards only; whether the cell and the enclosure still fit is not checked.
 
-Both boards are laid out with JLCPCB fab files, and the USB-C board is quoted. **Neither has been built.**
+All three boards are laid out with JLCPCB fab files, and the two USB-C boards are quoted. **None has been built.**
 
 ## Pictures of the boards
 
@@ -29,6 +30,10 @@ The USB face carries the red LEDs and the USB socket; the battery face carries t
 **Bow light, combined_usbc (USB-C board, parts for the bow build):**
 
 ![USB face, combined_usbc](../combined_usbc/fab/render_usb_face.png) ![Battery face, combined_usbc](../combined_usbc/fab/render_battery_face.png)
+
+**combined_shortusbc (the USB-C board at 99 mm, parts as combined_usbc's bow build):**
+
+![USB face, combined_shortusbc](../combined_shortusbc/fab/render_usb_face.png) ![Battery face, combined_shortusbc](../combined_shortusbc/fab/render_battery_face.png)
 
 **USB-B build of combined_usbc (usbb):**
 
@@ -62,7 +67,7 @@ The schematic is drawn with net labels and is the source of truth: RowKraft.kica
 ## Runtime and cost
 
 - **Runtime:** about 15.6 h on a full 1000 mAh cell (the original's capacity; the cell now chosen is rated 1200 mAh, so this is on the safe side) at about 87 mA, modelled with the Cree LEDs and the 33 and 47 ohm resistors (sim/runtime_model.py, +/-15 %). The model is not a measurement.
-- **Cost:** JLCPCB quotes are in each board's fab/quote.md. The combined board was quoted on 2026-12-12 at $123.21 for 10 assembled boards in its JLCPCB build. The USB-C board was quoted on 2026-12-14 at $136.96 for 10 assembled boards, with the per-socket diodes. The hand-fitted USB-B socket and the switch are extra, and so is the cell: YDL Battery YDL603450, 1200 mAh, $2.10 at 10 before duty and freight from China. Its low-voltage cutoff, which the board relies on, is still to be confirmed with the seller.
+- **Cost:** JLCPCB quotes are in each board's fab/quote.md. The combined board was quoted on 2026-12-12 at $123.21 for 10 assembled boards in its JLCPCB build. The USB-C board was quoted on 2026-12-14 at $136.96 for 10 assembled boards, with the per-socket diodes. Bare boards (JLCONE, 2026-12-17): the 99 mm combined_shortusbc is $3.20 for 5 and $6.30 for 10, against $8.10 and $11.20 for the 109 mm combined_usbc, because a board within 100 x 100 mm gets JLCPCB's special offer and no $4.00 engineering fee; shipping is $24.82 either way. The hand-fitted USB-B socket and the switch are extra, and so is the cell: YDL Battery YDL603450, 1200 mAh, $2.10 at 10 before duty and freight from China. Its low-voltage cutoff, which the board relies on, is still to be confirmed with the seller.
 
 ## How sure the design is
 
