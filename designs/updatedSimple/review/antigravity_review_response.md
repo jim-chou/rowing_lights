@@ -11,7 +11,8 @@ Claude's checks of the findings in [antigravity_review.md](antigravity_review.md
 
 | Date | Response to | Findings | Checked against |
 | --- | --- | --- | --- |
-| 2026-12-15 | [bowstern_smt production review](#2026-12-15-bowstern-production-review) | AG-183 to AG-195 | `63a10ba` |
+| 2026-12-18 | [bowstern_smt final design review](#2026-12-18-bowstern-final-review) | AG-196 to AG-205 | `9ff691b` |
+| 2026-12-15 | [bowstern_smt production review](archive/antigravity_review_response_2026-12-15-bowstern-production-review.md#2026-12-15-bowstern-production-review) | AG-183 to AG-195 | `63a10ba` |
 | 2026-12-14 | [bowstern_smt white LEDs](archive/antigravity_review_response_2026-12-14-bowstern-white-leds.md#2026-12-14-bowstern-white-leds) | AG-176 to AG-182 | `6e783c5` |
 | 2026-12-14 | [bowstern_smt red/green LED balance](archive/antigravity_review_response_2026-12-14-bowstern-red-green-balance.md#2026-12-14-bowstern-red-green-balance) | AG-169 to AG-175 | `253f42f` |
 | 2026-12-14 | [updatedSimple second independent review](archive/antigravity_review_response_2026-12-14-updatedsimple-second-independent-review.md#2026-12-14-updatedsimple-second-independent-review) | AG-155 to AG-168 | `b0237db` plus an unrelated uncommitted change |
@@ -21,39 +22,127 @@ Claude's checks of the findings in [antigravity_review.md](antigravity_review.md
 
 ---
 
-<a id="2026-12-15-bowstern-production-review"></a>
+<a id="2026-12-18-bowstern-final-review"></a>
 
-## 2026-12-15: bowstern_smt production review (AG-183 to AG-195)
+## 2026-12-18: bowstern_smt final design review (AG-196 to AG-205)
 
-Claude's check of the 13 findings in [Antigravity's review](antigravity_review.md#2026-12-15-bowstern-production-review) (Gemini 4 Carbon, medium effort), made on 2026-12-15 against `63a10ba` (the review itself was filed in `d63542a`). Read for the check: 3PEAK's TPB4056B datasheet (Rev. A.4) and Comchip's CDBA540-HF datasheet (RevC), graph included; DigiKey's live data for all 19 lines of `fab/bom.csv`. The board, gerbers and `cpl.csv` were measured with `pcbnew` on a copy, and ERC and DRC run again. LED currents were worked out with the curves in `sim/runtime_model.py` 0.13.0. Nothing was measured on hardware, and the design was not changed.
+Claude's check of the 10 findings in [Antigravity's review](antigravity_review.md#2026-12-18-bowstern-final-review) (Gemini 4 Carbon, medium effort), made on 2026-12-18.
+
+Checked against: `9ff691b` (the review was filed in `63db76d`). Nothing in the repository was changed apart from this file.
+
+Method: positions, pad sizes, drills, courtyards and 3D-model paths were read from a copy of `bowstern_smt/kicad/updatedSimple.kicad_pcb` with KiCad 10's Python (`pcbnew.LoadBoard`). Nets and part fields come from `netlist.md`. The quoted text lines were read in `README.md`, `design.json`, `bowstern_smt/board.json`, `report/section.md`, `report/build_section.py` and `3dmodels/SOURCES.md`. Earlier rows were read with `report/records.py`. No datasheet was opened and nothing was looked up on the web: the SMAJ5.0A, TP4056 and SS54 figures below are from memory and are marked so. Nothing was measured on hardware.
 
 ### Summary
 
-- **10 right, 3 partly right, 0 not shown, 0 wrong.** Six of the 13 were wholly or mostly on record already (AG-184, 188, 190, 191, 193, 195).
-- **The verdict stands, but not for the reasons given.** The board is not ready for a production run because none has been built and the fit is not measured. Of the three "blockers", one is a misread datasheet figure (AG-183), one is a check already written into the quote (AG-184), and one mixes known first-board tests with a small clash of optional screws (AG-185).
-- **AG-183, its headline, does not happen as described.** 4.55 V is the bottom of the charger's specified operating range, not its lockout. The lockout is 3.7 V rising (3.5 to 3.9) with 120 to 280 mV of hysteresis, about half a volt below the voltage the review works out. The charge slows on a weak supply, as with the TP4056 (UR-14).
-- **Do not apply AG-185's fix as written.** Moving J4 1.5 mm toward the LEDs puts its pin 3 pad (VBOW) on D27's cathode pad (VRED), which shorts out D27.
-- **New and useful:** the 5.1 kohm resistor in the US list is out of stock in small quantities (AG-187); M3 nuts do not clear the stern jumper cap (AG-185); solder paste is plotted on 30 unfitted parts (AG-186); the sealed switch is not in the US list (AG-189); a stale line in `3dmodels/SOURCES.md` (AG-194).
-- **What it missed:** the US list's charger allows -6 V on BAT and has reverse-battery protection, so the reversed-cell worry about U1 (UR-9) applies to the JLCPCB build only. The review read that datasheet for AG-183, yet gives -0.3 V for U1 in AG-190 without saying so.
+- **6 confirmed, 2 partly confirmed, 0 rejected, 2 already known.** Nothing here stops a prototype order.
+- **The reviewer's verdict (ready to order as prototypes) is justified.** No finding needs a board change before the order. One optional schematic and board addition (AG-201) can wait for the next revision.
+- **Two figures in the review are wrong but do not change a verdict:** J1's signal holes are drilled 0.92 mm, not 0.85 mm (AG-196), and the open row for the missing LCSC and MPN fields is UR-16, not UR-14 (AG-200).
+- **Most of the useful content is text to correct** (AG-202, AG-203, AG-204): stale lines in the README, `design.json`, `board.json`, `section.md`, `SOURCES.md` and a hard-coded date in `report/build_section.py`.
+- **What the review missed:** nothing new was noticed in this check. The first-board tests already on record (UR-9 reversed cell, UX-22 and UX-24 pin trimming, the fit in the tube) are still the real gate before any larger run.
+
+### What to do next
+
+1. Text only, one pass: correct the stale lines listed under AG-204, the standby figure (AG-202), and the J1 model line in `3dmodels/SOURCES.md` (AG-203); then rebuild the report section.
+2. Add two lines to the assembly notes: keep the J1 solder joints low under SW1, or put washers under SW1 (AG-196); wire the lever switch so the unused contact is dead when the light is off (AG-199).
+3. At the next board edit: replace J1's 3D model reference with a generated model in the repository (AG-203), and decide whether to add a 5.1 kohm bleeder on VBUS_J1 (AG-201, the user's decision).
+4. On the first board: measure the standby current (AG-202) and do the reversed-cell bench test already on record (UR-9).
 
 ### Findings
 
-| Finding | Verdict | Why | Done |
-| --- | --- | --- | --- |
-| AG-183 US charger's 4.55 V minimum against D53's drop | **Partly right**; not critical | True: at 1 A, D53 drops about 0.43 V (Comchip's graph; 0.55 V is its maximum at 5 A), so with 4.75 to 4.85 V at J2 the charger sees 4.32 to 4.42 V, below the 4.55 V at which its figures are specified. Wrong: "UVLO hiccup" or refusal to charge. UVLO is 3.5 / 3.7 / 3.9 V rising, hysteresis 120 / 200 / 280 mV, so the highest falling threshold is 3.78 V. The current also limits itself first: with the 650 mohm pass transistor, the full 1 A ends at about 3.92 V on the BAT pin with 5.0 V at J2, 3.77 V with 4.85 V and 3.67 V with 4.75 V, then falls, and D53's drop with it. That is the TP4056's behaviour (about 600 mohm), already in UR-14. Neither proposed change is needed for this; a 0 ohm link for D53 is safe only while J1 and J3 stay unfitted | UR-17: test the US charger with UR-14's measurements |
-| AG-184 Moved LEDs not previewed; white's direction not drawn | **Right** (known, UX-19, UX-20) | `fab/quote.md` says both, and asks for "Confirm Parts Placement: Yes". All 48 rows of `cpl.csv` match the board to 0.003 mm and are on the right side. The polarity note it proposes is correct (greens and whites: large pad cathode; reds: large pad anode). A step to do at order time, not a fault | None now |
-| AG-185 No prototype; tight fit; holder screws foul J4 and the QR code | **Partly right** | Fit and prototypes: known (UR-1, UR-3, UX-7). New and real: the holder's upper hole (133.5, 87.095) is 2.69 mm from the stern jumper cap's edge (nominal 5.08 mm cap), and an M3 nut is 2.75 mm to its flats and 3.18 mm to its corners, a pan head about 2.8 mm. In the bow setting the cap is 5.23 mm away. Corrections: J4's own body is 2.85 mm away, not 2.69, so a nut with a flat toward it just clears; DRC did not miss this "because" of the courtyard, as no courtyard shows a nut, though J4's courtyard does leave out the body and pins. At the lower hole a nut's corner covers at most 0.6 mm of the QR code's edge. **The fix is wrong:** J4.3's pad (x 123.95 to 124.97) moved 1.5 mm reaches x 122.45, over D27.1 (VRED, to x 122.50, y 94.75 to 97.25). About 1.2 mm is the most that keeps 0.2 mm. No screws are in either parts list, so nothing clashes as listed; M2.5 nuts (2.89 mm to the corners) fit if turned, small round ones always | UR-18 |
-| AG-186 Solder paste on 30 unfitted parts | **Right**; minor | Counted in `gerbers.zip`: 132 and 48 flashes; all 24 DNP LEDs have paste, and J3, D52, D54, R13, R14, R16, which are unfitted but not marked DNP (nor is J1). It matters only if a stencil is cut from these files: solder lumps on bare pads. J3's bare pads hang on D54, also unfitted, so a bridge there does nothing. How JLCPCB trims its stencil was not checked. Keep the paste if the spare LED places may be used | UR-19 |
-| AG-187 5.1 kohm resistor out of stock at DigiKey | **Right** | DigiKey 2026-12-15: 0 in cut tape, Digi-Reel and 5,000 reel, 24 weeks; the 1,090,000 shown are a reseller's 30,000-piece reels. All the other 18 lines have stock (the list has 19, not the review's 20). RMCF0805FT5K10 (98,698) and CRCW08055K10FKEA (130,829) are right: 5.1 kohm 1 % 0805. The list was in stock by its note earlier the same day, or that check read the total | UR-20: replaced by the Stackpole part 2026-12-15 |
-| AG-188 Open 1.6 mm hole under U1 in reflow | **Right**, suspected only (known AG-119, AG-158, UX-7) | Footprint as described; 2.01 of 7.13 mm2 is 28 %. `RowKraft.pretty` does hold an ESOP-8 without the hole, but that footprint has no thermal vias either: they would have to be added | None now: inspect and top up on the first boards |
-| AG-189 Unsealed switch, live J4, no coating | **Right** | DigiKey: V-154-1C25 is IP40, 291 in stock; D2VW-5L3-1HS is IP67, 2,128 in stock, $4.96 at 10 against $4.06, same 18.7 mm operating position. Not all new: the schematic's note and SW1's Alternate field already offer the D2VW. But `fab/bom.csv` does not, and the README's first aim is a water-resistant switch. The D2VW is wired by its COM and NO terminals. VSW on J4 is behind F1 | UR-21: the sealed switch is in the US list since 2026-12-15 (user); no conformal coating of the board (user); the switch terminals are still to be coated by hand |
-| AG-190 Reversed cell; no temperature cut-off | **Partly right** (known UR-9, UX-11) | Right for the JLCPCB build's TP4056 (-0.3 V). Wrong for the US build it also covers: TPB4056B's BAT is rated -6 to +6 V, and below -0.1 V its reverse protection limits the pin's leakage to 100 uA. D26 and F1 still need the test on both. TEMP on GND: known, "charge indoors" in the README. A P-FET is a redesign, not shown to be needed | UR-9 amended |
-| AG-191 COLREG limits, warm red/green ratio, 6.6 h aged | **Right** (known UR-2, UR-8, UX-17) | All in the README and the report. Its stacked case was worked out again: batch 0.10 V low and one red 0.20 V lower still, 4.2 V: 169.8 mA in that LED (200 allowed) and 0.58 W in R2 or R7 (0.75 W). White, stacked the same way with a 0.15 V low batch: 77 mA of 150 | None |
-| AG-192 No fiducials | **Right**; suggestion | None on the board. JLCPCB's rails carry its own. That US assemblers "require" three a side is too general: ask the one chosen | UR-22 |
-| AG-193 Missing part fields, MPN column, `board.json` entry | **Right** (mostly known, UR-16) | 14 of 81 symbols have LCSC and MPN; `fab/jlcpcb/bom.csv` has no MPN column, which `JLCPCB_QUOTES.md` asks for; `board.json` names only the JLCPCB list. UR-16 still said this board has no `fab/bom.csv`: it has had one since UX-19 | UR-16 amended |
-| AG-194 SPICE models not assigned; stale 3D-model note | **Right** | Only D52 to D55 have models. The LED models exist and `models/SOURCES.md` says they are not assigned yet. `3dmodels/SOURCES.md` line 6 still gives D1-D6 as the fitted greens: reversed by UX-20 | UR-15 amended; line corrected 2026-12-15 |
-| AG-195 DRC errors from J1 under SW1; Konnect's false alarms | **Right** (known baseline) | Run again: 6 `pth_inside_courtyard`, 2 `silk_edge_clearance`, 1 `lib_footprint_mismatch`, 1 parity warning; ERC 0. With J1 removed on a copy all nine go, but its tracks then leave 2 `track_dangling` warnings, and SW1's parity warning has nothing to do with J1. The 24 "0.00 mm" pairs are LEDs back to back on the two faces | None |
+| Finding | Verdict | Why | To do | Status |
+| --- | --- | --- | --- | --- |
+| AG-196 J1's pins and solder joints under SW1 | **Partly confirmed** (geometry right; the trimming is known: UX-22, UX-24) | SW1's courtyard on the other face covers all of J1's pads. J1's signal holes are 0.92 mm, not 0.85 mm | Assembly note: flush-cut J1, keep the joints low, or put washers under SW1 | Open (note only) |
+| AG-197 SMAJ5.0A clamps above U1's 8 V limit | **Partly confirmed** (figures plausible, from memory; risk overstated) | 9.2 V is the clamp at the full 43.5 A test pulse. A hot-plug surge through a cable is a few amperes, where the clamp is about 7 to 7.5 V | None for prototypes | Closed |
+| AG-198 Reversed cell, fuse and charger | **Already known** (UX-7, UR-9) | The review's currents are estimates, not shown. Its larger-fuse suggestion slows the fuse in that same fault | Bench test already on record | Open under UR-9 |
+| AG-199 Lever switch's unused contact is live when off | **Confirmed**, minor | Wire pads: 1 is /VSW, 2 is /VBAT; which lead goes to COM decides whether NC is live | Assembly and BOM text | Open (text only) |
+| AG-200 Parts without LCSC and MPN fields | **Already known** (UR-16, AG-193) | 42 of 49 fitted references have neither field. The review cites UR-14, which is another row | As UR-16 | Open under UR-16 |
+| AG-201 No bleeder on VBUS_J1 | **Confirmed**, low | VBUS_J1 has only D52 pin 2 and J1 pin 1; J2 and J3 have R15 and R16, 5.1 kohm | Add 5.1 kohm at the next revision, if the user wants it | Open (user's decision) |
+| AG-202 Standby figure leaves out D26's leakage | **Confirmed** in substance | `design.json` line 51 gives "about 2" µA from JLCPCB's listing alone | Correct the text; measure on the first board | Open (text, then a measurement) |
+| AG-203 J1's 3D model points at an ignored folder | **Confirmed** | The shown model is `${KIPRJMOD}/3dmodels/lcsc/USB-B-TH_897-43-004-90-000000.step`; `3dmodels/lcsc/` is not tracked | Generated model in the repository; correct `SOURCES.md` line 11 | Open (next board edit) |
+| AG-204 Stale text | **Confirmed** | README lines 148, 156, 272, 275; `board.json` status; `section.md` line 35; `build_section.py` date | Correct in one pass | Open (text only) |
+| AG-205 Information only | **Confirmed** | Facts as stated | None | Closed |
 
-### Request
+### AG-196: J1's pins and solder joints under SW1
 
-The user asked: "evaluate latest antigravity review of bowstern_smt".
+**Partly confirmed.** SW1 (`SW_Vsize_Flat_Bottom`) is at (126.625, 59.4) and its courtyard on the other face runs x 111.38 to 141.87, y 49.45 to 69.35. J1 (`USB_B_OST_USB-B1HSxx_Horizontal`, at (126.65, 64.28), turned 90 degrees) has all its pads inside that area, with shell pads at (121.88, 59.57) and (133.92, 59.57), drilled 2.33 mm. So the switch does sit on J1's solder side. That the pins must be cut flush before SW1 goes on is on record (UX-22, UX-24). What is new is the height of the solder joints themselves: a normal joint stands about 0.5 to 1 mm proud, and SW1's flat base then rocks on it, which moves the lever's operating point. The review's 0.85 mm hole is wrong: `pcbnew` gives 0.92 mm.
+
+To do: one line in the assembly notes: fit J1 first, cut flush, keep the joints low or file them flat; otherwise put a thin washer under SW1 at each M3 screw and check where the lever switches. No board change. Open as a note.
+
+### AG-197: SMAJ5.0A clamps above U1's 8 V limit
+
+**Partly confirmed.** D55 is an SMAJ5.0A (`netlist.md`). From memory of the datasheets, not opened today: its clamp is 9.2 V at the 43.5 A peak of the 10/1000 µs test pulse, and the TP4056's absolute maximum input is 8 V. Both figures are plausible, but the comparison is of the diode's worst rated point with a limit the realistic event does not reach. A hot-plug overshoot through a USB cable carries a few amperes at most, where the diode clamps at about 7 to 7.5 V, and each socket has a Schottky diode in series before VBUS. A TVS with a lower clamp and a 5 V stand-off does not really exist; the usual alternative is a part rated for 5.5 V or more at the charger.
+
+To do: nothing for prototypes. Closed. If a charger ever fails on plugging in, look here first.
+
+### AG-198: reversed cell, fuse and charger
+
+**Already known** (UX-7, UR-9, UR-9 open). The board has a fuse and no reverse-cell protection for U1; that a reversed cell is a first-board bench test is on record. The review's fault currents are estimates from typical values and prove nothing new. Its suggestion to raise F1's hold current to 1.25 to 1.5 A makes the fuse slower in the very case the finding is about; its claim that the present fuse trips at the 1 A charge was not checked against F1's datasheet. Do not change F1 on this finding alone.
+
+To do: the bench test in UR-9, on the first board, with a current-limited supply in place of the cell. Open under UR-9.
+
+### AG-199: the lever switch's unused contact is live when the light is off
+
+**Confirmed, minor.** The two wire pads are 1 (105.45, 64.66) on /VSW and 2 (118.45, 71.9) on /VBAT. A three-terminal lever switch wired with the cell on COM leaves the unused contact at cell voltage in one position. Wiring so that the unused contact connects to /VSW rather than /VBAT when the light is off leaves it dead while the tube is stored. It is a corrosion point only if water reaches the switch, and the unused terminal can also be cut off or sleeved.
+
+To do: one sentence in the BOM comment and assembly notes saying which switch terminal goes to which pad, and to cut or sleeve the unused one. No board change. Open, text only.
+
+### AG-200: parts without LCSC and MPN fields
+
+**Already known** (UR-16, from AG-193). Counted again from `netlist.md` against the JLCPCB BOM: 42 of the 49 fitted references have neither an `LCSC` nor an `MPN` field in the schematic. The count is right. The review cites UR-14 for it; UR-14 is the weak-supply charging row. The fields are added through `sch_apply.py` in one change.
+
+To do: as UR-16. Open under UR-16; not needed for a prototype order, because `bom.csv` carries the numbers.
+
+### AG-201: no bleeder on VBUS_J1
+
+**Confirmed, low.** The net VBUS_J1 has two pins only: D52 pin 2 and J1 pin 1. VBUS_J2 and VBUS_J3 each have a 5.1 kohm resistor to ground (R15, R16). Without one, reverse leakage through D52 from VBUS can lift J1's unplugged pin toward the other socket's voltage, at microamperes. It is not a hazard and nothing reads that pin, but it is inconsistent with the other two inputs and with the reason given for R15 and R16.
+
+To do: add a 5.1 kohm resistor from VBUS_J1 to GND (schematic, board, `bom.csv`, `cpl.csv`) at the next revision, if the user wants the three inputs alike. Not needed before a prototype order. Open, the user's decision.
+
+### AG-202: the standby figure leaves out D26's leakage
+
+**Confirmed in substance.** `design.json` line 51 gives the off-state drain as "about 2" µA and names JLCPCB's listing as the source, which covers U1's battery pin only. D26 is an SS54 at (145.6, 86.5); from memory, an SS54's reverse leakage is typically some microamperes to tens of microamperes at room temperature and low voltage, and far more when hot, so it can be the larger part of the total, depending on which way D26 faces the cell when the switch is off. The review's exact figure was not checked against a datasheet.
+
+To do: change the text to say the figure is U1's alone and that the diode's leakage is not included; measure the off-state current on the first board and record it. Open.
+
+### AG-203: J1's 3D model points at an ignored folder
+
+**Confirmed.** J1's footprint on the board shows `${KIPRJMOD}/3dmodels/lcsc/USB-B-TH_897-43-004-90-000000.step` and hides `USB_B_MillMax_897-43-004.wrl`. The `3dmodels/lcsc/` folder is not tracked, so a fresh clone renders the board without J1, and a model downloaded from a distributor may not be committed. `3dmodels/SOURCES.md` line 11 does not describe this.
+
+To do: generate a STEP model of the socket from the datasheet drawing, keep it in the tracked `3dmodels/` folder, point the footprint at it (through KiCad or `common/fab/board_apply.py`, with the downloaded model used only to check it), correct `SOURCES.md`, and render again. Open; next board edit. It does not affect the gerbers.
+
+### AG-204: stale text
+
+**Confirmed.** Read today:
+
+- `README.md` line 148: J4 at "129, 104" (it is at (127.0, 94.5)) and "$158.17" (the newest quote is $154.88).
+- `README.md` line 156: `LED_red_2835_TUOZHAN_generated.lib`; the files in the project are the OSRAM ones.
+- `README.md` lines 272 and 275: line 275 says "No TVS diode on VBUS", but D55 is on the board.
+- `bowstern_smt/board.json`: the `status` text describes work since done. The review's quoted phrase about the preview was not found word for word.
+- `report/section.md` line 35 and `design.json` line 51 (see AG-202).
+- `report/build_section.py`, about line 164: the date "2026-12-14" is written into the script.
+
+To do: correct these in one pass, take the date from the quote record instead of the script, rebuild the report section, and run `report/report_check.py`. Open, text only.
+
+### AG-205: information only
+
+**Confirmed.** The positions and values it lists agree with the board and `netlist.md` (vias on /VWHT at (117.5, 87.25), (119.55, 129.5) and (129.54, 100.0); /VSW at (127.0, 97.3); board outline x 100 to 155, y 50 to 159). No action. Closed.
+
+### Could not be checked
+
+- SMAJ5.0A, TP4056 and SS54 datasheet figures: from memory, no datasheet opened.
+- The reversed-cell currents (AG-198) and the off-state current (AG-202): these need a bench measurement.
+- The height of a real J1 solder joint under SW1 (AG-196): needs the first board.
+
+### Prompt
+
+The review was started with:
+
+```text
+python common/review_brief.py updatedSimple --focus "final design review"
+```
+
+This check was asked for with:
+
+```text
+have ag-c do final design review of the bowstern_smt, d18650, and rowkraft usb-c designs, have fable review when done
+```
