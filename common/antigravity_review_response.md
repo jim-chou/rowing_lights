@@ -2,7 +2,7 @@
 
 Claude's checks of the findings in the reviews by Antigravity, Google's AI coding agent. This file only links to them. Since 2026-12-14 each review and its response are kept with the design they are about, in `designs/<design>/review/antigravity_review.md` and `designs/<design>/review/antigravity_review_response.md`. A review of a variant (a build or a board variant) goes in its main design's files. A review that covered several designs appears once for each, with that design's findings. `README.md`, "Outside reviews", has the format and the steps.
 
-**Next free finding number: AG-196.** Numbers carry on across all designs, so each means one finding. Raise this line when a review is filed.
+**Next free finding number: AG-206.** Numbers carry on across all designs, so each means one finding. Raise this line when a review is filed.
 
 The undivided files as they stood on 2026-12-14 are in [`outside_reviews_backup_2026-12-14/`](outside_reviews_backup_2026-12-14/).
 
