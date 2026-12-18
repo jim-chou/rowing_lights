@@ -11,7 +11,7 @@ The c.2012 RowKraft Beacon's board, traced from six photographs of a real one an
 
 - **combined:** the original's USB-B socket and an unsealed lever switch. Its builds are the bow light, the stern light (white LEDs), and the bow light as JLCPCB delivers it.
 - **combined_usbc:** the same circuit with holes for a USB-C socket as well. Each socket has its own diode into VBUS, so two chargers are never joined. Its builds are the USB-B bow, the sealed-switch bow, and the stern light.
-- **combined_shortusbc:** combined_usbc shortened to 55 x 99 mm (2026-12-17): the charger, the cell pads and the bottom LEDs moved up by 7 to 10 mm, the copper rerouted to suit. Same circuit and parts. Quoted bare and assembled (BOM and CPL as combined_usbc's, nine placement rows corrected); whether the cell and the enclosure still fit is not checked.
+- **combined_shortusbc (archived, a cost experiment; results in its ARCHIVE.md):** combined_usbc shortened to 55 x 99 mm (2026-12-17): the charger, the cell pads and the bottom LEDs moved up by 7 to 10 mm, the copper rerouted to suit. Same circuit and parts. Quoted bare and assembled (BOM and CPL as combined_usbc's, nine placement rows corrected); whether the cell and the enclosure still fit is not checked.
 
 All three boards are laid out with JLCPCB fab files, and the two USB-C boards are quoted. **None has been built.**
 
