@@ -31,7 +31,7 @@ Method: positions, pads, zones and silkscreen text were read from a copy of `com
 ### Summary
 
 - **4 confirmed, 5 partly confirmed, 0 rejected, 1 already known.**
-- **The reviewer's verdict (not ready to order) is justified, by a known open row and not by a new finding.** RR-13 is still open: D14's body is 2.69 mm from the centre of SW1's right-hand screw hole (measured today; RR-13 has 2.74 mm), and an M3 nut's corner reaches 3.18 mm. Nothing has changed since the response to AG-142. That is the one board change needed before an order.
+- **The reviewer's verdict (not ready to order) is justified, by a known open row and not by a new finding.** RR-13 was open at the time of the review (fixed 2026-12-18, after it): D14's body was 2.69 mm from the centre of SW1's right-hand screw hole (measured today; RR-13 has 2.74 mm), and an M3 nut's corner reaches 3.18 mm. Nothing has changed since the response to AG-142. That was the one board change needed before an order.
 - **The second "blocker" (AG-214, the cell's protection board) is already written down** as a check before ordering, in README line 92 and in the BOM. It is a check before buying cells, not a fault in the board.
 - **The two optics findings (AG-215, AG-216) rest on a tube model that has never been compared with a measurement.** Their arithmetic is right. Their conclusions (green brighter than red in the tube; 3.1 cd astern) are predictions, not proven, so no resistor should change before the first board is measured in its tube.
 - **Worth doing at the RR-13 board edit:** the unused SW2 footprint keeps a /VBAT pad inside a /GND pour with 0.5 mm clearance (AG-217), and the board has no mark saying which face is which colour's side (AG-223). Both are the user's choice.
@@ -39,10 +39,10 @@ Method: positions, pads, zones and silkscreen text were read from a copy of `com
 
 ### What to do next
 
-1. Before any order: RR-13 (move D14, then its `cpl.csv` row, gerbers and renders, RX-19).
+1. Done 2026-12-18: RR-13 (D14 moved, `cpl.csv` row, gerbers and renders, RX-19).
 2. In the same board edit, if the user agrees: take the nets off SW2's pads or remove the footprint (AG-217); add a port or starboard mark in silkscreen (AG-223).
-3. Parts lists only: R1 in `fab/jlcpcb/bom.csv` to a 0.25 W part in the same body (AG-218); fill the `US distributor` column (AG-222).
-4. Text and simulation: the 1000 mAh leftovers (AG-221); `section.md` line 13 (AG-222); a line under the stern cost saying its JLCPCB list does not exist yet (AG-216).
+3. Done 2026-12-18: parts lists only: R1 in `fab/jlcpcb/bom.csv` to a 0.25 W part in the same body (AG-218); fill the `US distributor` column (AG-222).
+4. Done 2026-12-18 (except the AG-216 stern-cost line): text and simulation: the 1000 mAh leftovers (AG-221); `section.md` line 13 (AG-222); a line under the stern cost saying its JLCPCB list does not exist yet (AG-216).
 5. Before buying cells: the protection board's trip values and the lead polarity (AG-214).
 6. On the first board in its tube: red against green abeam, and the stern build astern (AG-215, AG-216).
 
@@ -54,11 +54,11 @@ Method: positions, pads, zones and silkscreen text were read from a copy of `com
 | AG-215 Solid angle: JLCPCB green brighter than red in the tube | **Partly confirmed** (arithmetic right; the in-tube result is not shown) | 110 degree round: 2.80 sr, checked. The lumen figures follow. The tube model behind "in tube" is unvalidated | Measure on the first board; no change to R1 now | Open (measurement) |
 | AG-216 Stern build has no JLCPCB list; 3.1 cd in the tube | **Partly confirmed** (list: right; cost model "broken": overstated; shortfall: known, RX-10) | `stern/bom.csv` has no JLCPCB numbers for D1 to D12, R1, R2. `design.json` says outright that the stern is priced as its bow build | Say so beside the cost; make a stern JLCPCB list when one is to be ordered | Open (text) |
 | AG-217 SW2's /VBAT pad inside the /GND pour | **Partly confirmed** (geometry right; risk overstated) | Pad 2 at (121.5, 78.0), 2.6 mm, inside the F.Cu ground zone, 0.5 mm clearance. The pour is under mask. SW2 is fitted in no build | Remove SW2's nets or the footprint at the RR-13 edit | Open (user's decision) |
-| AG-218 R1 is 1/8 W; a shorted green LED puts 0.37 W in it | **Confirmed**, low (fault case only) | C119150 is 125 mW in JLCPCB's database. 4.18 V squared over 47.2 ohm is 0.37 W | A 0.25 W or larger part in the same body | Open (parts list only) |
+| AG-218 R1 is 1/8 W; a shorted green LED puts 0.37 W in it | **Confirmed**, low (fault case only) | C119150 is 125 mW in JLCPCB's database. 4.18 V squared over 47.2 ohm is 0.37 W | A 0.25 W or larger part in the same body | Done 2026-12-18: C385516 (0.5 W, longer body) |
 | AG-219 Spare socket J3 nearer the edge; plug binds on the tube | **Partly confirmed** (positions right; "binds" not shown) | J2 is 19.0 mm from the centre line, J3 21.2 mm. The review's own worst case, 27.95 mm, is inside its 28.03 mm tube radius. J3 is fitted in no build | A note if J3 is ever fitted | Closed (information) |
 | AG-220 Sealed build: gold-contact switch instead of silver | **Partly confirmed** (fact right; decided by the user on 2026-12-12) | `sealed/bom.csv` has D2VW-5L3-1HS, silver, 160 mA reference minimum. The suggested part was not verified | None unless the user reopens the choice | Closed (decided) |
-| AG-221 1000 mAh left in text and the run-time model | **Confirmed** | `design.json` line 10, `combined/board.json` line 4, `runtime_model.py` lines 8, 117, 118 | Correct; run the model again | Open |
-| AG-222 `US distributor` column blank; `section.md` omits the USB-C bow build | **Confirmed** | 12 rows are blank in `fab/bom.csv` (the review counts 11); Mouser numbers sit in `Alternate` or nowhere | Fill the column; correct line 13 | Open (text) |
+| AG-221 1000 mAh left in text and the run-time model | **Confirmed** | `design.json` line 10, `combined/board.json` line 4, `runtime_model.py` lines 8, 117, 118 | Correct; run the model again | Done 2026-12-18 |
+| AG-222 `US distributor` column blank; `section.md` omits the USB-C bow build | **Confirmed** | 12 rows are blank in `fab/bom.csv` (the review counts 11); Mouser numbers sit in `Alternate` or nowhere | Fill the column; correct line 13 | Done 2026-12-18 |
 | AG-223 No bow, port or starboard mark on the board | **Confirmed**, information | Silkscreen has "Green" and "Red" beside the LED banks only | Optional silkscreen at the RR-13 edit | Open (user's decision) |
 
 ### AG-214: the YDL603450's protection board
@@ -95,7 +95,7 @@ To do: at the RR-13 edit, either remove SW2 from the schematic and board, or kee
 
 **Confirmed, low.** JLCPCB's database gives C119150 as a 47 ohm, 125 mW part, 1.8 x 3.2 mm. With one green LED shorted, the resistor sees the full cell: 4.18 V squared over 47.2 ohm is 0.37 W, three times its rating. In normal use it carries far less than its rating, so this matters only after an LED fails short, which is rare for these parts. The US builds use a 0.4 W Vishay MBA0204.
 
-To do: in `fab/jlcpcb/bom.csv` (and the base board's JLCPCB list), change R1 to a 0.25 W or larger part of the same body, such as the UNI-ROYAL MF0S4 series already used there; keep the value until AG-215 is measured. Parts list only, then a new quote line. Open.
+Done 2026-12-18: no 0.25 W part exists in the 1.8 x 3.2 mm body in JLCPCB's database (the smallest are 2.2 x 6.5 mm), so R1 is now C385516, UniOhm RN1/2WS47ΩFT/BA1, 47 ohm 1 %, 500 mW, 2.4 x 6.5 mm, Extended, about $0.005 dearer. It fits the 7.62 mm hole pitch. Both `fab/jlcpcb/bom.csv` files (combined_usbc and combined) and the README changed; the archived combined_shortusbc list was left. Not requoted. Original plan: in `fab/jlcpcb/bom.csv` (and the base board's JLCPCB list), change R1 to a 0.25 W or larger part of the same body, such as the UNI-ROYAL MF0S4 series already used there; keep the value until AG-215 is measured. Parts list only, then a new quote line. Done.
 
 ### AG-219: the spare socket J3 and the tube wall
 
@@ -113,13 +113,13 @@ To do: nothing unless the user reopens the choice; if so, check the part on the 
 
 **Confirmed.** The cell has been the 1200 mAh YDL603450 since 2026-12-16 (`design.json` line 44, all four lists). Still at 1000 mAh: `design.json` line 10 (`key_figures.cell.reference`), `combined/board.json` line 4, and `sim/runtime_model.py` (the docstring at line 8, `run(1000, ...)` at line 117 and the label "RowKraft 1000 mAh" at line 118), so the run times in the report are those of the old cell.
 
-To do: correct the three places, raise the script's version, run it again, carry the new run times into the README and `section.md`, and rebuild the report. Open.
+To do: correct the three places, raise the script's version, run it again, carry the new run times into the README and `section.md`, and rebuild the report. Done 2026-12-18 (1200 mAh: bow 18.7 h to cut-off, JLCPCB build 17.2 h, original and stern 8.8 h).
 
 ### AG-222: the `US distributor` column; `section.md` line 13
 
 **Confirmed.** In `fab/bom.csv` the `US distributor` column is blank on the rows for C1 C2, D13, D14, D15, D16, R3, R4, R5 R6, R7 R8, R9 and R10: 12 rows by today's count, 11 by the review's. `fab/jlcpcb/quote.md` line 47 says the Mouser numbers for D13 to D16, J2, J3 and R5 to R10 "are in the BOMs"; for several of these they are in the `Alternate` column, as alternates. C1 C2's Mouser number, 232-25TWL10MEFC5X11, is in `combined/fab/parts_sourcing.md`, `combined/fab/quote.md` and `fab/jlcpcb/quote.md` line 26, but in no parts list. `report/section.md` line 13 gives combined_usbc's builds as "the USB-B bow, the sealed-switch bow, and the stern light" and leaves out the base build, the USB-C bow.
 
-To do: fill the column in the four lists from the sources above, correct line 13, rebuild the report. Open, text only.
+To do: fill the column in the four lists from the sources above, correct line 13, rebuild the report. Done 2026-12-18: all four lists filled (Digi-Key for C1 C2 and D13, Mouser for D14 to D16 and R3 to R10; J1 and SW2 say not fitted, J2 on `usbb` gives the Mouser number), line 13 corrected.
 
 ### AG-223: no orientation mark
 

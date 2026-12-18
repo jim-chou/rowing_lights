@@ -7,10 +7,10 @@
   "boards": ["combined", "combined_usbc", "combined_shortusbc"],
   "key_figures": {
     "note": "From sim/runtime_model.py, +/-15 %.",
-    "cell": {"reference": "603450 Li-polymer pouch with protection board, 1000 mAh, soldered"},
+    "cell": {"reference": "603450 Li-polymer pouch with protection board, 1200 mAh (YDL603450), soldered"},
     "leds": {"red": 6, "green": 6, "red_resistor_ohm": 33, "green_resistor_ohm": 47, "ballast": "one shared resistor per colour; figures for the bow build with the Cree LEDs"},
     "cell_current_start_mA": 87,
-    "runtime_h": 15.6
+    "runtime_h": 18.7
   },
   "cost_options": {
     "USB-B board": [

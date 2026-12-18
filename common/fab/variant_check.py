@@ -31,7 +31,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.1.2"
+VERSION = "0.1.3"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -278,6 +278,8 @@ def main(designs=(), staged=False, rec=None):
         if names and bj.parts[1] not in names:
             continue
         board = json.loads(files.read(bj))
+        if board.get("archived"):          # archived boards are not kept up (AGENTS.md)
+            continue
         if "variant_of" in board:
             check_board_variant(files, bj.parent, board, probs)
             checked += 1

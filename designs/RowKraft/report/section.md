@@ -10,7 +10,7 @@ Supported Markdown: see report/mdconv.py.
 The c.2012 RowKraft Beacon's board, traced from six photographs of a real one and drawn on its measured 55 x 109 mm outline. It is a reference for the other designs, not a proposal: it shows what the original light does, with replacement parts chosen for corrosion resistance. It has three boards, two of them with several builds (one board, a different set of parts).
 
 - **combined:** the original's USB-B socket and an unsealed lever switch. Its builds are the bow light, the stern light (white LEDs), and the bow light as JLCPCB delivers it.
-- **combined_usbc:** the same circuit with holes for a USB-C socket as well. Each socket has its own diode into VBUS, so two chargers are never joined. Its builds are the USB-B bow, the sealed-switch bow, and the stern light.
+- **combined_usbc:** the same circuit with holes for a USB-C socket as well. Each socket has its own diode into VBUS, so two chargers are never joined. Its builds are the USB-C bow (the base build), the USB-B bow, the sealed-switch bow, and the stern light.
 - **combined_shortusbc (archived, a cost experiment; results in its ARCHIVE.md):** combined_usbc shortened to 55 x 99 mm (2026-12-17): the charger, the cell pads and the bottom LEDs moved up by 7 to 10 mm, the copper rerouted to suit. Same circuit and parts. Quoted bare and assembled (BOM and CPL as combined_usbc's, nine placement rows corrected); whether the cell and the enclosure still fit is not checked.
 
 All three boards are laid out with JLCPCB fab files, and the two USB-C boards are quoted. **None has been built.**
@@ -66,7 +66,7 @@ The schematic is drawn with net labels and is the source of truth: RowKraft.kica
 
 ## Runtime and cost
 
-- **Runtime:** about 15.6 h on a full 1000 mAh cell (the original's capacity; the cell now chosen is rated 1200 mAh, so this is on the safe side) at about 87 mA, modelled with the Cree LEDs and the 33 and 47 ohm resistors (sim/runtime_model.py, +/-15 %). The model is not a measurement.
+- **Runtime:** about 18.7 h on a full 1200 mAh cell (the YDL603450 chosen for the USB-C board; the original light has a 1000 mAh cell, which gives about 15.6 h) at about 87 mA, modelled with the Cree LEDs and the 33 and 47 ohm resistors (sim/runtime_model.py, +/-15 %). The model is not a measurement.
 - **Cost:** JLCPCB quotes are in each board's fab/quote.md. The combined board was quoted on 2026-12-12 at $123.21 for 10 assembled boards in its JLCPCB build. The USB-C board was quoted on 2026-12-14 at $136.96 for 10 assembled boards, with the per-socket diodes. Bare boards (JLCONE, 2026-12-17): the 99 mm combined_shortusbc is $3.20 for 5 and $6.30 for 10, against $8.10 and $11.20 for the 109 mm combined_usbc, because a board within 100 x 100 mm gets JLCPCB's special offer and no $4.00 engineering fee; shipping is $24.82 either way. Assembled (JLCONE, 2026-12-17, Standard PCBA, both sides, 24 hours, no shipping): the 99 mm board is $111.89 for 5 and $130.25 for 10, the 109 mm combined_usbc $117.69 and $136.85; the assembly price is the same, the whole difference is the bare board. The hand-fitted USB-B socket and the switch are extra, and so is the cell: YDL Battery YDL603450, 1200 mAh, $2.10 at 10 before duty and freight from China. Its low-voltage cutoff, which the board relies on, is still to be confirmed with the seller.
 
 ## How sure the design is
