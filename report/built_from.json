@@ -1,5 +1,5 @@
 {
- "pdf": "346b0082c42e2b4ca1cb5adb9d6ace286dc2ce63",
+ "pdf": "af18648e4116ca455c9f06c29e922a00ceed6cb1",
  "designs": {
   "d18650": {
    "designs/d18650/combined/board.json": "2aa24f931d6fba3a4869b12c73a3f359ebd2478b",
@@ -113,9 +113,9 @@
    "designs/RowKraft/combined_usbc/fab/usbb/render_battery_face.png": "e1e3d9f27695849253e6730850838715c9535809",
    "designs/RowKraft/combined_usbc/fab/usbb/render_usb_face.png": "386359628038af07dac714ffc6c78204bd995dbc",
    "designs/RowKraft/combined_usbc/kicad/RowKraft.kicad_pcb": "d0a7e4b0a241449ea630a1dea30b2a4cd333989c",
-   "designs/RowKraft/combined_usbc/kicad/RowKraft.kicad_sch": "c5ecafedb1fe52d9d76942b92cf287b38728d0a4",
-   "designs/RowKraft/combined_usbc/kicad/schematic.png": "f50de49688744627553cb19ed51e2ba71264a5e6",
-   "designs/RowKraft/combined_usbc/kicad/wired.png": "6eefe89c13d5caace86096bab7e16dda29719a83",
+   "designs/RowKraft/combined_usbc/kicad/RowKraft.kicad_sch": "938b2d1606344f8b5e10718bab9477a41a4f66d1",
+   "designs/RowKraft/combined_usbc/kicad/schematic.png": "2bf75182b1cd7d6e39f2b7362a8dfc103a30d93b",
+   "designs/RowKraft/combined_usbc/kicad/wired.png": "e050939a85ab2b6d9a7e1bf23ab8ab4304c7ef43",
    "designs/RowKraft/design.json": "e09eaf160043c443df1502b68745d319d5816e38",
    "designs/RowKraft/report/build_section.py": "f93dc400d62f0d4315f3a81ec83271d91de0271d",
    "designs/RowKraft/report/section.md": "7ae2b6978e3aea45df0f5149fc953ce56079d9a4"
