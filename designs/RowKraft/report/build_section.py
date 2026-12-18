@@ -12,7 +12,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -51,7 +51,7 @@ def summary(ctx):
             "LED drivers": "None: one shared ballast resistor per colour (15 or 33 ohm red, 27 or 47 ohm green)",
             "Nav light": "Red and green LEDs on the board, 6 of each",
             "Stern light": "A stern build of the same board, with white LEDs",
-            "Runtime": "About 15.6 h on a full cell (modelled, +/-15 %)",
+            "Runtime": "About 18.7 h on a full 1200 mAh cell (modelled, +/-15 %)",
             "Maturity": "Two boards laid out with JLCPCB fab files; quoted; not built",
         }}}
 

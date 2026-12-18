@@ -119,7 +119,7 @@ To do: correct the three places, raise the script's version, run it again, carry
 
 **Confirmed.** In `fab/bom.csv` the `US distributor` column is blank on the rows for C1 C2, D13, D14, D15, D16, R3, R4, R5 R6, R7 R8, R9 and R10: 12 rows by today's count, 11 by the review's. `fab/jlcpcb/quote.md` line 47 says the Mouser numbers for D13 to D16, J2, J3 and R5 to R10 "are in the BOMs"; for several of these they are in the `Alternate` column, as alternates. C1 C2's Mouser number, 232-25TWL10MEFC5X11, is in `combined/fab/parts_sourcing.md`, `combined/fab/quote.md` and `fab/jlcpcb/quote.md` line 26, but in no parts list. `report/section.md` line 13 gives combined_usbc's builds as "the USB-B bow, the sealed-switch bow, and the stern light" and leaves out the base build, the USB-C bow.
 
-To do: fill the column in the four lists from the sources above, correct line 13, rebuild the report. Done 2026-12-18: all four lists filled (Digi-Key for C1 C2 and D13, Mouser for D14 to D16 and R3 to R10; J1, J2 and SW2 say not fitted), line 13 corrected.
+To do: fill the column in the four lists from the sources above, correct line 13, rebuild the report. Done 2026-12-18: all four lists filled (Digi-Key for C1 C2 and D13, Mouser for D14 to D16 and R3 to R10; J1 and SW2 say not fitted, J2 on `usbb` gives the Mouser number), line 13 corrected.
 
 ### AG-223: no orientation mark
 
