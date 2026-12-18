@@ -31,6 +31,8 @@ How to do the recurring jobs in this repository, and the things that went wrong 
   Keep the message files outside the repository. Between `open` and `merge`, review the printed diff and whatever it lists as not printed or too long; fix what you find and run `open` again. Merge when the review is clean; no need to ask first. When the script stops, it says why: fix that rather than working round it.
 - Stop only processes you started, by their PID. Never kill every python or java process.
 
+- **`designs/RowKraft/combined_shortusbc/` is archived (user, 2026-12-17).** A cost experiment (the USB-C board cut to 99 mm); its results are in its `ARCHIVE.md`. No further work on it: no fixes, reviews, re-quotes or ports, and don't propose any.
+
 ## Keep usage low
 
 Every tool call sends the whole conversation again (about 190,000 tokens on average here, Dec 12 to 15), so the number of calls matters more than the size of any one file.
