@@ -1,5 +1,5 @@
 {
- "pdf": "5e85b07b3b886ac1bef605d3a0e00c7c20b13db7",
+ "pdf": "73158a8e9c4c4c35922d40862eca60f221048d31",
  "designs": {
   "d18650": {
    "designs/d18650/combined/board.json": "2aa24f931d6fba3a4869b12c73a3f359ebd2478b",
@@ -65,17 +65,17 @@
    "designs/updatedSimple/sim/results_runtime.json": "7cee177cefd681921d51fc3ab825b2ef2f62b33e"
   },
   "powerOnly": {
-   "designs/powerOnly/board/board.json": "3503cc24ab25fccb28893def3f1788bcec868637",
+   "designs/powerOnly/board/board.json": "86edbb95cba6e71eea6d4b1919ac4acb06212eb4",
    "designs/powerOnly/board/fab/bom.csv": "803d10bc6618dc513f40b9d9d816aa4c23b73548",
    "designs/powerOnly/board/fab/jlcpcb/bom.csv": "b69b3e9b4cfe9ed5d263174fc8cca1ea24896239",
-   "designs/powerOnly/board/fab/jlcpcb/quote.md": "f7b51a38da1e1bd8d813f47babd09563d905ceaf",
-   "designs/powerOnly/board/fab/render_battery_face.png": "40600422be311c65dc53d56e8c9a573761ccac55",
-   "designs/powerOnly/board/fab/render_usb_face.png": "eb03a9bff88f311a0b6e762753d755b569d042ca",
-   "designs/powerOnly/board/kicad/powerOnly.kicad_pcb": "274713006f4dd3e9d4d9c8862032b60220187cf9",
+   "designs/powerOnly/board/fab/jlcpcb/quote.md": "29a3e1e4f6789c97f681e99a0a3dcde6f74015de",
+   "designs/powerOnly/board/fab/render_battery_face.png": "bd598b0c486bc0005fa0f05caca1571456b3d0f2",
+   "designs/powerOnly/board/fab/render_usb_face.png": "244437f9002dcbad7f39b47c6f5eae63f7c40c34",
+   "designs/powerOnly/board/kicad/powerOnly.kicad_pcb": "4b8a3b56ab14519971c149eeefac8195d82776dd",
    "designs/powerOnly/board/kicad/powerOnly.kicad_sch": "a6af3d2bff3746333f0a24692fd9e48249e1a1b5",
    "designs/powerOnly/design.json": "425c0caba6057d57d0c41ffa6fd88f17a3905d13",
    "designs/powerOnly/report/build_section.py": "d239fadbc56a128145f66794bb4d8b6fd8264e08",
-   "designs/powerOnly/report/section.md": "b7cd309d8aec1fbf49328874e1002dadf089b43a",
+   "designs/powerOnly/report/section.md": "40d285f719f61bd916e970a96bc32ce0a4bcde0a",
    "designs/powerOnly/sim/results_models.json": "3c15aeca7892d496ca3373629c7c7cb509133fd0",
    "designs/powerOnly/sim/results_power_path.json": "a0fe47892b41d1fb1376d8664e8f9269ed98b113"
   },
