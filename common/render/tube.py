@@ -7,7 +7,7 @@ maps(spec)          illuminance on the inner tube wall for nav mode (red + green
 view(spec, maps, ...)  the tube seen from outside at night, as an image
 
 Units: mm and lm, so the maps are lm/mm2 (x 1e6 for lux). See light.py for the coordinates.
-Needs numpy and Pillow: run with KiCad's bundled Python.
+Needs numpy and Pillow; with numba the inter-reflection is compiled (render_kernel.py).
 """
 import numpy as np
 from PIL import Image, ImageFilter
@@ -68,9 +68,58 @@ def board_block(spec, A, B):
 COLOUR_ORDER = ("red", "green", "white")
 
 
-def maps(spec):
+def kernel(engine="auto"):
+    """The compiled loops (render_kernel.py), or None for the numpy ones: "auto" compiles if numba is there."""
+    if engine == "numpy":
+        return None
+    try:
+        import render_kernel
+        return render_kernel
+    except ImportError:
+        if engine == "numba":
+            raise
+        return None
+
+
+BOUNCE_STEP = 50           # wall points per block in bounce(); a smaller block takes less memory
+
+
+def bounce(spec, E1):
+    """Light reflected once off the wall, as maps() needs it: the numpy version of render_kernel.bounce()."""
+    _, _, _, _, _, P, Nin, dA = geometry(spec)
+    E2 = np.zeros_like(E1)
+    for i0 in range(0, len(P), BOUNCE_STEP):
+        Pi, Ni = P[i0:i0 + BOUNCE_STEP], Nin[i0:i0 + BOUNCE_STEP]
+        v = P[None, :, :] - Pi[:, None, :]       # source minus receiver
+        d2 = (v * v).sum(-1)
+        d2[d2 < 1] = 1e9
+        d = np.sqrt(d2)
+        cs = -(v * Nin[None]).sum(-1) / d
+        cr = (v * Ni[:, None]).sum(-1) / d
+        k = np.where((cs > 0) & (cr > 0), cs * cr / (np.pi * d2), 0) * dA
+        A = np.broadcast_to(Pi[:, None, :], v.shape)
+        B = np.broadcast_to(P[None], v.shape)
+        k[board_block(spec, A, B) | battery_block(spec, A, B)] = 0
+        E2[i0:i0 + BOUNCE_STEP] = spec["wall"]["reflect"] * k @ E1
+    return E2
+
+
+def bounce_compiled(spec, E1, K):
+    """The same with the compiled loop."""
+    _, _, _, _, _, P, Nin, dA = geometry(spec)
+    b = spec["battery"]
+    cyl = b["shape"] == "cylinder"
+    x, y, r = (b["X"], b["Y"], b["r"]) if cyl else (0, 0, 0)
+    lo, hi = ([0, 0, z] for z in b["Z"]) if cyl else (b["lo"], b["hi"])
+    return K.bounce(P, Nin, float(dA), E1, float(spec["wall"]["reflect"]), float(spec["half_width"]),
+                    float(spec["half_length"]), cyl, float(x), float(y), float(r),
+                    np.array(lo, float), np.array(hi, float))
+
+
+def maps(spec, engine="auto"):
     """Inner-wall illuminance (lm/mm2) as NT x NZ x 3 display-RGB maps: one per colour, and the
-    sums "nav" (red + green) and "stern" (white). Each tint is scaled so its luminance is the flux."""
+    sums "nav" (red + green) and "stern" (white). Each tint is scaled so its luminance is the flux.
+    engine: see kernel()."""
     from light import COLOURS
     R, ZB, ZT, th, zz, P, Nin, dA = geometry(spec)
     E1 = np.zeros((len(P), 9))
@@ -88,22 +137,8 @@ def maps(spec):
         col = np.array(spec.get("colours", COLOURS)[led["colour"]])
         E1[:, k:k + 3] += e[:, None] * col / (col @ Y_LUM)
     # one inter-reflection: the wall reflects diffusely, seen past the board and battery
-    rho = spec["wall"]["reflect"]
-    E2 = np.zeros_like(E1)
-    step = 250
-    for i0 in range(0, len(P), step):
-        Pi, Ni = P[i0:i0 + step], Nin[i0:i0 + step]
-        v = P[None, :, :] - Pi[:, None, :]       # source minus receiver
-        d2 = (v * v).sum(-1)
-        d2[d2 < 1] = 1e9
-        d = np.sqrt(d2)
-        cs = -(v * Nin[None]).sum(-1) / d
-        cr = (v * Ni[:, None]).sum(-1) / d
-        k = np.where((cs > 0) & (cr > 0), cs * cr / (np.pi * d2), 0) * dA
-        A = np.broadcast_to(Pi[:, None, :], v.shape)
-        B = np.broadcast_to(P[None], v.shape)
-        k[board_block(spec, A, B) | battery_block(spec, A, B)] = 0
-        E2[i0:i0 + step] = rho * k @ E1
+    K = kernel(engine)
+    E2 = bounce_compiled(spec, E1, K) if K else bounce(spec, E1)
     E = (E1 + E2).reshape(NT, NZ, 9)
     out = {c: E[..., 3 * i:3 * i + 3] for i, c in enumerate(COLOUR_ORDER)}
     out.update(nav=out["red"] + out["green"], stern=out["white"], th=th, zz=zz, ZB=ZB, ZT=ZT, R=R,

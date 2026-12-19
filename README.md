@@ -91,7 +91,7 @@ For 3D parts (enclosure, mounts, models for KiCad) there is a second environment
     "C:/Program Files/KiCad/10.0/bin/python.exe" -m venv .venv-cad
     .venv-cad/Scripts/python -m pip install -r requirements-cad.txt
 
-Run scripts with `.venv/Scripts/python.exe -I`. The report scripts need no packages. The renders (`common/render`) need numpy and Pillow; the report build runs them with KiCad's bundled Python (`C:/Program Files/KiCad/10.0/bin/python.exe`, or set `KICAD_PYTHON`).
+Run scripts with `.venv/Scripts/python.exe -I`. The report scripts need no packages. The renders (`common/render`) need numpy and Pillow, and are several times faster with numba; the report build runs them with `.venv` (a worktree uses the main checkout's), or without one with KiCad's bundled Python (`C:/Program Files/KiCad/10.0/bin/python.exe`, or set `KICAD_PYTHON`), which has no numba. The images are the same.
 
 ## Building the report
 
@@ -103,7 +103,7 @@ The report is compiled from one section per design. Each design builds its own s
     python report/build.py --all               rebuild every section, then recompile
     python report/build.py --design d18650 --renders   also redo that design's renders
 
-A section build updates the design's cost tables from `report/cost_model.py` (if the design has cost data), runs its renders (cached; they only rerun when the light's data or the render scripts change, about 5 minutes per design), fills in and converts `designs/<design>/report/section.md` and writes `build/summary.json`, which the overview reads. `report/build.py` warns when a section's inputs have changed since it was built.
+A section build updates the design's cost tables from `report/cost_model.py` (if the design has cost data), runs its renders (they only rerun when the light's data or the rendering code change, about 15 seconds per design, or 80 without numba; finished renders are kept in the main checkout's `report/build/render_cache/`, shared by all worktrees), fills in and converts `designs/<design>/report/section.md` and writes `build/summary.json`, which the overview reads. `report/build.py` warns when a section's inputs have changed since it was built.
 
 `report/report.json` selects what the report covers:
 

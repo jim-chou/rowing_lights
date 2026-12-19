@@ -10,14 +10,14 @@ The eye is 1.5 m above the water. Brightness is luminance after a simple eye blu
 glare), log-mapped the same way in every panel and for every design.
 
 World coordinates: metres, x from the stern (0) to the bow (L), y to port, z up from the water.
-Needs numpy and Pillow: run with KiCad's bundled Python.
+Needs numpy and Pillow; with numba the search for the box each ray meets is compiled (render_kernel.py).
 """
 import math
 
 import numpy as np
 from PIL import Image
 
-from tube import NT, NZ, luminance
+from tube import NT, NZ, kernel, luminance
 
 L = 17.4                      # hull length, m
 EYE_H = 1.5
@@ -25,6 +25,7 @@ W, H = 1200, 675
 FOV = 100.0                   # same horizontal field at every distance: the boat shrinks with distance
 LF, LS = 1e-5, 3e3            # luminance (cd/m2) mapped to black and to full brightness, log scale
 DISTANCES = (10, 50, 100)
+RAY_BLOCK = 2000              # rays traced at a time; a smaller block takes less memory
 SKY0, SKY1 = np.array([0.6, 0.7, 1.0]) * 6e-5, np.array([0.8, 0.85, 1.0]) * 1.6e-4
 WATER = np.array([0.5, 0.6, 0.8]) * 2e-5
 Y_LUM = np.array([0.2126, 0.7152, 0.0722])
@@ -69,8 +70,30 @@ def boxes():
 BMIN, BMAX, BRHO = boxes()
 
 
+def nearest_box(O, D):
+    """The numpy version of render_kernel.nearest_box(): distance, box number and face normal for each ray."""
+    n = len(O)
+    tb, ib, nb = np.full(n, np.inf), np.zeros(n, int), np.zeros((n, 3))
+    inv = 1.0 / np.where(np.abs(D) < 1e-9, 1e-9, D)
+    t1, t2 = (BMIN.min(0) - O) * inv, (BMAX.max(0) - O) * inv     # only rays that meet the whole boat's box
+    r = np.flatnonzero(np.maximum(t1, t2).min(-1) >= np.maximum(np.minimum(t1, t2).max(-1), 1e-4))
+    if len(r):
+        t1 = (BMIN[None] - O[r, None]) * inv[r, None]
+        t2 = (BMAX[None] - O[r, None]) * inv[r, None]
+        lo, hi = np.minimum(t1, t2), np.maximum(t1, t2)
+        tn, tf = lo.max(-1), hi.min(-1)
+        tn = np.where(tf >= np.maximum(tn, 1e-4), tn, np.inf)
+        k = np.arange(len(r))
+        ib[r] = tn.argmin(1)
+        tb[r] = tn[k, ib[r]]
+        ax = lo[k, ib[r]].argmax(-1)
+        nb[r, ax] = -np.sign(D[r, ax])
+    return tb, ib, nb
+
+
 class Scene:
-    def __init__(self, spec, M):
+    def __init__(self, spec, M, engine="auto"):
+        self.kernel = kernel(engine)
         self.R = (M["R"] + spec["wall"]["thickness_mm"]) / 1000
         self.ZB, self.ZT = M["ZB"] / 1000, M["ZT"] / 1000
         self.lmap = {m: luminance(M[m], spec) for m in ("nav", "stern")}
@@ -122,17 +145,7 @@ class Scene:
     def trace(self, O, D, reflect=True):
         n = len(O)
         out, refl = np.zeros((n, 3)), np.zeros((n, 3))
-        inv = 1.0 / np.where(np.abs(D) < 1e-9, 1e-9, D)
-        t1 = (BMIN[None] - O[:, None]) * inv[:, None]
-        t2 = (BMAX[None] - O[:, None]) * inv[:, None]
-        lo, hi = np.minimum(t1, t2), np.maximum(t1, t2)
-        tn, tf = lo.max(-1), hi.min(-1)
-        tn = np.where(tf >= np.maximum(tn, 1e-4), tn, np.inf)
-        ib = tn.argmin(1)
-        tb = tn[np.arange(n), ib]
-        ax = lo[np.arange(n), ib].argmax(-1)
-        nb = np.zeros_like(O)
-        nb[np.arange(n), ax] = -np.sign(D[np.arange(n), ax])
+        tb, ib, nb = self.kernel.nearest_box(O, D, BMIN, BMAX) if self.kernel else nearest_box(O, D)
         tw = np.where(D[:, 2] < -1e-9, -O[:, 2] / np.where(D[:, 2] < -1e-9, D[:, 2], -1), np.inf)
         tt, tl = np.full(n, np.inf), np.zeros((n, 3))
         for mode, C, rot in self.lights:
@@ -218,8 +231,9 @@ def panel(scene, eyef, dist):
     D = rays(cam, px + 0.5, py + 0.5).reshape(-1, 3)
     O = np.broadcast_to(eye, D.shape).copy()
     img, rf = np.zeros((W * H, 3)), np.zeros((W * H, 3))
-    for a in range(0, len(D), 40000):
-        img[a:a + 40000], rf[a:a + 40000] = scene.trace(O[a:a + 40000], D[a:a + 40000])
+    for a in range(0, len(D), RAY_BLOCK):
+        b = a + RAY_BLOCK
+        img[a:b], rf[a:b] = scene.trace(O[a:b], D[a:b])
     img, rf = img.reshape(H, W, 3), rf.reshape(H, W, 3)
     for mode, C, rot in scene.lights:                     # supersample the tubes and their reflections 8 x 8
         for Cc in (C, C * np.array([1, 1, -1])):
@@ -247,3 +261,16 @@ def panel(scene, eyef, dist):
     rgb = (Lm / np.maximum(Lm.max(-1, keepdims=True), 1e-30) * v[..., None]) ** 1.1
     cd = {mode: float(scene.intensity(mode, C, rot, eye[None])[0] @ Y_LUM) for mode, C, rot in scene.lights}
     return Image.fromarray((np.clip(rgb, 0, 1) * 255).astype(np.uint8)), cd
+
+
+def panel_job(job):
+    """panel() for a worker process: (light, wall maps, index in VIEWS, distance, engine)."""
+    spec, M, i, dist, engine = job
+    return panel(Scene(spec, M, engine), VIEWS[i][2], dist)
+
+
+def start_worker(engine, threads):
+    """Set up a worker process: the compiled loops use this many threads in it."""
+    K = kernel(engine)
+    if K:
+        K.set_threads(threads)
