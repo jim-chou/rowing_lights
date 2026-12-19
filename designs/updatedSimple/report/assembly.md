@@ -28,7 +28,7 @@ JLCPCB fits every surface-mount part and the USB-B socket's diode D52 (quote of 
 | BT1 | 1 | Holder for one protected 18650, through hole | MPD BH-18650-PC | [BH-18650-PC-ND](https://www.digikey.com/en/products/detail/mpd-memory-protection-devices/BH-18650-PC/3029216) |
 | SW1 | 1 | V-size snap switch, simulated roller lever, IP40 | Omron (now Aratas) V-154-1C25 | [Z4619-ND](https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/V-154-1C25/1829023) |
 | J4 cap | 1 | Jumper cap, 2.54 mm, 2 positions | Sullins QPC02SXGN-RC | [S9337-ND](https://www.digikey.com/en/products/detail/sullins-connector-solutions/QPC02SXGN-RC/2618262) |
-| Cell | 1 | Protected 18650, 3350 mAh minimum, 69.1 x 18.6 mm | Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside) | Liion Wholesale (not sold by DigiKey; product page address not recorded) |
+| Cell | 1 | Protected 18650, 3350 mAh minimum, 69.1 x 18.6 mm | Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside) | [Liion Wholesale](https://liionwholesale.com) (not sold by DigiKey; shop front page, the product page address is not recorded) |
 
 Looked up 2026-12-19: all four DigiKey parts in stock. One board at quantity-1 prices: $9.51 at DigiKey, plus the cell at $11.99 (repository price of 2026-12-12, not read again). The sealed switch D2VW-5L3-1HS ([SW1058-ND](https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/D2VW-5L3-1HS/368552), $5.99, in stock) fits the same holes and pads.
 
@@ -63,7 +63,7 @@ Parts list as fab/bom.csv. The charger, jumper header, diodes and fuse there are
 | J1 | 1 | USB-B socket, through hole, stainless shell | TE Connectivity 292304-1 | [A31725-ND](https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/292304-1/773785) |
 | BT1 | 1 | Holder for one protected 18650, through hole | MPD BH-18650-PC | [BH-18650-PC-ND](https://www.digikey.com/en/products/detail/mpd-memory-protection-devices/BH-18650-PC/3029216) |
 | SW1 | 1 | Sealed V-size snap switch, simulated roller lever, IP67 except its terminals | Omron (now Aratas) D2VW-5L3-1HS | [SW1058-ND](https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/D2VW-5L3-1HS/368552) |
-| Cell | 1 | Protected 18650, 3350 mAh minimum | Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside) | Liion Wholesale (not sold by DigiKey; product page address not recorded) |
+| Cell | 1 | Protected 18650, 3350 mAh minimum | Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside) | [Liion Wholesale](https://liionwholesale.com) (not sold by DigiKey; shop front page, the product page address is not recorded) |
 
 Looked up 2026-12-19: every DigiKey part in stock. One board at DigiKey's price for 10 of each: $17.52 (J4 at its quantity-1 price, the next break being 76), plus the cell. Section "US parts list" gives $17.26 at the prices of 2026-12-15. Not fitted: D1-D6, D20-D25, the odd-numbered D29-D51, J3, D54, R13, R14, R16.
 
@@ -90,7 +90,7 @@ JLCPCB fits every surface-mount part including the headers J4 and J5 (quote of 2
 | BT1 | 1 | Holder for one protected 18650, through hole | MPD BH-18650-PC | [BH-18650-PC-ND](https://www.digikey.com/en/products/detail/mpd-memory-protection-devices/BH-18650-PC/3029216) |
 | SW1 | 1 | V-size snap switch, simulated roller lever, IP40 | Omron (now Aratas) V-154-1C25 | [Z4619-ND](https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/V-154-1C25/1829023) |
 | J4 J5 caps | 2 | Jumper cap, 2.00 mm, open top (chosen for the XKB header, not yet tried on it) | Sullins SPN02SYBN-RC | [S3404-ND](https://www.digikey.com/en/products/detail/sullins-connector-solutions/SPN02SYBN-RC/927356) |
-| Cell | 1 | Protected 18650, 3350 mAh minimum | Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside) | Liion Wholesale (not sold by DigiKey; product page address not recorded) |
+| Cell | 1 | Protected 18650, 3350 mAh minimum | Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside) | [Liion Wholesale](https://liionwholesale.com) (not sold by DigiKey; shop front page, the product page address is not recorded) |
 
 Looked up 2026-12-19: all three DigiKey parts in stock. One board at quantity-1 prices: $8.46 at DigiKey, plus the cell at $11.99.
 
@@ -125,7 +125,7 @@ The rows marked "as bowstern_smt" are the same DigiKey parts as that board's lis
 | J4 J5 caps | 2 | Jumper cap, 2.00 mm | Sullins SPN02SYBN-RC | [S3404-ND](https://www.digikey.com/en/products/detail/sullins-connector-solutions/SPN02SYBN-RC/927356) |
 | BT1 | 1 | Holder for one protected 18650, through hole | MPD BH-18650-PC | [BH-18650-PC-ND](https://www.digikey.com/en/products/detail/mpd-memory-protection-devices/BH-18650-PC/3029216) |
 | SW1 | 1 | V-size snap switch, simulated roller lever, IP40 | Omron (now Aratas) V-154-1C25 | [Z4619-ND](https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/V-154-1C25/1829023) |
-| Cell | 1 | Protected 18650, 3350 mAh minimum | Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside) | Liion Wholesale (not sold by DigiKey; product page address not recorded) |
+| Cell | 1 | Protected 18650, 3350 mAh minimum | Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside) | [Liion Wholesale](https://liionwholesale.com) (not sold by DigiKey; shop front page, the product page address is not recorded) |
 
 Looked up 2026-12-19: every DigiKey part in stock. One board at DigiKey's price for 10 of each: $13.75, plus the 12 green LEDs and 2 headers from LCSC (prices not looked up) and the cell. Not fitted: J1, J3, D52, D54, R13, R14, R16.
 
@@ -147,7 +147,7 @@ JLCPCB fits every part of its build, the through-hole parts and J2 by hand solde
 |---|---|---|---|---|
 | BT1 | 1 | Holder for one protected 18650, through hole | MPD BH-18650-PC | [BH-18650-PC-ND](https://www.digikey.com/en/products/detail/mpd-memory-protection-devices/BH-18650-PC/3029216) |
 | SW1 | 1 | V-size snap switch, simulated roller lever, IP40 | Omron (now Aratas) V-154-1C25 | [Z4619-ND](https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/V-154-1C25/1829023) |
-| Cell | 1 | Protected 18650, 3350 mAh minimum | Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside) | Liion Wholesale (not sold by DigiKey; product page address not recorded) |
+| Cell | 1 | Protected 18650, 3350 mAh minimum | Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside) | [Liion Wholesale](https://liionwholesale.com) (not sold by DigiKey; shop front page, the product page address is not recorded) |
 
 Looked up 2026-12-19: both DigiKey parts in stock. One board at quantity-1 prices: $8.26 at DigiKey, plus the cell at $11.99.
 
@@ -177,7 +177,7 @@ The parts list as drawn. The charger, the 0204 resistors and the SMA diodes are 
 | J2 | 1 | USB-C socket, 6 pins, power only | GCT USB4125-GF-A-0190 | [2073-USB4125-GF-A-0190CT-ND](https://www.digikey.com/en/products/detail/gct/USB4125-GF-A-0190/14559038) |
 | BT1 | 1 | Holder for one protected 18650, through hole | MPD BH-18650-PC | [BH-18650-PC-ND](https://www.digikey.com/en/products/detail/mpd-memory-protection-devices/BH-18650-PC/3029216) |
 | SW1 | 1 | V-size snap switch, simulated roller lever, IP40 | Omron (now Aratas) V-154-1C25 | [Z4619-ND](https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/V-154-1C25/1829023) |
-| Cell | 1 | Protected 18650, 3350 mAh minimum | Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside) | Liion Wholesale (not sold by DigiKey; product page address not recorded) |
+| Cell | 1 | Protected 18650, 3350 mAh minimum | Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside) | [Liion Wholesale](https://liionwholesale.com) (not sold by DigiKey; shop front page, the product page address is not recorded) |
 
 Looked up 2026-12-19: every part in stock at DigiKey except the green LED (none) and D13 (reels only, none). One board at DigiKey's price for 10 of each: $12.86 without the green LEDs and D13, plus those and the cell. Not fitted: J1, J3, D52, D54, R13, R14, R16.
 
