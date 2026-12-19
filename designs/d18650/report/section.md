@@ -279,6 +279,8 @@ Option B overtakes Option A at about 17 boats ($79.13 against $79.42 per boat). 
 
 <!-- include: build/renders/eight.md -->
 
+<!-- include: assembly.md -->
+
 ## Sources and basis
 
 - designs/d18650/design.json: power, drivers, studies (sidelight_leds, sidelight_2nm, stern_white_leds, shared_white_driver, multichannel_drivers, charger_18650, runtime_ncr18650ga), open_decisions and key_figures. Each entry there names its datasheets.

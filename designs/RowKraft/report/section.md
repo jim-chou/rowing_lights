@@ -77,3 +77,5 @@ The schematic is drawn with net labels and is the source of truth: RowKraft.kica
 - **Copper:** the tracks were copied from a predecessor board whose copper shows; those under the cell and the LED bodies are inferred.
 
 The fuller notes, the review of the design and the parts sources are in designs/RowKraft/README.md and designs/RowKraft/review/.
+
+<!-- include: assembly.md -->

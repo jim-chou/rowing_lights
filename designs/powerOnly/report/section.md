@@ -101,3 +101,5 @@ Economic assembly stops at 30 boards an order, so the figures for 50 and 100 use
 | Delivered cost per boat | $61.07 | $44.65 | $36.59 | $32.93 | $30.63 |
 
 These figures add the two-cell holder ($5.62, Digi-Key), two NCR18650GA cells ($3.94 each, Li-ion Wholesale) and estimated shipping, duty, brokerage and sales tax. **The 12 V light, its cable and the cable's seal are not included**, so these totals cannot be compared with the price of a complete pair of lights.
+
+<!-- include: assembly.md -->
