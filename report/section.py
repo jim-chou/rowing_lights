@@ -6,9 +6,11 @@ overview, or by report/build.py --design NAME (which loads that same script). St
 1. Cost: if the design has cost data (report/cost_model.py cost_status), rewrite the generated
    tables in its section.md and its chart_landed_cost.json from the model.
 2. Renders: if a board.json has an "optics" block (the combined board's, else the first board in
-   design.json order that has one), run common/render/run.py on that board with KiCad's
-   Python (KICAD_PYTHON, or KiCad 10's default path). The renders are cached: they only rerun when
-   their inputs change, or with --renders.
+   design.json order that has one), run common/render/run.py on that board with the
+   project's .venv (this checkout's or the main one's; its numba makes the renders much faster), or
+   without one with KiCad's Python (KICAD_PYTHON, or KiCad 10's default path). The renders are cached, in this design's build
+   folder and in one folder shared by all worktrees (common/render/render_cache.py): they only rerun
+   when their inputs change (not for a changed title, note or source text), or with --renders.
 3. Text: designs/<design>/report/section.md, with its include files and {{values}} filled in from
    design.json and the build, converted to HTML (report/mdconv.py) into build/section.html.
 4. Summary: build/summary.json, the design's row of the overview and the inputs' hash, which
@@ -140,14 +142,27 @@ def render_board(boards):
     return "combined" if "combined" in with_optics else next(iter(with_optics), None)
 
 
+def render_python():
+    """The Python for the renders: the project's .venv if it has the packages, else KiCad's; None without either."""
+    sys.path.insert(0, str(ROOT / "common" / "render"))
+    import render_cache
+    for root in dict.fromkeys((ROOT, render_cache.main_checkout())):
+        exe = root / ".venv" / "Scripts" / "python.exe"
+        have = root / ".venv" / "Lib" / "site-packages"
+        if exe.exists() and all((have / p).exists() for p in ("numba", "numpy", "PIL")):
+            return str(exe)
+    return KICAD_PYTHON if Path(KICAD_PYTHON).exists() else None
+
+
 def run_renders(design, board, force):
-    """Run common/render/run.py with KiCad's Python. Returns the render manifest, or None."""
+    """Run common/render/run.py with render_python(). Returns the render manifest, or None."""
     script = ROOT / "common" / "render" / "run.py"
     man = build_dir(design) / "renders" / "manifest.json"
-    if not Path(KICAD_PYTHON).exists():
-        print(f"{design}: no KiCad Python at {KICAD_PYTHON} (set KICAD_PYTHON); keeping the last renders")
+    python = render_python()
+    if not python:
+        print(f"{design}: no .venv with numba, and no KiCad Python at {KICAD_PYTHON} (set KICAD_PYTHON); keeping the last renders")
     else:
-        cmd = [KICAD_PYTHON, "-I", str(script), design, "--board", board] + (["--force"] if force else [])
+        cmd = [python, "-I", str(script), design, "--board", board] + (["--force"] if force else [])
         r = subprocess.run(cmd, cwd=ROOT)
         if r.returncode:
             print(f"{design}: render step failed (exit {r.returncode}); keeping the last renders")
