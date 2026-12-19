@@ -2,7 +2,7 @@
   "name": "board",
   "title": "powerOnly board",
   "description": "12 V supply in the RowKraft outline: USB-C, IP5356M power-bank chip with a CH224A USB PD trigger set to 12 V, two 18650 cells in parallel in a Keystone 1049 holder with a fuse and an XB5352A protector each, sealed push button with a latch, output switch that closes above 10.6 V, JST PH 2-pin output J4 at the middle of the top edge, four-LED charge gauge. BT1 is fitted by hand.",
-  "status": "Rev B, 2026-12-16: schematic by sch_apply.py, board by common/fab/board_apply.py. Both faces rendered and looked at. Quoted 2026-12-16. Not built. cpl.csv not yet checked in JLCPCB's preview.",
+  "status": "Rev B, 2026-12-16; eight capacitors moved to Basic part numbers 2026-12-18. ERC 0, DRC 0, parity 0. Both faces rendered and looked at. Quoted again 2026-12-18 with Economic assembly. Five rows of cpl.csv corrected against JLCPCB's preview the same day. Not built.",
   "per_boat": 1,
   "kicad": "kicad/powerOnly.kicad_pro",
   "renders": {
@@ -11,28 +11,47 @@
   },
   "quote": {
     "source": "fab/jlcpcb/quote.md",
-    "note": "JLCPCB online quote of 2026-12-16 about 20:40 for 10 boards, parts on the top side only: parts $74.76, PCB assembly $170.56, bare boards $13.00, total $183.56 before shipping. Hand-soldering ($3.61), manual assembly ($0.33) and the special components fee ($0.30) are entered as per-board fees; 34 feeder-loading fees ($52.70); no fixture. The bare boards (engineering $4.00, finish $1.50, board $7.50) scale the model's bare-board prices (quote.pcb). SMT joints: the copper pads of the 69 placed parts.",
+    "note": "JLCPCB online quote of 2026-12-18 about 23:52 for 10 boards, Economic assembly, parts on the top side only, white mask, HASL with lead: parts $73.44, PCB assembly $132.37, bare boards $9.80, total $142.17 before shipping. Hand-soldering ($3.61), manual assembly ($0.33), the special components fee ($0.30) and nitrogen reflow ($0.99) are entered as per-board fees; Extended components fee $40.17, which is 13 times $3.09; no fixture. SMT joints: the copper pads of the 69 placed parts. Economic assembly stops at 30 boards an order (JLCPCB's assembly FAQ, read 2026-12-18), so larger orders use \"above\".",
     "boards": 10,
-    "pcb": 13.0,
-    "parts": 74.76,
-    "smt": 4.32,
+    "pcb": 9.8,
+    "parts": 73.44,
+    "smt": 3.74,
     "smt_joints": 212,
     "per_board_fees": {
-      "packaging": 0.52,
       "hand_soldering": 3.61,
       "manual_assembly": 0.33,
-      "special_components": 0.3
+      "special_components": 0.3,
+      "nitrogen_reflow": 0.99
     },
-    "setup": 25.75,
-    "stencil": 8.27,
+    "setup": 8.24,
+    "stencil": 1.55,
     "fixture": 0.0,
-    "extended_fee": 1.55
+    "extended_fee": 3.09,
+    "up_to": 30,
+    "above": {
+      "note": "The Standard assembly quote of 2026-12-16 (LeadFree HASL), for orders over 30 boards: 34 feeder-loading fees.",
+      "boards": 10,
+      "pcb": 13.0,
+      "smt": 4.32,
+      "smt_joints": 212,
+      "per_board_fees": {
+        "packaging": 0.52,
+        "hand_soldering": 3.61,
+        "manual_assembly": 0.33,
+        "special_components": 0.3
+      },
+      "setup": 25.75,
+      "stencil": 8.27,
+      "fixture": 0.0,
+      "extended_fee": 1.55,
+      "extended": 34
+    }
   },
   "cost": {
     "parts_at_quote": "quote",
     "parts_count_at_quote": 69,
     "smd_joints_at_quote": 212,
-    "extended_part_sides": 34,
+    "extended_part_sides": 13,
     "added_after_quote": [],
     "hand_fitted": {
       "price": 5.62,
@@ -45,7 +64,7 @@
       "bom": "fab/jlcpcb/bom.csv",
       "cpl": "fab/jlcpcb/cpl.csv",
       "gerbers": "fab/jlcpcb/gerbers.zip",
-      "description": "69 placed parts, 35 part numbers, 18 of them not Basic."
+      "description": "69 placed parts, 35 part numbers, 16 of them not Basic."
     }
   }
 }
