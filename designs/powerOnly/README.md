@@ -20,7 +20,7 @@ USB-C charges two 18650 cells in parallel through an IP5356M power-bank chip. Th
 4. A second press opens Q2. U1 sees the cable gone and turns its output off.
 
 - **Cells:** each sits behind its own 2 A resettable fuse and XB5352A protector, in one Keystone 1049 holder.
-- **The button (SW1)** is a C&K KSC641J LFS, sealed to IP67, 7.7 mm tall, facing up from the board at the top left. One press turns the light on, the next turns it off. **The cap does not work it:** press it before screwing the cap on.
+- **The button (SW1)** is a C&K KSC641J LFS, sealed to IP67, 7.7 mm tall, facing up from the board at the top left, 1.2 mm from the top edge (moved up 6.2 mm on 2026-12-19), with its label under it. One press turns the light on, the next turns it off. **The cap does not work it:** press it before screwing the cap on.
 - **The latch (U5, MAX16054)** ignores contact bounce (50 ms) and always starts off when cells are fitted.
 - **Off is not quite zero.** U1 rests at 80 uA typical, 350 uA at most, and U5 at 7 uA: about 0.8 Ah a year typical, 3 Ah at most, from 6.7 Ah of cells. Take the cells out for the winter.
 - **Output:** 11.6 to 12.4 V, 0.4 A continuous from two cells, 0.3 A from one (design limits, not measured). Pin 1 of J4 is +, marked on the board.

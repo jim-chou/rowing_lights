@@ -13,7 +13,7 @@ It was first drawn on Dec 15, 2026 from the updatedSimple bow/stern board, and k
 
 ![USB face](../board/fab/render_usb_face.png) ![Battery face](../board/fab/render_battery_face.png)
 
-Left, the USB face: the power button is at the top left, the 12 V socket in the middle and the USB-C socket at the top right. Right, the battery face, with the two-cell holder.
+Left, the USB face: the power button is at the top left, close to the top edge and with its label under it, the 12 V socket in the middle and the USB-C socket at the top right. Right, the battery face, with the two-cell holder.
 
 ## Summary
 
