@@ -1,5 +1,7 @@
 # JLCPCB quotes, RowKraft board
 
+**Rotations checked (2026-12-19):** `fab_check.py` now compares JLCPCB's library pads with the board's; every IC, connector and polarized part in `cpl.csv` is turned and placed right. C1 and C2 (C88807) are turned as on updatedSimple's `bow`, where JLCPCB's preview showed their "+" on the board's. No change to the files.
+
 ## 2026-12-12 15:00, assembly, 10 boards, Cree red LEDs and R2 33 ohm
 
 Same draft order and options as below (Standard, both sides, 10 boards, white mask, LeadFree HASL, edge rails by JLCPCB). Files: the current `jlcpcb/bom.csv` (D7-D12 Cree C5SMF-RJE-CU14QBB2 C6138614, R2 YAGEO MF0207FTE52-33R C1375039) and `jlcpcb/cpl.csv` with the corrected rotations. The gerbers are unchanged: only part values changed, and they are not on the copper or silkscreen. All 9 BOM lines matched and confirmed. In the placement preview the Cree's "-" mark is on the inner (cathode) pad, like the other LEDs, and its oval body lies across the board.

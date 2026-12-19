@@ -4,7 +4,7 @@ How to start a review by another AI model and what to do with the result (part o
 
 ## How much to review
 
-- **Scripts first.** `common/fab/fab_check.py` compares each board's `bom.csv`, `cpl.csv` and gerbers with its board and netlist; ERC, DRC, `variant_check.py` and `report_check.py` do the rest. `review_brief.py` runs `fab_check.py`, ERC and DRC and gives the reviewer the results, so no model spends tokens on them. A difference that is meant goes in `fab/jlcpcb/fab_check.json` with its reason. When a review finds a kind of mistake a script could have caught, add it to the script.
+- **Scripts first.** `common/fab/fab_check.py` compares each board's `bom.csv`, `cpl.csv` (rotations too) and gerbers with its board and netlist; ERC, DRC, `variant_check.py` and `report_check.py` do the rest. `review_brief.py` runs `fab_check.py`, ERC and DRC and gives the reviewer the results, so no model spends tokens on them. A difference that is meant goes in `fab/jlcpcb/fab_check.json` with its reason. When a review finds a kind of mistake a script could have caught, add it to the script.
 - **Changes only, by default.** `review_brief.py <design> --since last` limits the review to what changed since that reviewer's newest review, and stops when nothing did. If that review covered one board only, give an older commit for the others. Make a full review (no `--since`) for a design's first one, after a redesign, and before an order.
 - **One reviewer at a time.** A second model on the same files is for a full review before an order, or a finding in dispute. Use `--focus` to point it at what the first one could not check.
 

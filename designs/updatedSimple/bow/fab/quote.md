@@ -1,5 +1,7 @@
 # JLCPCB quote, updatedSimple through-hole board
 
+**`cpl.csv` corrected (2026-12-19):** J2 (USB-C socket, C5246813) moved from Y -53.35 to **-54.49**. JLCPCB's model of it has its reference point 1.14 mm from KiCad's, so the old row put the contacts 1.14 mm off their pads (found on powerOnly, 2026-12-18; here by `fab_check.py`, which now compares JLCPCB's library pads with the board's). Every other IC, connector and polarized part is turned and placed right. In JLCPCB's preview, 2026-12-19 00:22, J2's contacts are on their pads and its mouth is flush with the top edge; C1 (270) and C2 (90), not looked at closely before, have the part's "+" beside the board's and the minus stripe on the GND side. It was opened only for the preview (5 boards, default options), **nothing saved to the cart**. The quotes below were made with the old row; no price depends on it. Not requoted.
+
 ## 2026-12-14 10:41, assembly, 10 boards, `jlcpcb` build, with J2's own diode and the VBUS clamp (UX-15)
 
 Website, signed in. Files as committed in 0211fc5 (board stamped 6e05e8f): since the quote below, D53 (J2's SS54) joins D26 on the C22452 line, R15 (J2's bleeder) joins the R5, R6 line, D55 (SMAJ5.0A, C19077523) is a new line, and F1 is the 1812 PTC (C18198340, UR-11) in place of the MF-R185. 14 BOM lines, 43 parts a board. JLCPCB read the gerbers as a 2 layer board of 109 x 55 mm. Draft "updatedSimple_th_gerbers"; **nothing saved to the cart**.

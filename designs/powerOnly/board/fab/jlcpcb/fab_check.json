@@ -1,5 +1,0 @@
-{
-  "known": {
-    "cpl J2: +0.00, +1.14 mm": "JLCPCB's model has its reference point 1.14 mm from KiCad's; checked in JLCPCB's preview and against its library footprint (2026-12-18)"
-  }
-}
