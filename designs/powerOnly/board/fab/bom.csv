@@ -1,15 +1,15 @@
 Designator,Qty,Comment,Footprint,Manufacturer,MPN,US distributor,JLCPCB Part #,Alternate
 BT1,1,"Holder for two 18650 cells side by side, through-hole; fitted by hand. The cells are bought separately",BatteryHolder_Keystone_1049_2x18650,Keystone,1049,,,
-C1 C3 C28,3,10uF 25V X5R 0805,C_0805_2012Metric,Murata,GRM21BR61E106KA73L,Digi-Key 490-5523-1-ND,C15850,
+C1 C3 C28,3,10uF 25V X5R 0805,C_0805_2012Metric,Samsung Electro-Mechanics,CL21A106KAYNNNE,,C15850,Murata GRM21BR61E106KA73L (DigiKey 490-5523-1-ND)
 C2 C12 C21 C23 C26,5,2.2uF 50V X5R 0805,C_0805_2012Metric,Samsung Electro-Mechanics,CL21A225KBQNNNE,,C377773,
 C4 C27,2,1uF 50V X7R 0805,C_0805_2012Metric,Samsung Electro-Mechanics,CL21B105KBFNNNE,,C28323,
 C5 C7 C8 C11 C18 C19 C20 C22 C24 C25 C29,11,100nF 50V X7R 0805,C_0805_2012Metric,YAGEO,CC0805KRX7R9BB104,,C49678,
 C6 C9 C10,3,22uF 25V X5R 0805,C_0805_2012Metric,Samsung Electro-Mechanics,CL21A226MAQNNNE,,C45783,
 C13 C14 C15 C16,4,22uF 25V 1206,C_1206_3216Metric,Samsung Electro-Mechanics,CL31A226KAHNNNE,,C12891,
 C17,1,10nF 50V X7R 0805,C_0805_2012Metric,Samsung Electro-Mechanics,CL21B103KBANNNC,,C1710,
-D1 D26,2,"Schottky diode SS54, 5 A 40 V, SMA",D_SMA,Comchip,CDBA540-HF,Digi-Key 641-1707-1-ND,C22452,"MCC SK54A-LTP (DigiKey SK54A-LTPMSCT-ND), 1 mA max leakage. Many parts sold as SS54 are in the larger SMB or SMC case: check for SMA"
-D2 D3 D4 D5,4,"Yellow LED 0805, charge gauge",LED_0805_2012Metric,Lite-On,LTST-C170KSKT,Digi-Key 160-1416-1-ND,C2296,
-D55,1,"TVS diode SMAJ5.0A, SMA",D_SMA,Littelfuse,SMAJ5.0A,Digi-Key SMAJ5.0ALFCT-ND,C19077523,"SMAJ5.0A from Bourns or Vishay (one-way type, not the CA)"
+D1 D26,2,"Schottky diode SS54, 5 A 40 V, SMA",D_SMA,MDD,SS54,,C22452,"Comchip CDBA540-HF (DigiKey 641-1707-1-ND); MCC SK54A-LTP (DigiKey SK54A-LTPMSCT-ND), 1 mA max leakage. Many parts sold as SS54 are in the larger SMB or SMC case: check for SMA"
+D2 D3 D4 D5,4,"Yellow LED 0805, charge gauge",LED_0805_2012Metric,Hubei KENTO Elec,KT-0805Y,,C2296,Lite-On LTST-C170KSKT (DigiKey 160-1416-1-ND)
+D55,1,"TVS diode SMAJ5.0A, SMA",D_SMA,hongjiacheng,SMAJ5.0A,,C19077523,"Littelfuse SMAJ5.0A (DigiKey SMAJ5.0ALFCT-ND); SMAJ5.0A from Bourns or Vishay (one-way type, not the CA)"
 F1 F2,2,"2 A resettable fuse, 1812",Fuse_1812_4532Metric,Bel Fuse,0ZCG0200AF2B,Digi-Key 5923-0ZCG0200AF2BCT-ND,C18198340,Littelfuse 1812L200/16DR (DigiKey F11449CT-ND)
 J2,1,"USB-C receptacle, 6-pin power only",USB_C_Receptacle_GCT_USB4125-xx-x-0190_6P_TopMnt_Horizontal,GCT,USB4125-GF-A-0190,Digi-Key 2073-USB4125-GF-A-0190CT-ND,C5246813,
 J4,1,"JST PH 2-pin side-entry socket, S2B-PH-K-S(LF)(SN), through-hole: 12 V output",JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal,JST,S2B-PH-K-S(LF)(SN),,C173752,
@@ -19,7 +19,7 @@ Q2,1,"DMG1012T N-channel MOSFET, 20 V, SOT-523",SOT-523,Diodes Incorporated,DMG1
 R1,1,2.2 ohm resistor 0805,R_0805_2012Metric,UNI-ROYAL(Uniroyal Elec),0805W8F220KT5E,,C17521,
 R2,1,0.33 ohm 1 W resistor 2512 1%,R_2512_6332Metric,UNI-ROYAL,25121WF330LT4E,,C25468,
 R3 R14,2,10k resistor 0805 1%,R_0805_2012Metric,UNI-ROYAL(Uniroyal Elec),0805W8F1002T5E,,C17414,
-R4 R5 R6,3,5.1k resistor 0805 1%,R_0805_2012Metric,Stackpole,RMCF0805FT5K10,Digi-Key RMCF0805FT5K10CT-ND,C27834,Vishay CRCW08055K10FKEA (DigiKey 541-5.10KCCT-ND)
+R4 R5 R6,3,5.1k resistor 0805 1%,R_0805_2012Metric,UNI-ROYAL,0805W8F5101T5E,,C27834,Stackpole RMCF0805FT5K10 (DigiKey RMCF0805FT5K10CT-ND); Vishay CRCW08055K10FKEA (DigiKey 541-5.10KCCT-ND)
 R7,1,15k resistor 0805 1%,R_0805_2012Metric,UNI-ROYAL,0805W8F1502T5E,,C17475,
 R8 R11,2,100 ohm resistor 0805 1%,R_0805_2012Metric,UNI-ROYAL,0805W8F1000T5E,,C17408,
 R9 R10,2,470 ohm resistor 0805,R_0805_2012Metric,UNI-ROYAL(Uniroyal Elec),0805W8F4700T5E,,C17710,
