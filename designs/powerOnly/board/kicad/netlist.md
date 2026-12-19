@@ -12,7 +12,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
   - pins: 1 A+ → CELL_A+; 2 A- → CELL_A-; 3 B+ → CELL_B+; 4 B- → CELL_B-
 - **C1** · 10uF · LCSC C15850 · MPN CL21A106KAYNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
   - pins: 1 → VBUS; 2 → GND
-- **C2** · 2.2uF 25V · LCSC C19110 · MPN CL21B225KAFNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+- **C2** · 2.2uF 50V · LCSC C377773 · MPN CL21A225KBQNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
   - Unpolarized capacitor
   - pins: 1 → VIN; 2 → GND
 - **C3** · 10uF 25V · LCSC C15850 · MPN CL21A106KAYNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
@@ -24,7 +24,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **C5** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · Manufacturer YAGEO · `Capacitor_SMD:C_0805_2012Metric`
   - Unpolarized capacitor
   - pins: 1 → BST; 2 → LX
-- **C6** · 22uF · LCSC C98190 · MPN CL21A226MOQNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+- **C6** · 22uF · LCSC C45783 · MPN CL21A226MAQNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
   - Unpolarized capacitor
   - pins: 1 → VBAT; 2 → GND
 - **C7** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · Manufacturer YAGEO · `Capacitor_SMD:C_0805_2012Metric`
@@ -33,16 +33,16 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **C8** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · Manufacturer YAGEO · `Capacitor_SMD:C_0805_2012Metric`
   - Unpolarized capacitor
   - pins: 1 → PROT_B; 2 → CELL_B-
-- **C9** · 22uF · LCSC C98190 · MPN CL21A226MOQNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+- **C9** · 22uF · LCSC C45783 · MPN CL21A226MAQNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
   - Unpolarized capacitor
   - pins: 1 → VBAT; 2 → GND
-- **C10** · 22uF · LCSC C98190 · MPN CL21A226MOQNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+- **C10** · 22uF · LCSC C45783 · MPN CL21A226MAQNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
   - Unpolarized capacitor
   - pins: 1 → VBAT; 2 → GND
 - **C11** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · Manufacturer YAGEO · `Capacitor_SMD:C_0805_2012Metric`
   - Unpolarized capacitor
   - pins: 1 → VBAT; 2 → GND
-- **C12** · 2.2uF 25V · LCSC C19110 · MPN CL21B225KAFNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+- **C12** · 2.2uF 50V · LCSC C377773 · MPN CL21A225KBQNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
   - Unpolarized capacitor
   - pins: 1 → VCC; 2 → GND
 - **C13** · 22uF 25V · LCSC C12891 · MPN CL31A226KAHNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_1206_3216Metric`
@@ -69,13 +69,13 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **C20** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · Manufacturer YAGEO · `Capacitor_SMD:C_0805_2012Metric`
   - Unpolarized capacitor
   - pins: 1 → VOUT1; 2 → GND
-- **C21** · 2.2uF 25V · LCSC C19110 · MPN CL21B225KAFNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+- **C21** · 2.2uF 50V · LCSC C377773 · MPN CL21A225KBQNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
   - Unpolarized capacitor
   - pins: 1 → VOUT1; 2 → GND
 - **C22** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · Manufacturer YAGEO · `Capacitor_SMD:C_0805_2012Metric`
   - Unpolarized capacitor
   - pins: 1 → VOUT2; 2 → GND
-- **C23** · 2.2uF 25V · LCSC C19110 · MPN CL21B225KAFNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+- **C23** · 2.2uF 50V · LCSC C377773 · MPN CL21A225KBQNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
   - Unpolarized capacitor
   - pins: 1 → VOUT2; 2 → GND
 - **C24** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · Manufacturer YAGEO · `Capacitor_SMD:C_0805_2012Metric`
@@ -84,7 +84,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **C25** · 100nF · LCSC C49678 · MPN CC0805KRX7R9BB104 · Manufacturer YAGEO · `Capacitor_SMD:C_0805_2012Metric`
   - Unpolarized capacitor
   - pins: 1 → VBUS_PD; 2 → GND
-- **C26** · 2.2uF 25V · LCSC C19110 · MPN CL21B225KAFNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+- **C26** · 2.2uF 50V · LCSC C377773 · MPN CL21A225KBQNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
   - Unpolarized capacitor
   - pins: 1 → VBUS_PD; 2 → GND
 - **C27** · 1uF 50V · LCSC C28323 · MPN CL21B105KBFNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
