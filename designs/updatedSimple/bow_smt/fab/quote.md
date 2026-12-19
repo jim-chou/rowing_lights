@@ -1,5 +1,7 @@
 # JLCPCB quote, updatedSimple surface-mount variant
 
+**`cpl.csv` corrected (2026-12-19):** J2 (USB-C socket, C5246813) moved from Y -53.35 to **-54.49**. JLCPCB's model of it has its reference point 1.14 mm from KiCad's, so the old row put the contacts 1.14 mm off their pads (found on powerOnly, 2026-12-18; here by `fab_check.py`, which now compares JLCPCB's library pads with the board's). Every other IC, connector and polarized part is turned and placed right. J2's new row is the same as on updatedSimple's `bow`, where JLCPCB's preview of 2026-12-19 showed the contacts on their pads and the mouth flush with the top edge. The quotes below were made with the old row; no price depends on it. Not requoted.
+
 ## 2026-12-14 10:43, assembly, 10 boards, the board as it is now (TP4056, OSRAM red, 2835 green, mode jumpers, J2's own diode, VBUS clamp)
 
 Website, signed in. Files as committed in 0211fc5 (board stamped 6e05e8f). The first quote of this board since the IP2312U one below: it now has the TP4056, the OSRAM red (C17189008), the TOGIALED 2835 green (C440448), the mode jumpers (R9, R10, J4, J5), R3 on R4's 1.2 kohm part, and from UX-15 D53 (J2's SS54, on D26's C22452 line), R15 (J2's bleeder, on the R5, R6 line) and D55 (SMAJ5.0A, C19077523, a new line). 17 BOM lines, 47 parts a board. JLCPCB read the gerbers as a 2 layer board of 109 x 55 mm. Draft "updatedSimple_smt_gerbers"; **nothing saved to the cart**.

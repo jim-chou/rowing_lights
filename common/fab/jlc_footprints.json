@@ -72,6 +72,8 @@
    "evidence": "designs/RowKraft/combined_usbc/fab/jlcpcb/quote.md, placement preview: \"+\" of D13 on pad 2, the anode"},
   "C95872": {"footprints": ["D_SMA"], "turn": 0,
    "evidence": "designs/updatedSimple/bowstern_smt/fab/quote.md, preview of 2026-12-14 00:00: D27 (this part then) with its bar on the cathode pad"},
+  "C88807": {"footprints": ["CP_Radial_D5.0mm_P2.50mm"], "turn": 0,
+   "evidence": "designs/updatedSimple/bow/fab/quote.md, preview of 2026-12-19 00:22: \"+\" of C1 (270) and C2 (90) beside the board's +, the minus stripe on the GND side"},
   "C277905": {"footprints": ["SOT-23"], "turn": 180,
    "evidence": "designs/d18650/combined/fab/jlcpcb/quote.md: both sides compared with the pin-1 and cathode marks in the preview of 2026-12-17, an earlier layout also on 2026-12-10"},
   "C347475": {"footprints": ["SOT-23"], "turn": 180,

@@ -1,5 +1,7 @@
 # JLCPCB quote, updatedSimple bow/stern board
 
+**`cpl.csv` corrected (2026-12-19):** J2 (USB-C socket, C5246813) moved from Y -53.35 to **-54.49**. JLCPCB's model of it has its reference point 1.14 mm from KiCad's, so the old row put the contacts 1.14 mm off their pads (found on powerOnly, 2026-12-18; here by `fab_check.py`, which now compares JLCPCB's library pads with the board's). Every other IC, connector and polarized part is turned and placed right. J2's new row is the same as on updatedSimple's `bow`, where JLCPCB's preview of 2026-12-19 showed the contacts on their pads and the mouth flush with the top edge. The quotes below were made with the old row; no price depends on it. Not requoted.
+
 ## 2026-12-16 23:41, with the USB-B socket J1 fitted by hand (UX-24), 10 boards
 
 Website, signed in, the same options as below. Files stamped 46f01f6: J1 is off `bom.csv` and `cpl.csv` (it stays on the board and in the schematic, not marked DNP), and the bank resistors are staggered (UX-23). 16 BOM lines, 49 parts a board; all matched, J2 ticked by hand and the page reloaded for the counting quirk. Draft "updatedSimple_bowstern_gerbers"; **nothing saved to the cart**.
