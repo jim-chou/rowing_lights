@@ -186,6 +186,8 @@ The bow/stern board on a full cell. The through-hole and bow_smt boards were not
 
 <!-- include: build/renders/eight.md -->
 
+<!-- include: assembly.md -->
+
 ## Sources and basis
 
 - designs/updatedSimple/README.md: the full design notes, with each choice and what it replaced.
