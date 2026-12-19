@@ -7,7 +7,7 @@ One board, rev B, quoted at JLCPCB on 2026-12-19 with Economic assembly, parts o
 | Ref | Qty | Part | Maker and part number | Source |
 | --- | --- | --- | --- | --- |
 | BT1 | 1 | Holder for two 18650 cells, through-hole | Keystone 1049 | [36-1049-ND](https://www.digikey.com/en/products/detail/keystone-electronics/1049/2745670) |
-| Cells | 2 | 18650 cell, 3350 mAh, unprotected, 65 mm | Panasonic/Sanyo NCR18650GA | [Li-ion Wholesale](https://liionwholesale.com), not sold by DigiKey; the shop named in the cost model, product page not recorded |
+| Cells | 2 | 18650 cell, 3350 mAh, unprotected, 65 mm | Panasonic/Sanyo NCR18650GA | [Li-ion Wholesale](https://liionwholesale.com/products/panasonic-sanyo-ncr18650ga-flat-top-1), not sold by DigiKey; the shop named in the cost model (US, the product page d18650 uses) |
 | Cable plug | 1 | JST PH 2-way housing, mates with J4 | JST PHR-2 | [455-1165-ND](https://www.digikey.com/en/products/detail/jst-sales-america-inc/PHR-2/608607) |
 | Cable contacts | 2 | JST PH crimp socket, 24 to 30 AWG | JST SPH-002T-P0.5S | [455-1127-1000-ND](https://www.digikey.com/en/products/detail/jst-sales-america-inc/SPH-002T-P0-5S/26215556), strip of 1000 only |
 
@@ -33,7 +33,7 @@ All parts go on the USB face except BT1. The cells and the cable parts are in th
 | C2 C12 C21 C23 C26 | 5 | 2.2uF 50V 0805 | Samsung CL21B225KBYNNWE (X7R) | [1276-CL21B225KBYNNWECT-ND](https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL21B225KBYNNWE/16572741), equivalent: the schematic's X5R CL21A225KBQNNNE is sold only on reels of 10,000, none in stock |
 | C4 C27 | 2 | 1uF 50V X7R 0805 | KEMET C0805C105K5RACTU | [399-C0805C105K5RACTUCT-ND](https://www.digikey.com/en/products/detail/kemet/C0805C105K5RACTU/3317615), equivalent: Samsung CL21B105KBFNNNE is out of stock |
 | C5 C7 C8 C11 C18 C19 C20 C22 C24 C25 C29 | 11 | 100nF 50V X7R 0805 | YAGEO CC0805KRX7R9BB104 | [311-1140-1-ND](https://www.digikey.com/en/products/detail/yageo/CC0805KRX7R9BB104/302874) |
-| C6 C9 C10 | 3 | 22uF 25V X5R 0805 | Samsung CL21A226MAQNNNE | [C45783](https://www.lcsc.com/product-detail/C45783.html), LCSC: obsolete at DigiKey, and no 22uF 25V 0805 was in stock there |
+| C6 C9 C10 | 3 | 22uF 16V X5R 0805 | Murata GRM219R61C226ME15L (equivalent, not yet built; the board was designed for Samsung CL21A226MAQNNNE, 25 V) | [490-9952-1-ND](https://www.digikey.com/en/products/detail/murata-electronics/GRM219R61C226ME15L/4905420); no 22uF 25V 0805 was in stock at DigiKey or Mouser on 2026-12-19 |
 | C13 C14 C15 C16 | 4 | 22uF 25V X5R 1206 | Samsung CL31A226KAHNNNE | [1276-3047-1-ND](https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL31A226KAHNNNE/3888705) |
 | C17 | 1 | 10nF 50V X7R 0805 | Samsung CL21B103KBANNNC | [1276-1015-1-ND](https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL21B103KBANNNC/3886673) |
 | D1 D26 | 2 | Schottky diode, 5 A 40 V, SMA | Comchip CDBA540-HF | [641-1707-1-ND](https://www.digikey.com/en/products/detail/comchip-technology/CDBA540-HF/5226175), equivalent of JLCPCB's MDD SS54 (the alternative in bom.csv) |
@@ -42,7 +42,7 @@ All parts go on the USB face except BT1. The cells and the cable parts are in th
 | F1 F2 | 2 | 2 A resettable fuse, 16 V, 1812 | Bel Fuse 0ZCG0200AF2B | [5923-0ZCG0200AF2BCT-ND](https://www.digikey.com/en/products/detail/bel-fuse-inc/0ZCG0200AF2B/6210545) |
 | J2 | 1 | USB-C socket, 6-pin power only | GCT USB4125-GF-A-0190 | [2073-USB4125-GF-A-0190CT-ND](https://www.digikey.com/en/products/detail/gct/USB4125-GF-A-0190/14559038) |
 | J4 | 1 | JST PH 2-pin side-entry socket, through-hole | JST S2B-PH-K-S | [455-1719-ND](https://www.digikey.com/en/products/detail/jst-sales-america-inc/S2B-PH-K-S/926626) |
-| L1 | 1 | 2.2 uH molded inductor, 7 x 6.6 mm, 9.5 A | Changjiang FXL0630-2R2-M | [C167218](https://www.lcsc.com/product-detail/C167218.html), LCSC: not at DigiKey, and the converter's inductor is chosen for this chip |
+| L1 | 1 | 2.2 uH molded inductor, 7 x 6.6 mm, 9.3 A | Sumida 0630CDMCCDS-2R2MC (equivalent, not yet built; the board was designed for Changjiang FXL0630-2R2-M) | [308-2464-1-ND](https://www.digikey.com/en/products/detail/sumida-america-inc/0630CDMCCDS-2R2MC/5812456) |
 | Q1 | 1 | P-channel MOSFET, 30 V 4 A, SOT-23 | Alpha & Omega AO3401A | [785-1001-1-ND](https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO3401A/1855773) |
 | Q2 | 1 | N-channel MOSFET, 20 V, SOT-523 | Diodes DMG1012T-7 | [DMG1012T-7DICT-ND](https://www.digikey.com/en/products/detail/diodes-incorporated/DMG1012T-7/2174582) |
 | R1 | 1 | 2.2 ohm 1% 0805 | Stackpole RMCF0805FT2R20 | [RMCF0805FT2R20CT-ND](https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF0805FT2R20/1760344), equivalent of UNI-ROYAL 0805W8F220KT5E |
@@ -58,14 +58,16 @@ All parts go on the USB face except BT1. The cells and the cable parts are in th
 | R16 R17 | 2 | 100k 1% 0805 | Stackpole RMCF0805FT100K | [RMCF0805FT100KCT-ND](https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF0805FT100K/1760712) |
 | SW1 | 1 | Push button, IP67, 7.7 mm tall | C&K KSC641J LFS | [108-KSC641JLFSCT-ND](https://www.digikey.com/en/products/detail/littelfuse-c-k/KSC641J-LFS/1003852) |
 | TH1 | 1 | NTC 10k B3380 1% 0603 | Murata NCP18XH103F03RB | [490-4800-1-ND](https://www.digikey.com/en/products/detail/murata-electronics/NCP18XH103F03RB/1644665), marked "not for new designs" |
-| U1 | 1 | IP5356M power-bank chip, QFN-40 6 x 6 mm | Injoinic IP5356M_LBZ_CB | [C46550232](https://www.lcsc.com/product-detail/C46550232.html), LCSC: not sold by DigiKey |
-| U2 U3 | 2 | XB5352A cell protector, SOT-23-5 | XySemi XB5352A | [C154943](https://www.lcsc.com/product-detail/C154943.html), LCSC: not sold by DigiKey |
-| U4 | 1 | CH224A USB PD trigger, ESSOP-10 | WCH CH224A | [C42459160](https://www.lcsc.com/product-detail/C42459160.html), LCSC: not sold by DigiKey |
+| U1 | 1 | IP5356M power-bank chip, QFN-40 6 x 6 mm | Injoinic IP5356M_LBZ_CB | [C46550232](https://www.lcsc.com/product-detail/C46550232.html), LCSC: not sold by DigiKey (no US source found: not at DigiKey, and no US distributor listing found) |
+| U2 U3 | 2 | XB5352A cell protector, SOT-23-5 | XySemi XB5352A | [C154943](https://www.lcsc.com/product-detail/C154943.html), LCSC: not sold by DigiKey (no US source found: not at DigiKey, and no US distributor listing found) |
+| U4 | 1 | CH224A USB PD trigger, ESSOP-10 | WCH CH224A | [C42459160](https://www.lcsc.com/product-detail/C42459160.html), LCSC: not sold by DigiKey (no US source found: not at DigiKey, and no US distributor listing found) |
 | U5 | 1 | MAX16054 push-on, push-off latch, TSOT-23-6 | Analog Devices MAX16054AZT+T | [MAX16054AZT+TCT-ND](https://www.digikey.com/en/products/detail/analog-devices-inc-maxim-integrated/MAX16054AZT-T/1938114) |
-| U6 | 1 | SY6280AAC load switch, SOT-23-5 | Silergy SY6280AAC | [C55136](https://www.lcsc.com/product-detail/C55136.html), LCSC: DigiKey lists it only from Olimex, none in stock |
+| U6 | 1 | SY6280AAC load switch, SOT-23-5 | Silergy SY6280AAC | [C55136](https://www.lcsc.com/product-detail/C55136.html), LCSC: DigiKey lists it only from Olimex, none in stock (no US source found; a pin-compatible US-stocked load switch was not checked) |
 | U7 | 1 | TLV431 1.24 V shunt regulator, SOT-23 | onsemi TLV431ASN1T1G | [TLV431ASN1T1GOSCT-ND](https://www.digikey.com/en/products/detail/onsemi/TLV431ASN1T1G/921701) |
 
-Looked up 2026-12-19: every DigiKey row in stock at DigiKey. The LCSC rows are in stock in the local copy of JLCPCB's parts list, not checked on LCSC today. One board at quantity-1 prices: about $27.90 at DigiKey (U5 alone is $4.72, BT1 $6.35) plus about $2.16 for the seven LCSC parts, so about $30 before shipping, the cells and the cable parts.
+Looked up 2026-12-19: every DigiKey row in stock at DigiKey (the Murata capacitor 3,255, the Sumida inductor 61,429). The five chips still from LCSC (U1, U2, U3, U4, U6) have no US source; they are in stock in the local copy of JLCPCB's parts list, not checked on LCSC today. One board at quantity-1 prices: about $29.70 at DigiKey (U5 alone is $4.72, BT1 $6.35, C6 C9 C10 $1.08, L1 $0.72) plus under $2.16 for the five LCSC chips, so about $32 before shipping, the cells and the cable parts.
+
+The two equivalents are not yet built. C6, C9 and C10 sit on VBAT, which never exceeds 4.2 V, so the 16 V rating is enough; their capacitance left at 4 V (DC bias) has not been checked against what the IP5356M needs. The Sumida inductor has the same value, a 15 mOhm maximum resistance and 10.5 A saturation, against the simulated 5 A peak; its 9.3 A heating rating is a little under the Changjiang part's 9.5 A, and its terminals fit inside the board's pads, but its own recommended land pattern was not compared with the footprint.
 
 - **Tools:** fine-tip iron, hot-air station or hot plate, solder paste, flux, tweezers, magnifier. A paste stencil was quoted with JLCPCB's assembly ($1.55); one for a bare board has not been quoted.
 - **U1 first:** QFN-40 at 0.5 mm pitch with a 4.6 mm pad underneath. It cannot be done with an iron alone: paste on the pads and the centre pad, place it by the pin-1 mark, and reflow with hot air or a hot plate. Check the pins for bridges with the magnifier and clear them with flux and the iron.
