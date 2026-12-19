@@ -14,7 +14,7 @@ Editing rules, ID prefixes and project conventions are in the repo-root [REVIEWS
 
 ## Design
 
-| Design | Folder | Summary | State on 2026-12-18 |
+| Design | Folder | Summary | State on 2026-12-19 |
 | --- | --- | --- | --- |
 | powerOnly | `designs/powerOnly/` | No LEDs: two unprotected 18650 cells in parallel in a Keystone 1049 holder, per-cell 2 A resettable fuse and XB5352A protector, IP5356M power-bank chip with a CH224A USB PD trigger for 12 V, output switch that closes above 10.6 V, SY6280 USB input limit, sealed IP67 push button (KSC641J) with MAX16054 latch, JST PH 2-pin socket for a bow light on the screw cap | `board` rev B (power-bank circuit) 2026-12-16 with fab files, renders and report section. ERC 0, DRC 0, parity 0. Green, lead-free HASL; quoted 2026-12-19 ($143.57 for 10 boards, Economic assembly). Not built, no outside review yet |
 
@@ -34,6 +34,7 @@ Editing rules, ID prefixes and project conventions are in the repo-root [REVIEWS
 | POX-10 | Done | 2026-12-16 | Charger and boost converter replaced by a power-bank chip with a USB PD trigger (rev B) | User request: work with plain bow lights and ones with their own converter. IP5356M (U1) charges and makes 12 V; a CH224A (U4) on the board asks for it; TLV431 and AO3401A (U7, Q1) pass it to J4 only above 10.6 V; SY6280 (U6) limits USB input to 1.3 A. The latch now switches the CC line through Q2. Replaces IP2312U, TPS55340 and DMP2035U; supersedes the ruling-out in POX-1 and the converter work in POX-2. Simulated without the PD messages; not built | `designs/powerOnly/README.md`, `designs/powerOnly/sim/power_path.py` |
 | POX-11 | Open | 2026-12-16 | Bench test of the power-bank circuit | Not shown by simulation: U1 and U4 agreeing on 12 V, staying on for hours at 0.25 A, staying off after the second press, waking after cells are fitted (a charger is needed once), the input limit working with U1's own regulation, and what the suffix of IP5356M_LBZ_CB means | `designs/powerOnly/README.md` |
 | POX-12 | Done | 2026-12-16 | Bow light measured (Amazon B07WSBFBH8) | Jim's measurements: 0.34 A at 9 V, 0.25 A at 12 V, 0.17 A at 18 V, 0.10 A at 30 V: about 3 W at any voltage, so it has its own converter; runs down to about 8 V. Calculated run time 6.9 h on two cells, 3.3 h on one. Certification unknown | `designs/powerOnly/README.md`, `designs/powerOnly/design.json` |
+| POX-13 | Done | 2026-12-19 | Power button closer to the top edge, label under it | User request. SW1 moved 6.2 mm up, its courtyard now 1.2 mm from the top edge, and "POWER / PRESS: ON / OFF" moved from above it to below it. `/PWR_BTN` rerouted, two ground stitching vias replaced by one; nothing else changed. DRC 0, parity 0, ERC 0. `cpl.csv` row, gerbers, renders and report updated. Not quoted again: same parts and board size | `designs/powerOnly/board/kicad/powerOnly.kicad_pcb`, `designs/powerOnly/board/fab/jlcpcb/cpl.csv` |
 
 ## Appendix: work done on this design
 
@@ -54,4 +55,5 @@ Editing rules, ID prefixes and project conventions are in the repo-root [REVIEWS
 | 2026-12-15 | Parts list: 5.1 kohm resistors R5, R6, R15 to Stackpole RMCF0805FT5K10 (POX-9) | branch `poweronly-resistor` |
 | 2026-12-16 | Rev B: power-bank chip with PD trigger in place of charger, boost converter and load switch; new placement and routing; measured light added; gerbers, renders, simulations and report rebuilt | branch `powerbank-board` |
 | 2026-12-18 | C2, C12, C21, C23, C26 to C377773 and C6, C9, C10 to C45783 (JLCPCB Basic parts); five rows of `cpl.csv` corrected; quoted with Economic assembly (POX-8) | branch `poweronly-economic` |
+| 2026-12-19 | Power button SW1 moved 6.2 mm up to the top edge, its label under it; gerbers, renders and report rebuilt (POX-13) | branch `poweronly-switch-up` |
 | 2026-12-19 | Green solder mask, white silkscreen, lead-free HASL; QR codes as white blocks, dark on light, 13 mm; quoted again (POX-8) | 4bbf4db |
