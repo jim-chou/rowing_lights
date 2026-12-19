@@ -2,7 +2,7 @@
   "name": "board",
   "title": "powerOnly board",
   "description": "12 V supply in the RowKraft outline: USB-C, IP5356M power-bank chip with a CH224A USB PD trigger set to 12 V, two 18650 cells in parallel in a Keystone 1049 holder with a fuse and an XB5352A protector each, sealed push button with a latch, output switch that closes above 10.6 V, JST PH 2-pin output J4 at the middle of the top edge, four-LED charge gauge. BT1 is fitted by hand.",
-  "status": "Rev B, 2026-12-16; eight capacitors moved to Basic part numbers 2026-12-18. ERC 0, DRC 0, parity 0. Both faces rendered and looked at. Quoted again 2026-12-18 with Economic assembly. Five rows of cpl.csv corrected against JLCPCB's preview the same day. Power button moved 6.2 mm up and its label put under it 2026-12-19, after the quote. Not built.",
+  "status": "Rev B, 2026-12-16; eight capacitors moved to Basic part numbers 2026-12-18. ERC 0, DRC 0, parity 0. Both faces rendered and looked at. Five rows of cpl.csv corrected against JLCPCB's preview the same day. Green solder mask, white silkscreen and lead-free HASL chosen 2026-12-19, and quoted that day with Economic assembly. Power button moved 6.2 mm up and its label put under it the same day, not in the quoted files. Not built.",
   "per_boat": 1,
   "kicad": "kicad/powerOnly.kicad_pro",
   "renders": {
@@ -11,9 +11,9 @@
   },
   "quote": {
     "source": "fab/jlcpcb/quote.md",
-    "note": "JLCPCB online quote of 2026-12-18 about 23:52 for 10 boards, Economic assembly, parts on the top side only, white mask, HASL with lead: parts $73.44, PCB assembly $132.37, bare boards $9.80, total $142.17 before shipping. Hand-soldering ($3.61), manual assembly ($0.33), the special components fee ($0.30) and nitrogen reflow ($0.99) are entered as per-board fees; Extended components fee $40.17, which is 13 times $3.09; no fixture. SMT joints: the copper pads of the 69 placed parts. Economic assembly stops at 30 boards an order (JLCPCB's assembly FAQ, read 2026-12-18), so larger orders use \"above\".",
+    "note": "JLCPCB online quote of 2026-12-19 about 00:18 for 10 boards, Economic assembly, parts on the top side only, green mask, LeadFree HASL: parts $73.44, PCB assembly $132.37, bare boards $11.20, total $143.57 before shipping. Hand-soldering ($3.61), manual assembly ($0.33), the special components fee ($0.30) and nitrogen reflow ($0.99) are entered as per-board fees; Extended components fee $40.17, which is 13 times $3.09; no fixture. SMT joints: the copper pads of the 69 placed parts. Economic assembly stops at 30 boards an order (JLCPCB's assembly FAQ, read 2026-12-18), so larger orders use \"above\".",
     "boards": 10,
-    "pcb": 9.8,
+    "pcb": 11.2,
     "parts": 73.44,
     "smt": 3.74,
     "smt_joints": 212,
