@@ -12,7 +12,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.2.1"
+VERSION = "0.2.2"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -70,7 +70,7 @@ def summary(ctx):
             "Nav light": "None on the board: a bought 12 V light on the cap",
             "Stern light": "None",
             "Runtime": f"{w['two']} h for a 3 W light, {w['one']} h on one cell",
-            "Maturity": f"One board laid out and routed ({ctx['pcb']['board']['footprints']} footprints); JLCPCB quote 2026-12-16; not built",
+            "Maturity": f"One board laid out and routed ({ctx['pcb']['board']['footprints']} footprints); JLCPCB quote 2026-12-18; not built",
         }}}
 
 

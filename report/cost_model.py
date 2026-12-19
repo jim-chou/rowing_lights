@@ -28,7 +28,9 @@ A design whose boards each have their own quote (RowKraft, updatedSimple) gives 
 boat, label], ...]} when a board appears twice as two separate assembly orders (a bow and a stern
 build of one board, each with its own parts list and so its own setup fees). A board.json "cost" block may add
 "hand_fitted": {"price": per board} for parts bought in the US and fitted by hand (sales tax, no
-duty). A quote's optional "pcb" (the bare-board price it showed) scales the bare-board prices below.
+duty). A quote JLCPCB only honours up to some number of boards (Economic assembly: 30) has "up_to" and
+"above", a second block of the same shape with its own "extended" line count, used for larger orders
+(the parts price stays the first block's). A quote's optional "pcb" (the bare-board price it showed) scales the bare-board prices below.
 Such a design has no report section yet: design.json "cost_report" names the Markdown file, relative
 to the design folder, that holds its tables, and the chart is skipped when the design has none.
 
@@ -41,7 +43,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -276,6 +278,16 @@ def board_pcb(b, n):
     return pcb(n) * (q["pcb"] / pcb(q["boards"]) if "pcb" in q else 1.0)
 
 
+def at(b, n):
+    """The board as priced in an order of n: above the quote's "up_to" boards its "above" block replaces
+    the fees, joint price and bare-board price. Below it, or without one, the board unchanged."""
+    q = b["quote"]
+    if "up_to" not in q or n <= q["up_to"]:
+        return b
+    a = q["above"]
+    return dict(b, quote=a, per_board_fees=sum(a["per_board_fees"].values()), extended=a["extended"])
+
+
 def parts(b):
     return b["parts"] + b["added_price"]
 
@@ -306,6 +318,7 @@ def battery_price(alt, n):
 def design(b, n, batteries=None):
     """One board design, n boards. Returns its JLCPCB price and the costs that follow that price.
     batteries: how many the whole order buys (one per board), which sets their price; default n."""
+    b = at(b, n)
     stencil = b["quote"]["stencil"]
     jlc = board_pcb(b, n) + n * per_board(b) + fixed(b)
     batt = n * battery_price(b["alt"], batteries or n)
@@ -345,6 +358,7 @@ def reference(name, boats):
 def under_35_factory(b):
     """Smallest order that brings the factory price with battery under $35 per board."""
     for n in range(1, 200):
+        b = at(b, n)
         total = board_pcb(b, n) + n * (per_board(b) + battery_price(b["alt"], n) + b["hand_fitted"]) + fixed(b)
         if total / n < 35:
             return n, total / n, total, 5 * math.ceil(n / 5)
@@ -371,7 +385,7 @@ def blocks():
     cols = [(f"{letter}: {board_name(alt['boards'][k])}" + (f" ({label})" if label != k else ""), alt["boards"][k])
             for letter, alt, opt in opts for k, _, label in alt["option_boards"][opt]]
     out["per_board"] = table(["Boards per order"] + [c for c, _ in cols],
-                             [f"| {n} | " + " | ".join(d2(board_pcb(b, n) / n + per_board(b)) for _, b in cols) + " |"
+                             [f"| {n} | " + " | ".join(d2(board_pcb(at(b, n), n) / n + per_board(at(b, n))) for _, b in cols) + " |"
                               for n in PER_BOARD_SIZES])
 
     # cost breakdown per order for each option, then all options side by side

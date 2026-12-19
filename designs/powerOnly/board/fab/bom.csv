@@ -1,10 +1,10 @@
 Designator,Qty,Comment,Footprint,Manufacturer,MPN,US distributor,JLCPCB Part #,Alternate
 BT1,1,"Holder for two 18650 cells side by side, through-hole; fitted by hand. The cells are bought separately",BatteryHolder_Keystone_1049_2x18650,Keystone,1049,,,
 C1 C3 C28,3,10uF 25V X5R 0805,C_0805_2012Metric,Murata,GRM21BR61E106KA73L,Digi-Key 490-5523-1-ND,C15850,
-C2 C12 C21 C23 C26,5,2.2uF 25V X7R 0805,C_0805_2012Metric,Samsung Electro-Mechanics,CL21B225KAFNNNE,,C19110,
+C2 C12 C21 C23 C26,5,2.2uF 50V X5R 0805,C_0805_2012Metric,Samsung Electro-Mechanics,CL21A225KBQNNNE,,C377773,
 C4 C27,2,1uF 50V X7R 0805,C_0805_2012Metric,Samsung Electro-Mechanics,CL21B105KBFNNNE,,C28323,
 C5 C7 C8 C11 C18 C19 C20 C22 C24 C25 C29,11,100nF 50V X7R 0805,C_0805_2012Metric,YAGEO,CC0805KRX7R9BB104,,C49678,
-C6 C9 C10,3,22uF 16V X5R 0805,C_0805_2012Metric,Samsung Electro-Mechanics,CL21A226MOQNNNE,,C98190,
+C6 C9 C10,3,22uF 25V X5R 0805,C_0805_2012Metric,Samsung Electro-Mechanics,CL21A226MAQNNNE,,C45783,
 C13 C14 C15 C16,4,22uF 25V 1206,C_1206_3216Metric,Samsung Electro-Mechanics,CL31A226KAHNNNE,,C12891,
 C17,1,10nF 50V X7R 0805,C_0805_2012Metric,Samsung Electro-Mechanics,CL21B103KBANNNC,,C1710,
 D1 D26,2,"Schottky diode SS54, 5 A 40 V, SMA",D_SMA,Comchip,CDBA540-HF,Digi-Key 641-1707-1-ND,C22452,"MCC SK54A-LTP (DigiKey SK54A-LTPMSCT-ND), 1 mA max leakage. Many parts sold as SS54 are in the larger SMB or SMC case: check for SMA"

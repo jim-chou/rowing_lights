@@ -92,10 +92,12 @@ The chip is taken to pass on about {{run.w30.eff}}% of the cells' energy at 3 W.
 
 ## Cost status
 
-JLCPCB quoted 10 boards on Dec 16, 2026 at **$183.56 assembled**, before shipping: $13.00 for the bare boards, $74.76 for parts and $95.80 in assembly charges and fees. Parts are fitted on the top side only, and nothing was ordered.
+JLCPCB quoted 10 boards on Dec 18, 2026 at **$142.17 assembled**, before shipping: $9.80 for the bare boards, $73.44 for parts and $58.93 in assembly charges and fees. Parts are fitted on the top side only, and nothing was ordered. This is JLCPCB's cheaper Economic assembly, with white solder mask and a finish that contains lead. The same board with Standard assembly and a lead-free finish was quoted at $183.56 on Dec 16.
+
+Economic assembly stops at 30 boards an order, so the figures for 50 and 100 use the Standard fees.
 
 | Boats (one board each) | 5 | 10 | 20 | 50 | 100 |
 | --- | --- | --- | --- | --- | --- |
-| Delivered cost per boat | $72.96 | $50.74 | $39.82 | $33.12 | $30.82 |
+| Delivered cost per boat | $60.75 | $44.44 | $36.43 | $32.93 | $30.63 |
 
 These figures add the two-cell holder ($5.62, Digi-Key), two NCR18650GA cells ($3.94 each, Li-ion Wholesale) and estimated shipping, duty, brokerage and sales tax. **The 12 V light, its cable and the cable's seal are not included**, so these totals cannot be compared with the price of a complete pair of lights.
