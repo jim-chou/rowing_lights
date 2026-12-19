@@ -15,7 +15,7 @@ Nothing here changes `bom.csv` or the schematic. These are proposals.
 | D1-D6 | **C331033** | TOGIALED TJ-L5FCMXHTCGSFLC2G-A5 | 2,245 | $0.05 | Yes | No |
 | D7-D12 | **C6138614** (chosen 2026-12-12; was C331040, before that C6350249) | Cree C5SMF-RJE-CU14QBB2 | 1,454 | $0.15 | Yes | No |
 | D13 | **C88602** | Everlight 333-2UYD/S530-A3-L | 20,758 | $0.04 | Yes | No |
-| R1 (47R) | **C119150** (2026-12-12, RX-7; was C119144, 27R) | CCO MF1/8W-47Ω±1% T | 9,944 | $0.01 | Yes | No |
+| R1 (47R) | **C385516** (2026-12-18, AG-218; was C119150, CCO MF1/8W-47Ω±1% T, 125 mW, since 2026-12-12, RX-7; before that C119144, 27R) | UniOhm RN1/2WS, 47 ohm 1 %, 500 mW | 2,642 (2026-12-18) | $0.02 | Yes | No: longer body (6.5 mm) on the same 7.62 mm holes |
 | R2 (33R) | **C1375039** (2026-12-12; was C5768266, 15R) | YAGEO MF0207FTE52-33R (600 mW, 0207) | 4,613 | $0.02 | Yes | Yes: to DIN0207 P7.62 (same pad positions) |
 | R3 (3.3k) | **C18724297** (in bom.csv since 2026-12-12; was C1364631) | UNI-ROYAL MF0S4FF3301A50 | 3,748 | $0.01 | Yes | No |
 | R4 (2.0k) | **C18724310** (in bom.csv since 2026-12-12; was C1364910) | UNI-ROYAL MF0S4FF2001A50 | 4,497 | $0.01 | Yes | No |
@@ -73,6 +73,8 @@ Alternatives:
 The README gives no viewing angle for the original. If a wide glow matters more than a bright spot, C7470706 (TONYU DY-333YD-SN-A3(EL), frosted yellow, 100 deg, 631 in stock, db) is the wide option.
 
 ## R1, 27 ohm, green ballast
+
+**Changed 2026-12-18 (AG-218): C385516, UniOhm RN1/2WS 47 ohm 1 %, 500 mW** (Extended, 2,642 in stock, $0.016), in place of C119150, because that part is rated 125 mW and a shorted green LED puts 0.37 W in R1. Same value, so the currents and brightness below hold. Not requoted (`quote.md`).
 
 **Changed 2026-12-12 (user, RX-7): C119150, CCO MF1/8W-47Ω±1% T**, the 47 ohm part in the same series (Extended, 9,944 in stock, $0.011), to match the schematic's 47R for the Cree C5SMF-GJE green. With the TOGIALED green (C331033) the JLCPCB build still fits, the bank runs at about 3.3 mA per LED at 3.7 V and gives about 3.6 cd (2.8-4.3 over the bin; 4.9 on a full cell, 2.7 at 3.4 V), against about 5.2 cd with 27 ohm and the red's 5.3 cd: the green is about a third dimmer than the red. Same method as `led_alternatives_fable.md`. The 27 ohm pick below is kept as the record.
 
