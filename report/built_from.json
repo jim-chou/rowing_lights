@@ -1,5 +1,5 @@
 {
- "pdf": "711eb572cbff005420bb8fd8bd7569d8deee8383",
+ "pdf": "93530d23e356436f84e061ba8bb1d71246f981b9",
  "designs": {
   "d18650": {
    "designs/d18650/combined/board.json": "2aa24f931d6fba3a4869b12c73a3f359ebd2478b",
@@ -10,10 +10,10 @@
    "designs/d18650/combined/kicad/boatlight.kicad_sch": "513dc32253e9369ddcfa703f098e254ce8854eee",
    "designs/d18650/combined/kicad/boatlight_port.png": "8761832335fd3f1cdee84660cadbb6fb842f3cae",
    "designs/d18650/combined/kicad/boatlight_starboard.png": "c0c0706dda14dcdbe7c5dbc20d80c4cc90964edc",
-   "designs/d18650/design.json": "9b0674bec100f736efde08244ad6769a148ec6e3",
+   "designs/d18650/design.json": "baf7fbadb1308ea9960aa1ea47824390f2e5b043",
    "designs/d18650/nav/board.json": "a13df4fa65b99848c8afccb73ba9ea1faaf71504",
    "designs/d18650/report/build_section.py": "fa18ca2be696a1b3e0a70d9ef9d7a3e6fe2578e9",
-   "designs/d18650/report/section.md": "1546f876dd7005b72a08b3e046891ddf5711a9e0",
+   "designs/d18650/report/section.md": "c81d72ec205ce4f58b83f68349a91bfd6aabaa9a",
    "designs/d18650/review/heat_map_2026-12-10.png": "d192b90f95ec92efad5a1f496c9678b4c4b19fd8",
    "designs/d18650/review/sidelight_brightness_2026-12-10.png": "39122eade70e6801a9329f82ee8a86b717d504e1",
    "designs/d18650/sim/results_brightness.json": "cc4bc1664d6a498ddad0635a38b89e108bc715ea",
@@ -30,7 +30,7 @@
    "designs/d18650/sim/results_range_levels.json": "e75665358020d724116d79857b6a0a9156f14227",
    "designs/d18650/sim/results_ringing.json": "2ba5c9425f84a143a1af8961708f124eac669f05",
    "designs/d18650/sim/results_screens.json": "60040fcb20f9d0baf44ba0390bcb043e8de06089",
-   "designs/d18650/sim/results_tape.json": "1fc2b31a09aca3227cd88db5caab9f700cfe1dc1",
+   "designs/d18650/sim/results_tape.json": "153449c676e2c67d8f1149ac691747c7455253a2",
    "designs/d18650/sim/results_thermal.json": "042f07b6d5c638fb5944dfdd884b9835217dc4e0",
    "designs/d18650/stern/board.json": "c1f2ab7c06224ff2c75754685d3badee059d8950"
   },
