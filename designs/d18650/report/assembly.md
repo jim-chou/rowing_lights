@@ -36,7 +36,7 @@ Looked up 2026-12-19: SW3, J5 and the cap in stock at DigiKey. $5.10 a board at 
 
 | Ref | Qty | Part | Maker and part number | Source |
 |---|---|---|---|---|
-| BT1 | 1 | 18650 cell holder | MYOUNG BH-18650-B1BA002 | [LCSC C2988620](https://www.lcsc.com/product-detail/C2988620.html) (DigiKey does not sell it; chosen for the fit in the tube) |
+| BT1 | 1 | 18650 cell holder | MYOUNG BH-18650-B1BA002 | [LCSC C2988620](https://www.lcsc.com/product-detail/C2988620.html) (DigiKey does not sell it; chosen for the fit in the tube) (no US source found: no US distributor stocks it, and other holders have other pads and may not fit the tube) |
 | C1, C2, C4, C7, C23 | 5 | 10 µF 25 V X5R 0805 | Murata GRM21BR61E106KA73L (equivalent, not yet built; Samsung CL21A106KAYNNNE out of stock) | [490-5523-1-ND](https://www.digikey.com/en/products/detail/murata-electronics/GRM21BR61E106KA73L/2334874) |
 | C3, C10, C11, C13, C15, C18, C19 | 7 | 100 nF 50 V X7R 0805 | YAGEO CC0805KRX7R9BB104 | [311-1140-1-ND](https://www.digikey.com/en/products/detail/yageo/CC0805KRX7R9BB104/302874) |
 | C5, C8 | 2 | 2.2 µF 50 V X5R 0805 | Samsung CL21A225KBFNNNE (equivalent, not yet built; CL21A225KBQNNNE not stocked) | [1276-6702-1-ND](https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL21A225KBFNNNE/5961186) |
@@ -45,15 +45,15 @@ Looked up 2026-12-19: SW3, J5 and the cap in stock at DigiKey. $5.10 a board at 
 | C27 | 1 | 1 µF 50 V X7R 0805 | YAGEO CC0805KKX7R9BB105 (equivalent, not yet built; Samsung CL21B105KBFNNNE out of stock) | [311-1886-1-ND](https://www.digikey.com/en/products/detail/yageo/CC0805KKX7R9BB105/5195292) |
 | C14, C21, C22, C24 | 4 | 22 µF 16 V X5R 0805 | Murata GRM219R61C226ME15L (equivalent, not yet built; Samsung CL21A226MOQNNNE out of stock) | [490-9952-1-ND](https://www.digikey.com/en/products/detail/murata-electronics/GRM219R61C226ME15L/4905420) |
 | D1–D3 | 3 | Green LED, OSLON, starboard | ams OSRAM LV CRBP.01-KXLY-AD-Q525-350-R18 | [475-LVCRBP.01-KXLY-AD-Q525-350-R18CT-ND](https://www.digikey.com/en/products/detail/ams-osram-ag/LV-CRBP-01-KXLY-AD-Q525-350-R18/17629059) |
-| D4–D9, D12–D17, D31, D33 | 14 | Red LED 2835, port, charging and reversed-cell | TUOZHAN S2-2835SRTA-150mA | [LCSC C2827313](https://www.lcsc.com/product-detail/C2827313.html) (DigiKey does not sell it) |
+| D4–D9, D12–D17, D31, D33 | 14 | Red LED 2835, port, charging and reversed-cell | ams OSRAM GR JTLPS1.23-G7H4-45-1-150-R33 (equivalent, not yet built; the board was designed for TUOZHAN S2-2835SRTA-150mA) | [475-GRJTLPS1.23-G7H4-45-1-150-R33CT-ND](https://www.digikey.com/en/products/detail/ams-osram-ag/GR-JTLPS1-23-G7H4-45-1-150-R33/16820467) |
 | D20–D27 | 8 | White LED 2835, 3000 K | ams OSRAM GW JTLPS1.EM-KKLL-XX57-1-150-R33 (DigiKey lists it as obsolete) | [475-GWJTLPS1.EM-KKLL-XX57-1-150-R33CT-ND](https://www.digikey.com/en/products/detail/ams-osram-ag/GW-JTLPS1-EM-KKLL-XX57-1-150-R33/13680930) |
 | D28, D29, D37 | 3 | Schottky 40 V 5 A, SMA | Slkormicro SS54 (equivalent, not yet built; the BOM has MDD SS54) | [5399-SS54CT-ND](https://www.digikey.com/en/products/detail/shenzhen-slkormicro-semicon-co-ltd/SS54/21853075) |
 | D30 | 1 | Surge diode 5 V, SOD-123FL | MCC SMF5.0A-TP (equivalent, not yet built) | [SMF5.0A-TPMSCT-ND](https://www.digikey.com/en/products/detail/mcc-micro-commercial-components/SMF5-0A-TP/2268353) |
-| D32 | 1 | Green LED 3528, charged | TOGIALED TJ-S3528UG6W9TLC2G-A5 | [LCSC C440443](https://www.lcsc.com/product-detail/C440443.html) (DigiKey does not sell it) |
+| D32 | 1 | Green LED 3528, charged | Kingbright AA3528ZGS (equivalent, not yet built; the board was designed for TOGIALED TJ-S3528UG6W9TLC2G-A5) | [754-1515-1-ND](https://www.digikey.com/en/products/detail/kingbright/AA3528ZGS/2440528) |
 | D34–D36 | 3 | Schottky 60 V 1 A, SOD-123F | SMC Diode Solutions DSS16U (equivalent, not yet built; the BOM has DSK16) | [1655-DSS16UCT-ND](https://www.digikey.com/en/products/detail/smc-diode-solutions/DSS16U/8341861) |
 | D38 | 1 | Schottky 40 V 350 mA, SOD-323 | MCC SD103AWS-TP | [SD103AWSTPMSCT-ND](https://www.digikey.com/en/products/detail/mcc-micro-commercial-components/SD103AWS-TP/717306) |
 | J1, J2 | 2 | USB-C socket | Amphenol 12401598E4#2A | [12401598E4#2ACT-ND](https://www.digikey.com/en/products/detail/amphenol-cs-commercial-products/12401598E4-2A/6051823) |
-| J3 | 1 | 3-pin header, 2.0 mm, right-angle SMD | XKB X4611WRS-03I-C40D28 | [LCSC C917590](https://www.lcsc.com/product-detail/C917590.html) (DigiKey does not sell it) |
+| J3 | 1 | 3-pin header, 2.0 mm, right-angle SMD | Harwin M22-5330305 (equivalent, not yet built; the board was designed for XKB X4611WRS-03I-C40D28) | [952-3346-ND](https://www.digikey.com/en/products/detail/harwin-inc/M22-5330305/3921964) |
 | (J3 cap) | 1 | Jumper cap, 2.0 mm | Sullins SPN02SYBN-RC (equivalent, not yet built) | [S3404-ND](https://www.digikey.com/en/products/detail/sullins-connector-solutions/SPN02SYBN-RC/927356) |
 | J5 | 1 | USB-B socket, through-hole | TE 292304-1 | [A31725-ND](https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/292304-1/773785) |
 | L1, L2 | 2 | 22 µH, 5 × 5 mm, Isat 1.6 A | Bourns SRN5040-220M (equivalent, not yet built; the BOM has FNR5040S220MT) | [SRN5040-220MCT-ND](https://www.digikey.com/en/products/detail/bourns-inc/SRN5040-220M/4867717) |
@@ -76,15 +76,17 @@ Looked up 2026-12-19: SW3, J5 and the cap in stock at DigiKey. $5.10 a board at 
 | SW3 | 1 | Lever microswitch | Omron (now Aratas) V-154-1C25 | [Z4619-ND](https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/V-154-1C25/1829023) |
 | (SW3) | 2 | M3 screw and nut | Length not recorded | Not recorded |
 | TH1 | 1 | NTC 100k, B 3950, 1%, 0805 | Kamaya JSNC104F395FABXH (equivalent, not yet built; the BOM has HNTC0805-104F3950FB) | [2315-JSNC104F395FABXHCT-ND](https://www.digikey.com/en/products/detail/kamaya-inc/JSNC104F395FABXH/25863604) |
-| U1 | 1 | IP2312U charger, SOP-8 with exposed pad | Injoinic IP2312U | [LCSC C605432](https://www.lcsc.com/product-detail/C605432.html) (DigiKey does not sell it) |
-| U2 | 1 | XB5352A cell protector, SOT-23-5 | XySemi XB5352A | [LCSC C154943](https://www.lcsc.com/product-detail/C154943.html) (DigiKey does not sell it) |
+| U1 | 1 | IP2312U charger, SOP-8 with exposed pad | Injoinic IP2312U | [LCSC C605432](https://www.lcsc.com/product-detail/C605432.html) (DigiKey does not sell it) (no US source found: no US distributor listing) |
+| U2 | 1 | XB5352A cell protector, SOT-23-5 | XySemi XB5352A | [LCSC C154943](https://www.lcsc.com/product-detail/C154943.html) (DigiKey does not sell it) (no US source found: no US distributor listing) |
 | U3, U4 | 2 | TPS61165 LED driver, SOT-23-6 | TI TPS61165DBVR | [296-27597-1-ND](https://www.digikey.com/en/products/detail/texas-instruments/TPS61165DBVR/2340764) |
 | U5 | 1 | 74HC14 Schmitt inverters, SOIC-14 | Nexperia 74HC14D,653 | [1727-2783-1-ND](https://www.digikey.com/en/products/detail/nexperia-usa-inc/74HC14D-653/763005) |
 | U6 | 1 | D flip-flop, VSSOP-8 0.5 mm | Nexperia 74LVC1G74DC,125 (equivalent, not yet built; the BOM has AiP74LVC1G74YA8.TR) | [1727-4029-1-ND](https://www.digikey.com/en/products/detail/nexperia-usa-inc/74LVC1G74DC-125/1231484) |
 | U9 | 1 | Voltage detector 3.0 V, SOT-23 | Torex XC61CN3002MR-G (equivalent, not yet built; the BOM has SSP61CN3002MR; the Torex part was the first choice, same pads) | [893-1034-1-ND](https://www.digikey.com/en/products/detail/torex-semiconductor-ltd/XC61CN3002MR-G/2138078) |
 | (BT1) | 1 | 18650 cell | Panasonic NCR18650GA | [Li-ion Wholesale](https://liionwholesale.com/products/panasonic-sanyo-ncr18650ga-flat-top-1) (DigiKey does not sell it) |
 
-Looked up 2026-12-19: every DigiKey row in stock; TPS61165DBVR had only 95. $29.11 a board at DigiKey's qty-10 prices, without the six LCSC rows (prices not looked up), the cell ($3.94) and the screws. FID1–FID6 and TP1–TP4 are copper only.
+Looked up 2026-12-19: every DigiKey row in stock; TPS61165DBVR had only 95 (the OSRAM red 263,589, the Kingbright green 58,597, the Harwin header 3,441). $33.20 a board at DigiKey's qty-10 prices, without the three LCSC rows that have no US source (BT1, U1, U2; prices not looked up), the cell ($3.94) and the screws. FID1–FID6 and TP1–TP4 are copper only.
+
+The three equivalents are not yet built. The OSRAM red (620 nm, 2.2 V at 150 mA, 200 mA maximum) has its large pad as the anode, as on the board's reversed footprint; its own package mark was not compared with the TUOZHAN corner mark, so place it by the pads, not the mark. The TPS61165 sets the port string's current, so only the brightness changes there; D31 and D33 run from resistors, so their current and brightness will differ a little. The Kingbright green is 525 nm and 120° like the TOGIALED part, but rated 600 mcd at 20 mA against 1000 to 2000 mcd, with 3.3 V typical forward voltage, so D32 will be dimmer; its pads and cathode mark were not compared with the footprint, which already warns to check the green's orientation at assembly. The Harwin header is an unshrouded 2.0 mm right-angle SMD strip that takes the jumper cap; its pad size and how far its pins reach past the edge were not compared with the XKB footprint.
 
 - **Tools:** fine-tip iron, flux, solder paste, tweezers, a hot-air station or hotplate, a magnifier or microscope, and flush cutters.
 - **Back (port face) first.** It has most of the parts. Paste and reflow it, or solder by hand in this order.
@@ -93,7 +95,7 @@ Looked up 2026-12-19: every DigiKey row in stock; TPS61165DBVR had only 95. $29.
 - **Other ICs and SOT parts:** U2, U3, U4, U5, U9, then Q1–Q10.
 - **0805 resistors and capacitors**, then TH1.
 - **Diodes:** D28, D29, D37 (SMA), D30, D34–D36, D38. Check the cathode band against the board mark.
-- **LEDs.** The corner mark on the red LEDs (D4–D9, D12–D17, D31, D33) is the anode; the board's dot marks the cathode (DF-7). On the white LEDs the large pad is the cathode. The green OSLON LEDs (D1–D3) have a thermal pad: use hot air or a hotplate.
+- **LEDs.** The corner mark on the TUOZHAN red LEDs (D4–D9, D12–D17, D31, D33) is the anode (with the OSRAM equivalent, go by its large pad, the anode); the board's dot marks the cathode (DF-7). On the white LEDs the large pad is the cathode. The green OSLON LEDs (D1–D3) have a thermal pad: use hot air or a hotplate.
 - **Inductors** L1–L3.
 - **USB-C sockets J1, J2:** a second contact row sits under the body, so use paste and hot air. Then solder the four shell legs of each from the front so the slots fill (DF-6).
 - **Front (starboard face):** the green and white LEDs there, SW1, J3 (pins toward the top edge), then BT1 last of the SMD parts, + end at the top.
