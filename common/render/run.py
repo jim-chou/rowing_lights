@@ -14,14 +14,15 @@ Writes to designs/<DESIGN>/report/build/renders/:
   enclosure.md, eight.md    the section text, images and tables, included by the design's section.md
   manifest.json             the inputs' hash, run times and the figures in the section text
 The renders are skipped when their inputs (the light from light.py and the rendering code in light.py,
-tube.py, eight.py and render_kernel.py) are unchanged since the last run, or when any worktree of this repository has
-rendered the same inputs before: finished renders are kept in the main checkout's
+tube.py, eight.py and render_kernel.py) are unchanged since the last run, or when any worktree of this
+repository has rendered the same inputs before: finished renders are kept in the main checkout's
 report/build/render_cache/ (render_cache.py; the 40 used last are kept). --force renders anyway and
 refreshes the entry there. Names and notes (title, label, flux notes, sources) are not inputs. The
 section text and the manifest's "light" are rewritten on every run, so editing a note or run.py's wording
 needs no re-render.
 
-The racing-eight images are made in --jobs processes; the result is the same for any number of them. The performance log's cpu_s and peak_rss_mb are the main process's only.
+The racing-eight images are made in --jobs processes; the result is the same for any number of them.
+The performance log's cpu_s and peak_rss_mb are the main process's only.
 
 Examples (with .venv's Python, or KiCad's):
   python.exe -I common/render/run.py d18650
@@ -102,7 +103,7 @@ def render_inputs(spec):
 
 def inputs_hash(spec):
     h = hashlib.sha1(json.dumps([RENDERS, render_inputs(spec)], sort_keys=True).encode())
-    for f in ("light.py", "tube.py", "eight.py", "render_kernel.py"):   # the rendering code; run.py only writes the text
+    for f in ("light.py", "tube.py", "eight.py", "render_kernel.py"):   # the rendering code
         h.update((HERE / f).read_bytes().replace(b"\r\n", b"\n"))     # git may check out either line end
     return h.hexdigest()
 

@@ -7,7 +7,7 @@ nearest_box()  eight.Scene.trace(): the first box each ray meets; the same numbe
 Each point or ray is computed on its own, so the result does not depend on the number of threads.
 
 The first call after a change compiles (a few seconds); the compiled code is kept in __pycache__, where
-other processes load it. Without numba the callers use numpy (see ENGINE in tube.py). A change to the
+other processes load it. Without numba the callers use numpy (tube.kernel() chooses). A change to the
 physics must be made here and in the numpy code; run.py's --engine compares them.
 """
 import math

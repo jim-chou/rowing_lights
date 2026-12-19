@@ -8,9 +8,10 @@ overview, or by report/build.py --design NAME (which loads that same script). St
 2. Renders: if a board.json has an "optics" block (the combined board's, else the first board in
    design.json order that has one), run common/render/run.py on that board with the
    project's .venv (this checkout's or the main one's; its numba makes the renders much faster), or
-   without one with KiCad's Python (KICAD_PYTHON, or KiCad 10's default path). The renders are cached, in this design's build
-   folder and in one folder shared by all worktrees (common/render/render_cache.py): they only rerun
-   when their inputs change (not for a changed title, note or source text), or with --renders.
+   without one with KiCad's Python (KICAD_PYTHON, or KiCad 10's default path). The renders are
+   cached, in this design's build folder and in one folder shared by all worktrees
+   (common/render/render_cache.py): they only rerun when their inputs change (not for a changed
+   title, note or source text), or with --renders.
 3. Text: designs/<design>/report/section.md, with its include files and {{values}} filled in from
    design.json and the build, converted to HTML (report/mdconv.py) into build/section.html.
 4. Summary: build/summary.json, the design's row of the overview and the inputs' hash, which
@@ -160,7 +161,8 @@ def run_renders(design, board, force):
     man = build_dir(design) / "renders" / "manifest.json"
     python = render_python()
     if not python:
-        print(f"{design}: no .venv with numba, and no KiCad Python at {KICAD_PYTHON} (set KICAD_PYTHON); keeping the last renders")
+        print(f"{design}: no .venv with numba, and no KiCad Python at {KICAD_PYTHON} (set KICAD_PYTHON); "
+              "keeping the last renders")
     else:
         cmd = [python, "-I", str(script), design, "--board", board] + (["--force"] if force else [])
         r = subprocess.run(cmd, cwd=ROOT)
