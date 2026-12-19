@@ -4,6 +4,8 @@
 
 **Date:** 2026-12-18, about 23:52 local time. Draft only: not saved to the cart, not ordered. Files: commit 2482788's gerbers and `bom.csv` (eight capacitors moved to Basic part numbers: C2, C12, C21, C23, C26 to C377773, C6, C9, C10 to C45783), with the corrected `cpl.csv` below.
 
+**Changed since (2026-12-19):** SW1 moved 6.2 mm up (`cpl.csv` row Y -62.00 to -55.80) and the power label went under it. Same parts, pads and board size, so the price should not change; not quoted again. Upload the new gerbers and `cpl.csv` before ordering, and look at SW1 in the preview.
+
 **Options:** PCB Qty 10, white solder mask, **HASL with lead**, 1.6 mm, 1 oz, 2 layers; PCB Assembly **Economic**, top side only, PCBA Qty 10.
 
 | Item | USD |
