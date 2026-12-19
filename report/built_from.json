@@ -1,5 +1,5 @@
 {
- "pdf": "912db0dd68305fb3a0c052fc34ab97066eab6208",
+ "pdf": "9345db4b21fb36ff61947d1e6badb4f6a994e60e",
  "designs": {
   "d18650": {
    "designs/d18650/combined/board.json": "2aa24f931d6fba3a4869b12c73a3f359ebd2478b",
@@ -51,16 +51,16 @@
    "designs/updatedSimple/bow_smt/kicad/updatedSimple.kicad_pcb": "2a303e605c6e0dd24f96fcbbf44b3bf1bf64a973",
    "designs/updatedSimple/bow_smt/kicad/updatedSimple.kicad_sch": "cc5152ee62c85bf9e443b248db37e06389b7252a",
    "designs/updatedSimple/bowstern_smt/board.json": "30da9d549614cf309ad09af2fba4629b3257ce1f",
-   "designs/updatedSimple/bowstern_smt/fab/bom.csv": "e9d37a83fe3b91ff6070664b60f36bb8096f615c",
+   "designs/updatedSimple/bowstern_smt/fab/bom.csv": "f0c4848fdd340f5ef8025d6db351645812d4f819",
    "designs/updatedSimple/bowstern_smt/fab/jlcpcb/bom.csv": "4da850f4cd1871d44aa4255ffd0105bfad93ff05",
    "designs/updatedSimple/bowstern_smt/fab/quote.md": "9b2c287c436c9f8f3cb8350667dc1c7182901a02",
-   "designs/updatedSimple/bowstern_smt/fab/render_battery_face.png": "ea01f094a6acc8c5f5b624c7eafa43768d5dd9c2",
-   "designs/updatedSimple/bowstern_smt/fab/render_usb_face.png": "f6000d690bc5c8ed6650e85d4fed6ccceeb831b6",
+   "designs/updatedSimple/bowstern_smt/fab/render_battery_face.png": "12fff7c981c669e713ffd43fe375f8a0c76b6155",
+   "designs/updatedSimple/bowstern_smt/fab/render_usb_face.png": "080720574e9b754d660d24ae08d204d76610ca7c",
    "designs/updatedSimple/bowstern_smt/kicad/updatedSimple.kicad_pcb": "7337458c8a1ea9c5c1dfe9a7da4f23754c394638",
    "designs/updatedSimple/bowstern_smt/kicad/updatedSimple.kicad_sch": "d24c6a8e9d157b3d4579dbdd2ead8c9b68e55a4f",
    "designs/updatedSimple/design.json": "2590494f44aa152ccc592ecb920a26b9e38a626a",
    "designs/updatedSimple/report/build_section.py": "0f3794493f613cede41f71caba9a9ed736994c66",
-   "designs/updatedSimple/report/section.md": "144d408923dee30b041513a54c98d1fc0aa36fcc",
+   "designs/updatedSimple/report/section.md": "1f5fa295a25fedf8559db6710ffc4abb938d0db6",
    "designs/updatedSimple/review/REVIEWS.md": "09543bae53fc432b9e3def63369754d2f013965f",
    "designs/updatedSimple/sim/results_runtime.json": "7cee177cefd681921d51fc3ab825b2ef2f62b33e"
   },
