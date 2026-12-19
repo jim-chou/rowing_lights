@@ -39,7 +39,7 @@ Looked up 2026-12-19: all four DigiKey parts in stock. One board at quantity-1 p
 
 #### Assembling a bare board
 
-Parts list as fab/bom.csv. The charger, jumper header, diodes and fuse there are other makers' parts in place of JLCPCB's, checked against their datasheets but not yet built. The LEDs, USB-C socket and holder are the same parts as in the JLCPCB build.
+Parts list as the US parts of fab/bom.csv (its Alternate column, where they differ from JLCPCB's). The charger, jumper header, diodes and fuse are other makers' parts in place of JLCPCB's, checked against their datasheets but not yet built. The LEDs, USB-C socket and holder are the same parts as in the JLCPCB build.
 
 | Ref | Qty | Part | Maker and part number | Source |
 |---|---|---|---|---|
