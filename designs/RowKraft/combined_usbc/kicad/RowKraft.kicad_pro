@@ -70,7 +70,92 @@
         }
       },
       "diff_pair_dimensions": [],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "courtyards_overlap|102097850|60955000|2a4527d1-000d-4f80-8c08-56dad093ca32|f069e6f7-76f6-4446-b1fd-8618159d1d59",
+          "R8/R108: SMT and through-hole alternates, only one is ever fitted"
+        ],
+        [
+          "courtyards_overlap|108751537|62905000|02542308-eaf6-41dc-8055-71162f423800|fe60a530-3889-47ec-93c7-501bfd3b990f",
+          "D15/D115: SMT and through-hole alternates, only one is ever fitted"
+        ],
+        [
+          "courtyards_overlap|112875000|76585000|18750d27-5a68-47f9-906c-99de8bd75f8c|61c41fc4-c4b0-4b38-896c-ae90232bdb12",
+          "R1/R101: SMT and through-hole alternates, only one is ever fitted"
+        ],
+        [
+          "courtyards_overlap|125210350|89125000|21bda9ea-c7f7-45cb-bf91-bf9f324f8585|b14bf9d3-ccce-4fd5-8f41-1a4e3a988175",
+          "C2/C102: SMT and through-hole alternates, only one is ever fitted"
+        ],
+        [
+          "courtyards_overlap|126905000|67635000|5a799752-873f-419a-a3a3-af9e9e098db6|98c59659-2ce5-4a26-9496-9619255c2d12",
+          "D16/D116: SMT and through-hole alternates, only one is ever fitted"
+        ],
+        [
+          "courtyards_overlap|131885000|95845000|932d443d-a2d4-460b-9d02-3d7ed08074b6|b526f9ab-55da-4d6e-a99f-3f9f2b73fc1c",
+          "R4/R104: SMT and through-hole alternates, only one is ever fitted"
+        ],
+        [
+          "courtyards_overlap|131958343|91845000|123a3cf6-7f3c-4bdd-a020-4720e10c47e5|3966029d-bc6a-4435-bde1-c36cf91310f6",
+          "R3/R103: SMT and through-hole alternates, only one is ever fitted"
+        ],
+        [
+          "courtyards_overlap|134325000|71255000|02c09efc-7303-455a-bc4e-9734e948bfe5|8d33de6d-89e8-46c7-9f17-1d8f1ae678a8",
+          "R6/R106: SMT and through-hole alternates, only one is ever fitted"
+        ],
+        [
+          "courtyards_overlap|140465000|92442226|33949e12-35a8-4fd1-b10a-da9a77945033|3e9f8b6c-10c3-4777-826f-1df2de30a5dc",
+          "C1/C101: SMT and through-hole alternates, only one is ever fitted"
+        ],
+        [
+          "courtyards_overlap|141889459|78085000|1d242f46-a664-4338-9c13-f8727427e16f|8d2490bf-354d-499c-bfce-58e5871e4a08",
+          "R2/R102: SMT and through-hole alternates, only one is ever fitted"
+        ],
+        [
+          "courtyards_overlap|150045000|61655000|7446ff98-a860-447f-8f3c-1f40b7514520|87e3b6ed-5477-4ff3-a0f7-294e54d6d6ce",
+          "R9/R109: SMT and through-hole alternates, only one is ever fitted"
+        ],
+        [
+          "pth_inside_courtyard|103000000|61250000|c965e5c3-5dd1-4dad-9411-3db994df53de|2a4527d1-000d-4f80-8c08-56dad093ca32",
+          "R8/R108: SMT and through-hole alternates, only one is ever fitted"
+        ],
+        [
+          "pth_inside_courtyard|110000000|63130000|8394ffc8-584b-4d88-b430-f3675a7275b2|02542308-eaf6-41dc-8055-71162f423800",
+          "D15/D115: SMT and through-hole alternates, only one is ever fitted"
+        ],
+        [
+          "pth_inside_courtyard|117840000|59570000|f741d29f-04f2-40a2-aead-96a1f33c0e31|b5ca7e60-c054-47b7-9b9c-e34c96f780ef",
+          "R107: leads come through under SW1; cut them flush (through-hole build)"
+        ],
+        [
+          "pth_inside_courtyard|117840000|67190000|2d4007ca-c623-4e8c-b584-4401e953c256|b5ca7e60-c054-47b7-9b9c-e34c96f780ef",
+          "R107: leads come through under SW1; cut them flush (through-hole build)"
+        ],
+        [
+          "pth_inside_courtyard|128500000|68980000|48db1c3b-3472-4829-bba7-ea4191759ef0|98c59659-2ce5-4a26-9496-9619255c2d12",
+          "D16/D116: SMT and through-hole alternates, only one is ever fitted"
+        ],
+        [
+          "pth_inside_courtyard|134750000|71500000|ca513aa6-2143-475e-bd9c-443584e6f8ae|8d33de6d-89e8-46c7-9f17-1d8f1ae678a8",
+          "R6/R106: SMT and through-hole alternates, only one is ever fitted"
+        ],
+        [
+          "pth_inside_courtyard|149000000|62250000|2713a9c3-a237-4fb0-8585-6c08d6c9a7eb|87e3b6ed-5477-4ff3-a0f7-294e54d6d6ce",
+          "R9/R109: SMT and through-hole alternates, only one is ever fitted"
+        ],
+        [
+          "unresolved_variable|110000000|70750000|e9f8c01d-2fab-4544-ad98-fe27a2a972b2|00000000-0000-0000-0000-000000000000",
+          "D115: simulation model path uses a project variable, as on D14-D16; no effect on the board"
+        ],
+        [
+          "unresolved_variable|128500000|76600000|94515ae2-faac-479a-965f-d299ca834a96|00000000-0000-0000-0000-000000000000",
+          "D116: simulation model path uses a project variable, as on D14-D16; no effect on the board"
+        ],
+        [
+          "unresolved_variable|132000000|69000000|a1a8428f-15d9-4379-862f-752b4c94e998|00000000-0000-0000-0000-000000000000",
+          "D114: simulation model path uses a project variable, as on D14-D16; no effect on the board"
+        ]
+      ],
       "meta": {
         "version": 2
       },
@@ -262,6 +347,231 @@
   "cvpcb": {
     "equivalence_files": []
   },
+  "erc": {
+    "erc_exclusions": [],
+    "meta": {
+      "version": 0
+    },
+    "pin_map": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        1,
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        2
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    ],
+    "rule_severities": {
+      "bus_definition_conflict": "error",
+      "bus_entry_needed": "error",
+      "bus_to_bus_conflict": "error",
+      "bus_to_net_conflict": "error",
+      "different_unit_footprint": "error",
+      "different_unit_net": "error",
+      "duplicate_reference": "error",
+      "duplicate_sheet_names": "error",
+      "endpoint_off_grid": "warning",
+      "extra_units": "error",
+      "field_name_whitespace": "warning",
+      "footprint_filter": "ignore",
+      "footprint_link_issues": "warning",
+      "four_way_junction": "ignore",
+      "ground_pin_not_ground": "warning",
+      "hier_label_mismatch": "error",
+      "isolated_pin_label": "warning",
+      "label_dangling": "error",
+      "label_multiple_wires": "warning",
+      "lib_symbol_issues": "warning",
+      "lib_symbol_mismatch": "warning",
+      "missing_bidi_pin": "warning",
+      "missing_input_pin": "warning",
+      "missing_power_pin": "error",
+      "missing_unit": "warning",
+      "multiple_net_names": "warning",
+      "net_not_bus_member": "warning",
+      "no_connect_connected": "warning",
+      "no_connect_dangling": "warning",
+      "pin_not_connected": "error",
+      "pin_not_driven": "error",
+      "pin_to_pin": "warning",
+      "power_pin_not_driven": "error",
+      "same_local_global_label": "warning",
+      "same_local_global_power": "warning",
+      "similar_label_and_power": "warning",
+      "similar_labels": "warning",
+      "similar_power": "warning",
+      "simulation_model_issue": "ignore",
+      "single_global_label": "ignore",
+      "stacked_pin_name": "warning",
+      "unannotated": "error",
+      "unconnected_wire_endpoint": "warning",
+      "undefined_netclass": "error",
+      "unit_value_mismatch": "error",
+      "unresolved_variable": "error",
+      "wire_dangling": "error"
+    }
+  },
   "libraries": {
     "pinned_footprint_libs": [],
     "pinned_symbol_libs": []
@@ -311,16 +621,145 @@
     "page_layout_descr_file": ""
   },
   "schematic": {
+    "annotate_start_num": 0,
+    "annotation": {
+      "method": 0,
+      "sort_order": 0
+    },
+    "bom_export_filename": "${PROJECTNAME}.csv",
+    "bom_fmt_presets": [],
+    "bom_fmt_settings": {
+      "field_delimiter": ",",
+      "keep_line_breaks": false,
+      "keep_tabs": false,
+      "name": "CSV",
+      "ref_delimiter": ",",
+      "ref_range_delimiter": "",
+      "string_delimiter": "\""
+    },
+    "bom_presets": [],
+    "bom_settings": {
+      "exclude_dnp": false,
+      "fields_ordered": [
+        {
+          "group_by": false,
+          "label": "Reference",
+          "name": "Reference",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Qty",
+          "name": "${QUANTITY}",
+          "show": true
+        },
+        {
+          "group_by": true,
+          "label": "Value",
+          "name": "Value",
+          "show": true
+        },
+        {
+          "group_by": true,
+          "label": "DNP",
+          "name": "${DNP}",
+          "show": true
+        },
+        {
+          "group_by": true,
+          "label": "Exclude from BOM",
+          "name": "${EXCLUDE_FROM_BOM}",
+          "show": true
+        },
+        {
+          "group_by": true,
+          "label": "Exclude from Board",
+          "name": "${EXCLUDE_FROM_BOARD}",
+          "show": true
+        },
+        {
+          "group_by": true,
+          "label": "Exclude from Simulation",
+          "name": "${EXCLUDE_FROM_SIM}",
+          "show": true
+        },
+        {
+          "group_by": true,
+          "label": "Exclude from Position Files",
+          "name": "${EXCLUDE_FROM_POS_FILES}",
+          "show": true
+        },
+        {
+          "group_by": true,
+          "label": "Footprint",
+          "name": "Footprint",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Datasheet",
+          "name": "Datasheet",
+          "show": true
+        }
+      ],
+      "filter_string": "",
+      "group_symbols": true,
+      "include_excluded_from_bom": true,
+      "name": "Default Editing",
+      "sort_asc": true,
+      "sort_field": "Reference"
+    },
     "bus_aliases": {},
+    "connection_grid_size": 50.0,
+    "drawing": {
+      "dashed_lines_dash_length_ratio": 12.0,
+      "dashed_lines_gap_length_ratio": 3.0,
+      "default_line_thickness": 6.0,
+      "default_text_size": 50.0,
+      "field_names": [],
+      "hop_over_size_choice": 0,
+      "intersheets_ref_own_page": false,
+      "intersheets_ref_prefix": "",
+      "intersheets_ref_short": false,
+      "intersheets_ref_show": false,
+      "intersheets_ref_suffix": "",
+      "junction_size_choice": 3,
+      "label_size_ratio": 0.375,
+      "operating_point_overlay_i_precision": 3,
+      "operating_point_overlay_i_range": "~A",
+      "operating_point_overlay_v_precision": 3,
+      "operating_point_overlay_v_range": "~V",
+      "overbar_offset_ratio": 1.23,
+      "pin_symbol_size": 25.0,
+      "text_offset_ratio": 0.15
+    },
     "legacy_lib_dir": "",
     "legacy_lib_list": [],
+    "meta": {
+      "version": 1
+    },
+    "ngspice": {
+      "fix_include_paths": true,
+      "meta": {
+        "version": 0
+      },
+      "model_mode": 4,
+      "workbook_filename": ""
+    },
+    "page_layout_descr_file": "",
+    "plot_directory": "",
+    "reuse_designators": true,
+    "subpart_first_id": 65,
+    "subpart_id_separator": 0,
     "top_level_sheets": [
       {
         "filename": "RowKraft.kicad_sch",
         "name": "RowKraft",
         "uuid": "00000000-0000-0000-0000-000000000000"
       }
-    ]
+    ],
+    "used_designators": "",
+    "variants": []
   },
   "sheets": [],
   "text_variables": {},

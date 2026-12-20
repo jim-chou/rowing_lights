@@ -8,7 +8,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -40,6 +40,11 @@ CASES = [
     ("SS54_generated.lib", "SS54_GEN", [
         ("VF typ at 1 A", 1.0, 0.40, 0.03),
         ("VF max at 5 A", 5.0, 0.55, 0.03),
+        ("VR at 0.5 mA (above VRRM 40 V)", -0.5e-3, -44.0, 4.0),
+    ]),
+    ("SB140_generated.lib", "SB140_GEN", [
+        ("VF max at 1 A", 1.0, 0.48, 0.02),
+        ("VF at 0.1 A (fig. 3, about 0.3 to 0.4)", 0.1, 0.36, 0.06),
         ("VR at 0.5 mA (above VRRM 40 V)", -0.5e-3, -44.0, 4.0),
     ]),
     ("SMAJ5.0A_generated.lib", "SMAJ5V0A_GEN", [
