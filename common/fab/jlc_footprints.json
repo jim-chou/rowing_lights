@@ -72,6 +72,8 @@
    "evidence": "designs/d18650/combined/fab/jlcpcb/quote.md: both sides compared with the pin-1 and cathode marks in the preview of 2026-12-17, an earlier layout also on 2026-12-10"},
   "C85160": {"footprints": ["LED_D3.0mm"], "turn": 180,
    "evidence": "designs/RowKraft/combined_usbc/fab/jlcpcb/quote.md, placement preview: \"+\" of D13 on pad 2, the anode"},
+  "C86462": {"footprints": ["USB_B_OST_USB-B1HSxx_Horizontal"], "turn": 90,
+   "evidence": "designs/RowKraft/combined_usbc/fab/jlcpcb/quote.md, preview of 2026-12-20: mouth of J1 at the top edge, shield legs over their slots"},
   "C95872": {"footprints": ["D_SMA"], "turn": 0,
    "evidence": "designs/updatedSimple/bowstern_smt/fab/quote.md, preview of 2026-12-14 00:00: D27 (this part then) with its bar on the cathode pad"},
   "C88807": {"footprints": ["CP_Radial_D5.0mm_P2.50mm"], "turn": 0,
