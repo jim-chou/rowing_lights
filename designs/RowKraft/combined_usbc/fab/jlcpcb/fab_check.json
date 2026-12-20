@@ -11,7 +11,6 @@
     "bom R110:": "through-hole twin of a surface-mount part; this list is the surface-mount build (quote.md)",
     "bom D114:": "through-hole twin of a surface-mount part; this list is the surface-mount build (quote.md)",
     "bom D115:": "through-hole twin of a surface-mount part; this list is the surface-mount build (quote.md)",
-    "bom D116:": "through-hole twin of a surface-mount part; this list is the surface-mount build (quote.md)",
-    "cpl D113: rotation not confirmed": "NOT CHECKED: C125091's library footprint has not been looked at, so D113's row (90) is KiCad's angle. Before ordering, see in the placement preview that its cathode is on pad 1, the pad farther from the top edge (quote.md)"
+    "bom D116:": "through-hole twin of a surface-mount part; this list is the surface-mount build (quote.md)"
   }
 }
