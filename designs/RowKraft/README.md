@@ -37,15 +37,17 @@ One column per build. Each parts list has a row for every part on its board; a p
 
   | Job | Through-hole | Surface-mount |
   |---|---|---|
-  | Charger input and output capacitors | C1, C2: 10 uF 25 V electrolytic, Rubycon 25TWL10MEFC5X11 | C101, C102: 10 uF 25 V X5R 0805, Murata GRM21BR61E106KA73L |
+  | Charger input and output capacitors | C1, C2: 10 uF 25 V electrolytic, Rubycon 25TWL10MEFC5X11 | C101, C102: 10 uF 25 V X5R 0805, Samsung CL21A106KAYNNNE (US: Murata GRM21BR61E106KA73L) |
   | Green (battery face) ballast | R1: 47 ohm axial (stern 8.25 ohm) | R101: 47 ohm 1206, YAGEO RC1206FR-0747RL (stern 8.25 ohm, RC1206FR-078R25L) |
   | Red (USB face) ballast | R2: 33 ohm axial (stern 8.25 ohm) | R102: 33 ohm 1206, YAGEO RC1206FR-0733RL (stern 8.25 ohm, RC1206FR-078R25L) |
-  | Charge LED resistor | R3: 3.3 kohm axial | R103: 3.3 kohm 0805 |
-  | Charge LED (yellow) | D13: 3 mm, Everlight 204-10UYD/S530-A3-L, on end at the top edge | D113: 0805, Lite-On LTST-C170KSKT, flat on the board |
+  | Charge LED resistor | R3: 3.3 kohm axial | R103: 2.0 kohm 0805, the same part as R104 |
+  | Charge LED (yellow) | D13: 3 mm, Everlight 204-10UYD/S530-A3-L, on end at the top edge | D113: 0805, Hubei KENTO KT-0805Y, flat on the board (US: Lite-On LTST-C170KSKT) |
   | Charger PROG | R4: 2.0 kohm axial | R104: 2.0 kohm 0805 |
   | CC pull-downs, J2 / J3 | R105, R106 / R107, R108: 5.1 kohm axial, UNI-ROYAL MFR0W8F5101A50 | R5, R6 / R7, R8: 5.1 kohm 0805 |
   | VBUS bleeders, J2 / J3 | R109 / R110: 5.1 kohm axial | R9 / R10: 5.1 kohm 0805 |
   | VBUS diodes, J2 / J3 / J1 | D114 / D115 / D116: SB140, DO-41 (1 A 40 V) | D14 / D15 / D16: SS54, SMA (5 A 40 V) |
+
+  C101, C102, R103 and D113 were changed to JLCPCB Basic parts on 2026-12-20 to save feeder and part charges. With 2.0 kohm in place of 3.3 kohm the surface-mount charge LED gets about 1.3 mA in place of 0.8 mA; the through-hole R3 stays 3.3 kohm.
 
   The ballasts are 1206 because the red bank puts about 0.14 W in R2 (0.11 W each in the stern build). The SB140's reverse leakage at 5 V is typically about 5 uA at 25 C and 0.15 mA at 75 C (Vishay sheet 88715, fig. 4), small beside the charge current; its simulation model is the generated `common/models/spice/SB140_generated.lib`. Not checked: the capacitance the 0805 capacitors keep at 5 V bias (the MCP73831 wants 4.7 uF), and the lead diameter of the UNI-ROYAL axial part. The JLCPCB files in `combined_usbc/fab/jlcpcb/` are the `smt` build since 2026-12-19, quoted on 2026-12-20; the older quotes there are for the earlier mixed list: see its `quote.md`.
 - **Sockets (`combined_usbc`, since 2026-12-14):** each socket feeds VBUS through its own SS54 Schottky diode, so any of J1, J2 and J3 may be fitted together and two chargers at once are never joined. Fit each socket's own parts with it: D16 with J1; D14 and R9 with J2 (R5 and R6 too); D15, R7, R8 and R10 with J3; in a through-hole build their +100 alternates (SB140 at D114-D116, axial resistors at R105-R110). The diode drops about 0.4 V, which still leaves the MCP73831 about 0.4 V over a full cell on a 5 V supply. On the `combined` board, fit J1 only.

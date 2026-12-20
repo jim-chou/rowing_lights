@@ -14,10 +14,10 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
   - pins: 1 → VBUS; 2 → GND
 - **C2** · 10uF 25V · `Capacitor_THT:CP_Radial_D5.0mm_P2.50mm`
   - pins: 1 → VBAT; 2 → GND
-- **C101** · 10uF 25V · LCSC C84416 · MPN GRM21BR61E106KA73L · Manufacturer Murata · `Capacitor_SMD:C_0805_2012Metric`
+- **C101** · 10uF 25V · LCSC C15850 · MPN CL21A106KAYNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
   - Unpolarized capacitor
   - pins: 1 → VBUS; 2 → GND
-- **C102** · 10uF 25V · LCSC C84416 · MPN GRM21BR61E106KA73L · Manufacturer Murata · `Capacitor_SMD:C_0805_2012Metric`
+- **C102** · 10uF 25V · LCSC C15850 · MPN CL21A106KAYNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
   - Unpolarized capacitor
   - pins: 1 → VBAT; 2 → GND
 - **D1** · Green straw-hat · `LED_THT:LED_D5.0mm_Clear`
@@ -55,7 +55,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **D16** · SS54 · LCSC C22452 · MPN SS54 · Manufacturer MDD(Microdiode Semiconductor) · `Diode_SMD:D_SMA`
   - Schottky diode 5 A 40 V: J1's VBUS into the common VBUS
   - pins: 1 K → VBUS; 2 A → VBUS_J1
-- **D113** · Yellow 0805, charging · LCSC C125091 · MPN LTST-C170KSKT · Manufacturer Lite-On · `LED_SMD:LED_0805_2012Metric`
+- **D113** · Yellow 0805, charging · LCSC C2296 · MPN KT-0805Y · Manufacturer Hubei KENTO Elec · `LED_SMD:LED_0805_2012Metric`
   - Yellow LED 0805: surface-mount alternate of D13
   - pins: 1 K → STAT; 2 A → CHG_A
 - **D114** · SB140 · LCSC C142601 · MPN SB140-E3/54 · Manufacturer Vishay · `Diode_THT:D_DO-41_SOD81_P7.62mm_Horizontal`
@@ -105,7 +105,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **R102** · 33R · LCSC C137308 · MPN RC1206FR-0733RL · Manufacturer YAGEO · `Resistor_SMD:R_1206_3216Metric`
   - Resistor
   - pins: 1 → VSW; 2 → RED_A
-- **R103** · 3k3 · LCSC C26010 · MPN 0805W8F3301T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+- **R103** · 2k0 · LCSC C17604 · MPN 0805W8F2001T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
   - Resistor
   - pins: 1 → VBUS; 2 → CHG_A
 - **R104** · 2k0 · LCSC C17604 · MPN 0805W8F2001T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`

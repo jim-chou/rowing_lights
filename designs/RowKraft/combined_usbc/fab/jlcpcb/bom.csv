@@ -5,9 +5,8 @@ Comment,Designator,Footprint,JLCPCB Part #
 "5.1 kohm 1% 0805, CC1/CC2 pull-downs and VBUS bleeders of J2 and J3","R5,R6,R7,R8,R9,R10",R_0805_2012Metric,C27834
 "USB-C socket, power only, 6 pin, GCT USB4125-GF-A-0190",J2,USB_C_Receptacle_GCT_USB4125-xx-x-0190_6P_TopMnt_Horizontal,C5246813
 "Schottky 5 A 40 V, SMA, MDD SS54: VBUS diodes of J2, J3 and J1","D14,D15,D16",D_SMA,C22452
-"10 uF 25 V X5R 0805, Murata GRM21BR61E106KA73L","C101,C102",C_0805_2012Metric,C84416
-"Yellow LED 0805, Lite-On LTST-C170KSKT, charge indicator",D113,LED_0805_2012Metric,C125091
+"10 uF 25 V X5R 0805, Samsung CL21A106KAYNNNE","C101,C102",C_0805_2012Metric,C15850
+"Yellow LED 0805, Hubei KENTO KT-0805Y, charge indicator",D113,LED_0805_2012Metric,C2296
 "47 ohm 1% 1206, green ballast",R101,R_1206_3216Metric,C137268
 "33 ohm 1% 1206, red ballast",R102,R_1206_3216Metric,C137308
-"3.3 kohm 1% 0805, charge LED",R103,R_0805_2012Metric,C26010
-"2.0 kohm 1% 0805, charger PROG",R104,R_0805_2012Metric,C17604
+"2.0 kohm 1% 0805, charge LED and charger PROG","R103,R104",R_0805_2012Metric,C17604

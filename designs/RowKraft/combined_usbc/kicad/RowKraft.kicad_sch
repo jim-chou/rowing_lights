@@ -6774,7 +6774,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "3k3"
+		(property "Value" "2k0"
 			(at 198.12 135.8899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6818,7 +6818,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C26010"
+		(property "LCSC" "C17604"
 			(at 195.58 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -6829,7 +6829,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F3301T5E"
+		(property "MPN" "0805W8F2001T5E"
 			(at 195.58 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -7299,7 +7299,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C125091"
+		(property "LCSC" "C2296"
 			(at 243.84 186.69 0)
 			(hide yes)
 			(show_name no)
@@ -7310,7 +7310,7 @@
 				)
 			)
 		)
-		(property "MPN" "LTST-C170KSKT"
+		(property "MPN" "KT-0805Y"
 			(at 243.84 186.69 0)
 			(hide yes)
 			(show_name no)
@@ -7321,7 +7321,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Lite-On"
+		(property "Manufacturer" "Hubei KENTO Elec"
 			(at 243.84 186.69 0)
 			(hide yes)
 			(show_name no)
@@ -9627,7 +9627,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C84416"
+		(property "LCSC" "C15850"
 			(at 148.59 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -9638,7 +9638,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61E106KA73L"
+		(property "MPN" "CL21A106KAYNNNE"
 			(at 148.59 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -9649,7 +9649,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 148.59 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -9857,7 +9857,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C84416"
+		(property "LCSC" "C15850"
 			(at 132.08 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -9868,7 +9868,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61E106KA73L"
+		(property "MPN" "CL21A106KAYNNNE"
 			(at 132.08 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -9879,7 +9879,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 132.08 134.62 0)
 			(hide yes)
 			(show_name no)
