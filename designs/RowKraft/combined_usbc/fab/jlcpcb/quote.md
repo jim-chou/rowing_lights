@@ -1,12 +1,48 @@
 # JLCPCB quotes, RowKraft USB-C board (`combined_usbc`)
 
-**Parts and placement files are now the surface-mount build (2026-12-19):** the board has a through-hole and a surface-mount footprint for C1, C2, D13-D16 and R1-R10 since that day (the alternates are C101, C102, D113-D116 and R101-R110), and `bom.csv` and `cpl.csv` here were written again for the build `../smt/bom.csv`: 12 lines, 30 parts a board. At the user's request it fits the parts of all three USB sockets: D14, R5, R6, R9 (J2), D15, R7, R8, R10 (J3) and D16 (J1). Of the sockets themselves only J2 is in the list; J1 and J3 can be soldered in by hand later. The LEDs D1-D6 are JLCPCB's TOGIALED C331033, as in the quotes below, not the Cree part of the hand lists. **Not requoted, and every quote below is for the earlier list** (through-hole C1, C2, D13 and R1-R4 with surface-mount D14, R5, R6 and R9, 25 parts; in git at f7fd0de). New rows in `cpl.csv`: C101, C102, D15, D16, D113, R7, R8, R10 and R101-R104, with KiCad's positions and angles. D15 and D16 are D14's part, whose angle was checked in the preview of 2026-12-14. D113 (yellow LED, C125091) is turned right at 90: JLCPCB's library footprint has its pin 1, the cathode, on the left as KiCad's does, so it lands on pad 1, the pad farther from the top edge (EasyEDA's library, read 2026-12-19; not yet seen in the placement preview). J2 also has to be ticked by hand on the BOM page, as before.
+**Parts and placement files are now the surface-mount build (2026-12-19):** the board has a through-hole and a surface-mount footprint for C1, C2, D13-D16 and R1-R10 since that day (the alternates are C101, C102, D113-D116 and R101-R110), and `bom.csv` and `cpl.csv` here were written again for the build `../smt/bom.csv`: 12 lines, 30 parts a board. At the user's request it fits the parts of all three USB sockets: D14, R5, R6, R9 (J2), D15, R7, R8, R10 (J3) and D16 (J1). Of the sockets themselves only J2 is in the list; J1 and J3 can be soldered in by hand later. The LEDs D1-D6 are JLCPCB's TOGIALED C331033, as in the quotes below, not the Cree part of the hand lists. **Quoted on 2026-12-20 ($145.90 for 10, below); every older quote is for the earlier list** (through-hole C1, C2, D13 and R1-R4 with surface-mount D14, R5, R6 and R9, 25 parts; in git at f7fd0de). New rows in `cpl.csv`: C101, C102, D15, D16, D113, R7, R8, R10 and R101-R104, with KiCad's positions and angles. D15 and D16 are D14's part, whose angle was checked in the preview of 2026-12-14. D113 (yellow LED, C125091) is turned right at 90: JLCPCB's library footprint has its pin 1, the cathode, on the left as KiCad's does, so it lands on pad 1, the pad farther from the top edge (EasyEDA's library, read 2026-12-19; confirmed in JLCPCB's placement preview, 2026-12-20). J2 also has to be ticked by hand on the BOM page, as before.
 
-**`cpl.csv` corrected (2026-12-19):** J2 (USB-C socket, C5246813) moved from Y -53.35 to **-54.49**. JLCPCB's model of it has its reference point 1.14 mm from KiCad's, so the old row put the contacts 1.14 mm off their pads (found on powerOnly, 2026-12-18; here by `fab_check.py`, which now compares JLCPCB's library pads with the board's). Every other IC, connector and polarized part is turned and placed right. J2's new row is the same as on updatedSimple's `bow`, where JLCPCB's preview of 2026-12-19 showed the contacts on their pads and the mouth flush with the top edge. C1 and C2 (C88807) are turned as on that board too. The quotes below were made with the old row; no price depends on it. Not requoted.
+**`cpl.csv` corrected (2026-12-19):** J2 (USB-C socket, C5246813) moved from Y -53.35 to **-54.49**. JLCPCB's model of it has its reference point 1.14 mm from KiCad's, so the old row put the contacts 1.14 mm off their pads (found on powerOnly, 2026-12-18; here by `fab_check.py`, which now compares JLCPCB's library pads with the board's). Every other IC, connector and polarized part is turned and placed right. J2's new row is the same as on updatedSimple's `bow`, where JLCPCB's preview of 2026-12-19 showed the contacts on their pads and the mouth flush with the top edge. C1 and C2 (C88807) are turned as on that board too. The quotes up to 2026-12-17 were made with the old row; no price depends on it. The quote of 2026-12-20 uses the new one, and its preview shows J2 on its pads.
 
-**Also after those quotes (2026-12-18, AG-217, AG-223):** SW2's unused pads are off their nets, the R1-R2 track goes round one of them, and both faces have a port or starboard mark. Gerbers made again; no part, `bom.csv` or `cpl.csv` change. Not requoted.
+**Also after those quotes (2026-12-18, AG-217, AG-223):** SW2's unused pads are off their nets, the R1-R2 track goes round one of them, and both faces have a port or starboard mark. Gerbers made again; no part, `bom.csv` or `cpl.csv` change. In the quote of 2026-12-20.
 
-**After the 2026-12-17 quotes (2026-12-18, AG-218, RR-13):** D14, R5 and R6 moved 1.7 mm down (RR-13), so their `cpl.csv` rows changed and the gerbers were made again. R1 in `bom.csv` changed from C119150 (CCO 47 ohm, 125 mW) to C385516 (UniOhm RN1/2WS 47 ohm 1 %, 500 mW, D2.4 x L6.5 mm body, Extended, 2,642 in stock, $0.016 against $0.011), because a shorted green LED puts 0.37 W in R1. Its body is longer than the old part's (6.5 against 3.2 mm) but fits the 7.62 mm hole pitch and clears the LEDs. Not requoted: the part is about $0.005 dearer and both are Extended, so the totals below should not change by more than a few cents.
+**After the 2026-12-17 quotes (2026-12-18, AG-218, RR-13):** D14, R5 and R6 moved 1.7 mm down (RR-13), so their `cpl.csv` rows changed and the gerbers were made again. R1 in `bom.csv` changed from C119150 (CCO 47 ohm, 125 mW) to C385516 (UniOhm RN1/2WS 47 ohm 1 %, 500 mW, D2.4 x L6.5 mm body, Extended, 2,642 in stock, $0.016 against $0.011), because a shorted green LED puts 0.37 W in R1. Its body is longer than the old part's (6.5 against 3.2 mm) but fits the 7.62 mm hole pitch and clears the LEDs. This through-hole R1 was never quoted, and the surface-mount files use R101 in its place. C385516 is about $0.005 dearer than C119150 and both are Extended, so the older totals would not change by more than a few cents.
+
+## 2026-12-20 07:11, surface-mount build, assembly, 10 boards
+
+Website, signed in. Files as committed (`gerbers.zip`, `bom.csv`, `cpl.csv`; board commit 2b2882a): the surface-mount bow build with the parts of all three sockets, 12 BOM lines, 30 parts a board. JLCPCB read the gerbers as 2 layers, 109 x 55 mm. Draft saved by the page as "rowkraft_usbc_smt_gerbers"; nothing saved to the cart.
+
+**Options:** as the quotes below. White mask, LeadFree HASL, 1.6 mm, PCB Qty 10, PCB Assembly **Standard**, **Both Sides**, PCBA Qty 10, edge rails by JLCPCB (71 x 109 mm), everything else default.
+
+**BOM step:** all 12 lines matched the right parts. J2 came up unticked again; I ticked it.
+
+**Placement preview (2D), nothing moved:**
+- **D113 is the right way round:** the preview puts "+" on the pad nearest the top edge (pad 2, the anode) and "-", with the part's green cathode marks, on the pad away from it (pad 1), where the silkscreen outline is closed. Rotation 90 stays.
+- D14, D15, D16: cathode band at the closed (K) end of the outline.
+- U1: pin-1 dot at the board's triangle. J2: contacts on their pads, mouth flush with the top edge, so the corrected row (Y -54.49) is right here too.
+- C101, C102, R5-R7, R9, R10 and R101-R104: on their pads.
+- D7-D11: "-" on the flat side of the outline. D1-D6 (bottom) and D12 are in their places; their rows are the ones used for the quotes below.
+
+| Line | Price | Against 2026-12-14 (mixed list, 25 parts) |
+| --- | --- | --- |
+| PCB (engineering $4.00, surface finish $1.50, board $7.50) | $13.00 | same |
+| Setup | $51.50 | same |
+| Stencil | $8.27 | same |
+| Components (12 lines) | $31.63 | +$1.98 |
+| Feeder loading (10 x $1.55) | $15.50 | +$9.30 (was 4) |
+| SMT assembly | $1.04 | +$0.60 |
+| Hand-soldering labor | $3.61 | same |
+| Manual assembly | $3.99 | -$2.94 |
+| PCB assembly fixture | $16.54 | same |
+| Packaging | $0.52 | same |
+| Special components fee (J2) | $0.30 | same |
+| **Total** | **$145.90** | **+$8.94** |
+
+Component lines (quantity bought): C101/C102 C84416 $2.69 (28), D1-D6 C331033 $3.33 (61), D7-D12 C6138614 $9.10 (60), D14-D16 C22452 $1.48 (34, Basic), D113 C125091 $0.66 (20), J2 C5246813 $7.44 (10), R5-R10 C27834 $0.19 (70, Basic), R101 C137268 $0.13 (20), R102 C137308 $0.13 (20), R103 C26010 $0.06 (20, Basic), R104 C17604 $0.05 (20, Basic), U1 C424093 $6.38 (10); they add to $31.63. Build time: PCB 24 hours, assembly 4-5 days. Weight 1.31 kg.
+
+**Not in the quote:** SW1 and BT1 (fitted by hand), and the sockets J1 and J3.
+
+**Landed (estimate)**, same assumptions as below (shipping about $38, 35 % duty, 8.25 % tax on goods and shipping): duty $51.07, tax $15.17, **total $250.14, $25.01 a board**; with SW1 from Mouser ($4.75 a board with tax) **$29.76 a board**. No cell.
 
 ## 2026-12-17 19:00, assembled boards, 5 and 10, compared with `combined_shortusbc`
 

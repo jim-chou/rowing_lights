@@ -16,7 +16,7 @@ Editing rules, ID prefixes and project conventions are in the repo-root [REVIEWS
 
 | Design | Folder | Summary | State on 2026-12-13 |
 | --- | --- | --- | --- |
-| RowKraft | `designs/RowKraft/` | The c.2012 RowKraft Beacon traced from six photographs onto the measured 55 × 109 mm outline: 6 red and 6 green straw-hat LEDs, one shared resistor per colour, an MCP73831-type charger, a 1000 mAh pouch cell, USB-B and a lid-pressed lever switch. A reference for the other designs, not a proposal | KiCad 10 files converted from the generated KiCad 7 ones, generator retired (RR-6); copper traced from the Water Buffalo board (RR-8); quoted at JLCPCB ($123.21 for 10 assembled; USB-C variant $134.69, RX-16, and $136.96 with the per-socket diodes, RX-18); reviewed once. Not built |
+| RowKraft | `designs/RowKraft/` | The c.2012 RowKraft Beacon traced from six photographs onto the measured 55 × 109 mm outline: 6 red and 6 green straw-hat LEDs, one shared resistor per colour, an MCP73831-type charger, a 1000 mAh pouch cell, USB-B and a lid-pressed lever switch. A reference for the other designs, not a proposal | KiCad 10 files converted from the generated KiCad 7 ones, generator retired (RR-6); copper traced from the Water Buffalo board (RR-8); quoted at JLCPCB ($123.21 for 10 assembled; USB-C variant $134.69, RX-16, $136.96 with the per-socket diodes, RX-18, and $145.90 for the surface-mount build, 2026-12-20); reviewed once. Not built |
 
 ## Review (2026-12-12)
 
