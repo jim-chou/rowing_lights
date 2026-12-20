@@ -1,7 +1,7 @@
 {
  "about": [
   "What JLCPCB's library footprints look like, for the rotation and position check in fab_check.py.",
-  "pads: pad number, x, y of each pad in mm from the footprint's reference point (the point cpl.csv places), x right, y up, at rotation 0, on the top side. Measured from EasyEDA's library (https://easyeda.com/api/products/<LCSC>/components), read 2026-12-18 or before. Only these coordinates are kept: the library files themselves are not ours to commit.",
+  "pads: pad number, x, y of each pad in mm from the footprint's reference point (the point cpl.csv places), x right, y up, at rotation 0, on the top side. Measured from EasyEDA's library (https://easyeda.com/api/products/<LCSC>/components), read 2026-12-18 or before (C125091: 2026-12-19). Only these coordinates are kept: the library files themselves are not ours to commit.",
   "map: library pad number -> KiCad pad number where the two differ, null for a pad to leave out. It holds for the footprints named; another footprint needs its own look.",
   "seen: parts with no pad data whose rotation was confirmed another way. turn = cpl.csv's rotation minus KiCad's for a part on the top side; on the bottom side cpl.csv's rotation plus KiCad's is turn + 180. It holds for the footprints named."
  ],
@@ -26,6 +26,8 @@
    "map": {"1": "2", "2": "1"}, "footprints": ["LED_D5.0mm"],
    "map_why": "library pin 1 is A, KiCad pad 1 is K",
    "pads": [["1", -1.27, 0.0], ["2", 1.27, 0.0]]},
+  "C125091": {"name": "LED0805-RD_YELLOW",
+   "pads": [["1", -1.1, 0.0], ["2", 1.1, 0.0]]},
   "C127592": {"name": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
    "pads": [["1", 1.24, -0.95], ["2", 1.24, 0.95], ["3", -1.24, 0.0]]},
   "C154943": {"name": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
