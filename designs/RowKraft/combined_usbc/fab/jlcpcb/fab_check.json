@@ -7,6 +7,22 @@
     "bom R7:": "goes with J3, the spare USB-C socket, which is fitted by hand only in a build that uses it (quote.md)",
     "bom R8:": "goes with J3, the spare USB-C socket, which is fitted by hand only in a build that uses it (quote.md)",
     "bom R10:": "goes with J3, the spare USB-C socket, which is fitted by hand only in a build that uses it (quote.md)",
-    "bom SW1:": "fitted by hand (quote.md, \"Not in the quote\")"
+    "bom SW1:": "fitted by hand (quote.md, \"Not in the quote\")",
+    "bom C101:": "alternate footprint of C1 (2026-12-19); this list is the one quoted on 2026-12-14, which uses the original footprint (quote.md)",
+    "bom C102:": "alternate footprint of C2 (2026-12-19); this list is the one quoted on 2026-12-14, which uses the original footprint (quote.md)",
+    "bom R101:": "alternate footprint of R1 (2026-12-19); this list is the one quoted on 2026-12-14, which uses the original footprint (quote.md)",
+    "bom R102:": "alternate footprint of R2 (2026-12-19); this list is the one quoted on 2026-12-14, which uses the original footprint (quote.md)",
+    "bom R103:": "alternate footprint of R3 (2026-12-19); this list is the one quoted on 2026-12-14, which uses the original footprint (quote.md)",
+    "bom R104:": "alternate footprint of R4 (2026-12-19); this list is the one quoted on 2026-12-14, which uses the original footprint (quote.md)",
+    "bom R105:": "alternate footprint of R5 (2026-12-19); this list is the one quoted on 2026-12-14, which uses the original footprint (quote.md)",
+    "bom R106:": "alternate footprint of R6 (2026-12-19); this list is the one quoted on 2026-12-14, which uses the original footprint (quote.md)",
+    "bom R107:": "alternate footprint of R7 (2026-12-19); this list is the one quoted on 2026-12-14, which uses the original footprint (quote.md)",
+    "bom R108:": "alternate footprint of R8 (2026-12-19); this list is the one quoted on 2026-12-14, which uses the original footprint (quote.md)",
+    "bom R109:": "alternate footprint of R9 (2026-12-19); this list is the one quoted on 2026-12-14, which uses the original footprint (quote.md)",
+    "bom R110:": "alternate footprint of R10 (2026-12-19); this list is the one quoted on 2026-12-14, which uses the original footprint (quote.md)",
+    "bom D113:": "alternate footprint of D13 (2026-12-19); this list is the one quoted on 2026-12-14, which uses the original footprint (quote.md)",
+    "bom D114:": "alternate footprint of D14 (2026-12-19); this list is the one quoted on 2026-12-14, which uses the original footprint (quote.md)",
+    "bom D115:": "alternate footprint of D15 (2026-12-19); this list is the one quoted on 2026-12-14, which uses the original footprint (quote.md)",
+    "bom D116:": "alternate footprint of D16 (2026-12-19); this list is the one quoted on 2026-12-14, which uses the original footprint (quote.md)"
   }
 }

@@ -4,7 +4,7 @@ Generated from `RowKraft.kicad_sch` by `common/fab/netlist_md.py`. Do not edit b
 
 Net names are as KiCad gives them, without the leading `/` of local labels. A pin is written `REF.PIN` and, where the symbol names it, `REF.PIN (NAME)`. Auto-named nets (`Net-(...)`) are wired connections with no label.
 
-34 parts, 16 nets.
+50 parts, 16 nets.
 
 ## Parts
 
@@ -13,6 +13,12 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **C1** · 10uF 25V · `Capacitor_THT:CP_Radial_D5.0mm_P2.50mm`
   - pins: 1 → VBUS; 2 → GND
 - **C2** · 10uF 25V · `Capacitor_THT:CP_Radial_D5.0mm_P2.50mm`
+  - pins: 1 → VBAT; 2 → GND
+- **C101** · 10uF 25V · LCSC C84416 · MPN GRM21BR61E106KA73L · Manufacturer Murata · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
+  - pins: 1 → VBUS; 2 → GND
+- **C102** · 10uF 25V · LCSC C84416 · MPN GRM21BR61E106KA73L · Manufacturer Murata · `Capacitor_SMD:C_0805_2012Metric`
+  - Unpolarized capacitor
   - pins: 1 → VBAT; 2 → GND
 - **D1** · Green straw-hat · `LED_THT:LED_D5.0mm_Clear`
   - pins: 1 K → GND; 2 A → GRN_A
@@ -49,6 +55,18 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **D16** · SS54 · LCSC C22452 · MPN SS54 · Manufacturer MDD(Microdiode Semiconductor) · `Diode_SMD:D_SMA`
   - Schottky diode 5 A 40 V: J1's VBUS into the common VBUS
   - pins: 1 K → VBUS; 2 A → VBUS_J1
+- **D113** · Yellow 0805, charging · LCSC C125091 · MPN LTST-C170KSKT · Manufacturer Lite-On · `LED_SMD:LED_0805_2012Metric`
+  - Yellow LED 0805: surface-mount alternate of D13
+  - pins: 1 K → STAT; 2 A → CHG_A
+- **D114** · SB140 · LCSC C142601 · MPN SB140-E3/54 · Manufacturer Vishay · `Diode_THT:D_DO-41_SOD81_P7.62mm_Horizontal`
+  - Schottky diode 1 A 40 V, DO-41: through-hole alternate of D14
+  - pins: 1 K → VBUS; 2 A → VBUS_J2
+- **D115** · SB140 · LCSC C142601 · MPN SB140-E3/54 · Manufacturer Vishay · `Diode_THT:D_DO-41_SOD81_P7.62mm_Horizontal`
+  - Schottky diode 1 A 40 V, DO-41: through-hole alternate of D15
+  - pins: 1 K → VBUS; 2 A → VBUS_J3
+- **D116** · SB140 · LCSC C142601 · MPN SB140-E3/54 · Manufacturer Vishay · `Diode_THT:D_DO-41_SOD81_P7.62mm_Horizontal`
+  - Schottky diode 1 A 40 V, DO-41: through-hole alternate of D16
+  - pins: 1 K → VBUS; 2 A → VBUS_J1
 - **J1** · USB-B · LCSC C3197714 · MPN 897-43-004-90-000000 · Manufacturer Mill-Max · `Connector_USB:USB_B_OST_USB-B1HSxx_Horizontal`
   - pins: 1 VBUS → VBUS_J1; 2 D- → not connected; 3 D+ → not connected; 4 GND → GND; 5 Shield → GND
 - **J2** · USB-C · LCSC C5246813 · MPN USB4125-GF-A-0190 · Manufacturer GCT · `Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x-0190_6P_TopMnt_Horizontal`
@@ -81,6 +99,36 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **R10** · 5.1k · LCSC C27834 · MPN 0805W8F5101T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
   - Resistor
   - pins: 1 → VBUS_J3; 2 → GND
+- **R101** · 47R · LCSC C137268 · MPN RC1206FR-0747RL · Manufacturer YAGEO · `Resistor_SMD:R_1206_3216Metric`
+  - Resistor
+  - pins: 1 → VSW; 2 → GRN_A
+- **R102** · 33R · LCSC C137308 · MPN RC1206FR-0733RL · Manufacturer YAGEO · `Resistor_SMD:R_1206_3216Metric`
+  - Resistor
+  - pins: 1 → VSW; 2 → RED_A
+- **R103** · 3k3 · LCSC C26010 · MPN 0805W8F3301T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBUS; 2 → CHG_A
+- **R104** · 2k0 · LCSC C17604 · MPN 0805W8F2001T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → PROG; 2 → GND
+- **R105** · 5.1k · LCSC C58676 · MPN MFR0W8F5101A50 · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal`
+  - Resistor
+  - pins: 1 → CC1; 2 → GND
+- **R106** · 5.1k · LCSC C58676 · MPN MFR0W8F5101A50 · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal`
+  - Resistor
+  - pins: 1 → CC2; 2 → GND
+- **R107** · 5.1k · LCSC C58676 · MPN MFR0W8F5101A50 · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal`
+  - Resistor
+  - pins: 1 → CC1_J3; 2 → GND
+- **R108** · 5.1k · LCSC C58676 · MPN MFR0W8F5101A50 · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal`
+  - Resistor
+  - pins: 1 → CC2_J3; 2 → GND
+- **R109** · 5.1k · LCSC C58676 · MPN MFR0W8F5101A50 · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal`
+  - Resistor
+  - pins: 1 → VBUS_J2; 2 → GND
+- **R110** · 5.1k · LCSC C58676 · MPN MFR0W8F5101A50 · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal`
+  - Resistor
+  - pins: 1 → VBUS_J3; 2 → GND
 - **SW1** · V-154-1C25 · LCSC C5123508 · MPN V-154-1C25 · Manufacturer Omron · `RowKraft:SW_Vsize_Flat_Bottom`
   - pins: 1 A → VSW; 2 B → VBAT; 3 C → not connected
 - **U1** · MCP73831T-2ACI/OT · MPN MCP73831T-2ACI/OT · Manufacturer Microchip · `Package_TO_SOT_SMD:SOT-23-5`
@@ -88,19 +136,19 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 
 ## Nets
 
-- **CC1** (2): J2.A5 (CC1), R5.1
-- **CC1_J3** (2): J3.A5 (CC1), R7.1
-- **CC2** (2): J2.B5 (CC2), R6.1
-- **CC2_J3** (2): J3.B5 (CC2), R8.1
-- **CHG_A** (2): D13.2 (A), R3.2
-- **GND** (31): BT1.2 (-), C1.2, C2.2, D1.1 (K), D2.1 (K), D3.1 (K), D4.1 (K), D5.1 (K), D6.1 (K), D7.1 (K), D8.1 (K), D9.1 (K), D10.1 (K), D11.1 (K), D12.1 (K), J1.4 (GND), J1.5 (Shield), J2.A12 (GND), J2.B12 (GND), J2.SH (SHIELD), J3.A12 (GND), J3.B12 (GND), J3.SH (SHIELD), R4.2, R5.2, R6.2, R7.2, R8.2, R9.2, R10.2, U1.2 (V_{SS})
-- **GRN_A** (7): D1.2 (A), D2.2 (A), D3.2 (A), D4.2 (A), D5.2 (A), D6.2 (A), R1.2
-- **PROG** (2): R4.1, U1.5 (PROG)
-- **RED_A** (7): D7.2 (A), D8.2 (A), D9.2 (A), D10.2 (A), D11.2 (A), D12.2 (A), R2.2
-- **STAT** (2): D13.1 (K), U1.1 (STAT)
-- **VBAT** (4): BT1.1 (+), C2.1, SW1.2 (B), U1.3 (V_{BAT})
-- **VBUS** (6): C1.1, D14.1 (K), D15.1 (K), D16.1 (K), R3.1, U1.4 (V_{DD})
-- **VBUS_J1** (2): D16.2 (A), J1.1 (VBUS)
-- **VBUS_J2** (4): D14.2 (A), J2.A9 (VBUS), J2.B9 (VBUS), R9.1
-- **VBUS_J3** (4): D15.2 (A), J3.A9 (VBUS), J3.B9 (VBUS), R10.1
-- **VSW** (3): R1.1, R2.1, SW1.1 (A)
+- **CC1** (3): J2.A5 (CC1), R5.1, R105.1
+- **CC1_J3** (3): J3.A5 (CC1), R7.1, R107.1
+- **CC2** (3): J2.B5 (CC2), R6.1, R106.1
+- **CC2_J3** (3): J3.B5 (CC2), R8.1, R108.1
+- **CHG_A** (4): D13.2 (A), D113.2 (A), R3.2, R103.2
+- **GND** (40): BT1.2 (-), C1.2, C2.2, C101.2, C102.2, D1.1 (K), D2.1 (K), D3.1 (K), D4.1 (K), D5.1 (K), D6.1 (K), D7.1 (K), D8.1 (K), D9.1 (K), D10.1 (K), D11.1 (K), D12.1 (K), J1.4 (GND), J1.5 (Shield), J2.A12 (GND), J2.B12 (GND), J2.SH (SHIELD), J3.A12 (GND), J3.B12 (GND), J3.SH (SHIELD), R4.2, R5.2, R6.2, R7.2, R8.2, R9.2, R10.2, R104.2, R105.2, R106.2, R107.2, R108.2, R109.2, R110.2, U1.2 (V_{SS})
+- **GRN_A** (8): D1.2 (A), D2.2 (A), D3.2 (A), D4.2 (A), D5.2 (A), D6.2 (A), R1.2, R101.2
+- **PROG** (3): R4.1, R104.1, U1.5 (PROG)
+- **RED_A** (8): D7.2 (A), D8.2 (A), D9.2 (A), D10.2 (A), D11.2 (A), D12.2 (A), R2.2, R102.2
+- **STAT** (3): D13.1 (K), D113.1 (K), U1.1 (STAT)
+- **VBAT** (5): BT1.1 (+), C2.1, C102.1, SW1.2 (B), U1.3 (V_{BAT})
+- **VBUS** (11): C1.1, C101.1, D14.1 (K), D15.1 (K), D16.1 (K), D114.1 (K), D115.1 (K), D116.1 (K), R3.1, R103.1, U1.4 (V_{DD})
+- **VBUS_J1** (3): D16.2 (A), D116.2 (A), J1.1 (VBUS)
+- **VBUS_J2** (6): D14.2 (A), D114.2 (A), J2.A9 (VBUS), J2.B9 (VBUS), R9.1, R109.1
+- **VBUS_J3** (6): D15.2 (A), D115.2 (A), J3.A9 (VBUS), J3.B9 (VBUS), R10.1, R110.1
+- **VSW** (5): R1.1, R2.1, R101.1, R102.1, SW1.1 (A)

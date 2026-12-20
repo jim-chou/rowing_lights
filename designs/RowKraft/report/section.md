@@ -27,19 +27,27 @@ The USB face carries the red LEDs and the USB socket; the battery face carries t
 
 ![USB face, JLCPCB](../combined/fab/jlcpcb/render_usb_face.png) ![Battery face, JLCPCB](../combined/fab/jlcpcb/render_battery_face.png)
 
-**Bow light, combined_usbc (USB-C board, parts for the bow build):**
+**Bow light, combined_usbc, through-hole build (USB-C):**
 
-![USB face, combined_usbc](../combined_usbc/fab/render_usb_face.png) ![Battery face, combined_usbc](../combined_usbc/fab/render_battery_face.png)
+![USB face, combined_usbc through-hole](../combined_usbc/fab/render_usb_face.png) ![Battery face, combined_usbc through-hole](../combined_usbc/fab/render_battery_face.png)
+
+**Bow light, combined_usbc, surface-mount build (the same board, USB-C):**
+
+![USB face, combined_usbc surface-mount](../combined_usbc/fab/smt/render_usb_face.png) ![Battery face, combined_usbc surface-mount](../combined_usbc/fab/smt/render_battery_face.png)
 
 **combined_shortusbc (the USB-C board at 99 mm, parts as combined_usbc's bow build):**
 
 ![USB face, combined_shortusbc](../combined_shortusbc/fab/render_usb_face.png) ![Battery face, combined_shortusbc](../combined_shortusbc/fab/render_battery_face.png)
 
-**USB-B build of combined_usbc (usbb):**
+**USB-B build of combined_usbc (usbb), through-hole:**
 
-![USB face, usbb](../combined_usbc/fab/usbb/render_usb_face.png) ![Battery face, usbb](../combined_usbc/fab/usbb/render_battery_face.png)
+![USB face, usbb through-hole](../combined_usbc/fab/usbb/render_usb_face.png) ![Battery face, usbb through-hole](../combined_usbc/fab/usbb/render_battery_face.png)
 
-The stern light (combined/fab/stern, combined_usbc/fab/stern) and the sealed-switch build (combined_usbc/fab/sealed) have no pictures of their own: they differ from the bow builds only in LED colour and in the switch, and the renders show the copper and silkscreen of the boards they share. The renders also show the pads of any socket a build leaves out (J2 and J3 on usbb, for instance), because the copper stays on the board; the parts lists are what say which parts are fitted.
+**USB-B build of combined_usbc (usbb), surface-mount:**
+
+![USB face, usbb surface-mount](../combined_usbc/fab/smt/usbb/render_usb_face.png) ![Battery face, usbb surface-mount](../combined_usbc/fab/smt/usbb/render_battery_face.png)
+
+The stern light (combined/fab/stern, combined_usbc/fab/stern) and the sealed-switch build (combined_usbc/fab/sealed) have no pictures of their own: they differ from the bow builds only in LED colour and in the switch, and the renders show the copper and silkscreen of the boards they share. The renders also show the pads of any socket a build leaves out (J2 and J3 on usbb, for instance), and on combined_usbc the empty pads of the other build's parts, because the copper stays on the board; the parts lists are what say which parts are fitted.
 
 ## Schematics
 
@@ -62,7 +70,7 @@ The schematic is drawn with net labels and is the source of truth: RowKraft.kica
 - **Charger:** an MCP73831 single-cell charger at 500 mA (its PROG resistor, 2.0 kohm, sets the current). Its yellow LED, D13, is on while charging and off when the cell is full.
 - **LEDs:** six red on the USB face, six green on the battery face, each colour on one shared ballast resistor (33 ohm red and 47 ohm green on the bow build). The original's values were 15 and 27 ohm; the board uses the Cree LEDs chosen for their brightness.
 - **Switch:** a lever switch on the battery face, pressed by the lid, in series with the LED rails. The combined_usbc board also has holes for a sealed lever switch (the sealed build) and for a latching push button, which no build fits.
-- **USB-C:** each socket feeds VBUS through its own SS54 Schottky diode. Socket J2 has its CC pull-downs R5 and R6; the spare J3 has R7, R8 and R10.
+- **USB-C:** each socket feeds VBUS through its own SS54 Schottky diode. Socket J2 has its CC pull-downs R5 and R6; the spare J3 has R7, R8 and R10. On the `combined_usbc` board every part other than the cell holder, switch, sockets, charger chip and the twelve red and green LEDs has two footprints on the same nets, one surface-mount and one through-hole (the second carries the first's number plus 100: D114 is an SB140 in DO-41 beside the SS54 at D14, R105 and R106 are axial 5.1k beside R5 and R6, C101 is an 0805 beside the radial C1, D113 an 0805 yellow LED for the 3 mm D13). A build fits one kind throughout: the lists in `fab/` are the through-hole builds, those in `fab/smt/` the surface-mount ones.
 
 ## Runtime and cost
 

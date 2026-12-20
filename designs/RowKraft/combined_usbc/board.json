@@ -1,8 +1,8 @@
 {
   "name": "combined_usbc",
   "title": "RowKraft Beacon board, USB-B or USB-C, lever switch or push button",
-  "description": "The RowKraft board with build options on one PCB: the USB-B socket J1 or a USB-C socket J2 (with R5, R6); and for the switch the original lever switch SW1, the sealed Omron/Aratas D2VW-5L3-1HS on the same holes, or an upright latching push button in three holes of its own (SW2; no build uses them since the push build was dropped on 2026-12-12). Everything else stays as on the combined board.",
-  "status": "Laid out 2026-12-12 (RX-12): J2 with R5, R6 5.1k beside J1 (J2 since RX-13 a GCT USB4125-GF-A-0190, power-only 6-pin, soldered by hand, its body front flush with the top edge; it was an Amphenol 12401598E4#2A); since RX-14 a spare J3, the same GCT socket wired in parallel, at the top-left corner (not fitted), with both top corners rounded to 1.5 mm in place of 3.7 mm so its body sits inside the board, and D13 3.4 mm lower so J2's traces run longer (since RX-15 a 3 mm yellow LED, Everlight 204-10UYD/S530-A3-L, standing between J1 and J2 at the top edge, its leads inside SW1's courtyard: two accepted pth_inside_courtyard errors), labelled VBUS and GND on the USB face and CC1 and CC2 on the battery face; SW1 moved 0.5 mm toward the edge and 1.3 mm down, so its body no longer overhangs the top edge (it did by 1.26 mm), and D13 10.5 mm; three holes marked SW2 below J1 for a 700C push button, wired to VBAT and VSW. ERC 0; DRC shows only what the combined board already had, and D13's two pth_inside_courtyard errors (RX-15). One switch only (see switch_options); the sockets may be fitted in any combination since the per-socket diodes (below). Parts lists for four builds plus the JLCPCB files (gerbers, bom.csv, cpl.csv) and quote in fab/jlcpcb (2026-12-13, $134.69 for 10 assembled, RX-16); OSH Park price for bare boards in fab/oshpark (RX-17). 2026-12-14: switch-base keep-out extended to the base's outline and the B.Cu copper under it moved out (/CC1, both /VBUS vias and row, /VSW corner; RR-9), by board_apply.py; no new DRC findings; board_top.svg, board_bottom.svg and jlcpcb/gerbers.zip regenerated after RX-18 (6e05e8f, 0211fc5); fab/ build renders regenerated after RR-13 on 2026-12-18 (D14, R5, R6 moved 1.7 mm down). 2026-12-14, two-charger fix: one SS54 Schottky per socket into the common VBUS (D16 for J1, D14 for J2, D15 for J3), 5.1k bleeders on the USB-C sockets' own VBUS (R9 J2, R10 J3), and J3's own CC pull-downs R7, R8 beside it in place of its long CC runs to R5, R6; D13's legend moved below R5, R6. By board_apply.py; ERC 0; no new DRC findings. Re-quoted 2026-12-14 10:38 with D14 and R9 in the JLCPCB build: $136.96 for 10 assembled (fab/jlcpcb/quote.md), D14's cpl.csv row (0) checked in the 2D preview; nothing in the cart.",
+  "description": "The RowKraft board with build options on one PCB: the USB-B socket J1 or a USB-C socket J2 (with R5, R6); and for the switch the original lever switch SW1, the sealed Omron/Aratas D2VW-5L3-1HS on the same holes, or an upright latching push button in three holes of its own (SW2; no build uses them since the push build was dropped on 2026-12-12). Since 2026-12-19 every other part except U1 and the LEDs D1-D12 has both a through-hole and a surface-mount footprint, so one PCB can be built either way (builds.note). Everything else stays as on the combined board.",
+  "status": "Laid out 2026-12-12 (RX-12): J2 with R5, R6 5.1k beside J1 (J2 since RX-13 a GCT USB4125-GF-A-0190, power-only 6-pin, soldered by hand, its body front flush with the top edge; it was an Amphenol 12401598E4#2A); since RX-14 a spare J3, the same GCT socket wired in parallel, at the top-left corner (not fitted), with both top corners rounded to 1.5 mm in place of 3.7 mm so its body sits inside the board, and D13 3.4 mm lower so J2's traces run longer (since RX-15 a 3 mm yellow LED, Everlight 204-10UYD/S530-A3-L, standing between J1 and J2 at the top edge, its leads inside SW1's courtyard: two accepted pth_inside_courtyard errors), labelled VBUS and GND on the USB face and CC1 and CC2 on the battery face; SW1 moved 0.5 mm toward the edge and 1.3 mm down, so its body no longer overhangs the top edge (it did by 1.26 mm), and D13 10.5 mm; three holes marked SW2 below J1 for a 700C push button, wired to VBAT and VSW. ERC 0; DRC shows only what the combined board already had, and D13's two pth_inside_courtyard errors (RX-15). One switch only (see switch_options); the sockets may be fitted in any combination since the per-socket diodes (below). Parts lists for four builds plus the JLCPCB files (gerbers, bom.csv, cpl.csv) and quote in fab/jlcpcb (2026-12-13, $134.69 for 10 assembled, RX-16); OSH Park price for bare boards in fab/oshpark (RX-17). 2026-12-14: switch-base keep-out extended to the base's outline and the B.Cu copper under it moved out (/CC1, both /VBUS vias and row, /VSW corner; RR-9), by board_apply.py; no new DRC findings; board_top.svg, board_bottom.svg and jlcpcb/gerbers.zip regenerated after RX-18 (6e05e8f, 0211fc5); fab/ build renders regenerated after RR-13 on 2026-12-18 (D14, R5, R6 moved 1.7 mm down). 2026-12-14, two-charger fix: one SS54 Schottky per socket into the common VBUS (D16 for J1, D14 for J2, D15 for J3), 5.1k bleeders on the USB-C sockets' own VBUS (R9 J2, R10 J3), and J3's own CC pull-downs R7, R8 beside it in place of its long CC runs to R5, R6; D13's legend moved below R5, R6. By board_apply.py; ERC 0; no new DRC findings. Re-quoted 2026-12-14 10:38 with D14 and R9 in the JLCPCB build: $136.96 for 10 assembled (fab/jlcpcb/quote.md), D14's cpl.csv row (0) checked in the 2D preview; nothing in the cart. 2026-12-19: second footprints in parallel for C1, C2, D13-D16 and R1-R10 (C101, C102, D113-D116, R101-R110), edited and saved with Kelvin. ERC 0 errors. DRC in KiCad: the same 8 pth_inside_courtyard errors as before; 18 more errors, all from a part's two footprints overlapping on purpose or R107's leads under SW1, are excluded in the project (21 exclusions with Kelvin's 3 about the SB140 model path). Not requoted.",
   "per_boat": 1,
   "kicad": "kicad/RowKraft.kicad_pro",
   "renders": {
@@ -10,14 +10,14 @@
     "battery_face": "kicad/board_bottom.svg"
   },
   "builds": {
-    "note": "One board, several builds: each is a parts list for the same PCB. fab/bom.csv is the base build and lists every part in the schematic, and the board-only SW2; a part a build leaves out keeps its row with Qty 0, so every list has the same refs and common/fab/variant_check.py can compare them. The table of which build fits which part is in ../README.md, \"Builds\". Each build's folder has render_usb_face.png and render_battery_face.png showing only the parts it fits; the stern and sealed builds look the same as the bow build in a render (clear LED model; no model of the sealed switch), so they have none.",
+    "note": "One board, several builds: each is a parts list for the same PCB. Since 2026-12-19 every part but BT1, SW1, SW2, J1-J3, U1 and the LEDs D1-D12 has two footprints on the same nets, a through-hole one and a surface-mount one (the alternate's reference is the original's plus 100: C101, C102, R101-R110, D113-D116), and a build fits one kind only: the builds bow, usbb, sealed and stern are all through-hole, and smt, smt_usbb, smt_sealed and smt_stern are the same four with the surface-mount parts. Never mix the two kinds on one board, apart from the parts that have one footprint only (U1 is SOT-23-5 in every build; the USB-C sockets are surface-mount). fab/bom.csv is the base build and lists every part in the schematic, and the board-only SW2; a part a build leaves out keeps its row with Qty 0, so every list has the same refs and common/fab/variant_check.py can compare them. The table of which build fits which part is in ../README.md, \"Builds\". Each build's folder has render_usb_face.png and render_battery_face.png showing only the parts it fits; the stern and sealed builds look the same as the bow build in a render (clear LED model; no model of the sealed switch), so they have none.",
     "bow": {
       "bom": "fab/bom.csv",
       "renders": {
         "usb_face": "fab/render_usb_face.png",
         "battery_face": "fab/render_battery_face.png"
       },
-      "description": "Bow light with the USB-C socket J2 (R5, R6) and the lever switch V-154-1C25 at SW1. J1 and SW2 not fitted. LEDs and their resistors as the combined board's bow build."
+      "description": "Bow light, through-hole build, with the USB-C socket J2 (R105, R106, R109, D114) and the lever switch V-154-1C25 at SW1. J1 and SW2 not fitted. LEDs and their resistors as the combined board's bow build. Through-hole parts everywhere a part has both footprints: C1, C2, R1-R4, R105, R106, R109, D13, D114."
     },
     "usbb": {
       "bom": "fab/usbb/bom.csv",
@@ -32,7 +32,7 @@
         "R5",
         "R6"
       ],
-      "description": "The same with the USB-B socket J1 in place of J2, R5 and R6: the combined board's bow build on this PCB."
+      "description": "The same with the USB-B socket J1 and its diode D116 in place of J2, R105, R106, R109 and D114: the combined board's bow build on this PCB."
     },
     "sealed": {
       "bom": "fab/sealed/bom.csv",
@@ -59,9 +59,43 @@
         "D11",
         "D12",
         "R1",
-        "R2"
+        "R2",
+        "R101",
+        "R102"
       ],
       "description": "Stern light: the bow build with the combined board's stern LED set (RX-10): Cree C535A-WJN white in all twelve positions, R1 and R2 both 8.25 ohm. The LED set is independent of the socket and the switch: for a stern light with another socket or switch, take the D1-D12, R1 and R2 rows from this list and the rest from that build's list."
+    },
+    "smt": {
+      "bom": "fab/smt/bom.csv",
+      "renders": {
+        "usb_face": "fab/smt/render_usb_face.png",
+        "battery_face": "fab/smt/render_battery_face.png"
+      },
+      "variant_of": "bow",
+      "differs": [],
+      "description": "The bow build with the surface-mount parts everywhere a part has both footprints: C101, C102, R101-R104, R5, R6, R9, D14, D113. Only the quantities differ from the bow list. BT1, SW1, J2, U1 and the LEDs D1-D12 as in the bow build."
+    },
+    "smt_usbb": {
+      "bom": "fab/smt/usbb/bom.csv",
+      "renders": {
+        "usb_face": "fab/smt/usbb/render_usb_face.png",
+        "battery_face": "fab/smt/usbb/render_battery_face.png"
+      },
+      "variant_of": "usbb",
+      "differs": [],
+      "description": "The usbb build with the surface-mount parts: C101, C102, R101-R104, D16, D113."
+    },
+    "smt_sealed": {
+      "bom": "fab/smt/sealed/bom.csv",
+      "variant_of": "sealed",
+      "differs": [],
+      "description": "The sealed build with the surface-mount parts, as in smt."
+    },
+    "smt_stern": {
+      "bom": "fab/smt/stern/bom.csv",
+      "variant_of": "stern",
+      "differs": [],
+      "description": "The stern build with the surface-mount parts, as in smt; R101 and R102 are 8.25 ohm 1206 (about 0.11 W each on a full cell)."
     }
   },
   "switch_options": {
@@ -107,7 +141,23 @@
         "R7",
         "R8",
         "R9",
-        "R10"
+        "R10",
+        "C101",
+        "C102",
+        "R101",
+        "R102",
+        "R103",
+        "R104",
+        "R105",
+        "R106",
+        "R107",
+        "R108",
+        "R109",
+        "R110",
+        "D113",
+        "D114",
+        "D115",
+        "D116"
       ],
       "nets": [
         "CC1",
@@ -120,7 +170,12 @@
         "VBUS_J2",
         "VBUS_J3",
         "VBAT",
-        "VSW"
+        "VSW",
+        "GRN_A",
+        "RED_A",
+        "CHG_A",
+        "PROG",
+        "STAT"
       ]
     }
   },

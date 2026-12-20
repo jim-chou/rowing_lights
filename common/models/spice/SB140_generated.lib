@@ -1,0 +1,15 @@
+* SB140_generated.lib -- GENERATED model, not the maker's. An approximation.
+* Part: Vishay SB140 (SB140-E3/54), Schottky rectifier 1 A 40 V, DO-41 (DO-204AL) axial (LCSC C142601).
+* Fitted on 2026-12-19 to these figures from Vishay's sheet "SB110 ... SB160", document 88715,
+* revision 05-May-17:
+*   VF max 0.48 V at IF 1.0 A, 25 C (pulse)  -> IS with N = 1
+*   slope of fig. 3 between 1 A and 10 A     -> RS 0.04 (read from a small graph: rough)
+*   VRRM 40 V                                -> BV 44 V (breakdown not modelled closely)
+*   IR max 0.5 mA at 40 V, 25 C              -> IBV at BV (leakage below 40 V is under-stated:
+*                                               fig. 4 shows about 5 uA typical at 5 V, 25 C, and
+*                                               about 0.15 mA at 75 C)
+*   CJ about 120 pF at 4 V, 1 MHz (fig. 5)   -> CJO 300p, VJ 0.4, M 0.4
+* The forward voltage is the sheet's maximum, so a typical part drops less (about 0.4 V at 1 A).
+* Pins: anode, cathode (KiCad Sim.Pins "1=K 2=A" on Device:D_Schottky).
+* Check: common/sim/diode_models.py
+.model SB140_GEN D(IS=4.05e-8 N=1.0 RS=0.04 CJO=300p VJ=0.4 M=0.4 BV=44 IBV=0.5m EG=0.69 XTI=2)
