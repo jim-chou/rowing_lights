@@ -94,7 +94,7 @@ As a stern light, bowstern_smt draws {{sim.bowstern_stern.start.cell_mA}} mA fro
 
 - **On the bow/stern board, red is meant to stay brighter than green.** In the model red is {{sim.bowstern_bow.points.0.red_over_green}} to {{sim.bowstern_bow.points.6.red_over_green}} times green over the first 6 hours, with the LED chips at 25 °C. Red dims more than green as it warms, so the lead shrinks to about 1.1 at 60 °C. How warm the LEDs get in the tube has not been worked out.
 - **It gives up the 8-hour target for light.** It runs {{sim.bowstern_bow.hours_to_3V0}} hours on a new cell and {{sim.bowstern_bow.cold_or_aged_cell_hours}} on an aged one. The same LEDs on 10 and 62 Ω would run 10.8 hours (9.2 aged) with about 30% less light at the start. Until Dec 14, 2026 the board had other LEDs, with red only about 0.6 of green.
-- **LEDs vary.** The dimmest reds sold under this part number with the brightest greens would still put green ahead. Compare them on the first boards and change the two green resistors (R1, R8) if needed. The greens also run below their datasheet's 10 mA minimum from about the third hour, so they may match each other less well.
+- **LEDs vary.** On a board with the dimmest reds sold under this part number and the brightest greens, green would still be brighter than red. Compare them on the first boards and change the two green resistors (R1, R8) if needed. The greens also run below their datasheet's 10 mA minimum from about the third hour, so they may match each other less well.
 - **One weak LED takes more than its share.** LEDs in a bank share one resistor, so one that happens to need less voltage takes more current. In the bow/stern board's red banks of three, an LED 0.2 V low would take about 150 mA, inside its 200 mA rating.
 - **The surface-mount LEDs spread their light wider** than the ovals, so for the same current they put about 40% as much straight out from the face, and more above and below.
 
@@ -108,9 +108,9 @@ COLREG Annex I asks for 0.9 cd for 1 nm and 4.3 cd for 2 nm. Unlike the 18650 ce
 | Green, dead ahead | {{tube.green.start}} cd | {{tube.green.later}} | {{tube.green.two_nm}} |
 | White, dead astern | {{tube.white.start}} cd | {{tube.white.later}} | {{tube.white.two_nm}} |
 
-The second column is the full-cell figure scaled by the run-time model's dimming. Red and green are for 6 hours, because the cell runs out before 8.
+The "Later" column is the full-cell figure scaled by the run-time model's dimming. Red and green are for 6 hours, because the cell runs out before 8.
 
-- **Eights need 2 nm sidelights.** On these figures red keeps that for most of the cell's charge and green for about the first half, and both stay above the 1 nm level until the cell is empty. The 18650 cell design holds its brightness; this one cannot.
+- **Racing eights need 2 nm sidelights.** On these figures red keeps that for most of the cell's charge and green for about the first half, and both stay above the 1 nm level until the cell is empty. The 18650 cell design holds its brightness; this one cannot.
 - **The green is the wrong shade for COLREG on all three boards.** The LEDs peak at about 520 to 530 nm, and the COLREG green is about 494 to 508 nm. The reds are inside their range.
 - **The cell holder shades some of the green** toward the stern, from about 29° aft of the beam on the surface-mount boards and about 40° on the through-hole one. How much is not known.
 - **The tube has no screens,** so each colour can be seen past the edge of its sector, as with the other design.

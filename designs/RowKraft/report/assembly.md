@@ -1,8 +1,8 @@
 ## Assembly
 
-Two boards are still active: combined (USB-B) and its variant combined_usbc (USB-C). Both are mostly through-hole: the only surface-mount parts are the charger U1 (SOT-23-5) and, on combined_usbc, J2's tails, D14 and the 0805 resistors. Neither board has been built, so none of the steps below has been tried on a real board. The USB face is F.Cu (red LEDs, the charger, the sockets); the battery face is B.Cu (green LEDs, the switch, the cell).
+Two boards are still active: combined (USB-B) and its variant combined_usbc (USB-C). combined is through-hole except for the charger U1 (SOT-23-5). combined_usbc has a through-hole and a surface-mount footprint for most small parts: JLCPCB's parts list is the surface-mount build, and the steps for a bare board below are for the through-hole one, whose only surface-mount parts are U1, J2's tails, D14 and the 0805 resistors. Neither board has been built, so none of the steps below has been tried on a real board. The USB face is F.Cu (red LEDs, the charger, the sockets); the battery face is B.Cu (green LEDs, the switch, the cell).
 
-Shared by every build of both boards: C1 and C2, R3, R4 and U1. The builds differ only in the LEDs with R1 and R2 (bow or stern), the socket and its own parts, and the switch.
+Shared by every through-hole build of both boards: C1 and C2, R3, R4 and U1. The builds differ only in the LEDs with R1 and R2 (bow or stern), the socket and its own parts, and the switch.
 
 ### combined (USB-B)
 
@@ -75,7 +75,7 @@ The same circuit and the same parts as combined, with build options. Builds: bow
 
 #### Finishing a board assembled by JLCPCB
 
-JLCPCB's files (fab/jlcpcb/, quote of 2026-12-14) are for the bow build only: JLCPCB fits C1, C2, D1-D14, J2, R1-R6 and R9 and U1, with the TOGIALED green C331033 in place of the Cree and the Everlight 204-10UYD yellow. It leaves off two parts:
+JLCPCB's files (fab/jlcpcb/, quote of 2026-12-20) are the surface-mount bow build: JLCPCB fits U1, J2, the LEDs D1-D12 (green: TOGIALED C331033 in place of the Cree), the charge LED D113 (KENTO KT-0805Y, 0805), C101, C102, R101-R104, R5-R10 and D14-D16. R7, R8, R10, D15 and D16 serve the sockets J1 and J3, which are left empty and can be soldered in later. Two shorter lists leave off D1-D12, R101 and R102, to be soldered in by hand for a bow or a stern light: fab/jlcpcb/ledless/, and ledless_j1j3/ with J1 and J3 fitted. The full list leaves off two parts:
 
 | Ref | Qty | Part | Maker and part number | Source |
 |---|---|---|---|---|
@@ -84,7 +84,7 @@ JLCPCB's files (fab/jlcpcb/, quote of 2026-12-14) are for the bow build only: JL
 
 For the sealed build, fit the Omron D2VW-5L3-1HS ([SW1058-ND](https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/D2VW-5L3-1HS/368552)) as SW1 instead. Looked up 2026-12-19: both switches in stock at DigiKey. One board: $4.91 at DigiKey ($5.99 with the sealed switch), plus the cell at $9.95 (the TinyCircuits equivalent described for combined above).
 
-- On the battery face, cut flush D13's two leads, which JLCPCB leaves about 1-2 mm long under SW1's base, and put polyimide tape over that area.
+- Nothing needs cutting under SW1's base: the charge LED D113 is surface-mount. If J1 is fitted, cut its pins and shell legs flush there and cover them with polyimide tape.
 - SW1 (lever switch): bolt it on and wire its tabs as on combined.
 - Sealed switch instead: bolt it to the same two M3 holes. Join COM to SW1's pad 2 (VBAT) and NO to pad 1 (VSW) with two insulated wires of about 30 and 40 mm, leave NC unused, and coat the terminal joints, which are outside its IP67 rating.
 - The cell and the first power-up as on combined, with a USB-C charger in J2.

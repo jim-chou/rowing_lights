@@ -21,7 +21,7 @@ The best light of this kind that I know of is the [RowKraft Beacon](https://rowk
 
 RowKraft's replacement boards are the cost comparison throughout.
 
-One more design is a reference: the RowKraft Beacon's own board, redrawn from photographs, with a USB-C version. Its section shows the pictures and schematics of both boards and their builds. Its quotes and costs per board are in its own notes (designs/RowKraft/README.md in the project's repository) and in its review summary.
+One more design is a reference: the RowKraft Beacon's own board, redrawn from photographs, with a USB-C version. Its section shows the pictures and schematics of its boards, their builds and their JLCPCB quotes; more on the costs is in its own notes (designs/RowKraft/README.md in the project's repository).
 
 This report covers four designs and one reference. Two are complete lights: the 18650 cell design, with its own LED drivers and controls, and updatedSimple, the RowKraft circuit on a protected 18650 cell with twice the LEDs. The third, powerOnly, has no LEDs: it is a 12 V supply for a bought bow light on the tube's cap. The two lights each have a section on design, visibility, runtime and cost, with renders of the light in its tube and on a racing eight at night. The preliminary design, from which the 18650 cell design was developed, is kept at the end as an archival appendix. The preliminary design was made only to test AI tools. It is archived: no work has been done on it after Dec 14, 2026, and none is planned.
 
@@ -35,7 +35,7 @@ The designs were also reviewed by several AI models. The [Shared Review Summary]
 
 # Overview
 
-These are the three designs the report covers. All use boards that fit the Beacon's enclosure. The archived preliminary design is in the [appendix](#preliminary-appendix-preliminary-design-archived).
+These are the three current designs and the RowKraft reference. All use boards that fit the Beacon's enclosure. The archived preliminary design is in the [appendix](#preliminary-appendix-preliminary-design-archived).
 
 <!-- designs -->
 

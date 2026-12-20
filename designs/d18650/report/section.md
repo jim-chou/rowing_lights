@@ -44,7 +44,7 @@ The combined board is laid out and routed, with {{pcb.combined.footprints}} foot
 | Bow/stern button | SW1: KSC641JLFS, IP67, on the starboard face near the top edge | Each press changes between bow (nav) and stern |
 | 8 hour jumper | J3, full or 8 hours: a 3-pin right-angle header, 2.0 mm pitch | On the starboard face below the lever switch, pins toward the top edge. With no cap the light runs at full brightness. A 220 Ω resistor on its supply pin limits a short there to 19 mA |
 
-With no USB power the charger draws 30–50 µA from the cell, about 0.3–0.4 mAh a day. The logic adds about 9 µA with the lid open, or 41 µA when the light has cut off with the lid still closed (simulated).
+With no USB power the charger draws 30–50 µA from the cell, about 0.7–1.2 mAh a day. The logic adds about 9 µA with the lid open, or 41 µA when the light has cut off with the lid still closed (simulated).
 
 ## Drivers and LED currents
 
@@ -66,7 +66,7 @@ The lid turns the light on: it presses the lever switch SW3, which connects the 
 
 ## Runtime
 
-Cell: NCR18650GA, unprotected, 65 mm. Usable energy to the 3.0 V cutoff, from published discharge curves for a new cell at room temperature: about {{kf.cell.energy_to_3V0_Wh.nav}} Wh at the nav-mode current and {{kf.cell.energy_to_3V0_Wh.stern}} Wh at the stern-mode current.
+Cell: NCR18650GA, unprotected, 65 mm. Usable energy to the 3.0 V cutoff, from published discharge curves for a new cell at room temperature: about {{kf.cell.energy_to_3V0_Wh.nav}} Wh at the nav-mode current and {{kf.cell.energy_to_3V0_Wh.stern}} Wh at the stern-mode current. In nav mode the light turns off a little before that, at about 3.07–3.09 V at the cell; the runtimes do not deduct it.
 
 | Mode | Drivers' output | From the cell | Runtime | At 0–5 °C |
 | --- | --- | --- | --- | --- |
@@ -162,7 +162,7 @@ As listed in design.json, with the review IDs that track them. Decided items are
 
 <!-- include: build/cost_status.md -->
 
-Option A is two combined boards per boat; Option B is one nav and one stern board per boat, ordered together. Parts and assembly fees come from JLCPCB's online quote of Dec 17, 2026 for 10 combined boards, $283.00 before shipping (recorded in designs/d18650/combined/fab/jlcpcb/quote.md). It covers 129 parts on 42 part numbers and is $3.39 more than the quote of Dec 10, before the lever switch, the third socket and the bow/stern button. Two parts are not in it, because they are bought separately and soldered by hand (DF-12): the lever switch SW3, $4.06, and the USB-B socket J5, $0.98, at DigiKey's prices for 10 on Dec 17. The tables include them, $5.04 a board before sales tax; they do not include the time to fit them, or SW3's two M3 screws and nuts. Soldering the USB-C sockets' shell legs by hand is not included (DF-6). Conformal coating is not included; it would add $38.07 for 10 boards (DO-15). The nav and stern boards are not drawn: the model prices each as the combined board with the parts it does not need taken off (listed in each board.json), using the quote's line prices. The cell, an NCR18650GA, adds $3.94 a board (Li-ion Wholesale).
+Option A is two combined boards per boat; Option B is one nav and one stern board per boat, ordered together. Parts and assembly fees come from JLCPCB's online quote of Dec 17, 2026 for 10 combined boards, $283.00 before shipping (recorded in designs/d18650/combined/fab/jlcpcb/quote.md). It covers 129 parts on 42 part numbers and is $3.39 more than the quote of Dec 10, before the lever switch, the third socket and the bow/stern button. Two parts are not in it, because they are bought separately and soldered by hand (DF-12): the lever switch SW3, $4.06, and the USB-B socket J5, $0.98, at DigiKey's prices for 10 on Dec 17. The tables include them, $5.04 a board before sales tax; they do not include the time to fit them, or SW3's two M3 screws and nuts. Soldering the USB-C sockets' shell legs by hand is not included (DF-6). Conformal coating is not included; it would add $38.07 for 10 boards (DO-15). The nav and stern boards are not drawn: the model prices each as the combined board with the parts it does not need taken off (listed in each board.json), using the quote's line prices. The cell, an NCR18650GA, adds $3.94 a board (Li-ion Wholesale). "Factory price" in the breakdown tables is JLCPCB's price plus the cells and the two hand-fitted parts, so it is higher than the quote.
 
 | Board | Per boat | Parts | Part numbers (feeder fees) | Joints | Parts per board |
 | --- | --- | --- | --- | --- | --- |
@@ -258,7 +258,7 @@ Option B overtakes Option A at about 17 boats ($79.13 against $79.42 per boat). 
 
 | Item | Assumption |
 | --- | --- |
-| Parts | $128.64 for 10 boards in JLCPCB's quote of 2026-12-17, including the spares JLCPCB buys: $12.86 per board, 129 parts on 42 JLCPCB part numbers; the cell holder BT1 is $1.28 of that. Nav and stern boards: each line's cost shared equally among its parts, with lines that lose all their parts dropped; JLCPCB's spares and minimum quantities on the smaller lines are ignored, so the split boards' parts are slightly understated. Every line's cost is as the quote page showed it (quote_lines.json). Volume price breaks would lower larger orders |
+| Parts | $128.64 for 10 boards in JLCPCB's quote of 2026-12-17, including the spares JLCPCB buys: $12.86 per board, 129 parts on 42 JLCPCB part numbers; the cell holder BT1 is $1.27 of that. Nav and stern boards: each line's cost shared equally among its parts, with lines that lose all their parts dropped; JLCPCB's spares and minimum quantities on the smaller lines are ignored, so the split boards' parts are slightly understated. Every line's cost is as the quote page showed it (quote_lines.json). Volume price breaks would lower larger orders |
 | Hand-fitted parts | $5.04 per board before sales tax on every board: lever switch SW3 (Omron V-154-1C25) $4.06 and USB-B socket J5 (TE 292304-1) $0.98, DigiKey's prices for 10 on 2026-12-17, bought in the US, so no tariff. The same price at every quantity; shipping, screws and labour not included |
 | Assembly | Per order and board design: $51.50 setup, $16.54 stencils, and a $1.55 feeder-loading fee for each part number (42 on the combined board, $65.10; 38 on the nav board, $58.90; 36 on the stern board, $55.80), which Standard assembly charges on Basic and Extended parts alike. Per board: $0.71 machine placement for 363 joints, $0.05 packaging and $0.06 for the two USB-C sockets. No fixture, hand-soldering or manual assembly charge |
 | Bare boards | $8 for 5, $10 for 10, $16 for 20, $30 for 50, $50 for 100; other sizes rounded up to a batch of 5 and estimated between those; 200 boards estimated at $0.40 each |

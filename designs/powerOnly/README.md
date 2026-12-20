@@ -1,6 +1,6 @@
 # powerOnly: a 12 V supply for a light on the cap
 
-A board with no LEDs. It goes in the RowKraft Beacon's tube in place of the RowKraft board and gives 12 V to a ready-made 12 V bow light mounted on the screw cap. First drawn 2026-12-15 from `updatedSimple/bowstern_smt`, whose outline and USB-C socket it keeps. On 2026-12-16 (rev B) the charger and boost converter were replaced by a power-bank chip and a USB PD trigger chip; the earlier circuit is in git history (40c769f). **Not built.** Quoted at JLCPCB on 2026-12-16 ("Cost model" below). Before ordering more than a few, test on the bench the points under "Not proven".
+A board with no LEDs. It goes in the RowKraft Beacon's tube in place of the RowKraft board and gives 12 V to a ready-made 12 V bow light mounted on the screw cap. First drawn 2026-12-15 from `updatedSimple/bowstern_smt`, whose outline and USB-C socket it keeps. On 2026-12-16 (rev B) the charger and boost converter were replaced by a power-bank chip and a USB PD trigger chip; the earlier circuit is in git history (40c769f). **Not built.** Last quoted at JLCPCB on 2026-12-19 ("Cost model" below). Before ordering more than a few, test on the bench the points under "Not proven".
 
 | | |
 | --- | --- |

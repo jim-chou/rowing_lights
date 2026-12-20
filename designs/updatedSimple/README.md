@@ -145,7 +145,7 @@ From `sim/runtime_model.py` (`bowstern_bow`, `bowstern_stern`), on the 3350 mAh 
 
 **Open.**
 
-- J4 was turned and moved after the quote (now at 129, 104, rotation 180 in `cpl.csv`): its new row was checked in JLCPCB's preview the same day (tails on the pads, pins to the top edge) and the total is still $158.17.
+- J4 is at (127, 94.5), rotation 180 in `cpl.csv`, since 2026-12-14; JLCPCB's preview showed it right in the re-quote of that evening (23:40).
 - Quoted at JLCPCB on 2026-12-16 at 23:41, with the USB-B socket J1 fitted by hand (UX-24): **$154.88 for 10 boards assembled** (`bowstern_smt/fab/quote.md`; $180.69 with JLCPCB placing J1), about $26.50 a board landed, before the switch, holder, J1 and cell. Nothing is in the cart.
 - **The whites' direction is not confirmed by JLCPCB's preview**, which draws no body for C17215415. Their `cpl.csv` rows (USB face 0, battery face 180) follow from the part's library footprint, whose large cathode pad is on the other side from the old white's, and agree with the greens, which the preview did confirm. Before an order, choose "Confirm Parts Placement: Yes" and check them.
 - Earlier: quoted at JLCPCB on 2026-12-14 at 10:46, with the six TUOZHAN reds and the per-socket diodes and VBUS clamp (UX-15): **$139.63 for 10 boards assembled** (`bowstern_smt/fab/quote.md`; $136.94 at 00:56 before UX-15), about $24.30 a board landed, before the switch, holder and cell. The reds are $3.61 of it; with the twelve OSRAMs it was $158.17, the reds $24.77. Nothing is in the cart.

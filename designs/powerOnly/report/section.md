@@ -23,7 +23,7 @@ Left, the USB face: the power button is at the top left, close to the top edge a
 - **Charging:** USB-C, about 5 to 9 hours for both cells depending on the charger and cable, with the cap off and the light off.
 - **Switch:** a sealed (IP67) push button facing up from the board. One press turns the light on, the next turns it off. The cap does not work it: switch on, then screw the cap on.
 - **Connection:** a soft cable from the light plugs into the board. It has enough slack to twist about two turns as the cap screws on.
-- **Test first:** that the two main chips agree on 12 V. The simulation takes it for granted, and if they do not, the light stays off.
+- **Test first:** that the power-bank chip (U1, IP5356M) and the trigger chip that asks it for 12 V (U4, CH224A) agree on 12 V. The simulation takes it for granted, and if they do not, the light stays off.
 
 ## How it works
 
@@ -35,7 +35,7 @@ Left, the USB face: the power button is at the top left, close to the top edge a
 | Asking for 12 V | CH224A USB PD trigger (U4) | Stands in for the phone or laptop that a power bank expects |
 | Output switch | TLV431 (U7) and AO3401A (Q1) | Passes the supply to the light above 10.6 V and cuts it below 9.9 V, so the light never sees the 5 V a power bank starts at |
 | USB input limit | SY6280 (U6), about 1.3 A | Keeps a weak charger from being overloaded |
-| Switch | C&K KSC641J push button (SW1), IP67, with a MAX16054 latch (U5) and a DMG1012T MOSFET (Q2) | The button "plugs in" and "unplugs" the trigger chip. Always off after cells are fitted. About 14 mm of finger room in the tube, calculated |
+| Switch | C&K KSC641J push button (SW1), IP67, with a MAX16054 latch (U5) and a DMG1012T MOSFET (Q2) | The button "plugs in" and "unplugs" the trigger chip. The light is always off after cells are fitted. About 14 mm of finger room in the tube, calculated |
 | Charge gauge | Four yellow LEDs (D2 to D5) at the top edge | Lit while charging and while the light is on |
 | Output | JST PH two-pin socket (J4) at the middle of the top edge | Pin 1 is +, marked on the board |
 
@@ -43,7 +43,7 @@ Left, the USB face: the power button is at the top left, close to the top edge a
 
 Power-bank chips combine the charger, the converter and short-circuit protection at a low price, but give 12 V only to a load that asks for it over USB, which a light cannot do. The first version of this board therefore used a separate charger and converter. A $0.44 trigger chip on the board does the asking instead. The main chips now cost about $1.55, against about $6.80 before.
 
-The price is a chip that decides for itself when to turn off: below about 60 mA for 16 seconds, at low battery, or when a charger is connected.
+The drawback is a chip that decides for itself when to turn off: below about 60 mA for 16 seconds, at low battery, or when a charger is connected.
 
 ## The light measured
 

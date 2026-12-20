@@ -48,7 +48,7 @@
       "board": "combined_usbc",
       "name": "RowKraft Beacon copy, USB-C, bow light",
       "parts": "Lever switch ({hand}). The same LiPo pouch ({cell}, before freight and duty)",
-      "work": "Cut the charge LED's leads flush under the switch and cover them with polyimide tape, then bolt on the switch and solder it. Cut the plug off the battery's leads and solder them to the board"
+      "work": "Bolt on the lever switch and solder it. Cut the plug off the battery's leads and solder them to the board"
     }
   ]
 }
