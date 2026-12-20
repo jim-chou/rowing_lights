@@ -1,12 +1,83 @@
 # JLCPCB quotes, RowKraft USB-C board (`combined_usbc`)
 
-**Parts and placement files are now the surface-mount build (2026-12-19):** the board has a through-hole and a surface-mount footprint for C1, C2, D13-D16 and R1-R10 since that day (the alternates are C101, C102, D113-D116 and R101-R110), and `bom.csv` and `cpl.csv` here were written again for the build `../smt/bom.csv`: 12 lines, 30 parts a board. At the user's request it fits the parts of all three USB sockets: D14, R5, R6, R9 (J2), D15, R7, R8, R10 (J3) and D16 (J1). Of the sockets themselves only J2 is in the list; J1 and J3 can be soldered in by hand later. The LEDs D1-D6 are JLCPCB's TOGIALED C331033, as in the quotes below, not the Cree part of the hand lists. **Quoted on 2026-12-20 ($145.90 for 10, below); every older quote is for the earlier list** (through-hole C1, C2, D13 and R1-R4 with surface-mount D14, R5, R6 and R9, 25 parts; in git at f7fd0de). New rows in `cpl.csv`: C101, C102, D15, D16, D113, R7, R8, R10 and R101-R104, with KiCad's positions and angles. D15 and D16 are D14's part, whose angle was checked in the preview of 2026-12-14. D113 (yellow LED, C125091) is turned right at 90: JLCPCB's library footprint has its pin 1, the cathode, on the left as KiCad's does, so it lands on pad 1, the pad farther from the top edge (EasyEDA's library, read 2026-12-19; confirmed in JLCPCB's placement preview, 2026-12-20). J2 also has to be ticked by hand on the BOM page, as before.
+**Parts and placement files are now the surface-mount build (2026-12-19):** the board has a through-hole and a surface-mount footprint for C1, C2, D13-D16 and R1-R10 since that day (the alternates are C101, C102, D113-D116 and R101-R110), and `bom.csv` and `cpl.csv` here were written again for the build `../smt/bom.csv`: 12 lines, 30 parts a board (11 lines since 2026-12-20, next paragraph). At the user's request it fits the parts of all three USB sockets: D14, R5, R6, R9 (J2), D15, R7, R8, R10 (J3) and D16 (J1). Of the sockets themselves only J2 is in the list; J1 and J3 can be soldered in by hand later. The LEDs D1-D6 are JLCPCB's TOGIALED C331033, as in the quotes below, not the Cree part of the hand lists. **Quoted on 2026-12-20 ($145.90 for 10, below); every older quote is for the earlier list** (through-hole C1, C2, D13 and R1-R4 with surface-mount D14, R5, R6 and R9, 25 parts; in git at f7fd0de). New rows in `cpl.csv`: C101, C102, D15, D16, D113, R7, R8, R10 and R101-R104, with KiCad's positions and angles. D15 and D16 are D14's part, whose angle was checked in the preview of 2026-12-14. D113 (yellow LED, C125091 then, C2296 since 2026-12-20, also 90) is turned right at 90: JLCPCB's library footprint has its pin 1, the cathode, on the left as KiCad's does, so it lands on pad 1, the pad farther from the top edge (EasyEDA's library, read 2026-12-19; confirmed in JLCPCB's placement preview, 2026-12-20). J2 also has to be ticked by hand on the BOM page, as before.
+
+**Three parts changed after the first quote of 2026-12-20 (same day):** C101 and C102 are now Samsung CL21A106KAYNNNE (C15850, 10 uF 25 V, Basic) in place of C84416; D113 is Hubei KENTO KT-0805Y (C2296, Basic) in place of the Lite-On C125091; R103 is 2.0 kohm (C17604), the same part as R104, in place of 3.3 kohm. `bom.csv` here has them, with 11 lines. The full list was not quoted again with them.
+
+**Two shorter lists for JLCPCB (2026-12-20):** `ledless/` leaves off the LEDs D1-D12 and their resistors R101 and R102, so every part is on one side and one assembled core serves as a bow or a stern light; the LEDs and the two resistors are soldered in by hand (47 and 33 ohm for bow, 8.25 ohm twice for stern). `ledless_j1j3/` is the same with the USB-B socket J1 and the spare USB-C socket J3 fitted by JLCPCB. The gerbers are the same for all three lists.
 
 **`cpl.csv` corrected (2026-12-19):** J2 (USB-C socket, C5246813) moved from Y -53.35 to **-54.49**. JLCPCB's model of it has its reference point 1.14 mm from KiCad's, so the old row put the contacts 1.14 mm off their pads (found on powerOnly, 2026-12-18; here by `fab_check.py`, which now compares JLCPCB's library pads with the board's). Every other IC, connector and polarized part is turned and placed right. J2's new row is the same as on updatedSimple's `bow`, where JLCPCB's preview of 2026-12-19 showed the contacts on their pads and the mouth flush with the top edge. C1 and C2 (C88807) are turned as on that board too. The quotes up to 2026-12-17 were made with the old row; no price depends on it. The quote of 2026-12-20 uses the new one, and its preview shows J2 on its pads.
 
 **Also after those quotes (2026-12-18, AG-217, AG-223):** SW2's unused pads are off their nets, the R1-R2 track goes round one of them, and both faces have a port or starboard mark. Gerbers made again; no part, `bom.csv` or `cpl.csv` change. In the quote of 2026-12-20.
 
 **After the 2026-12-17 quotes (2026-12-18, AG-218, RR-13):** D14, R5 and R6 moved 1.7 mm down (RR-13), so their `cpl.csv` rows changed and the gerbers were made again. R1 in `bom.csv` changed from C119150 (CCO 47 ohm, 125 mW) to C385516 (UniOhm RN1/2WS 47 ohm 1 %, 500 mW, D2.4 x L6.5 mm body, Extended, 2,642 in stock, $0.016 against $0.011), because a shorted green LED puts 0.37 W in R1. Its body is longer than the old part's (6.5 against 3.2 mm) but fits the 7.62 mm hole pitch and clears the LEDs. This through-hole R1 was never quoted, and the surface-mount files use R101 in its place. C385516 is about $0.005 dearer than C119150 and both are Extended, so the older totals would not change by more than a few cents.
+
+## 2026-12-20 07:32 to 07:39, boards without the LEDs, with and without J1 and J3, 10 boards
+
+Website, signed in. Gerbers of board commit edb4971 with the lists `ledless/` (7 BOM lines, 16 parts a board) and `ledless_j1j3/` (8 lines, 18 parts). Four quotes, nothing saved to the cart.
+
+| 10 boards | Standard | Economic |
+| --- | --- | --- |
+| Without J1 and J3 (`ledless/`) | **$76.09** | **$43.71** |
+| With J1 and J3 (`ledless_j1j3/`) | **$93.27** | **$60.90** |
+| J1 and J3 add | $17.18 | $17.19 |
+
+For comparison, the full board with the LEDs on both sides was $145.90 (next section).
+
+**Options:** FR-4, 2 layers, 109 x 55 mm, 1.6 mm, white mask, 1 oz, PCB Qty 10, PCBA Qty 10, Top Side, Confirm Parts Placement No, 24 h PCB, everything else default.
+- **Standard:** LeadFree HASL, edge rails by JLCPCB (71 x 109 mm).
+- **Economic:** **HASL with lead**, tooling holes by JLCPCB, no rails. With white mask the page offers Economic only with leaded HASL: LeadFree HASL and ENIG were greyed out. Green or black with LeadFree HASL was offered too, at $11.20 for the bare boards against $9.80. Economic stops at 30 boards an order.
+
+**BOM step:** every line matched the right part. J2 (or J2, J3) came up unticked again; I ticked it.
+
+**J1 is another maker's part here:** TE 292304-1 (C86462, 7,277 in stock in the local JLCPCB database), because the hand list's Mill-Max 897-43-004-90-000000 (C3197714) had no stock at JLCPCB on 2026-12-12. Same hole pattern; its front face ends 0.02 mm short of the Mill-Max's outline; contacts gold over palladium-nickel.
+
+**Placement preview, nothing moved** (with J1 and J3, Standard; the Economic one looked the same):
+- D113 (C2296) at 90: "+" on the pad nearest the top edge (pad 2, the anode), "-" on the pad at the closed end of the outline (pad 1).
+- J1 at 180: mouth at the top edge, body on its outline, shield legs over their slots.
+- J2, J3: mouths at the top edge, contacts on their pads. D14-D16: cathode band at K. U1: pin 1 at the triangle. Capacitors and resistors on their pads.
+
+| Line | Standard | Standard, J1 J3 | Economic | Economic, J1 J3 |
+| --- | --- | --- | --- | --- |
+| PCB: engineering | $4.00 | $4.00 | $4.00 | $4.00 |
+| PCB: surface finish | $1.50 | $1.50 | - | - |
+| PCB: board | $7.50 | $7.50 | $5.80 | $5.80 |
+| Setup | $25.75 | $25.75 | $8.24 | $8.24 |
+| Stencil | $8.27 | $8.27 | $1.55 | $1.55 |
+| Components | $16.52 | $28.63 | $15.92 | $28.04 |
+| Feeder loading (7 x $1.55) | $10.85 | $10.85 | - | - |
+| Extended components (J2/J3 and U1) | - | - | $6.18 | $6.18 |
+| SMT assembly | $0.88 | $1.05 | $0.73 | $0.90 |
+| Hand-soldering labor | - | $3.61 | - | $3.61 |
+| Manual assembly | - | $0.99 | - | $0.99 |
+| Packaging | $0.52 | $0.52 | - | - |
+| Special components | $0.30 | $0.60 | $0.30 | $0.60 |
+| Nitrogen reflow | - | - | $0.99 | $0.99 |
+| **Total** | **$76.09** | **$93.27** | **$43.71** | **$60.90** |
+| Assembly time | 3-4 days | 4-5 days | 1-2 days | 2-3 days |
+| Weight | 0.97 kg | 1.31 kg | 0.79 kg | 1.12 kg |
+| **Landed for 10 (estimate)** | **$150.14** | **$174.75** | **$103.75** | **$128.38** |
+| **Landed a board** | **$15.01** | **$17.47** | **$10.38** | **$12.84** |
+
+The lines shown can add to a cent or so off a total; the totals are the page's.
+
+Component lines, price (quantity bought):
+
+| Line | Standard | Economic |
+| --- | --- | --- |
+| C101, C102 C15850 | $0.66 (30) | $0.44 (20) |
+| D14-D16 C22452 | $1.48 (34) | $1.30 (30) |
+| D113 C2296 | $0.30 (20) | $0.15 (10) |
+| J2 C5246813 | $7.44 (10) | $7.44 (10) |
+| J2, J3 C5246813, with J1 and J3 | $14.88 (20) | $14.88 (20) |
+| J1 C86462, with J1 and J3 | $4.67 (10) | $4.67 (10) |
+| R5-R10 C27834 | $0.19 (70) | $0.16 (60) |
+| R103, R104 C17604 | $0.07 (30) | $0.05 (20) |
+| U1 C424093 | $6.38 (10) | $6.38 (10) |
+
+**Landed** uses the same assumptions as below: shipping about $38, 35 % duty, 8.25 % tax on goods and shipping. The shipping was not quoted for these weights.
+
+**Not in the quotes, fitted by hand:** D1-D12, R101, R102, SW1 and BT1. Per board with 8.25 % tax: SW1 $4.75; twelve LEDs about $3.02 (bow, Cree green $0.276 and red $0.189) or $3.38 (stern, Cree white $0.260), Mouser prices of 2026-12-12 at 30 and 60 pieces, before shipping. So an Economic bow light without J1 and J3 comes to about $18.15 a board before the two resistors and the cell, against $29.76 for the full board below, for 24 LED joints and 4 resistor joints more by hand.
 
 ## 2026-12-20 07:11, surface-mount build, assembly, 10 boards
 

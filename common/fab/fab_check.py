@@ -21,6 +21,9 @@ For every designs/<design>/<board>/ with a kicad/netlist.md and a fab/jlcpcb/ fo
 
 Values are NOT compared. The frame of cpl.csv (the sheet's or the drill/place origin's) is found per board: the one that fits more parts.
 
+A folder fab/jlcpcb/<build>/ with its own bom.csv and cpl.csv (the same board with other parts fitted) is checked the
+same way, with its own fab_check.json. It has no gerbers of its own: those in fab/jlcpcb/ are the board's.
+
 A difference that is meant goes in fab/jlcpcb/fab_check.json: {"known": {"<message's start>": "<reason>"}}. It is then
 only counted (--known prints it), and reported as stale when it no longer occurs.
 
@@ -32,7 +35,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -266,9 +269,10 @@ def check_stamp(board: Path, pcb: Path) -> list[str]:
     return msgs
 
 
-def check_board(board: Path, tol: float, data: dict) -> tuple[list[str], list[str], list[str]]:
-    """(new differences, known ones, fitted parts with no LCSC number in the schematic) of one board folder."""
-    jlc = board / "fab" / "jlcpcb"
+def check_board(board: Path, tol: float, data: dict, build: str = "") -> tuple[list[str], list[str], list[str]]:
+    """(new differences, known ones, fitted parts with no LCSC number in the schematic) of one board folder, or of one
+    build's files in fab/jlcpcb/<build>/."""
+    jlc = board / "fab" / "jlcpcb" / build
     pcb = next((board / "kicad").glob("*.kicad_pcb"))
     parts = read_parts((board / "kicad" / "netlist.md").read_text(encoding="utf-8"))
     text = pcb.read_text(encoding="utf-8")
@@ -276,7 +280,8 @@ def check_board(board: Path, tol: float, data: dict) -> tuple[list[str], list[st
     lcsc = {x: (r.get("JLCPCB Part #") or "").strip() for r in bom for x in re.split(r"[\s,]+", r["Designator"].strip())}
     msgs, fitted = check_bom(parts, bom, set(parse_footprints(text)) - set(parts))
     msgs += check_cpl(text, _rows(jlc / "cpl.csv"), fitted, tol, lcsc, data)
-    msgs += check_stamp(board, pcb)
+    if not build:
+        msgs += check_stamp(board, pcb)
     kfile = jlc / "fab_check.json"
     known = json.loads(kfile.read_text(encoding="utf-8"))["known"] if kfile.exists() else {}
     new, old, used = [], [], set()
@@ -305,16 +310,19 @@ def main(a: argparse.Namespace, rec) -> int:
                 continue
             if not (bom.parent / "cpl.csv").exists() or not (board / "kicad" / "netlist.md").exists():
                 continue
-            new, old, blind = check_board(board, a.tolerance, data)
-            n_boards, n_new, n_known = n_boards + 1, n_new + len(new), n_known + len(old)
-            print(f"{design}/{board.name}: " + (f"{len(new)} to look at" if new else "ok") + (f", {len(old)} known" if old else ""))
-            for m in new:
-                print(f"  DIFFERS {m}")
-            if blind:
-                print(f"  not compared: {len(blind)} parts with no LCSC number in the schematic: {' '.join(blind)}")
-            if a.known:
-                for m in old:
-                    print(f"  known   {m}")
+            builds = sorted(p.parent.name for p in bom.parent.glob("*/bom.csv") if (p.parent / "cpl.csv").exists())
+            for build in ["", *builds]:
+                name = f"{design}/{board.name} {build}".rstrip()
+                new, old, blind = check_board(board, a.tolerance, data, build)
+                n_boards, n_new, n_known = n_boards + 1, n_new + len(new), n_known + len(old)
+                print(f"{name}: " + (f"{len(new)} to look at" if new else "ok") + (f", {len(old)} known" if old else ""))
+                for m in new:
+                    print(f"  DIFFERS {m}")
+                if blind:
+                    print(f"  not compared: {len(blind)} parts with no LCSC number in the schematic: {' '.join(blind)}")
+                if a.known:
+                    for m in old:
+                        print(f"  known   {m}")
     rec.work.update({"boards": n_boards, "new": n_new, "known": n_known})
     return 1 if n_new or (a.strict and n_known) else 0
 

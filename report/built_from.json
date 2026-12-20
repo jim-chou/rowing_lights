@@ -1,5 +1,5 @@
 {
- "pdf": "e41ec6c690aee200d386c3dfd7985da724faf603",
+ "pdf": "07f84b49d5f684e330864bde0217491981084aee",
  "designs": {
   "d18650": {
    "designs/d18650/combined/board.json": "2aa24f931d6fba3a4869b12c73a3f359ebd2478b",
@@ -80,7 +80,7 @@
    "designs/powerOnly/sim/results_power_path.json": "a0fe47892b41d1fb1376d8664e8f9269ed98b113"
   },
   "RowKraft": {
-   "designs/RowKraft/README.md": "6a1436715baa6dba4d46dcef3af15281845fa1f5",
+   "designs/RowKraft/README.md": "a63ba500b5f7e09369cd4ddae4dae620b14fe183",
    "designs/RowKraft/combined/board.json": "cf35d25f6aa57175d05504bd152d931ce5e44a21",
    "designs/RowKraft/combined/fab/bom.csv": "74963385f80afd4af2fac31a7b7b8f361d3eeb3b",
    "designs/RowKraft/combined/fab/jlcpcb/bom.csv": "6866e4237db8e97e634e707f4e0403eea19028d4",
@@ -101,33 +101,35 @@
    "designs/RowKraft/combined_shortusbc/fab/render_usb_face.png": "223fb793ae9ac6b5e09e00575d98625ae73e205e",
    "designs/RowKraft/combined_shortusbc/kicad/RowKraft.kicad_pcb": "8b9f546b4938b13664f815c5797587902f8add2a",
    "designs/RowKraft/combined_shortusbc/kicad/RowKraft.kicad_sch": "c5ecafedb1fe52d9d76942b92cf287b38728d0a4",
-   "designs/RowKraft/combined_usbc/board.json": "b53eda49865883bf2bd927c77fe607217fa184e4",
-   "designs/RowKraft/combined_usbc/fab/bom.csv": "8074048a5b3d83070904b409605d81c1cfde179e",
-   "designs/RowKraft/combined_usbc/fab/jlcpcb/bom.csv": "31da4fa0af89ba4449bb5457c8e1f1f0a837417c",
-   "designs/RowKraft/combined_usbc/fab/jlcpcb/quote.md": "ac36fa7df6102ae4ebf431cb08ba40d4bda7ee0c",
+   "designs/RowKraft/combined_usbc/board.json": "1854df3795ae917a7fb29ed9cc08c374cd5f032c",
+   "designs/RowKraft/combined_usbc/fab/bom.csv": "387b7dca479a90d609adf35075491a3f9f05040a",
+   "designs/RowKraft/combined_usbc/fab/jlcpcb/bom.csv": "ada91c92c8941351eb7e6ce9c1fb4b89208e0e4d",
+   "designs/RowKraft/combined_usbc/fab/jlcpcb/ledless/bom.csv": "5140df65861226696d820400764cf4d51595ebae",
+   "designs/RowKraft/combined_usbc/fab/jlcpcb/ledless_j1j3/bom.csv": "b1670be3824a482135ab7bd9eece0a24280cb9b9",
+   "designs/RowKraft/combined_usbc/fab/jlcpcb/quote.md": "4efc80f6a4efb68542f52fba84ef47edd00312f6",
    "designs/RowKraft/combined_usbc/fab/oshpark/quote.md": "9352999b9d28999562fa8dcf3446f9734f1c1406",
    "designs/RowKraft/combined_usbc/fab/render_battery_face.png": "f2062bcec4fef20bf94b2afd4fbe0ac581955b61",
    "designs/RowKraft/combined_usbc/fab/render_usb_face.png": "acad18e7c1cfc3b22ddf70c9ce063b0ac9984d01",
-   "designs/RowKraft/combined_usbc/fab/sealed/bom.csv": "f9386edbf4f41fc862eb798b002e149d2a606c94",
-   "designs/RowKraft/combined_usbc/fab/smt/bom.csv": "42a183b6c5897c3883ee751d427487467db9a042",
+   "designs/RowKraft/combined_usbc/fab/sealed/bom.csv": "9a47e403eefaf729cac14158842f47efa35886b4",
+   "designs/RowKraft/combined_usbc/fab/smt/bom.csv": "4c92761589bc3192df56c1b72321edb8f2156530",
    "designs/RowKraft/combined_usbc/fab/smt/render_battery_face.png": "dc18753e07c62023d8ca65130210827d4a4343ac",
    "designs/RowKraft/combined_usbc/fab/smt/render_usb_face.png": "521a6c1910b66a3b2f00754c28bc070fdfe42fa4",
-   "designs/RowKraft/combined_usbc/fab/smt/sealed/bom.csv": "97bcd82fef5cbc346848076dc0eb4d951ce74358",
-   "designs/RowKraft/combined_usbc/fab/smt/stern/bom.csv": "9019f425c3119c4bac4293d59f00026effc9ac45",
-   "designs/RowKraft/combined_usbc/fab/smt/usbb/bom.csv": "6416f3d65389dcf8b81c1867c6ebbc5434ed7a77",
+   "designs/RowKraft/combined_usbc/fab/smt/sealed/bom.csv": "cc31d56c77bad8e7861465968ba6b314584b6cb3",
+   "designs/RowKraft/combined_usbc/fab/smt/stern/bom.csv": "1c781931a66bdfd9f7a96e8a59b47bed282c200e",
+   "designs/RowKraft/combined_usbc/fab/smt/usbb/bom.csv": "0e066cec677e1ea7f09c26fd7cd2a86a6e42b9bd",
    "designs/RowKraft/combined_usbc/fab/smt/usbb/render_battery_face.png": "6f5e050bff0ad63208ab361f6ed6ba1388320960",
    "designs/RowKraft/combined_usbc/fab/smt/usbb/render_usb_face.png": "30867993ed5869286f4ad3783378d3c71e324613",
-   "designs/RowKraft/combined_usbc/fab/stern/bom.csv": "aedab642e7ee03608c501f28cf4babf78bbae56e",
-   "designs/RowKraft/combined_usbc/fab/usbb/bom.csv": "ab2d1f9a6e5c10274c5331c4d50ef1e6521cad0d",
+   "designs/RowKraft/combined_usbc/fab/stern/bom.csv": "3051ef26243ff452267a70b1de57595fcf9eb4fe",
+   "designs/RowKraft/combined_usbc/fab/usbb/bom.csv": "5cc80b659e2406fd92d0af9e154e2d0630b49333",
    "designs/RowKraft/combined_usbc/fab/usbb/render_battery_face.png": "5236a2241672dc6151f98d639fb4c6de8fb21f2a",
    "designs/RowKraft/combined_usbc/fab/usbb/render_usb_face.png": "0ea1c7fb28de9b60d58704dc389937609295cad1",
-   "designs/RowKraft/combined_usbc/kicad/RowKraft.kicad_pcb": "ad12d9cd4c3769a0ff667f623e541cf2db7ce372",
-   "designs/RowKraft/combined_usbc/kicad/RowKraft.kicad_sch": "7e542f0bb08455432ca6fb0d6866701d6ceae517",
+   "designs/RowKraft/combined_usbc/kicad/RowKraft.kicad_pcb": "d5bad5a20c9003a2dcb9b9d02baa8d3734e05f43",
+   "designs/RowKraft/combined_usbc/kicad/RowKraft.kicad_sch": "1442901ad29aa63fd3152321d60896c2f7646f17",
    "designs/RowKraft/combined_usbc/kicad/schematic.png": "df0a8a76a7b2e604fdf2155a395b8990e5996ef8",
-   "designs/RowKraft/combined_usbc/kicad/wired.png": "28e176c9f3efdb3bf1090a046fe71e4a487f44f1",
+   "designs/RowKraft/combined_usbc/kicad/wired.png": "0d7694311a46516ae3bb65c9ad003333e5e8ef09",
    "designs/RowKraft/design.json": "e09eaf160043c443df1502b68745d319d5816e38",
    "designs/RowKraft/report/build_section.py": "f93dc400d62f0d4315f3a81ec83271d91de0271d",
-   "designs/RowKraft/report/section.md": "05a540df2213c9dfbfda636a69c505434bf62191"
+   "designs/RowKraft/report/section.md": "0c5be1bf6380ea7014474d289d4341fbb7089de0"
   }
  }
 }

@@ -1,0 +1,17 @@
+{
+  "known": {
+    "bom J1:": "TE 292304-1, stocked at JLCPCB, in place of the hand-fitted Mill-Max (../quote.md)",
+    "bom SW1:": "fitted by hand (quote.md, \"Not in the quote\")",
+    "bom R105:": "through-hole twin of a surface-mount part; this list is the surface-mount build (quote.md)",
+    "bom R106:": "through-hole twin of a surface-mount part; this list is the surface-mount build (quote.md)",
+    "bom R107:": "through-hole twin of a surface-mount part; this list is the surface-mount build (quote.md)",
+    "bom R108:": "through-hole twin of a surface-mount part; this list is the surface-mount build (quote.md)",
+    "bom R109:": "through-hole twin of a surface-mount part; this list is the surface-mount build (quote.md)",
+    "bom R110:": "through-hole twin of a surface-mount part; this list is the surface-mount build (quote.md)",
+    "bom D114:": "through-hole twin of a surface-mount part; this list is the surface-mount build (quote.md)",
+    "bom D115:": "through-hole twin of a surface-mount part; this list is the surface-mount build (quote.md)",
+    "bom D116:": "through-hole twin of a surface-mount part; this list is the surface-mount build (quote.md)",
+    "bom R101:": "left off on purpose: fitted by hand afterwards, so one core board serves as bow or stern light (../quote.md)",
+    "bom R102:": "left off on purpose: fitted by hand afterwards, so one core board serves as bow or stern light (../quote.md)"
+  }
+}
