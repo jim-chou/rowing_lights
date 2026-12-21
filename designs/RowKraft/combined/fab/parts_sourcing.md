@@ -1,5 +1,7 @@
 # RowKraft board: parts and where to buy them
 
+<!-- "Parts Sourcing.pdf" is made from this file: after an edit run `python common/fab/sourcing_pdf.py` and commit both. -->
+
 Written 2026-12-12 for 10 hand-assembled boards: **5 bow lights** (red and green) and **5 stern lights** (white). Prices, stock and tariff notes were read on 2026-12-12; nothing was ordered or put in a cart. Every price is for delivery in Texas (8.25 % sales tax).
 
 Each part row links to the page where it can be bought. Quantities are exactly what 10 boards need (no spares), rounded up only where a larger price break costs less.
