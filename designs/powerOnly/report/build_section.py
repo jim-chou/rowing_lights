@@ -5,14 +5,15 @@ Usage:  python designs/powerOnly/report/build_section.py [--no-compile] [--html-
 
 See report/section.py for the steps. This file supplies what section.md takes from the design's data,
 sim/results_power_path.json: {{run.*}} (run times and efficiency), {{sw.*}} (switch-on) and {{chg.*}}
-(charging), and the design's row of the report's overview. The design has no LEDs, so
-there are no renders of the light, and the cost tables are in the design's README.md.
+(charging), sim/results_inductor.json: {{ind.*}} (peak current in L1), and the design's row of the
+report's overview. The design has no LEDs, so there are no renders of the light, and the cost tables
+are in the design's README.md.
 """
 import argparse
 import os
 import sys
 
-VERSION = "0.2.4"
+VERSION = "0.3.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -39,7 +40,7 @@ from pathlib import Path
 
 DESIGN = "powerOnly"
 FOLDER = Path(__file__).resolve().parents[1]
-INPUTS = ("sim/results_power_path.json",)
+INPUTS = ("sim/results_power_path.json", "sim/results_inductor.json")
 
 
 def prepare(ctx, out):
@@ -56,6 +57,12 @@ def prepare(ctx, out):
     ctx["sw"] = {"out": " to ".join(out_v), "peak": f"{max(x['peak_A_from_VBUS'] for x in w3):.1f}"}
     amps = [x["cells_A"] for x in r["charging"] if x["charger_V"] >= 5.1]
     ctx["chg"] = {"low": f"{min(amps):.1f}", "high": f"{max(amps):.2f}"}
+    r = json.loads((FOLDER / "sim" / "results_inductor.json").read_text(encoding="utf-8"))
+
+    def peak(case):
+        return max(x["peak_A"] for x in r["cases"] if x["case"].startswith(case))
+    ctx["ind"] = {"w3": f"{peak('3 W light'):.1f}", "limit": f"{peak('design limit'):.1f}",
+                  "over": f"{peak('overload'):.0f}", "sat": f"{r['ratings']['saturation_A']:.0f}"}
 
 
 def summary(ctx):

@@ -1,5 +1,5 @@
 {
- "pdf": "23db44b238433b6dfd65015302f1375b51f41427",
+ "pdf": "32032f7540b111e7c2e3277d3326043de93a2c9f",
  "designs": {
   "d18650": {
    "designs/d18650/combined/board.json": "2aa24f931d6fba3a4869b12c73a3f359ebd2478b",
@@ -74,8 +74,9 @@
    "designs/powerOnly/board/kicad/powerOnly.kicad_pcb": "7d9e40db206cfa7a9fd32131d5f805b774316825",
    "designs/powerOnly/board/kicad/powerOnly.kicad_sch": "a6af3d2bff3746333f0a24692fd9e48249e1a1b5",
    "designs/powerOnly/design.json": "ebe81a84a935beaf936fdb9a805564a9e705552d",
-   "designs/powerOnly/report/build_section.py": "bb6d142df2492b793c4b619730b35cfab1eda3ed",
-   "designs/powerOnly/report/section.md": "8fabe3ec91c6f87b35c398978804f16fda64284d",
+   "designs/powerOnly/report/build_section.py": "4220083317749258c634db0be39f01498fdb464f",
+   "designs/powerOnly/report/section.md": "d95e5ae1d88a87fc56520c6cfad7e99b1279d326",
+   "designs/powerOnly/sim/results_inductor.json": "52511ace623e236e1d63787bc184f8f8d4a3b0f5",
    "designs/powerOnly/sim/results_models.json": "3c15aeca7892d496ca3373629c7c7cb509133fd0",
    "designs/powerOnly/sim/results_power_path.json": "a0fe47892b41d1fb1376d8664e8f9269ed98b113"
   },
