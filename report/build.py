@@ -34,7 +34,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.4.1"
+VERSION = "0.4.2"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -104,6 +104,8 @@ li { margin-bottom: 3pt; }
 a { color: #1f5fbf; }
 .byline { color: #555; margin-bottom: 14pt; }
 table { border-collapse: collapse; margin: 6pt 0 12pt; break-inside: avoid; page-break-inside: avoid; font-size: 9.5pt; }
+table.long { break-inside: auto; page-break-inside: auto; }
+tr { break-inside: avoid; page-break-inside: avoid; }
 th, td { border: 1px solid #ddd9d0; padding: 4pt 7pt; text-align: left; vertical-align: top; }
 th { background: #f3f2ef; color: #555; font-weight: normal; }
 td strong, th strong { font-weight: 600; }
@@ -121,6 +123,7 @@ figcaption { font-size: 9pt; color: #666; margin-top: 2pt; }
 .toc ul li { font-weight: normal; margin: 0; }
 .toc a { text-decoration: none; }
 .keep { break-inside: avoid; page-break-inside: avoid; }
+.lead { break-after: avoid; page-break-after: avoid; }
 """
 
 

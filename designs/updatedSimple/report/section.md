@@ -37,7 +37,7 @@ These are KiCad 3D renders. The two bow boards are drawn with sockets their buil
 ## Summary
 
 - **Run time:** the bow/stern board runs about {{sim.bowstern_bow.hours_to_3V0}} hours as a bow light and {{sim.bowstern_stern.hours_to_3V0}} as a stern light, down to 3.0 V at the cell. The through-hole bow light runs about {{sim.main.hours_to_3V0}} hours, the surface-mount one {{sim.smt.hours_to_3V0}} hours in its 8-hour mode and {{sim.smt_4h.hours_to_3V0}} in its 4-hour mode.
-- **It dims.** After 8 hours, or when the cell runs out if that is sooner, each board gives roughly 45 to 60% of the light it started with.
+- **It dims.** After 8 hours, or when the cell runs out if that is sooner, each board gives roughly 45 to 60% of the light it started with. The exception is bow_smt in its 4-hour mode: about 35 to 40% when its cell runs out after 5.5 hours.
 - **Brightness:** at the LEDs, the bow boards start two to five times as bright as the model's figure for RowKraft's bow light. How much of that gets through the tube has not been worked out properly for this design (see Visibility).
 - **Charging:** about 5 hours at 1 A, with the light switched off.
 - **Cost:** {{us.C.10}} per boat delivered at 10 boats with bow/stern boards at both ends, against {{us.RowKraft.10}} for RowKraft's pair of replacement boards. It becomes the cheaper of the two from about {{cross.C}} boats.
