@@ -49,3 +49,65 @@ The fitted FXL0630-2R2-M is rated 10 A saturation and 9.5 A heating (JLCPCB's li
 - **A lasting overload can pass the rating.** At 3.0 V the cells would have to give 9 to 11 A for it, against 6.4 A at which their two protectors typically trip, after their delay. With full cells the peak is 8.1 A typical and 10.7 A worst. A molded inductor loses inductance gradually, so the peak grows rather than jumps.
 - **Assumed:** the switches always alternate (at light load the chip may skip, which lowers the peak), losses of 0.3 W and 45 mohm as for the run time (91.7 % at 12 V, 1.5 A, against 92 % in the datasheet), and inductance falling with the square of the flux to 70 % at 10 A.
 - **Check by hand:** mean current = load x 12 V / cell voltage plus losses; half the ripple = V x D / (2 L f). It agrees within 5 % below 6 A; above that saturation adds to the simulated peak.
+
+## Capacitance on VBAT (C6, C9, C10), 2026-12-21
+
+**Verdict: enough, with either capacitor.** This rests on comparison with the chip maker's reference circuit, because the datasheet states no minimum. Nothing was measured.
+
+| Part | Where used | Verdict |
+| --- | --- | --- |
+| Samsung CL21A226MAQNNNE, 22 uF 25 V X5R 0805, 20 % (C45783) | design files, JLCPCB quote | Enough |
+| Murata GRM219R61C226ME15K, 22 uF 16 V X5R 0805, 20 % | DigiKey hand-assembly list, not yet built | Enough; holds 14 % less than the Samsung at 4.2 V |
+
+### What the chip needs
+
+- **No minimum is stated** for the BAT side. Section 12.3 of the datasheet only asks for the BAT and VCC capacitors to be close to the pins.
+- **Reference circuit** (section 13.2): CP11 to CP13, three 22 uF 16 V 0805, 10 %, no part number, on the battery end of L1, and 100 nF at pin 18. The board has the same count, value and size (C6, C9, C10), with C11 and C18 (100 nF each) beside them.
+
+Source: IP5356M datasheet V1.02, pages 29, 31 and 32, read at [LCSC](https://www.lcsc.com/datasheet/C46550232.pdf).
+
+### What is left under DC bias
+
+Each capacitor, typical, at 25 C, in uF (22 nominal):
+
+| VBAT | 3.0 V | 3.7 V | 4.2 V |
+| --- | --- | --- | --- |
+| Samsung | 14.5 | 12.6 | 11.5 |
+| Murata | 13.4 | 11.3 | 9.9 |
+
+- **Samsung:** [Component Library](https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL21A226MAQNNN) curve for this part (120 Hz, 0.5 V rms), values interpolated between its points. It gives 20.2 uF at 0 V.
+- **Murata:** the DC bias chart in Murata's data sheet for GRM219R61C226ME15 (dated 10/11/2020, [copy at Farnell](https://www.farnell.com/datasheets/3158772.pdf)), read off the graph, to about 0.5 uF, and applied to the nominal 22 uF (the Samsung curve starts 8 % below nominal, so this may flatter the Murata). It is a typical curve, and the sheet says its charts may show another part number with the same characteristics. Murata's current online tool was not used: it needs its licence accepted.
+
+### The bank on VBAT
+
+Three capacitors plus 0.2 uF (C11, C18), in uF. Nominal is 66.2.
+
+| | Samsung 3.0 V | 3.7 V | 4.2 V | Murata 3.0 V | 3.7 V | 4.2 V |
+| --- | --- | --- | --- | --- | --- | --- |
+| Typical, DC bias only | 43.8 | 38.1 | 34.6 | 40.3 | 34.1 | 29.8 |
+| Bias, tolerance, temperature and ageing together | 25.7 | 22.4 | 20.3 | 23.6 | 20.0 | 17.5 |
+
+Each factor on its own, applied to the typical figure at 4.2 V:
+
+| Factor | Figure used | Samsung | Murata |
+| --- | --- | --- | --- |
+| Tolerance | -20 % | 27.7 | 23.9 |
+| Temperature | -15 % (X5R, -55 to 85 C) | 29.4 | 25.4 |
+| Ageing | -14 %: 7 % per tenfold in time, 1,000 h to 10 years | 29.8 | 25.7 |
+
+- **Ageing:** no rate was found for either part. 7 % is the top of the 3 to 7 % reported for X5R ([EDN](https://www.edn.com/class-2-ceramic-capacitors-can-you-trust-them/)). Soldering resets it.
+- **Temperature:** the 15 % limit is defined without DC bias, so under bias it could be a little more.
+- **Small ripple** lowers it further. At the ripple here (well under 0.1 V rms) both makers' curves give up to about 23 % less than at 0.5 V rms, measured at 0 V bias. The size under bias is not published. It is left out of the tables and included in the worst ripple below.
+- **The reference parts** are not named, so their curve is unknown. Parts like them lose capacitance the same way, so the chip maker's circuit does not have 66 uF at 4 V either. Its 10 % tolerance is tighter than ours.
+
+### Ripple on VBAT
+
+A check by hand, taking L1's ripple current from `results_inductor.json`, all of it into these capacitors (the cells take some, so this is high): dV = I / (8 f C), plus ESR (3 to 4 mohm each at 300 kHz). The highest within the 0.4 A limit is 5.7 A peak to peak, at 4.2 V with L1 20 % low and 280 kHz.
+
+| Ripple, peak to peak | Samsung | Murata |
+| --- | --- | --- |
+| Typical capacitance | 80 mV | 95 mV |
+| Every loss above, small ripple included (15.7 and 13.5 uF) | 170 mV | 200 mV |
+
+- The datasheet gives no limit for ripple on VBAT. At 3 to 4.2 V, 0.2 V peak to peak is within 0.1 V either side.
+- **Ripple current** is 1.65 A rms in all, 0.55 A each if shared equally. Neither maker gives a single rating; their heating curves show under 2 C at 1 A.

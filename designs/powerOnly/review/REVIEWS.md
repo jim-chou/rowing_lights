@@ -35,6 +35,7 @@ Editing rules, ID prefixes and project conventions are in the repo-root [REVIEWS
 | POX-11 | Open | 2026-12-16 | Bench test of the power-bank circuit | Not shown by simulation: U1 and U4 agreeing on 12 V, staying on for hours at 0.25 A, staying off after the second press, waking after cells are fitted (a charger is needed once), the input limit working with U1's own regulation, and what the suffix of IP5356M_LBZ_CB means | `designs/powerOnly/README.md` |
 | POX-12 | Done | 2026-12-16 | Bow light measured (Amazon B07WSBFBH8) | Jim's measurements: 0.34 A at 9 V, 0.25 A at 12 V, 0.17 A at 18 V, 0.10 A at 30 V: about 3 W at any voltage, so it has its own converter; runs down to about 8 V. Calculated run time 6.9 h on two cells, 3.3 h on one. Certification unknown | `designs/powerOnly/README.md`, `designs/powerOnly/design.json` |
 | POX-13 | Done | 2026-12-19 | Power button closer to the top edge, label under it | User request. SW1 moved 6.2 mm up, its courtyard now 1.2 mm from the top edge, and "POWER / PRESS: ON / OFF" moved from above it to below it. `/PWR_BTN` rerouted, two ground stitching vias replaced by one; nothing else changed. DRC 0, parity 0, ERC 0. `cpl.csv` row, gerbers, renders and report updated. Not quoted again: same parts and board size | `designs/powerOnly/board/kicad/powerOnly.kicad_pcb`, `designs/powerOnly/board/fab/jlcpcb/cpl.csv` |
+| POX-14 | Done | 2026-12-21 | Capacitance of C6, C9 and C10 under DC bias, against U1's needs | Enough with the Samsung part (design, JLCPCB) and with the Murata equivalent (not yet built): 11.5 and 9.9 uF each at 4.2 V, typical. U1's datasheet states no minimum; its reference circuit has the same three 22 uF 16 V 0805. Calculated VBAT ripple at most 0.17 and 0.20 V peak to peak. Not measured | `designs/powerOnly/sim/README.md`, `designs/powerOnly/report/assembly.md` |
 
 ## Appendix: work done on this design
 
@@ -45,6 +46,12 @@ Editing rules, ID prefixes and project conventions are in the repo-root [REVIEWS
 | `designs/powerOnly/sim/power_path.py` | Button, 5 V to 12 V hand-over, output switch, loads, charging and run time (`results_power_path.json`); PD messages not simulated | J4 stays at 0 V during the 5 V step, comes on once, 11.9–12.0 V; 0.58 A peak for a 3 W light; 0.8–1.45 A charge from 5.1–5.25 V; 6.9 h at 3 W on two cells (3.3 h on one) | 2026-12-16 |
 | `designs/powerOnly/sim/inductor.py` | Peak and RMS current in L1 with the switching simulated (`results_inductor.json`); loop overshoot not simulated | Worst case 3.7 A peak with a 3 W light, 4.2 A at 0.4 A, 9.4 A in a 10 W light's surge, against 10 A saturation; a lasting overload could reach 14 A | 2026-12-21 |
 | `designs/powerOnly/sim/models.py` | Part models against datasheet figures, unequal-cell equalization (`results_models.json`) | All 21 checks pass; 0.4 A at 0.1 V delta, 1.1 A at 0.3 V, trips protector at 0.9 V | 2026-12-16 |
+
+### Studies
+
+| Date | Study | Main result |
+| --- | --- | --- |
+| 2026-12-21 | C6, C9, C10 under DC bias, makers' curves; ripple by hand (`designs/powerOnly/sim/README.md`) | Enough with either part (POX-14) |
 
 ### Design changes
 
