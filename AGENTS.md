@@ -26,7 +26,7 @@ How to do the recurring jobs in this repository, and the things that went wrong 
 
       python common/land.py new <name>                                   in the main checkout: worktree and branch from origin/main, report build folders copied
       python common/land.py open -m <message file> -b <PR text file> <files>   in the worktree: merges main, commits, pushes, opens the PR, prints the diff to review
-      python common/land.py merge <name>                                 in the main checkout, after the review: checks, merge, clean-up, main brought up to date
+      python common/land.py merge <name>                                 in the main checkout, after the review: checks, merge, clean-up, main brought up to date, report build folders refreshed
 
   Keep the message files outside the repository. Between `open` and `merge`, review the printed diff and whatever it lists as not printed or too long; fix what you find and run `open` again. Merge when the review is clean; no need to ask first. When the script stops, it says why: fix that rather than working round it.
 - Stop only processes you started, by their PID. Never kill every python or java process.

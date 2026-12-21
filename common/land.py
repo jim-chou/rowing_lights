@@ -13,7 +13,9 @@
   diff   Print that review diff again. With paths, print the diff of those paths only, whatever their type.
   merge  Run in the main checkout, only after the review. It refuses when the worktree has uncommitted or unpushed
          work, a check fails, or GitHub says the PR cannot be merged. Afterwards it copies .perf/runs.jsonl and new
-         models/vendor/ files to the main checkout, removes the worktree and the branch, and fast-forwards main.
+         models/vendor/ files to the main checkout, removes the worktree and the branch, fast-forwards main, and
+         rebuilds the report sections there (not the PDF), so that the next new copies current ones. If that
+         rebuild fails it only says so: the merge is already done.
 
 It never forces anything and stops at the first problem, saying what is left to do.
 """
@@ -26,7 +28,8 @@ import sys
 import time
 from pathlib import Path
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
+REFRESH_TIMEOUT = 600   # seconds for the report sections; about 2 with the renders in the cache
 MAX_DIFF = 22000   # characters; a longer review diff is cut at a file boundary and the rest is named
 NOT_SHOWN = [":(exclude,glob)**/" + p for p in (
     "*.kicad_*", "*.pdf", "*.png", "*.svg", "*.step", "*.wrl", "*.g[a-z][a-z0-9]", "*.gbr", "*.gbrjob", "*.drl",
@@ -198,6 +201,22 @@ def checks(number, timeout):
         time.sleep(5)
 
 
+def refresh_sections(root):
+    """Rebuild the ignored designs/*/report/build/ folders that new() copies. Never stops the script."""
+    cmd = "python report/build.py --all --html-only"
+    try:
+        r = subprocess.run([sys.executable, "report/build.py", "--all", "--html-only"], cwd=root, capture_output=True,
+                           text=True, encoding="utf-8", errors="replace", timeout=REFRESH_TIMEOUT)
+        err = (r.stdout + r.stderr).strip()[-1000:] if r.returncode else ""
+        failed = r.returncode != 0
+    except (OSError, subprocess.TimeoutExpired) as e:
+        failed, err = True, str(e)
+    if failed:
+        print(f"LEFT: the report build folders were not refreshed; run {cmd} in the main checkout\n{err}")
+    else:
+        print("report build folders refreshed")
+
+
 def merge(name, timeout):
     need_main()
     root = main_checkout()
@@ -235,16 +254,23 @@ def merge(name, timeout):
                 print("copied", dst.relative_to(root).as_posix())
         if git("worktree", "remove", str(wt), ok=True) is None:
             print(f"LEFT: {wt} could not be removed (a program or shell may be using it)")
+    current = False
     if git("branch", "--show-current") != "main":
         print("LEFT: the main checkout is not on main, so it was not brought up to date")
     elif git("merge", "-q", "--ff-only", "origin/main", ok=True) is None:
         print("LEFT: main could not be fast-forwarded (uncommitted changes in the way?)")
+    else:
+        current = True
     if git("merge-base", "--is-ancestor", name, "origin/main", ok=True) is None:
         print(f"LEFT: branch {name} has commits that are not in origin/main")
     elif git("branch", "-d", name, ok=True) is None:
         print(f"LEFT: local branch {name}")
     if git("ls-remote", "--heads", "origin", name) and git("push", "-q", "origin", "--delete", name, ok=True) is None:
         print(f"LEFT: branch {name} on GitHub")
+    if current:
+        refresh_sections(root)
+    else:
+        print("LEFT: the report build folders were not refreshed, because main is not up to date")
     print("main checkout:", git("log", "-1", "--format=%h %s"), "|", git("status", "--short") or "clean")
 
 
