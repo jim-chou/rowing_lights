@@ -1,24 +1,24 @@
 ---
 doc: ai-human-review
 scope: common
-updated: 2026-12-19
+updated: 2026-12-21
 human_version: "AI-Human Review.pdf"
 generator: "python report/review_summary.py"
 ---
 
 # AI-Human Review
 
-82 sessions, Dec 5, 11:11 am to Dec 19, 1:36 am, 2026
+86 sessions, Dec 5, 11:11 am to Dec 20, 9:29 am, 2026
 
-How Jim and the AI (Claude) worked together on the boat light boards: the major design changes, who waited for whom, and what the messages were for. Over the 15 days the AI worked a little less than it waited.
+How Jim and the AI (Claude) worked together on the boat light boards: the major design changes, who waited for whom, and what the messages were for. Over the 16 days the AI worked a little less than it waited.
 
 | What | Amount |
 | --- | --- |
-| AI working, Jim possibly waiting | 84.9 h |
-| AI waiting, in gaps under 2 hours | 95.1 h |
-| Longer breaks (35) | 146.4 h |
-| Typical AI turn / typical reply time | 43 s / 51 s |
-| Messages from Jim / AI turns | about 1,719 / 1,775 |
+| AI working, Jim possibly waiting | 86.3 h |
+| AI waiting, in gaps under 2 hours | 97.5 h |
+| Longer breaks (38) | 174.5 h |
+| Typical AI turn / typical reply time | 43 s / 52 s |
+| Messages from Jim / AI turns | about 1,744 / 1,807 |
 
 **Contents**
 
@@ -28,7 +28,7 @@ How Jim and the AI (Claude) worked together on the boat light boards: the major 
 
 Dates and times are when each change was saved to the project.
 
-**Idea** says where each change came from: Human means Jim specified it, AI means an AI review raised it and Jim approved it, and Joint means one side set the need or found the fault and the other chose the form. Fable 5.2 sorted them from the messages and records: 33 human, 5 AI, 29 joint. It is a judgement, and a few could go either way.
+**Idea** says where each change came from: Human means Jim specified it, AI means an AI review raised it and Jim approved it, and Joint means one side set the need or found the fault and the other chose the form. Fable 5.2 (and, for some rows added from Dec 17 to 19, Claude Sonnet 5.5) sorted them from the messages and records: 37 human, 5 AI, 33 joint. It is a judgement, and a few could go either way.
 
 ### First board (preliminary design)
 
@@ -85,8 +85,13 @@ Dates and times are when each change was saved to the project.
 | Dec 12, 10:46 pm | **Spare USB-C socket, labelled traces** | Human | |
 | Dec 13, 6:42 am | **3 mm charge LED between the sockets** | Human | |
 | Dec 14, 10:29 am | **One diode per USB socket** | Joint | An outside AI review found that two chargers plugged in at once would be joined, and suggested a note to fit only one. Jim asked for a fix instead, for two or three chargers (the third on the USB-B socket); each socket now feeds the board through its own Schottky diode. Quote: $136.96 for 10. |
+| Dec 16, 9:35 pm | **Pads for a 3 W white stern LED** (undone) | Human | Jim asked for unfitted pads for a Chanzon LED on the USB-C board. Undone at Jim's request 29 minutes later, at 10:04 pm. |
 | Dec 17, 4:36 pm | **Shortened USB-C board (shortusbc)** (archived) | Human | Jim asked for the RowKraft USB-C board cut to 99 mm, mostly by moving parts up from the bottom, and priced bare and assembled against the full-length board. Archived at 7:36 pm as a cost experiment, with its results in its archive. |
 | Dec 18, 10:31 am | **Fixes from the final Gemini review** | AI | The final ag-c review of the USB-C board led to D14, R5 and R6 moved clear of SW1's nut, a 0.5 W R1, SW2's pads taken off their nets, and port and starboard marks. Fable then checked the final reviews of all three designs. |
+| Dec 19, 11:21 pm | **Surface-mount LED alternative D113** | Joint | After a subagent search for surface-mount LEDs, Jim chose to add only D113; its rotation was confirmed against JLCPCB's footprint at 11:58 pm. |
+| Dec 19, 11:45 pm | **Through-hole and surface-mount builds in parallel** | Human | Jim asked for the RowKraft USB-C board to carry traces for both builds, keeping BT1, the switch and the USB sockets and giving every other part both footprints. Haiku subagents found the through-hole parts first. Separate render sets for the two builds. |
+| Dec 19, 11:54 pm | **JLCPCB files for the surface-mount build** | Human | Jim asked for the files with every part needed if all USB sockets were fitted. |
+| Dec 20, 7:29 am | **Cheaper surface-mount parts, builds without the LEDs** | Joint | Jim asked for a review of the surface-mount build to cut parts and cost. Four parts became JLCPCB Basic parts, and parts lists without the LEDs were added, with and without J1 and J3, both quoted at 7:42 am: from $43.71 for 10 boards (Economic, without J1 and J3). |
 
 ### Fourth board (updatedSimple)
 
@@ -108,6 +113,8 @@ Dates and times are when each change was saved to the project.
 | Dec 15, 10:57 am | **12 new whites on the bow/stern board** | Joint | Claude proposed 12 of the OSRAM white LED that JLCPCB and DigiKey both stock, in place of 24 of one that is obsolete at Mouser, and Jim agreed. Calculated: 9.1 hours on an aged cell. Quote: $154.54 for 10. |
 | Dec 15, 11:17 am | **LEDs level on the bow/stern board** | Human | Jim asked for red and green at the same heights, and the two faces' whites too. The greens and one face's whites moved to spare pads, so no copper changed. |
 | Dec 15, 11:09 pm | **Sealed switch in the US parts list** | Human | Jim asked for the sealed IP67 Omron D2VW-5L3-1HS as SW1 in the bowstern_smt US list, with the unsealed V-154-1C25 as its alternate. $15.80 a board for 10, up from $14.90 with the unsealed V-154. Its solder joints are to be coated by hand. |
+| Dec 16, 11:12 pm | **USB-B socket on the bow/stern board** | Joint | Jim asked for the empty USB-B place to be filled, with a corrosion-resistant socket JLCPCB stocks; Claude found the TE 292304-1, with a stainless steel shell and gold contacts. The quote for 10 rose from $154.54 to $180.69 with JLCPCB fitting it, so at 11:37 pm Jim went back to soldering it by hand: $154.88. |
+| Dec 16, 11:32 pm | **Side-by-side resistors staggered** | Human | Jim asked for no overlap and an evenly spaced right-hand column on the bow/stern board. The traces kept their routes, apart from small shifts. |
 
 ### Fifth board (powerOnly, a 12 V supply)
 
@@ -121,6 +128,7 @@ Dates and times are when each change was saved to the project.
 | Dec 19, 12:16 am | **Power button moved to the top edge** | Human | Jim asked for the switch closer to the top and the power labels under it. |
 | Dec 19, 12:30 am | **Green mask, lead-free HASL** | Human | White silkscreen and dark-on-light QR codes; quote, costs and notes updated. |
 | Dec 19, 12:19 am | **J2 placement corrected, rotation check** | Joint | Jim asked for placements to be checked in JLCPCB's 3D preview; J2 moved 1.14 mm in cpl.csv on four boards and `fab_check` now checks rotations. |
+| Dec 19, 7:29 am | **US parts moved to an Alternate column** | Joint | The AI asked whether to move the US parts in the powerOnly and bowstern_smt bom.csv to the Alternate column, so the main columns name the parts the schematic and JLCPCB use, and Jim approved. |
 
 ## Day by day
 
@@ -139,10 +147,11 @@ Dates and times are when each change was saved to the project.
 | Dec 13 | 175 | 7.6 h | 4.0 h | Models on the measured tube. updatedSimple: charger changed twice, LEDs moved to the bow edge, labels and QR codes, and a bow-or-stern board. Faster light and heat scripts, and every script given help, a version and timing. US board makers priced. |
 | Dec 14 | 116 | 10.0 h | 2.9 h | updatedSimple boards renamed and restamped, six stronger reds on the bow/stern board, an Antigravity consistency check. Outside reviews moved into each design's folder, four Gemini reviews checked and their fixes made, one diode per USB socket, boards re-quoted. Preliminary design archived. Second Gemini Neon reviews of three designs, RowKraft USB-C parts priced at Mouser, branches and sessions tidied, and the bow/stern board's jumper put on a standard header and moved up. In the evening, the updatedSimple labels reworded and moved, the jumper moved clear of the cell holder's peg hole, a report section for updatedSimple, a check that the report matches the design, worktrees and pull requests made the rule, and OSRAM red and green LEDs on the bow/stern board after another Neon review, and a Neon review of its white LEDs. |
 | Dec 15 | 43 | 2.9 h | 2.2 h | To 3:11 pm: a US parts list, 12 new white LEDs and level LED rows for the bow/stern board. A spring-pin study, then the powerOnly board drawn, laid out and given two switch designs. Text edits of schematics tested against past changes, and a script that makes them on a checked copy. The AI's rules and scripts put under version control. After 3:11 pm: the sealed IP67 switch in the bowstern_smt US list, conformal coating priced and dropped, and out-of-date outputs regenerated, with a fix to the fab script. |
-| Dec 16 | 60 | 3.4 h | 9.1 h | To 7:28 pm: powerOnly redrawn and laid out again around a power-bank chip, with a measured 12 V light in its notes. Outside reviews made cheaper after suggestions from Gemini: a script checks the fab files, and briefs cover only what changed. RowKraft gerbers made again, a price mismatch cleared up, two questions about switches, and a RowKraft section with pictures and schematics in the design report. |
+| Dec 16 | 60 | 3.4 h | 9.1 h | powerOnly redrawn and laid out again around a power-bank chip, with a measured 12 V light in its notes, and quoted. Outside reviews made cheaper after suggestions from Gemini: a script checks the fab files, and briefs cover only what changed. RowKraft: gerbers made again, a report section with pictures and schematics, a 1,200 mAh cell chosen after a search of US and other sellers, and pads for a 3 W stern LED added and taken out. JLCPCB cost tables for every design in the report. In the late evening, the bow/stern board got its USB-B socket and staggered resistors and was quoted twice. Just before midnight, Jim asked for the 18650 board's top end to match the bow/stern board. |
 | Dec 17 | 11 | 4.5 h | 5.8 h | Shortened USB-C board made, quoted bare and assembled, then archived as a cost experiment. Gemini reviews of bowstern_smt, d18650 and the RowKraft USB-C board run in sequence, stopped by the quota and retried after resets. |
 | Dec 18 | 23 | 1.3 h | 7.9 h | Fable checked the Gemini reviews; the RowKraft USB-C fixes were made. Brighter red, green and white LEDs priced against the 8 hour runtime, with renders. Open issues listed, DO-1 and DO-16 accepted as unmet and an opaque-tape study added. powerOnly: single-sided check, capacitors swapped to Basic parts and quoted. |
-| Dec 19 (to 1:36 am) | 14 | 1.0 h | 0.5 h | powerOnly power button moved up, green board with lead-free HASL, J2 placement corrected against JLCPCB's preview. Faster report rebuilds (compiled renders, parallel panels, shared cache), an assembly section for each active design (finishing an assembled board, and assembling an empty PCB), US sources for the bare-board lists, and notes brought in line with the BOMs. |
+| Dec 19 | 34 | 1.9 h | 1.1 h | powerOnly power button moved up, green board with lead-free HASL, J2 placement corrected against JLCPCB's preview. Faster report rebuilds (compiled renders, parallel panels, shared cache), an assembly section for each active design (finishing an assembled board, and assembling an empty PCB), US sources for the bare-board lists, and notes brought in line with the BOMs. Late evening: RowKraft USB-C board given parallel through-hole and surface-mount builds, D113 added, separate renders and JLCPCB files for the surface-mount build. |
+| Dec 20 | 5 | 0.6 h | 1.8 h | To 9:29 am: the RowKraft USB-C surface-mount build quoted and D113 checked, cheaper parts and builds without the LEDs quoted, a search for brighter LEDs asked for, and the price tables and design report checked and corrected. |
 
 ## What the messages were for
 
@@ -150,30 +159,30 @@ One goal per message, sorted by the AI after reading them, so the split is appro
 
 | Goal | Messages |
 | --- | --- |
-| Decisions and approvals | 315 |
+| Decisions and approvals | 319 |
 | Tools and housekeeping | 228 |
-| Questions | 177 |
-| Layout and looks | 161 |
-| Documents, report, pictures | 160 |
-| New needs | 157 |
+| Questions | 179 |
+| Layout and looks | 162 |
+| Documents, report, pictures | 161 |
+| New needs | 165 |
 | Unblocking the AI | 145 |
-| Cost and parts | 142 |
-| Checks and reviews | 131 |
-| Corrections and undo | 103 |
+| Cost and parts | 145 |
+| Checks and reviews | 135 |
+| Corrections and undo | 105 |
 
 ## What the design changes aimed at
 
 - **Use on the water:** brightness and range, 6 to 8 hours of runtime, water, heat in the tube, and fit as a drop-in for the RowKraft board.
 - **Layout:** readable, centred labels with clear space around them, parts kept off the long edges, charge lights easy to see, shorter routes, and the same look on both sides.
 - **Cost:** standard JLCPCB parts and fewer part numbers.
-- Over the week the top goal moved from unblocking the AI (Dec 5 to 7), to decisions and documents (Dec 8 to 9), to new needs (Dec 10), to tools and checks (Dec 11), to tools, decisions and photos and measurements for the RowKraft board (Dec 12), to layout and looks, the labels and QR codes of the updatedSimple boards (Dec 13), to tools and housekeeping: branches, pull requests and sessions (Dec 14), back to new needs, the 12 V supply board (Dec 15), to decisions on a quiet day (Dec 16), then to unblocking the AI after the Gemini quota ran out (Dec 17 to 18), and to tools and documents: faster report builds and assembly sections (Dec 19).
+- Over the week the top goal moved from unblocking the AI (Dec 5 to 7), to decisions and documents (Dec 8 to 9), to new needs (Dec 10), to tools and checks (Dec 11), to tools, decisions and photos and measurements for the RowKraft board (Dec 12), to layout and looks, the labels and QR codes of the updatedSimple boards (Dec 13), to tools and housekeeping: branches, pull requests and sessions (Dec 14), back to new needs, the 12 V supply board (Dec 15), to cost and parts: cells, sockets and quotes (Dec 16), to unblocking the AI after the Gemini quota ran out (Dec 17 to 18), to tools and documents: faster report builds and assembly sections (Dec 19), and then to cost and parts again (Dec 20).
 
 ## Where Jim waited
 
-- Most turns were short: 1,023 took under a minute. But 254 turns of 5 minutes or more took 65.6 of the 84.9 hours.
+- Most turns were short: 1,039 took under a minute. But 260 turns of 5 minutes or more took 66.5 of the 86.3 hours.
 - The longest were an earlier update of this review, started by the idle hook at 12:52 pm on Dec 14 (319 min), the brightness and jumper study (108 min), turning the layout round (101 min), one on the evening of Dec 13 (94 min), matching the RowKraft switch model to the photos (83 min, in a side session) and one on Dec 6 (79 min).
 - Up to Dec 11, Jim was probably present for 24 to 33 of those hours, judged by how soon they replied.
-- 433 messages were sent while the AI was still working in some session.
+- 439 messages were sent while the AI was still working in some session.
 
 ## What held the AI up
 
@@ -186,7 +195,7 @@ Counted in the main session up to Dec 11, apart from the approval cards and ques
 | Restarts | 2 | 6.9 | Includes a night |
 | Sign-ins and browser | 8 | 6.7 | Includes a night |
 | Locked screen | 12 | 5.8 | 1.0 h without the night |
-| Approval cards and questions | 130 | 6.3 | Inside the AI's working time |
+| Approval cards and questions | 137 | 7.2 | Inside the AI's working time |
 | Commit signing | 5 | 0.1 |  |
 
 ## What would save the most time
@@ -200,4 +209,4 @@ Counted in the main session up to Dec 11, apart from the approval cards and ques
 
 ## How it was measured
 
-From the time stamps in the histories of all 82 sessions of the project (only the main session before Dec 13). Sessions can run at once: AI working time is the time when any session was working, and waiting is the time when none was, so nothing is counted twice. A gap counts as waiting even if Jim was reading, testing or doing KiCad work. Briefs one session wrote to start another are not counted as Jim's messages. Up to Dec 11, about 2.7 h of the gaps had helper agents running.
+From the time stamps in the histories of all 86 sessions of the project (only the main session before Dec 13). Sessions can run at once: AI working time is the time when any session was working, and waiting is the time when none was, so nothing is counted twice. A gap counts as waiting even if Jim was reading, testing or doing KiCad work. Briefs one session wrote to start another are not counted as Jim's messages. Up to Dec 11, about 2.7 h of the gaps had helper agents running.
