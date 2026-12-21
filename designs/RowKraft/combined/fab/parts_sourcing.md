@@ -98,7 +98,7 @@ Prices at the quantity needed, before tariff, shipping and tax. Rows marked * ar
 Also found and not used:
 - **LCSC** (China): the TOGIALED white C331025 (about $0.064 at 100) and the UNI-ROYAL resistors are much cheaper, but an LCSC order adds about $20 or more of international shipping and US duty of 35 % or more, and the Cree LEDs and the cell are not there. Not worth a separate order for these quantities.
 - **TME** (Poland): cheaper capacitors, switches and resistors (for example SW1 at $2.72), but international shipping and duty; not priced as a plan.
-- **Mouser** does not carry the Jauch cell. Its TinyCircuits ASR00012 (1000 mAh, $9.95 + 38 % tariff) is 40 x 30 x 8 mm with a JST connector, not a drop-in for the 52 x 35 x 5.8 mm wire-lead cell.
+- **Mouser** does not carry the Jauch cell. Its TinyCircuits ASR00012 (1000 mAh, $9.95 + 38 % tariff) is 50.8 x 33.5 x 5.9 mm (DigiKey's listing, read 2026-12-21) with a JST SH connector: about the size of the 52 x 35 x 5.8 mm wire-lead cell, but not a drop-in, because its plug has to be cut off.
 - Newark carries U1, the capacitor, R2 and the white LED at about Mouser's prices, but adds a $5 shipping charge without saving anything.
 
 ## Assumptions and limits
