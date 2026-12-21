@@ -44,7 +44,6 @@ from models import run  # noqa: E402
 # Ratings of the fitted part, Changjiang FXL0630-2R2-M (JLCPCB's listing of C167218). The DigiKey equivalent, Sumida
 # 0630CDMCCDS-2R2MC, is guaranteed 10.5 A at 30 % less inductance and rated 9.3 A for heating.
 ISAT, IHEAT = 10.0, 9.3        # the lower of the two parts for each
-R_L1 = 0.015                   # both parts, maximum
 P_FIXED, R_LOSS = 0.3, 0.045   # losses as in power_path.py: 92 % at 12 V, 1.5 A from 3.7 V (datasheet)
 TRIP = 3.2                     # A, each cell's protector, typical
 
@@ -108,8 +107,8 @@ def simulate(p, vbat, vo, f, amps, charging=False):
         mean = np.trapezoid(il, t) / span
         half = t > t[0] + span / 2
         drift = np.trapezoid(il[half], t[half]) / (t[half][-1] - t[half][0]) - mean
-        return {"got": -mean if charging else np.trapezoid(io, t) / span, "mean": mean, "rms": float(np.sqrt(np.trapezoid(il**2, t) / span)),
-                "max": il.max(), "min": il.min(), "drift": drift}
+        return {"got": -mean if charging else np.trapezoid(io, t) / span, "mean": mean,
+                "rms": float(np.sqrt(np.trapezoid(il**2, t) / span)), "max": il.max(), "min": il.min(), "drift": drift}
 
     d0, d1 = d, d + 0.002
     r0, r1 = once(d0), once(d1)
@@ -157,7 +156,8 @@ def main(rec):
             row = add("overload, at the chip's shut-off", corner, p, vbat, p["vout"], p["f_boost"],
                       OVERLOAD[corner] + P_FIXED / p["vout"])
             row["cells_over_protector_limit"] = bool(row["mean_A"] > 2 * TRIP)
-        # Buck from the highest charger voltage tried in power_path.py (more ripple than from less), at the most power_path.py found and the chip's own most
+        # Buck from the highest charger voltage tried in power_path.py (more ripple than from less), at the
+        # most current that script found and the chip's own most
         for name, amps in (("charging, most simulated", 1.45), ("charging, the chip's own limit", 5.0)):
             row = add(name, corner, p, 3.7, 5.25, p["f_buck"], amps, charging=True)
             must(f"{name}, {corner}: peak below {ISAT} A", row["peak_A"] < ISAT)
