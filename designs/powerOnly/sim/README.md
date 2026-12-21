@@ -85,13 +85,13 @@ Three capacitors plus 0.2 uF (C11, C18), in uF. Nominal is 66.2.
 | | Samsung 3.0 V | 3.7 V | 4.2 V | Murata 3.0 V | 3.7 V | 4.2 V |
 | --- | --- | --- | --- | --- | --- | --- |
 | Typical, DC bias only | 43.8 | 38.1 | 34.6 | 40.3 | 34.1 | 29.8 |
-| Bias, tolerance, temperature and ageing together | 27.9 | 24.3 | 22.1 | 23.6 | 20.0 | 17.5 |
+| Bias, tolerance, temperature and ageing together | 25.7 | 22.4 | 20.3 | 23.6 | 20.0 | 17.5 |
 
-Each factor on its own, at 4.2 V:
+Each factor on its own, applied to the typical figure at 4.2 V:
 
 | Factor | Figure used | Samsung | Murata |
 | --- | --- | --- | --- |
-| Tolerance | -20 % | 30.1 | 23.9 |
+| Tolerance | -20 % | 27.7 | 23.9 |
 | Temperature | -15 % (X5R, -55 to 85 C) | 29.4 | 25.4 |
 | Ageing | -14 %: 7 % per tenfold in time, 1,000 h to 10 years | 29.8 | 25.7 |
 
@@ -107,7 +107,7 @@ A check by hand, taking L1's ripple current from `results_inductor.json`, all of
 | Ripple, peak to peak | Samsung | Murata |
 | --- | --- | --- |
 | Typical capacitance | 80 mV | 95 mV |
-| Every loss above, small ripple included (17.1 and 13.5 uF) | 160 mV | 200 mV |
+| Every loss above, small ripple included (15.7 and 13.5 uF) | 170 mV | 200 mV |
 
 - The datasheet gives no limit for ripple on VBAT. At 3 to 4.2 V, 0.2 V peak to peak is within 0.1 V either side.
 - **Ripple current** is 1.65 A rms in all, 0.55 A each if shared equally. Neither maker gives a single rating; their heating curves show under 2 C at 1 A.
