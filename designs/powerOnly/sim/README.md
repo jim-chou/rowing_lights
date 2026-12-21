@@ -76,7 +76,7 @@ Each capacitor, typical, at 25 C, in uF (22 nominal):
 | Murata | 13.4 | 11.3 | 9.9 |
 
 - **Samsung:** [Component Library](https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL21A226MAQNNN) curve for this part (120 Hz, 0.5 V rms), values interpolated between its points. It gives 20.2 uF at 0 V.
-- **Murata:** the DC bias chart in Murata's data sheet for GRM219R61C226ME15 (dated 10/11/2020, [copy at Farnell](https://www.farnell.com/datasheets/3158772.pdf)), read off the graph, to about 0.5 uF, and applied to 22 uF. It is a typical curve, and the sheet says its charts may show another part number with the same characteristics. Murata's current online tool was not used: it needs its licence accepted.
+- **Murata:** the DC bias chart in Murata's data sheet for GRM219R61C226ME15 (dated 10/11/2020, [copy at Farnell](https://www.farnell.com/datasheets/3158772.pdf)), read off the graph, to about 0.5 uF, and applied to the nominal 22 uF (the Samsung curve starts 8 % below nominal, so this may flatter the Murata). It is a typical curve, and the sheet says its charts may show another part number with the same characteristics. Murata's current online tool was not used: it needs its licence accepted.
 
 ### The bank on VBAT
 
@@ -95,14 +95,14 @@ Each factor on its own, at 4.2 V:
 | Temperature | -15 % (X5R, -55 to 85 C) | 29.4 | 25.4 |
 | Ageing | -14 %: 7 % per tenfold in time, 1,000 h to 10 years | 29.8 | 25.7 |
 
-- **Ageing** is not published for either part. 7 % is the top of the 3 to 7 % reported for X5R ([EDN](https://www.edn.com/class-2-ceramic-capacitors-can-you-trust-them/)). Soldering resets it.
+- **Ageing:** no rate was found for either part. 7 % is the top of the 3 to 7 % reported for X5R ([EDN](https://www.edn.com/class-2-ceramic-capacitors-can-you-trust-them/)). Soldering resets it.
 - **Temperature:** the 15 % limit is defined without DC bias, so under bias it could be a little more.
-- **Small ripple** lowers it further. At the ripple here (well under 0.1 V rms) both makers' curves give about 23 % less than at 0.5 V rms, measured at 0 V bias. The size under bias is not published. It is left out of the tables and included in the worst ripple below.
+- **Small ripple** lowers it further. At the ripple here (well under 0.1 V rms) both makers' curves give up to about 23 % less than at 0.5 V rms, measured at 0 V bias. The size under bias is not published. It is left out of the tables and included in the worst ripple below.
 - **The reference parts** are not named, so their curve is unknown. Parts like them lose capacitance the same way, so the chip maker's circuit does not have 66 uF at 4 V either. Its 10 % tolerance is tighter than ours.
 
 ### Ripple on VBAT
 
-A check by hand, taking L1's ripple current from `results_inductor.json`, all of it into these capacitors (the cells take some, so this is high): dV = I / (8 f C), plus ESR (about 3 mohm each at 300 kHz). The highest within the 0.4 A limit is 5.7 A peak to peak, at 4.2 V with L1 20 % low and 280 kHz.
+A check by hand, taking L1's ripple current from `results_inductor.json`, all of it into these capacitors (the cells take some, so this is high): dV = I / (8 f C), plus ESR (3 to 4 mohm each at 300 kHz). The highest within the 0.4 A limit is 5.7 A peak to peak, at 4.2 V with L1 20 % low and 280 kHz.
 
 | Ripple, peak to peak | Samsung | Murata |
 | --- | --- | --- |
