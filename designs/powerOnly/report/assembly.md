@@ -11,7 +11,7 @@ One board, rev B, quoted at JLCPCB on 2026-12-19 with Economic assembly, parts o
 | Cable plug | 1 | JST PH 2-way housing, mates with J4 | JST PHR-2 | [455-1165-ND](https://www.digikey.com/en/products/detail/jst-sales-america-inc/PHR-2/608607) |
 | Cable contacts | 2 | JST PH crimp socket, 24 to 30 AWG | JST SPH-002T-P0.5S | [455-1127-1000-ND](https://www.digikey.com/en/products/detail/jst-sales-america-inc/SPH-002T-P0-5S/26215556), strip of 1000 only |
 
-Looked up 2026-12-19: all in stock at DigiKey. One board: BT1 $6.35 ($5.62 each at 10), cells $7.88 for two (Li-ion Wholesale's marked-down price of 2026-12-09, not checked today), housing $0.10, contacts $34.75 for the strip of 1000. The cable plug and contacts are not in the repository's parts lists: they are JST's mating parts for J4. The cable itself (wire, length, the seal through the cap) and the 12 V light (Amazon B07WSBFBH8, the one measured) are not recorded beyond "soft two-wire, silicone, stranded".
+Looked up 2026-12-19: every DigiKey row in stock. One board: BT1 $6.35 ($5.62 each at 10), cells $7.88 for two (Li-ion Wholesale's marked-down price of 2026-12-09, not checked today), housing $0.10, contacts $34.75 for the strip of 1000. The cable plug and contacts are not in the repository's parts lists: they are JST's mating parts for J4. The cable itself (wire, length, the seal through the cap) and the 12 V light (Amazon B07WSBFBH8, the one measured) are not recorded beyond "soft two-wire, silicone, stranded".
 
 - **Tools:** soldering iron, crimp tool for JST PH contacts, multimeter, a 5 V USB-C charger.
 - **BT1:** set the holder on the battery face, flat, with its pins through the board, and solder the pins on the USB face. The silkscreen marks which end takes the cells' + ("+ TO THIS END"). Screws or glue for the holder are not recorded.
@@ -67,7 +67,7 @@ All parts go on the USB face except BT1. The cells and the cable parts are in th
 
 Looked up 2026-12-19: every DigiKey row in stock at DigiKey (the Murata capacitor 3,255, the Sumida inductor 61,429). The five chips still from LCSC (U1, U2, U3, U4, U6) have no US source; they are in stock in the local copy of JLCPCB's parts list, not checked on LCSC today. One board at quantity-1 prices: about $29.70 at DigiKey (U5 alone is $4.72, BT1 $6.35, C6 C9 C10 $1.08, L1 $0.72) plus under $2.16 for the five LCSC chips, so about $32 before shipping, the cells and the cable parts.
 
-The two equivalents are not yet built. C6, C9 and C10 sit on VBAT, which never exceeds 4.2 V, so the 16 V rating is enough; their capacitance left at 4 V (DC bias) has not been checked against what the IP5356M needs. The Sumida inductor has the same value, a 15 mOhm maximum resistance and 10.5 A saturation, against the simulated 5 A peak; its 9.3 A heating rating is a little under the Changjiang part's 9.5 A, and its terminals fit inside the board's pads, but its own recommended land pattern was not compared with the footprint.
+The two equivalents are not yet built. C6, C9 and C10 sit on VBAT, which never exceeds 4.2 V, so the 16 V rating is enough; their capacitance at 4 V has not been checked against the IP5356M's needs. The Sumida inductor has the same value, a 15 mOhm maximum resistance and 10.5 A saturation (its peak current here has not been simulated). Its 9.3 A heating rating is a little under the Changjiang part's 9.5 A, and its terminals fit inside the board's pads, but its own recommended land pattern was not compared with the footprint.
 
 - **Tools:** fine-tip iron, hot-air station or hot plate, solder paste, flux, tweezers, magnifier. A paste stencil was quoted with JLCPCB's assembly ($1.55); one for a bare board has not been quoted.
 - **U1 first:** QFN-40 at 0.5 mm pitch with a 4.6 mm pad underneath. It cannot be done with an iron alone: paste on the pads and the centre pad, place it by the pin-1 mark, and reflow with hot air or a hot plate. Check the pins for bridges with the magnifier and clear them with flux and the iron.
@@ -75,6 +75,6 @@ The two equivalents are not yet built. C6, C9 and C10 sit on VBAT, which never e
 - **Then the small parts:** Q2 (SOT-523, the smallest), U5, U2, U3, U6, U7 and Q1, each by its pin-1 mark; then TH1 (0603), the 0805 resistors and capacitors, the 1206 capacitors and R2.
 - **Polarized parts:** D1, D26 and D55 by the cathode band; D2 to D5 by their marks. D2 and D4 face one way and D3 and D5 the other, as drawn on the board: follow each footprint's mark, not the neighbour's.
 - **Then the larger parts:** F1, F2 and L1 (not polarized), then J2 (its pins and its through-hole tabs), SW1 and J4 (through-hole, pin 1 is +).
-- **BT1 last,** on the battery face, soldered from the USB face. Coat round SW1 and U5 as in the finishing steps.
+- **BT1 last,** on the battery face, soldered from the USB face. Coat round SW1 and U5 as above.
 - **Checks before cells:** look for bridges at U1, U4 and the USB-C socket, and measure that VBUS, the cell nets and J4's + are not shorted to ground. The expected resistances are not recorded.
-- **First power-up:** as in the finishing steps above: cells by the + mark, a charger once to wake U1, then SW1 and 11.6 to 12.4 V at J4 under a load above about 60 mA.
+- **First power-up:** as above: cells by the + mark, a charger once to wake U1, then SW1 and 11.6 to 12.4 V at J4 under a load above about 60 mA.

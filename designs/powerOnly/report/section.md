@@ -22,7 +22,7 @@ Left, the USB face: the power button is at the top left, close to the top edge a
 - **Run time:** about {{run.w30.two}} hours on two cells for the 3 W light measured below, {{run.w30.one}} on one.
 - **Charging:** USB-C, about 5 to 9 hours for both cells depending on the charger and cable, with the cap off and the light off.
 - **Switch:** a sealed (IP67) push button facing up from the board. One press turns the light on, the next turns it off. The cap does not work it: switch on, then screw the cap on.
-- **Connection:** a soft cable from the light plugs into the board. It has enough slack to twist about two turns as the cap screws on.
+- **Connection:** a soft cable from the light plugs into the board. It needs enough slack to twist about two turns as the cap screws on; the cable has not been chosen or tried.
 - **Test first:** that the power-bank chip (U1, IP5356M) and the trigger chip that asks it for 12 V (U4, CH224A) agree on 12 V. The simulation takes it for granted, and if they do not, the light stays off.
 
 ## How it works
@@ -67,9 +67,9 @@ For a light that takes constant power, with two 3350 mAh cells, ±15%:
 | 1.5 W | {{run.w15.two}} h | {{run.w15.one}} h |
 | 3.0 W | {{run.w30.two}} h | {{run.w30.one}} h |
 | 3.5 W | {{run.w35.two}} h | {{run.w35.one}} h |
-| 5.0 W | {{run.w50.two}} h | {{run.w50.one}} h, above the one-cell limit |
+| 5.0 W | {{run.w50.two}} h, just above the 0.4 A limit | {{run.w50.one}} h, above the one-cell limit |
 
-The chip is taken to pass on about {{run.w30.eff}}% of the cells' energy at 3 W. That is calculated from its datasheet, not measured.
+The chip is taken to pass on about {{run.w30.eff}}% of the cells' energy at 3 W. That comes from a simple loss estimate matched to its datasheet, not from a measurement.
 
 ## Simulation
 
@@ -86,7 +86,9 @@ The chip is taken to pass on about {{run.w30.eff}}% of the cells' energy at 3 W.
 - **Small lights.** Below about 1 W the chip may take the light for nothing connected and turn off.
 - **Reversed cell.** A reversed cell beside a good one puts about −8 V on a protector rated to −6 V. The fuses limit what follows. To be tested on the bench.
 - **Unequal cells.** Two cells 0.3 V apart push about 1 A into each other when fitted. Fit a matched pair, within 0.1 V.
-- **The light and the cap.** The light's start-up surge, the seal where the cable passes through the cap, the cable's life, and keeping the light pointed forward on a screw cap are all open.
+- **The light and the cap.** The light's start-up surge, the seal where the cable passes through the cap, the cable's slack and life, and keeping the light pointed forward on a screw cap are all open.
+- **Radio noise.** Noise from the 350 kHz converter along the cap cable has not been looked at.
+- **Chip version.** What the suffix of the power-bank chip's part number (IP5356M_LBZ_CB) means is not known.
 - **Moisture.** The button is sealed but the board is not. A wet path from its pad to ground could act as a press, so the board needs coating round SW1 and U5.
 - **Fit.** The two cells fit the tube on paper, with about 5 mm to spare. It has not been tried.
 

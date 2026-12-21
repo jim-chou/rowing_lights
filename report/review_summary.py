@@ -20,7 +20,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -153,7 +153,7 @@ def build_one(src, browser):
     out = re.sub(r"`([^`]+)`", lambda m: f"<code>{m.group(1)}</code>", out)
     out = re.sub(r"<td>(%s)</td>" % "|".join(STATUSES),
                  lambda m: f'<td class="st st-{m.group(1).lower()}">{m.group(1)}</td>', out)
-    out = out.replace("<table><thead><tr><th>ID</th>", '<table class="rec"><thead><tr><th>ID</th>')
+    out = re.sub(r'<table(?: class="long")?>(?=<thead><tr><th>ID</th>)', '<table class="rec">', out)
     scope = src.parent.name if src.parent.name != "review" else src.parent.parent.name
     html_out = HERE / "build" / f"review_summary_{scope}.html"
     html_out.parent.mkdir(exist_ok=True)

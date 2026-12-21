@@ -12,7 +12,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.2.3"
+VERSION = "0.2.4"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -55,7 +55,7 @@ def prepare(ctx, out):
     out_v = sorted({f"{x['J4_V_at_1.45_s']:.1f}" for x in w3})
     ctx["sw"] = {"out": " to ".join(out_v), "peak": f"{max(x['peak_A_from_VBUS'] for x in w3):.1f}"}
     amps = [x["cells_A"] for x in r["charging"] if x["charger_V"] >= 5.1]
-    ctx["chg"] = {"low": f"{min(amps):.1f}", "high": f"{max(amps):.1f}"}
+    ctx["chg"] = {"low": f"{min(amps):.1f}", "high": f"{max(amps):.2f}"}
 
 
 def summary(ctx):

@@ -1,5 +1,5 @@
 {
- "pdf": "c855328ecb2203af1a9d658b8c31c1281854a450",
+ "pdf": "d755996cd58fa013c61de4aaa02ab5834f2e0c8d",
  "designs": {
   "d18650": {
    "designs/d18650/combined/board.json": "2aa24f931d6fba3a4869b12c73a3f359ebd2478b",
@@ -60,8 +60,8 @@
    "designs/updatedSimple/bowstern_smt/kicad/updatedSimple.kicad_sch": "d24c6a8e9d157b3d4579dbdd2ead8c9b68e55a4f",
    "designs/updatedSimple/design.json": "2590494f44aa152ccc592ecb920a26b9e38a626a",
    "designs/updatedSimple/report/build_section.py": "0f3794493f613cede41f71caba9a9ed736994c66",
-   "designs/updatedSimple/report/section.md": "2ca0b5fb4fe650ca9d71c5b787378f59fcfaf71c",
-   "designs/updatedSimple/review/REVIEWS.md": "09543bae53fc432b9e3def63369754d2f013965f",
+   "designs/updatedSimple/report/section.md": "fe0e8d8a8ff2262092621147416ba344a0e3197b",
+   "designs/updatedSimple/review/REVIEWS.md": "5db61dd2a59e0bdb691da4487d67246c4c88dd4c",
    "designs/updatedSimple/sim/results_runtime.json": "7cee177cefd681921d51fc3ab825b2ef2f62b33e"
   },
   "powerOnly": {
@@ -74,8 +74,8 @@
    "designs/powerOnly/board/kicad/powerOnly.kicad_pcb": "7d9e40db206cfa7a9fd32131d5f805b774316825",
    "designs/powerOnly/board/kicad/powerOnly.kicad_sch": "a6af3d2bff3746333f0a24692fd9e48249e1a1b5",
    "designs/powerOnly/design.json": "ebe81a84a935beaf936fdb9a805564a9e705552d",
-   "designs/powerOnly/report/build_section.py": "a226fa2cca1c55d8551d09b1cd749c1523871670",
-   "designs/powerOnly/report/section.md": "5044183f0b805ab799f0735c640808f6c57c316a",
+   "designs/powerOnly/report/build_section.py": "bb6d142df2492b793c4b619730b35cfab1eda3ed",
+   "designs/powerOnly/report/section.md": "8fabe3ec91c6f87b35c398978804f16fda64284d",
    "designs/powerOnly/sim/results_models.json": "3c15aeca7892d496ca3373629c7c7cb509133fd0",
    "designs/powerOnly/sim/results_power_path.json": "a0fe47892b41d1fb1376d8664e8f9269ed98b113"
   },
@@ -129,7 +129,7 @@
    "designs/RowKraft/combined_usbc/kicad/wired.png": "0d7694311a46516ae3bb65c9ad003333e5e8ef09",
    "designs/RowKraft/design.json": "e09eaf160043c443df1502b68745d319d5816e38",
    "designs/RowKraft/report/build_section.py": "f93dc400d62f0d4315f3a81ec83271d91de0271d",
-   "designs/RowKraft/report/section.md": "e81ce8d16a403450199e055a5ca52b65cf8489c6"
+   "designs/RowKraft/report/section.md": "42c80043daf15c1f9af07d305618029f16e2e960"
   }
  }
 }

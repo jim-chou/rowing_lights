@@ -20,6 +20,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
+LONG_ROWS, LONG_CHARS = 12, 2000  # a table past either may break across pages, between rows
+
+
 def slug(text):
     s = re.sub(r"<[^>]+>", "", text).lower()
     s = re.sub(r"[^a-z0-9 -]", "", s).strip()
@@ -90,15 +93,19 @@ class Converter:
         out, para, i = [], [], 0
         state = {"byline": False, "title_done": not self.title_first}
 
-        def keep_with_next(block):
-            """Append block, pulling a preceding heading and short lead-in onto its page."""
+        def keep_with_next(block, long=False):
+            """Append block, pulling a preceding heading and short lead-in onto its page.
+            A long block may break across pages; its lead stays with its start."""
             lead = []
             while out and len(lead) < 2 and (re.match(r"<h[234] ", out[-1]) or
                                              (out[-1].startswith("<p>") and len(out[-1]) < 260)):
                 lead.insert(0, out.pop())
                 if lead[0].startswith("<h"):
                     break
-            out.append(f'<div class="keep">{"".join(lead)}{block}</div>' if lead else block)
+            if long and lead:
+                out.append(f'<div class="keep lead">{"".join(lead)}</div>{block}')
+            else:
+                out.append(f'<div class="keep">{"".join(lead)}{block}</div>' if lead else block)
 
         def flush():
             nonlocal para
@@ -109,7 +116,7 @@ class Converter:
             if re.fullmatch(r"(!\[[^\]]*\]\([^)]+\)\s*)+", text):
                 imgs = re.findall(r"!\[[^\]]*\]\([^)]+\)", text)
                 if len(imgs) == 1 and imgs[0].split("(")[1].rstrip(")").endswith(".json"):
-                    out.append(f"<figure>{self.inline(text)}</figure>")
+                    keep_with_next(f"<figure>{self.inline(text)}</figure>")
                 else:
                     n = min(len(imgs), 4)
                     keep_with_next(f'<div class="images n{n}">{"".join(self.inline(x) for x in imgs)}</div>')
@@ -141,9 +148,10 @@ class Converter:
                     rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")])
                     i += 1
                 head, body = rows[0], [r for r in rows[1:] if not all(re.fullmatch(r":?-+:?", c) for c in r)]
-                t = "<table><thead><tr>" + "".join(f"<th>{self.inline(c)}</th>" for c in head) + "</tr></thead><tbody>"
+                long = len(body) > LONG_ROWS or sum(len(c) for r in body for c in r) > LONG_CHARS
+                t = ('<table class="long">' if long else "<table>") + "<thead><tr>" + "".join(f"<th>{self.inline(c)}</th>" for c in head) + "</tr></thead><tbody>"
                 t += "".join("<tr>" + "".join(f"<td>{self.inline(c)}</td>" for c in r) + "</tr>" for r in body)
-                keep_with_next(t + "</tbody></table>")
+                keep_with_next(t + "</tbody></table>", long)
                 continue
             elif s.startswith("- "):
                 flush()
