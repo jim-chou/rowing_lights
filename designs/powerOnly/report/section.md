@@ -1,7 +1,7 @@
 <!--
 The powerOnly design's section of "Boat Light Design Report.pdf". Edit this file, then run:
     python report/build.py --design powerOnly
-The {{...}} values come from sim/results_power_path.json and the board file, through build_section.py.
+The {{...}} values come from sim/results_power_path.json, sim/results_inductor.json and the board file, through build_section.py.
 The fuller notes are in ../README.md. Supported Markdown: see report/mdconv.py.
 -->
 
@@ -75,6 +75,7 @@ The chip is taken to pass on about {{run.w30.eff}}% of the cells' energy at 3 W.
 
 - **Switch-on:** with a 3 W light of either kind, the light's socket stays at 0 V while the supply is at 5 V, then comes on once and settles at {{sw.out}} V. It does the same from full and nearly empty cells, and with the parts at their tolerance limits.
 - **Surge:** {{sw.peak}} A at most for a 3 W light with 22 µF at its input. The chip's limit is at least 1.7 A.
+- **Inductor:** its current peaks at {{ind.w3}} A with a 3 W light and {{ind.limit}} A at the 0.4 A limit, with every part at its worst. The part is rated {{ind.sat}} A. A lasting overload with nearly empty cells could pass that, up to about {{ind.over}} A, until the cells' protectors or the chip turn off.
 - **Charging:** {{chg.low}} to {{chg.high}} A into the cells from chargers of 5.1 to 5.25 V. The chip cuts back as its input sags; how sharply is assumed.
 - **Not covered:** the USB messages by which the two chips agree on 12 V.
 
