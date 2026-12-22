@@ -1,5 +1,7 @@
 # JLCPCB quote, updatedSimple surface-mount variant
 
+**Gerbers since 2026-12-21 (silkscreen cleanup):** made again from commit b6abaec, with the printing tidied on both faces. Only the two silkscreen layers changed; copper, mask, paste, outline and holes are the same, and so are `bom.csv` and `cpl.csv`. The files quoted below are older. The price should not change, so the board was not quoted again: upload the gerbers in `jlcpcb/` for an order.
+
 **`cpl.csv` corrected (2026-12-19):** J2 (USB-C socket, C5246813) moved from Y -53.35 to **-54.49**. JLCPCB's model of it has its reference point 1.14 mm from KiCad's, so the old row put the contacts 1.14 mm off their pads (found on powerOnly, 2026-12-18; here by `fab_check.py`, which now compares JLCPCB's library pads with the board's). Every other IC, connector and polarized part is turned and placed right. J2's new row is the same as on updatedSimple's `bow`, where JLCPCB's preview of 2026-12-19 showed the contacts on their pads and the mouth flush with the top edge. The quotes below were made with the old row; no price depends on it. Not requoted.
 
 ## 2026-12-14 10:43, assembly, 10 boards, the board as it is now (TP4056, OSRAM red, 2835 green, mode jumpers, J2's own diode, VBUS clamp)
