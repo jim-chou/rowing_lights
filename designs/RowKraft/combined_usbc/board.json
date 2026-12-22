@@ -123,8 +123,8 @@
   },
   "variant_of": {
     "board": "combined",
-    "base_commit": "f7dfa8c",
-    "note": "common/fab/variant_check.py compares this board with combined: parts, pins and nets from netlist.md, and footprint positions from the .kicad_pcb. Only the refs and nets listed here may differ. After porting a change from combined, set base_commit to the commit ported from.",
+    "base_commit": "b6abaec",
+    "note": "common/fab/variant_check.py compares this board with combined: parts, pins and nets from netlist.md, and footprint positions from the .kicad_pcb. Only the refs and nets listed here may differ. After porting a change from combined, set base_commit to the commit ported from. In step with combined at b6abaec (2026-12-21): the silkscreen cleanup, printing only, made on both boards at once.",
     "differs": {
       "refs": [
         "J2",
