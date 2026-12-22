@@ -1,6 +1,6 @@
 ## Assembly
 
-Two boards are still active: combined (USB-B) and its variant combined_usbc (USB-C). combined is through-hole except for the charger U1 (SOT-23-5). combined_usbc has a through-hole and a surface-mount footprint for most small parts: JLCPCB's parts list is the surface-mount build, and the steps for a bare board below are for the through-hole one, whose only surface-mount parts are U1, J2's tails, D14 and the 0805 resistors. Neither board has been built, so none of the steps below has been tried on a real board. The USB face is F.Cu (red LEDs, the charger, the sockets); the battery face is B.Cu (green LEDs, the switch, the cell).
+Two boards are still active: combined (USB-B) and its variant combined_usbc (USB-C). combined is through-hole except for the charger U1 (SOT-23-5). combined_usbc has a through-hole and a surface-mount footprint for most small parts: JLCPCB's parts list is the surface-mount build, and the steps for a bare board below are for the through-hole one, whose only surface-mount parts are U1 and J2's tails. Neither board has been built, so none of the steps below has been tried on a real board. The USB face is F.Cu (red LEDs, the charger, the sockets); the battery face is B.Cu (green LEDs, the switch, the cell).
 
 Shared by every through-hole build of both boards: C1 and C2, R3, R4 and U1. The builds differ only in the LEDs with R1 and R2 (bow or stern), the socket and its own parts, and the switch.
 
@@ -27,7 +27,7 @@ The cell is an equivalent, not yet built: YDL ships from China. The TinyCircuits
 - On the battery face, cut flush J1's four pins and two shell legs where they come through under SW1's base, and put polyimide tape over that area. On the original the switch wore the mask through to copper on uncut pins.
 - Bolt SW1 to the battery face through its two M3 holes. Its 0.187 in tabs do not go through the board: solder a short straight wire (a cut-off lead) along each tab and pass it through the tab's pad hole. Pad 2 is VBAT, pad 1 is VSW (the LEDs); NC is not used.
 - Cut the cell's plug (PH 2.0 on the YDL cell, SH on the TinyCircuits cell) off one lead at a time, and find + with a meter: the seller sells both polarities. Solder + to BT1's + pad (VBAT) and - to GND, with the cell on the battery face. How the cell is held down on this board is not recorded (the original used a wire strap across it).
-- First power-up: plug in USB. D13 (yellow) lights while the cell charges and goes out when it is full; the charge current is set to about 500 mA by R4 and the cell ends at 4.2 V. With the lever released the LEDs light; on a full cell the bow light draws about 87 mA (modelled, sim/runtime_model.py, not measured).
+- First power-up: plug in USB. D13 (yellow) lights while the cell charges and goes out when it is full; the charge current is set to about 500 mA by R4 and the cell ends at 4.2 V. With the lever pressed, as the closed lid presses it, the LEDs light, and with it released they are off (the switch is wired COM to NO); on a full cell the bow light draws about 87 mA (modelled, sim/runtime_model.py, not measured).
 
 #### Assembling a bare board
 
@@ -87,7 +87,8 @@ For the sealed build, fit the Omron D2VW-5L3-1HS ([SW1058-ND](https://www.digike
 - Nothing needs cutting under SW1's base: the charge LED D113 is surface-mount. If J1 is fitted, cut its pins and shell legs flush there and cover them with polyimide tape.
 - SW1 (lever switch): bolt it on and wire its tabs as on combined.
 - Sealed switch instead: bolt it to the same two M3 holes. Join COM to SW1's pad 2 (VBAT) and NO to pad 1 (VSW) with two insulated wires of about 30 and 40 mm, leave NC unused, and coat the terminal joints, which are outside its IP67 rating.
-- The cell and the first power-up as on combined, with a USB-C charger in J2.
+- On a board made from the shorter `ledless` parts list, check J2's four shell legs and top them up with solder from the battery face: that quote has no hand-soldering line.
+- The cell and the first power-up as on combined, with a USB-C charger in J2. On this build the charge LED is D113 with resistor R103 (D13 and R3 on combined), and R104 sets the charge current (R4 on combined).
 
 #### Assembling a bare board
 
@@ -97,21 +98,21 @@ The base list is combined's bow list above, without J1, with these rows changed 
 |---|---|---|---|---|
 | D13 | 1 | Yellow LED, 3 mm diffused, charge indicator | Kingbright WP710A10YD (in place of Everlight 204-10UYD/S530-A3-L) | [754-1602-ND](https://www.digikey.com/en/products/detail/kingbright/WP710A10YD/2769824) (equivalent, not yet built: the Everlight is sold only by the 3,000 reel, none in stock; the Kingbright is the BOM's own alternate, same 3 mm body, dimmer at 15 mcd) |
 | J2 | 1 | USB-C socket, power only, 6 pin | GCT USB4125-GF-A-0190 | [2073-USB4125-GF-A-0190CT-ND](https://www.digikey.com/en/products/detail/gct/USB4125-GF-A-0190/14559038) |
-| D14 | 1 | Schottky diode 40 V, SMA | onsemi MBRA340T3G (in place of MDD SS54) | [MBRA340T3GOSCT-ND](https://www.digikey.com/en/products/detail/onsemi/MBRA340T3G/918606) (equivalent, not yet built: the BOM's own US alternate, SMA (DO-214AC), 3 A against the charger's 0.5 A) |
-| R5, R6, R9 | 3 | 5.1 kohm 1 % thick film, 0805 | Panasonic ERJ-6ENF5101V (in place of UNI-ROYAL 0805W8F5101T5E) | [P5.10KCCT-ND](https://www.digikey.com/en/products/detail/panasonic-industry/ERJ-6ENF5101V/1746513) (equivalent, not yet built: the BOM's YAGEO RC0805FR-075K1L has no cut tape in stock; same value, tolerance, size and 1/8 W) |
+| D114 | 1 | Schottky diode 1 A 40 V, DO-41 axial | Vishay SB140-E3/54 | SB140-E3/54GICT-ND (the BOM's own part) |
+| R105, R106, R109 | 3 | 5.1 kohm 1 % metal film, axial 0204 | Vishay MBA02040C5101FCT00 (in place of UNI-ROYAL MFR0W8F5101A50) | BC3294CT-ND (equivalent, not yet built: the BOM's own US alternate, 1.6 x 3.6 mm body, 0.4 W) |
 
 The other builds, the rows that differ from the bow build:
 
-- **usbb:** leave out J2, D14, R5, R6 and R9; fit J1 (Mill-Max 897-43-004-90-000000, [ED90064-ND](https://www.digikey.com/en/products/detail/mill-max-manufacturing-corp/897-43-004-90-000000/947072)) and its diode D16 (onsemi MBRA340T3G, [MBRA340T3GOSCT-ND](https://www.digikey.com/en/products/detail/onsemi/MBRA340T3G/918606), equivalent as for D14).
+- **usbb:** leave out J2, D114, R105, R106 and R109; fit J1 (Mill-Max 897-43-004-90-000000, [ED90064-ND](https://www.digikey.com/en/products/detail/mill-max-manufacturing-corp/897-43-004-90-000000/947072)) and its diode D116 (Vishay SB140-E3/54, SB140-E3/54GICT-ND, as D114).
 - **sealed:** SW1 is the Omron (now Aratas) D2VW-5L3-1HS, [SW1058-ND](https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/D2VW-5L3-1HS/368552).
 - **stern:** D1-D12, R1 and R2 from combined's stern table above.
-- **Spare socket J3, any build:** J3 (GCT USB4125-GF-A-0190), its diode D15 (MBRA340T3G) and R7, R8, R10 (5.1 kohm 0805), the same DigiKey numbers as J2, D14 and R5. Each socket has its own diode, so any of J1, J2 and J3 may be fitted together.
+- **Spare socket J3, any build:** J3 (GCT USB4125-GF-A-0190), its diode D115 (SB140-E3/54) and R107, R108, R110 (5.1 kohm axial), the same DigiKey numbers as J2, D114 and R105. Each socket has its own diode, so any of J1, J2 and J3 may be fitted together.
 
-Looked up 2026-12-19: every DigiKey row in stock. One board at quantity-1 prices (the white LEDs at the 10-piece price), DigiKey only: bow $10.56, usbb $11.75, sealed $11.64, stern $12.07 (with R1, the YAGEO equivalent described for combined); add $1.38 for the green LEDs (Mouser) on the red/green builds and $9.95 for the cell. The J3 set adds $1.92.
+Looked up 2026-12-19, and the diode and the 5.1 kohm resistors on 2026-12-21: every DigiKey row in stock. One board at quantity-1 prices (the white LEDs at the 10-piece price), DigiKey only: bow $10.65, usbb $11.51, sealed $11.73, stern $12.16 (with R1, the YAGEO equivalent described for combined); add $1.38 for the green LEDs (Mouser) on the red/green builds and $9.95 for the cell. The J3 set adds $2.01.
 
 - Tools: fine-tip iron, flux, magnifier, flush cutters, multimeter, polyimide tape, two M3 screws with nuts.
-- U1 first, then the 0805 resistors R5, R6, R9 and the diode D14 (cathode band to the silkscreen bar), all on the USB face.
+- U1 first, on the USB face: with J2's tails, the only surface-mount joints of this build.
 - J2 on the USB face, its body front flush with the top edge: the six tails sit in one exposed row at about 1 mm pitch, the hardest joints on the board; use flux, a fine tip and a magnifier, and check for bridges. Then solder its four shell legs from the battery face.
-- The axial resistors, C1 and C2, and the LEDs as on combined. D13 is a 3 mm LED standing on end between J1 and J2 at the top edge.
-- On the battery face, cut flush D13's leads (and on usbb J1's pins and shell legs) under SW1's outline and tape over them. Then SW1 (or the sealed switch, wired as above) and the cell as on combined.
-- Checks and first power-up as on combined, with a USB-C charger: R5 and R6 make the charger turn VBUS on, so a C-to-C cable should charge.
+- The axial resistors, R105, R106 and R109 among them, the diode D114 (cathode band to the silkscreen bar), C1 and C2, and the LEDs as on combined. Leave the surface-mount pads beside them (D14 to D16, R5 to R10) empty: they are for JLCPCB's build. D13 is a 3 mm LED standing on end between J1 and J2 at the top edge.
+- On the battery face, cut flush what comes through under SW1's outline and tape over it: D13's leads, D114's lead nearest the switch, both leads of R107 when it is fitted, and on usbb J1's pins and shell legs and D116's lead nearest the switch. Then SW1 (or the sealed switch, wired as above) and the cell as on combined.
+- Checks and first power-up as on combined, with a USB-C charger: R105 and R106 make the charger turn VBUS on, so a C-to-C cable should charge.

@@ -27,6 +27,7 @@
       "green_resistor_ohm": 10,
       "ballast": "one resistor per column of six, two columns per colour; red behind a 1N4001"
     },
+    "figures_note": "the current, run time and intensities below are those of bow built by hand with the Cree LEDs; README.md has the other builds",
     "cell_current_start_mA": 409,
     "runtime_h_to_3V0": 13.7,
     "red_cd": {
@@ -48,7 +49,7 @@
       "hours_to_full": "about 5 (4.5 to 5.5, the charger throttles when hot)",
       "temperature_cut_off": "none (TEMP grounded)",
       "exposed_pad": "1.6 mm plated hole in its land, soldered from the battery face",
-      "standby_uA": "about 2 (JLCPCB's listing)"
+      "standby_uA": "about 2 for the charger (JLCPCB's listing); D26's leakage adds tens of microamps, more when warm (AG-202, not measured)"
     }
   },
   "cost_options": {

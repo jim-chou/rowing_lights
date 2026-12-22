@@ -89,6 +89,7 @@ The RowKraft tube measured 56.3 ± 0.25 mm inside (`common/enclosure/tube_measur
 - **Heat:** temperatures rise by 0.2 °C or less in the closed tube (red chips 70.8 / 86.3 °C at 25 / 43 °C outside, 0.1 °C up).
 - **Light:** candela by 2.2 % or less, green over red by 0.01 or less, the NTC match by under 1 %.
 - **Screens:** the tables in `review/iso_19009_2026-12-10.md` move by 0.1 cd or less (for example, tape with a ±45° window, least inside the arc 8.4 → 8.5 cd; a 40 mm bow fin, red at −20° 0.45 → 0.43 cd); they were left as computed for 28.5 mm until the 12-batch run (see "faster runs" above). Two stern figures near the cut-off move by more in proportion but stay small: the nearly clear tube with a ±45° window gives 1.61 cd at 90° (1.44 before).
+- **White LEDs, 2026-12-21 (DO-24):** `screens.py` and `tape.py` were run again with D20 and D24 at y 21.8 mm, where they have been since 2026-12-17 (`board.json` still had 19.3). Their stern figures rise by 2 to 4 %; the red and green ones are identical. `brightness.py` traces only red and green, so it was not run.
 
 ## Update 2026-12-12: rounded corners and moved fiducials (DL-26, DL-27)
 
@@ -129,7 +130,7 @@ Sense resistors now: red R14 5.1 || R15 7.5, plus R42 7.5 || R43 10 through Q9; 
 | Stern | 3.0 V | white 2 x 52.3 mA | 2.83 V | 536 mA |
 | Stern, stacked worst-case parts | 3.0 V | white 2 x 52.0 mA | 2.62 V | 854 mA |
 
-With typical parts every string holds its full current down to a 2.8 V cell. With every limit stacked, red holds to 3.2 V and is at 79 % at the 3.0 V cutoff; white is at 99 % there.
+With typical parts every string holds its full current down to a 2.8 V cell. With every limit stacked, red still has its full current at a 3.3 V cell, where VBAT is already 2.97 V, so U9 (3.0 V, on VBAT) switches the board off about there. The dimming the model gives further down (red 79 %, white 99 % at a 3.0 V cell) is not reached.
 
 **Mode change, stern to nav, C8 2.2 µF, 4.2 V cell** (`results_cases_swap_c22.json`, `results_cases_swap_8h.json`):
 
@@ -165,6 +166,7 @@ TPS61165 data used (SLVS790E, 7.4): switch on-resistance 0.3 typ / 0.6 max at VI
 The table includes the switch-node snubbers (about 45 mW each), which add a few percent to each driver's input current, so the worst cases fall a little further than in the first run without them (red 81 %, white 84 % at 3.0 V). Cin at 10 uF instead of 4.7 uF changes the results by under 0.5 %.
 
 - **Typical parts hold full current to the 3.0 V cutoff and beyond,** even 0.25 V under the rated input: duty and inductor peak stay well inside the limits.
+- **Correction, 2026-12-21 (DO-24):** U9 measures VBAT, not the cell. In the stacked worst case VBAT is 2.97 V at a 3.3 V cell (`results_drivers.json`), so the board switches off about there, with red still at full current, and the dimmed rows (3.1 and 3.0 V cell, VBAT 2.69 and 2.58 V) do not happen. Such a board loses about 0.2 V of cell voltage, about 4.5 h of nav instead of 4.7 h, rather than red below the 2 nm minimum. The next two points are the 2026-12-09 reading, kept for the numbers.
 - **In the stacked worst case,** red holds to a 3.2 V cell and then falls to 89 % at 3.1 V and 78 % at 3.0 V (current limit, then duty limit); white (117 mA total since R9 became 5.1 Ω on 2026-12-09) holds to 3.1 V and falls to 90 % at 3.0 V (current limit; with the 129 mA of R9 3.9 Ω it fell to 91 % and 82 %). Green is unaffected. On the NCR18650GA the last 0.2 V before cutoff is about 4.5 % of the run, about 12 min in nav. At 78 %, red's worst-case 4.43 cd dead ahead becomes about 3.5 cd: under the 2 nm minimum (4.3 cd), far above 1 nm (0.9 cd).
 - **Raising the cutoff to 3.2 V** would remove even the worst-case dimming; 3.3 V (the next SSP61CN part) costs about 8 % runtime (`../review/REVIEWS.md`, appendix).
 - Cell current near cutoff reaches 0.89 A typical and 1.24 A worst case, inside the XB5352A's 2.3 A minimum overcurrent trip.

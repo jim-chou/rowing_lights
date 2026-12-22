@@ -25,7 +25,7 @@ for comparison.
 `bowstern_bow` and `bowstern_stern` are the bow/stern board (bowstern_smt) with its jumper J4 on pins 2-3
 and on pins 1-2. It has no mode resistors: every bank has its own resistor. Bow (since the evening of
 2026-12-14, UX-17): 6 OSRAM red (C17189008), two banks of three on 6.8 ohm after D27 (an SS54), and 6 OSRAM green
-(C17637249), two banks of three on 43 ohm; D14-D25 not fitted. Before: 6 TUOZHAN red on 2 x 6.8 ohm after an M7 and 12
+(C17637249), two banks of three on 43 ohm; D20-D25 not fitted (D14-D19 carry the stern's white). Before: 6 TUOZHAN red on 2 x 6.8 ohm after an M7 and 12
 TOGIALED green on 2 x 10 ohm. Stern (since 2026-12-15, UX-19): 12 ams OSRAM GW JTLMS1.EM 3000 K
 (C17215415), 6 a face, four banks of three on 10 ohm, no diode; before, 24 GW JTLPS1.EM (C5220765). The "red"
 columns are the USB face and the "green" ones the battery face (the same LEDs).
@@ -78,7 +78,7 @@ sys.argv = _argv
 
 CAP_MAH = 3350                 # protected NCR18650GA, rated minimum
 R_CELL = 0.15                  # cell and its protection board, ohm (assumed, as in the RowKraft 18650 study)
-R_FUSE = 0.20                  # PTC fuse F1: Bourns MF-R185 (through-hole) / 1812L200 (surface mount, C18198340); 0.20 ohm kept as a conservative allowance
+R_FUSE = 0.20                  # PTC fuse F1: 1812L200 (C18198340) on all three boards since 2026-12-14; 0.20 ohm kept as a conservative allowance
 R_SWITCH = 0.03                # switch, holder contacts and tracks (assumed)
 V_END = 3.0                    # stop: cell under load at 3.0 V
 TARGET_H = 8.0
