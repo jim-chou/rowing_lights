@@ -57,9 +57,9 @@ Method: positions, pad sizes, drills, courtyards and 3D-model paths were read fr
 | AG-199 Lever switch's unused contact is live when off | **Confirmed**, minor | Wire pads: 1 is /VSW, 2 is /VBAT; which lead goes to COM decides whether NC is live | Assembly and BOM text | Open (text only) |
 | AG-200 Parts without LCSC and MPN fields | **Already known** (UR-16, AG-193) | 42 of 49 fitted references have neither field. The review cites UR-14, which is another row | As UR-16 | Open under UR-16 |
 | AG-201 No bleeder on VBUS_J1 | **Confirmed**, low | VBUS_J1 has only D52 pin 2 and J1 pin 1; J2 and J3 have R15 and R16, 5.1 kohm | Add 5.1 kohm at the next revision, if the user wants it | Open (user's decision) |
-| AG-202 Standby figure leaves out D26's leakage | **Confirmed** in substance | `design.json` line 51 gives "about 2" µA from JLCPCB's listing alone | Correct the text; measure on the first board | Open (text, then a measurement) |
+| AG-202 Standby figure leaves out D26's leakage | **Confirmed** in substance | `design.json` line 51 gives "about 2" µA from JLCPCB's listing alone | Text corrected 2026-12-21; measure on the first board | Open (measurement) |
 | AG-203 J1's 3D model points at an ignored folder | **Confirmed** | The shown model is `${KIPRJMOD}/3dmodels/lcsc/USB-B-TH_897-43-004-90-000000.step`; `3dmodels/lcsc/` is not tracked | Generated model in the repository; correct `SOURCES.md` line 11 | Open (next board edit) |
-| AG-204 Stale text | **Confirmed** | README lines 148, 156, 272, 275; `board.json` status; `section.md` line 35; `build_section.py` date | Correct in one pass | Open (text only) |
+| AG-204 Stale text | **Confirmed** | README lines 148, 156, 272, 275; `board.json` status; `section.md` line 35; `build_section.py` date | README line 275 (TVS diode) corrected 2026-12-21; correct the rest in one pass | Open (text only) |
 | AG-205 Information only | **Confirmed** | Facts as stated | None | Closed |
 
 ### AG-196: J1's pins and solder joints under SW1

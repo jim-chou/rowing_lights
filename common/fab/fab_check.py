@@ -16,6 +16,7 @@ For every designs/<design>/<board>/ with a kicad/netlist.md and a fab/jlcpcb/ fo
               pads, by pad number. The pads are in jlc_footprints.json, beside this script; for a part they are
               not known for, the file holds the rotation confirmed in JLCPCB's preview. A part in neither list is
               reported as not confirmed: look at it in the preview, then add it to the file
+  optics      board.json's optics.leds, the LED positions the brightness models read, against cpl.csv
   gerbers     fab/jlcpcb/board_commit.txt against the last commit that changed a design file
               (the same rule as fab_outputs.py --check)
 
@@ -35,7 +36,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -256,6 +257,23 @@ def check_cpl(pcb: str, cpl: list[dict[str, str]], fitted: set[str], tol: float,
     return msgs
 
 
+def check_optics(board: Path, cpl: list[dict[str, str]]) -> list[str]:
+    """board.json's optics.leds, positions by colour from the drill origin (y down), against the rows of optics.refs in cpl.csv.
+    A colour with no positions listed is not modelled, and is skipped."""
+    file = board / "board.json"
+    optics = json.loads(file.read_text(encoding="utf-8")).get("optics", {}) if file.exists() else {}
+    at = {r["Designator"].strip(): (round(float(r["Mid X"].removesuffix("mm")), 2), round(-float(r["Mid Y"].removesuffix("mm")), 2)) for r in cpl}
+    msgs = []
+    for colour, leds in optics.get("leds", {}).items():
+        refs = [r for k, v in optics.get("refs", {}).items() if k == colour or k.startswith(colour + "_") for r in v if r in at]
+        listed = {(round(x, 2), round(y, 2)) for x, y in leds}
+        if not listed or not refs:
+            continue
+        msgs += [f"optics {ref}: at {at[ref][0]:g}, {at[ref][1]:g} in cpl.csv, not in board.json's {colour} list" for ref in refs if at[ref] not in listed]
+        msgs += [f"optics {colour}: board.json lists {x:g}, {y:g}, where cpl.csv has no such LED" for x, y in sorted(listed - {at[r] for r in refs})]
+    return msgs
+
+
 def check_stamp(board: Path, pcb: Path) -> list[str]:
     files = [pcb, pcb.with_suffix(".kicad_sch"), *sorted((board / "fab").rglob("bom.csv")), *sorted((board / "fab").rglob("cpl.csv"))]
     paths = [f.relative_to(ROOT).as_posix() for f in files if f.exists()]
@@ -279,8 +297,10 @@ def check_board(board: Path, tol: float, data: dict, build: str = "") -> tuple[l
     bom = _rows(jlc / "bom.csv")
     lcsc = {x: (r.get("JLCPCB Part #") or "").strip() for r in bom for x in re.split(r"[\s,]+", r["Designator"].strip())}
     msgs, fitted = check_bom(parts, bom, set(parse_footprints(text)) - set(parts))
-    msgs += check_cpl(text, _rows(jlc / "cpl.csv"), fitted, tol, lcsc, data)
+    cpl = _rows(jlc / "cpl.csv")
+    msgs += check_cpl(text, cpl, fitted, tol, lcsc, data)
     if not build:
+        msgs += check_optics(board, cpl)
         msgs += check_stamp(board, pcb)
     kfile = jlc / "fab_check.json"
     known = json.loads(kfile.read_text(encoding="utf-8"))["known"] if kfile.exists() else {}

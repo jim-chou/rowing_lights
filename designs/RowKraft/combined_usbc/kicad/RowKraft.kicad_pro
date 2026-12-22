@@ -72,11 +72,11 @@
       "diff_pair_dimensions": [],
       "drc_exclusions": [
         [
-          "courtyards_overlap|102097850|60955000|2a4527d1-000d-4f80-8c08-56dad093ca32|f069e6f7-76f6-4446-b1fd-8618159d1d59",
+          "courtyards_overlap|103975000|62555000|2a4527d1-000d-4f80-8c08-56dad093ca32|f069e6f7-76f6-4446-b1fd-8618159d1d59",
           "R8/R108: SMT and through-hole alternates, only one is ever fitted"
         ],
         [
-          "courtyards_overlap|108751537|62905000|02542308-eaf6-41dc-8055-71162f423800|fe60a530-3889-47ec-93c7-501bfd3b990f",
+          "courtyards_overlap|107635783|64455000|02542308-eaf6-41dc-8055-71162f423800|fe60a530-3889-47ec-93c7-501bfd3b990f",
           "D15/D115: SMT and through-hole alternates, only one is ever fitted"
         ],
         [
@@ -100,7 +100,7 @@
           "R3/R103: SMT and through-hole alternates, only one is ever fitted"
         ],
         [
-          "courtyards_overlap|134325000|71255000|02c09efc-7303-455a-bc4e-9734e948bfe5|8d33de6d-89e8-46c7-9f17-1d8f1ae678a8",
+          "courtyards_overlap|134325000|72855000|02c09efc-7303-455a-bc4e-9734e948bfe5|8d33de6d-89e8-46c7-9f17-1d8f1ae678a8",
           "R6/R106: SMT and through-hole alternates, only one is ever fitted"
         ],
         [
@@ -112,16 +112,8 @@
           "R2/R102: SMT and through-hole alternates, only one is ever fitted"
         ],
         [
-          "courtyards_overlap|150045000|61655000|7446ff98-a860-447f-8f3c-1f40b7514520|87e3b6ed-5477-4ff3-a0f7-294e54d6d6ce",
+          "courtyards_overlap|147955000|63255000|7446ff98-a860-447f-8f3c-1f40b7514520|87e3b6ed-5477-4ff3-a0f7-294e54d6d6ce",
           "R9/R109: SMT and through-hole alternates, only one is ever fitted"
-        ],
-        [
-          "pth_inside_courtyard|103000000|61250000|c965e5c3-5dd1-4dad-9411-3db994df53de|2a4527d1-000d-4f80-8c08-56dad093ca32",
-          "R8/R108: SMT and through-hole alternates, only one is ever fitted"
-        ],
-        [
-          "pth_inside_courtyard|110000000|63130000|8394ffc8-584b-4d88-b430-f3675a7275b2|02542308-eaf6-41dc-8055-71162f423800",
-          "D15/D115: SMT and through-hole alternates, only one is ever fitted"
         ],
         [
           "pth_inside_courtyard|117840000|59570000|f741d29f-04f2-40a2-aead-96a1f33c0e31|b5ca7e60-c054-47b7-9b9c-e34c96f780ef",
@@ -136,15 +128,7 @@
           "D16/D116: SMT and through-hole alternates, only one is ever fitted"
         ],
         [
-          "pth_inside_courtyard|134750000|71500000|ca513aa6-2143-475e-bd9c-443584e6f8ae|8d33de6d-89e8-46c7-9f17-1d8f1ae678a8",
-          "R6/R106: SMT and through-hole alternates, only one is ever fitted"
-        ],
-        [
-          "pth_inside_courtyard|149000000|62250000|2713a9c3-a237-4fb0-8585-6c08d6c9a7eb|87e3b6ed-5477-4ff3-a0f7-294e54d6d6ce",
-          "R9/R109: SMT and through-hole alternates, only one is ever fitted"
-        ],
-        [
-          "unresolved_variable|110000000|70750000|e9f8c01d-2fab-4544-ad98-fe27a2a972b2|00000000-0000-0000-0000-000000000000",
+          "unresolved_variable|106630000|70386000|e9f8c01d-2fab-4544-ad98-fe27a2a972b2|00000000-0000-0000-0000-000000000000",
           "D115: simulation model path uses a project variable, as on D14-D16; no effect on the board"
         ],
         [
