@@ -4,7 +4,7 @@
 
 **The chosen options (user, 2026-12-19): green solder mask, white silkscreen, lead-free HASL.**
 
-**Date:** 2026-12-19, about 00:18 local time. Draft only: not saved to the cart, not ordered. Files: commit 2482788's gerbers, with the `bom.csv` and `cpl.csv` of 2026-12-18. The files in this folder are newer: the power button SW1 sits 6.2 mm higher (gerbers and its `cpl.csv` row) and the QR codes are printed as white blocks. The parts are the same. **This quote was not made from the files now in this folder: repeat it with them (the gerbers of the commit named in `board_commit.txt`, and `cpl.csv`) before an order.** The price should not change: no part, layer or option differs.
+**Date:** 2026-12-19, about 00:18 local time. Draft only: not saved to the cart, not ordered. Files: commit 2482788's gerbers, with the `bom.csv` and `cpl.csv` of 2026-12-18. The files in this folder are newer: the power button SW1 sits 6.2 mm higher (gerbers and its `cpl.csv` row) the QR codes are printed as white blocks, and the silkscreen was tidied on 2026-12-21 (commit b6abaec, printing only). The parts are the same. **This quote was not made from the files now in this folder: repeat it with them (the gerbers of the commit named in `board_commit.txt`, and `cpl.csv`) before an order.** The price should not change: no part, layer or option differs.
 
 **Options:** PCB Qty 10, green solder mask, white silkscreen, **LeadFree HASL**, 1.6 mm, 1 oz, 2 layers; PCB Assembly **Economic**, top side only, PCBA Qty 10.
 

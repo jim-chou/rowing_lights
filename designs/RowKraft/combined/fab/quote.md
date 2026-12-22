@@ -1,5 +1,7 @@
 # JLCPCB quotes, RowKraft board
 
+**Gerbers since 2026-12-21 (silkscreen cleanup):** made again from commit b6abaec, with the printing tidied on both faces. Only the two silkscreen layers changed; copper, mask, paste, outline and holes are the same, and so are `bom.csv` and `cpl.csv`. The files quoted below are older. The price should not change, so the board was not quoted again: upload the gerbers in `jlcpcb/` for an order.
+
 **Rotations checked (2026-12-19):** `fab_check.py` now compares JLCPCB's library pads with the board's; every IC, connector and polarized part in `cpl.csv` is turned and placed right. C1 and C2 (C88807) are turned as on updatedSimple's `bow`, where JLCPCB's preview showed their "+" on the board's. No change to the files.
 
 ## 2026-12-12 15:00, assembly, 10 boards, Cree red LEDs and R2 33 ohm

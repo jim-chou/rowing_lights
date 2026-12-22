@@ -17,7 +17,7 @@ The combined board is laid out and routed, with {{pcb.combined.footprints}} foot
 
 ![Front, starboard face](../combined/kicad/boatlight_starboard.png) ![Back, port face](../combined/kicad/boatlight_port.png)
 
-**Left, front (starboard face):** three green LEDs, four white, the cell holder, the lever switch, the bow/stern button and the 8 hour jumper, shown without its cap. **Right, back (port face):** twelve red LEDs, four white, the two USB-C sockets, the USB-B socket and most of the electronics. KiCad 3D renders of the combined board as of Dec 17, 2026, with white mask and black silkscreen as quoted; the LEDs, cell holder and jumpers are simplified models.
+**Left, front (starboard face):** three green LEDs, four white, the cell holder, the lever switch, the bow/stern button and the 8 hour jumper, shown without its cap. **Right, back (port face):** twelve red LEDs, four white, the two USB-C sockets, the USB-B socket and most of the electronics. KiCad 3D renders of the combined board as of Dec 21, 2026, with white mask and black silkscreen as quoted; the LEDs, cell holder and jumpers are simplified models.
 
 ## Summary
 

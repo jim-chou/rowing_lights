@@ -143,7 +143,7 @@
 		(descr "USB Type C Receptacle, GCT, power-only, 6P, top mounted, horizontal, 3A, 1.9mm stake: https://gct.co/files/drawings/usb4125.pdf")
 		(tags "USB C Type-C receptacle power-only charging-only 6P 6C right angled")
 		(property "Reference" "J3"
-			(at 0 -5.25 0)
+			(at -0.532 -4.514 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "b5f13e03-7593-485a-90c8-1b8cd59c8b23")
@@ -936,7 +936,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D28"
-			(at 0 3.55 0)
+			(at -0.021 2.336 0)
 			(layer "F.SilkS")
 			(uuid "3797d705-78a4-4a1b-a16f-dbd12c7a886d")
 			(effects
@@ -1714,18 +1714,8 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 15.12 -4.91)
-			(end 15.12 7.41)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "37017d1c-f117-4706-ba2d-8ab3b0fcf70f")
-		)
-		(fp_line
 			(start 6.76 -4.91)
-			(end 15.12 -4.91)
+			(end 13.88 -4.91)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -1784,7 +1774,7 @@
 			(uuid "30789a46-72b2-4600-95b0-87e7917bd0ab")
 		)
 		(fp_line
-			(start 15.12 7.41)
+			(start 13.88 7.41)
 			(end 6.76 7.41)
 			(stroke
 				(width 0.12)
@@ -1989,7 +1979,7 @@
 		(at 107.405 112.34 180)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D9"
-			(at 0 -3.55 0)
+			(at 0.021 2.264 0)
 			(layer "F.SilkS")
 			(uuid "535bd585-dce2-4e31-ba84-b517f50c681c")
 			(effects
@@ -2268,7 +2258,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D37"
-			(at 0 3.55 0)
+			(at -0.04 -2.264 0)
 			(layer "F.SilkS")
 			(uuid "cf7e9c91-b388-4dba-9b7e-5269e572f243")
 			(effects
@@ -3041,7 +3031,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D39"
-			(at 0 3.55 0)
+			(at -0.021 -2.264 0)
 			(layer "F.SilkS")
 			(uuid "c2f0bf5b-12ab-474d-8ed7-cfb3d46f1b2e")
 			(effects
@@ -3438,7 +3428,7 @@
 		(at 107.405 83.94 180)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D7"
-			(at 0 -3.55 0)
+			(at 0.04 2.264 0)
 			(layer "F.SilkS")
 			(uuid "60b950ab-7c4b-4296-b4be-54a24fe1fcf8")
 			(effects
@@ -3570,7 +3560,7 @@
 		(at 107.405 91.04 180)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D21"
-			(at 0 -3.55 0)
+			(at 0.019 2.264 0)
 			(layer "F.SilkS")
 			(uuid "3f3d65fc-34be-4b35-ad48-a880cb89176e")
 			(effects
@@ -3702,7 +3692,7 @@
 		(at 107.405 140.74 180)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D11"
-			(at 0 -3.55 0)
+			(at 0.019 2.264 0)
 			(layer "F.SilkS")
 			(uuid "6cae5c39-54c3-4d07-8c88-fde40fa1bcc0")
 			(effects
@@ -3981,7 +3971,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D30"
-			(at 0 3.55 0)
+			(at -0.021 -2.264 0)
 			(layer "F.SilkS")
 			(uuid "4298365c-36da-4a7e-897a-602e45e18310")
 			(effects
@@ -4194,7 +4184,7 @@
 		(at 107.405 147.84 180)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D25"
-			(at 0 -3.55 0)
+			(at 0.021 2.264 0)
 			(layer "F.SilkS")
 			(uuid "f7e8d91d-c034-4b3c-a009-e7dd06aecb0d")
 			(effects
@@ -4327,7 +4317,7 @@
 		(descr "USB Type C Receptacle, GCT, power-only, 6P, top mounted, horizontal, 3A, 1.9mm stake: https://gct.co/files/drawings/usb4125.pdf")
 		(tags "USB C Type-C receptacle power-only charging-only 6P 6C right angled")
 		(property "Reference" "J2"
-			(at -3.1 -6.25 0)
+			(at -0.532 -4.514 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "1d8b2510-c208-4d7e-8245-e2f2cc4223d9")
@@ -4598,7 +4588,7 @@
 		(at 107.405 126.54 180)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D10"
-			(at 0 -3.55 0)
+			(at 0.021 2.264 0)
 			(layer "F.SilkS")
 			(uuid "01a450b8-1335-4d20-ae99-bd3cd1648a9e")
 			(effects
@@ -5020,7 +5010,7 @@
 		(at 107.405 105.24 180)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D22"
-			(at 0 -3.549999 0)
+			(at 0.021 2.264001 0)
 			(layer "F.SilkS")
 			(uuid "97791585-ea44-4299-902b-022e9690c804")
 			(effects
@@ -5482,7 +5472,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D35"
-			(at 0 3.55 0)
+			(at -0.021 -2.264 0)
 			(layer "F.SilkS")
 			(uuid "d2716a8d-78f6-4277-ab9d-ba7a668f15fb")
 			(effects
@@ -5696,7 +5686,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D29"
-			(at 0 3.55 0)
+			(at -0.021 -2.264 0)
 			(layer "F.SilkS")
 			(uuid "fb832e08-1825-4967-8941-4c4877db7d0c")
 			(effects
@@ -5909,7 +5899,7 @@
 		(at 107.405 119.44 180)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D23"
-			(at 0 -3.55 0)
+			(at 0.021 2.264 0)
 			(layer "F.SilkS")
 			(uuid "852e0249-e7fd-466d-a399-2ae2fa96c249")
 			(effects
@@ -6042,7 +6032,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D36"
-			(at 0 3.550001 0)
+			(at -0.021 -2.263999 0)
 			(layer "F.SilkS")
 			(uuid "5993c80a-3700-4b2d-b22b-e7ebf3263c1a")
 			(effects
@@ -6255,7 +6245,7 @@
 		(at 107.405 76.84 180)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D20"
-			(at 0 -3.55 0)
+			(at 0.021 2.264 0)
 			(layer "F.SilkS")
 			(uuid "c728d7e5-4c24-4e3c-9177-d0bdf6769edc")
 			(effects
@@ -6534,7 +6524,7 @@
 		(descr "Diode SMA (DO-214AC)")
 		(tags "Diode SMA (DO-214AC)")
 		(property "Reference" "D53"
-			(at 0 -3.1 0)
+			(at 0.007 -2.386 0)
 			(layer "F.SilkS")
 			(uuid "d1116396-0dc4-4bb8-acda-31aed5e10c85")
 			(effects
@@ -6873,7 +6863,7 @@
 		(at 126.625 59.4)
 		(descr "V-size (Omron V/D3V/D2VW, Honeywell V7/V15W) snap-action switch bolted flat on the bottom side, 22.2 x 10.3 mm hole pattern, tilted about 6 degrees as on the original RowKraft board. Tabs are bent to the COM and NO pads. Drawn as viewed from the top side.")
 		(property "Reference" "SW1"
-			(at -0.625 14.6 0)
+			(at 2.869 8.547 0)
 			(layer "B.SilkS")
 			(uuid "868fca73-d192-4a83-9af9-f9f70513737f")
 			(effects
@@ -7202,7 +7192,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D38"
-			(at 0 3.55 0)
+			(at -0.021 -2.264 0)
 			(layer "F.SilkS")
 			(uuid "9694b296-0055-4e1a-938a-22c0d4f78cd3")
 			(effects
@@ -7415,7 +7405,7 @@
 		(at 107.405 133.639999 180)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D24"
-			(at 0 -3.550001 0)
+			(at 0.038 2.244999 0)
 			(layer "F.SilkS")
 			(uuid "515dd70a-6b8a-4e53-8044-121f81652dca")
 			(effects
@@ -7732,7 +7722,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D34"
-			(at 0 3.55 0)
+			(at -0.038 -2.245 0)
 			(layer "F.SilkS")
 			(uuid "d6b5e3b5-3c19-459b-ad02-3af397a61986")
 			(effects
@@ -7946,7 +7936,7 @@
 		(descr "Diode SMA (DO-214AC)")
 		(tags "Diode SMA (DO-214AC)")
 		(property "Reference" "D52"
-			(at 0 -2.35 90)
+			(at -0.056 -2.386 90)
 			(layer "F.SilkS")
 			(uuid "295b1abe-b075-47f4-a870-88427e7bf2a0")
 			(effects
@@ -8286,7 +8276,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D32"
-			(at 0 3.549999 0)
+			(at -0.021 -2.264001 0)
 			(layer "F.SilkS")
 			(uuid "4725e655-9439-4f93-85a7-c7faf2d9f5cb")
 			(effects
@@ -8841,7 +8831,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D31"
-			(at 0 3.55 0)
+			(at -0.019 -2.264 0)
 			(layer "F.SilkS")
 			(uuid "85fce766-ddf6-4042-bccd-970c874c8c6e")
 			(effects
@@ -9054,7 +9044,7 @@
 		(at 107.405 98.14 180)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D8"
-			(at 0 -3.55 0)
+			(at 0.021 2.264 0)
 			(layer "F.SilkS")
 			(uuid "197447b0-f516-4330-8502-a66d9f7a1ed9")
 			(effects
@@ -9333,7 +9323,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D33"
-			(at 0 3.55 0)
+			(at -0.021 -2.264 0)
 			(layer "F.SilkS")
 			(uuid "eb62a203-2dc4-4e3e-86b6-506f21942645")
 			(effects
@@ -9877,7 +9867,7 @@
 		(descr "Diode SMA (DO-214AC)")
 		(tags "Diode SMA (DO-214AC)")
 		(property "Reference" "D54"
-			(at -4.9 0 0)
+			(at -1.06 -2.514 0)
 			(layer "F.SilkS")
 			(uuid "ab3ec6e5-6c46-4dde-b094-81ee2b44526b")
 			(effects
@@ -10362,7 +10352,7 @@
 		(at 107.405 154.94 180)
 		(descr "2835 LED 3.5x2.8mm, reversed polarity (large pad = anode, pin 2). TUOZHAN S2-2835SRTA-60MA (LCSC C2827311) suggested land pattern: 1.0 / 0.24 gap / 2.1 x 2.1mm")
 		(property "Reference" "D12"
-			(at 0 -3.55 0)
+			(at 0.021 2.264 0)
 			(layer "F.SilkS")
 			(uuid "cf297842-a906-43a1-8c84-e800ae89f622")
 			(effects
@@ -10787,7 +10777,7 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R13"
-			(at 3.4 0.9 0)
+			(at 2.907 0.089 0)
 			(layer "F.SilkS")
 			(uuid "6bce1602-9a30-4dc6-bdd7-5a307a653ef1")
 			(effects
@@ -10971,7 +10961,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D49"
-			(at 0 3.55 0)
+			(at 0.021 -2.245 0)
 			(layer "B.SilkS")
 			(uuid "5175d718-48ce-407b-b003-066beb3fb2ec")
 			(effects
@@ -11190,7 +11180,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D6"
-			(at 0 -3.55 0)
+			(at -0.021 2.264 0)
 			(layer "B.SilkS")
 			(uuid "c45f306c-2c20-408c-a209-d1dd883db24f")
 			(effects
@@ -11409,7 +11399,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D14"
-			(at 0 -3.55 0)
+			(at -0.038 2.245 0)
 			(layer "B.SilkS")
 			(uuid "0d4c8947-93b7-4349-bf1d-f29e3f3454c8")
 			(effects
@@ -11628,7 +11618,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D48"
-			(at 0 3.550001 0)
+			(at 0.021 -2.244999 0)
 			(layer "B.SilkS")
 			(uuid "c7e8e03d-7e68-43a5-9127-1f915273178e")
 			(effects
@@ -11847,7 +11837,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D19"
-			(at 0 -3.55 0)
+			(at -0.021 2.264 0)
 			(layer "B.SilkS")
 			(uuid "425b3dd9-e4b9-4657-b7a8-76461d6bc55a")
 			(effects
@@ -12066,7 +12056,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D18"
-			(at 0 -3.55 0)
+			(at -0.021 2.264 0)
 			(layer "B.SilkS")
 			(uuid "ae363c7d-1eb2-4f27-babb-706c2ec90e7c")
 			(effects
@@ -12285,7 +12275,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D5"
-			(at 0 -3.550001 0)
+			(at -0.021 2.263999 0)
 			(layer "B.SilkS")
 			(uuid "bd620a55-a31d-4f74-b1ce-7b93d91a9e67")
 			(effects
@@ -12504,7 +12494,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D46"
-			(at 0 3.55 0)
+			(at 0.021 -2.245 0)
 			(layer "B.SilkS")
 			(uuid "def1ac1a-8eec-468b-badd-03a34be66090")
 			(effects
@@ -12723,7 +12713,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D17"
-			(at 0 -3.55 0)
+			(at -0.04 2.264 0)
 			(layer "B.SilkS")
 			(uuid "cb4b25bf-04c9-4f95-b166-ec88a2218dc9")
 			(effects
@@ -12942,7 +12932,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D47"
-			(at 0 3.55 0)
+			(at 0.04 -2.245 0)
 			(layer "B.SilkS")
 			(uuid "6327d25b-56cb-4d36-8977-8da1b2a84266")
 			(effects
@@ -13161,7 +13151,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D40"
-			(at 0 3.55 0)
+			(at 0.021 2.355 0)
 			(layer "B.SilkS")
 			(uuid "aba6d419-3246-40fd-a0f8-66015d5b9d00")
 			(effects
@@ -13380,7 +13370,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D51"
-			(at 0 3.55 0)
+			(at 0.019 -2.264 0)
 			(layer "B.SilkS")
 			(uuid "43cbc8ba-ae33-4991-8519-1bd201325ace")
 			(effects
@@ -13599,7 +13589,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D44"
-			(at 0 3.549999 0)
+			(at 0.038 -2.245001 0)
 			(layer "B.SilkS")
 			(uuid "dfca7e29-eb29-482e-9521-040106f82343")
 			(effects
@@ -13818,7 +13808,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D4"
-			(at 0 -3.55 0)
+			(at -0.038 2.245 0)
 			(layer "B.SilkS")
 			(uuid "3a8cafe7-f393-4e74-8179-f927ed86a275")
 			(effects
@@ -14037,7 +14027,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D1"
-			(at 0 -3.55 0)
+			(at -0.019 2.264 0)
 			(layer "B.SilkS")
 			(uuid "a72fa843-6dbe-4ece-93f7-4bb54f6b64de")
 			(effects
@@ -14256,7 +14246,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D43"
-			(at 0 3.55 0)
+			(at 0.021 -2.245 0)
 			(layer "B.SilkS")
 			(uuid "5272fa4e-45be-49be-9592-6db7b59c7ba4")
 			(effects
@@ -14475,7 +14465,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D45"
-			(at 0 3.55 0)
+			(at 0.021 -2.245 0)
 			(layer "B.SilkS")
 			(uuid "a352916d-1c65-4b7c-8478-0a4d9f61288e")
 			(effects
@@ -14694,7 +14684,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D15"
-			(at 0 -3.55 0)
+			(at -0.021 2.264 0)
 			(layer "B.SilkS")
 			(uuid "ea39bbde-9775-451e-bc8e-8920fbad4164")
 			(effects
@@ -14913,7 +14903,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D41"
-			(at 0 3.55 0)
+			(at 0.019 -2.245 0)
 			(layer "B.SilkS")
 			(uuid "28a9a66e-daa0-46f5-a798-4f987dc7418e")
 			(effects
@@ -15132,7 +15122,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D2"
-			(at 0 -3.55 0)
+			(at -0.021 2.264 0)
 			(layer "B.SilkS")
 			(uuid "18da3153-8a58-4a3f-8524-bf71baf750a2")
 			(effects
@@ -15351,7 +15341,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D16"
-			(at 0 -3.55 0)
+			(at -0.021 2.264 0)
 			(layer "B.SilkS")
 			(uuid "6f940b17-2450-45b2-b192-2e51027541b2")
 			(effects
@@ -15570,7 +15560,7 @@
 		(descr "Battery holder, MPD BH-18650, battery type 1x18650, https://www.batteryholders.com/uploads/parts/BH-18650-PC/datasheets/BH-18650-PC-datasheet.pdf")
 		(tags "horizontal single")
 		(property "Reference" "BT1"
-			(at 36.35 0 90)
+			(at 16.13 -12.138 90)
 			(layer "B.SilkS")
 			(uuid "f9146a32-7dd6-45e0-b66c-1edc121d2f88")
 			(effects
@@ -15783,7 +15773,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D42"
-			(at 0 3.55 0)
+			(at 0.021 -2.245 0)
 			(layer "B.SilkS")
 			(uuid "d011425a-6b43-42bf-baa1-5a2f2b597985")
 			(effects
@@ -16002,7 +15992,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D50"
-			(at 0 3.55 0)
+			(at 0.021 -2.264 0)
 			(layer "B.SilkS")
 			(uuid "2f29922c-ca7a-4b6e-ab5d-e762526c6597")
 			(effects
@@ -16221,7 +16211,7 @@
 		(descr "https://www.luckylight.cn/media/component/data-sheet/R2835BC-B2M-M10.pdf")
 		(tags "LED")
 		(property "Reference" "D3"
-			(at 0 -3.549999 0)
+			(at -0.021 2.264001 0)
 			(layer "B.SilkS")
 			(uuid "4bb105da-65ae-4e1b-af0d-de50d8560cda")
 			(effects
@@ -16606,7 +16596,7 @@
 		)
 	)
 	(gr_text "On: Charging"
-		(at 138.9 67.4 0)
+		(at 138.9 67.15 0)
 		(layer "F.SilkS")
 		(uuid "1ee5e5a9-e2ef-437c-b3dd-cbc3f5c1f16b")
 		(effects
@@ -16695,7 +16685,7 @@
 		)
 	)
 	(gr_text "PORT"
-		(at 107.4 61.2 0)
+		(at 107.55 61.2 0)
 		(layer "F.SilkS")
 		(uuid "61869508-47e8-4c07-ae70-2ac3c7d6e0b7")
 		(effects
@@ -17143,7 +17133,7 @@
 		)
 	)
 	(gr_text "CC2"
-		(at 144.4 58 0)
+		(at 144.65 58 0)
 		(layer "B.SilkS")
 		(uuid "c98fe111-7c5f-41cc-b9f4-73b1ed796e73")
 		(effects

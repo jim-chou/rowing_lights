@@ -1,8 +1,8 @@
 ** Drc report for RowKraft.kicad_pcb **
-** Created on 2026-12-12T13:28:32 **
+** Created on 2026-12-21T22:47:22 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 29 DRC violations **
+** Found 26 DRC violations **
 [pth_inside_courtyard]: PTH inside courtyard
     Local override; error
     @(126.6500 mm, 64.2800 mm): PTH pad 1 [/VBUS] of J1
@@ -27,14 +27,6 @@
     Local override; error
     @(133.9200 mm, 59.5700 mm): PTH pad 5 [/GND] of J1
     @(127.1250 mm, 58.1000 mm): Footprint SW1
-[silk_edge_clearance]: Silkscreen clipped by board edge
-    Rule: board setup constraints silk; warning
-    @(103.7000 mm, 50.0000 mm): Segment on Edge.Cuts
-    @(121.7400 mm, 57.5200 mm): Segment of J1 on F.Silkscreen
-[silk_edge_clearance]: Silkscreen clipped by board edge
-    Rule: board setup constraints silk; warning
-    @(103.7000 mm, 50.0000 mm): Segment on Edge.Cuts
-    @(134.0600 mm, 49.1600 mm): Segment of J1 on F.Silkscreen
 [lib_footprint_mismatch]: Footprint 'LED_D5.0mm_Clear' does not match copy in library 'LED_THT'
     Local override; warning
     @(108.6700 mm, 134.8000 mm): Footprint D9
@@ -95,10 +87,6 @@
 [lib_footprint_mismatch]: Footprint 'LED_D5.0mm_Clear' does not match copy in library 'LED_THT'
     Local override; warning
     @(108.6700 mm, 105.6800 mm): Footprint D2
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(114.4200 mm, 80.3600 mm): Reference field of R1
-    @(115.4000 mm, 80.7000 mm): PCB text 'Green' on F.Silkscreen
 
 ** Found 0 unconnected pads **
 

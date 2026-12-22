@@ -142,7 +142,7 @@
 		(descr "Diode SMA (DO-214AC)")
 		(tags "Diode SMA (DO-214AC)")
 		(property "Reference" "D14"
-			(at 5.4 0 0)
+			(at 3.66 -1.586 0)
 			(layer "F.SilkS")
 			(uuid "9432ffd0-4960-4211-8edf-8a400e69bd78")
 			(effects
@@ -495,7 +495,7 @@
 		(descr "USB Type C Receptacle, GCT, power-only, 6P, top mounted, horizontal, 3A, 1.9mm stake: https://gct.co/files/drawings/usb4125.pdf")
 		(tags "USB C Type-C receptacle power-only charging-only 6P 6C right angled")
 		(property "Reference" "J3"
-			(at 0 -5.25 0)
+			(at -0.532 -4.514 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "b5f13e03-7593-485a-90c8-1b8cd59c8b23")
@@ -796,7 +796,7 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R5"
-			(at -3.1 0 0)
+			(at -2.376 -1.295 0)
 			(layer "F.SilkS")
 			(uuid "25eb9a62-9e61-418a-83cc-c061ca131cde")
 			(effects
@@ -1213,7 +1213,7 @@
 		(descr "Diode SMA (DO-214AC)")
 		(tags "Diode SMA (DO-214AC)")
 		(property "Reference" "D15"
-			(at -5.397381 -2.87325 90)
+			(at -0.055381 2.51475 90)
 			(layer "F.SilkS")
 			(uuid "5babeaac-5c1e-4878-948b-801a5fa3d727")
 			(effects
@@ -1566,7 +1566,7 @@
 		(descr "Resistor, Axial_DIN0204 series, Axial, Horizontal, pin pitch=7.62mm, 0.167W, length*diameter=3.6*1.6mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0204 series Axial Horizontal pin pitch 7.62mm 0.167W length 3.6mm diameter 1.6mm")
 		(property "Reference" "R106"
-			(at 10.898572 -2.17325 270)
+			(at 7.779572 -1.51425 90)
 			(layer "F.SilkS")
 			(uuid "f1747d8a-392a-4cf5-9d0a-56c389d9a9c4")
 			(effects
@@ -1795,7 +1795,7 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R103"
-			(at -4.008571 -2.07325 270)
+			(at -2.820571 -1.48925 90)
 			(layer "F.SilkS")
 			(uuid "e1bc0957-1e12-4295-a776-162b4b641847")
 			(effects
@@ -2293,7 +2293,7 @@
 		(descr "Resistor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R101"
-			(at 5.108571 0.5 90)
+			(at 4.020571 0.114 90)
 			(layer "F.SilkS")
 			(uuid "f495a71a-5047-45fa-b9e7-5c5087bdce83")
 			(effects
@@ -2489,7 +2489,7 @@
 		(descr "USB B receptacle, Horizontal, through-hole, http://www.on-shore.com/wp-content/uploads/2015/09/usb-b1hsxx.pdf")
 		(tags "USB-B receptacle horizontal through-hole")
 		(property "Reference" "J1"
-			(at 6.76 -7.77 90)
+			(at 7.654 -5.986 90)
 			(layer "F.SilkS")
 			(uuid "cffd1264-ce99-4c38-bcc8-09db81c76ada")
 			(effects
@@ -2593,18 +2593,8 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 15.12 -4.91)
-			(end 15.12 7.41)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "37017d1c-f117-4706-ba2d-8ab3b0fcf70f")
-		)
-		(fp_line
 			(start 6.76 -4.91)
-			(end 15.12 -4.91)
+			(end 13.88 -4.91)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -2663,7 +2653,7 @@
 			(uuid "30789a46-72b2-4600-95b0-87e7917bd0ab")
 		)
 		(fp_line
-			(start 15.12 7.41)
+			(start 13.88 7.41)
 			(end 6.76 7.41)
 			(stroke
 				(width 0.12)
@@ -4356,14 +4346,14 @@
 			(layer "F.SilkS")
 			(uuid "33a195b2-336e-47b9-83f1-d583edf7e867")
 		)
-		(fp_circle
-			(center 1.25 0)
-			(end 3.87 0)
+		(fp_arc
+			(start -1.29 -0.643)
+			(mid 3.856 -0.27)
+			(end -1.109 1.141)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
-			(fill no)
 			(layer "F.SilkS")
 			(uuid "8805a58e-c107-4783-80ce-78d2e070eca7")
 		)
@@ -4732,7 +4722,7 @@
 		)
 		(fp_line
 			(start 1.25 -2.58)
-			(end 1.25 2.58)
+			(end 1.25 0.536)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -4741,8 +4731,18 @@
 			(uuid "73c908fc-bf4b-4593-997b-e5f308c0fafb")
 		)
 		(fp_line
+			(start 1.25 0.987)
+			(end 1.25 2.009)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "89ba7de9-2dbd-4686-95df-88ee37b2d42d")
+		)
+		(fp_line
 			(start 1.29 -2.58)
-			(end 1.29 2.58)
+			(end 1.29 0.536)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -4751,8 +4751,18 @@
 			(uuid "a019af42-f079-4c09-b78f-d39da1b5c15b")
 		)
 		(fp_line
+			(start 1.29 0.987)
+			(end 1.29 2.009)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "9f696b27-487d-49b5-87c5-014440ce28bd")
+		)
+		(fp_line
 			(start 1.33 -2.579)
-			(end 1.33 2.579)
+			(end 1.33 0.536)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -4761,8 +4771,18 @@
 			(uuid "2bea64e2-8c65-49ea-ad9f-0ff9f74e5764")
 		)
 		(fp_line
+			(start 1.33 0.987)
+			(end 1.33 2.008)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "5b23c531-faee-4780-baf1-5012d44d3b7b")
+		)
+		(fp_line
 			(start 1.37 -2.578)
-			(end 1.37 2.578)
+			(end 1.37 0.536)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -4771,8 +4791,18 @@
 			(uuid "20f47d8a-7f2f-4e1e-b483-a2501e0858d6")
 		)
 		(fp_line
+			(start 1.37 0.986)
+			(end 1.37 2.007)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "6cf7d7ff-56d4-468e-a64d-da0ddea01188")
+		)
+		(fp_line
 			(start 1.41 -2.576)
-			(end 1.41 2.576)
+			(end 1.41 0.535)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -4781,14 +4811,34 @@
 			(uuid "10b81274-8880-482e-babc-6ab8fc312c83")
 		)
 		(fp_line
+			(start 1.41 0.985)
+			(end 1.41 2.006)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "88f9afad-7b8d-48b0-9714-ba1d620f85fa")
+		)
+		(fp_line
 			(start 1.45 -2.573)
-			(end 1.45 2.573)
+			(end 1.45 0.541)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
 			(uuid "a2a66381-c33e-4468-a6b9-30bb90a56b8b")
+		)
+		(fp_line
+			(start 1.45 0.991)
+			(end 1.45 2.012)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "5d97d400-a675-4b96-ab19-188d501ae66d")
 		)
 		(fp_line
 			(start 1.49 -2.569)
@@ -4802,7 +4852,7 @@
 		)
 		(fp_line
 			(start 1.49 1.04)
-			(end 1.49 2.569)
+			(end 1.49 2.006)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -4822,7 +4872,7 @@
 		)
 		(fp_line
 			(start 1.53 1.04)
-			(end 1.53 2.565)
+			(end 1.53 2.013)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -4841,16 +4891,6 @@
 			(uuid "4cdb2f05-4800-4500-bc7e-0da299d6226e")
 		)
 		(fp_line
-			(start 1.57 1.04)
-			(end 1.57 2.561)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "7585cb49-d4d5-468a-a8eb-add4fc77424c")
-		)
-		(fp_line
 			(start 1.61 -2.556)
 			(end 1.61 -1.04)
 			(stroke
@@ -4859,16 +4899,6 @@
 			)
 			(layer "F.SilkS")
 			(uuid "d030900a-ef79-4dc4-8209-59309c85edf5")
-		)
-		(fp_line
-			(start 1.61 1.04)
-			(end 1.61 2.556)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "a1b3c7f9-ccfc-409b-b3fb-b59dfa63ca59")
 		)
 		(fp_line
 			(start 1.65 -2.55)
@@ -4881,16 +4911,6 @@
 			(uuid "5e21af75-b8ad-47f4-bcaa-310dfa229217")
 		)
 		(fp_line
-			(start 1.65 1.04)
-			(end 1.65 2.55)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "92201141-66bd-4595-aef2-712e60e93e99")
-		)
-		(fp_line
 			(start 1.69 -2.543)
 			(end 1.69 -1.04)
 			(stroke
@@ -4899,16 +4919,6 @@
 			)
 			(layer "F.SilkS")
 			(uuid "541e4582-a5e3-4299-8d46-59d4d4b6fe0a")
-		)
-		(fp_line
-			(start 1.69 1.04)
-			(end 1.69 2.543)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "81c40f8d-99a0-4691-b88d-5167e1003f07")
 		)
 		(fp_line
 			(start 1.73 -2.536)
@@ -4921,16 +4931,6 @@
 			(uuid "a42d7e95-cf0b-447e-b7dd-aafae5009861")
 		)
 		(fp_line
-			(start 1.73 1.04)
-			(end 1.73 2.536)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "63994d1f-4a98-4bc4-b226-13a8b4b2a7ba")
-		)
-		(fp_line
 			(start 1.77 -2.528)
 			(end 1.77 -1.04)
 			(stroke
@@ -4939,16 +4939,6 @@
 			)
 			(layer "F.SilkS")
 			(uuid "a366f094-7cd5-42b5-84de-9d27564ec61b")
-		)
-		(fp_line
-			(start 1.77 1.04)
-			(end 1.77 2.528)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "21174334-3c2b-46e6-a2a2-254f7730f086")
 		)
 		(fp_line
 			(start 1.81 -2.52)
@@ -4961,16 +4951,6 @@
 			(uuid "fd7fba40-e041-4089-9bb2-07e79a09b210")
 		)
 		(fp_line
-			(start 1.81 1.04)
-			(end 1.81 2.52)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "42c020e7-7a75-4c30-902a-4f843cbf322d")
-		)
-		(fp_line
 			(start 1.85 -2.511)
 			(end 1.85 -1.04)
 			(stroke
@@ -4979,16 +4959,6 @@
 			)
 			(layer "F.SilkS")
 			(uuid "02f690bd-f031-4583-8ce3-927f4fcfd75e")
-		)
-		(fp_line
-			(start 1.85 1.04)
-			(end 1.85 2.511)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "c6e2c3dc-8061-4e5e-887d-60585e645327")
 		)
 		(fp_line
 			(start 1.89 -2.501)
@@ -5001,16 +4971,6 @@
 			(uuid "4d6fc86b-069e-4bb4-b806-69f8bc380561")
 		)
 		(fp_line
-			(start 1.89 1.04)
-			(end 1.89 2.501)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "abbe12f5-8964-4cba-9d1c-f68bc5be9297")
-		)
-		(fp_line
 			(start 1.93 -2.491)
 			(end 1.93 -1.04)
 			(stroke
@@ -5019,16 +4979,6 @@
 			)
 			(layer "F.SilkS")
 			(uuid "2ea48856-efff-47f3-8512-fff833feaa08")
-		)
-		(fp_line
-			(start 1.93 1.04)
-			(end 1.93 2.491)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "aeeeec94-0cfc-4397-8960-db7b8dbceb61")
 		)
 		(fp_line
 			(start 1.971 -2.48)
@@ -5041,16 +4991,6 @@
 			(uuid "f3b219fc-5cf9-4cc4-9d2f-d40213f00250")
 		)
 		(fp_line
-			(start 1.971 1.04)
-			(end 1.971 2.48)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "0233495f-f8b1-4f5d-8cf6-5d6eb4b76745")
-		)
-		(fp_line
 			(start 2.011 -2.468)
 			(end 2.011 -1.04)
 			(stroke
@@ -5059,16 +4999,6 @@
 			)
 			(layer "F.SilkS")
 			(uuid "b7f7b834-61b6-44ca-ae22-990b158b7ba8")
-		)
-		(fp_line
-			(start 2.011 1.04)
-			(end 2.011 2.468)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "27292b3c-c371-48d7-94f2-ee0a2fa9bf22")
 		)
 		(fp_line
 			(start 2.051 -2.455)
@@ -5081,16 +5011,6 @@
 			(uuid "89a78903-e90e-4f08-a89b-fe6ea629d6d2")
 		)
 		(fp_line
-			(start 2.051 1.04)
-			(end 2.051 2.455)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "6b635c0d-eb04-4f42-94af-a57e8555c01e")
-		)
-		(fp_line
 			(start 2.091 -2.442)
 			(end 2.091 -1.04)
 			(stroke
@@ -5099,16 +5019,6 @@
 			)
 			(layer "F.SilkS")
 			(uuid "a4291c49-3ee9-45f6-8c8a-1e30a5a31636")
-		)
-		(fp_line
-			(start 2.091 1.04)
-			(end 2.091 2.442)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "6262c124-405a-4068-8fbf-7c45bab402e6")
 		)
 		(fp_line
 			(start 2.131 -2.428)
@@ -5121,16 +5031,6 @@
 			(uuid "597814ea-7119-4d01-a2c6-b2ff4c9134cb")
 		)
 		(fp_line
-			(start 2.131 1.04)
-			(end 2.131 2.428)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "e88333f8-df74-4fcd-9c31-f6933b101aa8")
-		)
-		(fp_line
 			(start 2.171 -2.414)
 			(end 2.171 -1.04)
 			(stroke
@@ -5139,16 +5039,6 @@
 			)
 			(layer "F.SilkS")
 			(uuid "c84bcf0c-b5a1-4758-8968-1833b442fb78")
-		)
-		(fp_line
-			(start 2.171 1.04)
-			(end 2.171 2.414)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "01bd0346-9649-4f14-9a8a-3bc9831eb019")
 		)
 		(fp_line
 			(start 2.211 -2.398)
@@ -5161,16 +5051,6 @@
 			(uuid "b3607fc6-cb5a-4c2d-85f0-4d4fe66bc910")
 		)
 		(fp_line
-			(start 2.211 1.04)
-			(end 2.211 2.398)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "8d084949-dbef-421c-a8ef-78136c2da7be")
-		)
-		(fp_line
 			(start 2.251 -2.382)
 			(end 2.251 -1.04)
 			(stroke
@@ -5179,16 +5059,6 @@
 			)
 			(layer "F.SilkS")
 			(uuid "9f08e881-893d-478d-bdee-a1ffd47d5d1a")
-		)
-		(fp_line
-			(start 2.251 1.04)
-			(end 2.251 2.382)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "3b8612ae-6571-49f1-9f83-e8318d38c936")
 		)
 		(fp_line
 			(start 2.291 -2.365)
@@ -5201,16 +5071,6 @@
 			(uuid "6732529d-73c3-4252-ad7f-4d7ebbd657bf")
 		)
 		(fp_line
-			(start 2.291 1.04)
-			(end 2.291 2.365)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "be9e9462-e7c8-448a-92b1-6eee0fcdb765")
-		)
-		(fp_line
 			(start 2.331 -2.348)
 			(end 2.331 -1.04)
 			(stroke
@@ -5219,16 +5079,6 @@
 			)
 			(layer "F.SilkS")
 			(uuid "06b68c92-4485-4677-8609-588b35582370")
-		)
-		(fp_line
-			(start 2.331 1.04)
-			(end 2.331 2.348)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "41e766fd-418e-4d03-9351-54812f1dbf38")
 		)
 		(fp_line
 			(start 2.371 -2.329)
@@ -5241,16 +5091,6 @@
 			(uuid "4502a630-cf34-4ba0-b453-5584d7d1ca8a")
 		)
 		(fp_line
-			(start 2.371 1.04)
-			(end 2.371 2.329)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "3efa87a5-12cd-458f-843e-cbfecf9465c6")
-		)
-		(fp_line
 			(start 2.411 -2.31)
 			(end 2.411 -1.04)
 			(stroke
@@ -5259,16 +5099,6 @@
 			)
 			(layer "F.SilkS")
 			(uuid "d9b53953-c4e7-42f3-b47a-b0ed8d096364")
-		)
-		(fp_line
-			(start 2.411 1.04)
-			(end 2.411 2.31)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "9242406b-a716-4d39-b469-560f510c0fc3")
 		)
 		(fp_line
 			(start 2.451 -2.29)
@@ -5281,16 +5111,6 @@
 			(uuid "19c6a62a-9ec3-45f5-988d-a32c183dad8d")
 		)
 		(fp_line
-			(start 2.451 1.04)
-			(end 2.451 2.29)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "a73b9611-27f2-4093-81a7-c87e51f2cbf6")
-		)
-		(fp_line
 			(start 2.491 -2.268)
 			(end 2.491 -1.04)
 			(stroke
@@ -5299,16 +5119,6 @@
 			)
 			(layer "F.SilkS")
 			(uuid "ea15eaaf-f904-4ef7-bb0d-d7d8c1424c7a")
-		)
-		(fp_line
-			(start 2.491 1.04)
-			(end 2.491 2.268)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "9cd5da5f-f783-4e78-ae9c-863d230c662d")
 		)
 		(fp_line
 			(start 2.531 -2.247)
@@ -5321,16 +5131,6 @@
 			(uuid "be8ba82c-b2f0-46f9-bf4e-d55037f20b3a")
 		)
 		(fp_line
-			(start 2.531 1.04)
-			(end 2.531 2.247)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "e2a48cdb-7c3e-4644-88f5-858310a80457")
-		)
-		(fp_line
 			(start 2.571 -2.224)
 			(end 2.571 -1.04)
 			(stroke
@@ -5339,16 +5139,6 @@
 			)
 			(layer "F.SilkS")
 			(uuid "70227a37-b01a-4192-aa80-021433fd19c0")
-		)
-		(fp_line
-			(start 2.571 1.04)
-			(end 2.571 2.224)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "51712625-41b3-4cc9-8f05-29965066a1e3")
 		)
 		(fp_line
 			(start 2.611 -2.2)
@@ -5361,16 +5151,6 @@
 			(uuid "eddd72c9-e3f2-48d9-88e2-fe5c72a2b129")
 		)
 		(fp_line
-			(start 2.611 1.04)
-			(end 2.611 2.2)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "26423978-4a6c-44a4-b6ae-1b849516429d")
-		)
-		(fp_line
 			(start 2.651 -2.175)
 			(end 2.651 -1.04)
 			(stroke
@@ -5379,16 +5159,6 @@
 			)
 			(layer "F.SilkS")
 			(uuid "989f3760-e55e-4fe2-a727-9acd1e47072c")
-		)
-		(fp_line
-			(start 2.651 1.04)
-			(end 2.651 2.175)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "f18b22fb-91c8-4325-8b60-cbf1fef1615e")
 		)
 		(fp_line
 			(start 2.691 -2.149)
@@ -5401,16 +5171,6 @@
 			(uuid "bd19fe6a-18f2-4720-96a6-8a97d8a329ed")
 		)
 		(fp_line
-			(start 2.691 1.04)
-			(end 2.691 2.149)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "d5b98c93-d250-4a93-8fab-74795e0c8867")
-		)
-		(fp_line
 			(start 2.731 -2.122)
 			(end 2.731 -1.04)
 			(stroke
@@ -5419,16 +5179,6 @@
 			)
 			(layer "F.SilkS")
 			(uuid "688457f0-a4ef-4100-95f1-0b0b51ae8ddb")
-		)
-		(fp_line
-			(start 2.731 1.04)
-			(end 2.731 2.122)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "e878093d-5925-4812-b707-ed349ecd2809")
 		)
 		(fp_line
 			(start 2.771 -2.095)
@@ -5441,16 +5191,6 @@
 			(uuid "cb326cea-14e0-4b85-a39c-c76bb3e15946")
 		)
 		(fp_line
-			(start 2.771 1.04)
-			(end 2.771 2.095)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "f1e47b07-61f8-4f44-9bcc-0560b0ee3915")
-		)
-		(fp_line
 			(start 2.811 -2.065)
 			(end 2.811 -1.04)
 			(stroke
@@ -5461,16 +5201,6 @@
 			(uuid "86e864fd-e82f-4bec-b712-1a17f7b6cc0d")
 		)
 		(fp_line
-			(start 2.811 1.04)
-			(end 2.811 2.065)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "54641bec-b511-4023-a617-bfb0f1f76c8c")
-		)
-		(fp_line
 			(start 2.851 -2.035)
 			(end 2.851 -1.04)
 			(stroke
@@ -5479,16 +5209,6 @@
 			)
 			(layer "F.SilkS")
 			(uuid "3297e60a-39b5-46de-8672-fca2387f71b7")
-		)
-		(fp_line
-			(start 2.851 1.04)
-			(end 2.851 2.035)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "228912ab-41b6-4b51-b0ab-03ef4db52380")
 		)
 		(fp_line
 			(start 2.891 -2.004)
@@ -5910,14 +5630,25 @@
 			(layer "F.SilkS")
 			(uuid "ea8530d0-d75b-4032-9dbd-2d7172fbcd9d")
 		)
-		(fp_circle
-			(center 1.25 0)
-			(end 3.87 0)
+		(fp_arc
+			(start -0.353 2.072)
+			(mid 1.245 -2.62)
+			(end 2.853 2.072)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "ea946e01-024b-44d4-b2bd-4af614f142b7")
+		)
+		(fp_arc
+			(start 2.332 2.386)
+			(mid 1.255 2.62)
+			(end 0.168 2.386)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
-			(fill no)
 			(layer "F.SilkS")
 			(uuid "7081f349-561c-4394-8910-9d5206969f72")
 		)
@@ -6280,7 +6011,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C101"
-			(at 4.528571 0 0)
+			(at 4.530571 0.045 0)
 			(layer "F.SilkS")
 			(uuid "8f0c8f78-2c29-4cd6-be01-d66b58967f36")
 			(effects
@@ -7126,7 +6857,7 @@
 		(descr "Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=7.62mm, length*diameter=5.2*2.7mm^2, https://www.diodes.com/assets/Package-Files/DO-41-Plastic.pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 7.62mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "D116"
-			(at -3.678572 -2.72325 90)
+			(at -3.059572 0.06475 90)
 			(layer "F.SilkS")
 			(uuid "a1598f80-9a1a-421b-b2dc-4a6532b01e71")
 			(effects
@@ -7963,7 +7694,7 @@
 		(descr "Resistor, Axial_DIN0204 series, Axial, Horizontal, pin pitch=7.62mm, 0.167W, length*diameter=3.6*1.6mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0204 series Axial Horizontal pin pitch 7.62mm 0.167W length 3.6mm diameter 1.6mm")
 		(property "Reference" "R1"
-			(at -2.326191 2.17325 270)
+			(at 4.287809 -1.68575 90)
 			(layer "F.SilkS")
 			(uuid "8e1cadfd-e2ff-423c-ba7c-4f2866fed555")
 			(effects
@@ -8059,7 +7790,7 @@
 			(uuid "955ab0d9-81c7-4eb4-894e-e15d89e36409")
 		)
 		(fp_line
-			(start 5.73 0.92)
+			(start 5.73 0.36)
 			(end 5.73 -0.92)
 			(stroke
 				(width 0.12)
@@ -8069,8 +7800,18 @@
 			(uuid "9e3b481b-2c93-4772-a093-9e06825052f9")
 		)
 		(fp_line
-			(start 1.89 0.92)
+			(start 4.57 0.92)
 			(end 5.73 0.92)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "7e031474-29d3-48cc-a1fe-d4fb85538c82")
+		)
+		(fp_line
+			(start 1.89 0.92)
+			(end 3.12 0.92)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -8687,7 +8428,7 @@
 		(descr "USB Type C Receptacle, GCT, power-only, 6P, top mounted, horizontal, 3A, 1.9mm stake: https://gct.co/files/drawings/usb4125.pdf")
 		(tags "USB C Type-C receptacle power-only charging-only 6P 6C right angled")
 		(property "Reference" "J2"
-			(at 0 0 0)
+			(at 3.677 -4.415 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "1d8b2510-c208-4d7e-8245-e2f2cc4223d9")
@@ -8988,7 +8729,7 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R9"
-			(at -3.056191 2.07325 0)
+			(at -2.517191 -0.41075 0)
 			(layer "F.SilkS")
 			(uuid "9f6b904b-4981-40da-84c3-72d56cce3f48")
 			(effects
@@ -9183,7 +8924,7 @@
 		(descr "Resistor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R102"
-			(at 4.608571 -2.25325 90)
+			(at 4.535571 -2.08525 90)
 			(layer "F.SilkS")
 			(uuid "2bbc506f-789c-48d5-abf8-b962c3dcd575")
 			(effects
@@ -9379,7 +9120,7 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R6"
-			(at -3.556191 0 0)
+			(at -0.616191 -1.511 0)
 			(layer "F.SilkS")
 			(uuid "9c6de9b4-896e-4ca7-9655-f145cd72bc21")
 			(effects
@@ -10638,7 +10379,7 @@
 		(descr "LED, diameter 5.0mm, 2 pins, http://cdn-reichelt.de/documents/datenblatt/A500/LL-504BC2E-009.pdf")
 		(tags "LED diameter 5.0mm 2 pins")
 		(property "Reference" "D10"
-			(at 4.57 -3.14 0)
+			(at 5.775 0.044 0)
 			(layer "F.SilkS")
 			(uuid "41aae407-4a45-4d53-b626-d5e39b8c9d18")
 			(effects
@@ -10861,7 +10602,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C102"
-			(at 0 -2.60325 180)
+			(at 1.169 -1.58925 0)
 			(layer "F.SilkS")
 			(uuid "a39b3732-85da-4d27-96c4-2b830d9a328f")
 			(effects
@@ -11252,7 +10993,7 @@
 		(at 126.625 59.4)
 		(descr "V-size (Omron V/D3V/D2VW, Honeywell V7/V15W) snap-action switch bolted flat on the bottom side, 22.2 x 10.3 mm hole pattern, tilted about 6 degrees as on the original RowKraft board. Tabs are bent to the COM and NO pads. Drawn as viewed from the top side.")
 		(property "Reference" "SW1"
-			(at 21.818809 -1.8015 0)
+			(at -0.253191 9.6695 90)
 			(layer "B.SilkS")
 			(uuid "868fca73-d192-4a83-9af9-f9f70513737f")
 			(effects
@@ -11789,7 +11530,7 @@
 		(descr "Resistor, Axial_DIN0204 series, Axial, Horizontal, pin pitch=7.62mm, 0.167W, length*diameter=3.6*1.6mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0204 series Axial Horizontal pin pitch 7.62mm 0.167W length 3.6mm diameter 1.6mm")
 		(property "Reference" "R108"
-			(at 10.898572 0 270)
+			(at 10.379572 -0.014 90)
 			(layer "F.SilkS")
 			(uuid "129dc162-6d34-48ae-9303-c3b4a2279c70")
 			(effects
@@ -12703,7 +12444,7 @@
 		(descr "Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=7.62mm, length*diameter=5.2*2.7mm^2, https://www.diodes.com/assets/Package-Files/DO-41-Plastic.pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 7.62mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "D114"
-			(at 11.298572 0 270)
+			(at 10.779572 0.236 90)
 			(layer "F.SilkS")
 			(uuid "3cc379d0-2168-4397-b726-c78afe485ab2")
 			(effects
@@ -13085,7 +12826,7 @@
 		(descr "Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=7.62mm, length*diameter=5.2*2.7mm^2, https://www.diodes.com/assets/Package-Files/DO-41-Plastic.pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 7.62mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "D115"
-			(at 11.298571 2.72325 65)
+			(at 7.168768 -3.546883 0)
 			(layer "F.SilkS")
 			(uuid "d9bc1585-d2f6-4680-81c9-fd2285ce55c1")
 			(effects
@@ -15094,7 +14835,7 @@
 		)
 	)
 	(gr_text "Red"
-		(at 139.8 80.7 90)
+		(at 139.8 81.3 90)
 		(layer "F.SilkS")
 		(uuid "052f0b4f-3f5c-4408-a50d-7337872d2fb8")
 		(effects
@@ -15116,7 +14857,7 @@
 		)
 	)
 	(gr_text "CC2"
-		(at 144.4 58 0)
+		(at 144.7 57.8 0)
 		(layer "B.SilkS")
 		(uuid "c98fe111-7c5f-41cc-b9f4-73b1ed796e73")
 		(effects
