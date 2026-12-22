@@ -36,6 +36,7 @@ Editing rules, ID prefixes and project conventions are in the repo-root [REVIEWS
 | POX-12 | Done | 2026-12-16 | Bow light measured (Amazon B07WSBFBH8) | Jim's measurements: 0.34 A at 9 V, 0.25 A at 12 V, 0.17 A at 18 V, 0.10 A at 30 V: about 3 W at any voltage, so it has its own converter; runs down to about 8 V. Calculated run time 6.9 h on two cells, 3.3 h on one. Certification unknown | `designs/powerOnly/README.md`, `designs/powerOnly/design.json` |
 | POX-13 | Done | 2026-12-19 | Power button closer to the top edge, label under it | User request. SW1 moved 6.2 mm up, its courtyard now 1.2 mm from the top edge, and "POWER / PRESS: ON / OFF" moved from above it to below it. `/PWR_BTN` rerouted, two ground stitching vias replaced by one; nothing else changed. DRC 0, parity 0, ERC 0. `cpl.csv` row, gerbers, renders and report updated. Not quoted again: same parts and board size | `designs/powerOnly/board/kicad/powerOnly.kicad_pcb`, `designs/powerOnly/board/fab/jlcpcb/cpl.csv` |
 | POX-14 | Done | 2026-12-21 | Capacitance of C6, C9 and C10 under DC bias, against U1's needs | Enough with the Samsung part (design, JLCPCB) and with the Murata equivalent (not yet built): 11.5 and 9.9 uF each at 4.2 V, typical. U1's datasheet states no minimum; its reference circuit has the same three 22 uF 16 V 0805. Calculated VBAT ripple at most 0.17 and 0.20 V peak to peak. Not measured | `designs/powerOnly/sim/README.md`, `designs/powerOnly/report/assembly.md` |
+| POX-15 | Open | 2026-12-21 | 12 V switch: U7's cathode current is below the datasheet minimum | U7 (TLV431) gets about 54 uA of cathode current through R16 and R17 when it is on; the datasheet asks for up to 80 uA. Just below its threshold a real part also draws some current that the generated model leaves out (its header says so). Simulated on a scratch copy with 20 uA or more of such current assumed, Q1 turns partly on with 9 V on VBUS (J4 at 8.9 to 9.0 V); at 5 V J4 stays at 0 V and at 12 V it is unchanged in every case, so the light never sees the 5 V step. The board makes its own 12 V, so 9 V only arises when the supply sags. Proposed at the next change of the board: 10k (C17414, already in the parts list) from VBUS_PD to U7's cathode, which kept J4 at 0 V at 9 V even with 50 uA. Until then a bench check: sweep VBUS 5, 12, 9 V and read J4 | Full review, 2026-12-21; `designs/powerOnly/board/kicad/models/spice/powerOnly_parts_generated.lib` |
 
 ## Appendix: work done on this design
 
@@ -52,6 +53,7 @@ Editing rules, ID prefixes and project conventions are in the repo-root [REVIEWS
 | Date | Study | Main result |
 | --- | --- | --- |
 | 2026-12-21 | C6, C9, C10 under DC bias, makers' curves; ripple by hand (`designs/powerOnly/sim/README.md`) | Enough with either part (POX-14) |
+| 2026-12-21 | Full review; U7's cathode current simulated in a scratch netlist of the 12 V switch with the models of `designs/powerOnly/sim/models.py` | POX-15 the only new finding; ERC and DRC 0. Quote again with the current gerbers before an order |
 
 ### Design changes
 
