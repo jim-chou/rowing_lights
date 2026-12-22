@@ -87,7 +87,7 @@ For the sealed build, fit the Omron D2VW-5L3-1HS ([SW1058-ND](https://www.digike
 - Nothing needs cutting under SW1's base: the charge LED D113 is surface-mount. If J1 is fitted, cut its pins and shell legs flush there and cover them with polyimide tape.
 - SW1 (lever switch): bolt it on and wire its tabs as on combined.
 - Sealed switch instead: bolt it to the same two M3 holes. Join COM to SW1's pad 2 (VBAT) and NO to pad 1 (VSW) with two insulated wires of about 30 and 40 mm, leave NC unused, and coat the terminal joints, which are outside its IP67 rating.
-- On a board made from the shorter `ledless` parts list, check J2's four shell legs and top them up with solder from the battery face: that quote has no hand-soldering line.
+- On a board made from the shorter ledless parts list, check J2's four shell legs and top them up with solder from the battery face: that quote has no hand-soldering line.
 - The cell and the first power-up as on combined, with a USB-C charger in J2. On this build the charge LED is D113 with resistor R103 (D13 and R3 on combined), and R104 sets the charge current (R4 on combined).
 
 #### Assembling a bare board
@@ -98,12 +98,12 @@ The base list is combined's bow list above, without J1, with these rows changed 
 |---|---|---|---|---|
 | D13 | 1 | Yellow LED, 3 mm diffused, charge indicator | Kingbright WP710A10YD (in place of Everlight 204-10UYD/S530-A3-L) | [754-1602-ND](https://www.digikey.com/en/products/detail/kingbright/WP710A10YD/2769824) (equivalent, not yet built: the Everlight is sold only by the 3,000 reel, none in stock; the Kingbright is the BOM's own alternate, same 3 mm body, dimmer at 15 mcd) |
 | J2 | 1 | USB-C socket, power only, 6 pin | GCT USB4125-GF-A-0190 | [2073-USB4125-GF-A-0190CT-ND](https://www.digikey.com/en/products/detail/gct/USB4125-GF-A-0190/14559038) |
-| D114 | 1 | Schottky diode 1 A 40 V, DO-41 axial | Vishay SB140-E3/54 | SB140-E3/54GICT-ND (the BOM's own part) |
-| R105, R106, R109 | 3 | 5.1 kohm 1 % metal film, axial 0204 | Vishay MBA02040C5101FCT00 (in place of UNI-ROYAL MFR0W8F5101A50) | BC3294CT-ND (equivalent, not yet built: the BOM's own US alternate, 1.6 x 3.6 mm body, 0.4 W) |
+| D114 | 1 | Schottky diode 1 A 40 V, DO-41 axial | Vishay SB140-E3/54 | [SB140-E3/54GICT-ND](https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/SB140-E3-54/604910) (the BOM's own part) |
+| R105, R106, R109 | 3 | 5.1 kohm 1 % metal film, axial 0204 | Vishay MBA02040C5101FCT00 (in place of UNI-ROYAL MFR0W8F5101A50) | [BC3294CT-ND](https://www.digikey.com/en/products/detail/vishay-beyschlag-draloric-bc-components/MBA02040C5101FCT00/6138738) (equivalent, not yet built: the BOM's own US alternate, 1.6 x 3.6 mm body, 0.4 W) |
 
 The other builds, the rows that differ from the bow build:
 
-- **usbb:** leave out J2, D114, R105, R106 and R109; fit J1 (Mill-Max 897-43-004-90-000000, [ED90064-ND](https://www.digikey.com/en/products/detail/mill-max-manufacturing-corp/897-43-004-90-000000/947072)) and its diode D116 (Vishay SB140-E3/54, SB140-E3/54GICT-ND, as D114).
+- **usbb:** leave out J2, D114, R105, R106 and R109; fit J1 (Mill-Max 897-43-004-90-000000, [ED90064-ND](https://www.digikey.com/en/products/detail/mill-max-manufacturing-corp/897-43-004-90-000000/947072)) and its diode D116 (Vishay SB140-E3/54, [SB140-E3/54GICT-ND](https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/SB140-E3-54/604910), as D114).
 - **sealed:** SW1 is the Omron (now Aratas) D2VW-5L3-1HS, [SW1058-ND](https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/D2VW-5L3-1HS/368552).
 - **stern:** D1-D12, R1 and R2 from combined's stern table above.
 - **Spare socket J3, any build:** J3 (GCT USB4125-GF-A-0190), its diode D115 (SB140-E3/54) and R107, R108, R110 (5.1 kohm axial), the same DigiKey numbers as J2, D114 and R105. Each socket has its own diode, so any of J1, J2 and J3 may be fitted together.
