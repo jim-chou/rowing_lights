@@ -2,6 +2,7 @@
  "checked": "2026-12-23",
  "parts": {
   "108-KSC641JLFSCT-ND": {
+   "checked": "2026-12-23",
    "description": "SWITCH TACTILE SPST-NO 0.05A 32V",
    "lead_weeks": "15",
    "manufacturer": "Littelfuse/C&K",
@@ -20,6 +21,7 @@
    "url": "https://www.digikey.com/en/products/detail/littelfuse-c-k/KSC641J-LFS/1003852"
   },
   "12401598E4#2ACT-ND": {
+   "checked": "2026-12-23",
    "description": "CONN RCP USB3.1 TYPEC 24P SMD RA",
    "lead_weeks": "15",
    "manufacturer": "Amphenol ICC (Commercial Products)",
@@ -40,6 +42,7 @@
    "url": "https://www.digikey.com/en/products/detail/amphenol-cs-commercial-products/12401598E4-2A/6051823"
   },
   "1276-1015-1-ND": {
+   "checked": "2026-12-23",
    "description": "CAP CER 10000PF 50V X7R 0805",
    "lead_weeks": "61",
    "manufacturer": "Samsung Electro-Mechanics",
@@ -58,6 +61,7 @@
    "url": "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL21B103KBANNNC/3886673"
   },
   "1276-6702-1-ND": {
+   "checked": "2026-12-23",
    "description": "CAP CER 2.2UF 50V X5R 0805",
    "lead_weeks": "61",
    "manufacturer": "Samsung Electro-Mechanics",
@@ -76,6 +80,7 @@
    "url": "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL21A225KBFNNNE/5961186"
   },
   "1276-CL21B225KBYNNWECT-ND": {
+   "checked": "2026-12-23",
    "description": "CAP CER 2.2UF 50V X7R 0805",
    "lead_weeks": "61",
    "manufacturer": "Samsung Electro-Mechanics",
@@ -94,6 +99,7 @@
    "url": "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL21B225KBYNNWE/16572741"
   },
   "13-AC2010FK-0743RLCT-ND": {
+   "checked": "2026-12-23",
    "description": "RES SMD 43 OHM 1% 3/4W 2010",
    "lead_weeks": "24",
    "manufacturer": "YAGEO",
@@ -115,6 +121,7 @@
    "url": "https://www.digikey.com/en/products/detail/yageo/AC2010FK-0743RL/5899041"
   },
   "13-MF0207FRE52-10RCT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 10 OHM 1% 0.6W AXIAL",
    "lead_weeks": "18",
    "manufacturer": "YAGEO",
@@ -136,6 +143,7 @@
    "url": "https://www.digikey.com/en/products/detail/yageo/MF0207FRE52-10R/9124676"
   },
   "13-MF0207FTE52-33RCT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 33 OHM 1% 0.6W AXIAL",
    "lead_weeks": "18",
    "manufacturer": "YAGEO",
@@ -157,6 +165,7 @@
    "url": "https://www.digikey.com/en/products/detail/yageo/MF0207FTE52-33R/9125693"
   },
   "13-MF0207FTE52-8R25CT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 8.25 OHM 1% 0.6W AXIAL",
    "lead_weeks": "18",
    "manufacturer": "YAGEO",
@@ -178,6 +187,7 @@
    "url": "https://www.digikey.com/en/products/detail/yageo/MF0207FTE52-8R25/9126006"
   },
   "13-MF0207FTE52-8R2CT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 8.2 OHM 1% 0.6W AXIAL",
    "lead_weeks": "18",
    "manufacturer": "YAGEO",
@@ -199,6 +209,7 @@
    "url": "https://www.digikey.com/en/products/detail/yageo/MF0207FTE52-8R2/9126005"
   },
   "13-RC1210FR-0712RLCT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 12 OHM 1% 1/2W 1210",
    "lead_weeks": "24",
    "manufacturer": "YAGEO",
@@ -220,6 +231,7 @@
    "url": "https://www.digikey.com/en/products/detail/yageo/RC1210FR-0712RL/5919231"
   },
   "13-RC1210FR-0724RLCT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 24 OHM 1% 1/2W 1210",
    "lead_weeks": "24",
    "manufacturer": "YAGEO",
@@ -241,6 +253,7 @@
    "url": "https://www.digikey.com/en/products/detail/yageo/RC1210FR-0724RL/5919417"
   },
   "13-RC2010FK-072R7LCT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 2.7 OHM 1% 3/4W 2010",
    "lead_weeks": "24",
    "manufacturer": "YAGEO",
@@ -262,6 +275,7 @@
    "url": "https://www.digikey.com/en/products/detail/yageo/RC2010FK-072R7L/5921257"
   },
   "13-RC2010FK-073R9LCT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 3.9 OHM 1% 3/4W 2010",
    "lead_weeks": "24",
    "manufacturer": "YAGEO",
@@ -283,6 +297,7 @@
    "url": "https://www.digikey.com/en/products/detail/yageo/RC2010FK-073R9L/5921353"
   },
   "13-RC2010FK-076R8LCT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 6.8 OHM 1% 3/4W 2010",
    "lead_weeks": "24",
    "manufacturer": "YAGEO",
@@ -304,6 +319,7 @@
    "url": "https://www.digikey.com/en/products/detail/yageo/RC2010FK-076R8L/5921531"
   },
   "160-1416-1-ND": {
+   "checked": "2026-12-23",
    "description": "LED YELLOW CLEAR SMD",
    "lead_weeks": "14",
    "manufacturer": "Lite-On Inc.",
@@ -322,6 +338,7 @@
    "url": "https://www.digikey.com/en/products/detail/liteon/LTST-C170KSKT/386781"
   },
   "1655-DSS16UCT-ND": {
+   "checked": "2026-12-23",
    "description": "DIODE SCHOTTKY 60V 1A SOD123FL",
    "lead_weeks": "8",
    "manufacturer": "SMC Diode Solutions",
@@ -340,6 +357,7 @@
    "url": "https://www.digikey.com/en/products/detail/smc-diode-solutions/DSS16U/8341861"
   },
   "1727-2783-1-ND": {
+   "checked": "2026-12-23",
    "description": "IC INV 6-CIR 1-IN 14-SO",
    "lead_weeks": "20",
    "manufacturer": "Nexperia USA Inc.",
@@ -360,6 +378,7 @@
    "url": "https://www.digikey.com/en/products/detail/nexperia-usa-inc/74HC14D-653/763005"
   },
   "1727-4029-1-ND": {
+   "checked": "2026-12-23",
    "description": "IC FF D-TYPE 1-ELE 1-BIT 8-VSSOP",
    "lead_weeks": "20",
    "manufacturer": "Nexperia USA Inc.",
@@ -380,6 +399,7 @@
    "url": "https://www.digikey.com/en/products/detail/nexperia-usa-inc/74LVC1G74DC-125/1231484"
   },
   "1832-1053-ND": {
+   "checked": "2026-12-23",
    "description": "BATTERY LI-ION 3.7V",
    "lead_weeks": "6",
    "manufacturer": "TinyCircuits",
@@ -394,6 +414,7 @@
    "url": "https://www.digikey.com/en/products/detail/tinycircuits/ASR00012/9808769"
   },
   "1N4001GOS-ND": {
+   "checked": "2026-12-23",
    "description": "DIODE STANDARD 50V 1A AXIAL",
    "lead_weeks": "4",
    "manufacturer": "onsemi",
@@ -412,6 +433,7 @@
    "url": "https://www.digikey.com/en/products/detail/onsemi/1N4001G/1485468"
   },
   "2073-USB4125-GF-A-0190CT-ND": {
+   "checked": "2026-12-23",
    "description": "CONN RCPT TYPE C 6P SMD RA",
    "lead_weeks": "7",
    "manufacturer": "GCT",
@@ -432,6 +454,7 @@
    "url": "https://www.digikey.com/en/products/detail/gct/USB4125-GF-A-0190/14559038"
   },
   "2315-JSNC104F395FABXHCT-ND": {
+   "checked": "2026-12-23",
    "description": "THERM NTC 100KOHM 3950K 0805",
    "lead_weeks": "20",
    "manufacturer": "Kamaya Inc.",
@@ -452,6 +475,7 @@
    "url": "https://www.digikey.com/en/products/detail/kamaya-inc/JSNC104F395FABXH/25863604"
   },
   "25TWL10MEFC5X11-ND": {
+   "checked": "2026-12-23",
    "description": "CAP ALUM 10UF 20% 25V RADIAL TH",
    "lead_weeks": "31",
    "manufacturer": "Rubycon",
@@ -473,6 +497,7 @@
    "url": "https://www.digikey.com/en/products/detail/rubycon/25TWL10MEFC5X11/3562855"
   },
   "296-27597-1-ND": {
+   "checked": "2026-12-23",
    "description": "IC LED DRV RGLTR PWM SOT23-6",
    "lead_weeks": "26",
    "manufacturer": "Texas Instruments",
@@ -492,6 +517,7 @@
    "url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS61165DBVR/2340764"
   },
   "308-2464-1-ND": {
+   "checked": "2026-12-23",
    "description": "FIXED IND 2.2UH 9.3A 15 MOHM SMD",
    "lead_weeks": "12",
    "manufacturer": "Sumida America Components Inc.",
@@ -508,6 +534,7 @@
    "url": "https://www.digikey.com/en/products/detail/sumida-america-inc/0630CDMCCDS-2R2MC/5812456"
   },
   "311-.50SCT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 0.5 OHM 1% 1/8W 0805",
    "lead_weeks": "20",
    "manufacturer": "YAGEO",
@@ -529,6 +556,7 @@
    "url": "https://www.digikey.com/en/products/detail/yageo/RL0805FR-070R5L/1037132"
   },
   "311-1.00KCRCT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 1K OHM 1% 1/8W 0805",
    "lead_weeks": "24",
    "manufacturer": "YAGEO",
@@ -550,6 +578,7 @@
    "url": "https://www.digikey.com/en/products/detail/yageo/RC0805FR-071KL/727444"
   },
   "311-1.00MCRCT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 1M OHM 1% 1/8W 0805",
    "lead_weeks": "24",
    "manufacturer": "YAGEO",
@@ -571,6 +600,7 @@
    "url": "https://www.digikey.com/en/products/detail/yageo/RC0805FR-071ML/727445"
   },
   "311-1.20KCRCT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 1.2K OHM 1% 1/8W 0805",
    "lead_weeks": "24",
    "manufacturer": "YAGEO",
@@ -592,6 +622,7 @@
    "url": "https://www.digikey.com/en/products/detail/yageo/RC0805FR-071K2L/727466"
   },
   "311-10.0CRCT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 10 OHM 1% 1/8W 0805",
    "lead_weeks": "24",
    "manufacturer": "YAGEO",
@@ -613,6 +644,7 @@
    "url": "https://www.digikey.com/en/products/detail/yageo/RC0805FR-0710RL/727534"
   },
   "311-1123-1-ND": {
+   "checked": "2026-12-23",
    "description": "CAP CER 220PF 50V X7R 0805",
    "lead_weeks": "20",
    "manufacturer": "YAGEO",
@@ -631,6 +663,7 @@
    "url": "https://www.digikey.com/en/products/detail/yageo/CC0805KRX7R9BB221/302857"
   },
   "311-1140-1-ND": {
+   "checked": "2026-12-23",
    "description": "CAP CER 0.1UF 50V X7R 0805",
    "lead_weeks": "24",
    "manufacturer": "YAGEO",
@@ -649,6 +682,7 @@
    "url": "https://www.digikey.com/en/products/detail/yageo/CC0805KRX7R9BB104/302874"
   },
   "311-1886-1-ND": {
+   "checked": "2026-12-23",
    "description": "CAP CER 1UF 50V X7R 0805",
    "lead_weeks": "36",
    "manufacturer": "YAGEO",
@@ -667,6 +701,7 @@
    "url": "https://www.digikey.com/en/products/detail/yageo/CC0805KKX7R9BB105/5195292"
   },
   "311-2.20CRCT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 2.2 OHM 1% 1/8W 0805",
    "lead_weeks": "24",
    "manufacturer": "YAGEO",
@@ -688,6 +723,7 @@
    "url": "https://www.digikey.com/en/products/detail/yageo/RC0805FR-072R2L/727675"
   },
   "311-220CRCT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 220 OHM 1% 1/8W 0805",
    "lead_weeks": "24",
    "manufacturer": "YAGEO",
@@ -709,6 +745,7 @@
    "url": "https://www.digikey.com/en/products/detail/yageo/RC0805FR-07220RL/727741"
   },
   "311-470CRCT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 470 OHM 1% 1/8W 0805",
    "lead_weeks": "24",
    "manufacturer": "YAGEO",
@@ -730,6 +767,7 @@
    "url": "https://www.digikey.com/en/products/detail/yageo/RC0805FR-07470RL/727976"
   },
   "311-7.50CRCT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 7.5 OHM 1% 1/8W 0805",
    "lead_weeks": "24",
    "manufacturer": "YAGEO",
@@ -751,6 +789,7 @@
    "url": "https://www.digikey.com/en/products/detail/yageo/RC0805FR-077R5L/728115"
   },
   "36-1049-ND": {
+   "checked": "2026-12-23",
    "description": "BATT HOLDER 18650 2 CELL PC PIN",
    "lead_weeks": "20",
    "manufacturer": "Keystone Electronics",
@@ -768,6 +807,7 @@
    "url": "https://www.digikey.com/en/products/detail/keystone-electronics/1049/2745670"
   },
   "399-C0805C105K5RACTUCT-ND": {
+   "checked": "2026-12-23",
    "description": "CAP CER 1UF 50V X7R 0805",
    "lead_weeks": "21",
    "manufacturer": "KEMET",
@@ -786,6 +826,7 @@
    "url": "https://www.digikey.com/en/products/detail/kemet/C0805C105K5RACTU/3317615"
   },
   "455-1127-500-ND": {
+   "checked": "2026-12-23",
    "description": "CONN SOCKET 24-30AWG CRIMP TIN",
    "lead_weeks": "1",
    "manufacturer": "JST Sales America Inc.",
@@ -800,6 +841,7 @@
    "url": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/SPH-002T-P0-5S/26213079"
   },
   "455-1165-ND": {
+   "checked": "2026-12-23",
    "description": "CONN RCPT HSG 2POS 2.00MM",
    "lead_weeks": "16",
    "manufacturer": "JST Sales America Inc.",
@@ -822,6 +864,7 @@
    "url": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/PHR-2/608607"
   },
   "455-1719-ND": {
+   "checked": "2026-12-23",
    "description": "CONN HEADER R/A 2POS 2MM",
    "lead_weeks": "16",
    "manufacturer": "JST Sales America Inc.",
@@ -842,6 +885,7 @@
    "url": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/S2B-PH-K-S/926626"
   },
   "475-GRJTLPS1.23-G7H4-45-1-150-R33CT-ND": {
+   "checked": "2026-12-23",
    "description": "DURIS E 2835",
    "lead_weeks": "10",
    "manufacturer": "ams OSRAM AG",
@@ -862,6 +906,7 @@
    "url": "https://www.digikey.com/en/products/detail/ams-osram-ag/GR-JTLPS1-23-G7H4-45-1-150-R33/16820467"
   },
   "475-GTJTLPS1.13-KKLN-25-1-150-R33CT-ND": {
+   "checked": "2026-12-23",
    "description": "DURIS E 2835",
    "lead_weeks": "10",
    "manufacturer": "ams OSRAM AG",
@@ -882,6 +927,7 @@
    "url": "https://www.digikey.com/en/products/detail/ams-osram-ag/GT-JTLPS1-13-KKLN-25-1-150-R33/16820475"
   },
   "475-GWJTLMS1.EM-GVH3-XX57-1-60-R33CT-ND": {
+   "checked": "2026-12-23",
    "description": "LED DURIS E2835 WHT 3000K 2835",
    "lead_weeks": "8",
    "manufacturer": "ams OSRAM AG",
@@ -902,6 +948,7 @@
    "url": "https://www.digikey.com/en/products/detail/ams-osram-ag/GW-JTLMS1-EM-GVH3-XX57-1-60-R33/13680867"
   },
   "475-GWJTLPS1.EM-KKLL-XX57-1-150-R33CT-ND": {
+   "checked": "2026-12-23",
    "description": "LED DURIS E2835 WHT 3000K 2835",
    "lead_weeks": "10",
    "manufacturer": "ams OSRAM AG",
@@ -921,6 +968,7 @@
    "url": "https://www.digikey.com/en/products/detail/ams-osram-ag/GW-JTLPS1-EM-KKLL-XX57-1-150-R33/13680930"
   },
   "475-LVCRBP.01-KXLY-AD-Q525-350-R18CT-ND": {
+   "checked": "2026-12-23",
    "description": "67000",
    "lead_weeks": "12",
    "manufacturer": "ams OSRAM AG",
@@ -937,6 +985,7 @@
    "url": "https://www.digikey.com/en/products/detail/ams-osram-ag/LV-CRBP-01-KXLY-AD-Q525-350-R18/17629059"
   },
   "490-4800-1-ND": {
+   "checked": "2026-12-23",
    "description": "THERMISTOR NTC 10KOHM 3380K 0603",
    "lead_weeks": "29",
    "manufacturer": "Murata Electronics",
@@ -958,6 +1007,7 @@
    "url": "https://www.digikey.com/en/products/detail/murata-electronics/NCP18XH103F03RB/1644665"
   },
   "490-4970-1-ND": {
+   "checked": "2026-12-23",
    "description": "CAP CER 0.22UF 50V X7R 0805",
    "lead_weeks": "21",
    "manufacturer": "Murata Electronics",
@@ -976,6 +1026,7 @@
    "url": "https://www.digikey.com/en/products/detail/murata-electronics/GCM21BR71H224KA37L/1765218"
   },
   "490-5523-1-ND": {
+   "checked": "2026-12-23",
    "description": "CAP CER 10UF 25V X5R 0805",
    "lead_weeks": "17",
    "manufacturer": "Murata Electronics",
@@ -994,6 +1045,7 @@
    "url": "https://www.digikey.com/en/products/detail/murata-electronics/GRM21BR61E106KA73L/2334874"
   },
   "490-GRM219R61C226ME15KCT-ND": {
+   "checked": "2026-12-23",
    "description": "CAP CER 22UF 16V X5R 0805",
    "lead_weeks": "17",
    "manufacturer": "Murata Electronics",
@@ -1012,6 +1064,7 @@
    "url": "https://www.digikey.com/en/products/detail/murata-electronics/GRM219R61C226ME15K/11618740"
   },
   "5245-M7-ND": {
+   "checked": "2026-12-23",
    "description": "DIODE, SMA, 1000V, 1A, 150C",
    "lead_weeks": "8",
    "manufacturer": "Diotec Semiconductor",
@@ -1030,6 +1083,7 @@
    "url": "https://www.digikey.com/en/products/detail/dcomponents/M7/30379549"
   },
   "5399-SS54CT-ND": {
+   "checked": "2026-12-23",
    "description": "DIODE SCHOTTKY 40V 5A DO214AC",
    "lead_weeks": "4",
    "manufacturer": "Shenzhen Slkormicro Semicon Co., Ltd.",
@@ -1048,6 +1102,7 @@
    "url": "https://www.digikey.com/en/products/detail/shenzhen-slkormicro-semicon-co-ltd/SS54/21853075"
   },
   "541-10.0ACCT-ND": {
+   "checked": "2026-12-23",
    "description": "RES SMD 10 OHM 1% 3/4W 2010",
    "lead_weeks": "29",
    "manufacturer": "Vishay Dale",
@@ -1069,6 +1124,7 @@
    "url": "https://www.digikey.com/en/products/detail/vishay-dale/CRCW201010R0FKEF/1173910"
   },
   "5503-TPB4056B2X-ES1RCT-ND": {
+   "checked": "2026-12-23",
    "description": "LINEAR BATTERY CHARGER 1 CELL 8-",
    "lead_weeks": "13",
    "manufacturer": "3PEAK",
@@ -1089,6 +1145,7 @@
    "url": "https://www.digikey.com/en/products/detail/3peak/TPB4056B2X-ES1R/22228451"
   },
   "587-3246-1-ND": {
+   "checked": "2026-12-23",
    "description": "CAP CER 22UF 25V X5R 1206",
    "lead_weeks": "23",
    "manufacturer": "Taiyo Yuden",
@@ -1107,6 +1164,7 @@
    "url": "https://www.digikey.com/en/products/detail/taiyo-yuden/TMK316BBJ226ML-T/3660084"
   },
   "5923-0ZCG0200AF2BCT-ND": {
+   "checked": "2026-12-23",
    "description": "PTC RESET FUSE 16V 2A 1812",
    "lead_weeks": "14",
    "manufacturer": "Bel Fuse Inc.",
@@ -1127,6 +1185,7 @@
    "url": "https://www.digikey.com/en/products/detail/bel-fuse-inc/0ZCG0200AF2B/6210545"
   },
   "641-1707-1-ND": {
+   "checked": "2026-12-23",
    "description": "DIODE SCHOTTKY 40V 5A DO214AC",
    "lead_weeks": "20",
    "manufacturer": "Comchip Technology",
@@ -1145,6 +1204,7 @@
    "url": "https://www.digikey.com/en/products/detail/comchip-technology/CDBA540-HF/5226175"
   },
   "754-1515-1-ND": {
+   "checked": "2026-12-23",
    "description": "LED GREEN CLEAR SMD",
    "lead_weeks": "8",
    "manufacturer": "Kingbright",
@@ -1163,6 +1223,7 @@
    "url": "https://www.digikey.com/en/products/detail/kingbright/AA3528ZGS/2440528"
   },
   "754-1602-ND": {
+   "checked": "2026-12-23",
    "description": "LED YELLOW DIFFUSED T-1 T/H",
    "lead_weeks": "6",
    "manufacturer": "Kingbright",
@@ -1185,6 +1246,7 @@
    "url": "https://www.digikey.com/en/products/detail/kingbright/WP710A10YD/2769824"
   },
   "754-1739-ND": {
+   "checked": "2026-12-23",
    "description": "LED YELLOW DIFFUSED T-1 3/4 T/H",
    "lead_weeks": "6",
    "manufacturer": "Kingbright",
@@ -1207,6 +1269,7 @@
    "url": "https://www.digikey.com/en/products/detail/kingbright/WP7113SYD/2184375"
   },
   "785-1000-1-ND": {
+   "checked": "2026-12-23",
    "description": "MOSFET N-CH 30V 5.7A SOT23-3L",
    "lead_weeks": "16",
    "manufacturer": "Alpha & Omega Semiconductor Inc.",
@@ -1225,6 +1288,7 @@
    "url": "https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO3400A/1855772"
   },
   "785-1001-1-ND": {
+   "checked": "2026-12-23",
    "description": "MOSFET P-CH 30V 4A SOT23-3L",
    "lead_weeks": "16",
    "manufacturer": "Alpha & Omega Semiconductor Inc.",
@@ -1243,6 +1307,7 @@
    "url": "https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO3401A/1855773"
   },
   "785-1015-1-ND": {
+   "checked": "2026-12-23",
    "description": "MOSFET N-CH 55V 2.1A SOT23-3",
    "lead_weeks": "16",
    "manufacturer": "Alpha & Omega Semiconductor Inc.",
@@ -1261,6 +1326,7 @@
    "url": "https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO3422/1855787"
   },
   "893-1034-1-ND": {
+   "checked": "2026-12-23",
    "description": "IC SUPERVISOR 1 CHANNEL SOT23",
    "lead_weeks": "16",
    "manufacturer": "Torex Semiconductor Ltd",
@@ -1281,6 +1347,7 @@
    "url": "https://www.digikey.com/en/products/detail/torex-semiconductor-ltd/XC61CN3002MR-G/2138078"
   },
   "952-3232-ND": {
+   "checked": "2026-12-23",
    "description": "CONN HEADER SMD R/A 3POS 2.54MM",
    "lead_weeks": "22",
    "manufacturer": "Harwin Inc.",
@@ -1301,6 +1368,7 @@
    "url": "https://www.digikey.com/en/products/detail/harwin-inc/M20-8890345/6565716"
   },
   "952-3346-ND": {
+   "checked": "2026-12-23",
    "description": "CONN HEADER SMD R/A 3POS 2MM",
    "lead_weeks": "22",
    "manufacturer": "Harwin Inc.",
@@ -1321,6 +1389,7 @@
    "url": "https://www.digikey.com/en/products/detail/harwin-inc/M22-5330305/3921964"
   },
   "A31725-ND": {
+   "checked": "2026-12-23",
    "description": "CONN RCPT USB2.0 TYPEB 4POS R/A",
    "lead_weeks": "16",
    "manufacturer": "TE Connectivity AMP Connectors",
@@ -1343,6 +1412,7 @@
    "url": "https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/292304-1/773785"
   },
   "BC3254CT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 2K OHM 0.4W 1% AXIAL",
    "lead_weeks": "8",
    "manufacturer": "Vishay Beyschlag/Draloric/BC Components",
@@ -1364,6 +1434,7 @@
    "url": "https://www.digikey.com/en/products/detail/vishay-beyschlag-draloric-bc-components/MBA02040C2001FCT00/5062395"
   },
   "BC3270CT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 3.3K OHM 0.4W 1% AXIAL",
    "lead_weeks": "8",
    "manufacturer": "Vishay Beyschlag/Draloric/BC Components",
@@ -1385,6 +1456,7 @@
    "url": "https://www.digikey.com/en/products/detail/vishay-beyschlag-draloric-bc-components/MBA02040C3301FCT00/5062564"
   },
   "BC3277CT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 47 OHM 0.4W 1% AXIAL",
    "lead_weeks": "8",
    "manufacturer": "Vishay Beyschlag/Draloric/BC Components",
@@ -1406,6 +1478,7 @@
    "url": "https://www.digikey.com/en/products/detail/vishay-beyschlag-draloric-bc-components/MBA02040C4709FCT00/5062695"
   },
   "BC3293CT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 1.2K OHM 0.4W 1% AXIAL",
    "lead_weeks": "8",
    "manufacturer": "Vishay Beyschlag/Draloric/BC Components",
@@ -1427,6 +1500,7 @@
    "url": "https://www.digikey.com/en/products/detail/vishay-beyschlag-draloric-bc-components/MBA02040C1201FCT00/6138737"
   },
   "BC3294CT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 5.1K OHM 0.4W 1% AXIAL",
    "lead_weeks": "8",
    "manufacturer": "Vishay Beyschlag/Draloric/BC Components",
@@ -1448,6 +1522,7 @@
    "url": "https://www.digikey.com/en/products/detail/vishay-beyschlag-draloric-bc-components/MBA02040C5101FCT00/6138738"
   },
   "BH-18650-PC-ND": {
+   "checked": "2026-12-23",
    "description": "BATTERY HOLDER 18650 PC PIN",
    "lead_weeks": "20",
    "manufacturer": "MPD (Memory Protection Devices)",
@@ -1470,6 +1545,7 @@
    "url": "https://www.digikey.com/en/products/detail/mpd-memory-protection-devices/BH-18650-PC/3029216"
   },
   "C535A-WJN-CU0W0231-ND": {
+   "checked": "2026-12-23",
    "description": "LED COOL WHITE CLR 5MM ROUND T/H",
    "lead_weeks": "6",
    "manufacturer": "Cree LED",
@@ -1488,6 +1564,7 @@
    "url": "https://www.digikey.com/en/products/detail/cree-led/C535A-WJN-CU0W0231/5823264"
   },
   "C5SMF-RJE-CU14QBB2CT-ND": {
+   "checked": "2026-12-23",
    "description": "LED RED CLEAR 5MM OVAL T/H",
    "lead_weeks": "5",
    "manufacturer": "Cree LED",
@@ -1506,6 +1583,7 @@
    "url": "https://www.digikey.com/en/products/detail/cree-led/C5SMF-RJE-CU14QBB2/4794049"
   },
   "DMG1012T-7DICT-ND": {
+   "checked": "2026-12-23",
    "description": "MOSFET N-CH 20V 630MA SOT-523",
    "lead_weeks": "40",
    "manufacturer": "Diodes Incorporated",
@@ -1524,6 +1602,7 @@
    "url": "https://www.digikey.com/en/products/detail/diodes-incorporated/DMG1012T-7/2174582"
   },
   "ED90064-ND": {
+   "checked": "2026-12-23",
    "description": "CONN RCPT USB2.0 TYPEB 4POS R/A",
    "lead_weeks": "12",
    "manufacturer": "Mill-Max Manufacturing Corp.",
@@ -1546,6 +1625,7 @@
    "url": "https://www.digikey.com/en/products/detail/mill-max-manufacturing-corp/897-43-004-90-000000/947072"
   },
   "MAX16054AZT+TCT-ND": {
+   "checked": "2026-12-23",
    "description": "IC INTFACE SPECIALIZED TSOT23-6",
    "lead_weeks": "10",
    "manufacturer": "Analog Devices Inc./Maxim Integrated",
@@ -1564,6 +1644,7 @@
    "url": "https://www.digikey.com/en/products/detail/analog-devices-inc-maxim-integrated/MAX16054AZT-T/1938114"
   },
   "MCP73831T-2ACI/OTCT-ND": {
+   "checked": "2026-12-23",
    "description": "IC BATT CNTL LI-ION 1CEL SOT23-5",
    "lead_weeks": "6",
    "manufacturer": "Microchip Technology",
@@ -1579,6 +1660,7 @@
    "url": "https://www.digikey.com/en/products/detail/microchip-technology/MCP73831T-2ACI-OT/964301"
   },
   "RMCF0805FT100KCT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 100K OHM 1% 1/8W 0805",
    "lead_weeks": "22",
    "manufacturer": "Stackpole Electronics Inc",
@@ -1600,6 +1682,7 @@
    "url": "https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF0805FT100K/1760712"
   },
   "RMCF0805FT100RCT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 100 OHM 1% 1/8W 0805",
    "lead_weeks": "22",
    "manufacturer": "Stackpole Electronics Inc",
@@ -1621,6 +1704,7 @@
    "url": "https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF0805FT100R/1760711"
   },
   "RMCF0805FT10K0CT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 10K OHM 1% 1/8W 0805",
    "lead_weeks": "22",
    "manufacturer": "Stackpole Electronics Inc",
@@ -1642,6 +1726,7 @@
    "url": "https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF0805FT10K0/1760676"
   },
   "RMCF0805FT15K0CT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 15K OHM 1% 1/8W 0805",
    "lead_weeks": "22",
    "manufacturer": "Stackpole Electronics Inc",
@@ -1663,6 +1748,7 @@
    "url": "https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF0805FT15K0/1760487"
   },
   "RMCF0805FT1M00CT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 1M OHM 1% 1/8W 0805",
    "lead_weeks": "22",
    "manufacturer": "Stackpole Electronics Inc",
@@ -1684,6 +1770,7 @@
    "url": "https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF0805FT1M00/1760080"
   },
   "RMCF0805FT24K0CT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 24K OHM 1% 1/8W 0805",
    "lead_weeks": "22",
    "manufacturer": "Stackpole Electronics Inc",
@@ -1705,6 +1792,7 @@
    "url": "https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF0805FT24K0/1760183"
   },
   "RMCF0805FT2R20CT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 2.2 OHM 1% 1/8W 0805",
    "lead_weeks": "22",
    "manufacturer": "Stackpole Electronics Inc",
@@ -1726,6 +1814,7 @@
    "url": "https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF0805FT2R20/1760344"
   },
   "RMCF0805FT470RCT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 470 OHM 1% 1/8W 0805",
    "lead_weeks": "22",
    "manufacturer": "Stackpole Electronics Inc",
@@ -1747,6 +1836,7 @@
    "url": "https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF0805FT470R/1760300"
   },
   "RMCF0805FT5K10CT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 5.1K OHM 1% 1/8W 0805",
    "lead_weeks": "22",
    "manufacturer": "Stackpole Electronics Inc",
@@ -1768,6 +1858,7 @@
    "url": "https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF0805FT5K10/1760394"
   },
   "RMCF0805FT75K0CT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 75K OHM 1% 1/8W 0805",
    "lead_weeks": "22",
    "manufacturer": "Stackpole Electronics Inc",
@@ -1789,6 +1880,7 @@
    "url": "https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF0805FT75K0/1760535"
   },
   "S3404-ND": {
+   "checked": "2026-12-23",
    "description": "CONN SHUNT 2MM OPEN TOP 2PS GOLD",
    "lead_weeks": "11",
    "manufacturer": "Sullins Connector Solutions",
@@ -1811,6 +1903,7 @@
    "url": "https://www.digikey.com/en/products/detail/sullins-connector-solutions/SPN02SYBN-RC/927356"
   },
   "S9337-ND": {
+   "checked": "2026-12-23",
    "description": "CONN JUMPER SHORTING .100\" GOLD",
    "lead_weeks": "11",
    "manufacturer": "Sullins Connector Solutions",
@@ -1833,6 +1926,7 @@
    "url": "https://www.digikey.com/en/products/detail/sullins-connector-solutions/QPC02SXGN-RC/2618262"
   },
   "SB140-E3/54GICT-ND": {
+   "checked": "2026-12-23",
    "description": "DIODE SCHOTTKY 40V 1A DO204AL",
    "lead_weeks": "15",
    "manufacturer": "Vishay General Semiconductor - Diodes Division",
@@ -1851,6 +1945,7 @@
    "url": "https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/SB140-E3-54/604910"
   },
   "SD103AWSTPMSCT-ND": {
+   "checked": "2026-12-23",
    "description": "DIODE SCHOTTKY 40V 350MA SOD323",
    "lead_weeks": "14",
    "manufacturer": "MCC (Micro Commercial Components)",
@@ -1869,6 +1964,7 @@
    "url": "https://www.digikey.com/en/products/detail/mcc-micro-commercial-components/SD103AWS-TP/717306"
   },
   "SMAJ5.0ALFCT-ND": {
+   "checked": "2026-12-23",
    "description": "TVS DIODE 5VWM 9.2VC DO214AC",
    "lead_weeks": "35",
    "manufacturer": "Littelfuse Inc.",
@@ -1887,6 +1983,7 @@
    "url": "https://www.digikey.com/en/products/detail/littelfuse-inc/SMAJ5-0A/762250"
   },
   "SMF5.0A-TPMSCT-ND": {
+   "checked": "2026-12-23",
    "description": "TVS DIODE 5VWM 9.2VC SOD123FL",
    "lead_weeks": "18",
    "manufacturer": "MCC (Micro Commercial Components)",
@@ -1905,6 +2002,7 @@
    "url": "https://www.digikey.com/en/products/detail/mcc-micro-commercial-components/SMF5-0A-TP/2268353"
   },
   "SRN5040-220MCT-ND": {
+   "checked": "2026-12-23",
    "description": "FIXED IND 22UH 1.4A 152 MOHM SMD",
    "lead_weeks": "26",
    "manufacturer": "Bourns Inc.",
@@ -1921,6 +2019,7 @@
    "url": "https://www.digikey.com/en/products/detail/bourns-inc/SRN5040-220M/4867717"
   },
   "SRN5040TA-1R0MCT-ND": {
+   "checked": "2026-12-23",
    "description": "FIXED IND 1UH 5A 12 MOHM SMD",
    "lead_weeks": "26",
    "manufacturer": "Bourns Inc.",
@@ -1941,6 +2040,7 @@
    "url": "https://www.digikey.com/en/products/detail/bourns-inc/SRN5040TA-1R0M/9653870"
   },
   "SW1058-ND": {
+   "checked": "2026-12-23",
    "description": "SWITCH SNAP ACTION SPDT 5A 125V",
    "lead_weeks": "26",
    "manufacturer": "Aratas (Formerly Omron Components)",
@@ -1962,6 +2062,7 @@
    "url": "https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/D2VW-5L3-1HS/368552"
   },
   "TLV431ASN1T1GOSCT-ND": {
+   "checked": "2026-12-23",
    "description": "IC VREF SHUNT ADJ 1% SOT23-3",
    "lead_weeks": "27",
    "manufacturer": "onsemi",
@@ -1982,6 +2083,7 @@
    "url": "https://www.digikey.com/en/products/detail/onsemi/TLV431ASN1T1G/921701"
   },
   "WSLG-.33CT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 0.33 OHM 1% 1W 2512",
    "lead_weeks": "53",
    "manufacturer": "Vishay Dale",
@@ -2003,6 +2105,7 @@
    "url": "https://www.digikey.com/en/products/detail/vishay-dale/WSL2512R3300FEA/712579"
   },
   "YAG3373CT-ND": {
+   "checked": "2026-12-23",
    "description": "RES 5.1 OHM 1% 1/8W 0805",
    "lead_weeks": "24",
    "manufacturer": "YAGEO",
@@ -2024,6 +2127,7 @@
    "url": "https://www.digikey.com/en/products/detail/yageo/RC0805FR-075R1L/5919046"
   },
   "Z4619-ND": {
+   "checked": "2026-12-23",
    "description": "SWITCH SNAP ACTION SPDT 15A 250V",
    "lead_weeks": "26",
    "manufacturer": "Aratas (Formerly Omron Components)",

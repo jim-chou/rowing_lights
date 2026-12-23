@@ -19,7 +19,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -369,9 +369,23 @@ def load(problems):
 def load_check():
     try:
         with open(CHECK_JSON, encoding="utf-8") as fh:
-            return json.load(fh)
+            check = json.load(fh)
     except FileNotFoundError:
         return {"checked": None, "parts": {}}
+    for part in check.get("parts", {}).values():
+        part.setdefault("checked", check.get("checked"))      # files from 0.1.0 have one day for all parts
+    return check
+
+
+def check_dates(check):
+    """The oldest and the newest day on which the parts' figures were looked up, or (None, None)."""
+    days = sorted({p["checked"] for p in check.get("parts", {}).values() if p.get("checked") and not p.get("error")})
+    return (days[0], days[-1]) if days else (None, None)
+
+
+def when(check):
+    old, new = check_dates(check)
+    return f"on {new}" if old == new else f"between {old} and {new}"
 
 
 # ---------------------------------------------------------------- prices and stock
@@ -431,7 +445,8 @@ def kit_csv(kit, parts):
     rows = []
     for pn, qty, reference, src in digikey_lines(kit):
         info = parts.get(pn) or {}
-        rows.append([pn, qty, reference[:MAX_REFERENCE], info.get("mpn") or src[0]["maker"], src[0]["part"]])
+        cost = buy(info, qty) if info else None
+        rows.append([pn, cost[0] if cost else qty, reference[:MAX_REFERENCE], info.get("mpn") or src[0]["maker"], src[0]["part"]])
     return csv_text(["DigiKey Part Number", "Quantity", "Customer Reference", "Manufacturer Part Number",
                      "Description"], rows)
 
@@ -475,7 +490,7 @@ def kits_md(cfg, kits, check):
            "run the script again. A kit is the parts for one board; `digikey/<kit>.csv` is its DigiKey list. "
            "`README.md` in this folder says how the kits are used.", ""]
     if check.get("checked"):
-        out += [f"DigiKey status, stock and prices were looked up on {check['checked']} "
+        out += [f"DigiKey status, stock and prices were looked up {when(check)} "
                 "(`digikey_check.json`). They change: run `order_lists.py check` again before ordering. "
                 "The two price columns are the DigiKey lines only, at the price breaks of that day, with "
                 "minimum order quantities applied; shipping and tax are not in them.", ""]
@@ -618,30 +633,43 @@ def do_check(rec, args):
         rec.error = "no DigiKey script"
         return 1
     pns = sorted({pn for k in kits for pn, _, _, _ in digikey_lines(k)})
-    check = load_check() if args.only_missing else {"checked": None, "parts": {}}
-    todo = [pn for pn in pns if not check["parts"].get(pn) or check["parts"][pn].get("error")]
+    check = load_check()
+    known = check["parts"]
+    todo = [pn for pn in pns if not args.only_missing or not known.get(pn) or known[pn].get("error")]
     rec.work.update(part_numbers=len(pns), lookups=len(todo))
     rec.phase("lookup")
-    failed = 0
+    today, failed, kept = date.today().isoformat(), 0, []
     for n, pn in enumerate(todo, 1):
-        check["parts"][pn] = lookup(args.digikey_script, pn, args.timeout)
-        failed += 1 if check["parts"][pn].get("error") else 0
+        new = lookup(args.digikey_script, pn, args.timeout)
+        failed += 1 if new.get("error") else 0
+        if new.get("error") and known.get(pn) and not known[pn].get("error"):
+            kept.append(f"{pn}: {new['error']}; the figures of {known[pn].get('checked')} are kept")
+        else:
+            known[pn] = dict(new, checked=today)
         if n % 10 == 0 or n == len(todo):
             print(f"  {n} of {len(todo)} looked up, {failed} failed", flush=True)
         time.sleep(max(args.delay, 0))
-    check["parts"] = {pn: check["parts"][pn] for pn in pns}      # drop numbers no kit uses any more
-    if todo or not check.get("checked"):
-        check["checked"] = date.today().isoformat()
+    check["parts"] = {pn: known[pn] for pn in pns}      # drop numbers no kit uses any more
+    check["checked"] = check_dates(check)[0]             # the day of the oldest figures in use
     rec.work["failed"] = failed
     rec.phase("write")
     os.makedirs(ORDERS, exist_ok=True)
     with open(CHECK_JSON, "w", encoding="utf-8", newline="") as fh:
         json.dump(check, fh, indent=1, sort_keys=True)
         fh.write("\n")
+    for line in kept[:20]:
+        print("  " + line)
+    if len(kept) > 20:
+        print(f"  ... and {len(kept) - 20} more kept as they were")
     for pn in pns:
         if check["parts"][pn].get("error"):
             print(f"  {pn}: {check['parts'][pn]['error']}")
-    return do_build(rec)
+    code = do_build(rec)
+    if failed:
+        print(f"{failed} of {len(todo)} lookups failed.")
+        rec.error = f"{failed} lookups failed"
+        return 1
+    return code
 
 
 def do_order(rec, args):
@@ -677,7 +705,7 @@ def do_order(rec, args):
         info, pieces = parts.get(pn), need[pn]
         cost = buy(info, pieces)
         if args.spare and cost and cost[1] / cost[0] < args.spare_under:
-            pieces = math.ceil(pieces * (1 + args.spare / 100))
+            pieces = math.ceil(round(pieces * (100 + args.spare) / 100, 6))      # 100 at 10% is 110, not 111
             cost = buy(info, pieces)
         if cost:
             if cost[0] > pieces:
@@ -704,7 +732,7 @@ def do_order(rec, args):
                            "Part number", "Link"], others))
     print(f"{len(rows)} DigiKey lines, {sum(r[1] for r in rows)} pieces, in {os.path.join(args.out, 'digikey_order.csv')}")
     if check.get("checked"):
-        print(f"About {money(total)} at the prices of {check['checked']}, before shipping and tax"
+        print(f"About {money(total)} at the prices looked up {when(check)}, before shipping and tax"
               + (f"; {unpriced} lines have no price." if unpriced else "."))
     else:
         print("No prices: run check first.")

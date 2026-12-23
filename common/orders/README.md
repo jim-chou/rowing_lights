@@ -6,7 +6,7 @@ What to send to JLCPCB for each board, and the DigiKey lists that come after: th
 |---|---|
 | `kits.json` | Which parts tables make which kit. Hand-written. |
 | `kits.md` | Generated: every kit with its number of lines, its cost at the last check, the parts DigiKey does not sell and the stock problems. |
-| `digikey/<kit>.csv` | Generated: one kit's DigiKey list for one board. |
+| `digikey/<kit>.csv` | Generated: one kit's DigiKey list for one board, each quantity raised to the smallest lot DigiKey sells. |
 | `other_sources.csv` | Generated: the parts of every kit that are bought elsewhere (cells, Mouser, LCSC). |
 | `digikey_check.json` | Generated: DigiKey's status, stock and price breaks for every part number, with the date. |
 | `out/` | Not in git: the merged list for one order (`order_lists.py order`). |
@@ -19,7 +19,7 @@ The build stops, writing nothing, when a table row does not parse, when a quanti
 
 ## 1. JLCPCB
 
-`common/fab/JLCPCB_QUOTES.md` has the steps and the options. Every board's files are in its `fab/jlcpcb/` folder: `gerbers.zip`, `bom.csv`, `cpl.csv`. The gerbers of all seven boards were made from commit b6abaec (after the silkscreen cleanup); `python common/fab/fab_outputs.py --check` says whether they still match the board files.
+`common/fab/JLCPCB_QUOTES.md` has the steps and the options. Every board's files are in its `fab/jlcpcb/` folder: `gerbers.zip`, `bom.csv`, `cpl.csv`. The gerbers were made from commit b6abaec, after the silkscreen cleanup (powerOnly's again from b201288 on 2026-12-23, after a correction to its `fab/bom.csv`, with the board unchanged); `python common/fab/fab_outputs.py --check` says whether they still match the board files.
 
 | Board | Folder with the lists | Assembly | Last quote, 10 boards | Quote again because |
 |---|---|---|---|---|
