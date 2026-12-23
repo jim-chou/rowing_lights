@@ -33,3 +33,4 @@ designs/*/*/kicad/pcbway_production/
 
 # Performance logs (common/perflog.py)
 .perf/
+common/orders/out/
