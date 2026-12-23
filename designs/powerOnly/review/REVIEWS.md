@@ -1,7 +1,7 @@
 ---
 doc: design-reviews-summary
 scope: powerOnly
-updated: 2026-12-21
+updated: 2026-12-23
 human_version: "powerOnly Design Review Summary.pdf"
 generator: "python report/review_summary.py"
 ---
@@ -38,6 +38,9 @@ Editing rules, ID prefixes and project conventions are in the repo-root [REVIEWS
 | POX-14 | Done | 2026-12-21 | Capacitance of C6, C9 and C10 under DC bias, against U1's needs | Enough with the Samsung part (design, JLCPCB) and with the Murata equivalent (not yet built): 11.5 and 9.9 uF each at 4.2 V, typical. U1's datasheet states no minimum; its reference circuit has the same three 22 uF 16 V 0805. Calculated VBAT ripple at most 0.17 and 0.20 V peak to peak. Not measured | `designs/powerOnly/sim/README.md`, `designs/powerOnly/report/assembly.md` |
 | POX-15 | Open | 2026-12-21 | 12 V switch: U7's cathode current is below the datasheet minimum | U7 (TLV431) gets about 54 uA of cathode current through R16 and R17 when it is on; the datasheet asks for up to 80 uA. Just below its threshold a real part also draws some current that the generated model leaves out (its header says so). Simulated on a scratch copy with 20 uA or more of such current assumed, Q1 turns partly on with 9 V on VBUS (J4 at 8.9 to 9.0 V); at 5 V J4 stays at 0 V and at 12 V it is unchanged in every case, so the light never sees the 5 V step. The board makes its own 12 V, so 9 V only arises when the supply sags. Proposed at the next change of the board: 10k (C17414, already in the parts list) from VBUS_PD to U7's cathode, which kept J4 at 0 V at 9 V even with 50 uA. Until then a bench check: sweep VBUS 5, 12, 9 V and read J4 | Full review, 2026-12-21; `designs/powerOnly/board/kicad/models/spice/powerOnly_parts_generated.lib` |
 | POX-16 | Done | 2026-12-21 | Silkscreen tidied | User request, 2026-12-21. Printing only, by `board_apply.py` (b6abaec): no silkscreen findings before or after; 31 references and 13 labels moved so that they are off vias, pads and part bodies. Ink still crosses a via hole at 12 places (40 before), on "Austin Rowing Club", the two cell and charge labels on the battery face, C16 and C22, all readable. Parts, nets, copper, mask, `bom.csv` and `cpl.csv` unchanged, checked item by item and layer by layer in the gerbers. Gerbers and renders made again; not quoted again | Commit b6abaec; `common/fab/board_apply.py`; KiCad 10 DRC before and after |
+| POX-17 | Fixed | 2026-12-23 | Gauge LEDs' direction in the assembly text | The assembly text said D2 and D4 face one way and D3 and D5 the other. On the board all four sit the same way round, cathode on pad 1 (`cpl.csv`: all four Top, 90); the tracks make the two back-to-back pairs. Text corrected 2026-12-23; a board built from the old sentence would have had two gauge LEDs reversed | `designs/powerOnly/report/assembly.md`, `designs/powerOnly/board/fab/jlcpcb/cpl.csv` |
+| POX-18 | Fixed | 2026-12-23 | F1 and F2's maker in `fab/bom.csv` | `fab/bom.csv` named Bel Fuse 0ZCG0200AF2B as the maker's part beside LCSC C18198340, which is LUTE 1812L200/16GR. The row now names LUTE, with the Bel Fuse and Littelfuse parts as the DigiKey equivalents, as the assembly text has them. Corrected 2026-12-23 | `designs/powerOnly/board/fab/bom.csv` |
+| POX-19 | Open | 2026-12-23 | Quote again before ordering | The quote of 2026-12-19 ($143.57 for 10 boards, Economic) was made with the gerbers of commit `2482788`. The files in `fab/jlcpcb/` are newer: SW1 moved 6.2 mm up (POX-13) and the silkscreen was tidied (POX-16, stamped `b6abaec`). Upload the present files and quote again before an order. Decide POX-15 first (a 10k from VBUS_PD to U7's cathode), since it adds a part to the board | `designs/powerOnly/board/fab/jlcpcb/quote.md` |
 
 ## Appendix: work done on this design
 
@@ -69,3 +72,4 @@ Editing rules, ID prefixes and project conventions are in the repo-root [REVIEWS
 | 2026-12-19 | Power button SW1 moved 6.2 mm up to the top edge, its label under it; gerbers, renders and report rebuilt (POX-13) | branch `poweronly-switch-up` |
 | 2026-12-19 | Green solder mask, white silkscreen, lead-free HASL; QR codes as white blocks, dark on light, 13 mm; quoted again (POX-8) | 4bbf4db |
 | 2026-12-21 | Silkscreen tidied: references and labels off vias, pads and part bodies (POX-16); gerbers and renders made again | b6abaec |
+| 2026-12-23 | High-level review and one-sided assembly study: already one-sided, nothing to change; gauge LED text and the fuse's maker corrected (POX-17, POX-18); quote again before ordering (POX-19); DigiKey order lists made (CM-11) | branch `one-side-review` |

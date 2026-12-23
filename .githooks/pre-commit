@@ -1,6 +1,7 @@
 #!/bin/sh
 # Refuse a commit whose staged schematic changes leave netlist.md, schematic.png, netlabels.png or wired.png out of date,
 # or that leaves a design variant differing from its base where its board.json does not say so,
+# or that leaves the order lists in common/orders older than the assembly tables they are made from,
 # or that changes a design without rebuilding the design report (REPORT_LATER=1 git commit ... puts that off).
 # Enable once per clone:  git config core.hooksPath .githooks
 top=$(git rev-parse --show-toplevel)
@@ -20,6 +21,15 @@ if [ -n "$vars" ]; then
     echo "  Run: .venv/Scripts/python.exe common/fab/variant_check.py"
     status=1; }
   echo "$out" | grep '^warning:' | sed 's/^/pre-commit: /'
+fi
+# order lists (common/orders/README.md): generated from the assembly tables; checked on the working copy
+ords=$(git diff --cached --name-only -- 'designs/*/report/assembly.md' 'common/orders/*' 'designs/*/fab/jlcpcb/*bom.csv' 'common/fab/order_lists.py')
+if [ -n "$ords" ]; then
+  out=$("$py" -I "$top/common/fab/order_lists.py" build --verify 2>&1) || {
+    echo "pre-commit: the order lists in common/orders are out of date:"
+    echo "$out" | sed 's/^/  /'
+    echo "  Run: python common/fab/order_lists.py build   then stage common/orders"
+    status=1; }
 fi
 wlays=$(git diff --cached --name-only --diff-filter=ACM -- '*wired.json' '*wired.png')
 [ -z "$schs$lays$wlays" ] && exit $status

@@ -23,7 +23,7 @@ Looked up 2026-12-19: SW3, J5 and the cap in stock at DigiKey. $5.10 a board at 
 - **Tools:** soldering iron, flush cutters, a screwdriver for M3, and polyimide tape if the cut pins need covering.
 - **J5 first.** It goes on the back (port face, B.Cu) between the two USB-C sockets. Solder it, then cut its pins flush on the front, because SW3 sits over them. On RowKraft the switch wore through the mask on cut pins (RR-4); that design used polyimide tape over them.
 - **SW3 next.** The body goes on the front (starboard face, F.Cu), held by two M3 screws and nuts; its footprint pads are on the back. Bend the tabs to the COM (pad 2) and NO (pad 1) pads and solder them. The NC contact is not used.
-- **USB-C shell legs (DF-6).** The order asks JLCPCB to solder the four shell legs of J1 and J2 by hand from the front, so the plated slots fill. It is not in the quote and not confirmed. If the slots are not filled, solder them.
+- **USB-C shell legs (DF-6).** The order asks JLCPCB to solder the four shell legs of J1 and J2 by hand from the front, so the plated slots fill. It is not in the quote and not confirmed. If the slots are not filled, solder them. J2's legs come up 0.5 to 0.8 mm from SW1's body (AG-211): keep the iron off the switch.
 - **8 hour jumper J3.** Put the cap on the 4HR end (full brightness), which is also where it is stored. Use 8HR only for boats under 12 m. With no cap the light runs at full brightness.
 - **Cell.** Insert it with + at the top, at the board's + silkscreen. The holder takes the cell either way round, so check the mark. A reversed cell lights D33.
 - **If the light does not start** after a new cell, connect USB once. Whether the protector starts without USB when a cell is fitted is one of the bench checks (DO-5).
@@ -98,7 +98,7 @@ The three equivalents are not yet built. The OSRAM red (620 nm, 2.2 V at 150 mA,
 - **LEDs.** The corner mark on the TUOZHAN red LEDs (D4–D9, D12–D17, D31, D33) is the anode (with the OSRAM equivalent, go by its large pad, the anode); the board's dot marks the cathode (DF-7). On the white LEDs the large pad is the cathode. The green OSLON LEDs (D1–D3) have a thermal pad: use hot air or a hotplate.
 - **Inductors** L1–L3.
 - **USB-C sockets J1, J2:** a second contact row sits under the body, so use paste and hot air. Then solder the four shell legs of each from the front so the slots fill (DF-6).
-- **Front (starboard face):** the green and white LEDs there, SW1, J3 (pins toward the top edge), then BT1 last of the SMD parts, + end at the top.
+- **Front (starboard face):** the green and white LEDs there, SW1, J3 (pins toward the bottom edge), then BT1 last of the SMD parts, + end at the top.
 - **Then J5 and SW3**, as in the finishing steps above.
 - **Checks before the cell.** Look for bridges on U6, U1 and the USB-C pins. With a meter, check for no short between TP1 (VBAT), TP2 (VLED), TP3 (VBUS) and TP4 (GND).
 - **First power-up.** Connect USB first and check VBUS at TP3 against TP4; then fit the cell and do the first power-up checks above.

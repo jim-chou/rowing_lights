@@ -1,0 +1,32 @@
+Kit,Ref,Quantity,Part,Maker and part number,Where,Part number,Link
+d18650_finish,(SW3),2,"M3 screw and nut, to hold SW3",Length not recorded,no source recorded,,
+d18650_finish,(BT1),1,"18650 cell, fitted after delivery",Panasonic NCR18650GA,other shop,Li-ion Wholesale,https://liionwholesale.com/products/panasonic-sanyo-ncr18650ga-flat-top-1
+d18650_bare,BT1,1,18650 cell holder,MYOUNG BH-18650-B1BA002,LCSC,C2988620,https://www.lcsc.com/product-detail/C2988620.html
+d18650_bare,(SW3),2,M3 screw and nut,Length not recorded,no source recorded,,
+d18650_bare,U1,1,"IP2312U charger, SOP-8 with exposed pad",Injoinic IP2312U,LCSC,C605432,https://www.lcsc.com/product-detail/C605432.html
+d18650_bare,U2,1,"XB5352A cell protector, SOT-23-5",XySemi XB5352A,LCSC,C154943,https://www.lcsc.com/product-detail/C154943.html
+d18650_bare,(BT1),1,18650 cell,Panasonic NCR18650GA,other shop,Li-ion Wholesale,https://liionwholesale.com/products/panasonic-sanyo-ncr18650ga-flat-top-1
+rowkraft_combined_usb_face_only_finish,D1-D6,6,"Green LED, 5 mm oval, tight brightness bin",Cree C5SMF-GJE-CW34Q7T2,Mouser,941-C5SMFGJECW34Q7T2,https://www.mouser.com/ProductDetail/Cree-LED/C5SMF-GJE-CW34Q7T2?qs=1sbE9T7hb3YrtSGCczBEsw%3D%3D
+rowkraft_combined_bare_bow,D1-D6,6,"Green LED, 5 mm oval, tight brightness bin",Cree C5SMF-GJE-CW34Q7T2,Mouser,941-C5SMFGJECW34Q7T2,https://www.mouser.com/ProductDetail/Cree-LED/C5SMF-GJE-CW34Q7T2?qs=1sbE9T7hb3YrtSGCczBEsw%3D%3D
+rowkraft_usbc_ledless_finish_bow,D1-D6,6,"green LED, 5 mm oval, tight brightness bin",Cree C5SMF-GJE-CW34Q7T2,Mouser,941-C5SMFGJECW34Q7T2,https://www.mouser.com/ProductDetail/Cree-LED/C5SMF-GJE-CW34Q7T2?qs=1sbE9T7hb3YrtSGCczBEsw%3D%3D
+rowkraft_usbc_greens_by_hand_finish,D1-D6,6,"green LED, 5 mm oval, tight brightness bin",Cree C5SMF-GJE-CW34Q7T2,Mouser,941-C5SMFGJECW34Q7T2,https://www.mouser.com/ProductDetail/Cree-LED/C5SMF-GJE-CW34Q7T2?qs=1sbE9T7hb3YrtSGCczBEsw%3D%3D
+rowkraft_usbc_bare_bow,D1-D6,6,"Green LED, 5 mm oval, tight brightness bin",Cree C5SMF-GJE-CW34Q7T2,Mouser,941-C5SMFGJECW34Q7T2,https://www.mouser.com/ProductDetail/Cree-LED/C5SMF-GJE-CW34Q7T2?qs=1sbE9T7hb3YrtSGCczBEsw%3D%3D
+rowkraft_usbc_bare_usbb,D1-D6,6,"Green LED, 5 mm oval, tight brightness bin",Cree C5SMF-GJE-CW34Q7T2,Mouser,941-C5SMFGJECW34Q7T2,https://www.mouser.com/ProductDetail/Cree-LED/C5SMF-GJE-CW34Q7T2?qs=1sbE9T7hb3YrtSGCczBEsw%3D%3D
+rowkraft_usbc_bare_sealed,D1-D6,6,"Green LED, 5 mm oval, tight brightness bin",Cree C5SMF-GJE-CW34Q7T2,Mouser,941-C5SMFGJECW34Q7T2,https://www.mouser.com/ProductDetail/Cree-LED/C5SMF-GJE-CW34Q7T2?qs=1sbE9T7hb3YrtSGCczBEsw%3D%3D
+us_bowstern_smt_finish,Cell,1,"Protected 18650, 3350 mAh minimum, 69.1 x 18.6 mm","Liion Wholesale ""Protected 3500mAh 10A"" (NCR18650GA inside)",other shop,Liion Wholesale,https://liionwholesale.com/products/protected-panasonic-sanyo-ncr18650ga-button-top
+us_bowstern_smt_usb_face_only_finish_bow,Cell,1,"Protected 18650, 3350 mAh minimum, 69.1 x 18.6 mm","Liion Wholesale ""Protected 3500mAh 10A"" (NCR18650GA inside)",other shop,Liion Wholesale,https://liionwholesale.com/products/protected-panasonic-sanyo-ncr18650ga-button-top
+us_bowstern_smt_usb_face_only_finish_stern,Cell,1,"Protected 18650, 3350 mAh minimum, 69.1 x 18.6 mm","Liion Wholesale ""Protected 3500mAh 10A"" (NCR18650GA inside)",other shop,Liion Wholesale,https://liionwholesale.com/products/protected-panasonic-sanyo-ncr18650ga-button-top
+us_bowstern_smt_bare,Cell,1,"Protected 18650, 3350 mAh minimum","Liion Wholesale ""Protected 3500mAh 10A"" (NCR18650GA inside)",other shop,Liion Wholesale,https://liionwholesale.com/products/protected-panasonic-sanyo-ncr18650ga-button-top
+us_bow_smt_finish,Cell,1,"Protected 18650, 3350 mAh minimum","Liion Wholesale ""Protected 3500mAh 10A"" (NCR18650GA inside)",other shop,Liion Wholesale,https://liionwholesale.com/products/protected-panasonic-sanyo-ncr18650ga-button-top
+us_bow_smt_usb_face_only_finish,Cell,1,"Protected 18650, 3350 mAh minimum","Liion Wholesale ""Protected 3500mAh 10A"" (NCR18650GA inside)",other shop,Liion Wholesale,https://liionwholesale.com/products/protected-panasonic-sanyo-ncr18650ga-button-top
+us_bow_smt_usb_face_only_finish,D1-D6 D14-D19,12,"Green LED, 2835 (the part JLCPCB fits)",TOGIALED TJ-S2835UG2W8TLC2G-A5,LCSC,C440448,https://www.lcsc.com/product-detail/C440448.html
+us_bow_smt_bare,Cell,1,"Protected 18650, 3350 mAh minimum","Liion Wholesale ""Protected 3500mAh 10A"" (NCR18650GA inside)",other shop,Liion Wholesale,https://liionwholesale.com/products/protected-panasonic-sanyo-ncr18650ga-button-top
+us_bow_finish,Cell,1,"Protected 18650, 3350 mAh minimum","Liion Wholesale ""Protected 3500mAh 10A"" (NCR18650GA inside)",other shop,Liion Wholesale,https://liionwholesale.com/products/protected-panasonic-sanyo-ncr18650ga-button-top
+us_bow_bare,D1-D6 D14-D19,12,"Green LED, 5 mm oval, 527 nm",CreeLED C5SMF-GJE-CW34Q7T2,Mouser,941-C5SMFGJECW34Q7T2,https://www.mouser.com/ProductDetail/Cree-LED/C5SMF-GJE-CW34Q7T2?qs=1sbE9T7hb3YrtSGCczBEsw%3D%3D
+us_bow_bare,Cell,1,"Protected 18650, 3350 mAh minimum","Liion Wholesale ""Protected 3500mAh 10A"" (NCR18650GA inside)",other shop,Liion Wholesale,https://liionwholesale.com/products/protected-panasonic-sanyo-ncr18650ga-button-top
+poweronly_finish,Cells,2,"18650 cell, 3350 mAh, unprotected, 65 mm",Panasonic/Sanyo NCR18650GA,other shop,Li-ion Wholesale,https://liionwholesale.com/products/panasonic-sanyo-ncr18650ga-flat-top-1
+poweronly_bare,U1,1,"IP5356M power-bank chip, QFN-40 6 x 6 mm",Injoinic IP5356M_LBZ_CB,LCSC,C46550232,https://www.lcsc.com/product-detail/C46550232.html
+poweronly_bare,U2 U3,2,"XB5352A cell protector, SOT-23-5",XySemi XB5352A,LCSC,C154943,https://www.lcsc.com/product-detail/C154943.html
+poweronly_bare,U4,1,"CH224A USB PD trigger, ESSOP-10",WCH CH224A,LCSC,C42459160,https://www.lcsc.com/product-detail/C42459160.html
+poweronly_bare,U6,1,"SY6280AAC load switch, SOT-23-5",Silergy SY6280AAC,LCSC,C55136,https://www.lcsc.com/product-detail/C55136.html
+poweronly_bare,Cells,2,"18650 cell, 3350 mAh, unprotected, 65 mm",Panasonic/Sanyo NCR18650GA,other shop,Li-ion Wholesale,https://liionwholesale.com/products/panasonic-sanyo-ncr18650ga-flat-top-1

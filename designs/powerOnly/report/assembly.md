@@ -9,7 +9,7 @@ One board, rev B, quoted at JLCPCB on 2026-12-19 with Economic assembly, parts o
 | BT1 | 1 | Holder for two 18650 cells, through-hole | Keystone 1049 | [36-1049-ND](https://www.digikey.com/en/products/detail/keystone-electronics/1049/2745670) |
 | Cells | 2 | 18650 cell, 3350 mAh, unprotected, 65 mm | Panasonic/Sanyo NCR18650GA | [Li-ion Wholesale](https://liionwholesale.com/products/panasonic-sanyo-ncr18650ga-flat-top-1), not sold by DigiKey; the shop named in the cost model (US, the product page d18650 uses) |
 | Cable plug | 1 | JST PH 2-way housing, mates with J4 | JST PHR-2 | [455-1165-ND](https://www.digikey.com/en/products/detail/jst-sales-america-inc/PHR-2/608607) |
-| Cable contacts | 2 | JST PH crimp socket, 24 to 30 AWG | JST SPH-002T-P0.5S | [455-1127-1000-ND](https://www.digikey.com/en/products/detail/jst-sales-america-inc/SPH-002T-P0-5S/26215556), strip of 1000 only |
+| Cable contacts | 2 | JST PH crimp socket, 24 to 30 AWG | JST SPH-002T-P0.5S | [455-1127-500-ND](https://www.digikey.com/en/products/detail/jst-sales-america-inc/SPH-002T-P0-5S/26213079), sold only as a strip of 500 (about $18); a ready-crimped JST PH lead avoids it |
 
 Looked up 2026-12-19: every DigiKey row in stock. One board: BT1 $6.35 ($5.62 each at 10), cells $7.88 for two (Li-ion Wholesale's marked-down price of 2026-12-09, not checked today), housing $0.10, contacts $34.75 for the strip of 1000. The cable plug and contacts are not in the repository's parts lists: they are JST's mating parts for J4. The cable itself (wire, length, the seal through the cap) and the 12 V light (Amazon B07WSBFBH8, the one measured) are not recorded beyond "soft two-wire, silicone, stranded".
 
@@ -34,12 +34,12 @@ All parts go on the USB face except BT1. The cells and the cable parts are in th
 | C4 C27 | 2 | 1uF 50V X7R 0805 | KEMET C0805C105K5RACTU | [399-C0805C105K5RACTUCT-ND](https://www.digikey.com/en/products/detail/kemet/C0805C105K5RACTU/3317615), equivalent: Samsung CL21B105KBFNNNE is out of stock |
 | C5 C7 C8 C11 C18 C19 C20 C22 C24 C25 C29 | 11 | 100nF 50V X7R 0805 | YAGEO CC0805KRX7R9BB104 | [311-1140-1-ND](https://www.digikey.com/en/products/detail/yageo/CC0805KRX7R9BB104/302874) |
 | C6 C9 C10 | 3 | 22uF 16V X5R 0805 | Murata GRM219R61C226ME15K (equivalent, not yet built; the board was designed for Samsung CL21A226MAQNNNE, 25 V) | [490-GRM219R61C226ME15KCT-ND](https://www.digikey.com/en/products/detail/murata-electronics/GRM219R61C226ME15K/11618740); no 22uF 25V 0805 was in stock at DigiKey or Mouser on 2026-12-19 |
-| C13 C14 C15 C16 | 4 | 22uF 25V X5R 1206 | Samsung CL31A226KAHNNNE | [1276-3047-1-ND](https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL31A226KAHNNNE/3888705) |
+| C13 C14 C15 C16 | 4 | 22uF 25V X5R 1206 | Taiyo Yuden TMK316BBJ226ML-T (20%), in place of the schematic's Samsung CL31A226KAHNNNE (10%), which DigiKey had none of on 2026-12-23 (61 weeks) | [587-3246-1-ND](https://www.digikey.com/en/products/detail/taiyo-yuden/TMK316BBJ226ML-T/3660084) |
 | C17 | 1 | 10nF 50V X7R 0805 | Samsung CL21B103KBANNNC | [1276-1015-1-ND](https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL21B103KBANNNC/3886673) |
 | D1 D26 | 2 | Schottky diode, 5 A 40 V, SMA | Comchip CDBA540-HF | [641-1707-1-ND](https://www.digikey.com/en/products/detail/comchip-technology/CDBA540-HF/5226175), equivalent of JLCPCB's MDD SS54 (the alternative in bom.csv) |
 | D2 D3 D4 D5 | 4 | Yellow LED 0805 | Lite-On LTST-C170KSKT | [160-1416-1-ND](https://www.digikey.com/en/products/detail/liteon/LTST-C170KSKT/386781), equivalent of JLCPCB's KENTO KT-0805Y, not yet built |
 | D55 | 1 | TVS diode, 5 V one-way, SMA | Littelfuse SMAJ5.0A | [SMAJ5.0ALFCT-ND](https://www.digikey.com/en/products/detail/littelfuse-inc/SMAJ5-0A/762250), same type as JLCPCB's part, another maker |
-| F1 F2 | 2 | 2 A resettable fuse, 16 V, 1812 | Bel Fuse 0ZCG0200AF2B | [5923-0ZCG0200AF2BCT-ND](https://www.digikey.com/en/products/detail/bel-fuse-inc/0ZCG0200AF2B/6210545) |
+| F1 F2 | 2 | 2 A resettable fuse, 16 V, 1812 | Bel Fuse 0ZCG0200AF2B | [5923-0ZCG0200AF2BCT-ND](https://www.digikey.com/en/products/detail/bel-fuse-inc/0ZCG0200AF2B/6210545), equivalent of JLCPCB's LUTE 1812L200/16GR |
 | J2 | 1 | USB-C socket, 6-pin power only | GCT USB4125-GF-A-0190 | [2073-USB4125-GF-A-0190CT-ND](https://www.digikey.com/en/products/detail/gct/USB4125-GF-A-0190/14559038) |
 | J4 | 1 | JST PH 2-pin side-entry socket, through-hole | JST S2B-PH-K-S | [455-1719-ND](https://www.digikey.com/en/products/detail/jst-sales-america-inc/S2B-PH-K-S/926626) |
 | L1 | 1 | 2.2 uH molded inductor, 7 x 6.6 mm, 9.3 A | Sumida 0630CDMCCDS-2R2MC (equivalent, not yet built; the board was designed for Changjiang FXL0630-2R2-M) | [308-2464-1-ND](https://www.digikey.com/en/products/detail/sumida-america-inc/0630CDMCCDS-2R2MC/5812456) |
@@ -73,7 +73,7 @@ The two equivalents are not yet built. C6, C9 and C10 sit on VBAT, which never e
 - **U1 first:** QFN-40 at 0.5 mm pitch with a 4.6 mm pad underneath. It cannot be done with an iron alone: paste on the pads and the centre pad, place it by the pin-1 mark, and reflow with hot air or a hot plate. Check the pins for bridges with the magnifier and clear them with flux and the iron.
 - **U4 next:** 1 mm pitch, with a pad underneath: paste and hot air as for U1.
 - **Then the small parts:** Q2 (SOT-523, the smallest), U5, U2, U3, U6, U7 and Q1, each by its pin-1 mark; then TH1 (0603), the 0805 resistors and capacitors, the 1206 capacitors and R2.
-- **Polarized parts:** D1, D26 and D55 by the cathode band; D2 to D5 by their marks. D2 and D4 face one way and D3 and D5 the other, as drawn on the board: follow each footprint's mark, not the neighbour's.
+- **Polarized parts:** D1, D26 and D55 by the cathode band; D2 to D5 by their marks. All four gauge LEDs sit the same way round, each cathode on pad 1 at the footprint's mark: the tracks, not the parts, make the two back-to-back pairs.
 - **Then the larger parts:** F1, F2 and L1 (not polarized), then J2 (its pins and its through-hole tabs), SW1 and J4 (through-hole, pin 1 is +).
 - **BT1 last,** on the battery face, soldered from the USB face. Coat round SW1 and U5 as above.
 - **Checks before cells:** look for bridges at U1, U4 and the USB-C socket, and measure that VBUS, the cell nets and J4's + are not shorted to ground. The expected resistances are not recorded.

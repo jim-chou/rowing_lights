@@ -10,7 +10,7 @@
     "battery_face": "fab/render_battery_face.png"
   },
   "builds": {
-    "note": "fab/jlcpcb/ is the board as JLCPCB can fit it (straw-hat green C331033, four 12 ohm ballasts, MF-R185 fuse), with its own columns, not checked against the base. fab/bom.csv lists every part in the schematic; a part the build leaves out keeps its row with Qty 0.",
+    "note": "fab/jlcpcb/ is the board as JLCPCB can fit it (straw-hat green C331033, four 12 ohm ballasts, 1812 PTC fuse C18198340), with its own columns, not checked against the base. fab/bom.csv lists every part in the schematic; a part the build leaves out keeps its row with Qty 0.",
     "bow": {
       "bom": "fab/bom.csv",
       "renders": {

@@ -75,7 +75,7 @@ The same circuit and the same parts as combined, with build options. Builds: bow
 
 #### Finishing a board assembled by JLCPCB
 
-JLCPCB's files (fab/jlcpcb/, quote of 2026-12-20) are the surface-mount bow build: JLCPCB fits U1, J2, the LEDs D1-D12 (green: TOGIALED C331033 in place of the Cree), the charge LED D113 (KENTO KT-0805Y, 0805), C101, C102, R101-R104, R5-R10 and D14-D16. R7, R8, R10, D15 and D16 serve the sockets J1 and J3, which are left empty and can be soldered in later. Two shorter lists leave off D1-D12, R101 and R102, to be soldered in by hand for a bow or a stern light: fab/jlcpcb/ledless/, and ledless_j1j3/ with J1 and J3 fitted. The full list leaves off two parts:
+JLCPCB's files (fab/jlcpcb/, quote of 2026-12-21) are the surface-mount bow build: JLCPCB fits U1, J2, the LEDs D1-D12 (green: TOGIALED C331033 in place of the Cree), the charge LED D113 (KENTO KT-0805Y, 0805), C101, C102, R101-R104, R5-R10 and D14-D16. R7, R8, R10, D15 and D16 serve the sockets J1 and J3, which are left empty and can be soldered in later. Two shorter lists leave off D1-D12, R101 and R102, to be soldered in by hand for a bow or a stern light: fab/jlcpcb/ledless/, and ledless_j1j3/ with J1 and J3 fitted. The full list leaves off two parts:
 
 | Ref | Qty | Part | Maker and part number | Source |
 |---|---|---|---|---|
@@ -83,6 +83,17 @@ JLCPCB's files (fab/jlcpcb/, quote of 2026-12-20) are the surface-mount bow buil
 | BT1 | 1 | LiPo pouch cell 1000 mAh with protection circuit | TinyCircuits ASR00012 (equivalent, not yet built; the board was designed for YDL Battery YDL603450) | [1832-1053-ND](https://www.digikey.com/en/products/detail/tinycircuits/ASR00012/9808769) |
 
 For the sealed build, fit the Omron D2VW-5L3-1HS ([SW1058-ND](https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/D2VW-5L3-1HS/368552)) as SW1 instead. Looked up 2026-12-19: both switches in stock at DigiKey. One board: $4.91 at DigiKey ($5.99 with the sealed switch), plus the cell at $9.95 (the TinyCircuits equivalent described for combined above).
+
+A board made from one of the two shorter lists (ledless, ledless_j1j3) also needs its LEDs and their two ballast resistors, soldered in by hand in the through-hole positions. Buy the set for the end of the boat the board will serve; the parts are the ones in combined's tables above:
+
+| Ref | Qty | Part | Maker and part number | Source |
+|---|---|---|---|---|
+| D1-D6 | 6 | Bow: green LED, 5 mm oval, tight brightness bin | Cree C5SMF-GJE-CW34Q7T2 | [Mouser 941-C5SMFGJECW34Q7T2](https://www.mouser.com/ProductDetail/Cree-LED/C5SMF-GJE-CW34Q7T2?qs=1sbE9T7hb3YrtSGCczBEsw%3D%3D) |
+| D7-D12 | 6 | Bow: red LED, 5 mm oval | Cree C5SMF-RJE-CU14QBB2 | [C5SMF-RJE-CU14QBB2CT-ND](https://www.digikey.com/en/products/detail/cree-led/C5SMF-RJE-CU14QBB2/4794049) |
+| R1 | 1 | Bow: 47 ohm 1 % metal film, 0204, 0.4 W | Vishay MBA02040C4709FCT00 | [BC3277CT-ND](https://www.digikey.com/en/products/detail/vishay-beyschlag-draloric-bc-components/MBA02040C4709FCT00/5062695) |
+| R2 | 1 | Bow: 33 ohm 1 % metal film, 0207, 0.6 W | YAGEO MF0207FTE52-33R | [13-MF0207FTE52-33RCT-ND](https://www.digikey.com/en/products/detail/yageo/MF0207FTE52-33R/9125693) |
+| D1-D12 | 12 | Stern: white LED, 5 mm round, 110 deg | Cree C535A-WJN-CU0W0231 | [C535A-WJN-CU0W0231-ND](https://www.digikey.com/en/products/detail/cree-led/C535A-WJN-CU0W0231/5823264) |
+| R1, R2 | 2 | Stern: 8.25 ohm 1 % metal film, 0207, 0.6 W | YAGEO MF0207FTE52-8R25 | [13-MF0207FTE52-8R25CT-ND](https://www.digikey.com/en/products/detail/yageo/MF0207FTE52-8R25/9126006) |
 
 - Nothing needs cutting under SW1's base: the charge LED D113 is surface-mount. If J1 is fitted, cut its pins and shell legs flush there and cover them with polyimide tape.
 - SW1 (lever switch): bolt it on and wire its tabs as on combined.
