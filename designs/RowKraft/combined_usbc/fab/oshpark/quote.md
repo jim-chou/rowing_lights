@@ -12,7 +12,7 @@
 
 The page prices only the set of 3. The other rows below are OSH Park's published rates times the same area.
 
-**Board:** `../jlcpcb/gerbers.zip` (the board as committed in f27311c). Edge.Cuts bounding box 55.0 x 109.0 mm = 2.165 x 4.291 in = **9.29 square inches** (9.32 if the 0.1 mm outline line is counted).
+**Board:** `../jlcpcb/RowKraft_combined_usbc_gerbers.zip` (the board as committed in f27311c). Edge.Cuts bounding box 55.0 x 109.0 mm = 2.165 x 4.291 in = **9.29 square inches** (9.32 if the 0.1 mm outline line is counted).
 
 **Rates** (oshpark.com and docs.oshpark.com/services, read 2026-12-13): 2 layer, 1.6 mm, 1 oz, purple mask, ENIG, made in the USA.
 

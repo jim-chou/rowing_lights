@@ -126,7 +126,7 @@
     "jlcpcb": {
       "bom": "fab/jlcpcb/bom.csv",
       "cpl": "fab/jlcpcb/cpl.csv",
-      "gerbers": "fab/jlcpcb/gerbers.zip",
+      "gerbers": "fab/jlcpcb/updatedSimple_bowstern_smt_gerbers.zip",
       "renders": {
         "usb_face": "fab/render_usb_face.png",
         "battery_face": "fab/render_battery_face.png"
@@ -136,7 +136,7 @@
     "jlcpcb_usb_face": {
       "bom": "fab/jlcpcb/usb_face/bom.csv",
       "cpl": "fab/jlcpcb/usb_face/cpl.csv",
-      "gerbers": "fab/jlcpcb/gerbers.zip",
+      "gerbers": "fab/jlcpcb/updatedSimple_bowstern_smt_gerbers.zip",
       "description": "The same board with JLCPCB fitting the USB face only, for Economic assembly (2026-12-23, UX-26): 37 placed parts, 15 part numbers. The six battery-face LEDs that the end needs (green D14-D19 at the bow; white D40, D42, D44, D46, D48, D50 at the stern), J1, BT1, SW1 and the jumper cap are fitted by hand."
     }
   },

@@ -63,7 +63,7 @@
     "jlcpcb": {
       "bom": "fab/jlcpcb/bom.csv",
       "cpl": "fab/jlcpcb/cpl.csv",
-      "gerbers": "fab/jlcpcb/gerbers.zip",
+      "gerbers": "fab/jlcpcb/powerOnly_board_gerbers.zip",
       "description": "69 placed parts, 35 part numbers, 16 of them not Basic."
     }
   }

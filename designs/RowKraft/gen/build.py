@@ -7,7 +7,7 @@ Generate the RowKraft Beacon reverse-engineered KiCad project (schematic, footpr
     FREEROUTING_JAR=/path/to/freerouting.jar python designs/RowKraft/gen/build.py
 
 Writes designs/RowKraft/combined/kicad/ (project, RowKraft.pretty, schematic.pdf, board_top.svg, board_bottom.svg)
-and designs/RowKraft/combined/fab/ (gerbers.zip, bom.csv, drc_report.txt). It replaces those files: the project is
+and designs/RowKraft/combined/fab/ (RowKraft_combined_gerbers.zip, bom.csv, drc_report.txt). It replaces those files: the project is
 generated, so change this script, not the KiCad files. Positions are scaled from photographs of a real board onto
 the measured 55 x 109 mm outline. Needs what common/fab/kgen.py lists. Takes no other arguments.
 """
@@ -15,7 +15,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):

@@ -4,17 +4,20 @@ The quote page (https://cart.jlcpcb.com/quote) takes files only through its file
 driving the browser cannot pick local files, so it fetches them from this server inside the page
 and hands them to the input with a DataTransfer (see common/fab/JLCPCB_QUOTES.md).
 
-Serves only gerbers.zip, bom.csv and cpl.csv from FAB_DIR, only on 127.0.0.1:8765, and allows only
+Serves only the board's gerbers (<design>_<board>_gerbers.zip, the name made by gerbers_name.py),
+bom.csv and cpl.csv from FAB_DIR, only on 127.0.0.1:8765, and allows only
 https://cart.jlcpcb.com to read them (CORS, including Chrome's private-network preflight).
 
 Usage:  .venv/Scripts/python.exe -I common/fab/serve_fab.py designs/d18650/combined/fab/jlcpcb
+It prints the three addresses when it starts, and says which files FAB_DIR does not have (the folder of a
+one-sided build has no gerbers: they are in the fab/jlcpcb/ folder above it).
 Run it in the background and stop it (by its own PID or task) when the upload is done.
 """
 import argparse
 import os
 import sys
 
-VERSION = "0.1.1"
+VERSION = "0.2.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -27,7 +30,7 @@ def _parse_args(argv=None):
         epilog=f"Version: {VERSION}",
         formatter_class=_HelpFormatter,
     )
-    ap.add_argument("fab_dir", metavar="FAB_DIR", help="folder containing gerbers.zip, bom.csv and cpl.csv")
+    ap.add_argument("fab_dir", metavar="FAB_DIR", help="a board's fab/jlcpcb folder, with its gerbers, bom.csv and cpl.csv")
     ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
     return ap.parse_args(argv)
 
@@ -41,8 +44,11 @@ if __name__ == "__main__":
 
 import http.server
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gerbers_name import gerbers_name  # noqa: E402
+
 ROOT = ""
-ALLOWED = {"gerbers.zip", "bom.csv", "cpl.csv"}
+ALLOWED = {"bom.csv", "cpl.csv"}   # main() adds the gerbers' name
 
 
 class Handler(http.server.BaseHTTPRequestHandler):
@@ -59,7 +65,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
     def do_GET(self):
         name = self.path.strip("/")
-        if name not in ALLOWED:
+        if name not in ALLOWED or not os.path.isfile(os.path.join(ROOT, name)):
             self.send_response(404)
             self.end_headers()
             return
@@ -75,9 +81,18 @@ class Handler(http.server.BaseHTTPRequestHandler):
 def main(fab_dir, rec=None):
     global ROOT
     ROOT = fab_dir
+    try:
+        gerbers = gerbers_name(fab_dir)
+    except ValueError as e:
+        sys.exit(f"serve_fab: {e}")
+    ALLOWED.add(gerbers)
     if rec is not None:
         rec.work["fab_dir"] = fab_dir
-    http.server.HTTPServer(("127.0.0.1", 8765), Handler).serve_forever()
+    server = http.server.HTTPServer(("127.0.0.1", 8765), Handler)
+    for name in (gerbers, "bom.csv", "cpl.csv"):
+        found = os.path.isfile(os.path.join(ROOT, name))
+        print(f"http://127.0.0.1:8765/{name}" + ("" if found else "  NOT IN THIS FOLDER"), flush=True)
+    server.serve_forever()
 
 
 if __name__ == "__main__":

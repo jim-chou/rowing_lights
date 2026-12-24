@@ -8,7 +8,7 @@
   "generator_retired": "../gen/build.py (KiCad 7; retired 2026-12-12, RR-6)",
   "renders": {"usb_face": "kicad/board_top.svg", "battery_face": "kicad/board_bottom.svg"},
   "builds": {
-    "note": "One board, several builds: each build is a parts list for the same gerbers (fab/gerbers.zip). fab/bom.csv is the base build and matches the schematic; a build in fab/<build>/ differs from it only in the refs it lists, which common/fab/variant_check.py checks for builds with the base's columns. The table of which build fits which part is in ../README.md, \"Builds\". A build's renders show only the parts it fits; the stern build looks the same as the bow build in a render (the LED model is clear), so it has none.",
+    "note": "One board, several builds: each build is a parts list for the same gerbers (fab/RowKraft_combined_gerbers.zip). fab/bom.csv is the base build and matches the schematic; a build in fab/<build>/ differs from it only in the refs it lists, which common/fab/variant_check.py checks for builds with the base's columns. The table of which build fits which part is in ../README.md, \"Builds\". A build's renders show only the parts it fits; the stern build looks the same as the bow build in a render (the LED model is clear), so it has none.",
     "bow": {
       "bom": "fab/bom.csv",
       "renders": {"usb_face": "fab/render_usb_face.png", "battery_face": "fab/render_battery_face.png"},
@@ -17,7 +17,7 @@
     "jlcpcb": {
       "bom": "fab/jlcpcb/bom.csv",
       "cpl": "fab/jlcpcb/cpl.csv",
-      "gerbers": "fab/jlcpcb/gerbers.zip",
+      "gerbers": "fab/jlcpcb/RowKraft_combined_gerbers.zip",
       "renders": {"usb_face": "fab/jlcpcb/render_usb_face.png", "battery_face": "fab/jlcpcb/render_battery_face.png"},
       "description": "Bow light assembled by JLCPCB (quote.md): TOGIALED green C331033 in place of the Cree green (RX-7); BT1, J1 and SW1 are fitted by hand and are not in its BOM. JLCPCB's columns, so not checked by variant_check.py."
     },

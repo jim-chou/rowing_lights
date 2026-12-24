@@ -18,13 +18,14 @@ default Windows folder). With --allow-dirty there is no hash, and such a code ke
 
 The board's commit is the last commit that changed one of its design files: the .kicad_pcb, the .kicad_sch,
 and the bom.csv and cpl.csv files under fab/. So the order after a board, schematic or BOM change is:
-commit that change, run this script, then commit what it wrote (gerbers.zip, the renders and
+commit that change, run this script, then commit what it wrote (the gerbers, the renders and
 fab/jlcpcb/board_commit.txt). None of those are design files, so that second commit leaves the stamp
 correct. If a design file has uncommitted changes the script refuses, unless --allow-dirty, which plots
 with the board's default value instead of a hash (for a look only, never for an order).
 
 What it writes, in <board folder>:
-  fab/jlcpcb/gerbers.zip         12 files with the names already in the zip, flat, made with the options in
+  fab/jlcpcb/<design>_<board>_gerbers.zip  (the name is made by gerbers_name.py)
+                                 12 files with the names already in the zip, flat, made with the options in
                                  AGENTS.md (drill/place origin); left alone if nothing but dates changed.
                                  --new-names: take the names kicad-cli gives instead, for a zip with the old
                                  names (.gbl, .gtl, one .drl) or a board that has no zip yet
@@ -41,7 +42,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -83,6 +84,9 @@ import subprocess
 import tempfile
 import zipfile
 from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gerbers_name import gerbers_name  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 KICAD_CLI = os.environ.get("KICAD_CLI", r"C:/Program Files/KiCad/10.0/bin/kicad-cli.exe")
@@ -190,7 +194,10 @@ def main(a, rec):
         sha = None
     print(f"board commit: {sha or '(default)'}{' of ' + date if sha else ''}  from {len(files)} design files")
 
-    zpath = jlc / "gerbers.zip"
+    try:
+        zpath = jlc / gerbers_name(board_dir)
+    except ValueError as e:
+        fail(str(e))
     names, old = [], {}
     if zpath.exists():
         with zipfile.ZipFile(zpath) as z:

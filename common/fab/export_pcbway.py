@@ -1,23 +1,25 @@
-"""Export a board's PCBWay files (gerbers.zip, bom.csv, positions.csv, netlist.ipc) for its fab/pcbway/ folder.
+"""Export a board's PCBWay files (<design>_<board>_gerbers.zip, bom.csv, positions.csv, netlist.ipc) for its fab/pcbway/ folder.
 
 Runs the PCBWay Fabrication Toolkit plugin's own export code with KiCad's Python,
 without the GUI. It reads the board and never saves it.
 
 Two things differ from the plugin's own output:
-  - the User.Comments gerber is left out of gerbers.zip (it holds notes outside the outline);
+  - the User.Comments gerber is left out of the gerbers (it holds notes outside the outline);
   - positions.csv keeps only the parts that are in bom.csv, so the fiducials are dropped
     (the test pads are already excluded from position files in the board).
 
 Usage:  "C:/Program Files/KiCad/10.0/bin/python.exe" -I common/fab/export_pcbway.py PLUGIN_DIR BOARD OUT_DIR
   PLUGIN_DIR  .../KiCad/10.0/3rdparty/plugins/com_github_pcbway_PCBWay-Fabrication-Toolkit-for-KiCad
   BOARD       for example designs/preliminary/combined/kicad/boatlight.kicad_pcb
+              (the gerbers' name comes from its folder, by gerbers_name.py; a board outside designs/ gives
+              <board file's name>_gerbers.zip)
   OUT_DIR     a scratch folder (it is deleted first); copy the four files into the board's fab/pcbway/
 """
 import argparse
 import os
 import sys
 
-VERSION = "0.1.1"
+VERSION = "0.2.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -47,6 +49,9 @@ if __name__ == "__main__":
 import csv, importlib.util, shutil, types
 import pcbnew
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gerbers_name import gerbers_name  # noqa: E402
+
 
 def main(plug, board_path, out, rec=None):
     if rec is not None:
@@ -68,7 +73,11 @@ def main(plug, board_path, out, rec=None):
         rec.phase("package")
     for f in os.listdir(g):
         if "User_Comments" in f: os.remove(os.path.join(g, f))
-    shutil.make_archive(os.path.join(out, "gerbers"), "zip", g); shutil.rmtree(g)
+    try:
+        zname = gerbers_name(board_path)
+    except ValueError:
+        zname = os.path.splitext(os.path.basename(board_path))[0] + "_gerbers.zip"
+    shutil.make_archive(os.path.join(out, zname.removesuffix(".zip")), "zip", g); shutil.rmtree(g)
     b = P.get_basename()
     for src, dst in ((b + "_bom.csv", "bom.csv"), (b + "_positions.csv", "positions.csv"), (b + "_netlist.ipc", "netlist.ipc")):
         os.replace(os.path.join(out, src), os.path.join(out, dst))

@@ -19,7 +19,7 @@ The build stops, writing nothing, when a table row does not parse, when a quanti
 
 ## 1. JLCPCB
 
-`common/fab/JLCPCB_QUOTES.md` has the steps and the options. Every board's files are in its `fab/jlcpcb/` folder: `gerbers.zip`, `bom.csv`, `cpl.csv`. The gerbers were made from commit b6abaec, after the silkscreen cleanup (powerOnly's again from b201288 on 2026-12-23, after a correction to its `fab/bom.csv`, and RowKraft combined_usbc's, updatedSimple bow_smt's and bowstern_smt's again from b73cb71 on the same day, when the one-sided lists were added, and d18650's again from 7f2d409, also on 2026-12-23, when C23 became 22 µF; the boards themselves are otherwise unchanged); `python common/fab/fab_outputs.py --check` says whether they still match the board files.
+`common/fab/JLCPCB_QUOTES.md` has the steps and the options. Every board's files are in its `fab/jlcpcb/` folder: `<design>_<board>_gerbers.zip` (such as `updatedSimple_bow_gerbers.zip`), `bom.csv`, `cpl.csv`. The gerbers were made from commit b6abaec, after the silkscreen cleanup (powerOnly's again from b201288 on 2026-12-23, after a correction to its `fab/bom.csv`, and RowKraft combined_usbc's, updatedSimple bow_smt's and bowstern_smt's again from b73cb71 on the same day, when the one-sided lists were added, and d18650's again from 7f2d409, also on 2026-12-23, when C23 became 22 µF; the boards themselves are otherwise unchanged); `python common/fab/fab_outputs.py --check` says whether they still match the board files.
 
 | Board | Folder with the lists | Assembly | Last quote, 10 boards | Quote again because |
 |---|---|---|---|---|
