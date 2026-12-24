@@ -32,11 +32,26 @@ JLCPCB fits every surface-mount part and the USB-B socket's diode D52 (quote of 
 
 Looked up 2026-12-19: all four DigiKey parts in stock. One board at quantity-1 prices: $9.51 at DigiKey, plus the cell at $11.99. The cell was $11.99 and out of stock at Liion Wholesale on 2026-12-19; the same shop's [protected LG MJ1, 3500 mAh 10 A, button top](https://liionwholesale.com/products/protected-mj1-18650-battery-genuine-tested-10a-3500mah-button-top-wholesale-discount) ($9.95, stock not read) is the nearest alternative, its length not checked against BT1. The sealed switch D2VW-5L3-1HS ([SW1058-ND](https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/D2VW-5L3-1HS/368552), $5.99, in stock) fits the same holes and pads.
 
-- A board from the shorter one-sided list (fab/jlcpcb/usb_face/, quote of 2026-12-23) comes without the 12 LEDs of the battery face. Solder in first the six that the board's end of the boat needs: green D14-D19 for a bow light, or white D40, D42, D44, D46, D48 and D50 for a stern light. They are 2835 parts: the large pad is the cathode. The other six positions can stay empty.
+- A board from the shorter one-sided list (fab/jlcpcb/usb_face/, quote of 2026-12-23) comes without the 12 LEDs of the battery face. Solder in first the six that the board's end of the boat needs: green D14-D19 for a bow light, or white D40, D42, D44, D46, D48 and D50 for a stern light. The other six positions can stay empty; fit all 12 only if the board must stay switchable by J4. The steps are under "Hand-soldering the battery-face LEDs" below: do them, and the test, before J1, BT1 and SW1 go on.
 - Solder J1 on the USB face, its mouth at the top edge. On the battery face, trim its six pins flush, since they sit under SW1.
 - Fit BT1, then SW1, as in the shared steps.
 - Put the cap on J4. Seen from the USB face with the top edge up, the left pair (pins 2-3, marked BOW) feeds the red and green LEDs; the right pair (pins 1-2, marked STERN) feeds the white ones. No cap, no light. The cap goes on from the lid end.
 - First power-up as in the shared steps. Modelled cell current on a full cell: 549 mA as a bow light, 464 mA as a stern light.
+
+#### Hand-soldering the battery-face LEDs
+
+Only for a board from the one-sided list. The LEDs are the green and white ones of the bare-board table below. Extra tools for this route: a hot-air station, solder paste in a syringe, tweezers, and a current-limited supply for the test.
+
+These 2835 parts need care because most of each pad is under the body: only about 0.25 mm shows at each end. On both the green and the white LEDs the large pad is the cathode (GND). It joins the ground copper through thermal reliefs, which keep the copper from drawing off too much heat.
+
+- If the meter's diode test can light a loose LED, use it to confirm the polarity: it lights with the black lead on the large pad.
+- Put a small dot of paste on the small pad, and two small dots or a short line on the large one. Too much makes the LED float or tilt.
+- Place the LED, large pad to large pad. Warm the area, then use gentle hot air until the solder melts and the LED settles. Check that it sits flat.
+- Do not use a hotplate: the USB face is already populated. Each of these LEDs has another directly behind it (D7 behind D14, D28 behind D40), so keep the hot air gentle too.
+- With an iron only: fine tip, flux, and both pads tinned thinly first; heat each end where the pad shows. The joint under the large pad cannot be seen, so try one board first.
+- Test before going on. With the meter, check that neither SW1's pad 1 (VSW) nor the small pad of any new LED is shorted to GND. Put the cap on J4 for the board's end (BOW or STERN, as above). Set the supply to 4.0 V and 0.7 A, and connect + to SW1's pad 1 and - to BT1's pad 2 (GND). The six new LEDs and the six on the USB face that share their setting should all light.
+- The LEDs are in parallel in threes, each three behind one resistor: D14-D16, D17-D19, D40/D42/D44 and D46/D48/D50. One dark LED is reversed or has an open joint; three dark together point to a short in that group. A meter's diode test on the board does not prove the green ones: its current can pass through the resistors to the red LEDs, which light at a lower voltage.
+- A stencil is not worth it for these 12 joints a board. The populated face would need a support frame, a stencil made from the standard files also opens the LED positions left empty, and hot air is still needed. It starts to make sense when building from bare boards, or when fitting all 12 LEDs on many boards.
 
 #### Assembling a bare board
 
@@ -95,7 +110,7 @@ JLCPCB fits every surface-mount part including the headers J4 and J5 (quote of 2
 
 Looked up 2026-12-19: all three DigiKey parts in stock. One board at quantity-1 prices: $8.46 at DigiKey, plus the cell at $11.99. The cell was $11.99 and out of stock at Liion Wholesale on 2026-12-19; the same shop's [protected LG MJ1, 3500 mAh 10 A, button top](https://liionwholesale.com/products/protected-mj1-18650-battery-genuine-tested-10a-3500mah-button-top-wholesale-discount) ($9.95, stock not read) is the nearest alternative, its length not checked against BT1.
 
-- A board from the shorter one-sided list (fab/jlcpcb/usb_face/, quote of 2026-12-23) comes without the 12 green LEDs of the battery face, D1-D6 and D14-D19. Solder them in first; the large pad is the cathode. They must be the LED the ballasts were chosen for, TOGIALED TJ-S2835UG2W8TLC2G-A5 (LCSC C440448). With the ams OSRAM green of the bare-board table, R1, R8 and R10 would have to change to 24 and 12 ohm (UR-23).
+- A board from the shorter one-sided list (fab/jlcpcb/usb_face/, quote of 2026-12-23) comes without the 12 green LEDs of the battery face, D1-D6 and D14-D19. Solder them in first, by the steps in "Hand-soldering the battery-face LEDs" under bowstern_smt (same footprint, large pad = cathode); here no part sits directly behind them, the test needs no jumper cap and should light all 24 LEDs, and the groups of three become two groups of six, D1-D3 with D14-D16 and D4-D6 with D17-D19. They must be the LED the ballasts were chosen for, TOGIALED TJ-S2835UG2W8TLC2G-A5 (LCSC C440448). With the ams OSRAM green of the bare-board table, R1, R8 and R10 would have to change to 24 and 12 ohm (UR-23).
 - Fit BT1 and SW1 as in the shared steps. J1 is not fitted on this board, so nothing comes through under SW1.
 - Set both jumpers the same. A cap on pins 1-2 of J4 (red) and J5 (green) is the 4-hour mode; a cap parked on pins 2-3 is the 8-hour mode. One cap in each position leaves red and green unmatched. Ship them parked (8-hour).
 - The 4-hour mode puts about 3.7 W into the tube, against 1.9 W in the 8-hour mode: try it in a tube before relying on it in summer.
