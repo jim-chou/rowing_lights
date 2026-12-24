@@ -62,7 +62,7 @@ The steps are in `common/fab/JLCPCB_QUOTES.md`: the fab files and how each is ma
 - Quotes only: never pay, check out or order. Don't press SAVE TO CART unless the user asked for it that time.
 - `cpl.csv` is hand-corrected: **never re-export it from KiCad.** If a part moves, edit only that row. A bottom-side part turned by +d in KiCad needs −d there; a top-side part turns the same way in both.
 - `bom.csv`'s part numbers and MPNs must match the schematic's `LCSC` and `MPN` fields; keep its Comment column.
-- Make gerbers, drill files and the two renders with `common/fab/fab_outputs.py <board folder>`, from committed design files. It is the only right way for a board that prints `${BOARD_COMMIT}`: commit the change, run the script, commit its outputs. Each board's gerbers have their own name, `<design>_<board>_gerbers.zip`, which the scripts make (`common/fab/gerbers_name.py`): don't rename the file.
+- Make gerbers, drill files and the renders (one pair per build that names its own) with `common/fab/fab_outputs.py <board folder>`, from committed design files. It is the only right way for a board that prints `${BOARD_COMMIT}`: commit the change, run the script, commit its outputs. Each board's gerbers have their own name, `<design>_<board>_gerbers.zip`, which the scripts make (`common/fab/gerbers_name.py`): don't rename the file.
 - Record every quote in the board's `fab/jlcpcb/quote.md`, the new one first, then update the costs and the report.
 
 ## Outside reviews
