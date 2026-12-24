@@ -1,5 +1,7 @@
 # JLCPCB quotes, RowKraft USB-C board (`combined_usbc`)
 
+**A third short list, `greens_by_hand/` (2026-12-23, RX-24), quoted the same day (first section below):** the full list without the six green LEDs D1-D6, so that everything JLCPCB fits is on the USB face and Economic assembly can be used: $65.00 for 10. The gerbers did not change: made again from commit b73cb71, the zip came out the same as the one of the silkscreen cleanup.
+
 **Gerbers since 2026-12-21 (silkscreen cleanup):** made again from commit b6abaec, with the printing tidied on both faces. Only the two silkscreen layers changed; copper, mask, paste, outline and holes are the same, and so are `bom.csv` and `cpl.csv`. The quotes of 2026-12-21 below were made with commit a9212cb's gerbers, from before it. The price should not change, so the board was not quoted again: upload the gerbers in this folder for an order.
 
 **Gerbers since 2026-12-21 (RR-14), quoted the same day (first section below):** the through-hole footprints R106, R108, R109 and D115 and one via moved so that no hole opens in a surface-mount pad, and D15 moved 1.55 mm down with its row in the three `cpl.csv` files. The gerbers were made again from commit a9212cb (and once more since, with new silkscreen only: paragraph above); don't use the files uploaded for the quotes of 2026-12-20 and before. No part or `bom.csv` change, the same holes, vias and board size, and the new quotes show the same prices for the same parts.
@@ -15,6 +17,48 @@
 **Also after those quotes (2026-12-18, AG-217, AG-223):** SW2's unused pads are off their nets, the R1-R2 track goes round one of them, and both faces have a port or starboard mark. Gerbers made again; no part, `bom.csv` or `cpl.csv` change. In the quote of 2026-12-20.
 
 **After the 2026-12-17 quotes (2026-12-18, AG-218, RR-13):** D14, R5 and R6 moved 1.7 mm down (RR-13), so their `cpl.csv` rows changed and the gerbers were made again. R1 in `bom.csv` changed from C119150 (CCO 47 ohm, 125 mW) to C385516 (UniOhm RN1/2WS 47 ohm 1 %, 500 mW, D2.4 x L6.5 mm body, Extended, 2,642 in stock, $0.016 against $0.011), because a shorted green LED puts 0.37 W in R1. Its body is longer than the old part's (6.5 against 3.2 mm) but fits the 7.62 mm hole pitch and clears the LEDs. This through-hole R1 was never quoted, and the surface-mount files use R101 in its place. C385516 is about $0.005 dearer than C119150 and both are Extended, so the older totals would not change by more than a few cents.
+
+## 2026-12-23 10:12, `greens_by_hand/` list, Economic, 10 boards
+
+Website, signed in. Gerbers as committed (`board_commit.txt` b73cb71; the zip of the silkscreen cleanup, quoted here for the first time; JLCPCB read it as 2 layers, 109 x 55 mm) with `greens_by_hand/bom.csv` and `cpl.csv`: the full list without the green LEDs D1-D6, 10 lines, 24 parts a board, all on the USB face. One quote, nothing saved to the cart.
+
+**Options:** as for the Economic quotes of 2026-12-21. FR-4, 2 layers, 109 x 55 mm, 1.6 mm, white mask, HASL with lead, 1 oz, PCB Qty 10, PCBA Economic, Top Side, PCBA Qty 10, tooling holes by JLCPCB, Confirm Parts Placement No, 24 h PCB, everything else default.
+
+**BOM step:** all 10 lines matched the right part. J2 came up unticked again; I ticked it.
+
+**Placement preview, nothing moved, nothing odd:** all 24 parts on the top side and on their pads. Economic took the six through-hole red LEDs D7-D12: it charged hand-soldering labor and manual assembly, and no fixture.
+
+| Line | `greens_by_hand/`, Economic |
+|---|---|
+| PCB: engineering | $4.00 |
+| PCB: board | $5.80 |
+| Setup | $8.24 |
+| Stencil | $1.55 |
+| Components (10 items) | $25.30 |
+| Extended components (4 x $3.09) | $12.36 |
+| SMT assembly | $0.87 |
+| Hand-soldering labor | $3.61 |
+| Manual assembly | $1.98 |
+| Special components | $0.30 |
+| Nitrogen reflow | $0.99 |
+| **Total** | **$65.00** |
+
+Component lines, price (quantity bought): C101/C102 C15850 $0.44 (20), red LEDs D7-D12 C6138614 $9.10 (60), D14-D16 C22452 $1.30 (30), D113 C2296 $0.15 (10), J2 C5246813 $7.44 (10), R5-R10 C27834 $0.16 (60), R101 C137268 $0.13 (20), R102 C137308 $0.13 (20), R103/R104 C17604 $0.05 (20), U1 C424093 $6.40 (10). Five of the lines are Extended parts (the red LEDs, J2, R101, R102 and U1) and four fees were charged; the page does not say which line goes free.
+
+| | `greens_by_hand/`, Economic |
+|---|---|
+| Assembly time (PCB 24 hours) | 2-3 days |
+| Weight | 1.12 kg |
+| **Landed for 10 (estimate)** | **$134.25** |
+| **Landed a board** | **$13.42** |
+
+**Landed** as below: shipping about $38 (not quoted), 35 % duty, 8.25 % tax on goods and shipping.
+
+**Against the other lists:** $21.29 more than `ledless/` on Economic ($43.71), for which JLCPCB also fits the six red LEDs and both ballasts; $76.91 less than the full list on Standard, both sides ($141.91). RX-24's estimate was $66 to $86: two more Extended fees came, not three, and the fixture it allowed for was not charged.
+
+**Left to fit by hand:** the green LEDs D1-D6 (through-hole, battery face), SW1 and BT1: 8 parts, about 18 joints a board. The board is then a bow light only: a stern light needs white LEDs where JLCPCB has fitted the red ones. `common/orders/kits.md` has the parts (`rowkraft_usbc_greens_by_hand_finish`).
+
+**Before an order:** RR-15 (the surface-mount ballasts' power rating) is still open, and this list has R101 and R102 fitted.
 
 ## 2026-12-21 22:21 to 22:31, all three lists with the new gerbers, 10 boards
 

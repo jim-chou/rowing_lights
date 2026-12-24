@@ -1,8 +1,41 @@
 # JLCPCB quote, updatedSimple surface-mount variant
 
-**Gerbers since 2026-12-21 (silkscreen cleanup):** made again from commit b6abaec, with the printing tidied on both faces. Only the two silkscreen layers changed; copper, mask, paste, outline and holes are the same, and so are `bom.csv` and `cpl.csv`. The files quoted below are older. The price should not change, so the board was not quoted again: upload the gerbers in `jlcpcb/` for an order.
+**A one-sided list, `jlcpcb/usb_face/` (2026-12-23, UX-26), quoted the same day (first section below):** the full list without the 12 green LEDs of the battery face, so that JLCPCB can use Economic assembly: $87.02 for 10, against $156.99. It was quoted with the gerbers stamped b73cb71, the first quote since the silkscreen cleanup.
+
+**Gerbers since 2026-12-21 (silkscreen cleanup):** made again from commit b6abaec, with the printing tidied on both faces. Only the two silkscreen layers changed; copper, mask, paste, outline and holes are the same, and so are `bom.csv` and `cpl.csv`. The full list's quotes below are of older files. Its price should not change, so the full list was not quoted again: upload the gerbers in `jlcpcb/` for an order.
 
 **`cpl.csv` corrected (2026-12-19):** J2 (USB-C socket, C5246813) moved from Y -53.35 to **-54.49**. JLCPCB's model of it has its reference point 1.14 mm from KiCad's, so the old row put the contacts 1.14 mm off their pads (found on powerOnly, 2026-12-18; here by `fab_check.py`, which now compares JLCPCB's library pads with the board's). Every other IC, connector and polarized part is turned and placed right. J2's new row is the same as on updatedSimple's `bow`, where JLCPCB's preview of 2026-12-19 showed the contacts on their pads and the mouth flush with the top edge. The quotes below were made with the old row; no price depends on it. Not requoted.
+
+## 2026-12-23 10:15, `jlcpcb/usb_face/` list (USB face only), Economic, 10 boards
+
+Website, signed in. Gerbers stamped b73cb71 (119,558 bytes) with `jlcpcb/usb_face/bom.csv` and `cpl.csv`: the full list without the 12 green LEDs D1-D6 and D14-D19, 16 lines, 35 parts a board, all on the USB face (UX-26). **Nothing saved to the cart.**
+
+**Options:** FR-4, 2 layers, 109 x 55 mm, 1.6 mm, white mask, HASL with lead (the only finish Economic offers with white mask), 1 oz, PCB Qty 10; PCB Assembly Economic, Top Side, PCBA Qty 10, tooling holes by JLCPCB, Confirm Parts Placement No, 24 h PCB, everything else default.
+
+**BOM step:** all 16 lines matched the right part. J2 came up unticked with quantity 0 and was ticked.
+
+**Placement preview (2D, top side):** all 35 parts on the top side and on their pads: the two red columns, J4 and J5, U1, and J2 at the top edge. Nothing moved, nothing odd.
+
+| Line | Price | Full list, 2026-12-14 |
+|---|---|---|
+| PCB (engineering $4.00, board $5.80) | $9.80 | $13.00 |
+| Setup fee | $8.24 | $51.50 |
+| Stencil (one side) | $1.55 | $16.54 (two sides) |
+| Components (16 items) | $39.82 | $46.57 (17 items) |
+| Extended components fee (8 x $3.09) | $24.72 | feeders $26.35 |
+| SMT assembly | $1.60 | $2.21 |
+| Special components fee (J2) | $0.30 | $0.30 |
+| Nitrogen reflow soldering | $0.99 | - |
+| Packaging | - | $0.52 |
+| **Total** | **$87.02** | **$156.99** |
+
+Component lines (quantity bought): C1/C2 C15850 $0.44 (20), red C17189008 $24.67 (120), D13 C2296 $0.15 (10), D26/D53 C22452 $0.87 (20), D27 C95872 $0.10 (10), D55 C19077523 $0.57 (14), F1 C18198340 $0.79 (14), J2 C5246813 $7.44 (10), J4/J5 C917590 $1.42 (22), R1/R8 C3013282 $0.33 (30), R2/R7 C3013307 $0.30 (22), R3/R4 C17379 $0.08 (20), R5/R6/R15 C27834 $0.08 (30), R9 C421873 $0.52 (14), R10 C2999571 $0.23 (20), U1 C16581 $1.83 (10). Ten of the lines are not Basic parts and eight fees were charged. D55 and U1 are Preferred parts in the parts database, which would account for the two without a fee; the page does not say.
+
+Weight 1.29 kg. Build time: PCB 24 hours, assembly 1-2 days.
+
+**Not in the quote:** the 12 green LEDs of the battery face, SW1, the cell holder BT1, the two jumper caps and the cell. The hand-fitted greens must be the LED the ballasts were chosen for, TOGIALED C440448 from LCSC, or R1, R8 and R10 change to the 24 and 12 ohm of the OSRAM set (UR-23). They are 2835 parts; the large pad is the cathode. `common/orders/kits.md` has the parts (`us_bow_smt_usb_face_only_finish`).
+
+**Landed, same assumptions as before** (35 % duty, 8.25 % tax on goods and shipping, shipping taken as about $40, not quoted): duty $30.46, tax $10.48, **about $168, $16.80 a board**, about $10 a board less than the full list, before the hand-fitted parts.
 
 ## 2026-12-14 10:43, assembly, 10 boards, the board as it is now (TP4056, OSRAM red, 2835 green, mode jumpers, J2's own diode, VBUS clamp)
 

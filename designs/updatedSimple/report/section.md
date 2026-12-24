@@ -12,7 +12,7 @@ Supported Markdown: see report/mdconv.py. # starts this design's major section.
 
 The RowKraft Beacon's circuit with more energy and more LEDs, and nothing cleverer: no controller, no boost converter and no LED drivers. It keeps RowKraft's 55 × 109 mm outline, lever switch and USB sockets, puts a protected 18650 cell in a holder where the 1000 mAh pouch cell was, and has 24 LEDs in place of 12. Each bank of LEDs runs from the cell through one resistor, so the light dims as the cell runs down, as RowKraft's does.
 
-It was drawn on Dec 13, 2026 and last quoted by JLCPCB on Dec 16, 2026. **None of its boards has been built.**
+It was drawn on Dec 13, 2026 and last quoted by JLCPCB on Dec 23, 2026. **None of its boards has been built.**
 
 ## The three boards
 
@@ -139,6 +139,8 @@ A boat takes a bow light and a stern light. Only bowstern_smt can be a stern lig
 | Parts fitted per board | {{boards.bow.cost.parts_count_at_quote}} | {{boards.bow_smt.cost.parts_count_at_quote}} | {{boards.bowstern_smt.cost.parts_count_at_quote}} |
 
 The two bow boards' quotes are from Dec 14, 2026. The bow/stern board's is from Dec 16, with the USB-B socket J1 left to be soldered by hand. Having JLCPCB place it would add $2.58 a board before duty and tax, as it would be the only through-hole part and bring hand soldering, manual assembly and a fixture. JLCPCB's placement preview cannot show which way round it would fit the white LEDs, so check that with JLCPCB before an order. Labels have changed on the two bow boards since their quotes. On Dec 19, 2026 the USB-C socket J2 was moved 1.14 mm in the placement files of all three boards, because JLCPCB measures that part from another point than KiCad does. The quotes were made with the old position, which would have set it off its pads. The price does not depend on it. The bow column is the build JLCPCB can fit, with straw-hat greens in place of the Cree ovals.
+
+**One-sided lists (Dec 23, 2026).** The two surface-mount boards were also quoted with only the USB face assembled, which lets JLCPCB use its cheaper Economic assembly: $87.02 for 10 of the surface-mount bow board, against $156.99, and $77.59 for 10 of the bow/stern board, against $154.88. The LEDs of the battery face are then soldered in by hand: 12 green ones on the bow board, and on the bow/stern board the six that its end of the boat needs, green at the bow or white at the stern. The bow board's hand-fitted green LEDs must be the type its resistors were chosen for (UR-23). Economic assembly with a white mask is offered only with leaded solder finish.
 
 ### US parts list for bowstern_smt
 
