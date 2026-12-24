@@ -120,11 +120,11 @@
    "jlc_bom": "designs/updatedSimple/bow/fab/jlcpcb/bom.csv",
    "steps": [{"add": "us.bow.bare"}]},
 
-  {"name": "poweronly_finish", "board": "powerOnly", "kind": "finish", "status": "current",
+  {"name": "poweronly_finish", "board": "powerOnly", "kind": "finish", "status": "archived",
    "what": "The parts JLCPCB leaves off the one-sided list (fab/jlcpcb/bom.csv), and the cable's plug.",
    "jlc_bom": "designs/powerOnly/board/fab/jlcpcb/bom.csv", "pair": "poweronly_bare",
    "steps": [{"add": "po.finish"}]},
-  {"name": "poweronly_bare", "board": "powerOnly", "kind": "bare", "status": "current",
+  {"name": "poweronly_bare", "board": "powerOnly", "kind": "bare", "status": "archived",
    "what": "Every part for a bare board.",
    "jlc_bom": "designs/powerOnly/board/fab/jlcpcb/bom.csv",
    "steps": [{"add": "po.bare"}, {"add": "po.finish", "only": ["Cells", "Cable plug", "Cable contacts"]}]}

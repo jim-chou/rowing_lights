@@ -15,13 +15,13 @@ Then it writes designs/<design>/review/<reviewer>_findings_index.md: one line pe
 where the full text is), built from the response files. Give it to a reviewer to avoid repeating earlier
 findings, instead of the whole history. The index is generated: never edit it. Safe to run again at any time.
 
-The archived preliminary design is skipped, and so is a reviewer with only one review (fable_review.md).
+The archived designs (preliminary, powerOnly) are skipped, and so is a reviewer with only one review (fable_review.md).
 """
 import argparse
 import os
 import sys
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -51,7 +51,7 @@ import subprocess  # noqa: E402
 from pathlib import Path  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP_DESIGNS = {"preliminary"}
+SKIP_DESIGNS = {"preliminary", "powerOnly"}
 ANCHOR = re.compile(r'^<a id="([^"]+)"></a>\s*$')
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 REF = re.compile(r"((?:[\w.\-]+/)*)((?:antigravity|fable)_review(?:_response)?)\.md#([\w\-]+)")

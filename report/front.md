@@ -23,7 +23,7 @@ RowKraft's replacement boards are the cost comparison throughout.
 
 One more design is a reference: the RowKraft Beacon's own board, redrawn from photographs, with a USB-C version. Its section shows the pictures and schematics of its boards, their builds and their JLCPCB quotes; more on the costs is in its own notes (designs/RowKraft/README.md in the project's repository).
 
-This report covers four designs and one reference. Two are complete lights: the 18650 cell design, with its own LED drivers and controls, and updatedSimple, the RowKraft circuit on a protected 18650 cell with twice the LEDs. The third, powerOnly, has no LEDs: it is a 12 V supply for a bought bow light on the tube's cap. The two lights each have a section on design, visibility, runtime and cost, with renders of the light in its tube and on a racing eight at night. The preliminary design, from which the 18650 cell design was developed, is kept at the end as an archival appendix. The preliminary design was made only to test AI tools. It is archived: no work has been done on it after Dec 14, 2026, and none is planned.
+This report covers two current designs, two archived ones and one reference. The current two are complete lights: the 18650 cell design, with its own LED drivers and controls, and updatedSimple, the RowKraft circuit on a protected 18650 cell with twice the LEDs. Each has a section on design, visibility, runtime and cost, with renders of the light in its tube and on a racing eight at night. The preliminary design, from which the 18650 cell design was developed, was made only to test AI tools, and no work has been done on it after Dec 14, 2026. The other archived design, powerOnly, has no LEDs: it is a 12 V supply for a bought bow light on the tube's cap, and no work has been done on it after Dec 24, 2026. Both are kept at the end as archival appendices, and no more work on them is planned.
 
 The designs were also reviewed by several AI models. The [Shared Review Summary](https://github.com/jim-chou/rowing_lights/blob/main/common/Shared%20Review%20Summary.pdf) (common/Shared Review Summary.pdf in the project's repository) covers the findings that apply to every design, and its section [How each AI model did on reviews](https://github.com/jim-chou/rowing_lights/blob/main/common/SharedReviewSummary.md#how-each-ai-model-did-on-reviews) compares the models' results.
 
@@ -35,7 +35,7 @@ The designs were also reviewed by several AI models. The [Shared Review Summary]
 
 # Overview
 
-These are the three current designs and the RowKraft reference. All use boards that fit the Beacon's enclosure. The archived preliminary design is in the [appendix](#preliminary-appendix-preliminary-design-archived).
+These are the two current designs and the RowKraft reference. All use boards that fit the Beacon's enclosure. The archived designs are in the appendices: [powerOnly](#powerOnly-appendix-poweronly-a-12-v-supply-archived) and the [preliminary design](#preliminary-appendix-preliminary-design-archived).
 
 <!-- designs -->
 
@@ -45,7 +45,7 @@ These are the three current designs and the RowKraft reference. All use boards t
 
 **What is not known for any of the designs.** The tube wall has not been measured, and it decides whether the sidelights reach 2 nm dead ahead. No board has been built, so the runtimes and intensities are estimates from simulation and models, to be checked on the bench.
 
-**Main figures.** The sections that follow explain them. The preliminary design's figures are in its appendix.
+**Main figures.** The sections that follow explain them. The archived designs' figures are in their appendices.
 
 <!-- overview table -->
 

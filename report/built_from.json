@@ -1,5 +1,5 @@
 {
- "pdf": "9cde0c72f5ff8bccbe6e3cd5be5c0a4e26a7efbb",
+ "pdf": "5936515e7a4867d27aa22e5c0e8548aa6a1d6848",
  "designs": {
   "d18650": {
    "designs/d18650/combined/board.json": "e2cbebfe2ccdd3c6459d278d668e3eda5e6f463e",
@@ -65,22 +65,6 @@
    "designs/updatedSimple/report/section.md": "8de1ff8d18956f716ff0c3d23ec75d769663d441",
    "designs/updatedSimple/review/REVIEWS.md": "806a001f48fa85ee0a26e3468b1a198dc141f97d",
    "designs/updatedSimple/sim/results_runtime.json": "7cee177cefd681921d51fc3ab825b2ef2f62b33e"
-  },
-  "powerOnly": {
-   "designs/powerOnly/board/board.json": "f679efdc71631222cb36c63f4ef9fd32b937b842",
-   "designs/powerOnly/board/fab/bom.csv": "8b37a801d9c7f462d7e903df17ce9cca1f6b8077",
-   "designs/powerOnly/board/fab/jlcpcb/bom.csv": "61eb2e2db7544f88b076efeb293c067bbeee87ae",
-   "designs/powerOnly/board/fab/jlcpcb/quote.md": "61f607f941981de3bd967b70b51a1676d68b2744",
-   "designs/powerOnly/board/fab/render_battery_face.png": "e0edcdfdbcc6e9e4e635c96016a2c9ab11ef7945",
-   "designs/powerOnly/board/fab/render_usb_face.png": "6d236d82d67eae4ab76b4f11d30f8a1e49884f15",
-   "designs/powerOnly/board/kicad/powerOnly.kicad_pcb": "aa33e3c291a35469260049e11834120635a767d4",
-   "designs/powerOnly/board/kicad/powerOnly.kicad_sch": "c54442b25c076ababa112c6e63e8237917570ed8",
-   "designs/powerOnly/design.json": "5e98809908efa5ecd9ada370b096cbd8a706bd44",
-   "designs/powerOnly/report/build_section.py": "4220083317749258c634db0be39f01498fdb464f",
-   "designs/powerOnly/report/section.md": "2e5f1b2c23d77ecf610e88d2573789e6c1fb1ee3",
-   "designs/powerOnly/sim/results_inductor.json": "52511ace623e236e1d63787bc184f8f8d4a3b0f5",
-   "designs/powerOnly/sim/results_models.json": "3c15aeca7892d496ca3373629c7c7cb509133fd0",
-   "designs/powerOnly/sim/results_power_path.json": "4aa89210b074983e0217fd87ce858cabee3f7092"
   },
   "RowKraft": {
    "designs/RowKraft/README.md": "4e2b56130709770865b785634d5f1b8b05961279",

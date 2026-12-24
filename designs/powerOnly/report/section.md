@@ -5,7 +5,9 @@ The {{...}} values come from sim/results_power_path.json, sim/results_inductor.j
 The fuller notes are in ../README.md. Supported Markdown: see report/mdconv.py.
 -->
 
-# powerOnly: a 12 V supply for a light on the cap
+# Appendix: powerOnly, a 12 V supply (archived)
+
+**Archived.** This design is archived: no work has been done on it after Dec 24, 2026, and none is planned, so its figures, quote and open points stay as they were on that date. It was never built. It is kept as a record.
 
 A board with no LEDs. It goes in the RowKraft Beacon's tube in place of the RowKraft board, and powers a ready-made 12 V bow light mounted on the tube's screw cap. If that light is certified, the certificate belongs to the bought light, and this board only has to keep it fed.
 

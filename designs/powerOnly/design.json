@@ -3,7 +3,7 @@
   "title": "powerOnly: a 12 V supply for a light on the cap",
   "label": "powerOnly",
   "description": "No LEDs: a board for the RowKraft tube that charges two 18650 cells in parallel from USB and gives 12 V to a ready-made bow light mounted on the screw cap, through a cable with slack and a JST PH plug. A power-bank chip with USB PD makes the 12 V and a PD trigger chip on the board asks for it, so plain lights and lights with their own converter both work. Outline and USB-C socket from updatedSimple/bowstern_smt; a sealed push button with a latch circuit turns it on and off.",
-  "status": "Rev B, 2026-12-16: power-bank circuit. ERC 0 errors; DRC, unconnected and parity all 0. Switching, loads, charging and run time simulated with generated models, without the PD messages. Green with lead-free HASL, quoted at JLCPCB 2026-12-19 with Economic assembly ($143.57 for 10 assembled boards; $183.56 in white with Standard assembly on 2026-12-16). R18 added 2026-12-24, after the quote. Not built.",
+  "status": "ARCHIVED 2026-12-24, no further work. Rev B, 2026-12-16: power-bank circuit. ERC 0 errors; DRC, unconnected and parity all 0. Switching, loads, charging and run time simulated with generated models, without the PD messages. Green with lead-free HASL, quoted at JLCPCB 2026-12-19 with Economic assembly ($143.57 for 10 assembled boards; $183.56 in white with Standard assembly on 2026-12-16). R18 added 2026-12-24, after the quote. Not built.",
   "boards": ["board"],
   "battery": {
     "part": "Two Panasonic/Sanyo NCR18650GA, 3350 mAh minimum, unprotected, 65 mm, in the Keystone 1049 holder",

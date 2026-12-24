@@ -37,7 +37,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.5.0"
+VERSION = "0.5.1"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -73,7 +73,7 @@ from gerbers_name import gerbers_name  # noqa: E402
 from variant_check import natkey, parse_footprints  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-ARCHIVED = {"preliminary"}
+ARCHIVED = {"preliminary", "powerOnly"}
 ARCHIVED_BOARDS = {"RowKraft/combined_shortusbc"}
 JLC = Path(__file__).resolve().with_name("jlc_footprints.json")
 NOT_POLARIZED = {"R", "C", "L", "F", "FB", "RT", "TH", "SW"}  # unless a capacitor's footprint is CP_...

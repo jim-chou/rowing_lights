@@ -2,7 +2,8 @@
   "name": "board",
   "title": "powerOnly board",
   "description": "12 V supply in the RowKraft outline: USB-C, IP5356M power-bank chip with a CH224A USB PD trigger set to 12 V, two 18650 cells in parallel in a Keystone 1049 holder with a fuse and an XB5352A protector each, sealed push button with a latch, output switch that closes above 10.6 V, JST PH 2-pin output J4 at the middle of the top edge, four-LED charge gauge. BT1 is fitted by hand.",
-  "status": "Rev B, 2026-12-16; eight capacitors moved to Basic part numbers 2026-12-18. ERC 0, DRC 0, parity 0. Both faces rendered and looked at. Five rows of cpl.csv corrected against JLCPCB's preview the same day. Green solder mask, white silkscreen and lead-free HASL chosen 2026-12-19, and quoted that day with Economic assembly. Power button moved 6.2 mm up and its label put under it the same day, not in the quoted files. Not built. Silkscreen tidied 2026-12-21 (POX-16, printing only; gerbers of b6abaec). R18 (10k, U7's supply current) added 2026-12-24 (POX-15), not in the quoted files.",
+  "archived": "2026-12-24: the whole design is archived; no further work",
+  "status": "ARCHIVED 2026-12-24. Rev B, 2026-12-16; eight capacitors moved to Basic part numbers 2026-12-18. ERC 0, DRC 0, parity 0. Both faces rendered and looked at. Five rows of cpl.csv corrected against JLCPCB's preview the same day. Green solder mask, white silkscreen and lead-free HASL chosen 2026-12-19, and quoted that day with Economic assembly. Power button moved 6.2 mm up and its label put under it the same day, not in the quoted files. Not built. Silkscreen tidied 2026-12-21 (POX-16, printing only; gerbers of b6abaec). R18 (10k, U7's supply current) added 2026-12-24 (POX-15), not in the quoted files.",
   "per_boat": 1,
   "kicad": "kicad/powerOnly.kicad_pro",
   "renders": {
