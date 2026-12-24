@@ -30968,7 +30968,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "10uF"
+		(property "Value" "22uF"
 			(at 0 -1.68 0)
 			(unlocked yes)
 			(layer "B.SilkS")
@@ -31006,7 +31006,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C15850"
+		(property "LCSC" "C98190"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -31020,7 +31020,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "CL21A106KAYNNNE"
+		(property "MPN" "CL21A226MOQNNNE"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")

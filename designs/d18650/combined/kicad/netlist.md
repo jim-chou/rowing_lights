@@ -65,7 +65,7 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **C22** · 22uF · LCSC C98190 · MPN CL21A226MOQNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
   - Unpolarized capacitor
   - pins: 1 → VBAT; 2 → GND
-- **C23** · 10uF · LCSC C15850 · MPN CL21A106KAYNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
+- **C23** · 22uF · LCSC C98190 · MPN CL21A226MOQNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`
   - Unpolarized capacitor
   - pins: 1 → Net-(C23-Pad1); 2 → GND
 - **C24** · 22uF · LCSC C98190 · MPN CL21A226MOQNNNE · Manufacturer Samsung Electro-Mechanics · `Capacitor_SMD:C_0805_2012Metric`

@@ -7,7 +7,7 @@ DigiKey status, stock and prices were looked up on 2026-12-23 (`digikey_check.js
 | Kit | Board | For | Status | DigiKey lines | Pieces | Bought elsewhere | 1 board | Each of 10 |
 |---|---|---|---|---|---|---|---|---|
 | `d18650_finish` | d18650 combined | finish a JLCPCB board | current | 3 | 3 | 2 | $6.16 | $5.10 |
-| `d18650_bare` | d18650 combined | bare board | current | 42 | 129 | 5 | $46.61 | $30.80 |
+| `d18650_bare` | d18650 combined | bare board | current | 42 | 129 | 5 | $46.78 | $30.78 |
 | `rowkraft_combined_finish` | RowKraft combined (USB-B) | finish a JLCPCB board | current | 3 | 3 | 0 | $17.02 | $15.84 |
 | `rowkraft_combined_usb_face_only_finish` | RowKraft combined (USB-B) | finish a JLCPCB board | proposed | 3 | 3 | 1 | $17.02 | $15.84 |
 | `rowkraft_combined_bare_bow` | RowKraft combined (USB-B) | bare board | current | 11 | 17 | 1 | $20.84 | $18.87 |

@@ -33,7 +33,7 @@ import os
 import re
 import sys
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -124,7 +124,11 @@ def read(sch, tmp):
         ref = re.search(r'\(property "Reference" "([^"]*)"', b).group(1)
         unit = int(re.search(r'\(unit (\d+)\)', b).group(1))
         head = b[:b.index('(property ')]
-        st = {k: m.group(1) for k in SETTINGS if (m := re.search(rf'\({k} (yes|no)\)', head))}
+        # KiCad writes in_pos_files after the properties, Kelvin before them: read the symbol's own settings in
+        # both places, but not inside (instances ...), where a variant can have settings of its own
+        tail = b[b.rindex('(property '):]
+        own = head + (tail[:tail.index('(instances')] if '(instances' in tail else tail)
+        st = {k: m.group(1) for k in SETTINGS if (m := re.search(rf'\({k} (yes|no)\)', own))}
         # a setting left out of the file has KiCad's default
         st = {k: st.get(k, 'yes' if k in ('in_bom', 'on_board', 'in_pos_files') else 'no') for k in SETTINGS}
         d['symbols'][f'{ref} unit {unit}'] = dict(symbol=re.search(r'\(lib_id "([^"]+)"', b).group(1), **st)

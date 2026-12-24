@@ -14,7 +14,7 @@
   "Button: SW1 bow/stern (PWR_BTN)",
   "CHARGING & PROTECTION",
   "Cell protection: XB5352A single chip (low side)",
-  "Charger: IP2312U buck, 4.2 V\nRICHG = R5 100k || R30 1M = 90.9k: 1.49 A\nTH1 100k B3950 NTC at the cell || R31 100k:\n  11 C no charge, 45 C half rate, 48 C stop\nR32 0.5 + C24 BAT filter, R29 TEST to VBAT\nR28 2.2 + C23 10uF VBUS snubber",
+  "Charger: IP2312U buck, 4.2 V\nRICHG = R5 100k || R30 1M = 90.9k: 1.49 A\nTH1 100k B3950 NTC at the cell || R31 100k:\n  11 C no charge, 45 C half rate, 48 C stop\nR32 0.5 + C24 BAT filter, R29 TEST to VBAT\nR28 2.2 + C23 22uF VBUS snubber",
   "D31 red (charging): D1 pin,\n  R6 470 ohm (current set by IP2312U pin)\nD32 green (full): D2 pin drives Q8\n  (R33 100k pull-down); VBUS,\n  R7 || R36-R38 = 118 ohm, D32, Q8: ~16 mA",
   "GREEN SIDELIGHT (STARBOARD)",
   "Green/white driver: one TPS61165. Green 66 mA (R16 || R17), 39 mA in 8 hour mode\nWhite 105 mA (R9 added by Q1), 78 mA in 8 hour mode\nQ4 switches green (NAV_EN), Q5 switches white (STERN_EN)",
@@ -104,7 +104,7 @@
    160
   ],
   [
-   "RICHG = R5 100k || R30 1M = 90.9k: 1.49 A\nTH1 100k B3950 NTC at the cell || R31 100k:\n  11 C no charge, 45 C half rate, 48 C stop\nR32 0.5 + C24 BAT filter, R29 TEST to VBAT\nR28 2.2 + C23 10uF VBUS snubber\nD31 red (charging): D1 pin, R6 470 ohm\nD32 green (full): D2 pin drives Q8,\n  R7 || R36-R38 = 118 ohm: ~16 mA",
+   "RICHG = R5 100k || R30 1M = 90.9k: 1.49 A\nTH1 100k B3950 NTC at the cell || R31 100k:\n  11 C no charge, 45 C half rate, 48 C stop\nR32 0.5 + C24 BAT filter, R29 TEST to VBAT\nR28 2.2 + C23 22uF VBUS snubber\nD31 red (charging): D1 pin, R6 470 ohm\nD32 green (full): D2 pin drives Q8,\n  R7 || R36-R38 = 118 ohm: ~16 mA",
    119.38,
    97
   ],
