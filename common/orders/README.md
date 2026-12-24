@@ -24,6 +24,7 @@ The build stops, writing nothing, when a table row does not parse, when a quanti
 | Board | Folder with the lists | Assembly | Last quote, 10 boards | Quote again because |
 |---|---|---|---|---|
 | d18650 combined | `designs/d18650/combined/fab/jlcpcb/` | Standard, both sides | $283.67, 2026-12-24 | current; in the JLCPCB cart, not ordered |
+| d18650 combined, port face only | `.../fab/jlcpcb/port_face/` | Economic, port face (**Bottom Side**) | $143.52, 2026-12-24 | current |
 | RowKraft combined (USB-B) | `designs/RowKraft/combined/fab/jlcpcb/` | Standard, both sides | $123.16, 2026-12-24 | current; in the JLCPCB cart, not ordered |
 | RowKraft combined_usbc | `designs/RowKraft/combined_usbc/fab/jlcpcb/` | Standard, both sides | $141.91, 2026-12-21 | R101 and R102 changed on 2026-12-24 (RR-15); new silkscreen |
 | RowKraft combined_usbc, no LEDs | `.../fab/jlcpcb/ledless/` | Economic, USB face | $43.71, 2026-12-21 | parts current; new silkscreen on 2026-12-24, no price change expected |
@@ -38,14 +39,14 @@ The build stops, writing nothing, when a table row does not parse, when a quanti
 
 The figures are from each board's `quote.md`; JLCPCB's prices and stock change, so the quote on the day of the order is the one that counts.
 
-**One-sided lists.** `common/one_sided_assembly_2026-12-23.md` proposed shorter lists that JLCPCB can build on its cheaper Economic line, with the other face fitted by hand. Three were made and quoted on 2026-12-23, for 10 boards: RowKraft `combined_usbc` with the red LEDs fitted and the greens by hand (`fab/jlcpcb/greens_by_hand/`, $65.00, RX-24), and updatedSimple `bow_smt` and `bowstern_smt` with the USB face only (`fab/jlcpcb/usb_face/` in each, $87.02 and $77.59, UX-26). Their hand-fitted parts are current kits in `kits.md`. One is still only a proposal, with an estimated price: RowKraft `combined` with the USB face only (RX-24). Its kit is marked "proposed" in `kits.md`; it needs its own `bom.csv` and `cpl.csv`, a pass of `common/fab/fab_check.py`, and a quote, before it can be ordered.
+**One-sided lists.** `common/one_sided_assembly_2026-12-23.md` proposed shorter lists that JLCPCB can build on its cheaper Economic line, with the other face fitted by hand. Three were made and quoted on 2026-12-23, for 10 boards: RowKraft `combined_usbc` with the red LEDs fitted and the greens by hand (`fab/jlcpcb/greens_by_hand/`, $65.00, RX-24), and updatedSimple `bow_smt` and `bowstern_smt` with the USB face only (`fab/jlcpcb/usb_face/` in each, $87.02 and $77.59, UX-26). A fourth was made and quoted on 2026-12-24: d18650 with the port face only (`fab/jlcpcb/port_face/`, $143.52, DO-26), which leaves 14 parts a board by hand, seven of them LEDs that need hot air. Their hand-fitted parts are current kits in `kits.md`. One is still only a proposal, with an estimated price: RowKraft `combined` with the USB face only (RX-24). Its kit is marked "proposed" in `kits.md`; it needs its own `bom.csv` and `cpl.csv`, a pass of `common/fab/fab_check.py`, and a quote, before it can be ordered.
 
 **To settle before an order** (the rows are in the review summaries; `python report/records.py show <ID>`):
 
 - BO-2: the pre-order checklist for d18650. The board is in the cart without its order notes (DF-6, DF-7, DF-11): settle them with JLCPCB before paying.
 - RR-15 was fixed on 2026-12-24 (higher-power R101 and R102 on `combined_usbc`); its two lists that carry them need a new quote. RR-18: which way the stern light's faces look.
 - UR-1: updatedSimple, the cell holder is close to the tube wall.
-- Economic assembly takes at most 30 boards an order, and with white solder mask it needs leaded HASL.
+- Economic assembly takes at most 30 boards an order, and with white solder mask it offered only leaded HASL until 2026-12-23. On 2026-12-24 the page offered lead-free HASL with it too ($1.40 more for 10 d18650 boards) and ENIG ($18.00 more): look again at the time of the order.
 
 ## 2. DigiKey, after the JLCPCB order
 

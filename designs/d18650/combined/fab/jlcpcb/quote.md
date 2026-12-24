@@ -2,6 +2,8 @@
 
 **The files in this folder are the ones quoted on 2026-12-23 and 2026-12-24** (the eighth and ninth quotes, below): `d18650_combined_gerbers.zip` (called `gerbers.zip` until later on 2026-12-24, and so in the quotes below) made from commit 7f2d409, `bom.csv` and `cpl.csv`. Since 2026-12-24 they are also in the JLCPCB cart, 10 boards at $283.67, not ordered. Upload them as they are if the order is entered again.
 
+**`port_face/` since 2026-12-24:** a shorter `bom.csv` and `cpl.csv` for Economic assembly, which fits one side only: the rows of the port face, copied unchanged from the full list, with the same gerbers. Quoted below at $143.52 for 10 boards; the 14 parts of the cell face are then fitted by hand (DO-26). If a part changes in the full list, change it there too.
+
 **C23 since 2026-12-23:** changed from 10 µF (C15850) to 22 µF (C98190, the part C14, C21, C22 and C24 already use) (DO-18). `bom.csv` now has four C15850 and five C98190 per board; no part line is added or removed, and `cpl.csv` is the same. DO-18 put the difference at about $0.17 on 10 boards; in the eighth quote the two lines together cost $0.15 more than in the seventh, and the whole parts list one cent less. The gerbers were made again from commit 7f2d409 the same day. Three of their files differ from the b6abaec ones described next (F_Cu, B_Cu, B_Silkscreen): they carry the printed commit, its QR code and the date. Before that printing, the board gave the same gerber and drill files as before the change.
 
 **Gerbers since 2026-12-21 (silkscreen cleanup):** made again from commit b6abaec, with the printing tidied on both faces (DL-30). Only the two silkscreen layers changed; copper, mask, paste, outline and holes are the same, and so are `bom.csv` and `cpl.csv`. Not quoted on their own: the eighth quote is the first with this printing.
@@ -21,6 +23,58 @@ The cart entry of 2026-12-24 was saved without these notes. Settle them with JLC
 **Soldering order (DF-11).**
 
 > J1 and J2 (C3197666, bottom side) have shell legs 2.10 mm long, so they stick out about 0.5 mm on the top side, where J2's legs stand around the push button SW1 and the cell holder BT1 (C2988620) is also fitted. Which side do you solder first? Will the legs keep the stencil off the board, and does BT1 need glue, a fixture or hand soldering? Please confirm any extra cost.
+
+## Online quote, 2026-12-24, Economic, port face only (`port_face/` list)
+
+**$143.52 for 10 boards ($14.35 a board), against $283.67 for the full list the same day**, with 14 more parts a board left to fit by hand. JLCPCB's website, signed in. **Nothing saved to the cart, nothing ordered**; the full list in the cart stays the reference, and the cost model still uses it.
+
+Files: `d18650_combined_gerbers.zip` (stamped 7f2d409, the ones in the cart; read as 2 layers, 109 x 55 mm) with `port_face/bom.csv` and `port_face/cpl.csv`: the full list without the parts of the cell face, 37 lines, 36 part numbers, 115 parts a board, all on the port face (B.Cu, JLCPCB's bottom side). Every row is a row of the full list, unchanged.
+
+**Options:** FR-4, 2 layers, 1.6 mm, white mask, HASL with lead, 1 oz, tented vias, PCB Qty 10; PCB Assembly Economic, **Bottom Side** ("Both Sides" was greyed out), PCBA Qty 10, tooling holes by JLCPCB, Confirm Parts Placement No, no conformal coating, no board cleaning, everything else default. JLCPCB took the bottom side on Economic, which had not been tried before.
+
+**Lead-free:** this time the page offered white mask on Economic with the other finishes too: lead-free HASL $1.40 more ($11.20 for the boards) and ENIG $18.00 more ($27.80). With lead-free HASL the total would be about $144.92, a sum of the page's figures, not a quote of its own.
+
+**BOM step:** 37 lines read, 37 confirmed, no part refused. Three lines came up unticked with quantity 0 and were ticked: the two C2827313 lines (red LEDs; "Multiple lines in the BOM have been matched to the same part. Please check if the matching is correct.") and J1/J2 C3197666 ("The processing of this component is difficult. A special component fee of $0.0300 per piece will be charged.").
+
+**Placement preview (2D, bottom side).** Every part is on its pads, J1 and J2 with their mouths at the top edge. The upper part of the board was looked at zoomed in, the lower part only at whole-board zoom; its rows are the ones the Standard quotes were checked with. Nothing moved. **Before an order, choose "Confirm Parts Placement: Yes".**
+
+| Line | Economic, port face only | Standard, both sides (ninth quote, 2026-12-24) |
+|---|---|---|
+| PCB (engineering $4.00, board $5.80) | $9.80 | $13.00 |
+| Setup fee | $8.24 | $51.50 |
+| Stencil | $1.55 | $16.54 (two sides) |
+| Components (36 items, with JLCPCB's spares) | $70.15 | $129.31 (42 items) |
+| Extended components fee (15 x $3.09) | $46.35 | feeders $65.10 (42 x $1.55) |
+| SMT assembly | $5.84 | $7.10 |
+| Special components fee (J1, J2) | $0.60 | $0.60 |
+| Nitrogen reflow soldering | $0.99 | - |
+| Packaging | - | $0.52 |
+| **Total before shipping** | **$143.52** | **$283.67** |
+
+Component lines (quantity bought): C1/C2/C4/C7 C15850 $0.88 (40), C5/C8 C377773 $0.55 (20), C6/C9 C5378 $0.28 (20), C10/C11/C13/C15/C18/C19 C49678 $1.10 (60), C14/C21-C24 C98190 $2.12 (58), C25/C26 C107145 $0.13 (20), C27 C28323 $0.17 (10), red D4-D9/D12-D17/D31 C2827313 $6.00 (134), white D24-D27 C5220765 $1.20 (44), D28/D29/D37 C22452 $1.30 (30), D30 C19077497 $0.42 (15), D32 C440443 $0.80 (14), D34-D36 C22466351 $0.67 (34), D38 C7420360 $0.22 (22), J1/J2 C3197666 $24.23 (20), L1/L2 C167971 $1.38 (23), L3 C341029 $1.13 (14), Q1/Q3/Q7-Q10 C347475 $2.13 (65), Q2/Q6 C15127 $1.58 (20), Q4/Q5 C37130 $3.18 (24), R1-R4/R24/R39-R41 C27834 $0.22 (80), R5/R20/R21/R23/R25-R27/R31/R33/R44/R45 C149504 $0.37 (110), R6-R8/R36-R38 C17710 $0.17 (60), R9/R14/R16 C17724 $0.14 (30), R10/R30 C17514 $0.06 (20), R11/R29/R47 C17513 $0.08 (30), R12/R13/R18/R19/R34/R35/R43 C17415 $0.25 (70), R15/R17/R42 C17809 $0.20 (40), R28 C17521 $0.05 (10), R32 C2934267 $0.11 (20), R46 C17557 $0.03 (10), U1 C605432 $3.14 (10), U3/U4 C58756 $11.23 (20), U5 C5605 $0.72 (10), U6 C7425509 $2.77 (10), U9 C277905 $1.16 (14); each is rounded to the cent here, and unrounded they add to $70.15. The page marked 18 part numbers as Extended and charged 15 fees. D30, D34-D36 and D38 are Preferred parts in the parts database, which would account for the three without a fee; the page does not say.
+
+Weight 1.09 kg (full list 1.73 kg). Build time: PCB 24 hours, assembly 1-2 days.
+
+**Not in the quote: the 14 parts of the cell face, 37 joints a board, fitted by hand.** The last column is what JLCPCB charged for them in the full list, for 10 boards (`quote_lines.json`; a share of the line where the port face uses the part too).
+
+| Part | By hand | 10 boards |
+|---|---|---|
+| D1-D3, green OSLON | **Difficult:** thermal pad under the body, needs hot air or a hotplate | $35.11 |
+| D20-D23, white 2835 | **Difficult:** large pads under the body, hot air; the large pad is the cathode | $1.20 |
+| BT1, cell holder | Iron; last of the surface-mount parts | $12.82 |
+| SW1, bow/stern button | Iron | $4.94 |
+| U2, cell protector, SOT-23-5 | Iron with a fine tip | $1.04 |
+| J3, 8-hour header | Iron | $0.78 |
+| TH1, 0805 | Iron | $0.56 |
+| D33, wrong-polarity red LED, 2835 | Hot air, or an iron on the pad edges; the corner mark is the anode | $0.48 |
+| C3, 0805 | Iron | $0.17 |
+| **Together** | 140 parts on 10 boards | **about $57** |
+
+The seven hot-air LEDs set the brightness of the starboard and stern lights, and fitting them means heating a board that already carries parts on its other face. DigiKey lists the white LED as obsolete (4,762 in stock on 2026-12-23). In the US the 12 parts DigiKey sells come to $6.23 a board at its prices for 10 (`common/orders/kits.md`, `d18650_port_face_only_finish`: $11.33 with SW3, J5 and the jumper cap, which the full list needs too). BT1 and U2 are sold only at LCSC; at JLCPCB's prices they are about $1.39 a board. So the 14 parts cost about $57 to $76 for 10 boards, before shipping, and the saving of $140.15 comes down to **about $64 to $83 for 10 boards**, for 140 parts soldered by hand.
+
+Also not included, as with the full list: SW3 and J5 ($5.04 a board), the jumper cap, two M3 screws and nuts for SW3, the cell, the USB-C sockets' shell legs (DF-6) and conformal coating (about $38, priced in the fifth quote). The soldering-order question about BT1 and SW1 (DF-11) does not arise with this list, since both are fitted by hand afterwards; J2's shell legs then stand next to SW1 when it is soldered.
+
+**Landed, with the assumptions of the other one-sided quotes** (35 % duty, 8.25 % tax on goods and shipping, shipping taken as about $40, not quoted): duty $50.23, tax $15.14, **about $249, $24.89 a board**, against about $450, $44.97 a board, for the full list worked out the same way; both before the hand-fitted parts.
 
 ## Online quote, 2026-12-24 (ninth quote)
 

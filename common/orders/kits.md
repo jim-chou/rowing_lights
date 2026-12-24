@@ -8,6 +8,7 @@ DigiKey status, stock and prices were looked up on 2026-12-23 (`digikey_check.js
 |---|---|---|---|---|---|---|---|---|
 | `d18650_finish` | d18650 combined | finish a JLCPCB board | current | 3 | 3 | 2 | $6.16 | $5.10 |
 | `d18650_bare` | d18650 combined | bare board | current | 42 | 129 | 5 | $46.78 | $30.78 |
+| `d18650_port_face_only_finish` | d18650 combined | finish a JLCPCB board | current | 10 | 15 | 4 | $14.69 | $11.33 |
 | `rowkraft_combined_finish` | RowKraft combined (USB-B) | finish a JLCPCB board | current | 3 | 3 | 0 | $17.02 | $15.84 |
 | `rowkraft_combined_usb_face_only_finish` | RowKraft combined (USB-B) | finish a JLCPCB board | proposed | 3 | 3 | 1 | $17.02 | $15.84 |
 | `rowkraft_combined_bare_bow` | RowKraft combined (USB-B) | bare board | current | 11 | 17 | 1 | $20.84 | $18.87 |
@@ -47,7 +48,7 @@ d18650 combined. The parts JLCPCB leaves off the two-sided list (fab/jlcpcb/bom.
 
 d18650 combined. Every part for a bare board.
 
-- Tables: `designs/d18650/report/assembly.md:37`
+- Tables: `designs/d18650/report/assembly.md:38`
 - JLCPCB list checked against: `designs/d18650/combined/fab/jlcpcb/bom.csv`
 - Not from DigiKey: BT1, 1 x 18650 cell holder (MYOUNG BH-18650-B1BA002): LCSC C2988620
 - Not from DigiKey: (SW3), 2 x M3 screw and nut (Length not recorded): no source recorded
@@ -55,6 +56,18 @@ d18650 combined. Every part for a bare board.
 - Not from DigiKey: U2, 1 x XB5352A cell protector, SOT-23-5 (XySemi XB5352A): LCSC C154943
 - Not from DigiKey: (BT1), 1 x 18650 cell (Panasonic NCR18650GA): Li-ion Wholesale
 - `475-GWJTLPS1.EM-KKLL-XX57-1-150-R33CT-ND` (D20–D27, 8 a board): status: Obsolete
+
+## `d18650_port_face_only_finish`
+
+d18650 combined. For a board from the one-sided list fab/jlcpcb/port_face (DO-26; JLCPCB fits the port face only): the usual finishing parts and the 14 parts of the cell face. D1-D3 have their thermal pad underneath and D20-D23 their large pads, so these seven need hot air or a hotplate.
+
+- Tables: `designs/d18650/report/assembly.md:13`, `designs/d18650/report/assembly.md:38`
+- JLCPCB list checked against: `designs/d18650/combined/fab/jlcpcb/port_face/bom.csv`
+- Not from DigiKey: (SW3), 2 x M3 screw and nut, to hold SW3 (Length not recorded): no source recorded
+- Not from DigiKey: (BT1), 1 x 18650 cell, fitted after delivery (Panasonic NCR18650GA): Li-ion Wholesale
+- Not from DigiKey: BT1, 1 x 18650 cell holder (MYOUNG BH-18650-B1BA002): LCSC C2988620
+- Not from DigiKey: U2, 1 x XB5352A cell protector, SOT-23-5 (XySemi XB5352A): LCSC C154943
+- `475-GWJTLPS1.EM-KKLL-XX57-1-150-R33CT-ND` (D20-D23, 4 a board): status: Obsolete
 
 ## `rowkraft_combined_finish`
 
