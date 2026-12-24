@@ -4,6 +4,8 @@ The question: on each design, can parts be moved so that one side carries almost
 
 The short answer: no board needs a part moved. On three of the four designs every surface-mount part is already on one face, and what sits on the other face are LEDs that must shine out of it, the cell holder and the lever switch. What those boards need to get the saving is a shorter parts list for JLCPCB (a subset of the present BOM and placement files), not a layout change. On d18650 one side cannot be reached at all.
 
+**Added 2026-12-24:** d18650 with only its port face assembled was quoted on Economic at $143.52 for 10 boards, much less than the estimates below, so the d18650 part of this study is updated.
+
 The archived designs (`designs/preliminary`, `designs/RowKraft/combined_shortusbc`) were left out.
 
 ## How the study was made
@@ -11,8 +13,8 @@ The archived designs (`designs/preliminary`, `designs/RowKraft/combined_shortusb
 - Sides, part types and courtyards were read from each board file with `pcbnew` (on copies outside the repository), and from each board's `fab/jlcpcb/bom.csv`.
 - Four studies, one per design, were made by Claude Sonnet subagents and checked by the main session: the counts below were counted again from the board and BOM files.
 - Money figures marked "quoted" are from the quote records. All others are **estimates built from the lines of the newest quote, not quotes**: 10 boards, JLCPCB's invoice only, without shipping, duty or the parts bought for hand fitting unless it says so.
-- JLCPCB's terms, from `common/fab/JLCPCB_QUOTES.md` and the quotes so far (CM-9): Standard assembly charges $25.75 setup and $8.27 stencil for each side and $1.55 a part number; Economic takes one side only, at most 30 boards an order, $8.24 setup, $1.55 stencil and $3.09 for each Extended part number. With white solder mask Economic offers leaded HASL only.
-- Not verified at JLCPCB: whether Economic accepts the through-hole LEDs, capacitors and resistors of the RowKraft boards (it did accept through-hole USB sockets, with a hand-soldering line, and on 2026-12-23 the six through-hole red LEDs of `combined_usbc`, with hand-soldering and manual assembly lines), and whether Economic takes the bottom side of a board (every quote here used the top side).
+- JLCPCB's terms, from `common/fab/JLCPCB_QUOTES.md` and the quotes so far (CM-9): Standard assembly charges $25.75 setup and $8.27 stencil for each side and $1.55 a part number; Economic takes one side only, at most 30 boards an order, $8.24 setup, $1.55 stencil and $3.09 for each Extended part number. With white solder mask Economic offered leaded HASL only; on 2026-12-24 it also offered lead-free HASL ($1.40 more for 10 d18650 boards) and ENIG ($18.00 more).
+- Not verified at JLCPCB: whether Economic accepts the through-hole LEDs, capacitors and resistors of the RowKraft boards (it did accept through-hole USB sockets, with a hand-soldering line, and on 2026-12-23 the six through-hole red LEDs of `combined_usbc`, with hand-soldering and manual assembly lines). Verified on 2026-12-24: Economic takes the bottom side of a board (d18650, port face).
 
 ## Result by board
 
@@ -24,7 +26,7 @@ The archived designs (`designs/preliminary`, `designs/RowKraft/combined_shortusb
 | `updatedSimple/bow_smt` | 12 green 2835 LEDs, BT1 | Yes | `usb_face/`, made 2026-12-23: USB face only (35 parts, 16 part numbers) | $156.99 quoted | $87.02 quoted 2026-12-23 (estimate: about $88) | 12 LEDs (24 joints), BT1, SW1 |
 | `updatedSimple/bowstern_smt` | 6 green and 6 white 2835 LEDs, BT1 | Yes | `usb_face/`, made 2026-12-23: USB face only (37 parts, 15 part numbers) | $154.88 quoted | $77.59 quoted 2026-12-23 (estimate: about $78) | the end's 6 LEDs (12 joints), J1, BT1, SW1 |
 | `updatedSimple/bow` | 12 green through-hole LEDs, BT1 | Yes | Leave as quoted | $154.01 quoted | not worth it | one-sided would leave 34 parts by hand |
-| `d18650/combined` | Cell face: BT1, 3 green and 4 white LEDs, 6 small parts | LEDs and BT1 yes; the 6 small parts no | Order the first boards as quoted | $283.00 quoted 2026-12-17 | about $175 to $197 after a layout change | BT1 and 7 LEDs, the LEDs with hot air |
+| `d18650/combined` | Cell face: BT1, 3 green and 4 white LEDs, 6 small parts | LEDs and BT1 yes; the 6 small parts no | `port_face/`, made 2026-12-24: port face only (115 parts, 36 part numbers), no layout change | $283.67 quoted 2026-12-24 | $143.52 quoted 2026-12-24 | 14 parts (37 joints), 7 of them LEDs with hot air, SW3, J5 |
 
 ## powerOnly
 
@@ -79,17 +81,19 @@ Room for each of the six was found by courtyard only; copper was not checked. Th
 |---|---|---|---|---|
 | 0: as quoted | both sides, Standard, 129 parts | SW3, J5 | $283.00 quoted | $283 |
 | 1: no board change | port face only, Standard, 115 parts | 14 parts, 37 joints | about $182 | about $239 |
+| **1E: option 1 on Economic (`port_face/`)** | port face only, Economic, 115 parts | 14 parts, 37 joints | **$143.52 quoted 2026-12-24** | about $201 to $220 |
 | 2: six parts moved | port face only, Standard, 121 parts | BT1 and 7 LEDs, 19 joints | about $197 | about $247 to $262 |
-| 2E: option 2 on Economic | port face only | the same | about $175 | about $225 to $240 |
+| 2E: option 2 on Economic | port face only | BT1 and 7 LEDs, 19 joints | about $164 (from the 1E quote) | about $213 or more |
 
-Option 2E depends on JLCPCB taking the bottom side on Economic, which is not verified. The seven LEDs left by hand have their pads under the body and need hot air; they set the brightness of the starboard and stern lights, and the white one is listed as obsolete at DigiKey.
+Option 1E was quoted on 2026-12-24 (`designs/d18650/combined/fab/jlcpcb/quote.md`), and JLCPCB took the bottom side on Economic. Its last column adds the 14 parts at JLCPCB's prices ($57) or mostly at DigiKey's ($76). Option 2E, which moves six more parts to JLCPCB, is now estimated from it: about $8 for the parts and four more Extended fees ($12.36). That is more than fitting the six by hand costs, and it needs a layout change, so on price alone 2E no longer has a case. The seven LEDs left by hand in every one-sided option have their pads under the body and need hot air; they set the brightness of the starboard and stern lights, and the white one is listed as obsolete at DigiKey.
 
-**Recommendation: order the first 10 boards as quoted.** The saving is $20 to $60 on 10 boards for a layout change and 80 hand-soldered parts. If the board is opened anyway (DL-32), move the six parts then.
+**Recommendation of 2026-12-23: order the first 10 boards as quoted**, because the saving was then put at $20 to $60 on 10 boards for a layout change and 80 hand-soldered parts. With the quote of 2026-12-24 the choice is another one: option 1E saves $140 at JLCPCB, about $64 to $83 after buying the parts, with no layout change, for 140 hand-soldered parts on 10 boards, 70 of them LEDs that need hot air. Whether that is worth it is for the user to decide. If the board is opened anyway (DL-32), move the six parts then.
 
 ## What is left to decide
 
-1. Done on 2026-12-23: the three new lists were made and quoted at JLCPCB, at $65.00 (`combined_usbc`, greens by hand), $87.02 (`bow_smt`, USB face only) and $77.59 (`bowstern_smt`, USB face only) for 10 boards. Nothing was ordered. Still only a proposal: `combined` with the USB face only (RX-24).
-2. White mask with leaded HASL on Economic, or another mask colour with lead-free HASL.
-3. Done on 2026-12-24: RR-15, higher-power R101 and R102 in the RowKraft lists that carry them. Those lists need a new quote before an order.
+1. Done on 2026-12-23: the three new lists were made and quoted at JLCPCB, at $65.00 (`combined_usbc`, greens by hand), $87.02 (`bow_smt`, USB face only) and $77.59 (`bowstern_smt`, USB face only) for 10 boards. Nothing was ordered. A fourth, d18650 with the port face only, followed on 2026-12-24 at $143.52. Still only a proposal: `combined` with the USB face only (RX-24).
+2. The finish for white boards on Economic: leaded HASL, or lead-free HASL, offered since 2026-12-24 for about $1.40 more on 10 boards.
+3. d18650: both sides on Standard ($283.67, in the cart) or the port face only on Economic ($143.52) with 14 parts a board by hand.
+4. Done on 2026-12-24: RR-15, higher-power R101 and R102 in the RowKraft lists that carry them. Those lists need a new quote before an order.
 
 The review rows: CM-10 (shared), DO-26 (d18650), RX-24 (RowKraft), UX-26 (updatedSimple).

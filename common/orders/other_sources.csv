@@ -6,6 +6,10 @@ d18650_bare,(SW3),2,M3 screw and nut,Length not recorded,no source recorded,,
 d18650_bare,U1,1,"IP2312U charger, SOP-8 with exposed pad",Injoinic IP2312U,LCSC,C605432,https://www.lcsc.com/product-detail/C605432.html
 d18650_bare,U2,1,"XB5352A cell protector, SOT-23-5",XySemi XB5352A,LCSC,C154943,https://www.lcsc.com/product-detail/C154943.html
 d18650_bare,(BT1),1,18650 cell,Panasonic NCR18650GA,other shop,Li-ion Wholesale,https://liionwholesale.com/products/panasonic-sanyo-ncr18650ga-flat-top-1
+d18650_port_face_only_finish,(SW3),2,"M3 screw and nut, to hold SW3",Length not recorded,no source recorded,,
+d18650_port_face_only_finish,(BT1),1,"18650 cell, fitted after delivery",Panasonic NCR18650GA,other shop,Li-ion Wholesale,https://liionwholesale.com/products/panasonic-sanyo-ncr18650ga-flat-top-1
+d18650_port_face_only_finish,BT1,1,18650 cell holder,MYOUNG BH-18650-B1BA002,LCSC,C2988620,https://www.lcsc.com/product-detail/C2988620.html
+d18650_port_face_only_finish,U2,1,"XB5352A cell protector, SOT-23-5",XySemi XB5352A,LCSC,C154943,https://www.lcsc.com/product-detail/C154943.html
 rowkraft_combined_usb_face_only_finish,D1-D6,6,"Green LED, 5 mm oval, tight brightness bin",Cree C5SMF-GJE-CW34Q7T2,Mouser,941-C5SMFGJECW34Q7T2,https://www.mouser.com/ProductDetail/Cree-LED/C5SMF-GJE-CW34Q7T2?qs=1sbE9T7hb3YrtSGCczBEsw%3D%3D
 rowkraft_combined_bare_bow,D1-D6,6,"Green LED, 5 mm oval, tight brightness bin",Cree C5SMF-GJE-CW34Q7T2,Mouser,941-C5SMFGJECW34Q7T2,https://www.mouser.com/ProductDetail/Cree-LED/C5SMF-GJE-CW34Q7T2?qs=1sbE9T7hb3YrtSGCczBEsw%3D%3D
 rowkraft_usbc_ledless_finish_bow,D1-D6,6,"green LED, 5 mm oval, tight brightness bin",Cree C5SMF-GJE-CW34Q7T2,Mouser,941-C5SMFGJECW34Q7T2,https://www.mouser.com/ProductDetail/Cree-LED/C5SMF-GJE-CW34Q7T2?qs=1sbE9T7hb3YrtSGCczBEsw%3D%3D
