@@ -162,7 +162,7 @@ As listed in design.json, with the review IDs that track them. Decided items are
 
 <!-- include: build/cost_status.md -->
 
-Option A is two combined boards per boat; Option B is one nav and one stern board per boat, ordered together. Parts and assembly fees come from JLCPCB's online quote of Dec 24, 2026 for 10 combined boards, $283.67 before shipping (recorded in designs/d18650/combined/fab/jlcpcb/quote.md). It covers 129 parts on 42 part numbers. It is 67 cents more than the quote of Dec 17, made before the snubber capacitor C23 went from 10 µF to 22 µF, and $4.06 more than the quote of Dec 10, before the lever switch, the third socket and the bow/stern button. Two parts are not in it, because they are bought separately and soldered by hand (DF-12): the lever switch SW3, $4.06, and the USB-B socket J5, $0.98, at DigiKey's prices for 10 on Dec 17. The tables include them, $5.04 a board before sales tax; they do not include the time to fit them, or SW3's two M3 screws and nuts. Soldering the USB-C sockets' shell legs by hand is not included (DF-6). Conformal coating is not included; it would add $38.07 for 10 boards (DO-15). The nav and stern boards are not drawn: the model prices each as the combined board with the parts it does not need taken off (listed in each board.json), using the quote's line prices. The cell, an NCR18650GA, adds $3.94 a board (Li-ion Wholesale). "Factory price" in the breakdown tables is JLCPCB's price plus the cells and the two hand-fitted parts, so it is higher than the quote.
+Option A is two combined boards per boat; Option B is one nav and one stern board per boat, ordered together. Parts and assembly fees come from JLCPCB's online quote of Dec 24, 2026 for 10 combined boards, $283.42 before shipping (recorded in designs/d18650/combined/fab/jlcpcb/quote.md). It covers 129 parts on 42 part numbers. It is 42 cents more than the quote of Dec 17, made before the snubber capacitor C23 went from 10 µF to 22 µF, and $3.81 more than the quote of Dec 10, before the lever switch, the third socket and the bow/stern button. Two parts are not in it, because they are bought separately and soldered by hand (DF-12): the lever switch SW3, $4.06, and the USB-B socket J5, $0.98, at DigiKey's prices for 10 on Dec 17. The tables include them, $5.04 a board before sales tax; they do not include the time to fit them, or SW3's two M3 screws and nuts. Soldering the USB-C sockets' shell legs by hand is not included (DF-6). Conformal coating is not included; it would add $38.07 for 10 boards (DO-15). The nav and stern boards are not drawn: the model prices each as the combined board with the parts it does not need taken off (listed in each board.json), using the quote's line prices. The cell, an NCR18650GA, adds $3.94 a board (Li-ion Wholesale). "Factory price" in the breakdown tables is JLCPCB's price plus the cells and the two hand-fitted parts, so it is higher than the quote.
 
 | Board | Per boat | Parts | Part numbers (feeder fees) | Joints | Parts per board |
 | --- | --- | --- | --- | --- | --- |
@@ -178,20 +178,20 @@ Counts and parts cost are for what JLCPCB fits; the hand-fitted SW3 and J5 come 
 
 Each split board still has most of the combined board's 42 part numbers (38 on the nav board, 36 on the stern board), so each pays almost the full feeder-loading and setup fees. That is why Option B costs more than Option A below about 17 boats.
 
-At 10 boats Option A costs $91.58 per boat delivered, $8.86 more than the preliminary design's Option A ($82.72), and Option B $98.36, $11.44 more ($86.92 for the preliminary design). The hand-fitted lever switch and USB-B socket make up $10.91 of it, sales tax included: without them Option A would be about $80.67 and Option B $87.45. The cell saves money: $3.94 from a US retailer with no tariff, against $4.13 plus a 40.9% tariff for the preliminary design's LiPo pouch from China, which also costs more to ship; this quote also has no fixture charge. On larger orders the gap grows, because the pouch has volume discounts and this cell does not: at 50 boats Option A costs $11.85 more per boat than the preliminary design's, and Option B $14.73 more. The model has no volume discount for the hand-fitted parts either.
+At 10 boats Option A costs $91.51 per boat delivered, $8.79 more than the preliminary design's Option A ($82.72), and Option B $98.31, $11.39 more ($86.92 for the preliminary design). The hand-fitted lever switch and USB-B socket make up $10.91 of it, sales tax included: without them Option A would be about $80.60 and Option B $87.40. The cell saves money: $3.94 from a US retailer with no tariff, against $4.13 plus a 40.9% tariff for the preliminary design's LiPo pouch from China, which also costs more to ship; this quote also has no fixture charge. On larger orders the gap grows, because the pouch has volume discounts and this cell does not: at 50 boats Option A costs $11.78 more per boat than the preliminary design's, and Option B $14.68 more. The model has no volume discount for the hand-fitted parts either.
 
-Option B overtakes Option A at about 17 boats ($79.26 against $79.61 per boat). Option B beats RowKraft from about 19 boats ($76.13 against $76.34) and Option A from about 22 ($75.70 against $76.27). Option B costs $60.44 per boat at 50 boats and $55.56 at 100, against $68.16 and $65.05 for Option A. Delivered, a stern board gets under $35 from 18 boats and a nav board from 42; a combined board from about 78 boards (39 boats).
+Option B overtakes Option A at about 17 boats ($79.21 against $79.54 per boat). Option B beats RowKraft from about 19 boats ($76.08 against $76.34) and Option A from about 22 ($75.63 against $76.27). Option B costs $60.39 per boat at 50 boats and $55.51 at 100, against $68.08 and $64.98 for Option A. Delivered, a stern board gets under $35 from 18 boats and a nav board from 42; a combined board from about 78 boards (39 boats).
 
 ### Cost per board without setup fees
 
 <!-- model: per_board -->
 | Boards per order | A: Combined board | B: Nav board | B: Stern board |
 | --- | --- | --- | --- |
-| 5 | $15.35 | $13.77 | $8.87 |
-| 10 | $14.75 | $13.17 | $8.27 |
-| 20 | $14.55 | $12.97 | $8.07 |
-| 50 | $14.35 | $12.77 | $7.87 |
-| 100 | $14.25 | $12.67 | $7.77 |
+| 5 | $15.33 | $13.74 | $8.86 |
+| 10 | $14.73 | $13.14 | $8.26 |
+| 20 | $14.53 | $12.94 | $8.06 |
+| 50 | $14.33 | $12.74 | $7.86 |
+| 100 | $14.23 | $12.64 | $7.76 |
 <!-- end model -->
 
 ### Landed cost per order
@@ -201,40 +201,40 @@ Option B overtakes Option A at about 17 boats ($79.26 against $79.61 per boat). 
 
 | Boats | Boards | Factory price | Shipping | Brokerage | Tariffs | Sales tax | **Total** |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 5 | 10 | $370 | $49 | $40 | $107 | $35 | **$602** |
-| 10 | 20 | $604 | $60 | $40 | $158 | $55 | **$916** |
-| 15 | 30 | $836 | $70 | $40 | $207 | $75 | **$1,228** |
-| 20 | 40 | $1,068 | $80 | $40 | $257 | $95 | **$1,540** |
-| 25 | 50 | $1,300 | $91 | $40 | $307 | $115 | **$1,852** |
-| 30 | 60 | $1,531 | $101 | $40 | $356 | $135 | **$2,163** |
-| 50 | 100 | $2,456 | $142 | $40 | $555 | $214 | **$3,408** |
-| 100 | 200 | $4,760 | $246 | $40 | $1,046 | $413 | **$6,505** |
+| 5 | 10 | $370 | $49 | $40 | $107 | $35 | **$601** |
+| 10 | 20 | $603 | $60 | $40 | $157 | $55 | **$915** |
+| 15 | 30 | $835 | $70 | $40 | $207 | $75 | **$1,227** |
+| 20 | 40 | $1,067 | $80 | $40 | $257 | $95 | **$1,539** |
+| 25 | 50 | $1,298 | $91 | $40 | $306 | $115 | **$1,850** |
+| 30 | 60 | $1,530 | $101 | $40 | $356 | $135 | **$2,161** |
+| 50 | 100 | $2,454 | $142 | $40 | $554 | $214 | **$3,404** |
+| 100 | 200 | $4,755 | $246 | $40 | $1,045 | $413 | **$6,498** |
 
 **Option B (split boards): cost breakdown per order**
 
 | Boats | Boards | Factory price | Shipping | Brokerage | Tariffs | Sales tax | **Total** |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 5 | 10 | $454 | $49 | $40 | $146 | $42 | **$730** |
-| 10 | 20 | $645 | $60 | $40 | $181 | $58 | **$984** |
-| 15 | 30 | $838 | $70 | $40 | $217 | $75 | **$1,240** |
-| 20 | 40 | $1,031 | $80 | $40 | $253 | $92 | **$1,496** |
-| 25 | 50 | $1,222 | $91 | $40 | $289 | $108 | **$1,750** |
-| 30 | 60 | $1,414 | $101 | $40 | $325 | $125 | **$2,005** |
-| 50 | 100 | $2,181 | $142 | $40 | $467 | $192 | **$3,022** |
-| 100 | 200 | $4,090 | $246 | $40 | $821 | $358 | **$5,556** |
+| 5 | 10 | $454 | $49 | $40 | $146 | $41 | **$730** |
+| 10 | 20 | $644 | $60 | $40 | $181 | $58 | **$983** |
+| 15 | 30 | $837 | $70 | $40 | $217 | $75 | **$1,239** |
+| 20 | 40 | $1,030 | $80 | $40 | $253 | $92 | **$1,495** |
+| 25 | 50 | $1,221 | $91 | $40 | $289 | $108 | **$1,749** |
+| 30 | 60 | $1,413 | $101 | $40 | $324 | $125 | **$2,003** |
+| 50 | 100 | $2,179 | $142 | $40 | $467 | $192 | **$3,019** |
+| 100 | 200 | $4,087 | $246 | $40 | $820 | $357 | **$5,551** |
 
 **Both options, delivered**
 
 | Boats | A: per board | A: order total | B: nav board | B: stern board | B: order total | Lower-cost option |
 | --- | --- | --- | --- | --- | --- | --- |
-| 5 | $60.18 | $602 | $77.54 | $68.51 | $730 | A, by $128 |
-| 10 | $45.79 | $916 | $53.33 | $45.03 | $984 | A, by $68 |
-| 15 | $40.93 | $1,228 | $45.33 | $37.32 | $1,240 | A, by $12 |
-| 20 | $38.50 | $1,540 | $41.33 | $33.47 | $1,496 | B, by $44 |
-| 25 | $37.04 | $1,852 | $38.88 | $31.13 | $1,750 | B, by $102 |
-| 30 | $36.05 | $2,163 | $37.25 | $29.57 | $2,005 | B, by $158 |
-| 50 | $34.08 | $3,408 | $33.99 | $26.45 | $3,022 | B, by $386 |
-| 100 | $32.52 | $6,505 | $31.49 | $24.07 | $5,556 | B, by $949 |
+| 5 | $60.14 | $601 | $77.50 | $68.49 | $730 | A, by $129 |
+| 10 | $45.75 | $915 | $53.29 | $45.01 | $983 | A, by $68 |
+| 15 | $40.89 | $1,227 | $45.30 | $37.30 | $1,239 | A, by $12 |
+| 20 | $38.46 | $1,539 | $41.29 | $33.46 | $1,495 | B, by $44 |
+| 25 | $37.01 | $1,850 | $38.85 | $31.11 | $1,749 | B, by $101 |
+| 30 | $36.02 | $2,161 | $37.22 | $29.55 | $2,003 | B, by $158 |
+| 50 | $34.04 | $3,404 | $33.96 | $26.43 | $3,019 | B, by $385 |
+| 100 | $32.49 | $6,498 | $31.46 | $24.05 | $5,551 | B, by $947 |
 <!-- end model -->
 
 ### Landed cost per boat
@@ -244,21 +244,21 @@ Option B overtakes Option A at about 17 boats ($79.26 against $79.61 per boat). 
 <!-- model: per_boat -->
 | Boats | A: Combined | B: Split | RowKraft |
 | --- | --- | --- | --- |
-| 5 | $120.36 | $146.04 | **$77.94** |
-| 10 | $91.58 | $98.36 | **$76.86** |
-| 15 | $81.86 | $82.65 | **$76.50** |
-| 20 | $77.00 | **$74.80** | $76.32 |
-| 25 | $74.08 | **$70.01** | $76.21 |
-| 30 | $72.11 | **$66.82** | $76.14 |
-| 50 | $68.16 | **$60.44** | $75.99 |
-| 100 | $65.05 | **$55.56** | $75.88 |
+| 5 | $120.28 | $145.99 | **$77.94** |
+| 10 | $91.51 | $98.31 | **$76.86** |
+| 15 | $81.79 | $82.60 | **$76.50** |
+| 20 | $76.93 | **$74.75** | $76.32 |
+| 25 | $74.01 | **$69.96** | $76.21 |
+| 30 | $72.04 | **$66.77** | $76.14 |
+| 50 | $68.08 | **$60.39** | $75.99 |
+| 100 | $64.98 | **$55.51** | $75.88 |
 <!-- end model -->
 
 ### Assumptions
 
 | Item | Assumption |
 | --- | --- |
-| Parts | $129.31 for 10 boards in JLCPCB's quote of 2026-12-24, including the spares JLCPCB buys: $12.93 per board, 129 parts on 42 JLCPCB part numbers; the cell holder BT1 is $1.28 of that. Nav and stern boards: each line's cost shared equally among its parts, with lines that lose all their parts dropped; JLCPCB's spares and minimum quantities on the smaller lines are ignored, so the split boards' parts are slightly understated. Every line's cost is as the quote page showed it on 2026-12-23, scaled by 1.0053 to the total of 2026-12-24 (quote_lines.json). Volume price breaks would lower larger orders |
+| Parts | $129.06 for 10 boards in JLCPCB's last quote of 2026-12-24, including the spares JLCPCB buys: $12.91 per board, 129 parts on 42 JLCPCB part numbers; the cell holder BT1 is $1.28 of that. Nav and stern boards: each line's cost shared equally among its parts, with lines that lose all their parts dropped; JLCPCB's spares and minimum quantities on the smaller lines are ignored, so the split boards' parts are slightly understated. Every line's cost is as the quote page showed it on 2026-12-23, scaled by 1.0033 to the total of 2026-12-24 (quote_lines.json). Volume price breaks would lower larger orders |
 | Hand-fitted parts | $5.04 per board before sales tax on every board: lever switch SW3 (Omron V-154-1C25) $4.06 and USB-B socket J5 (TE 292304-1) $0.98, DigiKey's prices for 10 on 2026-12-17, bought in the US, so no tariff. The same price at every quantity; shipping, screws and labour not included |
 | Assembly | Per order and board design: $51.50 setup, $16.54 stencils, and a $1.55 feeder-loading fee for each part number (42 on the combined board, $65.10; 38 on the nav board, $58.90; 36 on the stern board, $55.80), which Standard assembly charges on Basic and Extended parts alike. Per board: $0.71 machine placement for 363 joints, $0.05 packaging and $0.06 for the two USB-C sockets. No fixture, hand-soldering or manual assembly charge |
 | Bare boards | $8 for 5, $10 for 10, $16 for 20, $30 for 50, $50 for 100; other sizes rounded up to a batch of 5 and estimated between those; 200 boards estimated at $0.40 each |
@@ -268,7 +268,7 @@ Option B overtakes Option A at about 17 boats ($79.26 against $79.61 per boat). 
 | RowKraft | $35 per replacement board, battery included, shipped within the US (no tariffs); $10 shipping per order |
 | Battery | Panasonic/Sanyo NCR18650GA, unprotected flat top, fitted after the boards are delivered, $3.94 each from Li-ion Wholesale (marked down from $6.99, no quantity breaks, in stock for at least 100 on 2026-12-09). Shipping by UPS Ground to Austin, $9.64 for 20 cells and $12.41 for 100 at checkout, modelled as $9.00 + $0.035 a cell. No tariff: bought in the US. Fallback: 18650 Battery Store at $5.99 each, $5.50 for 12+, $5.00 for 24+, $4.75 for 50+ and $4.50 for 200+, UPS Ground $11.06 for 20 and $12.84 for 100; that adds about $0.56–1.06 a board |
 
-- **A cheaper way to have the first boards made:** JLCPCB's Economic assembly fits one side only. On Dec 24 it quoted 10 combined boards with only the port face assembled (115 of the 129 parts) at $143.52 before shipping, against $283.67 for both sides. The other 14 parts of each board are then soldered by hand: the cell holder, the three green and four white LEDs of the starboard face and six small parts. They cost about $57 to $76 for 10 boards, so about $64 to $83 is left of the saving. The seven LEDs need hot air, and they set the brightness of the starboard and stern lights. The cost tables use the quote for both sides (DO-26).
+- **A cheaper way to have the first boards made:** JLCPCB's Economic assembly fits one side only. On Dec 24 it quoted 10 combined boards with only the port face assembled (115 of the 129 parts) at $143.52 before shipping, against $283.67 for both sides ($283.42 when quoted again later that day). The other 14 parts of each board are then soldered by hand: the cell holder, the three green and four white LEDs of the starboard face and six small parts. They cost about $57 to $76 for 10 boards, so about $64 to $83 is left of the saving. The seven LEDs need hot air, and they set the brightness of the starboard and stern lights. The cost tables use the quote for both sides (DO-26).
 - **Quote files:** the gerbers, BOM and placement files uploaded on Dec 23 and again on Dec 24 are the ones in designs/d18650/combined/fab/jlcpcb. The placement file is the one quoted on Dec 17, when the pin-1 or polarity mark of every polarized part that could be seen fully in JLCPCB's placement preview was on the right pad, and D29, D30, Q10 and U1, only partly in view at first, were checked again zoomed in and were right too. On Dec 23 the preview showed every part on its pads and turned as before; the four small parts were not zoomed in on again. On Dec 24 nothing had changed in the preview. The placement file differs on purpose from what KiCad exports, because some of JLCPCB's models are turned or have their reference point elsewhere: BT1 by 90°; D20–D23, D33 and U2 on the top side and D30, D31, D35, D36, D38, Q1–Q4, Q8–Q10, U6, U9, J1 and J2 on the bottom by 180°; U1 and U5 by 270°; J1 and J2 also 1.1 mm (see quote.md).
 - **Firm totals:** for other quantities, get a JLCPCB quote with delivered-duty-paid shipping, and a cell quote with shipping.
 
