@@ -1,5 +1,7 @@
 # JLCPCB: d18650 combined board
 
+**C23 since 2026-12-23:** changed from 10 µF (C15850) to 22 µF (C98190, the part C14, C21, C22 and C24 already use), after the quotes below (DO-18). `bom.csv` now has four C15850 and five C98190 per board; no part line is added or removed, and `cpl.csv` is the same. DO-18 put the difference at about $0.17 on 10 boards. Not quoted yet: quote again from the present files before an order.
+
 **Gerbers since 2026-12-21 (silkscreen cleanup):** made again from commit b6abaec, with the printing tidied on both faces. Only the two silkscreen layers changed; copper, mask, paste, outline and holes are the same, and so are `bom.csv` and `cpl.csv`. The files quoted below are older. The price should not change, so the board was not quoted again: upload the gerbers in this folder for an order.
 
 ## Order notes (not sent yet)
