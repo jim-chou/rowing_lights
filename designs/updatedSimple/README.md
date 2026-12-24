@@ -146,7 +146,7 @@ From `sim/runtime_model.py` (`bowstern_bow`, `bowstern_stern`), on the 3350 mAh 
 **Open.**
 
 - J4 is at (127, 94.5), rotation 180 in `cpl.csv`, since 2026-12-14; JLCPCB's preview showed it right in the re-quote of that evening (23:40).
-- Quoted at JLCPCB on 2026-12-16 at 23:41, with the USB-B socket J1 fitted by hand (UX-24): **$154.88 for 10 boards assembled** (`bowstern_smt/fab/quote.md`; $180.69 with JLCPCB placing J1), about $26.50 a board landed, before the switch, holder, J1 and cell. Nothing is in the cart.
+- Quoted at JLCPCB on 2026-12-16 at 23:41, with the USB-B socket J1 fitted by hand (UX-24): **$154.88 for 10 boards assembled** (`bowstern_smt/fab/quote.md`; $180.69 with JLCPCB placing J1), about $26.50 a board landed, before the switch, holder, J1 and cell. Quoted again on 2026-12-24 from the present files: **$155.31**, saved to the JLCPCB cart, not ordered.
 - The USB face alone, on JLCPCB's Economic assembly (2026-12-23, UX-26; list `bowstern_smt/fab/jlcpcb/usb_face/`, 37 parts of 15 part numbers): **$77.59 for 10 boards**, about $15.40 a board landed. The six LEDs of the battery face that the board's end needs are then soldered in by hand, green at the bow or white at the stern, along with J1, the switch, the holder and the cell. Nothing is in the cart.
 - **The whites' direction is not confirmed by JLCPCB's preview**, which draws no body for C17215415. Their `cpl.csv` rows (USB face 0, battery face 180) follow from the part's library footprint, whose large cathode pad is on the other side from the old white's, and agree with the greens, which the preview did confirm. Before an order, choose "Confirm Parts Placement: Yes" and check them.
 - Earlier: quoted at JLCPCB on 2026-12-14 at 10:46, with the six TUOZHAN reds and the per-socket diodes and VBUS clamp (UX-15): **$139.63 for 10 boards assembled** (`bowstern_smt/fab/quote.md`; $136.94 at 00:56 before UX-15), about $24.30 a board landed, before the switch, holder and cell. The reds are $3.61 of it; with the twelve OSRAMs it was $158.17, the reds $24.77. Nothing is in the cart.
@@ -190,11 +190,11 @@ A boat takes a bow and a stern light. `bow` and `bow_smt` are bow lights only, s
 <!-- model: per_board -->
 | Boards per order | A: updatedSimple board, through-hole | A: updatedSimple board, bow or stern by a jumper (stern) | B: updatedSimple board, surface-mount variant (bow) | B: updatedSimple board, bow or stern by a jumper (stern) | C: updatedSimple board, bow or stern by a jumper |
 | --- | --- | --- | --- | --- | --- |
-| 5 | $7.62 | $6.98 | $7.04 | $6.98 | $6.98 |
-| 10 | $6.84 | $6.20 | $6.26 | $6.20 | $6.20 |
-| 20 | $6.58 | $5.94 | $6.00 | $5.94 | $5.94 |
-| 50 | $6.32 | $5.68 | $5.74 | $5.68 | $5.68 |
-| 100 | $6.19 | $5.55 | $5.61 | $5.55 | $5.55 |
+| 5 | $7.61 | $7.03 | $7.02 | $7.03 | $7.03 |
+| 10 | $6.83 | $6.25 | $6.24 | $6.25 | $6.25 |
+| 20 | $6.57 | $5.99 | $5.98 | $5.99 | $5.99 |
+| 50 | $6.31 | $5.73 | $5.72 | $5.73 | $5.73 |
+| 100 | $6.18 | $5.60 | $5.59 | $5.60 | $5.60 |
 <!-- end model -->
 
 <!-- model: breakdown -->
@@ -203,52 +203,52 @@ A boat takes a bow and a stern light. `bow` and `bow_smt` are bow lights only, s
 | Boats | Boards | Factory price | Shipping | Brokerage | Tariffs | Sales tax | **Total** |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 5 | 10 | $453 | $49 | $40 | $102 | $41 | **$686** |
-| 10 | 20 | $712 | $60 | $40 | $122 | $64 | **$997** |
-| 15 | 30 | $974 | $70 | $40 | $143 | $86 | **$1,313** |
-| 20 | 40 | $1,236 | $80 | $40 | $164 | $109 | **$1,628** |
-| 25 | 50 | $1,496 | $91 | $40 | $184 | $131 | **$1,941** |
-| 30 | 60 | $1,756 | $101 | $40 | $205 | $153 | **$2,254** |
-| 50 | 100 | $2,795 | $142 | $40 | $286 | $242 | **$3,506** |
-| 100 | 200 | $5,386 | $246 | $40 | $487 | $465 | **$6,624** |
+| 10 | 20 | $713 | $60 | $40 | $122 | $64 | **$998** |
+| 15 | 30 | $974 | $70 | $40 | $143 | $86 | **$1,314** |
+| 20 | 40 | $1,236 | $80 | $40 | $164 | $109 | **$1,629** |
+| 25 | 50 | $1,496 | $91 | $40 | $184 | $131 | **$1,943** |
+| 30 | 60 | $1,757 | $101 | $40 | $205 | $153 | **$2,256** |
+| 50 | 100 | $2,797 | $142 | $40 | $287 | $243 | **$3,509** |
+| 100 | 200 | $5,390 | $246 | $40 | $488 | $465 | **$6,629** |
 
 **Option B (Surface-mount bow, bow/stern board at the stern): cost breakdown per order**
 
 | Boats | Boards | Factory price | Shipping | Brokerage | Tariffs | Sales tax | **Total** |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 5 | 10 | $459 | $49 | $40 | $108 | $42 | **$699** |
-| 10 | 20 | $715 | $60 | $40 | $127 | $64 | **$1,006** |
+| 10 | 20 | $715 | $60 | $40 | $127 | $64 | **$1,007** |
 | 15 | 30 | $974 | $70 | $40 | $147 | $86 | **$1,318** |
-| 20 | 40 | $1,233 | $80 | $40 | $167 | $108 | **$1,629** |
-| 25 | 50 | $1,490 | $91 | $40 | $187 | $130 | **$1,938** |
-| 30 | 60 | $1,747 | $101 | $40 | $206 | $152 | **$2,247** |
-| 50 | 100 | $2,775 | $142 | $40 | $284 | $241 | **$3,482** |
-| 100 | 200 | $5,337 | $246 | $40 | $474 | $461 | **$6,558** |
+| 20 | 40 | $1,233 | $80 | $40 | $168 | $108 | **$1,630** |
+| 25 | 50 | $1,491 | $91 | $40 | $187 | $130 | **$1,939** |
+| 30 | 60 | $1,748 | $101 | $40 | $206 | $153 | **$2,248** |
+| 50 | 100 | $2,776 | $142 | $40 | $284 | $241 | **$3,484** |
+| 100 | 200 | $5,340 | $246 | $40 | $475 | $461 | **$6,562** |
 
 **Option C (Bow/stern board at both ends): cost breakdown per order**
 
 | Boats | Boards | Factory price | Shipping | Brokerage | Tariffs | Sales tax | **Total** |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 5 | 10 | $361 | $49 | $40 | $63 | $34 | **$548** |
-| 10 | 20 | $625 | $60 | $40 | $83 | $56 | **$864** |
-| 15 | 30 | $887 | $70 | $40 | $102 | $79 | **$1,178** |
-| 20 | 40 | $1,148 | $80 | $40 | $122 | $101 | **$1,492** |
-| 25 | 50 | $1,410 | $91 | $40 | $141 | $124 | **$1,806** |
-| 30 | 60 | $1,671 | $101 | $40 | $160 | $146 | **$2,118** |
-| 50 | 100 | $2,714 | $142 | $40 | $236 | $236 | **$3,368** |
-| 100 | 200 | $5,309 | $246 | $40 | $421 | $458 | **$6,475** |
+| 5 | 10 | $362 | $49 | $40 | $63 | $34 | **$549** |
+| 10 | 20 | $626 | $60 | $40 | $83 | $57 | **$865** |
+| 15 | 30 | $888 | $70 | $40 | $103 | $79 | **$1,180** |
+| 20 | 40 | $1,150 | $80 | $40 | $122 | $102 | **$1,494** |
+| 25 | 50 | $1,412 | $91 | $40 | $142 | $124 | **$1,809** |
+| 30 | 60 | $1,673 | $101 | $40 | $161 | $146 | **$2,122** |
+| 50 | 100 | $2,718 | $142 | $40 | $237 | $236 | **$3,374** |
+| 100 | 200 | $5,318 | $246 | $40 | $424 | $459 | **$6,487** |
 
 **All options, delivered**
 
 | Boats | A: bow board | A: stern board | A: order total | B: bow board | B: stern board | B: order total | C: per board | C: order total | Lowest-cost option |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 5 | $66.81 | $70.31 | $686 | $69.53 | $70.19 | $699 | $54.80 | $548 | C, by $138 |
-| 10 | $48.97 | $50.77 | $997 | $49.87 | $50.74 | $1,006 | $43.21 | $864 | C, by $133 |
-| 15 | $43.14 | $44.38 | $1,313 | $43.45 | $44.38 | $1,318 | $39.27 | $1,178 | C, by $135 |
-| 20 | $40.23 | $41.19 | $1,628 | $40.24 | $41.20 | $1,629 | $37.29 | $1,492 | C, by $136 |
-| 25 | $38.42 | $39.23 | $1,941 | $38.27 | $39.24 | $1,938 | $36.11 | $1,806 | C, by $132 |
-| 30 | $37.22 | $37.92 | $2,254 | $36.95 | $37.93 | $2,247 | $35.30 | $2,118 | C, by $129 |
-| 50 | $34.82 | $35.30 | $3,506 | $34.32 | $35.32 | $3,482 | $33.68 | $3,368 | C, by $114 |
-| 100 | $32.96 | $33.28 | $6,624 | $32.29 | $33.30 | $6,558 | $32.37 | $6,475 | C, by $83 |
+| 5 | $66.79 | $70.38 | $686 | $69.50 | $70.26 | $699 | $54.86 | $549 | C, by $137 |
+| 10 | $48.95 | $50.83 | $998 | $49.85 | $50.81 | $1,007 | $43.27 | $865 | C, by $133 |
+| 15 | $43.12 | $44.45 | $1,314 | $43.43 | $44.45 | $1,318 | $39.33 | $1,180 | C, by $134 |
+| 20 | $40.21 | $41.26 | $1,629 | $40.22 | $41.26 | $1,630 | $37.36 | $1,494 | C, by $135 |
+| 25 | $38.41 | $39.29 | $1,943 | $38.24 | $39.30 | $1,939 | $36.17 | $1,809 | C, by $130 |
+| 30 | $37.21 | $37.98 | $2,256 | $36.93 | $38.00 | $2,248 | $35.36 | $2,122 | C, by $126 |
+| 50 | $34.81 | $35.37 | $3,509 | $34.30 | $35.38 | $3,484 | $33.74 | $3,374 | C, by $110 |
+| 100 | $32.94 | $33.34 | $6,629 | $32.26 | $33.36 | $6,562 | $32.43 | $6,487 | C, by $75 |
 <!-- end model -->
 
 **Delivered cost per boat**, both lights with their cells and hand-fitted parts (the lowest in each row in bold)
@@ -256,14 +256,14 @@ A boat takes a bow and a stern light. `bow` and `bow_smt` are bow lights only, s
 <!-- model: per_boat -->
 | Boats | A: Through-hole bow, bow/stern board at the stern | B: Surface-mount bow, bow/stern board at the stern | C: Bow/stern board at both ends | RowKraft |
 | --- | --- | --- | --- | --- |
-| 5 | $137.12 | $139.72 | $109.60 | **$77.94** |
-| 10 | $99.74 | $100.62 | $86.42 | **$76.86** |
-| 15 | $87.52 | $87.83 | $78.53 | **$76.50** |
-| 20 | $81.42 | $81.44 | **$74.59** | $76.32 |
-| 25 | $77.65 | $77.51 | **$72.22** | $76.21 |
-| 30 | $75.15 | $74.89 | **$70.60** | $76.14 |
-| 50 | $70.13 | $69.64 | **$67.36** | $75.99 |
-| 100 | $66.24 | $65.58 | **$64.75** | $75.88 |
+| 5 | $137.17 | $139.75 | $109.72 | **$77.94** |
+| 10 | $99.78 | $100.66 | $86.55 | **$76.86** |
+| 15 | $87.57 | $87.87 | $78.66 | **$76.50** |
+| 20 | $81.46 | $81.48 | **$74.71** | $76.32 |
+| 25 | $77.70 | $77.55 | **$72.34** | $76.21 |
+| 30 | $75.19 | $74.92 | **$70.72** | $76.14 |
+| 50 | $70.18 | $69.68 | **$67.48** | $75.99 |
+| 100 | $66.29 | $65.62 | **$64.87** | $75.88 |
 <!-- end model -->
 
 ## Open

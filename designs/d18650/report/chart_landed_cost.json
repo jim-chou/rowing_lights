@@ -43,50 +43,50 @@
   "rows": [
     {
       "boats": 5,
-      "A: Combined": 120.16,
-      "B: Split": 145.9,
+      "A: Combined": 120.36,
+      "B: Split": 146.04,
       "RowKraft": 77.94
     },
     {
       "boats": 10,
-      "A: Combined": 91.38,
-      "B: Split": 98.22,
+      "A: Combined": 91.58,
+      "B: Split": 98.36,
       "RowKraft": 76.86
     },
     {
       "boats": 15,
-      "A: Combined": 81.66,
-      "B: Split": 82.52,
+      "A: Combined": 81.86,
+      "B: Split": 82.65,
       "RowKraft": 76.5
     },
     {
       "boats": 20,
-      "A: Combined": 76.8,
-      "B: Split": 74.66,
+      "A: Combined": 77.0,
+      "B: Split": 74.8,
       "RowKraft": 76.32
     },
     {
       "boats": 25,
-      "A: Combined": 73.89,
-      "B: Split": 69.88,
+      "A: Combined": 74.08,
+      "B: Split": 70.01,
       "RowKraft": 76.21
     },
     {
       "boats": 30,
-      "A: Combined": 71.91,
-      "B: Split": 66.68,
+      "A: Combined": 72.11,
+      "B: Split": 66.82,
       "RowKraft": 76.14
     },
     {
       "boats": 50,
-      "A: Combined": 67.96,
-      "B: Split": 60.3,
+      "A: Combined": 68.16,
+      "B: Split": 60.44,
       "RowKraft": 75.99
     },
     {
       "boats": 100,
-      "A: Combined": 64.85,
-      "B: Split": 55.42,
+      "A: Combined": 65.05,
+      "B: Split": 55.56,
       "RowKraft": 75.88
     }
   ],
@@ -102,9 +102,9 @@
       "label": "B beats RowKraft from ≈ 19 boats"
     },
     {
-      "x": 21,
+      "x": 22,
       "label_y": 84,
-      "label": "A beats RowKraft from ≈ 21 boats"
+      "label": "A beats RowKraft from ≈ 22 boats"
     }
   ]
 }

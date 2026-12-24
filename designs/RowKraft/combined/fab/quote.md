@@ -1,8 +1,33 @@
 # JLCPCB quotes, RowKraft board
 
-**Gerbers since 2026-12-21 (silkscreen cleanup):** made again from commit b6abaec, with the printing tidied on both faces. Only the two silkscreen layers changed; copper, mask, paste, outline and holes are the same, and so are `bom.csv` and `cpl.csv`. The files quoted below are older. The price should not change, so the board was not quoted again: upload the gerbers in `jlcpcb/` for an order.
+**Gerbers since 2026-12-21 (silkscreen cleanup):** made again from commit b6abaec, with the printing tidied on both faces. Only the two silkscreen layers changed; copper, mask, paste, outline and holes are the same, and so are `bom.csv` and `cpl.csv`. The quote of 2026-12-24 is the first with them; the ones below it are of older files.
 
 **Rotations checked (2026-12-19):** `fab_check.py` now compares JLCPCB's library pads with the board's; every IC, connector and polarized part in `cpl.csv` is turned and placed right. C1 and C2 (C88807) are turned as on updatedSimple's `bow`, where JLCPCB's preview showed their "+" on the board's. No change to the files.
+
+## 2026-12-24, JLCONE, 10 boards, `jlcpcb` build with the present files
+
+JLCPCB's desktop app, signed in. **Saved to the JLCPCB cart at the user's request, not ordered**: entry "rowkraft_usbb_gerbers_Y4", assembly number SMT026122464583-14…. Same options as below (Standard, both sides, 10 boards, white mask, LeadFree HASL, edge rails by JLCPCB). Files: `jlcpcb/gerbers.zip` (stamped b6abaec), `bom.csv` and `cpl.csv`, uploaded from copies with the board's name in the file name, because a cart entry takes it from there. Every file uploaded was byte for byte the committed one. This is the first quote with R1 as C385516 (0.5 W, AG-218) and with the gerbers of 2026-12-21, so it closes RX-26.
+
+All 9 BOM lines matched and ticked. Placement preview looked at on both sides: nothing moved, nothing odd. R2 (C1375039) shows no body there.
+
+| Line | Price | Change since 2026-12-12 15:00 |
+| --- | --- | --- |
+| PCB (engineering $4.00, finish $1.50, board $7.50) | $13.00 | |
+| Setup fee | $51.50 | |
+| Stencil | $8.27 | |
+| Components (9 items) | $21.28 | -$0.05 |
+| Feeders loading | $1.55 | |
+| SMT assembly | $0.09 | |
+| Hand-soldering labor | $3.61 | |
+| Manual assembly | $6.80 | |
+| PCB assembly fixture and packaging | $17.06 | |
+| **Total** | **$123.16** | **-$0.05** |
+
+The last line was not read on the page: it is what the total leaves over the other lines, and equals the $16.54 and $0.52 of 2026-12-12.
+
+Component lines (quantity bought): C1/C2 C88807 $1.28 (24), green LEDs C331033 $3.33 (61), red LEDs C6138614 $9.10 (60), D13 C88602 $0.47 (11), **R1 C385516 $0.24 (15)**, R2 C1375039 $0.20 (11), R3 C18724297 $0.14 (12), R4 C18724310 $0.13 (12), U1 C424093 $6.40 (10). Build time: PCB 24 hours, assembly 4-5 days. Weight 1.35 kg.
+
+**Not in the quote:** J1, SW1 and the battery with its connector, as before. **Landed:** as worked out below, to within a cent a board.
 
 ## 2026-12-12 15:00, assembly, 10 boards, Cree red LEDs and R2 33 ohm
 
@@ -24,7 +49,7 @@ Same draft order and options as below (Standard, both sides, 10 boards, white ma
 
 Component lines that changed: D7-D12 C6138614 $9.13 (60; was $3.02 for 61 TOGIALED), R2 C1375039 $0.21 (11; was $0.20). The rest as at 14:20.
 
-**After this quote (2026-12-12, RX-7):** R1 in `jlcpcb/bom.csv` changed from C119144 (27 ohm) to C119150 (47 ohm), the same CCO series, size and $0.011 price, both Extended, so the total should not change. Not requoted. **Again on 2026-12-18 (AG-218):** R1 changed from C119150 (CCO, 125 mW) to C385516 (UniOhm RN1/2WS 47 ohm 1 %, 500 mW, D2.4 x L6.5 mm body, Extended, $0.016 against $0.011), because a shorted green LED puts 0.37 W in R1; the reasons are in `../../combined_usbc/fab/jlcpcb/quote.md`. So `jlcpcb/bom.csv` now has C385516, and no quote in this file includes it: every R1 line below is C119144 or C119150. Not requoted; repeat the quote before an order. Build time: PCB 24 hours, assembly 4-5 days. Weight 1.35 kg. Nothing saved to the cart.
+**After this quote (2026-12-12, RX-7):** R1 in `jlcpcb/bom.csv` changed from C119144 (27 ohm) to C119150 (47 ohm), the same CCO series, size and $0.011 price, both Extended, so the total should not change. Not requoted. **Again on 2026-12-18 (AG-218):** R1 changed from C119150 (CCO, 125 mW) to C385516 (UniOhm RN1/2WS 47 ohm 1 %, 500 mW, D2.4 x L6.5 mm body, Extended, $0.016 against $0.011), because a shorted green LED puts 0.37 W in R1; the reasons are in `../../combined_usbc/fab/jlcpcb/quote.md`. So `jlcpcb/bom.csv` now has C385516, and only the quote of 2026-12-24 at the top of this file includes it: every R1 line below is C119144 or C119150. Build time: PCB 24 hours, assembly 4-5 days. Weight 1.35 kg. Nothing saved to the cart.
 
 **Landed, same assumptions as below** (shipping about $38, duty 37.5 %, Texas tax 8.25 % on goods and shipping): duty $46.20, tax $13.30, **total $220.71, $22.07 a board** ($260.71, $26.07 a board, with the model's $40 brokerage). With the hand-fitted J1 and SW1 from Mouser ($70.36 for 10): **$29.11 a board**, or $33.11 with brokerage. The battery is not included. At JLCPCB's flat 35 % (the rate it collects when it ships duties paid, below): duty $43.12, **$217.63, $21.76 a board**, $28.80 a board with J1 and SW1.
 

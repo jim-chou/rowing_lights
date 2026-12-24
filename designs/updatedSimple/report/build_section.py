@@ -17,7 +17,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -161,7 +161,7 @@ def summary(ctx):
             "Runtime": f"Bow/stern board, to 3.0 V, dimming throughout: bow {run(bow)}, stern {run(stern)}",
             "Maturity": ("Three boards laid out and routed ("
                          + ", ".join(f"{ctx['pcb'][b]['footprints']} footprints" for b in ctx["design"]["boards"])
-                         + "); JLCPCB fab files and quotes 2026-12-14"),
+                         + "); JLCPCB fab files 2026-12-21 and 2026-12-23, quotes 2026-12-24"),
         }}}
 
 

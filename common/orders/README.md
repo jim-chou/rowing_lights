@@ -23,16 +23,16 @@ The build stops, writing nothing, when a table row does not parse, when a quanti
 
 | Board | Folder with the lists | Assembly | Last quote, 10 boards | Quote again because |
 |---|---|---|---|---|
-| d18650 combined | `designs/d18650/combined/fab/jlcpcb/` | Standard, both sides | $282.99, 2026-12-23 | current |
-| RowKraft combined (USB-B) | `designs/RowKraft/combined/fab/jlcpcb/` | Standard, both sides | $123.21, 2026-12-12 | old, and the gerbers are newer (RX-26) |
+| d18650 combined | `designs/d18650/combined/fab/jlcpcb/` | Standard, both sides | $283.67, 2026-12-24 | current; in the JLCPCB cart, not ordered |
+| RowKraft combined (USB-B) | `designs/RowKraft/combined/fab/jlcpcb/` | Standard, both sides | $123.16, 2026-12-24 | current; in the JLCPCB cart, not ordered |
 | RowKraft combined_usbc | `designs/RowKraft/combined_usbc/fab/jlcpcb/` | Standard, both sides | $141.91, 2026-12-21 | current |
 | RowKraft combined_usbc, no LEDs | `.../fab/jlcpcb/ledless/` | Economic, USB face | $43.71, 2026-12-21 | current |
 | RowKraft combined_usbc, no LEDs, with J1 and J3 | `.../fab/jlcpcb/ledless_j1j3/` | Economic, USB face | $60.89, 2026-12-21 | current |
 | RowKraft combined_usbc, green LEDs by hand | `.../fab/jlcpcb/greens_by_hand/` | Economic, USB face | $65.00, 2026-12-23 | current |
-| updatedSimple bow | `designs/updatedSimple/bow/fab/jlcpcb/` | Standard, both sides | $154.01, 2026-12-14 | the gerbers are newer |
-| updatedSimple bow_smt | `designs/updatedSimple/bow_smt/fab/jlcpcb/` | Standard, both sides | $156.99, 2026-12-14 | the gerbers are newer |
+| updatedSimple bow | `designs/updatedSimple/bow/fab/jlcpcb/` | Standard, both sides | $153.91, 2026-12-24 | current; in the JLCPCB cart, not ordered |
+| updatedSimple bow_smt | `designs/updatedSimple/bow_smt/fab/jlcpcb/` | Standard, both sides | $156.83, 2026-12-24 | current; in the JLCPCB cart, not ordered |
 | updatedSimple bow_smt, USB face only | `.../fab/jlcpcb/usb_face/` | Economic, USB face | $87.02, 2026-12-23 | current |
-| updatedSimple bowstern_smt | `designs/updatedSimple/bowstern_smt/fab/jlcpcb/` | Standard, both sides | $154.88, 2026-12-16 | the gerbers are newer |
+| updatedSimple bowstern_smt | `designs/updatedSimple/bowstern_smt/fab/jlcpcb/` | Standard, both sides | $155.31, 2026-12-24 | current; in the JLCPCB cart, not ordered |
 | updatedSimple bowstern_smt, USB face only | `.../fab/jlcpcb/usb_face/` | Economic, USB face | $77.59, 2026-12-23 | current |
 | powerOnly | `designs/powerOnly/board/fab/jlcpcb/` | Economic, one side | $143.57, 2026-12-19 | the gerbers are newer (POX-19) |
 
@@ -42,8 +42,7 @@ The figures are from each board's `quote.md`; JLCPCB's prices and stock change, 
 
 **To settle before an order** (the rows are in the review summaries; `python report/records.py show <ID>`):
 
-- CS-5: on five boards the switch lever sits about 1.3 mm lower than on the original RowKraft board, and nobody has checked that the lid still presses it. Measure it on a real enclosure before ordering any board with the lever switch.
-- BO-2: the pre-order checklist for d18650.
+- BO-2: the pre-order checklist for d18650. The board is in the cart without its order notes (DF-6, DF-7, DF-11): settle them with JLCPCB before paying.
 - RR-15: `combined_usbc`, the surface-mount ballasts R101 and R102 are overloaded if one LED shorts; the proposed 0.5 W parts change the JLCPCB list. RR-18: which way the stern light's faces look.
 - POX-15: powerOnly, U7's cathode current is below the datasheet minimum.
 - UR-1: updatedSimple, the cell holder is close to the tube wall.
