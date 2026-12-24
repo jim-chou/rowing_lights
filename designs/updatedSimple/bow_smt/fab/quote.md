@@ -8,7 +8,7 @@
 
 ## 2026-12-24, JLCONE, 10 boards, `jlcpcb` build (full list) with the present files
 
-JLCPCB's desktop app, signed in. **Saved to the JLCPCB cart at the user's request, not ordered**: entry "simple_bow_smt_gerbers_Y6", assembly number SMT026122464667-14…. Options as in the full list's quotes below (PCB Qty 10, White, LeadFree HASL, 1.6 mm, 1 oz, tented; PCB Assembly Standard, Both Sides, PCBA Qty 10, edge rails by JLCPCB). Files: `jlcpcb/gerbers.zip` (stamped b73cb71), `bom.csv` and `cpl.csv`; the gerbers were uploaded from a copy with the board's name in the file name, because a cart entry takes it from there. Every file uploaded was byte for byte the committed one. This is the first quote of the full list with the corrected J2 row (2026-12-19) and the gerbers made after the silkscreen cleanup.
+JLCPCB's desktop app, signed in. **Saved to the JLCPCB cart at the user's request, not ordered**: entry "simple_bow_smt_gerbers_Y6", assembly number SMT026122464667-14… (gone from the cart later that day, cause unknown). Options as in the full list's quotes below (PCB Qty 10, White, LeadFree HASL, 1.6 mm, 1 oz, tented; PCB Assembly Standard, Both Sides, PCBA Qty 10, edge rails by JLCPCB). Files: `jlcpcb/gerbers.zip` (stamped b73cb71), `bom.csv` and `cpl.csv`; the gerbers were uploaded from a copy with the board's name in the file name, because a cart entry takes it from there. Every file uploaded was byte for byte the committed one. This is the first quote of the full list with the corrected J2 row (2026-12-19) and the gerbers made after the silkscreen cleanup.
 
 All 17 BOM lines matched; J2 came up unticked with quantity 0 and was ticked. Placement preview looked at on both sides: every part on its pads, nothing moved.
 

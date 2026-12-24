@@ -6,7 +6,7 @@
 
 ## 2026-12-24, JLCONE, 10 boards, `jlcpcb` build with the present files
 
-JLCPCB's desktop app, signed in. **Saved to the JLCPCB cart at the user's request, not ordered**: entry "rowkraft_usbb_gerbers_Y4", assembly number SMT026122464583-14…. Same options as below (Standard, both sides, 10 boards, white mask, LeadFree HASL, edge rails by JLCPCB). Files: `jlcpcb/gerbers.zip` (stamped b6abaec), `bom.csv` and `cpl.csv`, uploaded from copies with the board's name in the file name, because a cart entry takes it from there. Every file uploaded was byte for byte the committed one. This is the first quote with R1 as C385516 (0.5 W, AG-218) and with the gerbers of 2026-12-21, so it closes RX-26.
+JLCPCB's desktop app, signed in. **Saved to the JLCPCB cart at the user's request, not ordered**: entry "rowkraft_usbb_gerbers_Y4", assembly number SMT026122464583-14… (gone from the cart later that day, cause unknown). Same options as below (Standard, both sides, 10 boards, white mask, LeadFree HASL, edge rails by JLCPCB). Files: `jlcpcb/gerbers.zip` (stamped b6abaec), `bom.csv` and `cpl.csv`, uploaded from copies with the board's name in the file name, because a cart entry takes it from there. Every file uploaded was byte for byte the committed one. This is the first quote with R1 as C385516 (0.5 W, AG-218) and with the gerbers of 2026-12-21, so it closes RX-26.
 
 All 9 BOM lines matched and ticked. Placement preview looked at on both sides: nothing moved, nothing odd. R2 (C1375039) shows no body there.
 

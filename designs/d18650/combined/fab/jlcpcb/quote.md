@@ -1,6 +1,6 @@
 # JLCPCB: d18650 combined board
 
-**The files in this folder are the ones quoted on 2026-12-23 and 2026-12-24** (the eighth and ninth quotes, below): `d18650_combined_gerbers.zip` (called `gerbers.zip` until later on 2026-12-24, and so in the quotes below) made from commit 7f2d409, `bom.csv` and `cpl.csv`. Since 2026-12-24 they are also in the JLCPCB cart, 10 boards at $283.67, not ordered. Upload them as they are if the order is entered again.
+**The files in this folder are the ones quoted on 2026-12-23 and 2026-12-24** (the eighth to tenth quotes, below): `d18650_combined_gerbers.zip` (called `gerbers.zip` until later on 2026-12-24, and so in the quotes below) made from commit 7f2d409, `bom.csv` and `cpl.csv`. Since 2026-12-24 they are also in the JLCPCB cart, 10 boards at $283.42, not ordered. Upload them as they are if the order is entered again.
 
 **`port_face/` since 2026-12-24:** a shorter `bom.csv` and `cpl.csv` for Economic assembly, which fits one side only: the rows of the port face, copied unchanged from the full list, with the same gerbers. Quoted below at $143.52 for 10 boards; the 14 parts of the cell face are then fitted by hand (DO-26). If a part changes in the full list, change it there too.
 
@@ -10,7 +10,7 @@
 
 ## Order notes (not sent yet)
 
-The cart entry of 2026-12-24 was saved without these notes. Settle them with JLCPCB before paying: the order form has a remark field for the assembly and one for the board.
+Both cart entries of 2026-12-24 were saved without these notes (the second replaces the first, which was gone from the cart). Settle them with JLCPCB before paying: the order form has a remark field for the assembly and one for the board.
 
 **USB-C shell legs (DF-6).** Get a yes and a price before ordering. The [price list](https://jlcpcb.com/help/article/pcb-assembly-price) read on 2026-12-10 gives $3.58 labour per order plus $0.0164 a joint, so about $5 for 80 joints on 10 boards; not in the quote below.
 
@@ -23,6 +23,28 @@ The cart entry of 2026-12-24 was saved without these notes. Settle them with JLC
 **Soldering order (DF-11).**
 
 > J1 and J2 (C3197666, bottom side) have shell legs 2.10 mm long, so they stick out about 0.5 mm on the top side, where J2's legs stand around the push button SW1 and the cell holder BT1 (C2988620) is also fitted. Which side do you solder first? Will the legs keep the stencil off the board, and does BT1 need glue, a fixture or hand soldering? Please confirm any extra cost.
+
+## Online quote, 2026-12-24, later (tenth quote)
+
+**Status:** JLCPCB's website, signed in, same options as the ninth quote: 10 boards, white mask, black silkscreen, lead-free HASL, 1.6 mm, 1 oz, tented vias, Standard PCBA on both sides, Confirm Parts Placement at its default. **Saved to the JLCPCB cart at the user's request, not ordered**: entry "d18650_combined_gerbers_Y8", assembly number SMT026122466379-14…. It replaces the entry of the ninth quote, which was no longer in the cart. Files: the committed ones, under their own names. The order notes below are not in the entry (the remark is empty).
+
+All 44 BOM lines were matched and ticked. In the placement preview both sides were looked at; nothing was visibly off its pads and nothing was moved.
+
+| Item | Price | Change |
+|---|---|---|
+| PCB (engineering $4.00, finish $1.50, boards $7.50) | $13.00 | |
+| Setup fee | $51.50 | |
+| Stencil | $16.54 | |
+| Components (42 items, with JLCPCB's spares) | $129.06 | -$0.25 |
+| Feeders loading fee ($1.55 × 42) | $65.10 | |
+| SMT assembly | $7.10 | |
+| Packaging | $0.52 | |
+| Special components fee | $0.60 | |
+| **Total before shipping** | **$283.42** | **-$0.25** |
+
+The single lines were not written down, so `quote_lines.json` has the lines of 2026-12-23 scaled by 1.0033 to the new component total. Build time: PCB 24 hours, assembly 3 to 4 days. Weight 1.73 kg; the cart's shipping estimate was $25.68.
+
+**Not in the quote:** the same as for the ninth quote: conformal coating, hand-soldering of the USB-C shell legs (DF-6), SW3 and J5.
 
 ## Online quote, 2026-12-24, Economic, port face only (`port_face/` list)
 
@@ -78,7 +100,7 @@ Also not included, as with the full list: SW3 and J5 ($5.04 a board), the jumper
 
 ## Online quote, 2026-12-24 (ninth quote)
 
-**Status:** JLCONE, JLCPCB's desktop app, signed in, same options as before: 10 boards, white mask, black silkscreen, lead-free HASL, 1.6 mm, 1 oz, tented vias, Standard PCBA on both sides. **Saved to the JLCPCB cart at the user's request, not ordered**: entry "d18650_gerbers_Y3", assembly number SMT026122464540-14…. Files: the same as in the eighth quote. The gerbers were uploaded from a copy named `d18650_gerbers.zip`, because a cart entry takes the file's name. Every file uploaded was byte for byte the committed one.
+**Status:** JLCONE, JLCPCB's desktop app, signed in, same options as before: 10 boards, white mask, black silkscreen, lead-free HASL, 1.6 mm, 1 oz, tented vias, Standard PCBA on both sides. **Saved to the JLCPCB cart at the user's request, not ordered**: entry "d18650_gerbers_Y3", assembly number SMT026122464540-14…. Later that day the entry was gone from the cart, cause unknown; the tenth quote replaces it. Files: the same as in the eighth quote. The gerbers were uploaded from a copy named `d18650_gerbers.zip`, because a cart entry takes the file's name. Every file uploaded was byte for byte the committed one.
 
 The board was read as 2 layers, 109 × 55 mm, and all 44 BOM lines were matched and ticked (129 parts, 42 part numbers). In the placement preview, both sides, every part was on its pads as before; nothing was moved.
 
