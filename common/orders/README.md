@@ -34,7 +34,7 @@ The build stops, writing nothing, when a table row does not parse, when a quanti
 | updatedSimple bow_smt, USB face only | `.../fab/jlcpcb/usb_face/` | Economic, USB face | $87.02, 2026-12-23 | current |
 | updatedSimple bowstern_smt | `designs/updatedSimple/bowstern_smt/fab/jlcpcb/` | Standard, both sides | $155.31, 2026-12-24 | current; in the JLCPCB cart, not ordered |
 | updatedSimple bowstern_smt, USB face only | `.../fab/jlcpcb/usb_face/` | Economic, USB face | $77.59, 2026-12-23 | current |
-| powerOnly | `designs/powerOnly/board/fab/jlcpcb/` | Economic, one side | $143.57, 2026-12-19 | the gerbers are newer (POX-19) |
+| powerOnly | `designs/powerOnly/board/fab/jlcpcb/` | Economic, one side | $143.57, 2026-12-19 | **archived 2026-12-24: don't order**; the gerbers are newer (POX-19) |
 
 The figures are from each board's `quote.md`; JLCPCB's prices and stock change, so the quote on the day of the order is the one that counts.
 
@@ -44,7 +44,6 @@ The figures are from each board's `quote.md`; JLCPCB's prices and stock change, 
 
 - BO-2: the pre-order checklist for d18650. The board is in the cart without its order notes (DF-6, DF-7, DF-11): settle them with JLCPCB before paying.
 - RR-15 was fixed on 2026-12-24 (higher-power R101 and R102 on `combined_usbc`); its two lists that carry them need a new quote. RR-18: which way the stern light's faces look.
-- POX-15: powerOnly, U7's cathode current is below the datasheet minimum.
 - UR-1: updatedSimple, the cell holder is close to the tube wall.
 - Economic assembly takes at most 30 boards an order, and with white solder mask it needs leaded HASL.
 
@@ -53,7 +52,7 @@ The figures are from each board's `quote.md`; JLCPCB's prices and stock change, 
 Pick the kits from `kits.md`. A "finish" kit holds what JLCPCB leaves off one assembled board: the switch, the battery holder, the sockets and caps, and for the boards without LEDs the LEDs and their resistors. A "bare" kit holds every part of one board. Then:
 
     python common/fab/order_lists.py check                      (stock and prices of today, about 3 minutes)
-    python common/fab/order_lists.py order d18650_finish=10 poweronly_bare=2 --spare 10
+    python common/fab/order_lists.py order d18650_finish=10 d18650_bare=2 --spare 10
 
 `order` merges the kits into `out/digikey_order.csv` (DigiKey part number, quantity, customer reference), raises a quantity to the minimum where DigiKey sells only in lots, adds the spares to parts under $0.50 each, and prints the total and every stock problem. It writes files only. Upload the file at DigiKey ("Upload a list" on the cart page, or a new list under My Lists), look through the lines, and order there. `out/other_sources.csv` lists what the same boards need from other shops.
 

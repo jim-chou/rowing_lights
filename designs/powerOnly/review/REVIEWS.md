@@ -8,6 +8,8 @@ generator: "python report/review_summary.py"
 
 # powerOnly: reviews and optimizations
 
+**Archived on 2026-12-24.** No work is done on this design after that date, so the open items below stay open.
+
 <!-- agent-only -->
 Editing rules, ID prefixes and project conventions are in the repo-root [REVIEWS.md](../../../REVIEWS.md). Paths in Source columns are relative to the repository root. After an edit, run `python report/review_summary.py`. This design's prefixes are `POR-` (review findings) and `POX-` (other work and open items).
 <!-- /agent-only -->

@@ -5,7 +5,7 @@
 
 JLCPCB names an order after the uploaded file, so each board's file has its own name. This is the one place that
 makes the name: fab_outputs.py, serve_fab.py, fab_check.py and export_pcbway.py import gerbers_name(). Until
-2026-12-24 every board's file was called gerbers.zip; the archived boards' files still are.
+2026-12-24 every board's file was called gerbers.zip; those of boards archived before then still are.
 
 Any path inside the board's folder will do (its kicad/ or fab/jlcpcb/ folder, or the board file). Exit code 2 for a
 path that is not inside designs/<design>/<board>/.
