@@ -12,17 +12,17 @@ The archived designs (`designs/preliminary`, `designs/RowKraft/combined_shortusb
 - Four studies, one per design, were made by Claude Sonnet subagents and checked by the main session: the counts below were counted again from the board and BOM files.
 - Money figures marked "quoted" are from the quote records. All others are **estimates built from the lines of the newest quote, not quotes**: 10 boards, JLCPCB's invoice only, without shipping, duty or the parts bought for hand fitting unless it says so.
 - JLCPCB's terms, from `common/fab/JLCPCB_QUOTES.md` and the quotes so far (CM-9): Standard assembly charges $25.75 setup and $8.27 stencil for each side and $1.55 a part number; Economic takes one side only, at most 30 boards an order, $8.24 setup, $1.55 stencil and $3.09 for each Extended part number. With white solder mask Economic offers leaded HASL only.
-- Not verified at JLCPCB: whether Economic accepts the through-hole LEDs, capacitors and resistors of the RowKraft boards (it did accept through-hole USB sockets, with a hand-soldering line), and whether Economic takes the bottom side of a board (every quote here used the top side).
+- Not verified at JLCPCB: whether Economic accepts the through-hole LEDs, capacitors and resistors of the RowKraft boards (it did accept through-hole USB sockets, with a hand-soldering line, and on 2026-12-23 the six through-hole red LEDs of `combined_usbc`, with hand-soldering and manual assembly lines), and whether Economic takes the bottom side of a board (every quote here used the top side).
 
 ## Result by board
 
 | Board | On the other face now | Must it be there? | Proposal | JLCPCB for 10 now | One-sided, 10 boards | By hand, each board |
 |---|---|---|---|---|---|---|
 | `powerOnly/board` | Holder BT1 (through-hole) | Yes: two cells fill that face | Nothing to change: already Economic, one side | $143.57 quoted 2026-12-19 | the same | BT1 (4 joints), cells, cable plug |
-| `RowKraft/combined_usbc` | Green LEDs D1–D6 (through-hole) | Yes: green shines to starboard | New list: `ledless` plus red D7–D12 and R101, R102 | $141.91 quoted (both sides); $43.71 quoted (`ledless`) | about $66 to $86 | D1–D6, SW1, BT1: 8 parts, about 18 joints |
+| `RowKraft/combined_usbc` | Green LEDs D1–D6 (through-hole) | Yes: green shines to starboard | `greens_by_hand/`, made 2026-12-23: `ledless` plus red D7–D12 and R101, R102 | $141.91 quoted (both sides); $43.71 quoted (`ledless`) | $65.00 quoted 2026-12-23 (estimate: about $66 to $86) | D1–D6, SW1, BT1: 8 parts, about 18 joints |
 | `RowKraft/combined` | Green LEDs D1–D6 (through-hole) | Yes | New list: USB face only (U1, C1, C2, D7–D13, R1–R4) | $123.21 quoted 2026-12-12 | about $67 to $90 | D1–D6, J1, SW1, BT1: 9 parts, about 24 joints |
-| `updatedSimple/bow_smt` | 12 green 2835 LEDs, BT1 | Yes | New list: USB face only (35 parts, 16 part numbers) | $156.99 quoted | about $88 | 12 LEDs (24 joints), BT1, SW1 |
-| `updatedSimple/bowstern_smt` | 6 green and 6 white 2835 LEDs, BT1 | Yes | New list: USB face only (37 parts, 15 part numbers) | $154.88 quoted | about $78 | the end's 6 LEDs (12 joints), J1, BT1, SW1 |
+| `updatedSimple/bow_smt` | 12 green 2835 LEDs, BT1 | Yes | `usb_face/`, made 2026-12-23: USB face only (35 parts, 16 part numbers) | $156.99 quoted | $87.02 quoted 2026-12-23 (estimate: about $88) | 12 LEDs (24 joints), BT1, SW1 |
+| `updatedSimple/bowstern_smt` | 6 green and 6 white 2835 LEDs, BT1 | Yes | `usb_face/`, made 2026-12-23: USB face only (37 parts, 15 part numbers) | $154.88 quoted | $77.59 quoted 2026-12-23 (estimate: about $78) | the end's 6 LEDs (12 joints), J1, BT1, SW1 |
 | `updatedSimple/bow` | 12 green through-hole LEDs, BT1 | Yes | Leave as quoted | $154.01 quoted | not worth it | one-sided would leave 34 parts by hand |
 | `d18650/combined` | Cell face: BT1, 3 green and 4 white LEDs, 6 small parts | LEDs and BT1 yes; the 6 small parts no | Order the first boards as quoted | $283.00 quoted 2026-12-17 | about $175 to $197 after a layout change | BT1 and 7 LEDs, the LEDs with hot air |
 
@@ -39,10 +39,10 @@ Both boards carry every surface-mount part on the USB face already. The other fa
 | List | JLCPCB fits | By hand, each board | JLCPCB |
 |---|---|---|---|
 | `ledless` (exists) | 16 surface-mount parts, USB face, Economic | D1–D12, two ballasts, SW1, BT1: 16 parts, about 34 joints | $43.71 quoted |
-| **`ledless` plus red LEDs and ballasts (proposed)** | adds D7–D12 (through-hole, USB face), R101, R102 | D1–D6, SW1, BT1: 8 parts, about 18 joints | about $66 to $86 |
+| **`greens_by_hand/`: `ledless` plus red LEDs and ballasts** | adds D7–D12 (through-hole, USB face), R101, R102 | D1–D6, SW1, BT1: 8 parts, about 18 joints | $65.00 quoted 2026-12-23 (estimate: about $66 to $86) |
 | full list (exists) | everything, both sides, Standard | SW1, BT1: 2 parts, 6 joints | $141.91 quoted |
 
-The estimate: $43.71, plus the red LEDs $9.10, the ballasts $0.26, three more Extended fees $9.27 and hand-soldering labour $3.61, which makes $65.95; up to $86 if JLCPCB adds manual assembly and a $16.54 fixture. The proposed list gives up the `ledless` list's advantage of one board for bow or stern, since a stern board needs white LEDs in the red positions. Decide RR-15 (ballast power rating) first, because this list carries R101 and R102.
+**Quoted on 2026-12-23 at $65.00** (`designs/RowKraft/combined_usbc/fab/jlcpcb/quote.md`): two more Extended fees than `ledless`, not three, hand-soldering $3.61, manual assembly $1.98 and no fixture. The estimate had been: $43.71, plus the red LEDs $9.10, the ballasts $0.26, three more Extended fees $9.27 and hand-soldering labour $3.61, which makes $65.95; up to $86 if JLCPCB adds manual assembly and a $16.54 fixture. The list gives up the `ledless` list's advantage of one board for bow or stern, since a stern board needs white LEDs in the red positions. Decide RR-15 (ballast power rating) first, because this list carries R101 and R102.
 
 `combined` (USB-B), 10 boards: the USB face only on Economic (U1, C1, C2, D7–D13, R1–R4), with D1–D6, J1, SW1 and BT1 by hand: about $67 to $90 against $123.21 as quoted. That quote is of 2026-12-12 and older than the present files.
 
@@ -50,8 +50,8 @@ The estimate: $43.71, plus the red LEDs $9.10, the ballasts $0.26, three more Ex
 
 Nothing needs to move. On the two surface-mount boards the battery face holds only the 2835 LEDs that shine to starboard and the holder.
 
-- **`bow_smt`:** the USB face on Economic carries 35 parts of 16 part numbers (8 Extended, 2 Preferred). The 12 green LEDs of the battery face are then soldered by hand. About $88 against $156.99.
-- **`bowstern_smt`:** the USB face carries 37 parts of 15 part numbers (8 Extended, 2 Preferred). Of the battery face's LEDs only the end's six are needed: green at the bow, white at the stern. About $78 against $154.88.
+- **`bow_smt`:** the USB face on Economic carries 35 parts of 16 part numbers (8 Extended, 2 Preferred). The 12 green LEDs of the battery face are then soldered by hand. Quoted on 2026-12-23 at $87.02 (`fab/jlcpcb/usb_face/`), against $156.99; the estimate was about $88.
+- **`bowstern_smt`:** the USB face carries 37 parts of 15 part numbers (8 Extended, 2 Preferred). Of the battery face's LEDs only the end's six are needed: green at the bow, white at the stern. Quoted on 2026-12-23 at $77.59 (`fab/jlcpcb/usb_face/`), against $154.88; the estimate was about $78.
 - **`bow`** (through-hole): one-sided assembly would leave 34 parts by hand. Leave it as quoted.
 
 One catch on `bow_smt`: the green ballasts R1, R8 (5.6 Ω) and R10 (4.7 Ω) suit JLCPCB's green LED, TOGIALED C440448. The US parts list uses an OSRAM green with 24 and 12 Ω (UR-23). So hand-fitted greens on a JLCPCB-assembled `bow_smt` must be C440448, bought from LCSC, or the three resistors must change with them.
@@ -88,7 +88,7 @@ Option 2E depends on JLCPCB taking the bottom side on Economic, which is not ver
 
 ## What is left to decide
 
-1. Whether to make the new lists (`combined_usbc` with the greens by hand, `bow_smt` and `bowstern_smt` USB face only) and quote them at JLCPCB. Each needs a BOM and placement subset, an upload and a look at the preview; no board changes.
+1. Done on 2026-12-23: the three new lists were made and quoted at JLCPCB, at $65.00 (`combined_usbc`, greens by hand), $87.02 (`bow_smt`, USB face only) and $77.59 (`bowstern_smt`, USB face only) for 10 boards. Nothing was ordered. Still only a proposal: `combined` with the USB face only (RX-24).
 2. White mask with leaded HASL on Economic, or another mask colour with lead-free HASL.
 3. RR-15 before any RowKraft list that carries R101 and R102.
 

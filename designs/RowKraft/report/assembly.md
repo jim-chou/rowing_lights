@@ -75,7 +75,7 @@ The same circuit and the same parts as combined, with build options. Builds: bow
 
 #### Finishing a board assembled by JLCPCB
 
-JLCPCB's files (fab/jlcpcb/, quote of 2026-12-21) are the surface-mount bow build: JLCPCB fits U1, J2, the LEDs D1-D12 (green: TOGIALED C331033 in place of the Cree), the charge LED D113 (KENTO KT-0805Y, 0805), C101, C102, R101-R104, R5-R10 and D14-D16. R7, R8, R10, D15 and D16 serve the sockets J1 and J3, which are left empty and can be soldered in later. Two shorter lists leave off D1-D12, R101 and R102, to be soldered in by hand for a bow or a stern light: fab/jlcpcb/ledless/, and ledless_j1j3/ with J1 and J3 fitted. The full list leaves off two parts:
+JLCPCB's files (fab/jlcpcb/, quote of 2026-12-21) are the surface-mount bow build: JLCPCB fits U1, J2, the LEDs D1-D12 (green: TOGIALED C331033 in place of the Cree), the charge LED D113 (KENTO KT-0805Y, 0805), C101, C102, R101-R104, R5-R10 and D14-D16. R7, R8, R10, D15 and D16 serve the sockets J1 and J3, which are left empty and can be soldered in later. Two shorter lists leave off D1-D12, R101 and R102, to be soldered in by hand for a bow or a stern light: fab/jlcpcb/ledless/, and ledless_j1j3/ with J1 and J3 fitted. A third, fab/jlcpcb/greens_by_hand/ (quote of 2026-12-23), leaves off only the green LEDs D1-D6, for a bow light. The full list leaves off two parts:
 
 | Ref | Qty | Part | Maker and part number | Source |
 |---|---|---|---|---|
@@ -83,6 +83,8 @@ JLCPCB's files (fab/jlcpcb/, quote of 2026-12-21) are the surface-mount bow buil
 | BT1 | 1 | LiPo pouch cell 1000 mAh with protection circuit | TinyCircuits ASR00012 (equivalent, not yet built; the board was designed for YDL Battery YDL603450) | [1832-1053-ND](https://www.digikey.com/en/products/detail/tinycircuits/ASR00012/9808769) |
 
 For the sealed build, fit the Omron D2VW-5L3-1HS ([SW1058-ND](https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/D2VW-5L3-1HS/368552)) as SW1 instead. Looked up 2026-12-19: both switches in stock at DigiKey. One board: $4.91 at DigiKey ($5.99 with the sealed switch), plus the cell at $9.95 (the TinyCircuits equivalent described for combined above).
+
+A board made from the third short list (greens_by_hand) needs only the six green LEDs D1-D6 of the table below soldered in by hand, as well as SW1 and BT1. JLCPCB has fitted the red LEDs D7-D12 and both ballasts, so it is a bow light only.
 
 A board made from one of the two shorter lists (ledless, ledless_j1j3) also needs its LEDs and their two ballast resistors, soldered in by hand in the through-hole positions. Buy the set for the end of the boat the board will serve; the parts are the ones in combined's tables above:
 
