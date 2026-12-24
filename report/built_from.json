@@ -1,11 +1,11 @@
 {
- "pdf": "1a671891c2542fd4d22a3a5e49aafc67a25891cf",
+ "pdf": "70c1269616b901533f7bd211497ec2ba64ffee07",
  "designs": {
   "d18650": {
    "designs/d18650/combined/board.json": "cebf752ef769b9ebcd192e1e99f81aa6da7fde72",
    "designs/d18650/combined/fab/jlcpcb/bom.csv": "41de53233ab34cc98e12f4271203703008adc1d2",
    "designs/d18650/combined/fab/jlcpcb/port_face/bom.csv": "9134013e58d6b7db936469faeb8cd2258b35d25e",
-   "designs/d18650/combined/fab/jlcpcb/quote.md": "35305e94e7a2c18ed4926014a43afda9b5a46fa7",
+   "designs/d18650/combined/fab/jlcpcb/quote.md": "5bc4615673b689c6dd01bbc3f13c016f3de8d670",
    "designs/d18650/combined/fab/jlcpcb/quote_lines.json": "cabb7be7e7664dbc765b0fa900a6fa99000e5283",
    "designs/d18650/combined/kicad/boatlight.kicad_pcb": "8721af6ea4b3003749a8e2353ba7a536511c6a5d",
    "designs/d18650/combined/kicad/boatlight.kicad_sch": "4dbd89f01bb07582194d66f55fa05e4e7da3af22",

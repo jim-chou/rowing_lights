@@ -44,7 +44,7 @@ The figures are from each board's `quote.md`; JLCPCB's prices and stock change, 
 
 **To settle before an order** (the rows are in the review summaries; `python report/records.py show <ID>`):
 
-- BO-2: the pre-order checklist for d18650. The board is in the cart without its order notes (DF-6, DF-7, DF-11): settle them with JLCPCB before paying.
+- BO-2: the pre-order checklist for d18650. The order notes (DF-6, DF-7, DF-11) are in the cart entry as its assembly remark since 2026-12-24; JLCPCB has not answered them, and prices the remark only after it reviews the order.
 - RR-15 was fixed on 2026-12-24 (higher-power R101 and R102 on `combined_usbc`); the greens-by-hand list was quoted with them that day, the full list still needs a new quote. RR-18: which way the stern light's faces look.
 - UR-1: updatedSimple, the cell holder is close to the tube wall.
 - Economic assembly takes at most 30 boards an order, and with white solder mask it offered only leaded HASL until 2026-12-23. On 2026-12-24 the page offered lead-free HASL with it too ($1.40 more for 10 d18650 boards) and ENIG ($18.00 more): look again at the time of the order. Later that day, for `bowstern_smt` and `combined_usbc`, choosing lead-free HASL turned the form to Standard, so their Economic entries in the cart are leaded HASL.

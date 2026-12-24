@@ -8,11 +8,15 @@
 
 **Gerbers since 2026-12-21 (silkscreen cleanup):** made again from commit b6abaec, with the printing tidied on both faces (DL-30). Only the two silkscreen layers changed; copper, mask, paste, outline and holes are the same, and so are `bom.csv` and `cpl.csv`. Not quoted on their own: the eighth quote is the first with this printing.
 
-## Order notes (not sent yet)
+## Order notes (in the cart entry since 2026-12-24)
 
-Both cart entries of 2026-12-24 were saved without these notes (the second replaces the first, which was gone from the cart). Settle them with JLCPCB before paying: the order form has a remark field for the assembly and one for the board.
+The three notes are in the cart entry as its assembly remark, added at the user's request on 2026-12-24. The field takes 500 characters, so they were shortened to this text (497):
 
-**USB-C shell legs (DF-6).** Get a yes and a price before ordering. The [price list](https://jlcpcb.com/help/article/pcb-assembly-price) read on 2026-12-10 gives $3.58 labour per order plus $0.0164 a joint, so about $5 for 80 joints on 10 boards; not in the quote below.
+> 1) J1,J2 (C3197666): after reflow please hand-solder all 4 shell legs of each from the top side, filling the slots; check the contact row under the body. 2) D4-D9,D12-D17,D31,D33 (C2827313): corner mark = ANODE, board dot = CATHODE (pin 1). Placement file is correct, do not turn them. 3) J1,J2 legs stick out 0.5mm on the top side, by SW1 and BT1. Which side is soldered first? Will the stencil sit flat? Does BT1 need glue, fixture or hand soldering? Please confirm 1) and 3) and any extra cost.
+
+Nothing is ordered, and JLCPCB has not answered. The form marks the remark "Quote after review": any charge for it is set after JLCPCB reviews the order, and is not in the total. To have the answers and the price before paying, ask JLCPCB separately. The full texts:
+
+**USB-C shell legs (DF-6).** Not confirmed or priced by JLCPCB. The [price list](https://jlcpcb.com/help/article/pcb-assembly-price) read on 2026-12-10 gives $3.58 labour per order plus $0.0164 a joint, so about $5 for 80 joints on 10 boards; not in the quote below.
 
 > J1 and J2 (C3197666): after reflow, please hand-solder all 4 shell legs of each socket from the top side, so the plated slots are filled with solder. Please confirm you can do this, and the cost. The second row of contacts is under the body, so please check those joints too.
 
@@ -26,7 +30,7 @@ Both cart entries of 2026-12-24 were saved without these notes (the second repla
 
 ## Online quote, 2026-12-24, later (tenth quote)
 
-**Status:** JLCPCB's website, signed in, same options as the ninth quote: 10 boards, white mask, black silkscreen, lead-free HASL, 1.6 mm, 1 oz, tented vias, Standard PCBA on both sides, Confirm Parts Placement at its default. **Saved to the JLCPCB cart at the user's request, not ordered**: entry "d18650_combined_gerbers_Y8", assembly number SMT026122466379-14…. It replaces the entry of the ninth quote, which was no longer in the cart. Files: the committed ones, under their own names. The order notes below are not in the entry (the remark is empty).
+**Status:** JLCPCB's website, signed in, same options as the ninth quote: 10 boards, white mask, black silkscreen, lead-free HASL, 1.6 mm, 1 oz, tented vias, Standard PCBA on both sides, Confirm Parts Placement at its default. **Saved to the JLCPCB cart at the user's request, not ordered**: entry "d18650_combined_gerbers_Y8", assembly number SMT026122466379-14…; since the order notes were added the same day, "d18650_combined_gerbers_Y12", assembly number SMT026122466466-14…, with the same options and price. The Y8 entry replaced that of the ninth quote, which was no longer in the cart. Files: the committed ones, under their own names. The order notes above are in the entry as the assembly remark.
 
 All 44 BOM lines were matched and ticked. In the placement preview both sides were looked at; nothing was visibly off its pads and nothing was moved.
 
@@ -44,7 +48,7 @@ All 44 BOM lines were matched and ticked. In the placement preview both sides we
 
 The single lines were not written down, so `quote_lines.json` has the lines of 2026-12-23 scaled by 1.0033 to the new component total. Build time: PCB 24 hours, assembly 3 to 4 days. Weight 1.73 kg; the cart's shipping estimate was $25.68.
 
-**Not in the quote:** the same as for the ninth quote: conformal coating, hand-soldering of the USB-C shell legs (DF-6), SW3 and J5.
+**Not in the quote:** the same as for the ninth quote: conformal coating, hand-soldering of the USB-C shell legs (DF-6; asked for in the remark, which JLCPCB prices after reviewing the order), SW3 and J5.
 
 ## Online quote, 2026-12-24, Economic, port face only (`port_face/` list)
 
