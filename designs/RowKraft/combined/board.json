@@ -2,7 +2,7 @@
   "name": "combined",
   "title": "RowKraft Beacon board",
   "description": "The whole light on one board: 6 red LEDs on the USB face (F.Cu), 6 green on the battery face (B.Cu), MCP73831-type charger, USB-B socket, lid-pressed lever switch and a pouch cell (1000 mAh as photographed).",
-  "status": "Placed from photographs 2026-12-12; converted to KiCad 10 the same day, generator retired; RR-8 the same day: six LEDs, U1 and R1-R4 turned, C1 and C2 swapped, 3.7 mm corners, tracks copied from the Water Buffalo board (hidden parts inferred). Fab files in combined/fab. Quoted at JLCPCB (latest 2026-12-12 15:00, $123.21 for 10 assembled, fab/quote.md); not built.",
+  "status": "Placed from photographs 2026-12-12; converted to KiCad 10 the same day, generator retired; RR-8 the same day: six LEDs, U1 and R1-R4 turned, C1 and C2 swapped, 3.7 mm corners, tracks copied from the Water Buffalo board (hidden parts inferred). Fab files in combined/fab. Quoted at JLCPCB (latest 2026-12-24, $123.16 for 10 assembled, fab/quote.md) and saved to the cart at the user's request; not ordered, not built.",
   "per_boat": 1,
   "kicad": "kicad/RowKraft.kicad_pro",
   "generator_retired": "../gen/build.py (KiCad 7; retired 2026-12-12, RR-6)",
@@ -45,10 +45,10 @@
   },
   "quote": {
     "source": "fab/quote.md",
-    "note": "JLCPCB online quote of 2026-12-12 15:00 for 10 boards of the jlcpcb build (Cree red, TOGIALED green, Everlight D13; J1, SW1 and BT1 fitted by hand afterwards): parts $21.33 on 9 BOM lines, total $123.21. Hand-soldering ($3.61) and manual assembly ($6.80) of the through-hole parts are entered as per-board fees, the PCB assembly fixture as fixture; one feeder-loading fee ($1.55). R1 changed to a 47 ohm part at the same price after the quote (RX-7). The bare boards ($13.00 on every quote here: engineering $4.00, finish $1.50, board $7.50) scale the model's bare-board prices (quote.pcb).",
+    "note": "JLCPCB online quote of 2026-12-24 for 10 boards, in the JLCONE app, of the jlcpcb build (Cree red, TOGIALED green, Everlight D13; J1, SW1 and BT1 fitted by hand afterwards): parts $21.28 on 9 BOM lines, total $123.16. Hand-soldering ($3.61) and manual assembly ($6.80) of the through-hole parts are entered as per-board fees, the PCB assembly fixture as fixture; one feeder-loading fee ($1.55). R1 is the 0.5 W 47 ohm part (C385516, AG-218), quoted for the first time. The fixture and the packaging were not read on the page: they are the $17.06 that the other lines leave, which is what the two cost on 2026-12-12. The bare boards ($13.00 on every quote here: engineering $4.00, finish $1.50, board $7.50) scale the model's bare-board prices (quote.pcb).",
     "boards": 10,
     "pcb": 13.0,
-    "parts": 21.33,
+    "parts": 21.28,
     "smt": 0.09,
     "smt_joints": 5,
     "per_board_fees": {

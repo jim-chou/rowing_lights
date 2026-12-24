@@ -1,10 +1,35 @@
 # JLCPCB quote, updatedSimple bow/stern board
 
-**A one-sided list, `jlcpcb/usb_face/` (2026-12-23, UX-26), quoted the same day (first section below):** the full list without the 12 LEDs of the battery face, so that JLCPCB can use Economic assembly: $77.59 for 10, against $154.88. It was quoted with the gerbers stamped b73cb71, the first quote since the silkscreen cleanup.
+**A one-sided list, `jlcpcb/usb_face/` (2026-12-23, UX-26), quoted the same day (second section below):** the full list without the 12 LEDs of the battery face, so that JLCPCB can use Economic assembly: $77.59 for 10, against $155.31 for the full list. It was quoted with the gerbers stamped b73cb71, the first quote since the silkscreen cleanup.
 
-**Gerbers since 2026-12-21 (silkscreen cleanup):** made again from commit b6abaec, with the printing tidied on both faces. Only the two silkscreen layers changed; copper, mask, paste, outline and holes are the same, and so are `bom.csv` and `cpl.csv`. The full list's quotes below are of older files. Its price should not change, so the full list was not quoted again: upload the gerbers in `jlcpcb/` for an order.
+**Gerbers since 2026-12-21 (silkscreen cleanup):** made again from commit b6abaec, with the printing tidied on both faces. Only the two silkscreen layers changed; copper, mask, paste, outline and holes are the same, and so are `bom.csv` and `cpl.csv`. The full list's quote of 2026-12-24 is the first with the present gerbers (stamped b73cb71); its older quotes are of older files.
 
-**`cpl.csv` corrected (2026-12-19):** J2 (USB-C socket, C5246813) moved from Y -53.35 to **-54.49**. JLCPCB's model of it has its reference point 1.14 mm from KiCad's, so the old row put the contacts 1.14 mm off their pads (found on powerOnly, 2026-12-18; here by `fab_check.py`, which now compares JLCPCB's library pads with the board's). Every other IC, connector and polarized part is turned and placed right. J2's new row is the same as on updatedSimple's `bow`, where JLCPCB's preview of 2026-12-19 showed the contacts on their pads and the mouth flush with the top edge. The quotes below were made with the old row; no price depends on it. Not requoted.
+**`cpl.csv` corrected (2026-12-19):** J2 (USB-C socket, C5246813) moved from Y -53.35 to **-54.49**. JLCPCB's model of it has its reference point 1.14 mm from KiCad's, so the old row put the contacts 1.14 mm off their pads (found on powerOnly, 2026-12-18; here by `fab_check.py`, which now compares JLCPCB's library pads with the board's). Every other IC, connector and polarized part is turned and placed right. J2's new row is the same as on updatedSimple's `bow`, where JLCPCB's preview of 2026-12-19 showed the contacts on their pads and the mouth flush with the top edge. The full list's quotes up to 2026-12-16 were made with the old row; no price depends on it. The quote of 2026-12-24 has the new one.
+
+## 2026-12-24, JLCONE, 10 boards, `jlcpcb` build (full list) with the present files
+
+JLCPCB's desktop app, signed in. **Saved to the JLCPCB cart at the user's request, not ordered**: entry "simple_bowstern_smt_gerbers_Y7", assembly number SMT026122464723-14…. Options as in the full list's quotes below (PCB Qty 10, White, LeadFree HASL, 1.6 mm, 1 oz, tented; PCB Assembly Standard, Both Sides, PCBA Qty 10, edge rails by JLCPCB), but **Confirm Parts Placement: Yes**. Files: `jlcpcb/gerbers.zip` (stamped b73cb71), `bom.csv` and `cpl.csv`; the gerbers were uploaded from a copy with the board's name in the file name, because a cart entry takes it from there. Every file uploaded was byte for byte the committed one. This is the first quote of the full list with the corrected J2 row (2026-12-19) and the gerbers made after the silkscreen cleanup.
+
+All 16 BOM lines matched; J2 came up unticked with quantity 0 and was ticked.
+
+**Placement preview.** Both sides looked at: every part on its pads, nothing moved. The whites and R2/R7 have no body in it, so the whites' direction still can't be seen there. That is why the placement confirmation is on ($0.45): after the order JLCPCB sends a placement drawing. "Do not confirm automatically" was left unticked, so JLCPCB goes ahead by itself after 72 hours: **check the whites on the drawing within that time.**
+
+| Line | Price | Against 2026-12-16 23:41 |
+| --- | --- | --- |
+| PCB (engineering $4.00, finish $1.50, board $7.50) | $13.00 | |
+| Setup fee | $51.50 | |
+| Stencil (two sides) | $16.54 | |
+| Components (16 items) | $46.01 | -$0.02 |
+| Feeders loading (16 x $1.55) | $24.80 | |
+| SMT assembly | $2.19 | |
+| Confirm Parts Placement | $0.45 | +$0.45 |
+| Packaging | $0.52 | |
+| Special components fee (J2) | $0.30 | |
+| **Total** | **$155.31** | **+$0.43** |
+
+Component lines (quantity bought): C1/C2 C15850 $0.66 (30), red D7-D12 C17189008 $12.34 (60), D13 C2296 $0.30 (20), green D14-D19 C17637249 $13.55 (60), D26/D27/D52/D53 C22452 $1.91 (44), white D28-D50 (even) C17215415 $2.92 (128), D55 C19077523 $0.57 (14), F1 C18198340 $0.79 (14), J2 C5246813 $7.44 (10), J4 C5242196 $1.86 (10), R1/R8 C7467404 $0.37 (22), R2/R7 C3013311 $0.46 (22), R3/R4 C17379 $0.13 (30), R5/R6/R15 C27834 $0.11 (40), R9-R12 C2999588 $0.79 (50), U1 C16581 $1.83 (10). Build time: PCB 24 hours, assembly 3-4 days. Weight 1.26 kg.
+
+**Not in the quote:** the same parts as on 2026-12-16 23:41: SW1, BT1, J1 (fitted by hand), the jumper cap, the cell, and J3 with its diode and resistors. **Landed:** as worked out there, plus about 6 cents a board.
 
 ## 2026-12-23 10:18, `jlcpcb/usb_face/` list (USB face only), Economic, 10 boards
 

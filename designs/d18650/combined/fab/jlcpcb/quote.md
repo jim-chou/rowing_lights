@@ -1,12 +1,14 @@
 # JLCPCB: d18650 combined board
 
-**The files in this folder are the ones quoted on 2026-12-23** (the eighth quote, below): `gerbers.zip` made from commit 7f2d409, `bom.csv` and `cpl.csv`. Upload them as they are for an order.
+**The files in this folder are the ones quoted on 2026-12-23 and 2026-12-24** (the eighth and ninth quotes, below): `gerbers.zip` made from commit 7f2d409, `bom.csv` and `cpl.csv`. Since 2026-12-24 they are also in the JLCPCB cart, 10 boards at $283.67, not ordered. Upload them as they are if the order is entered again.
 
 **C23 since 2026-12-23:** changed from 10 µF (C15850) to 22 µF (C98190, the part C14, C21, C22 and C24 already use) (DO-18). `bom.csv` now has four C15850 and five C98190 per board; no part line is added or removed, and `cpl.csv` is the same. DO-18 put the difference at about $0.17 on 10 boards; in the eighth quote the two lines together cost $0.15 more than in the seventh, and the whole parts list one cent less. The gerbers were made again from commit 7f2d409 the same day. Three of their files differ from the b6abaec ones described next (F_Cu, B_Cu, B_Silkscreen): they carry the printed commit, its QR code and the date. Before that printing, the board gave the same gerber and drill files as before the change.
 
 **Gerbers since 2026-12-21 (silkscreen cleanup):** made again from commit b6abaec, with the printing tidied on both faces (DL-30). Only the two silkscreen layers changed; copper, mask, paste, outline and holes are the same, and so are `bom.csv` and `cpl.csv`. Not quoted on their own: the eighth quote is the first with this printing.
 
 ## Order notes (not sent yet)
+
+The cart entry of 2026-12-24 was saved without these notes. Settle them with JLCPCB before paying: the order form has a remark field for the assembly and one for the board.
 
 **USB-C shell legs (DF-6).** Get a yes and a price before ordering. The [price list](https://jlcpcb.com/help/article/pcb-assembly-price) read on 2026-12-10 gives $3.58 labour per order plus $0.0164 a joint, so about $5 for 80 joints on 10 boards; not in the quote below.
 
@@ -19,6 +21,28 @@
 **Soldering order (DF-11).**
 
 > J1 and J2 (C3197666, bottom side) have shell legs 2.10 mm long, so they stick out about 0.5 mm on the top side, where J2's legs stand around the push button SW1 and the cell holder BT1 (C2988620) is also fitted. Which side do you solder first? Will the legs keep the stencil off the board, and does BT1 need glue, a fixture or hand soldering? Please confirm any extra cost.
+
+## Online quote, 2026-12-24 (ninth quote)
+
+**Status:** JLCONE, JLCPCB's desktop app, signed in, same options as before: 10 boards, white mask, black silkscreen, lead-free HASL, 1.6 mm, 1 oz, tented vias, Standard PCBA on both sides. **Saved to the JLCPCB cart at the user's request, not ordered**: entry "d18650_gerbers_Y3", assembly number SMT026122464540-14…. Files: the same as in the eighth quote. The gerbers were uploaded from a copy named `d18650_gerbers.zip`, because a cart entry takes the file's name. Every file uploaded was byte for byte the committed one.
+
+The board was read as 2 layers, 109 × 55 mm, and all 44 BOM lines were matched and ticked (129 parts, 42 part numbers). In the placement preview, both sides, every part was on its pads as before; nothing was moved.
+
+| Item | Price | Change |
+|---|---|---|
+| PCB (engineering $4.00, finish $1.50, boards $7.50) | $13.00 | |
+| Setup fee | $51.50 | |
+| Stencil | $16.54 | |
+| Components (42 items, with JLCPCB's spares) | $129.31 | +$0.68 |
+| Feeders loading fee ($1.55 × 42) | $65.10 | |
+| SMT assembly (363 joints) | $7.10 | |
+| Packaging | $0.52 | |
+| Special components fee | $0.60 | |
+| **Total before shipping** | **$283.67** | **+$0.68** |
+
+Only the parts' prices moved. The single lines were not written down this time, so `quote_lines.json` has the lines of 2026-12-23 scaled by 1.0053 to the new component total. Build time: PCB 24 hours, assembly 3 to 4 days. Weight 1.73 kg.
+
+**Not in the quote:** conformal coating (about $38, see the fifth quote), hand-soldering of the USB-C shell legs (DF-6), and SW3 and J5, which are bought separately and fitted by hand (DF-12).
 
 ## Online quote, 2026-12-23 (eighth quote)
 

@@ -1,8 +1,33 @@
 # JLCPCB quote, updatedSimple through-hole board
 
-**Gerbers since 2026-12-21 (silkscreen cleanup):** made again from commit b6abaec, with the printing tidied on both faces. Only the two silkscreen layers changed; copper, mask, paste, outline and holes are the same, and so are `bom.csv` and `cpl.csv`. The files quoted below are older. The price should not change, so the board was not quoted again: upload the gerbers in `jlcpcb/` for an order.
+**Gerbers since 2026-12-21 (silkscreen cleanup):** made again from commit b6abaec, with the printing tidied on both faces. Only the two silkscreen layers changed; copper, mask, paste, outline and holes are the same, and so are `bom.csv` and `cpl.csv`. The quote of 2026-12-24 is the first with them; the ones below it are of older files.
 
-**`cpl.csv` corrected (2026-12-19):** J2 (USB-C socket, C5246813) moved from Y -53.35 to **-54.49**. JLCPCB's model of it has its reference point 1.14 mm from KiCad's, so the old row put the contacts 1.14 mm off their pads (found on powerOnly, 2026-12-18; here by `fab_check.py`, which now compares JLCPCB's library pads with the board's). Every other IC, connector and polarized part is turned and placed right. In JLCPCB's preview, 2026-12-19 00:22, J2's contacts are on their pads and its mouth is flush with the top edge; C1 (270) and C2 (90), not looked at closely before, have the part's "+" beside the board's and the minus stripe on the GND side. It was opened only for the preview (5 boards, default options), **nothing saved to the cart**. The quotes below were made with the old row; no price depends on it. Not requoted.
+**`cpl.csv` corrected (2026-12-19):** J2 (USB-C socket, C5246813) moved from Y -53.35 to **-54.49**. JLCPCB's model of it has its reference point 1.14 mm from KiCad's, so the old row put the contacts 1.14 mm off their pads (found on powerOnly, 2026-12-18; here by `fab_check.py`, which now compares JLCPCB's library pads with the board's). Every other IC, connector and polarized part is turned and placed right. In JLCPCB's preview, 2026-12-19 00:22, J2's contacts are on their pads and its mouth is flush with the top edge; C1 (270) and C2 (90), not looked at closely before, have the part's "+" beside the board's and the minus stripe on the GND side. It was opened only for the preview (5 boards, default options), **nothing saved to the cart**. The quotes of 2026-12-14 and before were made with the old row; no price depends on it. The quote of 2026-12-24 has the new one.
+
+## 2026-12-24, JLCONE, 10 boards, `jlcpcb` build with the present files
+
+JLCPCB's desktop app, signed in. **Saved to the JLCPCB cart at the user's request, not ordered**: entry "simple_bow_gerbers_Y5", assembly number SMT026122464619-14…. Options as in the full list's quotes below (PCB Qty 10, White, LeadFree HASL, 1.6 mm, 1 oz, tented; PCB Assembly Standard, Both Sides, PCBA Qty 10, edge rails by JLCPCB). Files: `jlcpcb/gerbers.zip` (stamped b6abaec), `bom.csv` and `cpl.csv`; the gerbers were uploaded from a copy with the board's name in the file name, because a cart entry takes it from there. Every file uploaded was byte for byte the committed one. This is the first quote of the full list with the corrected J2 row (2026-12-19) and the gerbers made after the silkscreen cleanup.
+
+All 14 BOM lines matched; J2 came up unticked with quantity 0 and was ticked. Placement preview looked at on both sides: every part on its pads, nothing moved.
+
+| Line | Price | Against 2026-12-14 10:41 |
+| --- | --- | --- |
+| PCB (engineering $4.00, finish $1.50, board $7.50) | $13.00 | |
+| Setup fee | $51.50 | |
+| Stencil | $8.27 | |
+| Components (14 items) | $38.22 | -$0.10 |
+| Feeders loading (6 x $1.55) | $9.30 | |
+| SMT assembly | $0.64 | |
+| Hand-soldering labor | $3.61 | |
+| Manual assembly | $12.01 | |
+| PCB assembly fixture | $16.54 | |
+| Packaging | $0.52 | |
+| Special components fee (J2) | $0.30 | |
+| **Total** | **$153.91** | **-$0.10** |
+
+Component lines (quantity bought): C1/C2 C88807 $1.28 (24), green LEDs C331033 $5.38 (121), red LEDs C6138614 $18.19 (120), D13 C85160 $0.63 (15), D26/D53 C22452 $1.04 (24), D27 C2456 $0.23 (15), D55 C19077523 $0.57 (14), F1 C18198340 $0.79 (14), J2 C5246813 $7.44 (10), R1/R2/R7/R8 C119283 $0.47 (45), R3 C18724297 $0.14 (12), R4 C18724307 $0.12 (12), R5/R6/R15 C27834 $0.11 (40), U1 C16581 $1.83 (10). Build time: PCB 24 hours, assembly 4-5 days. Weight 1.59 kg.
+
+**Not in the quote:** the same parts as in the next section. **Landed:** as worked out there, less about a cent a board.
 
 ## 2026-12-14 10:41, assembly, 10 boards, `jlcpcb` build, with J2's own diode and the VBUS clamp (UX-15)
 
