@@ -124,7 +124,7 @@ The other builds, the rows that differ from the bow build:
 Looked up 2026-12-19, and the diode and the 5.1 kohm resistors on 2026-12-21: every DigiKey row in stock. One board at quantity-1 prices (the white LEDs at the 10-piece price), DigiKey only: bow $10.65, usbb $11.51, sealed $11.73, stern $12.16 (with R1, the YAGEO equivalent described for combined); add $1.38 for the green LEDs (Mouser) on the red/green builds and $9.95 for the cell. The J3 set adds $2.01.
 
 - Tools: fine-tip iron, flux, magnifier, flush cutters, multimeter, polyimide tape, two M3 screws with nuts.
-- U1 first, on the USB face: with J2's tails, the only surface-mount joints of this build.
+- U1 first, on the USB face: with J2's tails, the only surface-mount joints of this build, so it needs no solder paste stencil.
 - J2 on the USB face, its body front flush with the top edge: the six tails sit in one exposed row at about 1 mm pitch, the hardest joints on the board; use flux, a fine tip and a magnifier, and check for bridges. Then solder its four shell legs from the battery face.
 - The axial resistors, R105, R106 and R109 among them, the diode D114 (cathode band to the silkscreen bar), C1 and C2, and the LEDs as on combined. Leave the surface-mount pads beside them (D14 to D16, R5 to R10) empty: they are for JLCPCB's build. D13 is a 3 mm LED standing on end between J1 and J2 at the top edge.
 - On the battery face, cut flush what comes through under SW1's outline and tape over it: D13's leads, D114's lead nearest the switch, both leads of R107 when it is fitted, and on usbb J1's pins and shell legs and D116's lead nearest the switch. Then SW1 (or the sealed switch, wired as above) and the cell as on combined.
