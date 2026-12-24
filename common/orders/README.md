@@ -19,7 +19,7 @@ The build stops, writing nothing, when a table row does not parse, when a quanti
 
 ## 1. JLCPCB
 
-`common/fab/JLCPCB_QUOTES.md` has the steps and the options. Every board's files are in its `fab/jlcpcb/` folder: `gerbers.zip`, `bom.csv`, `cpl.csv`. The gerbers were made from commit b6abaec, after the silkscreen cleanup (powerOnly's again from b201288 on 2026-12-23, after a correction to its `fab/bom.csv`, with the board unchanged); `python common/fab/fab_outputs.py --check` says whether they still match the board files.
+`common/fab/JLCPCB_QUOTES.md` has the steps and the options. Every board's files are in its `fab/jlcpcb/` folder: `gerbers.zip`, `bom.csv`, `cpl.csv`. The gerbers were made from commit b6abaec, after the silkscreen cleanup (powerOnly's again from b201288 on 2026-12-23, after a correction to its `fab/bom.csv`, and RowKraft combined_usbc's, updatedSimple bow_smt's and bowstern_smt's again from b73cb71 on the same day, when the one-sided lists were added; the boards themselves are unchanged); `python common/fab/fab_outputs.py --check` says whether they still match the board files.
 
 | Board | Folder with the lists | Assembly | Last quote, 10 boards | Quote again because |
 |---|---|---|---|---|
@@ -28,14 +28,17 @@ The build stops, writing nothing, when a table row does not parse, when a quanti
 | RowKraft combined_usbc | `designs/RowKraft/combined_usbc/fab/jlcpcb/` | Standard, both sides | $141.91, 2026-12-21 | current |
 | RowKraft combined_usbc, no LEDs | `.../fab/jlcpcb/ledless/` | Economic, USB face | $43.71, 2026-12-21 | current |
 | RowKraft combined_usbc, no LEDs, with J1 and J3 | `.../fab/jlcpcb/ledless_j1j3/` | Economic, USB face | $60.89, 2026-12-21 | current |
+| RowKraft combined_usbc, green LEDs by hand | `.../fab/jlcpcb/greens_by_hand/` | Economic, USB face | $65.00, 2026-12-23 | current |
 | updatedSimple bow | `designs/updatedSimple/bow/fab/jlcpcb/` | Standard, both sides | $154.01, 2026-12-14 | the gerbers are newer |
 | updatedSimple bow_smt | `designs/updatedSimple/bow_smt/fab/jlcpcb/` | Standard, both sides | $156.99, 2026-12-14 | the gerbers are newer |
+| updatedSimple bow_smt, USB face only | `.../fab/jlcpcb/usb_face/` | Economic, USB face | $87.02, 2026-12-23 | current |
 | updatedSimple bowstern_smt | `designs/updatedSimple/bowstern_smt/fab/jlcpcb/` | Standard, both sides | $154.88, 2026-12-16 | the gerbers are newer |
+| updatedSimple bowstern_smt, USB face only | `.../fab/jlcpcb/usb_face/` | Economic, USB face | $77.59, 2026-12-23 | current |
 | powerOnly | `designs/powerOnly/board/fab/jlcpcb/` | Economic, one side | $143.57, 2026-12-19 | the gerbers are newer (POX-19) |
 
 The figures are from each board's `quote.md`; JLCPCB's prices and stock change, so the quote on the day of the order is the one that counts.
 
-**One-sided lists that do not exist yet.** `common/one_sided_assembly_2026-12-23.md` proposes shorter lists that JLCPCB can build on its cheaper Economic line, with the other face fitted by hand: RowKraft `combined_usbc` with the red LEDs fitted and the greens by hand, RowKraft `combined` with the USB face only (RX-24), and updatedSimple `bow_smt` and `bowstern_smt` with the USB face only (UX-26). Their prices in that study are estimates. The kits marked "proposed" in `kits.md` are the hand-fitted parts that would go with them. Each needs its own `bom.csv` and `cpl.csv`, a pass of `common/fab/fab_check.py`, and a quote, before it can be ordered.
+**One-sided lists.** `common/one_sided_assembly_2026-12-23.md` proposed shorter lists that JLCPCB can build on its cheaper Economic line, with the other face fitted by hand. Three were made and quoted on 2026-12-23, for 10 boards: RowKraft `combined_usbc` with the red LEDs fitted and the greens by hand (`fab/jlcpcb/greens_by_hand/`, $65.00, RX-24), and updatedSimple `bow_smt` and `bowstern_smt` with the USB face only (`fab/jlcpcb/usb_face/` in each, $87.02 and $77.59, UX-26). Their hand-fitted parts are current kits in `kits.md`. One is still only a proposal, with an estimated price: RowKraft `combined` with the USB face only (RX-24). Its kit is marked "proposed" in `kits.md`; it needs its own `bom.csv` and `cpl.csv`, a pass of `common/fab/fab_check.py`, and a quote, before it can be ordered.
 
 **To settle before an order** (the rows are in the review summaries; `python report/records.py show <ID>`):
 
@@ -65,7 +68,7 @@ Order a few spares of the small parts (`--spare 10` adds ten percent, rounded up
 - **d18650:** the cell holder BT1 (MYOUNG BH-18650-B1BA002, LCSC C2988620) and the ICs U1 (LCSC C605432) and U2 (LCSC C154943). JLCPCB fits all three on an assembled board; a bare d18650 board needs an LCSC order as well.
 - **RowKraft and updatedSimple bow:** the tables give Mouser as the source of the green 5 mm Cree LED (941-C5SMFGJECW34Q7T2).
 - **powerOnly:** five ICs are LCSC parts with no DigiKey number (U1, U2, U3, U4, U6).
-- **updatedSimple bow_smt, proposed one-sided list:** the green LED the ballasts are sized for is JLCPCB's (TOGIALED, LCSC C440448).
+- **updatedSimple bow_smt, one-sided list (`usb_face/`):** the green LED the ballasts are sized for is JLCPCB's (TOGIALED, LCSC C440448).
 - d18650's two screws for SW3 have no recorded source or length; they are listed as "no source recorded".
 
 ## 4. What the check of 2026-12-23 found

@@ -32,6 +32,7 @@ JLCPCB fits every surface-mount part and the USB-B socket's diode D52 (quote of 
 
 Looked up 2026-12-19: all four DigiKey parts in stock. One board at quantity-1 prices: $9.51 at DigiKey, plus the cell at $11.99. The cell was $11.99 and out of stock at Liion Wholesale on 2026-12-19; the same shop's [protected LG MJ1, 3500 mAh 10 A, button top](https://liionwholesale.com/products/protected-mj1-18650-battery-genuine-tested-10a-3500mah-button-top-wholesale-discount) ($9.95, stock not read) is the nearest alternative, its length not checked against BT1. The sealed switch D2VW-5L3-1HS ([SW1058-ND](https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/D2VW-5L3-1HS/368552), $5.99, in stock) fits the same holes and pads.
 
+- A board from the shorter one-sided list (fab/jlcpcb/usb_face/, quote of 2026-12-23) comes without the 12 LEDs of the battery face. Solder in first the six that the board's end of the boat needs: green D14-D19 for a bow light, or white D40, D42, D44, D46, D48 and D50 for a stern light. They are 2835 parts: the large pad is the cathode. The other six positions can stay empty.
 - Solder J1 on the USB face, its mouth at the top edge. On the battery face, trim its six pins flush, since they sit under SW1.
 - Fit BT1, then SW1, as in the shared steps.
 - Put the cap on J4. Seen from the USB face with the top edge up, the left pair (pins 2-3, marked BOW) feeds the red and green LEDs; the right pair (pins 1-2, marked STERN) feeds the white ones. No cap, no light. The cap goes on from the lid end.
@@ -94,6 +95,7 @@ JLCPCB fits every surface-mount part including the headers J4 and J5 (quote of 2
 
 Looked up 2026-12-19: all three DigiKey parts in stock. One board at quantity-1 prices: $8.46 at DigiKey, plus the cell at $11.99. The cell was $11.99 and out of stock at Liion Wholesale on 2026-12-19; the same shop's [protected LG MJ1, 3500 mAh 10 A, button top](https://liionwholesale.com/products/protected-mj1-18650-battery-genuine-tested-10a-3500mah-button-top-wholesale-discount) ($9.95, stock not read) is the nearest alternative, its length not checked against BT1.
 
+- A board from the shorter one-sided list (fab/jlcpcb/usb_face/, quote of 2026-12-23) comes without the 12 green LEDs of the battery face, D1-D6 and D14-D19. Solder them in first; the large pad is the cathode. They must be the LED the ballasts were chosen for, TOGIALED TJ-S2835UG2W8TLC2G-A5 (LCSC C440448). With the ams OSRAM green of the bare-board table, R1, R8 and R10 would have to change to 24 and 12 ohm (UR-23).
 - Fit BT1 and SW1 as in the shared steps. J1 is not fitted on this board, so nothing comes through under SW1.
 - Set both jumpers the same. A cap on pins 1-2 of J4 (red) and J5 (green) is the 4-hour mode; a cap parked on pins 2-3 is the 8-hour mode. One cap in each position leaves red and green unmatched. Ship them parked (8-hour).
 - The 4-hour mode puts about 3.7 W into the tube, against 1.9 W in the 8-hour mode: try it in a tube before relying on it in summer.

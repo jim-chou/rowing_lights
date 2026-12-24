@@ -1,8 +1,41 @@
 # JLCPCB quote, updatedSimple bow/stern board
 
-**Gerbers since 2026-12-21 (silkscreen cleanup):** made again from commit b6abaec, with the printing tidied on both faces. Only the two silkscreen layers changed; copper, mask, paste, outline and holes are the same, and so are `bom.csv` and `cpl.csv`. The files quoted below are older. The price should not change, so the board was not quoted again: upload the gerbers in `jlcpcb/` for an order.
+**A one-sided list, `jlcpcb/usb_face/` (2026-12-23, UX-26), quoted the same day (first section below):** the full list without the 12 LEDs of the battery face, so that JLCPCB can use Economic assembly: $77.59 for 10, against $154.88. It was quoted with the gerbers stamped b73cb71, the first quote since the silkscreen cleanup.
+
+**Gerbers since 2026-12-21 (silkscreen cleanup):** made again from commit b6abaec, with the printing tidied on both faces. Only the two silkscreen layers changed; copper, mask, paste, outline and holes are the same, and so are `bom.csv` and `cpl.csv`. The full list's quotes below are of older files. Its price should not change, so the full list was not quoted again: upload the gerbers in `jlcpcb/` for an order.
 
 **`cpl.csv` corrected (2026-12-19):** J2 (USB-C socket, C5246813) moved from Y -53.35 to **-54.49**. JLCPCB's model of it has its reference point 1.14 mm from KiCad's, so the old row put the contacts 1.14 mm off their pads (found on powerOnly, 2026-12-18; here by `fab_check.py`, which now compares JLCPCB's library pads with the board's). Every other IC, connector and polarized part is turned and placed right. J2's new row is the same as on updatedSimple's `bow`, where JLCPCB's preview of 2026-12-19 showed the contacts on their pads and the mouth flush with the top edge. The quotes below were made with the old row; no price depends on it. Not requoted.
+
+## 2026-12-23 10:18, `jlcpcb/usb_face/` list (USB face only), Economic, 10 boards
+
+Website, signed in. Gerbers stamped b73cb71 (133,079 bytes; JLCPCB read them as 2 layers, 109 x 55 mm) with `jlcpcb/usb_face/bom.csv` and `cpl.csv`: the full list without the 12 LEDs of the battery face (green D14-D19; white D40, D42, D44, D46, D48, D50), 15 lines, 37 parts a board, all on the USB face (UX-26). **Nothing saved to the cart.**
+
+**Options:** FR-4, 2 layers, 109 x 55 mm, 1.6 mm, white mask, HASL with lead (the only finish Economic offers with white mask), 1 oz, PCB Qty 10; PCB Assembly Economic, Top Side, PCBA Qty 10, tooling holes by JLCPCB, Confirm Parts Placement No, 24 h PCB, everything else default.
+
+**BOM step:** all 15 lines matched the right part. J2 came up unticked with quantity 0 and was ticked.
+
+**Placement preview.** All 37 parts on the top side and on their pads: the LED column (6 red, 6 white), the header J4, U1, J2 at the top edge, D13 and D53. Nothing moved, nothing odd. The whites still have no body in the preview (see below). **Before an order, choose "Confirm Parts Placement: Yes".**
+
+| Line | Price | Full list, 2026-12-16 23:41 |
+|---|---|---|
+| PCB (engineering $4.00, board $5.80) | $9.80 | $13.00 |
+| Setup fee | $8.24 | $51.50 |
+| Stencil (one side) | $1.55 | $16.54 (two sides) |
+| Components (15 items) | $30.37 | $46.03 (16 items) |
+| Extended components fee (8 x $3.09) | $24.72 | feeders $24.80 |
+| SMT assembly | $1.62 | $2.19 |
+| Special components fee (J2) | $0.30 | $0.30 |
+| Nitrogen reflow soldering | $0.99 | - |
+| Packaging | - | $0.52 |
+| **Total** | **$77.59** | **$154.88** |
+
+Component lines (quantity bought): C1/C2 C15850 $0.44 (20), red D7-D12 C17189008 $12.34 (60), D13 C2296 $0.15 (10), D26/D27/D52/D53 C22452 $1.73 (40), white D28-D38 (even numbers) C17215415 $1.46 (64), D55 C19077523 $0.57 (14), F1 C18198340 $0.79 (14), J2 C5246813 $7.44 (10), J4 C5242196 $1.86 (10), R1/R8 C7467404 $0.37 (22), R2/R7 C3013311 $0.46 (22), R3/R4 C17379 $0.08 (20), R5/R6/R15 C27834 $0.08 (30), R9-R12 C2999588 $0.79 (50), U1 C16581 $1.83 (10); each is rounded to the cent here, and unrounded they add to $30.37. Ten of the lines are not Basic parts and eight fees were charged. D55 and U1 are Preferred parts in the parts database, which would account for the two without a fee; the page does not say.
+
+Weight 1.06 kg. Build time: PCB 24 hours, assembly 1-2 days.
+
+**Not in the quote:** the six LEDs of the battery face that the board's end needs (green D14-D19, ams OSRAM C17637249, for a bow light; white D40, D42, D44, D46, D48 and D50, C17215415, for a stern light; 2835 parts, the large pad is the cathode), and what the full list already leaves off (2026-12-16 23:41 below): J1, SW1, BT1, the jumper cap and the cell. `common/orders/kits.md` has the parts (`us_bowstern_smt_usb_face_only_finish_bow` and `_stern`).
+
+**Landed, same assumptions as before** (35 % duty, 8.25 % tax on goods and shipping, shipping taken as about $40, not quoted): duty $27.16, tax $9.70, **about $154, $15.44 a board**, against $26.52 for the full list, before the hand-fitted parts.
 
 ## 2026-12-16 23:41, with the USB-B socket J1 fitted by hand (UX-24), 10 boards
 

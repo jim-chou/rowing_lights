@@ -15,17 +15,17 @@ DigiKey status, stock and prices were looked up on 2026-12-23 (`digikey_check.js
 | `rowkraft_usbc_finish` | RowKraft combined_usbc | finish a JLCPCB board | current | 2 | 2 | 0 | $14.86 | $14.01 |
 | `rowkraft_usbc_ledless_finish_bow` | RowKraft combined_usbc | finish a JLCPCB board | current | 5 | 10 | 1 | $16.57 | $15.42 |
 | `rowkraft_usbc_ledless_finish_stern` | RowKraft combined_usbc | finish a JLCPCB board | current | 4 | 16 | 0 | $18.08 | $16.90 |
-| `rowkraft_usbc_greens_by_hand_finish` | RowKraft combined_usbc | finish a JLCPCB board | proposed | 2 | 2 | 1 | $14.86 | $14.01 |
+| `rowkraft_usbc_greens_by_hand_finish` | RowKraft combined_usbc | finish a JLCPCB board | current | 2 | 2 | 1 | $14.86 | $14.01 |
 | `rowkraft_usbc_bare_bow` | RowKraft combined_usbc | bare board | current | 13 | 21 | 1 | $20.60 | $18.31 |
 | `rowkraft_usbc_bare_usbb` | RowKraft combined_usbc | bare board | current | 12 | 18 | 1 | $21.46 | $19.25 |
 | `rowkraft_usbc_bare_sealed` | RowKraft combined_usbc | bare board | current | 13 | 21 | 1 | $21.68 | $19.20 |
 | `rowkraft_usbc_bare_stern` | RowKraft combined_usbc | bare board | current | 12 | 27 | 0 | $22.11 | $19.78 |
 | `us_bowstern_smt_finish` | updatedSimple bowstern_smt | finish a JLCPCB board | current | 4 | 4 | 1 | $9.51 | $7.85 |
-| `us_bowstern_smt_usb_face_only_finish_bow` | updatedSimple bowstern_smt | finish a JLCPCB board | proposed | 5 | 10 | 1 | $11.49 | $9.21 |
-| `us_bowstern_smt_usb_face_only_finish_stern` | updatedSimple bowstern_smt | finish a JLCPCB board | proposed | 5 | 10 | 1 | $10.11 | $8.08 |
+| `us_bowstern_smt_usb_face_only_finish_bow` | updatedSimple bowstern_smt | finish a JLCPCB board | current | 5 | 10 | 1 | $11.49 | $9.21 |
+| `us_bowstern_smt_usb_face_only_finish_stern` | updatedSimple bowstern_smt | finish a JLCPCB board | current | 5 | 10 | 1 | $10.11 | $8.08 |
 | `us_bowstern_smt_bare` | updatedSimple bowstern_smt | bare board | current | 20 | 53 | 1 | $23.96 | $17.25 |
 | `us_bow_smt_finish` | updatedSimple bow_smt | finish a JLCPCB board | current | 3 | 4 | 1 | $8.46 | $6.96 |
-| `us_bow_smt_usb_face_only_finish` | updatedSimple bow_smt | finish a JLCPCB board | proposed | 3 | 4 | 2 | $8.46 | $6.96 |
+| `us_bow_smt_usb_face_only_finish` | updatedSimple bow_smt | finish a JLCPCB board | current | 3 | 4 | 2 | $8.46 | $6.96 |
 | `us_bow_smt_bare` | updatedSimple bow_smt | bare board | current | 20 | 45 | 1 | $20.92 | $15.24 |
 | `us_bow_finish` | updatedSimple bow | finish a JLCPCB board | current | 2 | 2 | 1 | $8.26 | $6.84 |
 | `us_bow_bare` | updatedSimple bow | bare board | current | 16 | 33 | 2 | $16.57 | $12.68 |
@@ -95,7 +95,7 @@ RowKraft combined_usbc. The parts JLCPCB leaves off the two-sided list (fab/jlcp
 
 RowKraft combined_usbc. For a board from one of the two short one-sided lists (fab/jlcpcb/ledless, ledless_j1j3), bow: the finishing parts, the red and green LEDs and their two ballast resistors.
 
-- Tables: `designs/RowKraft/report/assembly.md:80`, `designs/RowKraft/report/assembly.md:89`
+- Tables: `designs/RowKraft/report/assembly.md:80`, `designs/RowKraft/report/assembly.md:91`
 - JLCPCB list checked against: `designs/RowKraft/combined_usbc/fab/jlcpcb/ledless/bom.csv`
 - Not from DigiKey: D1-D6, 6 x green LED, 5 mm oval, tight brightness bin (Cree C5SMF-GJE-CW34Q7T2): Mouser 941-C5SMFGJECW34Q7T2
 
@@ -103,42 +103,43 @@ RowKraft combined_usbc. For a board from one of the two short one-sided lists (f
 
 RowKraft combined_usbc. For a board from one of the two short one-sided lists (fab/jlcpcb/ledless, ledless_j1j3), stern: the finishing parts, the white LEDs and their two ballast resistors.
 
-- Tables: `designs/RowKraft/report/assembly.md:80`, `designs/RowKraft/report/assembly.md:89`
+- Tables: `designs/RowKraft/report/assembly.md:80`, `designs/RowKraft/report/assembly.md:91`
 - JLCPCB list checked against: `designs/RowKraft/combined_usbc/fab/jlcpcb/ledless/bom.csv`
 
 ## `rowkraft_usbc_greens_by_hand_finish`
 
-RowKraft combined_usbc. For the third short list proposed in RX-24 (JLCPCB also fits the red LEDs D7-D12 and both ballasts on the USB face): the finishing parts and the six green LEDs D1-D6.
+RowKraft combined_usbc. For a board from the one-sided list fab/jlcpcb/greens_by_hand (RX-24; JLCPCB also fits the red LEDs D7-D12 and both ballasts on the USB face; a bow light): the finishing parts and the six green LEDs D1-D6.
 
-- Tables: `designs/RowKraft/report/assembly.md:80`, `designs/RowKraft/report/assembly.md:89`
+- Tables: `designs/RowKraft/report/assembly.md:80`, `designs/RowKraft/report/assembly.md:91`
+- JLCPCB list checked against: `designs/RowKraft/combined_usbc/fab/jlcpcb/greens_by_hand/bom.csv`
 - Not from DigiKey: D1-D6, 6 x green LED, 5 mm oval, tight brightness bin (Cree C5SMF-GJE-CW34Q7T2): Mouser 941-C5SMFGJECW34Q7T2
 
 ## `rowkraft_usbc_bare_bow`
 
 RowKraft combined_usbc. Every part for a bare board, bow build with the USB-C socket J2 (through-hole positions).
 
-- Tables: `designs/RowKraft/report/assembly.md:36`, `designs/RowKraft/report/assembly.md:108`
+- Tables: `designs/RowKraft/report/assembly.md:36`, `designs/RowKraft/report/assembly.md:110`
 - Not from DigiKey: D1-D6, 6 x Green LED, 5 mm oval, tight brightness bin (Cree C5SMF-GJE-CW34Q7T2): Mouser 941-C5SMFGJECW34Q7T2
 
 ## `rowkraft_usbc_bare_usbb`
 
 RowKraft combined_usbc. Every part for a bare board, bow build with the USB-B socket J1 and its diode D116 in place of J2.
 
-- Tables: `designs/RowKraft/report/assembly.md:36`, `designs/RowKraft/report/assembly.md:108`
+- Tables: `designs/RowKraft/report/assembly.md:36`, `designs/RowKraft/report/assembly.md:110`
 - Not from DigiKey: D1-D6, 6 x Green LED, 5 mm oval, tight brightness bin (Cree C5SMF-GJE-CW34Q7T2): Mouser 941-C5SMFGJECW34Q7T2
 
 ## `rowkraft_usbc_bare_sealed`
 
 RowKraft combined_usbc. Every part for a bare board, bow build with the sealed switch.
 
-- Tables: `designs/RowKraft/report/assembly.md:36`, `designs/RowKraft/report/assembly.md:108`
+- Tables: `designs/RowKraft/report/assembly.md:36`, `designs/RowKraft/report/assembly.md:110`
 - Not from DigiKey: D1-D6, 6 x Green LED, 5 mm oval, tight brightness bin (Cree C5SMF-GJE-CW34Q7T2): Mouser 941-C5SMFGJECW34Q7T2
 
 ## `rowkraft_usbc_bare_stern`
 
 RowKraft combined_usbc. Every part for a bare board, stern build (white) with the USB-C socket J2.
 
-- Tables: `designs/RowKraft/report/assembly.md:36`, `designs/RowKraft/report/assembly.md:108`, `designs/RowKraft/report/assembly.md:53`
+- Tables: `designs/RowKraft/report/assembly.md:36`, `designs/RowKraft/report/assembly.md:110`, `designs/RowKraft/report/assembly.md:53`
 
 ## `us_bowstern_smt_finish`
 
@@ -150,23 +151,25 @@ updatedSimple bowstern_smt. The parts JLCPCB leaves off the two-sided list (fab/
 
 ## `us_bowstern_smt_usb_face_only_finish_bow`
 
-updatedSimple bowstern_smt. For the one-sided list proposed in UX-26 (JLCPCB fits the USB face only), a board for the bow: the finishing parts and the six green LEDs D14-D19 of the battery face.
+updatedSimple bowstern_smt. For a board from the one-sided list fab/jlcpcb/usb_face (UX-26; JLCPCB fits the USB face only), for the bow: the finishing parts and the six green LEDs D14-D19 of the battery face.
 
-- Tables: `designs/updatedSimple/report/assembly.md:25`, `designs/updatedSimple/report/assembly.md:44`
+- Tables: `designs/updatedSimple/report/assembly.md:25`, `designs/updatedSimple/report/assembly.md:45`
+- JLCPCB list checked against: `designs/updatedSimple/bowstern_smt/fab/jlcpcb/usb_face/bom.csv`
 - Not from DigiKey: Cell, 1 x Protected 18650, 3350 mAh minimum, 69.1 x 18.6 mm (Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside)): Liion Wholesale
 
 ## `us_bowstern_smt_usb_face_only_finish_stern`
 
-updatedSimple bowstern_smt. For the one-sided list proposed in UX-26 (JLCPCB fits the USB face only), a board for the stern: the finishing parts and the six white LEDs D40-D50 (even numbers) of the battery face.
+updatedSimple bowstern_smt. For a board from the one-sided list fab/jlcpcb/usb_face (UX-26; JLCPCB fits the USB face only), for the stern: the finishing parts and the six white LEDs D40-D50 (even numbers) of the battery face.
 
-- Tables: `designs/updatedSimple/report/assembly.md:25`, `designs/updatedSimple/report/assembly.md:44`
+- Tables: `designs/updatedSimple/report/assembly.md:25`, `designs/updatedSimple/report/assembly.md:45`
+- JLCPCB list checked against: `designs/updatedSimple/bowstern_smt/fab/jlcpcb/usb_face/bom.csv`
 - Not from DigiKey: Cell, 1 x Protected 18650, 3350 mAh minimum, 69.1 x 18.6 mm (Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside)): Liion Wholesale
 
 ## `us_bowstern_smt_bare`
 
 updatedSimple bowstern_smt. Every part for a bare board.
 
-- Tables: `designs/updatedSimple/report/assembly.md:44`
+- Tables: `designs/updatedSimple/report/assembly.md:45`
 - JLCPCB list checked against: `designs/updatedSimple/bowstern_smt/fab/jlcpcb/bom.csv`
 - Not from DigiKey: Cell, 1 x Protected 18650, 3350 mAh minimum (Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside)): Liion Wholesale
 
@@ -174,15 +177,16 @@ updatedSimple bowstern_smt. Every part for a bare board.
 
 updatedSimple bow_smt. The parts JLCPCB leaves off the two-sided list (fab/jlcpcb/bom.csv).
 
-- Tables: `designs/updatedSimple/report/assembly.md:88`
+- Tables: `designs/updatedSimple/report/assembly.md:89`
 - JLCPCB list checked against: `designs/updatedSimple/bow_smt/fab/jlcpcb/bom.csv`
 - Not from DigiKey: Cell, 1 x Protected 18650, 3350 mAh minimum (Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside)): Liion Wholesale
 
 ## `us_bow_smt_usb_face_only_finish`
 
-updatedSimple bow_smt. For the one-sided list proposed in UX-26 (JLCPCB fits the USB face only): the finishing parts and the twelve green LEDs of the battery face. The green ballasts R1, R8 and R10 suit JLCPCB's green LED, so that LED is the one listed, from LCSC; the DigiKey green of the bare-board table needs 24 and 12 ohm ballasts instead (UR-23).
+updatedSimple bow_smt. For a board from the one-sided list fab/jlcpcb/usb_face (UX-26; JLCPCB fits the USB face only): the finishing parts and the twelve green LEDs of the battery face. The green ballasts R1, R8 and R10 suit JLCPCB's green LED, so that LED is the one listed, from LCSC; the DigiKey green of the bare-board table needs 24 and 12 ohm ballasts instead (UR-23).
 
-- Tables: `designs/updatedSimple/report/assembly.md:88`
+- Tables: `designs/updatedSimple/report/assembly.md:89`
+- JLCPCB list checked against: `designs/updatedSimple/bow_smt/fab/jlcpcb/usb_face/bom.csv`
 - Not from DigiKey: Cell, 1 x Protected 18650, 3350 mAh minimum (Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside)): Liion Wholesale
 - Not from DigiKey: D1-D6 D14-D19, 12 x Green LED, 2835 (the part JLCPCB fits) (TOGIALED TJ-S2835UG2W8TLC2G-A5): LCSC C440448
 
@@ -190,7 +194,7 @@ updatedSimple bow_smt. For the one-sided list proposed in UX-26 (JLCPCB fits the
 
 updatedSimple bow_smt. Every part for a bare board, with six of the brighter OSRAM green LEDs (D14-D19) and their 24 and 12 ohm ballasts; D1-D6 stay empty.
 
-- Tables: `designs/updatedSimple/report/assembly.md:106`
+- Tables: `designs/updatedSimple/report/assembly.md:108`
 - JLCPCB list checked against: `designs/updatedSimple/bow_smt/fab/jlcpcb/bom.csv`
 - Left empty in this build: D1-D6
 - Not from DigiKey: Cell, 1 x Protected 18650, 3350 mAh minimum (Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside)): Liion Wholesale
@@ -199,7 +203,7 @@ updatedSimple bow_smt. Every part for a bare board, with six of the brighter OSR
 
 updatedSimple bow. The parts JLCPCB leaves off the two-sided list (fab/jlcpcb/bom.csv).
 
-- Tables: `designs/updatedSimple/report/assembly.md:148`
+- Tables: `designs/updatedSimple/report/assembly.md:150`
 - JLCPCB list checked against: `designs/updatedSimple/bow/fab/jlcpcb/bom.csv`
 - Not from DigiKey: Cell, 1 x Protected 18650, 3350 mAh minimum (Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside)): Liion Wholesale
 
@@ -207,7 +211,7 @@ updatedSimple bow. The parts JLCPCB leaves off the two-sided list (fab/jlcpcb/bo
 
 updatedSimple bow. Every part for a bare board.
 
-- Tables: `designs/updatedSimple/report/assembly.md:163`
+- Tables: `designs/updatedSimple/report/assembly.md:165`
 - JLCPCB list checked against: `designs/updatedSimple/bow/fab/jlcpcb/bom.csv`
 - Not from DigiKey: D1-D6 D14-D19, 12 x Green LED, 5 mm oval, 527 nm (CreeLED C5SMF-GJE-CW34Q7T2): Mouser 941-C5SMFGJECW34Q7T2
 - Not from DigiKey: Cell, 1 x Protected 18650, 3350 mAh minimum (Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside)): Liion Wholesale
