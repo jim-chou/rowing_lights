@@ -4,7 +4,7 @@ Generated from `powerOnly.kicad_sch` by `common/fab/netlist_md.py`. Do not edit 
 
 Net names are as KiCad gives them, without the leading `/` of local labels. A pin is written `REF.PIN` and, where the symbol names it, `REF.PIN (NAME)`. Auto-named nets (`Net-(...)`) are wired connections with no label.
 
-71 parts, 40 nets.
+72 parts, 40 nets.
 
 ## Parts
 
@@ -184,6 +184,9 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **R17** · 100k · LCSC C149504 · MPN 0805W8F1003T5E · Manufacturer UNI-ROYAL · `Resistor_SMD:R_0805_2012Metric`
   - Resistor
   - pins: 1 → SW_GATE; 2 → SENSE_K
+- **R18** · 10k · LCSC C17414 · MPN 0805W8F1002T5E · Manufacturer UNI-ROYAL · `Resistor_SMD:R_0805_2012Metric`
+  - Resistor
+  - pins: 1 → VBUS_PD; 2 → SENSE_K
 - **SW1** · Power button, IP67 · LCSC C226344 · MPN KSC641J LFS · Manufacturer C&K · `Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC6xxJ`
   - Momentary push button, faces up from the board
   - pins: 1 1 → PWR_BTN; 2 2 → GND
@@ -242,13 +245,13 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **PROT_B** (3): C8.1, R10.2, U3.3 (VDD)
 - **PWR_BTN** (2): SW1.1 (1), U5.1 (IN)
 - **PWR_ON** (2): Q2.1 (G), U5.5 (OUT)
-- **SENSE_K** (2): R17.2, U7.2 (K)
+- **SENSE_K** (3): R17.2, R18.2, U7.2 (K)
 - **SW_GATE** (5): C17.1, C19.2, Q1.1 (G), R16.2, R17.1
 - **USB_SNB** (2): C3.1, R1.2
 - **VBAT** (11): C6.1, C9.1, C10.1, C11.1, C18.1, D26.1 (K), F1.2, F2.2, L1.2 (2), U1.18 (BAT), U5.6 (VCC)
 - **VBUS** (7): C1.1, D55.1 (A1), J2.A9 (VBUS), J2.B9 (VBUS), R1.1, U6.4 (EN), U6.5 (IN)
 - **VBUS_LIM** (3): C4.1, R2.1, U6.1 (OUT)
-- **VBUS_PD** (11): C19.1, C25.1, C26.1, C27.1, Q1.2 (S), R13.1, R16.1, U1.14 (VBUS), U1.15 (VBUS), U4.1 (VHV), U4.8 (VBUS)
+- **VBUS_PD** (12): C19.1, C25.1, C26.1, C27.1, Q1.2 (S), R13.1, R16.1, R18.1, U1.14 (VBUS), U1.15 (VBUS), U4.1 (VHV), U4.8 (VBUS)
 - **VCC** (2): C12.1, U1.20 (VCC)
 - **VIN** (4): C2.1, R2.2, U1.16 (VIN), U1.17 (VIN)
 - **VOUT1** (4): C20.1, C21.1, U1.36 (VOUT1), U1.37 (VOUT1)

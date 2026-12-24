@@ -16,7 +16,7 @@ USB-C charges two 18650 cells in parallel through an IP5356M power-bank chip. Th
 
 1. A press on SW1 sets the latch (U5), which turns on Q2. Q2 joins the trigger chip (U4) to the CC1 pin of the power-bank chip (U1), as if a cable had been plugged in.
 2. U1 gives 5 V, U4 asks for 12 V, and U1 steps up.
-3. U7 (TLV431) and Q1 (AO3401A) pass the supply to J4 only above 10.6 V, and cut it again below 9.9 V. The light never sees the 5 V step, which could make a light with a converter draw double the current or hang.
+3. U7 (TLV431) and Q1 (AO3401A) pass the supply to J4 only above 10.6 V, and cut it again below 9.9 V. The light never sees the 5 V step, which could make a light with a converter draw double the current or hang. R18 (10k, added 2026-12-24) gives U7 the current its datasheet asks for; R16 and R17 alone gave about 54 uA against up to 80 uA.
 4. A second press opens Q2. U1 sees the cable gone and turns its output off.
 
 - **Cells:** each sits behind its own 2 A resettable fuse and XB5352A protector, in one Keystone 1049 holder.
@@ -89,7 +89,7 @@ ERC, DRC and the schematic-to-board check show no errors.
 
 ## Fitted by hand
 
-BT1 (Keystone 1049, $5.62 at 10 at Digi-Key) and the cells. JLCPCB fits everything else: 69 parts, $73.44 for 10 boards in the quote of 2026-12-19.
+BT1 (Keystone 1049, $5.62 at 10 at Digi-Key) and the cells. JLCPCB fits everything else: 70 parts. The quote of 2026-12-19 had 69, $73.44 for 10 boards; R18 came later and adds about $0.003 a board.
 
 ## Colour and finish (decided 2026-12-19)
 

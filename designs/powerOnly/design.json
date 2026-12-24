@@ -3,7 +3,7 @@
   "title": "powerOnly: a 12 V supply for a light on the cap",
   "label": "powerOnly",
   "description": "No LEDs: a board for the RowKraft tube that charges two 18650 cells in parallel from USB and gives 12 V to a ready-made bow light mounted on the screw cap, through a cable with slack and a JST PH plug. A power-bank chip with USB PD makes the 12 V and a PD trigger chip on the board asks for it, so plain lights and lights with their own converter both work. Outline and USB-C socket from updatedSimple/bowstern_smt; a sealed push button with a latch circuit turns it on and off.",
-  "status": "Rev B, 2026-12-16: power-bank circuit. ERC 0 errors; DRC, unconnected and parity all 0. Switching, loads, charging and run time simulated with generated models, without the PD messages. Green with lead-free HASL, quoted at JLCPCB 2026-12-19 with Economic assembly ($143.57 for 10 assembled boards; $183.56 in white with Standard assembly on 2026-12-16). Not built.",
+  "status": "Rev B, 2026-12-16: power-bank circuit. ERC 0 errors; DRC, unconnected and parity all 0. Switching, loads, charging and run time simulated with generated models, without the PD messages. Green with lead-free HASL, quoted at JLCPCB 2026-12-19 with Economic assembly ($143.57 for 10 assembled boards; $183.56 in white with Standard assembly on 2026-12-16). R18 added 2026-12-24, after the quote. Not built.",
   "boards": ["board"],
   "battery": {
     "part": "Two Panasonic/Sanyo NCR18650GA, 3350 mAh minimum, unprotected, 65 mm, in the Keystone 1049 holder",
@@ -12,6 +12,12 @@
     "shipping_each": 0.07,
     "tariff": 0.0,
     "price_note": "Price and shipping are for the two cells of one board: $3.94 and $0.035 a cell plus $9.00 an order, Li-ion Wholesale (liionwholesale.com), as checked for the d18650 design on 2026-12-09 (its design.json \"battery\"). $3.94 was a marked-down price; check it again before buying. Bought in the US, so no duty."
+  },
+  "added_after_quote": {
+    "note": "R18 (10k, C17414) was added on 2026-12-24 (POX-15), on a Basic part number the quote already has. The price is the listed one in the local copy of JLCPCB's parts database, not a quote.",
+    "parts": {
+      "R18": {"jlcpcb": "C17414", "price": 0.003, "joints": 2}
+    }
   },
   "cost_options": {
     "One board a boat": {
@@ -25,7 +31,7 @@
     "cells": {"count": 2, "arrangement": "parallel", "reference": "Panasonic NCR18650GA, unprotected, 3350 mAh minimum", "holder": "Keystone 1049"},
     "power_bank": {"ic": "IP5356M_LBZ_CB (C46550232)", "standby_uA": 80, "cutoff_V": 3.0},
     "pd_trigger": {"ic": "CH224A (C42459160)", "set_by": "R12 24 kohm: 12 V"},
-    "output_switch": {"parts": "TLV431 (C127592) and AO3401A (C15127)", "on_V": 10.63, "off_V": 9.89},
+    "output_switch": {"parts": "TLV431 (C127592) and AO3401A (C15127)", "on_V": 10.63, "off_V": 9.89, "bias": "R18 10 kohm from the 12 V supply to U7's cathode, about 1 mA when on"},
     "charging": {"input_limit_A": 1.33, "set_by": "SY6280AAC, R4 5.1 kohm (6800 / R)", "hours_to_full": "about 5 to 9, simulated"},
     "protection": "Per cell: XB5352A (C154943) and a 2 A PTC fuse (C18198340)",
     "switch": "C&K KSC641J LFS push button, IP67, with a MAX16054 latch and a DMG1012T MOSFET on the CC line",

@@ -7540,7 +7540,7 @@
 		)
 		(uuid "cea22561-9b5b-4270-808b-1524c0a889d9")
 	)
-	(text "U7 turns Q1 on above 10.6 V and off below 9.9 V, so the\nlight never gets the 5 V that comes before the 12 V. C17\nand C19 turn Q1 on slowly, to limit the surge into the light."
+	(text "U7 turns Q1 on above 10.6 V and off below 9.9 V, so the\nlight never gets the 5 V that comes before the 12 V. C17\nand C19 turn Q1 on slowly, to limit the surge into the light.\nR18 gives U7 the current it needs before it switches."
 		(exclude_from_sim no)
 		(at 220 247 0)
 		(effects
@@ -7779,6 +7779,16 @@
 		)
 		(uuid "18cf18e2-3133-4cda-b308-b17b5b0a4461")
 	)
+	(label "VBUS_PD"
+		(at 279.4 236.22 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1b25f00d-577f-4cf7-8b8d-13e294f2aed6")
+	)
 	(label "VBAT"
 		(at 375.92 223.52 0)
 		(effects
@@ -7858,6 +7868,16 @@
 			(justify right bottom)
 		)
 		(uuid "2cdf38dd-36e6-4690-ab69-017826d2e75e")
+	)
+	(label "SENSE_K"
+		(at 287.02 236.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2d812055-3295-4832-8626-8c433a2d33f3")
 	)
 	(label "CELL_A+"
 		(at 46.99 205.74 180)
@@ -13066,6 +13086,118 @@
 			(project "powerOnly"
 				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
 					(reference "R2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 283.21 236.22 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "77614b07-a70a-44c9-afb6-4b9cd63fa454")
+		(property "Reference" "R18"
+			(at 283.21 233.62 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 283.21 238.82 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 283.21 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 283.21 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 283.21 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17414"
+			(at 283.21 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1002T5E"
+			(at 283.21 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 283.21 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "71cb9508-669a-41da-b2b7-cdca231d196d")
+		)
+		(pin "2"
+			(uuid "9d97b68b-45ba-4e84-96c7-1b3ccfddae88")
+		)
+		(instances
+			(project "powerOnly"
+				(path "/001c6d3e-3385-4cb4-afec-7e9e42456deb"
+					(reference "R18")
 					(unit 1)
 				)
 			)

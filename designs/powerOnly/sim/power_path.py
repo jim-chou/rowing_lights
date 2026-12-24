@@ -19,7 +19,7 @@ import json
 import os
 import sys
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -63,6 +63,7 @@ R15 out sense 1meg
 X7 sense k 0 TLV431_GEN VR={vr}
 R16 pd gate 100k
 R17 gate k 100k
+R18 pd k 10k
 C19 pd gate 100n
 C17 gate out 10n
 XQ gate pd out AO3401A_GEN
