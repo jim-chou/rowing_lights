@@ -67,7 +67,7 @@ This file is the index of the review summaries. Each design keeps its own summar
 | d18650 design | [designs/d18650/review/REVIEWS.md](designs/d18650/review/REVIEWS.md) | `designs/d18650/review/d18650 Design Review Summary.pdf` | Architecture decisions (DA-), layout and power paths (DL-), fab and assembly (DF-), open questions (DO-), before ordering (BO-2) |
 | RowKraft (reverse engineered) | [designs/RowKraft/review/REVIEWS.md](designs/RowKraft/review/REVIEWS.md) | `designs/RowKraft/review/RowKraft Design Review Summary.pdf` | Review findings (RR-), other work (RX-) |
 | updatedSimple | [designs/updatedSimple/review/REVIEWS.md](designs/updatedSimple/review/REVIEWS.md) | `designs/updatedSimple/review/updatedSimple Design Review Summary.pdf` | Review (UR-) and other work (UX-) |
-| powerOnly | [designs/powerOnly/review/REVIEWS.md](designs/powerOnly/review/REVIEWS.md) | `designs/powerOnly/review/powerOnly Design Review Summary.pdf` | Review (POR-) and other work (POX-) |
+| powerOnly (archived 2026-12-24, no further work) | [designs/powerOnly/review/REVIEWS.md](designs/powerOnly/review/REVIEWS.md) | `designs/powerOnly/review/powerOnly Design Review Summary.pdf` | Review (POR-) and other work (POX-) |
 | All designs | [common/SharedReviewSummary.md](common/SharedReviewSummary.md) | `common/Shared Review Summary.pdf` | Enclosure and optics studies (CS-), cost model (CM-), first-board tests (BO-3), how each AI model did on reviews |
 
 The full review documents each summary draws on are in the same `review/` folders and in `common/enclosure/`. So are the outside reviews of each design and the responses to them; `common/antigravity_review.md` and `common/fable_review.md` list them.

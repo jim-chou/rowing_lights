@@ -13,7 +13,7 @@ tables make which kit. The script only writes files: it orders nothing and fills
 Examples:
   python common/fab/order_lists.py build
   python common/fab/order_lists.py check --only-missing
-  python common/fab/order_lists.py order d18650_finish=10 poweronly_bare=2 --spare 10
+  python common/fab/order_lists.py order d18650_finish=10 d18650_bare=2 --spare 10
 """
 import argparse
 import os

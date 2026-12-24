@@ -19,13 +19,14 @@ does that exploring once, in plain code, and writes into --out:
 The reviewer is told to read each board's netlist.md instead of the .kicad_sch, to search the .kicad_pcb instead
 of opening it, to compare with earlier reviews only through <reviewer>_findings_index.md (one line per finding),
 and to give the report as its final answer (agy_run.py --out saves it). It prints the agy_run.py command to start it.
-The archived preliminary design is refused. KiCad 10 is found through KICAD_BIN (default C:\\Program Files\\KiCad\\10.0\\bin).
+The archived designs (preliminary, powerOnly) are refused. KiCad 10 is found through KICAD_BIN (default C:\\Program Files\\KiCad\\10.0\\bin).
 """
 import argparse
 import os
 import sys
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
+ARCHIVED = {"preliminary", "powerOnly"}
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -34,7 +35,7 @@ class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefa
 
 def _parse_args(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, epilog=f"Version: {VERSION}", formatter_class=_HelpFormatter)
-    ap.add_argument("design", help="folder name under designs/ (not preliminary)")
+    ap.add_argument("design", help="folder name under designs/ (not an archived one)")
     ap.add_argument("--out", required=True, metavar="FOLDER", help="folder for brief.md and evidence/ (outside the repository)")
     ap.add_argument("--reviewer", default="antigravity", choices=["antigravity", "fable"], help="whose findings index and numbering")
     ap.add_argument("--since", metavar="COMMIT", help="review only what changed since this commit, or \"last\" for the commit of the reviewer's newest review (adds changes_since.txt)")
@@ -157,8 +158,8 @@ def _size(p):
 def main(rec):
     a = _ARGS
     design = a.design
-    if design == "preliminary":
-        sys.exit("The preliminary design is archived: no reviews of it (AGENTS.md).")
+    if design in ARCHIVED:
+        sys.exit(f"The {design} design is archived: no reviews of it (AGENTS.md).")
     ddir = ROOT / "designs" / design
     if not ddir.is_dir():
         sys.exit(f"No design folder {ddir}")
