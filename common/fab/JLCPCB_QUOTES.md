@@ -1,6 +1,6 @@
 # JLCPCB quotes, and the costs and report after one
 
-How to get a JLCPCB quote for a board, and what to update afterwards. This was part of `AGENTS.md` until 2026-12-14; it moved here to keep that file under the 24,000 bytes that Antigravity loads. `AGENTS.md`, "JLCPCB quotes", keeps the rules that apply to every fab job. Read this file before a quote, a cart request, or any change to `gerbers.zip`, `bom.csv` or `cpl.csv`.
+How to get a JLCPCB quote for a board, and what to update afterwards. This was part of `AGENTS.md` until 2026-12-14; it moved here to keep that file under the 24,000 bytes that Antigravity loads. `AGENTS.md`, "JLCPCB quotes", keeps the rules that apply to every fab job. Read this file before a quote, a cart request, or any change to the gerbers, `bom.csv` or `cpl.csv`.
 
 ## JLCPCB quotes
 
@@ -10,7 +10,7 @@ Use the website, in the built-in browser pane (the `mcp__Claude_Browser__*` tool
 
 | File | Source | Notes |
 | --- | --- | --- |
-| `gerbers.zip` | `kicad-cli` (below) | Names inside the zip: `boatlight-F_Cu.gbr`, ..., `boatlight-PTH.drl`, `boatlight-NPTH.drl`, `boatlight-job.gbrjob` |
+| `<design>_<board>_gerbers.zip`, for example `d18650_combined_gerbers.zip` | `kicad-cli` (below) | Each board's file has its own name, made from its folder by `common/fab/gerbers_name.py` (run it to list them all), because JLCPCB names a cart entry after the uploaded file. Until 2026-12-24 every board's file was called `gerbers.zip`: that is what the older quotes, reviews and commits mean, and the archived boards' files keep that name. Names inside the zip: `boatlight-F_Cu.gbr`, ..., `boatlight-PTH.drl`, `boatlight-NPTH.drl`, `boatlight-job.gbrjob` |
 | `bom.csv` | Built from the schematic | Columns `Comment, Designator, Footprint, JLCPCB Part #, MPN`. Part numbers and MPNs must match the schematic's `LCSC` and `MPN` fields. The Comment column is plain descriptive text kept in this file (for example "Red LED, cell reversed", "10 ohm resistor"); keep it when you rebuild the file |
 | `cpl.csv` | Hand-corrected | Rotations were corrected by hand against JLCPCB's preview. **Never re-export it from KiCad.** If a part moves, edit only that row. **A bottom-side part turned by +d in KiCad needs −d here**; a top-side part turns the same way in both (checked against every bottom part that JLCPCB's preview had confirmed, 2026-12-11) **When an LED or other polarized part is swapped, its rows may need a half turn even though the board is unchanged**, because library footprints differ between parts (two of OSRAM's 2835 whites are opposite ways round, 2026-12-15). Where the preview draws no body for the part, compare the pads in its library footprint (`https://easyeda.com/api/products/<LCSC>/components?version=6.4.19.5`, the `PAD` shapes and the symbol's pin names) with a part the preview has confirmed |
 | `quote.md` | Hand-written | Date and time, options, every line item, and what changed since |
@@ -23,18 +23,19 @@ Use the website, in the built-in browser pane (the `mcp__Claude_Browser__*` tool
 
 `kicad-cli` is `C:/Program Files/KiCad/10.0/bin/kicad-cli.exe`. The origin options keep the gerbers in the same frame as cpl.csv; without them the d18650 copper lands 40, 15 mm off the parts. Zip the 12 files flat, with the names above. To see what changed, compare with the old zip after dropping the date and generator lines.
 
-`common/fab/fab_outputs.py <board folder>` does all of that, plus the two renders, from a copy (about 15 s). It is the only right way for a board that prints `${BOARD_COMMIT}`, which so far are `updatedSimple/bow`, `updatedSimple/bow_smt` and `d18650/combined`. It fills that variable with the last commit that changed the board, schematic, `bom.csv` or `cpl.csv`, and writes the hash to `fab/jlcpcb/board_commit.txt`. Plotted without the script, the board prints the variable's default, `main`. So after such a change: commit it, run the script, commit its outputs. It refuses while a design file has uncommitted changes (`--allow-dirty` makes a preview with the default), and `--check` reports a stale stamp. kicad-cli 10 makes renders 24 px smaller than `-w`/`-h` ask for; the script allows for that. It writes the renders named by `top` and `bottom` in `board.json`'s `renders` (d18650: `boatlight_starboard.png` and `boatlight_port.png`). KiCad does not fill text variables inside a barcode, so the script also writes the hash into any QR code whose text holds `${BOARD_COMMIT}` (the commit QR codes on both updatedSimple boards and on d18650's port face), on its copy, with KiCad's Python.
+`common/fab/fab_outputs.py <board folder>` does all of that, plus the two renders, from a copy (about 15 s). It also gives the zip its name. It is the only right way for a board that prints `${BOARD_COMMIT}`, which so far are `updatedSimple/bow`, `updatedSimple/bow_smt` and `d18650/combined`. It fills that variable with the last commit that changed the board, schematic, `bom.csv` or `cpl.csv`, and writes the hash to `fab/jlcpcb/board_commit.txt`. Plotted without the script, the board prints the variable's default, `main`. So after such a change: commit it, run the script, commit its outputs. It refuses while a design file has uncommitted changes (`--allow-dirty` makes a preview with the default), and `--check` reports a stale stamp. kicad-cli 10 makes renders 24 px smaller than `-w`/`-h` ask for; the script allows for that. It writes the renders named by `top` and `bottom` in `board.json`'s `renders` (d18650: `boatlight_starboard.png` and `boatlight_port.png`). KiCad does not fill text variables inside a barcode, so the script also writes the hash into any QR code whose text holds `${BOARD_COMMIT}` (the commit QR codes on both updatedSimple boards and on d18650's port face), on its copy, with KiCad's Python.
 
 Before uploading, run `python common/fab/fab_check.py <design>`: it compares `bom.csv`, `cpl.csv` and the gerbers' commit with the board and netlist. It also checks, without network access, that every IC, connector and polarized part is turned and placed right: it lays the pads of JLCPCB's library footprint on the board as `cpl.csv` says and compares them by number. The footprints are in `common/fab/jlc_footprints.json`. "Rotation not confirmed" means the part, or the part on that footprint, is not in that file: look at it in JLCPCB's preview and add it to `seen` with the evidence, or add its pad numbers and coordinates to `pads` (only those; the library file itself is not ours to commit; ask before fetching one). Resistors, plain capacitors, inductors, fuses, thermistors and switches are not checked for rotation. (On powerOnly, 2026-12-18, three ICs and a socket were turned wrongly with every other check clean.) A difference that is meant goes in the board's `fab/jlcpcb/fab_check.json` with the reason.
 
 **Uploading.** The page has file inputs only. Serve the three files locally and hand them to the inputs from inside the page:
 
-1. Start `common/fab/serve_fab.py <fab/jlcpcb folder>` in the background. It serves only those three files, on 127.0.0.1:8765, and only to `https://cart.jlcpcb.com`.
-2. Open `https://cart.jlcpcb.com/quote` and upload the gerbers with the JavaScript tool:
+1. Start `common/fab/serve_fab.py <fab/jlcpcb folder>` in the background. It serves only those three files, on 127.0.0.1:8765, and only to `https://cart.jlcpcb.com`, and prints their addresses.
+2. Open `https://cart.jlcpcb.com/quote` and upload the gerbers with the JavaScript tool (`name` is the board's own file name, as the server printed it):
 
-       const b=await (await fetch('http://127.0.0.1:8765/gerbers.zip')).blob();
+       const name='d18650_combined_gerbers.zip';
+       const b=await (await fetch('http://127.0.0.1:8765/'+name)).blob();
        const inp=document.querySelector('input[type=file]');
-       const dt=new DataTransfer(); dt.items.add(new File([b],'boatlight_d18650_gerbers.zip',{type:'application/zip'}));
+       const dt=new DataTransfer(); dt.items.add(new File([b],name,{type:'application/zip'}));
        inp.files=dt.files; inp.dispatchEvent(new Event('change',{bubbles:true}));
 
    Wait for "Detected 2 layer" in the page text. Check "My Account" is shown (signed in).
@@ -52,7 +53,7 @@ Previous totals (d18650 combined, 10 boards): $278.52 on 2026-12-09 11:25, $278.
 **Cart** (only when the user asks; done 2026-12-10, and on 2026-12-24 for five boards). The saved draft reopens from its `smt-order` address; check its total and that every BOM line is still ticked.
 
 - **JLCONE**, JLCPCB's desktop app, shows the same order form, prices and cart as the website; the user asked for it on 2026-12-24. Under screen control the mouse wheel does nothing in it: drag the scroll bar. SAVE TO CART takes about half a minute. Never press Secure Checkout.
-- **Names in the cart:** an entry is named after the uploaded gerber file, and every board's file here is `gerbers.zip`. When several boards go into the cart, upload a copy named after the board (`d18650_gerbers.zip`), check that it is identical to the committed file, and tell the user that it is a copy.
+- **Names in the cart:** an entry is named after the uploaded gerber file, so upload the committed file under its own name (`d18650_combined_gerbers.zip`). The five entries of 2026-12-24 were uploaded from renamed copies of the old `gerbers.zip` files, so their names differ a little from the files' names now.
 - **J2 on the updatedSimple boards** (C5246813) comes up unticked with quantity 0, like the five lines of d18650 in step 6. Tick it.
 
 - **Customs description:** SAVE TO CART needs one under Product Description. Used: Office Appliance and Accessories / "LED Board - HS Code 853190", which matches the report's tariff heading. "DIY Hobby Circuit Board - HS Code 902300" does not fit: 9023 is for demonstration models unsuitable for other uses, and has no hobby exception.

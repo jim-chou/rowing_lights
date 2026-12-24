@@ -1,6 +1,6 @@
 # JLCPCB: d18650 combined board
 
-**The files in this folder are the ones quoted on 2026-12-23 and 2026-12-24** (the eighth and ninth quotes, below): `gerbers.zip` made from commit 7f2d409, `bom.csv` and `cpl.csv`. Since 2026-12-24 they are also in the JLCPCB cart, 10 boards at $283.67, not ordered. Upload them as they are if the order is entered again.
+**The files in this folder are the ones quoted on 2026-12-23 and 2026-12-24** (the eighth and ninth quotes, below): `d18650_combined_gerbers.zip` (called `gerbers.zip` until later on 2026-12-24, and so in the quotes below) made from commit 7f2d409, `bom.csv` and `cpl.csv`. Since 2026-12-24 they are also in the JLCPCB cart, 10 boards at $283.67, not ordered. Upload them as they are if the order is entered again.
 
 **C23 since 2026-12-23:** changed from 10 µF (C15850) to 22 µF (C98190, the part C14, C21, C22 and C24 already use) (DO-18). `bom.csv` now has four C15850 and five C98190 per board; no part line is added or removed, and `cpl.csv` is the same. DO-18 put the difference at about $0.17 on 10 boards; in the eighth quote the two lines together cost $0.15 more than in the seventh, and the whole parts list one cent less. The gerbers were made again from commit 7f2d409 the same day. Three of their files differ from the b6abaec ones described next (F_Cu, B_Cu, B_Silkscreen): they carry the printed commit, its QR code and the date. Before that printing, the board gave the same gerber and drill files as before the change.
 

@@ -12,7 +12,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.1.1"
+VERSION = "0.2.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -40,6 +40,8 @@ if __name__ == "__main__":
         sys.exit()
 
 import re, uuid, math, subprocess, pcbnew
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gerbers_name import gerbers_name  # noqa: E402
 SYM = '/usr/share/kicad/symbols/'
 FPL = '/usr/share/kicad/footprints/'
 MM = pcbnew.FromMM
@@ -198,7 +200,7 @@ def gtext(kind, t, x, y, layer, size=1.0, mirror=False, hide=False, angle=0):
 
 def check_and_export(kicad_dir, name):
     """DRC, schematic-vs-board net comparison, and exports. Pictures and the schematic PDF go next to the
-    project; gerbers.zip, bom.csv and drc_report.txt go to ../fab."""
+    project; the gerbers (named by gerbers_name.py), bom.csv and drc_report.txt go to ../fab."""
     import csv, collections, zipfile, tempfile, shutil
     pcb, sch = '%s/%s.kicad_pcb' % (kicad_dir, name), '%s/%s.kicad_sch' % (kicad_dir, name)
     fab = os.path.normpath(kicad_dir + '/../fab'); os.makedirs(fab, exist_ok=True)
@@ -211,7 +213,7 @@ def check_and_export(kicad_dir, name):
     run('sch', 'export', 'pdf', '-o', '%s/schematic.pdf' % kicad_dir, sch)
     run('pcb', 'export', 'gerbers', '-o', tmp + '/g/', '-l', 'F.Cu,B.Cu,F.SilkS,B.SilkS,F.Mask,B.Mask,F.Paste,B.Paste,Edge.Cuts', pcb)
     run('pcb', 'export', 'drill', '-o', tmp + '/g/', pcb)
-    with zipfile.ZipFile(fab + '/gerbers.zip', 'w', zipfile.ZIP_DEFLATED) as z:
+    with zipfile.ZipFile(fab + '/' + gerbers_name(kicad_dir), 'w', zipfile.ZIP_DEFLATED) as z:
         for f in sorted(os.listdir(tmp + '/g')): z.write(tmp + '/g/' + f, f)
     run('pcb', 'export', 'svg', '-o', '%s/board_top.svg' % kicad_dir, '-l', 'F.Cu,F.SilkS,F.Fab,Edge.Cuts', '--exclude-drawing-sheet', '--page-size-mode', '2', pcb)
     run('pcb', 'export', 'svg', '-o', '%s/board_bottom.svg' % kicad_dir, '-l', 'B.Cu,B.SilkS,B.Fab,Edge.Cuts', '--mirror', '--exclude-drawing-sheet', '--page-size-mode', '2', pcb)

@@ -46,7 +46,7 @@ Vendors: Arrow, Mouser, YDL Battery, and JLCPCB for the bare boards. Total $186.
 | J1 | 10 | Mill-Max 897-43-004-90-000000: USB-B socket, through hole (Mill-Max 897-43-004-90-000000) | [Arrow](https://www.arrow.com/en/products/897-43-004-90-000000/mill-max) | marketplace offer | 10 | $0.345 | $3.45 | $1.04 (30 %) | 29 | marketplace (Verical) offer, 29 in stock; a fifth of other prices: check before relying on it |
 | SW1 | 10 | Omron V-154-1C25: Omron V-154-1C25 snap switch, roller lever | [Mouser](https://www.mouser.com/ProductDetail/653-V-154-1C25) | 653-V-154-1C25 | 10 | $4.060 | $40.60 | $2.84 (7 %) | 89 |  |
 | BT1 | 10 | YDL Battery YDL603450: LiPo cell 1200 mAh, at most 52 x 34 x 6 mm, protection board, 50 mm leads with a PH 2.0 plug | [YDL Battery](https://ydlbattery.com/products/3-7v-1200mah-603450-lithium-polymer-battery) | YDL603450 | 10 | $2.100 | $21.00 | $8.59 (40.9 %) | in stock | ships from China, freight not included; duty 40.9 %; cut the plug off; protection trip values to confirm (README.md, BT1) |
-| PCB | 10 | Bare board, 2 layers, white mask, HASL (`gerbers.zip`) | [JLCPCB](https://cart.jlcpcb.com/quote) | quote of 2026-12-12 13:05 | 10 | $1.12 | $11.20 | $3.92 (35 %, collected by JLCPCB) | | shipping $24.82 UPS DDP; ordered on its own |
+| PCB | 10 | Bare board, 2 layers, white mask, HASL (`RowKraft_combined_gerbers.zip`) | [JLCPCB](https://cart.jlcpcb.com/quote) | quote of 2026-12-12 13:05 | 10 | $1.12 | $11.20 | $3.92 (35 %, collected by JLCPCB) | | shipping $24.82 UPS DDP; ordered on its own |
 
 **Bow parts** (bow lights only, 5 boards): landed $17.17, $3.43 a board
 
@@ -141,7 +141,7 @@ Vendors: Mouser, YDL Battery, and JLCPCB for the bare boards. Total $202.91 for 
 | J1 | 10 | Mill-Max 897-43-004-90-000000: USB-B socket, through hole (Mill-Max 897-43-004-90-000000) | [Mouser](https://www.mouser.com/ProductDetail/575-8974349) | 575-8974349 | 10 | $1.840 | $18.40 | $5.52 (30 %) | 18,195 |  |
 | SW1 | 10 | Omron V-154-1C25: Omron V-154-1C25 snap switch, roller lever | [Mouser](https://www.mouser.com/ProductDetail/653-V-154-1C25) | 653-V-154-1C25 | 10 | $4.060 | $40.60 | $2.84 (7 %) | 89 |  |
 | BT1 | 10 | YDL Battery YDL603450: LiPo cell 1200 mAh, at most 52 x 34 x 6 mm, protection board, 50 mm leads with a PH 2.0 plug | [YDL Battery](https://ydlbattery.com/products/3-7v-1200mah-603450-lithium-polymer-battery) | YDL603450 | 10 | $2.100 | $21.00 | $8.59 (40.9 %) | in stock | ships from China, freight not included; duty 40.9 %; cut the plug off; protection trip values to confirm (README.md, BT1) |
-| PCB | 10 | Bare board, 2 layers, white mask, HASL (`gerbers.zip`) | [JLCPCB](https://cart.jlcpcb.com/quote) | quote of 2026-12-12 13:05 | 10 | $1.12 | $11.20 | $3.92 (35 %, collected by JLCPCB) | | shipping $24.82 UPS DDP; ordered on its own |
+| PCB | 10 | Bare board, 2 layers, white mask, HASL (`RowKraft_combined_gerbers.zip`) | [JLCPCB](https://cart.jlcpcb.com/quote) | quote of 2026-12-12 13:05 | 10 | $1.12 | $11.20 | $3.92 (35 %, collected by JLCPCB) | | shipping $24.82 UPS DDP; ordered on its own |
 
 **Bow parts** (bow lights only, 5 boards): landed $17.17, $3.43 a board
 

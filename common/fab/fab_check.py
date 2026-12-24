@@ -18,7 +18,8 @@ For every designs/<design>/<board>/ with a kicad/netlist.md and a fab/jlcpcb/ fo
               reported as not confirmed: look at it in the preview, then add it to the file
   optics      board.json's optics.leds, the LED positions the brightness models read, against cpl.csv
   gerbers     fab/jlcpcb/board_commit.txt against the last commit that changed a design file
-              (the same rule as fab_outputs.py --check)
+              (the same rule as fab_outputs.py --check), and the zip's name: fab/jlcpcb/ holds one zip, called
+              <design>_<board>_gerbers.zip (gerbers_name.py)
 
 Values are NOT compared. The frame of cpl.csv (the sheet's or the drill/place origin's) is found per board: the one that fits more parts.
 
@@ -36,7 +37,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -68,6 +69,7 @@ import subprocess  # noqa: E402
 from pathlib import Path  # noqa: E402
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gerbers_name import gerbers_name  # noqa: E402
 from variant_check import natkey, parse_footprints  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -287,6 +289,12 @@ def check_stamp(board: Path, pcb: Path) -> list[str]:
     return msgs
 
 
+def check_zip(board: Path) -> list[str]:
+    want, got = gerbers_name(board), sorted(p.name for p in (board / "fab" / "jlcpcb").glob("*.zip"))
+    msgs = [] if want in got else [f"gerbers: no {want} in fab/jlcpcb/"]
+    return msgs + [f"gerbers: {n} in fab/jlcpcb/, expected only {want}" for n in got if n != want]
+
+
 def check_board(board: Path, tol: float, data: dict, build: str = "") -> tuple[list[str], list[str], list[str]]:
     """(new differences, known ones, fitted parts with no LCSC number in the schematic) of one board folder, or of one
     build's files in fab/jlcpcb/<build>/."""
@@ -301,6 +309,7 @@ def check_board(board: Path, tol: float, data: dict, build: str = "") -> tuple[l
     msgs += check_cpl(text, cpl, fitted, tol, lcsc, data)
     if not build:
         msgs += check_optics(board, cpl)
+        msgs += check_zip(board)
         msgs += check_stamp(board, pcb)
     kfile = jlc / "fab_check.json"
     known = json.loads(kfile.read_text(encoding="utf-8"))["known"] if kfile.exists() else {}
