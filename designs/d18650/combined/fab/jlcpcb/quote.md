@@ -1,8 +1,10 @@
 # JLCPCB: d18650 combined board
 
-**C23 since 2026-12-23:** changed from 10 µF (C15850) to 22 µF (C98190, the part C14, C21, C22 and C24 already use), after the quotes below (DO-18). `bom.csv` now has four C15850 and five C98190 per board; no part line is added or removed, and `cpl.csv` is the same. DO-18 put the difference at about $0.17 on 10 boards. Not quoted yet: quote again from the present files before an order. The gerbers in this folder were made again from commit 7f2d409 on 2026-12-23. Three of their files differ from the b6abaec ones described next (F_Cu, B_Cu, B_Silkscreen): they carry the printed commit, its QR code and the date. Before that printing, the board gave the same gerber and drill files as before the change.
+**The files in this folder are the ones quoted on 2026-12-23** (the eighth quote, below): `gerbers.zip` made from commit 7f2d409, `bom.csv` and `cpl.csv`. Upload them as they are for an order.
 
-**Gerbers since 2026-12-21 (silkscreen cleanup):** made again from commit b6abaec, with the printing tidied on both faces. Only the two silkscreen layers changed; copper, mask, paste, outline and holes are the same, and so are `bom.csv` and `cpl.csv`. The files quoted below are older. The price should not change, so the board was not quoted again: upload the gerbers in this folder for an order.
+**C23 since 2026-12-23:** changed from 10 µF (C15850) to 22 µF (C98190, the part C14, C21, C22 and C24 already use) (DO-18). `bom.csv` now has four C15850 and five C98190 per board; no part line is added or removed, and `cpl.csv` is the same. DO-18 put the difference at about $0.17 on 10 boards; in the eighth quote the two lines together cost $0.15 more than in the seventh, and the whole parts list one cent less. The gerbers were made again from commit 7f2d409 the same day. Three of their files differ from the b6abaec ones described next (F_Cu, B_Cu, B_Silkscreen): they carry the printed commit, its QR code and the date. Before that printing, the board gave the same gerber and drill files as before the change.
+
+**Gerbers since 2026-12-21 (silkscreen cleanup):** made again from commit b6abaec, with the printing tidied on both faces (DL-30). Only the two silkscreen layers changed; copper, mask, paste, outline and holes are the same, and so are `bom.csv` and `cpl.csv`. Not quoted on their own: the eighth quote is the first with this printing.
 
 ## Order notes (not sent yet)
 
@@ -17,6 +19,34 @@
 **Soldering order (DF-11).**
 
 > J1 and J2 (C3197666, bottom side) have shell legs 2.10 mm long, so they stick out about 0.5 mm on the top side, where J2's legs stand around the push button SW1 and the cell holder BT1 (C2988620) is also fitted. Which side do you solder first? Will the legs keep the stencil off the board, and does BT1 need glue, a fixture or hand soldering? Please confirm any extra cost.
+
+## Online quote, 2026-12-23 (eighth quote)
+
+**Status:** JLCPCB's website, signed in, same options as before: 10 boards, white mask, black silkscreen, lead-free HASL, 1.6 mm, 1 oz, tented vias, Standard PCBA on both sides. Not saved to the cart. Files: `gerbers.zip` (stamped 7f2d409, committed in bcee268), `bom.csv` (7f2d409) and `cpl.csv` (unchanged since 1ea9854) from this folder.
+
+**Changed since the seventh quote:**
+
+- C23 is 22 µF (C98190) instead of 10 µF (C15850) (DO-18). Each board now has four C15850 and five C98190; the number of part numbers is the same.
+- The silkscreen was tidied on both faces on 2026-12-21 (DL-30), and the board carries its commit, a QR code of it and the date in copper and silkscreen. No copper track, pad, hole or outline changed.
+
+JLCPCB read the gerbers as a 2-layer board of 109 × 55 mm and matched all 44 BOM lines (129 parts, 42 part numbers). The same five lines came up unticked and were ticked. Every line's cost is in `quote_lines.json`; they add up to the $128.63 below. The 10 µF line went from $1.32 to $1.10 and the 22 µF line from $1.75 to $2.12, $0.15 more together; small moves on other lines bring the parts to one cent less than before.
+
+**Placement preview:** both sides looked at, the whole board and at a middle zoom. Every part sits on its pads and is turned as in the seventh quote's preview, C23 included. D29, D30, Q10 and U1 were not zoomed in on again: `cpl.csv` is the file whose check on 2026-12-17 found all four right. No change to `cpl.csv`.
+
+| Item | Price | Change |
+| --- | --- | --- |
+| **PCB (10 boards)** | **$13.00** | none |
+| **Assembly (10 boards)** | **$269.99** | -$0.01 |
+| Setup fee | $51.50 | |
+| Stencil | $16.54 | |
+| Components (42 items, with JLCPCB's spares) | $128.63 | -$0.01 |
+| Feeders loading fee ($1.55 × 42) | $65.10 | |
+| SMT assembly | $7.10 | (363 joints) |
+| Packaging | $0.52 | |
+| Special components fee | $0.60 | |
+| **Total before shipping** | **$282.99** ($28.30 per board) | -$0.01 |
+
+The PCB price is an engineering fee of $4.00, $1.50 for the surface finish and $7.50 for the boards. Build time PCB 24 hours at no charge, assembly 3-4 days ($49.63 more for 2-3 days). Weight 1.73 kg. Shipping was shown as $25.68 by UPS Express Saver with duties paid; it is not in the total and the cost model works out its own. Not included: conformal coating (about $38, priced in the fifth quote), soldering the sockets' shell legs by hand (order note above), and SW3 and J5, bought and fitted by hand: $4.06 and $0.98 at DigiKey for 10 on 2026-12-17, $5.04 a board before tax, plus two M3 screws and nuts for SW3.
 
 ## Online quote, 2026-12-17 (seventh quote)
 
