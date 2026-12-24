@@ -33,7 +33,7 @@ Left, the USB face: the power button is at the top left, close to the top edge a
 | Protection | One XB5352A protector (U2, U3) and one 2 A resettable fuse (F1, F2) per cell | A shorted or empty cell cannot draw freely on the other one |
 | Charger and 12 V | IP5356M power-bank chip (U1) | Turns off cleanly at 3.0 V. Charges from 0 to 45 °C, sensed between the cells (TH1) |
 | Asking for 12 V | CH224A USB PD trigger (U4) | Stands in for the phone or laptop that a power bank expects |
-| Output switch | TLV431 (U7) and AO3401A (Q1) | Passes the supply to the light above 10.6 V and cuts it below 9.9 V, so the light never sees the 5 V a power bank starts at |
+| Output switch | TLV431 (U7) and AO3401A (Q1) | Passes the supply to the light above 10.6 V and cuts it below 9.9 V, so the light never sees the 5 V a power bank starts at. R18 (10k) gives U7 the current it needs to switch cleanly |
 | USB input limit | SY6280 (U6), about 1.3 A | Keeps a weak charger from being overloaded |
 | Switch | C&K KSC641J push button (SW1), IP67, with a MAX16054 latch (U5) and a DMG1012T MOSFET (Q2) | The button "plugs in" and "unplugs" the trigger chip. The light is always off after cells are fitted. About 14 mm of finger room in the tube, calculated |
 | Charge gauge | Four yellow LEDs (D2 to D5) at the top edge | Lit while charging and while the light is on |
@@ -101,7 +101,7 @@ Economic assembly stops at 30 boards an order, so the figures for 50 and 100 use
 
 | Boats (one board each) | 5 | 10 | 20 | 50 | 100 |
 | --- | --- | --- | --- | --- | --- |
-| Delivered cost per boat | $61.07 | $44.65 | $36.59 | $32.93 | $30.63 |
+| Delivered cost per boat | $61.08 | $44.65 | $36.60 | $32.94 | $30.64 |
 
 These figures add the two-cell holder ($5.62, Digi-Key), two NCR18650GA cells ($3.94 each, Li-ion Wholesale) and estimated shipping, duty, brokerage and sales tax. **The 12 V light, its cable and the cable's seal are not included**, so these totals cannot be compared with the price of a complete pair of lights.
 

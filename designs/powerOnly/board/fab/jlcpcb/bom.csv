@@ -17,7 +17,7 @@
 "DMG1012T N-channel MOSFET, 20 V, SOT-523","Q2","SOT-523","C20512"
 "2.2 ohm resistor 0805","R1","R_0805_2012Metric","C17521"
 "0.33 ohm 1 W resistor 2512 1%","R2","R_2512_6332Metric","C25468"
-"10k resistor 0805 1%","R3,R14","R_0805_2012Metric","C17414"
+"10k resistor 0805 1%","R3,R14,R18","R_0805_2012Metric","C17414"
 "5.1k resistor 0805 1%","R4,R5,R6","R_0805_2012Metric","C27834"
 "15k resistor 0805 1%","R7","R_0805_2012Metric","C17475"
 "100 ohm resistor 0805 1%","R8,R11","R_0805_2012Metric","C17408"

@@ -30,7 +30,7 @@ DigiKey status, stock and prices were looked up on 2026-12-23 (`digikey_check.js
 | `us_bow_finish` | updatedSimple bow | finish a JLCPCB board | current | 2 | 2 | 1 | $8.26 | $6.84 |
 | `us_bow_bare` | updatedSimple bow | bare board | current | 16 | 33 | 2 | $16.57 | $12.68 |
 | `poweronly_finish` | powerOnly | finish a JLCPCB board | current | 3 | 4 | 1 | $24.70 | $7.50 |
-| `poweronly_bare` | powerOnly | bare board | current | 34 | 68 | 5 | $47.92 | $22.34 |
+| `poweronly_bare` | powerOnly | bare board | current | 34 | 69 | 5 | $48.02 | $22.34 |
 
 A kit marked proposed goes with a JLCPCB list that does not exist yet (see the review rows its text names).
 

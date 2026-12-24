@@ -1,6 +1,6 @@
 ## Assembly
 
-One board, rev B, quoted at JLCPCB on 2026-12-19 with Economic assembly, parts on the USB face (top) only. JLCPCB fits 69 parts, J4 and SW1 included. It leaves off the cell holder BT1, which goes on the battery face, and everything off the board. TP1 is a bare test pad with no part.
+One board, rev B, quoted at JLCPCB on 2026-12-19 with Economic assembly, parts on the USB face (top) only. JLCPCB fits 70 parts, J4 and SW1 included; R18 was added on 2026-12-24, after the quote. It leaves off the cell holder BT1, which goes on the battery face, and everything off the board. TP1 is a bare test pad with no part.
 
 ### Finishing a board assembled by JLCPCB
 
@@ -47,7 +47,7 @@ All parts go on the USB face except BT1. The cells and the cable parts are in th
 | Q2 | 1 | N-channel MOSFET, 20 V, SOT-523 | Diodes DMG1012T-7 | [DMG1012T-7DICT-ND](https://www.digikey.com/en/products/detail/diodes-incorporated/DMG1012T-7/2174582) |
 | R1 | 1 | 2.2 ohm 1% 0805 | Stackpole RMCF0805FT2R20 | [RMCF0805FT2R20CT-ND](https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF0805FT2R20/1760344), equivalent of UNI-ROYAL 0805W8F220KT5E |
 | R2 | 1 | 0.33 ohm 1% 1 W 2512 | Vishay Dale WSL2512R3300FEA | [WSLG-.33CT-ND](https://www.digikey.com/en/products/detail/vishay-dale/WSL2512R3300FEA/712579), equivalent of UNI-ROYAL 25121WF330LT4E |
-| R3 R14 | 2 | 10k 1% 0805 | Stackpole RMCF0805FT10K0 | [RMCF0805FT10K0CT-ND](https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF0805FT10K0/1760676) |
+| R3 R14 R18 | 3 | 10k 1% 0805 | Stackpole RMCF0805FT10K0 | [RMCF0805FT10K0CT-ND](https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF0805FT10K0/1760676) |
 | R4 R5 R6 | 3 | 5.1k 1% 0805 | Stackpole RMCF0805FT5K10 | [RMCF0805FT5K10CT-ND](https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF0805FT5K10/1760394) |
 | R7 | 1 | 15k 1% 0805 | Stackpole RMCF0805FT15K0 | [RMCF0805FT15K0CT-ND](https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF0805FT15K0/1760487) |
 | R8 R11 | 2 | 100 ohm 1% 0805 | Stackpole RMCF0805FT100R | [RMCF0805FT100RCT-ND](https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF0805FT100R/1760711) |
