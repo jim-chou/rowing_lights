@@ -1,0 +1,22 @@
+{
+  "known": {
+    "bom J5:": "USB-B socket, fitted by hand after assembly, off the JLCPCB files as on bowstern_smt (UX-24); DF-12",
+    "bom SW3:": "lever switch, fitted by hand with two M3 screws after assembly; DF-12",
+    "cpl J1: +0.00, +1.10 mm": "JLCPCB's model has its reference point 1.1 mm from KiCad's; checked in JLCPCB's preview (DF-8)",
+    "cpl J2: +0.00, +1.10 mm": "JLCPCB's model has its reference point 1.1 mm from KiCad's; checked in JLCPCB's preview (DF-8)",
+    "bom BT1:": "on the cell face, which this one-sided list leaves out: fitted by hand (quote.md, \"Economic, port face only\")",
+    "bom C3:": "on the cell face, which this one-sided list leaves out: fitted by hand (quote.md, \"Economic, port face only\")",
+    "bom D1:": "on the cell face, which this one-sided list leaves out: fitted by hand (quote.md, \"Economic, port face only\")",
+    "bom D2:": "on the cell face, which this one-sided list leaves out: fitted by hand (quote.md, \"Economic, port face only\")",
+    "bom D3:": "on the cell face, which this one-sided list leaves out: fitted by hand (quote.md, \"Economic, port face only\")",
+    "bom D20:": "on the cell face, which this one-sided list leaves out: fitted by hand (quote.md, \"Economic, port face only\")",
+    "bom D21:": "on the cell face, which this one-sided list leaves out: fitted by hand (quote.md, \"Economic, port face only\")",
+    "bom D22:": "on the cell face, which this one-sided list leaves out: fitted by hand (quote.md, \"Economic, port face only\")",
+    "bom D23:": "on the cell face, which this one-sided list leaves out: fitted by hand (quote.md, \"Economic, port face only\")",
+    "bom D33:": "on the cell face, which this one-sided list leaves out: fitted by hand (quote.md, \"Economic, port face only\")",
+    "bom J3:": "on the cell face, which this one-sided list leaves out: fitted by hand (quote.md, \"Economic, port face only\")",
+    "bom SW1:": "on the cell face, which this one-sided list leaves out: fitted by hand (quote.md, \"Economic, port face only\")",
+    "bom TH1:": "on the cell face, which this one-sided list leaves out: fitted by hand (quote.md, \"Economic, port face only\")",
+    "bom U2:": "on the cell face, which this one-sided list leaves out: fitted by hand (quote.md, \"Economic, port face only\")"
+  }
+}
