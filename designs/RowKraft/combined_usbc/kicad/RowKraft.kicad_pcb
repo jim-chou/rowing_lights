@@ -15021,7 +15021,7 @@
 		)
 	)
 	(gr_text "Bow light: this side to"
-		(at 140.7 147.4 0)
+		(at 127.5 103.5 0)
 		(layer "F.SilkS")
 		(uuid "8f622bdd-ce8c-4f66-ab1b-68943ebab1d8")
 		(effects
@@ -15065,7 +15065,7 @@
 		)
 	)
 	(gr_text "PORT"
-		(at 140.7 153.1 0)
+		(at 127.5 107.9 0)
 		(layer "F.SilkS")
 		(uuid "bb735270-fb11-48de-9759-960567a8cfa9")
 		(effects
