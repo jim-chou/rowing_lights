@@ -38,8 +38,8 @@ One column per build. Each parts list has a row for every part on its board; a p
   | Job | Through-hole | Surface-mount |
   |---|---|---|
   | Charger input and output capacitors | C1, C2: 10 uF 25 V electrolytic, Rubycon 25TWL10MEFC5X11 | C101, C102: 10 uF 25 V X5R 0805, Samsung CL21A106KAYNNNE (US: Murata GRM21BR61E106KA73L) |
-  | Green (battery face) ballast | R1: 47 ohm axial (stern 8.25 ohm) | R101: 47 ohm 1206, YAGEO RC1206FR-0747RL (stern 8.25 ohm, RC1206FR-078R25L) |
-  | Red (USB face) ballast | R2: 33 ohm axial (stern 8.25 ohm) | R102: 33 ohm 1206, YAGEO RC1206FR-0733RL (stern 8.25 ohm, RC1206FR-078R25L) |
+  | Green (battery face) ballast | R1: 47 ohm axial (stern 8.25 ohm) | R101: 47 ohm 1206, 0.5 W 1%, UNI-ROYAL HP06W2F470JT5E (US: YAGEO RC1206FR-7W47RL) (stern 8.25 ohm, RC1206FR-078R25L) |
+  | Red (USB face) ballast | R2: 33 ohm axial (stern 8.25 ohm) | R102: 33 ohm 1206, 0.75 W 5%, YAGEO SR1206JR-7T33RL (US: Rohm ESR18EZPJ330) (stern 8.25 ohm, RC1206FR-078R25L) |
   | Charge LED resistor | R3: 3.3 kohm axial | R103: 2.0 kohm 0805, the same part as R104 |
   | Charge LED (yellow) | D13: 3 mm, Everlight 204-10UYD/S530-A3-L, on end at the top edge | D113: 0805, Hubei KENTO KT-0805Y, flat on the board (US: Lite-On LTST-C170KSKT) |
   | Charger PROG | R4: 2.0 kohm axial | R104: 2.0 kohm 0805 |
@@ -135,6 +135,8 @@ Choices and things to check:
 
 ## Silkscreen
 The RowKraft name and copyright are not on this board: the "RowKraft", "Beacon", "LLC", "rowkraft.com" and "(c)2012" text copied from the photos was removed on 2026-12-12, at the user's request. The USB face's empty middle now reads "Reverse-Engineered from RowKraft Beacon and Water Buffalo lights". The functional labels (Green, Red, On: Charging, Off: Complete) stay. The board's stackup (Board Setup) gives white solder mask, black silkscreen and lead-free HASL, as on the original and in the JLCPCB quote, so the 3D view and the gerber job file show them.
+
+On `combined_usbc` (user, 2026-12-24) the text in the USB face's middle reads "Based on RowKraft Beacon and Water Buffalo lights"; `combined` still has the older wording. Each face of `combined_usbc` also has a large side label and a BOW arrow, bigger than on the other boards: PORT (5.4 mm) and BOW (5 mm) along the bottom of the USB face, STARBOARD (2.35 mm) and BOW (3.9 mm) on the battery face, between the switch and the cell, where the fitted cell does not cover them. Both arrows point to the long edge at x = 100 (KiCad coordinates), which faces the bow with the USB face to port. "Bow light: this side to" stands in small type above PORT and STARBOARD, because the board also makes a stern light. BOW is Rubik Bold drawn as outlines, so it prints the same on a computer without that font; to change it, delete the group and draw it again.
 
 ## 3D models
 KiCad's installed library has no model for the USB-B socket or the V-size switch (2026-12-12):

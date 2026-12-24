@@ -1,5 +1,7 @@
 # JLCPCB quotes, RowKraft USB-C board (`combined_usbc`)
 
+**Changed after all the quotes below (2026-12-24), not quoted again:** the surface-mount ballasts are higher-power parts, because one shorted LED puts the full cell across its ballast (RR-15): R101 is C2759134 (UNI-ROYAL HP06W2F470JT5E, 47 ohm 1%, 0.5 W) in place of C137268, and R102 is C5759775 (YAGEO SR1206JR-7T33RL, 33 ohm 5%, 0.75 W) in place of C137308, in `bom.csv` and `greens_by_hand/bom.csv`. Both are 1206, so `cpl.csv` is unchanged. The silkscreen has new wording and large PORT, STARBOARD and BOW labels, so the gerbers were made again; copper, mask, paste, outline and holes are the same. Quote the two lists again before an order, and check the stock of both resistors. `ledless/` and `ledless_j1j3/` have neither resistor.
+
 **A third short list, `greens_by_hand/` (2026-12-23, RX-24), quoted the same day (first section below):** the full list without the six green LEDs D1-D6, so that everything JLCPCB fits is on the USB face and Economic assembly can be used: $65.00 for 10. The gerbers did not change: made again from commit b73cb71, the zip came out the same as the one of the silkscreen cleanup.
 
 **Gerbers since 2026-12-21 (silkscreen cleanup):** made again from commit b6abaec, with the printing tidied on both faces. Only the two silkscreen layers changed; copper, mask, paste, outline and holes are the same, and so are `bom.csv` and `cpl.csv`. The quotes of 2026-12-21 below were made with commit a9212cb's gerbers, from before it. The price should not change, so the board was not quoted again: upload the gerbers in this folder for an order.
@@ -58,7 +60,7 @@ Component lines, price (quantity bought): C101/C102 C15850 $0.44 (20), red LEDs 
 
 **Left to fit by hand:** the green LEDs D1-D6 (through-hole, battery face), SW1 and BT1: 8 parts, about 18 joints a board. The board is then a bow light only: a stern light needs white LEDs where JLCPCB has fitted the red ones. `common/orders/kits.md` has the parts (`rowkraft_usbc_greens_by_hand_finish`).
 
-**Before an order:** RR-15 (the surface-mount ballasts' power rating) is still open, and this list has R101 and R102 fitted.
+**Before an order:** quote again. R101 and R102 became higher-power parts on 2026-12-24 (RR-15, fixed), after this quote.
 
 ## 2026-12-21 22:21 to 22:31, all three lists with the new gerbers, 10 boards
 

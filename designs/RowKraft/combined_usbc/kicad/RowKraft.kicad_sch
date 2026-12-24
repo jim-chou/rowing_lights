@@ -9091,7 +9091,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C137308"
+		(property "LCSC" "C5759775"
 			(at 180.34 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -9102,7 +9102,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC1206FR-0733RL"
+		(property "MPN" "SR1206JR-7T33RL"
 			(at 180.34 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -10166,7 +10166,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C137268"
+		(property "LCSC" "C2759134"
 			(at 163.83 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -10177,7 +10177,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC1206FR-0747RL"
+		(property "MPN" "HP06W2F470JT5E"
 			(at 163.83 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -10188,7 +10188,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 163.83 134.62 0)
 			(hide yes)
 			(show_name no)

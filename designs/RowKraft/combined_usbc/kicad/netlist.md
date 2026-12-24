@@ -99,10 +99,10 @@ Net names are as KiCad gives them, without the leading `/` of local labels. A pi
 - **R10** · 5.1k · LCSC C27834 · MPN 0805W8F5101T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`
   - Resistor
   - pins: 1 → VBUS_J3; 2 → GND
-- **R101** · 47R · LCSC C137268 · MPN RC1206FR-0747RL · Manufacturer YAGEO · `Resistor_SMD:R_1206_3216Metric`
+- **R101** · 47R · LCSC C2759134 · MPN HP06W2F470JT5E · Manufacturer UNI-ROYAL · `Resistor_SMD:R_1206_3216Metric`
   - Resistor
   - pins: 1 → VSW; 2 → GRN_A
-- **R102** · 33R · LCSC C137308 · MPN RC1206FR-0733RL · Manufacturer YAGEO · `Resistor_SMD:R_1206_3216Metric`
+- **R102** · 33R · LCSC C5759775 · MPN SR1206JR-7T33RL · Manufacturer YAGEO · `Resistor_SMD:R_1206_3216Metric`
   - Resistor
   - pins: 1 → VSW; 2 → RED_A
 - **R103** · 2k0 · LCSC C17604 · MPN 0805W8F2001T5E · Manufacturer UNI-ROYAL(Uniroyal Elec) · `Resistor_SMD:R_0805_2012Metric`

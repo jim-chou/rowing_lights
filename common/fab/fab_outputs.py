@@ -32,6 +32,13 @@ What it writes, in <board folder>:
   fab/render_usb_face.png        top and bottom renders at the size of the existing pictures (default
   fab/render_battery_face.png    1120 x 2128), or the paths in board.json "renders": "top" and "bottom"
                                  (or "usb_face" and "battery_face", the names on the updatedSimple boards)
+  the renders of each build      every entry of board.json "builds" that has "renders" and a "bom" gets its own
+                                 pictures, showing only the parts that build fits: a part with Qty 0 in the
+                                 build's bom.csv is drawn without its 3D model
+                                 (a list with no Qty column, such as JLCPCB's own, is skipped). A part that is on the board but
+                                 not in the list is drawn. If a build and the plain renders name the same file,
+                                 the build's picture is the one made. When a fitted part's own 3D model file is
+                                 missing on this machine, its hidden stand-in model (if it has one) is drawn
   fab/jlcpcb/board_commit.txt    the hash used
 Works on a copy of the kicad folder in a temporary folder; never changes a KiCad file. Needs KiCad 10
 (kicad-cli; set KICAD_CLI if it is not in the default Windows folder) and git.
@@ -42,7 +49,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.6.0"
+VERSION = "0.7.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -63,7 +70,7 @@ def _parse_args(argv=None):
     ap.add_argument("--allow-dirty", action="store_true",
                     help="plot even if a design file has uncommitted changes, with the board's default value (preview only)")
     ap.add_argument("--new-names", action="store_true", help="name the files in the zip as kicad-cli does now, not as in the existing zip")
-    ap.add_argument("--no-render", action="store_true", help="skip the two renders")
+    ap.add_argument("--no-render", action="store_true", help="skip the renders")
     ap.add_argument("--var", default="BOARD_COMMIT", help="name of the text variable to fill in")
     ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
     return ap.parse_args(argv)
@@ -76,6 +83,7 @@ if __name__ == "__main__":
     import perflog  # noqa: E402
     _ARGS = perflog.parse(_parse_args, __file__, VERSION)
 
+import csv
 import json
 import re
 import shutil
@@ -83,6 +91,7 @@ import struct
 import subprocess
 import tempfile
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -91,6 +100,7 @@ from gerbers_name import gerbers_name  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 KICAD_CLI = os.environ.get("KICAD_CLI", r"C:/Program Files/KiCad/10.0/bin/kicad-cli.exe")
 KICAD_PYTHON = os.environ.get("KICAD_PYTHON", r"C:/Program Files/KiCad/10.0/bin/python.exe")
+KICAD_MODELS = os.environ.get("KICAD10_3DMODEL_DIR") or str(Path(KICAD_CLI).parents[1] / "share" / "kicad" / "3dmodels")
 # Run by KiCad's Python on the temporary copy: put the hash into every barcode whose text names the variable.
 FILL_BARCODES = """
 import sys, pcbnew
@@ -107,8 +117,39 @@ for d in board.GetDrawings():
 if n:
     pcbnew.SaveBoard(path, board)
 """
+# Run by KiCad's Python: save a copy of the board without the 3D models of the parts a build leaves out.
+FIT_MODELS = """
+import os, sys, pcbnew
+src, dst, kicad_models, left_out = sys.argv[1], sys.argv[2], sys.argv[3], set(filter(None, sys.argv[4].split(",")))
+board = pcbnew.LoadBoard(src)
+folder = os.path.dirname(os.path.abspath(src))
+def there(name):
+    name = name.replace("${KIPRJMOD}", folder).replace("${KICAD10_3DMODEL_DIR}", kicad_models)
+    return "${" in name or os.path.exists(name)
+seen = set()
+for fp in board.GetFootprints():
+    ref = fp.GetReference()
+    seen.add(ref)
+    models = fp.Models()
+    if ref in left_out:
+        models.clear()
+        continue
+    shown = [m for m in models if m.m_Show]
+    if shown and not any(there(m.m_Filename) for m in shown):
+        spare = [m for m in models if not m.m_Show and there(m.m_Filename)]
+        for m in spare:   # models read from a footprint are copies, so add a visible one
+            new = pcbnew.FP_3DMODEL()
+            new.m_Filename, new.m_Offset, new.m_Rotation, new.m_Scale = m.m_Filename, m.m_Offset, m.m_Rotation, m.m_Scale
+            new.m_Show = True
+            fp.Add3DModel(new)
+        print("model missing: " + ref + " " + shown[0].m_Filename + (" (stand-in drawn)" if spare else " (not drawn)"))
+for ref in sorted(left_out - seen):
+    print("not on the board: " + ref)
+pcbnew.SaveBoard(dst, board)
+"""
 GERBER_LAYERS = "F.Cu,B.Cu,F.Mask,B.Mask,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts"
 DEFAULT_RENDER = (1120, 2128)
+RENDER_WORKERS = 3   # kicad-cli renders at once
 RENDER_PAD = 24   # kicad-cli 10 makes a picture 24 px smaller each way than -w/-h ask for
 VOLATILE = re.compile(r"CreationDate|GenerationSoftware|Created by|ProjectId|^;.*DRILL file|\"(CreationDate|GenerationSoftware)\"")
 
@@ -160,6 +201,46 @@ def stable(data):
     return [ln for ln in data.decode("utf-8", "replace").splitlines() if not VOLATILE.search(ln)]
 
 
+def left_out(bom):
+    """References with Qty 0 in a build's bom.csv, or None when the list has no Qty column."""
+    with open(bom, encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        if "Qty" not in (reader.fieldnames or []):
+            return None
+        return frozenset(ref for row in reader if (row["Qty"] or "").strip() == "0"
+                         for ref in re.split(r"[,\s]+", row["Designator"]) if ref)
+
+
+def render_jobs(board_dir):
+    """[(picture, side, references left out)] from board.json, one per picture."""
+    default = {"top": board_dir / "fab" / "render_usb_face.png",
+               "bottom": board_dir / "fab" / "render_battery_face.png"}
+    side_of = {"top": "top", "bottom": "bottom", "usb_face": "top", "battery_face": "bottom"}
+    bj = board_dir / "board.json"
+    data = json.loads(bj.read_text(encoding="utf-8")) if bj.exists() else {}
+    for k, v in data.get("renders", {}).items():
+        if k in side_of and str(v).lower().endswith(".png"):
+            default[side_of[k]] = board_dir / v
+        elif k in side_of:
+            # a report picture (e.g. kicad/board_top.svg) is not a fab render: keep the fab/ default
+            print(f"note: board.json renders.{k} = {v} is not a PNG; fab render stays in fab/")
+    jobs = {path: (side, frozenset()) for side, path in default.items()}
+    for name, build in data.get("builds", {}).items():
+        if not isinstance(build, dict) or not build.get("renders") or not build.get("bom"):
+            continue
+        bom = board_dir / build["bom"]
+        if not bom.exists():
+            fail(f"board.json builds.{name}: {rel(bom)} not found")
+        out = left_out(bom)
+        if out is None:
+            print(f"note: {rel(bom)} has no Qty column; the pictures of build {name} are not made from it")
+            continue
+        for k, v in build["renders"].items():
+            if k in side_of and str(v).lower().endswith(".png"):
+                jobs[board_dir / v] = (side_of[k], out)
+    return [(path, side, out) for path, (side, out) in jobs.items()]
+
+
 def main(a, rec):
     board_dir = (ROOT / a.board_dir).resolve() if not os.path.isabs(a.board_dir) else Path(a.board_dir)
     kicad = board_dir / "kicad"
@@ -206,17 +287,7 @@ def main(a, rec):
     elif not a.new_names:
         fail(f"{rel(zpath)} not found: its file names are the template (or give --new-names)")
 
-    renders = {"top": board_dir / "fab" / "render_usb_face.png",
-               "bottom": board_dir / "fab" / "render_battery_face.png"}
-    bj = board_dir / "board.json"
-    if bj.exists():
-        side_of = {"top": "top", "bottom": "bottom", "usb_face": "top", "battery_face": "bottom"}
-        for k, v in json.loads(bj.read_text(encoding="utf-8")).get("renders", {}).items():
-            if k in side_of and str(v).lower().endswith(".png"):
-                renders[side_of[k]] = board_dir / v
-            elif k in side_of:
-                # a report picture (e.g. kicad/board_top.svg) is not a fab render: keep the fab/ default
-                print(f"note: board.json renders.{k} = {v} is not a PNG; fab render stays in fab/")
+    jobs = render_jobs(board_dir)
 
     rec.phase("copy")
     with tempfile.TemporaryDirectory(prefix="fab_outputs_") as tmp:
@@ -265,16 +336,37 @@ def main(a, rec):
 
         if not a.no_render:
             rec.phase("render")
-            for side in ("top", "bottom"):
-                dst = renders[side]
+            boards = {}
+            for n, out_refs in enumerate(dict.fromkeys(out_refs for _, _, out_refs in jobs)):
+                # beside the original, so that ${KIPRJMOD} and the project file's settings still apply
+                fitted = work / f"{pcb.stem}_fit{n}.kicad_pcb"
+                pro = work / f"{pcb.stem}.kicad_pro"
+                if pro.exists():
+                    shutil.copy2(pro, fitted.with_suffix(".kicad_pro"))
+                r = subprocess.run([KICAD_PYTHON, "-I", "-c", FIT_MODELS, str(wpcb), str(fitted), KICAD_MODELS,
+                                    ",".join(sorted(out_refs))], capture_output=True, text=True)
+                if r.returncode or not fitted.exists():
+                    fail(f"hiding the parts left out failed:\n{r.stdout}{r.stderr}")
+                for ln in r.stdout.splitlines():
+                    if ln.startswith(("model missing", "not on the board")):
+                        print(ln)
+                boards[out_refs] = fitted
+
+            def draw(job):
+                dst, side, out_refs = job
                 w, h = png_size(dst) if dst.exists() else DEFAULT_RENDER
                 cli("pcb", "render", "--side", side, "--quality", "high", "--floor", "--use-board-stackup-colors",
                     "--background", "opaque", "-w", str(w + RENDER_PAD), "-h", str(h + RENDER_PAD), *defines,
-                    "-o", str(dst), str(wpcb))
+                    "-o", str(dst), str(boards[out_refs]))
                 got = png_size(dst)
                 note = "" if got == (w, h) else f" (asked {w} x {h})"
-                print(f"wrote {rel(dst)} {got[0]} x {got[1]}{note}")
-            rec.work["renders"] = 2
+                return f"wrote {rel(dst)} {got[0]} x {got[1]}{note}, {len(out_refs)} parts left out"
+
+            with ThreadPoolExecutor(RENDER_WORKERS) as pool:
+                for line in pool.map(draw, jobs):
+                    print(line)
+            rec.work["render_workers"] = RENDER_WORKERS
+            rec.work["renders"] = len(jobs)
 
     if sha:
         stamp_file.write_text(sha + "\n")

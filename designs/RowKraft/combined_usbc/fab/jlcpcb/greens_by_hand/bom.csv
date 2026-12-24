@@ -6,6 +6,6 @@ Comment,Designator,Footprint,JLCPCB Part #
 "Schottky 5 A 40 V, SMA, MDD SS54: VBUS diodes of J2, J3 and J1","D14,D15,D16",D_SMA,C22452
 "10 uF 25 V X5R 0805, Samsung CL21A106KAYNNNE","C101,C102",C_0805_2012Metric,C15850
 "Yellow LED 0805, Hubei KENTO KT-0805Y, charge indicator",D113,LED_0805_2012Metric,C2296
-"47 ohm 1% 1206, green ballast",R101,R_1206_3216Metric,C137268
-"33 ohm 1% 1206, red ballast",R102,R_1206_3216Metric,C137308
+"47 ohm 1% 1206 500 mW, green ballast",R101,R_1206_3216Metric,C2759134
+"33 ohm 5% 1206 750 mW, red ballast",R102,R_1206_3216Metric,C5759775
 "2.0 kohm 1% 0805, charge LED and charger PROG","R103,R104",R_0805_2012Metric,C17604

@@ -19,16 +19,16 @@ The build stops, writing nothing, when a table row does not parse, when a quanti
 
 ## 1. JLCPCB
 
-`common/fab/JLCPCB_QUOTES.md` has the steps and the options. Every board's files are in its `fab/jlcpcb/` folder: `<design>_<board>_gerbers.zip` (such as `updatedSimple_bow_gerbers.zip`), `bom.csv`, `cpl.csv`. The gerbers were made from commit b6abaec, after the silkscreen cleanup (powerOnly's again from b201288 on 2026-12-23, after a correction to its `fab/bom.csv`, and RowKraft combined_usbc's, updatedSimple bow_smt's and bowstern_smt's again from b73cb71 on the same day, when the one-sided lists were added, and d18650's again from 7f2d409, also on 2026-12-23, when C23 became 22 µF; the boards themselves are otherwise unchanged); `python common/fab/fab_outputs.py --check` says whether they still match the board files.
+`common/fab/JLCPCB_QUOTES.md` has the steps and the options. Every board's files are in its `fab/jlcpcb/` folder: `<design>_<board>_gerbers.zip` (such as `updatedSimple_bow_gerbers.zip`), `bom.csv`, `cpl.csv`. The gerbers were made from commit b6abaec, after the silkscreen cleanup (powerOnly's again from b201288 on 2026-12-23, after a correction to its `fab/bom.csv`, and RowKraft combined_usbc's, updatedSimple bow_smt's and bowstern_smt's again from b73cb71 on the same day, when the one-sided lists were added, and d18650's again from 7f2d409, also on 2026-12-23, when C23 became 22 µF, and RowKraft combined_usbc's once more on 2026-12-24, with new silkscreen labels; the boards themselves are otherwise unchanged); `python common/fab/fab_outputs.py --check` says whether they still match the board files.
 
 | Board | Folder with the lists | Assembly | Last quote, 10 boards | Quote again because |
 |---|---|---|---|---|
 | d18650 combined | `designs/d18650/combined/fab/jlcpcb/` | Standard, both sides | $283.67, 2026-12-24 | current; in the JLCPCB cart, not ordered |
 | RowKraft combined (USB-B) | `designs/RowKraft/combined/fab/jlcpcb/` | Standard, both sides | $123.16, 2026-12-24 | current; in the JLCPCB cart, not ordered |
-| RowKraft combined_usbc | `designs/RowKraft/combined_usbc/fab/jlcpcb/` | Standard, both sides | $141.91, 2026-12-21 | current |
-| RowKraft combined_usbc, no LEDs | `.../fab/jlcpcb/ledless/` | Economic, USB face | $43.71, 2026-12-21 | current |
-| RowKraft combined_usbc, no LEDs, with J1 and J3 | `.../fab/jlcpcb/ledless_j1j3/` | Economic, USB face | $60.89, 2026-12-21 | current |
-| RowKraft combined_usbc, green LEDs by hand | `.../fab/jlcpcb/greens_by_hand/` | Economic, USB face | $65.00, 2026-12-23 | current |
+| RowKraft combined_usbc | `designs/RowKraft/combined_usbc/fab/jlcpcb/` | Standard, both sides | $141.91, 2026-12-21 | R101 and R102 changed on 2026-12-24 (RR-15); new silkscreen |
+| RowKraft combined_usbc, no LEDs | `.../fab/jlcpcb/ledless/` | Economic, USB face | $43.71, 2026-12-21 | parts current; new silkscreen on 2026-12-24, no price change expected |
+| RowKraft combined_usbc, no LEDs, with J1 and J3 | `.../fab/jlcpcb/ledless_j1j3/` | Economic, USB face | $60.89, 2026-12-21 | parts current; new silkscreen on 2026-12-24, no price change expected |
+| RowKraft combined_usbc, green LEDs by hand | `.../fab/jlcpcb/greens_by_hand/` | Economic, USB face | $65.00, 2026-12-23 | R101 and R102 changed on 2026-12-24 (RR-15); new silkscreen |
 | updatedSimple bow | `designs/updatedSimple/bow/fab/jlcpcb/` | Standard, both sides | $153.91, 2026-12-24 | current; in the JLCPCB cart, not ordered |
 | updatedSimple bow_smt | `designs/updatedSimple/bow_smt/fab/jlcpcb/` | Standard, both sides | $156.83, 2026-12-24 | current; in the JLCPCB cart, not ordered |
 | updatedSimple bow_smt, USB face only | `.../fab/jlcpcb/usb_face/` | Economic, USB face | $87.02, 2026-12-23 | current |
@@ -43,7 +43,7 @@ The figures are from each board's `quote.md`; JLCPCB's prices and stock change, 
 **To settle before an order** (the rows are in the review summaries; `python report/records.py show <ID>`):
 
 - BO-2: the pre-order checklist for d18650. The board is in the cart without its order notes (DF-6, DF-7, DF-11): settle them with JLCPCB before paying.
-- RR-15: `combined_usbc`, the surface-mount ballasts R101 and R102 are overloaded if one LED shorts; the proposed 0.5 W parts change the JLCPCB list. RR-18: which way the stern light's faces look.
+- RR-15 was fixed on 2026-12-24 (higher-power R101 and R102 on `combined_usbc`); its two lists that carry them need a new quote. RR-18: which way the stern light's faces look.
 - POX-15: powerOnly, U7's cathode current is below the datasheet minimum.
 - UR-1: updatedSimple, the cell holder is close to the tube wall.
 - Economic assembly takes at most 30 boards an order, and with white solder mask it needs leaded HASL.

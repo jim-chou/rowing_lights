@@ -90,6 +90,6 @@ Option 2E depends on JLCPCB taking the bottom side on Economic, which is not ver
 
 1. Done on 2026-12-23: the three new lists were made and quoted at JLCPCB, at $65.00 (`combined_usbc`, greens by hand), $87.02 (`bow_smt`, USB face only) and $77.59 (`bowstern_smt`, USB face only) for 10 boards. Nothing was ordered. Still only a proposal: `combined` with the USB face only (RX-24).
 2. White mask with leaded HASL on Economic, or another mask colour with lead-free HASL.
-3. RR-15 before any RowKraft list that carries R101 and R102.
+3. Done on 2026-12-24: RR-15, higher-power R101 and R102 in the RowKraft lists that carry them. Those lists need a new quote before an order.
 
 The review rows: CM-10 (shared), DO-26 (d18650), RX-24 (RowKraft), UX-26 (updatedSimple).
