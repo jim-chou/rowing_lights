@@ -43,7 +43,7 @@ Method: positions, pad sizes, drills, courtyards and 3D-model paths were read fr
 ### What to do next
 
 1. Text only, one pass: correct the stale lines listed under AG-204, the standby figure (AG-202), and the J1 model line in `3dmodels/SOURCES.md` (AG-203); then rebuild the report section.
-2. Add two lines to the assembly notes: keep the J1 solder joints low under SW1, or put washers under SW1 (AG-196); wire the lever switch so the unused contact is dead when the light is off (AG-199).
+2. Add two lines to the assembly notes: keep the J1 solder joints low under SW1, or put washers under SW1 (AG-196); wire the lever switch so the unused contact is dead when the light is off (AG-199; done 2026-12-25, UR-29).
 3. At the next board edit: replace J1's 3D model reference with a generated model in the repository (AG-203), and decide whether to add a 5.1 kohm bleeder on VBUS_J1 (AG-201, the user's decision).
 4. On the first board: measure the standby current (AG-202) and do the reversed-cell bench test already on record (UR-9).
 
@@ -54,7 +54,7 @@ Method: positions, pad sizes, drills, courtyards and 3D-model paths were read fr
 | AG-196 J1's pins and solder joints under SW1 | **Partly confirmed** (geometry right; the trimming is known: UX-22, UX-24) | SW1's courtyard on the other face covers all of J1's pads. J1's signal holes are 0.92 mm, not 0.85 mm | Assembly note: flush-cut J1, keep the joints low, or put washers under SW1 | Open (note only) |
 | AG-197 SMAJ5.0A clamps above U1's 8 V limit | **Partly confirmed** (figures plausible, from memory; risk overstated) | 9.2 V is the clamp at the full 43.5 A test pulse. A hot-plug surge through a cable is a few amperes, where the clamp is about 7 to 7.5 V | None for prototypes | Closed |
 | AG-198 Reversed cell, fuse and charger | **Already known** (UX-7, UR-9) | The review's currents are estimates, not shown. Its larger-fuse suggestion slows the fuse in that same fault | Bench test already on record | Open under UR-9 |
-| AG-199 Lever switch's unused contact is live when off | **Confirmed**, minor | Wire pads: 1 is /VSW, 2 is /VBAT; which lead goes to COM decides whether NC is live | Assembly and BOM text | Open (text only) |
+| AG-199 Lever switch's unused contact is live when off | **Confirmed**, minor | Wire pads: 1 is /VSW, 2 is /VBAT; which lead goes to COM decides whether NC is live | Assembly and BOM text | Fixed 2026-12-25 (UR-29) |
 | AG-200 Parts without LCSC and MPN fields | **Already known** (UR-16, AG-193) | 42 of 49 fitted references have neither field. The review cites UR-14, which is another row | As UR-16 | Open under UR-16 |
 | AG-201 No bleeder on VBUS_J1 | **Confirmed**, low | VBUS_J1 has only D52 pin 2 and J1 pin 1; J2 and J3 have R15 and R16, 5.1 kohm | Add 5.1 kohm at the next revision, if the user wants it | Open (user's decision) |
 | AG-202 Standby figure leaves out D26's leakage | **Confirmed** in substance | `design.json` line 51 gives "about 2" µA from JLCPCB's listing alone | Text corrected 2026-12-21; measure on the first board | Open (measurement) |
@@ -84,7 +84,7 @@ To do: the bench test in UR-9, on the first board, with a current-limited supply
 
 **Confirmed, minor.** The two wire pads are 1 (105.45, 64.66) on /VSW and 2 (118.45, 71.9) on /VBAT. A three-terminal lever switch wired with the cell on COM leaves the unused contact at cell voltage in one position. Wiring so that the unused contact connects to /VSW rather than /VBAT when the light is off leaves it dead while the tube is stored. It is a corrosion point only if water reaches the switch, and the unused terminal can also be cut off or sleeved.
 
-To do: one sentence in the BOM comment and assembly notes saying which switch terminal goes to which pad, and to cut or sleeve the unused one. No board change. Open, text only.
+To do: one sentence in the BOM comment and assembly notes saying which switch terminal goes to which pad, and to cut or sleeve the unused one. No board change. Fixed 2026-12-25 (UR-29).
 
 ### AG-200: parts without LCSC and MPN fields
 
