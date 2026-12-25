@@ -43,6 +43,37 @@
       "description": "Stern light, hand-assembled (RX-10, stern_white.md): Cree C535A-WJN white in all twelve positions, R1 and R2 both 8.25 ohm. Same board and gerbers as the bow light."
     }
   },
+  "optics": {
+    "note": "Read by common/render, for the report's brightness comparison. Positions are KiCad board x, y in mm (board outline x = 100..155, y = 50..159). Red D7-D12 on the port face (F.Cu, USB), green D1-D6 and the cell on the starboard face (B.Cu). refs gives each LED's pin 1, 1.27 mm inboard of its lens. The LEDs stand in two columns, one along each long edge, so neither edge is the bow edge; x_min is the one that puts red to port.",
+    "half_width": 27.5,
+    "half_length": 54.5,
+    "centre_x": 127.5,
+    "origin_y": 50.0,
+    "bow_edge": "x_min",
+    "battery_block": {
+      "x": [110.5, 144.5],
+      "y": [106.35, 157.55],
+      "thickness": 6.0,
+      "note": "603450 pouch on the battery face: the outline on BT1's footprint (B.Fab), 6 mm thick (the most the YDL603450 may measure)"
+    },
+    "refs": {
+      "red": ["D7", "D8", "D9", "D10", "D11", "D12"],
+      "green": ["D1", "D2", "D3", "D4", "D5", "D6"],
+      "white_starboard": ["D1", "D2", "D3", "D4", "D5", "D6"],
+      "white_port": ["D7", "D8", "D9", "D10", "D11", "D12"]
+    },
+    "leds": {"red": [], "green": [], "white": []},
+    "white_cct_K": 4000,
+    "white_cct_note": "The stern build's Cree C535A-WJN is a cool white; 4000 K is the coolest tint common/render has. It sets the tint of the pictures only, not the brightness.",
+    "flux_lm": {
+      "red": 8.4,
+      "red_note": "bow build on a full cell: 6.7 cd from six Cree C5SMF-RJE at 11.0 mA (designs/updatedSimple/sim/results_runtime.json, rowkraft_bow, middle of the bins) x 1.255 sr for their oval beam of about 100 x 45 deg (cos^m each way: 2 pi / sqrt((1.57 + 1)(8.76 + 1)))",
+      "green": 8.8,
+      "green_note": "bow build on a full cell: 7.0 cd from six Cree C5SMF-GJE at 3.5 mA (rowkraft_bow, middle of the bins) x 1.255 sr, the same oval beam",
+      "white_per_face": 29.6,
+      "white_note": "stern build on a full cell: six Cree C535A-WJN at 19.2 mA (sim/runtime_model.py --build stern) of 1.83 cd at 20 mA (middle of bin CU0), current to the power 0.8, so 10.6 cd a face, x 2.80 sr for a round 110 deg beam (2 pi / (1.25 + 1))"
+    }
+  },
   "quote": {
     "source": "fab/quote.md",
     "note": "JLCPCB online quote of 2026-12-24 for 10 boards, in the JLCONE app, of the jlcpcb build (Cree red, TOGIALED green, Everlight D13; J1, SW1 and BT1 fitted by hand afterwards): parts $21.28 on 9 BOM lines, total $123.16. Hand-soldering ($3.61) and manual assembly ($6.80) of the through-hole parts are entered as per-board fees, the PCB assembly fixture as fixture; one feeder-loading fee ($1.55). R1 is the 0.5 W 47 ohm part (C385516, AG-218), quoted for the first time. The fixture and the packaging were not read on the page: they are the $17.06 that the other lines leave, which is what the two cost on 2026-12-12. The bare boards ($13.00 on every quote here: engineering $4.00, finish $1.50, board $7.50) scale the model's bare-board prices (quote.pcb).",

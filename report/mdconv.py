@@ -4,7 +4,7 @@ Used by report/section.py (each design's section) and report/build.py (the front
 
 Supported: # to #### headings, paragraphs, "- " bullets, pipe tables, **bold**, *italic*,
 [links](url), ![images](path). Images on one line sit side by side (up to four across).
-An image whose path ends in .json is drawn as a chart from that file (see chart_svg).
+An image whose path ends in .json is drawn as a chart from that file: lines, or bars with "type": "bars" (see chart_svg).
 "<!-- if: NAME -->...<!-- endif -->" keeps the text only when NAME is selected.
 "<!-- include: PATH -->" is replaced by the Markdown file at PATH (relative to the source file).
 "{{a.b.c}}" is replaced by that value from the context dict passed in (design.json for a section).
@@ -168,8 +168,50 @@ class Converter:
         return "\n".join(out)
 
 
+def bars_svg(c):
+    """Horizontal grouped bars: a group per entry of "groups", a bar per series, one dashed reference line."""
+    W, left, right, top, bar, gap, group_gap = 760, 150, 700, 118, 14, 2, 18
+    step = len(c["series"]) * (bar + gap) - gap + group_gap
+    bot = top + len(c["groups"]) * step - group_gap + 14
+    x = lambda v: left + v / c["x_max"] * (right - left)
+    e = lambda t: html.escape(str(t))
+    p = [f'<svg viewBox="0 0 {W} {bot + 48}" width="100%" role="img" aria-label="{e(c["title"])}" '
+         f'font-family="Segoe UI, Arial, sans-serif" font-size="12">',
+         f'<text x="20" y="30" font-size="16" fill="#191919">{e(c["title"])}</text>',
+         f'<text x="20" y="52" fill="#666">{e(c["subtitle"])}</text>']
+    lx = 20
+    for s in c["series"]:
+        p.append(f'<rect x="{lx}" y="67" width="12" height="12" rx="2" fill="{s["color"]}"/>'
+                 f'<text x="{lx + 18}" y="78" fill="#191919">{e(s["name"])}</text>')
+        lx += 18 + 7 * len(s["name"]) + 22
+    for v in c["x_ticks"]:
+        p.append(f'<line x1="{x(v):.1f}" x2="{x(v):.1f}" y1="{top - 10}" y2="{bot}" stroke="{"#e6e4df" if v else "#b9b6ae"}"/>'
+                 f'<text x="{x(v):.1f}" y="{bot + 18}" text-anchor="middle" fill="#666">{v}</text>')
+    p.append(f'<text x="{(left + right) / 2}" y="{bot + 38}" text-anchor="middle" fill="#666">{e(c["x_label"])}</text>')
+    labels = []   # drawn after the reference line, on a white halo, so the line never crosses a number
+    for g, group in enumerate(c["groups"]):
+        y = top + g * step
+        p.append(f'<text x="{left - 10}" y="{y + (step - group_gap) / 2 + 4:.1f}" text-anchor="end" fill="#191919">{e(group["name"])}</text>')
+        for v, s in zip(group["values"], c["series"]):
+            w = x(v) - left
+            r = min(4, w)
+            p.append(f'<path d="M{left},{y} h{w - r:.1f} a{r:.1f},{r:.1f} 0 0 1 {r:.1f},{r:.1f} v{bar - 2 * r:.1f} '
+                     f'a{r:.1f},{r:.1f} 0 0 1 -{r:.1f},{r:.1f} h-{w - r:.1f} z" fill="{s["color"]}"/>')
+            labels.append(f'<text x="{x(v) + 6:.1f}" y="{y + bar / 2 + 4}" fill="#191919" stroke="#fff" stroke-width="4" '
+                          f'paint-order="stroke">{v:.1f}</text>')
+            y += bar + gap
+    m = c["marker"]
+    p.append(f'<line x1="{x(m["x"]):.1f}" x2="{x(m["x"]):.1f}" y1="{top - 10}" y2="{bot}" stroke="#666" '
+             f'stroke-width="1.5" stroke-dasharray="6 4"/>'
+             f'<text x="{x(m["x"]):.1f}" y="{top - 16}" text-anchor="middle" fill="#666">{e(m["label"])}</text>')
+    caption = f'<figcaption>{e(c["caption"])}</figcaption>' if c.get("caption") else ""
+    return "".join(p + labels) + "</svg>" + caption
+
+
 def chart_svg(c):
-    """Line chart: one line per series, dashed reference markers, end labels."""
+    """Line chart: one line per series, dashed reference markers, end labels. "type": "bars" makes bars_svg's chart."""
+    if c.get("type") == "bars":
+        return bars_svg(c)
     W, H = 760, 420
     left, right, y0, bot = 70, 600, 90, 360
     xs = [r["boats"] for r in c["rows"]]

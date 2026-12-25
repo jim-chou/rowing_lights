@@ -1,5 +1,5 @@
 {
- "pdf": "c103a053acdbf3f44428ac7aacfafc32117b6bac",
+ "pdf": "347aa34b87c8b673b39cb82cdc07b0cae539435f",
  "designs": {
   "d18650": {
    "designs/d18650/combined/board.json": "06e2eb7074b3902de66e4c144b969d598d2a087e",
@@ -69,7 +69,7 @@
   },
   "RowKraft": {
    "designs/RowKraft/README.md": "abc735ba451aa799fe1fcefd5b2df86d8bcec5b0",
-   "designs/RowKraft/combined/board.json": "68d4f327155268adbe60184cb06fc3c35b8e88d3",
+   "designs/RowKraft/combined/board.json": "82b40219f26478d64a5a734599597e98c7d792d4",
    "designs/RowKraft/combined/fab/bom.csv": "8561d8379ce9ba01d4f0ca4af218af8539f1ad25",
    "designs/RowKraft/combined/fab/jlcpcb/bom.csv": "6866e4237db8e97e634e707f4e0403eea19028d4",
    "designs/RowKraft/combined/fab/jlcpcb/render_battery_face.png": "099549d04e296454680cccdbdd1a25fc5b04fac1",
