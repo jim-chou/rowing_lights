@@ -158,7 +158,7 @@ RowKraft combined_usbc. Every part for a bare board, stern build (white) with th
 
 updatedSimple bowstern_smt. The parts JLCPCB leaves off the two-sided list (fab/jlcpcb/bom.csv).
 
-- Tables: `designs/updatedSimple/report/assembly.md:25`
+- Tables: `designs/updatedSimple/report/assembly.md:26`
 - JLCPCB list checked against: `designs/updatedSimple/bowstern_smt/fab/jlcpcb/bom.csv`
 - Not from DigiKey: Cell, 1 x Protected 18650, 3350 mAh minimum, 69.1 x 18.6 mm (Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside)): Liion Wholesale
 
@@ -166,7 +166,7 @@ updatedSimple bowstern_smt. The parts JLCPCB leaves off the two-sided list (fab/
 
 updatedSimple bowstern_smt. For a board from the one-sided list fab/jlcpcb/usb_face (UX-26; JLCPCB fits the USB face only), for the bow: the finishing parts and the six green LEDs D14-D19 of the battery face.
 
-- Tables: `designs/updatedSimple/report/assembly.md:25`, `designs/updatedSimple/report/assembly.md:60`
+- Tables: `designs/updatedSimple/report/assembly.md:26`, `designs/updatedSimple/report/assembly.md:61`
 - JLCPCB list checked against: `designs/updatedSimple/bowstern_smt/fab/jlcpcb/usb_face/bom.csv`
 - Not from DigiKey: Cell, 1 x Protected 18650, 3350 mAh minimum, 69.1 x 18.6 mm (Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside)): Liion Wholesale
 
@@ -174,7 +174,7 @@ updatedSimple bowstern_smt. For a board from the one-sided list fab/jlcpcb/usb_f
 
 updatedSimple bowstern_smt. For a board from the one-sided list fab/jlcpcb/usb_face (UX-26; JLCPCB fits the USB face only), for the stern: the finishing parts and the six white LEDs D40-D50 (even numbers) of the battery face.
 
-- Tables: `designs/updatedSimple/report/assembly.md:25`, `designs/updatedSimple/report/assembly.md:60`
+- Tables: `designs/updatedSimple/report/assembly.md:26`, `designs/updatedSimple/report/assembly.md:61`
 - JLCPCB list checked against: `designs/updatedSimple/bowstern_smt/fab/jlcpcb/usb_face/bom.csv`
 - Not from DigiKey: Cell, 1 x Protected 18650, 3350 mAh minimum, 69.1 x 18.6 mm (Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside)): Liion Wholesale
 
@@ -182,7 +182,7 @@ updatedSimple bowstern_smt. For a board from the one-sided list fab/jlcpcb/usb_f
 
 updatedSimple bowstern_smt. Every part for a bare board.
 
-- Tables: `designs/updatedSimple/report/assembly.md:60`
+- Tables: `designs/updatedSimple/report/assembly.md:61`
 - JLCPCB list checked against: `designs/updatedSimple/bowstern_smt/fab/jlcpcb/bom.csv`
 - Not from DigiKey: Cell, 1 x Protected 18650, 3350 mAh minimum (Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside)): Liion Wholesale
 
@@ -190,7 +190,7 @@ updatedSimple bowstern_smt. Every part for a bare board.
 
 updatedSimple bow_smt. The parts JLCPCB leaves off the two-sided list (fab/jlcpcb/bom.csv).
 
-- Tables: `designs/updatedSimple/report/assembly.md:104`
+- Tables: `designs/updatedSimple/report/assembly.md:105`
 - JLCPCB list checked against: `designs/updatedSimple/bow_smt/fab/jlcpcb/bom.csv`
 - Not from DigiKey: Cell, 1 x Protected 18650, 3350 mAh minimum (Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside)): Liion Wholesale
 
@@ -198,7 +198,7 @@ updatedSimple bow_smt. The parts JLCPCB leaves off the two-sided list (fab/jlcpc
 
 updatedSimple bow_smt. For a board from the one-sided list fab/jlcpcb/usb_face (UX-26; JLCPCB fits the USB face only): the finishing parts and the twelve green LEDs of the battery face. The green ballasts R1, R8 and R10 suit JLCPCB's green LED, so that LED is the one listed, from LCSC; the DigiKey green of the bare-board table needs 24 and 12 ohm ballasts instead (UR-23).
 
-- Tables: `designs/updatedSimple/report/assembly.md:104`
+- Tables: `designs/updatedSimple/report/assembly.md:105`
 - JLCPCB list checked against: `designs/updatedSimple/bow_smt/fab/jlcpcb/usb_face/bom.csv`
 - Not from DigiKey: Cell, 1 x Protected 18650, 3350 mAh minimum (Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside)): Liion Wholesale
 - Not from DigiKey: D1-D6 D14-D19, 12 x Green LED, 2835 (the part JLCPCB fits) (TOGIALED TJ-S2835UG2W8TLC2G-A5): LCSC C440448
@@ -207,7 +207,7 @@ updatedSimple bow_smt. For a board from the one-sided list fab/jlcpcb/usb_face (
 
 updatedSimple bow_smt. Every part for a bare board, with six of the brighter OSRAM green LEDs (D14-D19) and their 24 and 12 ohm ballasts; D1-D6 stay empty.
 
-- Tables: `designs/updatedSimple/report/assembly.md:123`
+- Tables: `designs/updatedSimple/report/assembly.md:124`
 - JLCPCB list checked against: `designs/updatedSimple/bow_smt/fab/jlcpcb/bom.csv`
 - Left empty in this build: D1-D6
 - Not from DigiKey: Cell, 1 x Protected 18650, 3350 mAh minimum (Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside)): Liion Wholesale
@@ -216,7 +216,7 @@ updatedSimple bow_smt. Every part for a bare board, with six of the brighter OSR
 
 updatedSimple bow. The parts JLCPCB leaves off the two-sided list (fab/jlcpcb/bom.csv).
 
-- Tables: `designs/updatedSimple/report/assembly.md:165`
+- Tables: `designs/updatedSimple/report/assembly.md:166`
 - JLCPCB list checked against: `designs/updatedSimple/bow/fab/jlcpcb/bom.csv`
 - Not from DigiKey: Cell, 1 x Protected 18650, 3350 mAh minimum (Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside)): Liion Wholesale
 
@@ -224,7 +224,7 @@ updatedSimple bow. The parts JLCPCB leaves off the two-sided list (fab/jlcpcb/bo
 
 updatedSimple bow. Every part for a bare board.
 
-- Tables: `designs/updatedSimple/report/assembly.md:180`
+- Tables: `designs/updatedSimple/report/assembly.md:181`
 - JLCPCB list checked against: `designs/updatedSimple/bow/fab/jlcpcb/bom.csv`
 - Not from DigiKey: D1-D6 D14-D19, 12 x Green LED, 5 mm oval, 527 nm (CreeLED C5SMF-GJE-CW34Q7T2): Mouser 941-C5SMFGJECW34Q7T2
 - Not from DigiKey: Cell, 1 x Protected 18650, 3350 mAh minimum (Liion Wholesale "Protected 3500mAh 10A" (NCR18650GA inside)): Liion Wholesale

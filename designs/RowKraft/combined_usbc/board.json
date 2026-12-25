@@ -108,7 +108,7 @@
     "sealed": {
       "mpn": "D2VW-5L3-1HS",
       "manufacturer": "Omron (now sold as Aratas)",
-      "fit": "Same two M3 holes (22.2 mm) and the same simulated-roller lever position (operating position 18.7 +/- 1.2 mm, both datasheets). Its three solder terminals leave the hinge end about 5 mm above the board, over the back of J2: join COM and NO to SW1's pad 2 (VBAT) and pad 1 (VSW) with two insulated wires of about 30 and 40 mm, leave NC unused, and coat the terminal joints, which are outside its IP67 rating.",
+      "fit": "Same two M3 holes (22.2 mm) and the same simulated-roller lever position (operating position 18.7 +/- 1.2 mm, both datasheets). The body is 33 mm long against the V-154's 27.8 mm, the extra 5.2 mm at the terminal end, over J3's shell pads (J3 is fitted in no build). The terminals stick out a further 8.4 mm and would hit the tube wall by up to about 2.6 mm: cut COM and NO to 5 mm and NC to about 2 mm, sleeved. Join COM to SW1's pad 1 (VSW) and NO to pad 2 (VBAT) with insulated wires, soldered to the pads before the switch is bolted on, so that NC is dead when the light is off. Coat the joints, which are outside its IP67 rating. Calculated from the drawings, not tried.",
       "ratings": "IP67 excluding the terminals; silver alloy contacts, 5 A at 30 V DC; minimum load 160 mA at 5 V DC as a reference value, the same as the V-154.",
       "price": "Mouser 653-D2VW-5L3-1HS: $5.65 each, $4.96 at 10, 1,670 in stock on 2026-12-12. JLCPCB C6010548: pre-order only, about $1.77."
     },
