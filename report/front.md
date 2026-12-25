@@ -5,7 +5,8 @@ Front matter of "Boat Light Design Report.pdf": title, contents and overview. Bu
 {{date}} becomes the build date. "designs" below is replaced by the list of designs and "overview
 table" by the comparison table, both written from each design's designs/<design>/report/build/summary.json
 (see the summary() function in that design's build_section.py). "jlcpcb cost table" and "after
-delivery table" are replaced by the costs per board and what each still needs, from report/cost_model.py and report/jlcpcb_costs.json. The hand-written text here should carry no figures, so it does not go
+delivery table" are replaced by the costs per board and what each still needs, and the two "one-sided"
+marks by the same for boards with one face assembled, from report/cost_model.py and report/jlcpcb_costs.json. The hand-written text here should carry no figures, so it does not go
 stale when a design changes. Markdown as in report/mdconv.py; # here is the title, then # Overview.
 -->
 
@@ -51,11 +52,14 @@ These are the two current designs and the RowKraft reference. All use boards tha
 
 ## What each board costs from JLCPCB
 
-Each row is one board design, ordered on its own from JLCPCB, parts fitted. None has been ordered.
+Each row is one board design, ordered on its own from JLCPCB. The first table is for boards with both faces assembled. JLCPCB's cheaper Economic assembly fits one face only; the boards quoted that way are in a table of their own below.
+
+**Nothing has been ordered.** On Dec 24, 2026 the JLCPCB cart held four orders of 10 boards each: the 18650 combined board with both faces assembled, the bow/stern board with its USB face assembled, the RowKraft USB-C board with its green LEDs left off, and the RowKraft USB-C board bare, with a stencil.
 
 - **Landed** is everything paid to get the boards to Austin: JLCPCB's price, shipping, duty, customs brokerage and sales tax. It leaves out the battery and the parts fitted by hand, which are in the second table.
+- **JLCPCB's price** is for 10 boards, before shipping, duty and tax.
 - **Per board without fees** is the bare board, its parts and the per-board assembly charges, at the 10-board price.
-- **Setup, assembly, parts and bare boards** split the price of one order of 10 boards. The first figure is for all 10 boards together; the one in brackets is per board. The four add up to JLCPCB's price before shipping.
+- **Setup, assembly and parts** are most of JLCPCB's price for 10 boards; the rest of it is the bare boards. The first figure is for all 10 boards together; the one in brackets is per board.
 - **Setup** is paid once per order, whatever its size: setup, stencils, any fixture and the feeder-loading fees. **Assembly** is the charges that grow with the number of boards: soldering, manual assembly and packaging.
 
 <!-- jlcpcb cost table -->
@@ -66,4 +70,18 @@ Parts and prices are for one board, at the price when buying for 10, before ship
 
 <!-- after delivery table -->
 
-**How firm the costs are.** Only the 10-board prices before shipping are quoted. The rest are estimates from the cost model (assumptions in the 18650 cell design's section), with a brokerage allowance that may not be charged. The 18650 board's row uses a slightly lower bare-board price than its quote. Conformal coating and the Beacon enclosure are not included.
+### Cheaper: one face assembled, the rest by hand
+
+Here JLCPCB fits the parts of one face, and those of the other face are soldered on after delivery. The columns are the same as above. Economic assembly takes at most 30 boards an order, and with white solder mask these were quoted with a leaded finish.
+
+<!-- one-sided cost table -->
+
+These boards also need everything the table under "What each board needs after delivery" lists for the same board, and then:
+
+<!-- one-sided after delivery table -->
+
+The RowKraft board is for a bow light only. The RowKraft USB-B board and the through-hole bow light have not been quoted with one face assembled.
+
+### How firm the costs are
+
+Only JLCPCB's prices for 10 boards are quoted, on Dec 24, 2026 for every fully assembled board except the RowKraft USB-C one. That one was quoted on Dec 21, before two of its resistors were changed to higher-power parts, so quote it again before ordering it. The other figures are estimates from the cost model (assumptions in the 18650 cell design's section), with a brokerage allowance that may not be charged. The 18650 board's row uses the bare-board price of its quote; the cost tables in its own section use a slightly lower one. Conformal coating and the Beacon enclosure are not included.

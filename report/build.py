@@ -18,7 +18,8 @@ The front matter is report/front.md. Its "<!-- designs -->" is replaced by the l
 "<!-- overview table -->" by the comparison table, both written from every design's build/summary.json, so rebuilding one design's section updates the overview.
 Its "<!-- jlcpcb cost table -->" is replaced by what each board costs from JLCPCB, priced by
 report/cost_model.py, and its "<!-- after delivery table -->" by what each still needs after delivery,
-from report/jlcpcb_costs.json.
+from report/jlcpcb_costs.json; its two "one-sided" marks get the same tables for the boards quoted with one
+face assembled.
 A section whose inputs changed since it was built is reported as out of date (and is still used), unless
 its design is archived;
 a design with no built section yet is built.
@@ -34,7 +35,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.4.2"
+VERSION = "0.5.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -165,28 +166,44 @@ def overview_md(summaries):
 
 
 def jlcpcb_costs_md(summaries):
-    """Two tables for the boards in report/jlcpcb_costs.json: their cost from JLCPCB, and what they need after delivery."""
+    """Four tables for the boards in report/jlcpcb_costs.json: the cost from JLCPCB and what is needed after
+    delivery, first for the fully assembled boards, then for those quoted with one face assembled."""
     cm = cost_model
     d0, d2 = cm.d0, cm.d2
     shown = {s["design"] for s in summaries}
-    costs, finish = [], []
-    for e in json.loads(JLCPCB_COSTS.read_text(encoding="utf-8"))["boards"]:
-        if e["design"] not in shown:
-            continue
-        cm.use(e["design"])
-        alt = cm.ALTS[0]
-        b = alt["boards"][e["board"]]
-        # the same board without its battery and hand-fitted parts, so order() prices JLCPCB's share only
-        bare = dict(b, hand_fitted=0.0, alt=dict(alt, battery=dict(price=0.0, shipping_base=0.0, shipping_each=0.0)))
-        landed = {n: cm.order([(bare, n)])["total"] for n in (5, 10, 20)}
-        costs.append(f"| {e['name']} | " + " | ".join(f"**{d0(v)}** ({d2(v / n)} each)" for n, v in landed.items())
-                     + f" | {d2(cm.board_pcb(b, 10) / 10 + cm.per_board(b))} | {d0(cm.fixed(b))} | "
-                     + " | ".join(f"{d0(10 * v)} ({d2(v)} each)" for v in (cm.assembly(b), cm.parts(b), cm.board_pcb(b, 10) / 10)) + " |")
-        price = dict(cell=d2(cm.battery_price(alt, 10)), hand=d2(b["hand_fitted"]))
-        finish.append(f"| {e['name']} | {e['parts'].format(**price)} | {e['work'].format(**price)} |")
-    return (cm.table(["Board", "Landed, 5 boards", "Landed, 10 boards", "Landed, 20 boards", "Per board without fees",
-                      "Setup, once per order", "Assembly, all 10 boards", "Parts, all 10 boards", "Bare boards, all 10"], costs)
-            + "\n", cm.table(["Board", "Parts to buy, per board", "Work to do"], finish) + "\n")
+    data = json.loads(JLCPCB_COSTS.read_text(encoding="utf-8"))
+
+    def tables(entries, parts_head, one_sided):
+        costs, finish = [], []
+        for e in entries:
+            if e["design"] not in shown:
+                continue
+            cm.use(e["design"])
+            alt = cm.ALTS[0]
+            b = alt["boards"][e["board"]]
+            hand = b["hand_fitted"]
+            if one_sided:   # an Economic quote of its own, complete in the entry
+                q = dict(e["quote"], smt_joints=1)
+                b = dict(b, quote=q, parts=q["parts"] / q["boards"], joints=1, extended=q["extended"],
+                         per_board_fees=sum(q["per_board_fees"].values()), added_price=0.0, added_joints=0)
+            else:
+                b = dict(b, quote={**b["quote"], **e.get("quote", {})})
+            # the same board without its battery and hand-fitted parts, so order() prices JLCPCB's share only
+            bare = dict(b, hand_fitted=0.0, alt=dict(alt, battery=dict(price=0.0, shipping_base=0.0, shipping_each=0.0)))
+            landed = {n: cm.order([(bare, n)])["total"] for n in (5, 10, 20)}
+            name = e["name"] + (f" (quoted {e['quoted']})" if "quoted" in e else "")
+            costs.append(f"| {name} | " + " | ".join(f"**{d0(v)}** ({d2(v / n)} each)" for n, v in landed.items())
+                         + f" | {d2(cm.order([(bare, 10)])['factory'])} | "
+                         + f"{d2(cm.board_pcb(b, 10) / 10 + cm.per_board(b))} | {d0(cm.fixed(b))} | "
+                         + " | ".join(f"{d0(10 * v)} ({d2(v)} each)" for v in (cm.assembly(b), cm.parts(b))) + " |")
+            price = dict(cell=d2(cm.battery_price(alt, 10)), hand=d2(hand))
+            finish.append(f"| {e['name']} | {e['parts'].format(**price)} | {e['work'].format(**price)} |")
+        return (cm.table(["Board", "Landed, 5 boards", "Landed, 10 boards", "Landed, 20 boards", "JLCPCB's price, 10 boards",
+                          "Per board without fees", "Setup, once per order", "Assembly, all 10 boards", "Parts, all 10 boards"], costs) + "\n",
+                cm.table(["Board", parts_head, "Work to do"], finish) + "\n")
+
+    return (*tables(data["boards"], "Parts to buy, per board", False),
+            *tables(data["one_sided"], "Further parts, per board", True))
 
 
 def toc(body):
@@ -252,9 +269,10 @@ def compile_report(html_only=False):
     md = FRONT.read_text(encoding="utf-8")
     md = md.replace("{{date}}", time.strftime("%b %d, %Y").replace(" 0", " "))
     current = [s for s in summaries if s["design"] not in archived]
-    costs, finish = jlcpcb_costs_md(current)
+    costs, finish, costs_one, finish_one = jlcpcb_costs_md(current)
     for mark, text in (("<!-- designs -->", designs_md(current)), ("<!-- overview table -->", overview_md(current)),
-                       ("<!-- jlcpcb cost table -->", costs), ("<!-- after delivery table -->", finish)):
+                       ("<!-- jlcpcb cost table -->", costs), ("<!-- after delivery table -->", finish),
+                       ("<!-- one-sided cost table -->", costs_one), ("<!-- one-sided after delivery table -->", finish_one)):
         if mark not in md:
             sys.exit(f"{FRONT.name} has no {mark}")
         md = md.replace(mark, text)
