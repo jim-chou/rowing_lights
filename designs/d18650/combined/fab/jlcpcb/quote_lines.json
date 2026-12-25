@@ -1,12 +1,12 @@
 {
- "note": "Per-line data behind JLCPCB's online quote of 2026-12-24 (quote.md; saved to the cart from the website, $129.06 of parts on 42 part numbers, 129 parts), for pricing boards derived from the combined board (report/cost_model.py derived_cost). cost: the line's total for the 10 quoted boards, spares included. Every line is scaled: the costs JLCPCB showed for each line on 2026-12-23, which added up to $128.6294, times 1.0033, so that they add up to the component total of the last quote of 2026-12-24, whose single lines were not written down. C23 is counted with the 22 uF capacitors (C98190) since this quote; before it was a 10 uF C15850. D4-D9 with D12-D17, D31 and D33 are three BOM lines that JLCPCB pools under one part number (C2827313). joints: copper pads of each part on the board, the 24 contacts and 4 shell legs of each USB-C socket included; 363 in all, as in quote.smt_joints. SW3 and J5 are fitted by hand and are not here.",
+ "note": "Per-line data behind JLCPCB's online quote of 2026-12-24, about 23:00 (quote.md, eleventh quote; saved to the cart from the website, $129.00 of parts on 42 part numbers, 129 parts), for pricing boards derived from the combined board (report/cost_model.py derived_cost). cost: the line's total for the 10 quoted boards, spares included. The costs are those JLCPCB showed for this quote and add up to $129.00: 39 lines from the parts list the cart entry opens, C5220765 and C49678 from the BOM step (the cart shows them for only some of the pieces), and C2827313 worked out as 148 pieces at $0.045. C23 is counted with the 22 uF capacitors (C98190) since the quote of 2026-12-23; before it was a 10 uF C15850. D4-D9 with D12-D17, D31 and D33 are three BOM lines that JLCPCB pools under one part number (C2827313). joints: copper pads of each part on the board, the 24 contacts and 4 shell legs of each USB-C socket included; 363 in all, as in quote.smt_joints. SW3 and J5 are fitted by hand and are not here.",
  "lines": {
   "C2988620": {
    "part": "BH-18650-B1BA002",
    "refs": [
     "BT1"
    ],
-   "cost": 12.7907
+   "cost": 12.797
   },
   "C15850": {
    "part": "CL21A106KAYNNNE",
@@ -16,7 +16,7 @@
     "C4",
     "C7"
    ],
-   "cost": 1.1037
+   "cost": 1.105
   },
   "C49678": {
    "part": "CC0805KRX7R9BB104",
@@ -29,7 +29,7 @@
     "C18",
     "C19"
    ],
-   "cost": 1.2101
+   "cost": 1.089
   },
   "C377773": {
    "part": "CL21A225KBQNNNE",
@@ -37,7 +37,7 @@
     "C5",
     "C8"
    ],
-   "cost": 0.7698
+   "cost": 0.77
   },
   "C107145": {
    "part": "CC0805KRX7R9BB221",
@@ -45,7 +45,7 @@
     "C25",
     "C26"
    ],
-   "cost": 0.1926
+   "cost": 0.192
   },
   "C5378": {
    "part": "CL21B224KBFNNNE",
@@ -53,7 +53,7 @@
     "C6",
     "C9"
    ],
-   "cost": 0.4214
+   "cost": 0.423
   },
   "C98190": {
    "part": "CL21A226MOQNNNE",
@@ -64,7 +64,7 @@
     "C23",
     "C24"
    ],
-   "cost": 2.1241
+   "cost": 2.1286
   },
   "C17387904": {
    "part": "LV CRBP.01-KXLY-AD-Q525-350-R18",
@@ -73,7 +73,7 @@
     "D2",
     "D3"
    ],
-   "cost": 35.0399
+   "cost": 35.058
   },
   "C2827313": {
    "part": "S2-2835SRTA-150m A",
@@ -93,7 +93,7 @@
     "D31",
     "D33"
    ],
-   "cost": 6.6526
+   "cost": 6.66
   },
   "C5220765": {
    "part": "GW JTLPS1.EM-KKLL-XX57-1",
@@ -107,7 +107,7 @@
     "D26",
     "D27"
    ],
-   "cost": 2.4016
+   "cost": 2.4024
   },
   "C22452": {
    "part": "SS54",
@@ -116,21 +116,21 @@
     "D29",
     "D37"
    ],
-   "cost": 1.4805
+   "cost": 1.479
   },
   "C19077497": {
    "part": "SMF5.0A",
    "refs": [
     "D30"
    ],
-   "cost": 0.4244
+   "cost": 0.4245
   },
   "C440443": {
    "part": "TJ-S3528UG6W9TLC2G-A5",
    "refs": [
     "D32"
    ],
-   "cost": 0.7993
+   "cost": 0.7994
   },
   "C22466351": {
    "part": "DSK16",
@@ -139,7 +139,7 @@
     "D35",
     "D36"
    ],
-   "cost": 0.672
+   "cost": 0.6732
   },
   "C3197666": {
    "part": "12401598E4#2A",
@@ -147,14 +147,14 @@
     "J1",
     "J2"
    ],
-   "cost": 24.3071
+   "cost": 24.32
   },
   "C917590": {
    "part": "X4611WRS-03I-C40D28",
    "refs": [
     "J3"
    ],
-   "cost": 0.7766
+   "cost": 0.7776
   },
   "C167971": {
    "part": "FNR5040S220MT",
@@ -169,7 +169,7 @@
    "refs": [
     "L3"
    ],
-   "cost": 1.1308
+   "cost": 1.1312
   },
   "C347475": {
    "part": "AO3400A",
@@ -181,7 +181,7 @@
     "Q9",
     "Q10"
    ],
-   "cost": 2.1392
+   "cost": 2.1385
   },
   "C15127": {
    "part": "AO3401A",
@@ -189,7 +189,7 @@
     "Q2",
     "Q6"
    ],
-   "cost": 1.8975
+   "cost": 1.9008
   },
   "C37130": {
    "part": "AO3422",
@@ -197,7 +197,7 @@
     "Q4",
     "Q5"
    ],
-   "cost": 3.1955
+   "cost": 3.1968
   },
   "C27834": {
    "part": "0805W8F5101T5E",
@@ -211,7 +211,7 @@
     "R40",
     "R41"
    ],
-   "cost": 0.2438
+   "cost": 0.243
   },
   "C149504": {
    "part": "0805W8F1003T5E",
@@ -228,7 +228,7 @@
     "R44",
     "R45"
    ],
-   "cost": 0.4094
+   "cost": 0.408
   },
   "C17710": {
    "part": "0805W8F4700T5E",
@@ -240,7 +240,7 @@
     "R37",
     "R38"
    ],
-   "cost": 0.1966
+   "cost": 0.196
   },
   "C17514": {
    "part": "0805W8F1004T5E",
@@ -248,7 +248,7 @@
     "R10",
     "R30"
    ],
-   "cost": 0.0731
+   "cost": 0.0728
   },
   "C17513": {
    "part": "0805W8F1001T5E",
@@ -257,7 +257,7 @@
     "R29",
     "R47"
    ],
-   "cost": 0.1124
+   "cost": 0.112
   },
   "C17415": {
    "part": "0805W8F100JT5E",
@@ -270,14 +270,14 @@
     "R35",
     "R43"
    ],
-   "cost": 0.2745
+   "cost": 0.2812
   },
   "C17521": {
    "part": "0805W8F220KT5E",
    "refs": [
     "R28"
    ],
-   "cost": 0.0943
+   "cost": 0.094
   },
   "C17724": {
    "part": "0805W8F510KT5E",
@@ -286,7 +286,7 @@
     "R14",
     "R16"
    ],
-   "cost": 0.1807
+   "cost": 0.18
   },
   "C17809": {
    "part": "0805W8F750KT5E",
@@ -295,42 +295,42 @@
     "R17",
     "R42"
    ],
-   "cost": 0.1966
+   "cost": 0.2
   },
   "C2934267": {
    "part": "FRL0805FR500TS",
    "refs": [
     "R32"
    ],
-   "cost": 0.1104
+   "cost": 0.11
   },
   "C226344": {
    "part": "KSC641JLFS",
    "refs": [
     "SW1"
    ],
-   "cost": 4.9334
+   "cost": 4.936
   },
   "C49247664": {
    "part": "HNTC0805-104F3950FB",
    "refs": [
     "TH1"
    ],
-   "cost": 0.559
+   "cost": 0.5586
   },
   "C605432": {
    "part": "IP2312U_VSET",
    "refs": [
     "U1"
    ],
-   "cost": 3.1495
+   "cost": 3.152
   },
   "C154943": {
    "part": "XB5352A",
    "refs": [
     "U2"
    ],
-   "cost": 1.0367
+   "cost": 1.0374
   },
   "C58756": {
    "part": "TPS61165DBVR",
@@ -338,49 +338,49 @@
     "U3",
     "U4"
    ],
-   "cost": 11.2716
+   "cost": 11.278
   },
   "C5605": {
    "part": "74HC14D,653",
    "refs": [
     "U5"
    ],
-   "cost": 0.7194
+   "cost": 0.72
   },
   "C7425509": {
    "part": "AiP74LVC1G74YA8.TR",
    "refs": [
     "U6"
    ],
-   "cost": 2.7803
+   "cost": 2.782
   },
   "C277905": {
    "part": "SSP61CN3002MR",
    "refs": [
     "U9"
    ],
-   "cost": 1.1644
+   "cost": 1.1648
   },
   "C28323": {
    "part": "CL21B105KBFNNNE",
    "refs": [
     "C27"
    ],
-   "cost": 0.3632
+   "cost": 0.348
   },
   "C7420360": {
    "part": "SD103AWS",
    "refs": [
     "D38"
    ],
-   "cost": 0.2252
+   "cost": 0.2266
   },
   "C17557": {
    "part": "0805W8F2200T5E",
    "refs": [
     "R46"
    ],
-   "cost": 0.0562
+   "cost": 0.056
   }
  },
  "joints": {

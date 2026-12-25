@@ -91,9 +91,9 @@ Option 1E was quoted on 2026-12-24 (`designs/d18650/combined/fab/jlcpcb/quote.md
 
 ## What is left to decide
 
-1. Done on 2026-12-23: the three new lists were made and quoted at JLCPCB, at $65.00 (`combined_usbc`, greens by hand), $87.02 (`bow_smt`, USB face only) and $77.59 (`bowstern_smt`, USB face only) for 10 boards. Nothing was ordered. A fourth, d18650 with the port face only, followed on 2026-12-24 at $143.52. Later that day two were quoted again and saved to the cart, not ordered: `combined_usbc` $65.35 (new R101 and R102) and `bowstern_smt` $78.05 (with placement confirmation). Still only a proposal: `combined` with the USB face only (RX-24).
+1. Done on 2026-12-23: the three new lists were made and quoted at JLCPCB, at $65.00 (`combined_usbc`, greens by hand), $87.02 (`bow_smt`, USB face only) and $77.59 (`bowstern_smt`, USB face only) for 10 boards. Nothing was ordered. A fourth, d18650 with the port face only, followed on 2026-12-24 at $143.52. Later that day two were quoted again and saved to the cart, not ordered: `combined_usbc` $65.35 (new R101 and R102) and `bowstern_smt` $78.05 (with placement confirmation); that evening, with the rounded tracks, $65.45 and $78.17, now in the cart, not ordered. Still only a proposal: `combined` with the USB face only (RX-24).
 2. The finish for white boards on Economic: leaded HASL, or lead-free HASL, offered on 2026-12-24 for d18650 at about $1.40 more on 10 boards. Later that day it was not offered for `bowstern_smt` and `combined_usbc`: choosing it turned the form to Standard.
-3. d18650: both sides on Standard ($283.42, in the cart) or the port face only on Economic ($143.52) with 14 parts a board by hand.
+3. d18650: both sides on Standard ($283.36, in the cart) or the port face only on Economic ($143.52) with 14 parts a board by hand.
 4. Done on 2026-12-24: RR-15, higher-power R101 and R102 in the RowKraft lists that carry them. `greens_by_hand/` was quoted with them that day; the full list still needs a new quote before an order.
 
 The review rows: CM-10 (shared), DO-26 (d18650), RX-24 (RowKraft), UX-26 (updatedSimple).
