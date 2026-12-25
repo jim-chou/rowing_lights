@@ -26,7 +26,7 @@ The build stops, writing nothing, when a table row does not parse, when a quanti
 | d18650 combined | `designs/d18650/combined/fab/jlcpcb/` | Standard, both sides | $283.42, 2026-12-24 | parts current; in the JLCPCB cart with the gerbers from before the rounded tracks, not ordered |
 | d18650 combined, port face only | `.../fab/jlcpcb/port_face/` | Economic, port face (**Bottom Side**) | $143.52, 2026-12-24 | current |
 | RowKraft combined (USB-B) | `designs/RowKraft/combined/fab/jlcpcb/` | Standard, both sides | $123.16, 2026-12-24 | current; its cart entry was gone later that day |
-| RowKraft combined_usbc | `designs/RowKraft/combined_usbc/fab/jlcpcb/` | Standard, both sides | $141.91, 2026-12-21 | R101 and R102 changed on 2026-12-24 (RR-15); new silkscreen |
+| RowKraft combined_usbc | `designs/RowKraft/combined_usbc/fab/jlcpcb/` | Standard, both sides | $142.39, 2026-12-24 | current; not in the JLCPCB cart |
 | RowKraft combined_usbc, no LEDs | `.../fab/jlcpcb/ledless/` | Economic, USB face | $43.71, 2026-12-21 | parts current; new silkscreen on 2026-12-24, no price change expected |
 | RowKraft combined_usbc, no LEDs, with J1 and J3 | `.../fab/jlcpcb/ledless_j1j3/` | Economic, USB face | $60.89, 2026-12-21 | parts current; new silkscreen on 2026-12-24, no price change expected |
 | RowKraft combined_usbc, green LEDs by hand | `.../fab/jlcpcb/greens_by_hand/` | Economic, USB face | $65.35, 2026-12-24 | parts current; in the JLCPCB cart with the gerbers from before the rounded tracks, not ordered |
@@ -45,7 +45,7 @@ The figures are from each board's `quote.md`; JLCPCB's prices and stock change, 
 **To settle before an order** (the rows are in the review summaries; `python report/records.py show <ID>`):
 
 - BO-2: the pre-order checklist for d18650. The order notes (DF-6, DF-7, DF-11) are in the cart entry as its assembly remark since 2026-12-24; JLCPCB has not answered them, and prices the remark only after it reviews the order.
-- RR-15 was fixed on 2026-12-24 (higher-power R101 and R102 on `combined_usbc`); the greens-by-hand list was quoted with them that day, the full list still needs a new quote. RR-18: which way the stern light's faces look.
+- RR-15 was fixed on 2026-12-24 (higher-power R101 and R102 on `combined_usbc`); the greens-by-hand list and the full list were quoted with them that day. RR-18: which way the stern light's faces look.
 - UR-1: updatedSimple, the cell holder is close to the tube wall.
 - Economic assembly takes at most 30 boards an order, and with white solder mask it offered only leaded HASL until 2026-12-23. On 2026-12-24 the page offered lead-free HASL with it too ($1.40 more for 10 d18650 boards) and ENIG ($18.00 more): look again at the time of the order. Later that day, for `bowstern_smt` and `combined_usbc`, choosing lead-free HASL turned the form to Standard, so their Economic entries in the cart are leaded HASL.
 

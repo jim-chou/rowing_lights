@@ -10,7 +10,7 @@ Builds: bow (the base list below), stern (white LEDs) and jlcpcb (the bow light 
 
 #### Finishing a board assembled by JLCPCB
 
-JLCPCB fits C1, C2, D1-D13, R1-R4 and U1 (fab/jlcpcb/bom.csv, quote of 2026-12-12). Its green LEDs are the TOGIALED straw-hat C331033, not the Cree of the hand-built bow, and D13 is an Everlight 333-2UYD. It leaves off three parts:
+JLCPCB fits C1, C2, D1-D13, R1-R4 and U1 (fab/jlcpcb/bom.csv, quote of 2026-12-24). Its green LEDs are the TOGIALED straw-hat C331033, not the Cree of the hand-built bow, and D13 is an Everlight 333-2UYD. It leaves off three parts:
 
 | Ref | Qty | Part | Maker and part number | Source |
 |---|---|---|---|---|
@@ -75,7 +75,7 @@ The same circuit and the same parts as combined, with build options. Builds: bow
 
 #### Finishing a board assembled by JLCPCB
 
-JLCPCB's files (fab/jlcpcb/, quote of 2026-12-21) are the surface-mount bow build: JLCPCB fits U1, J2, the LEDs D1-D12 (green: TOGIALED C331033 in place of the Cree), the charge LED D113 (KENTO KT-0805Y, 0805), C101, C102, R101-R104, R5-R10 and D14-D16. R7, R8, R10, D15 and D16 serve the sockets J1 and J3, which are left empty and can be soldered in later. Two shorter lists leave off D1-D12, R101 and R102, to be soldered in by hand for a bow or a stern light: fab/jlcpcb/ledless/, and ledless_j1j3/ with J1 and J3 fitted. A third, fab/jlcpcb/greens_by_hand/ (quote of 2026-12-23), leaves off only the green LEDs D1-D6, for a bow light. The full list leaves off two parts:
+JLCPCB's files (fab/jlcpcb/, quote of 2026-12-24) are the surface-mount bow build: JLCPCB fits U1, J2, the LEDs D1-D12 (green: TOGIALED C331033 in place of the Cree), the charge LED D113 (KENTO KT-0805Y, 0805), C101, C102, R101-R104, R5-R10 and D14-D16. R7, R8, R10, D15 and D16 serve the sockets J1 and J3, which are left empty and can be soldered in later. Two shorter lists leave off D1-D12, R101 and R102, to be soldered in by hand for a bow or a stern light: fab/jlcpcb/ledless/, and ledless_j1j3/ with J1 and J3 fitted. A third, fab/jlcpcb/greens_by_hand/ (quote of 2026-12-23), leaves off only the green LEDs D1-D6, for a bow light. The full list leaves off two parts:
 
 | Ref | Qty | Part | Maker and part number | Source |
 |---|---|---|---|---|
