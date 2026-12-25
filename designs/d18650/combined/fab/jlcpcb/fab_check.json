@@ -3,7 +3,6 @@
     "bom J5:": "USB-B socket, fitted by hand after assembly, off the JLCPCB files as on bowstern_smt (UX-24); DF-12",
     "bom SW3:": "lever switch, fitted by hand with two M3 screws after assembly; DF-12",
     "cpl J1: +0.00, +1.10 mm": "JLCPCB's model has its reference point 1.1 mm from KiCad's; checked in JLCPCB's preview (DF-8)",
-    "cpl J2: +0.00, +1.10 mm": "JLCPCB's model has its reference point 1.1 mm from KiCad's; checked in JLCPCB's preview (DF-8)",
-    "gerbers: made from 7f2d409, the design last changed in c7e9bcf": "c7e9bcf only added the lists of the port face (port_face/), rows copied from the full ones; board, schematic and full lists are as at 7f2d409, and these gerbers are the ones in the JLCPCB cart. Remove at the next gerbers"
+    "cpl J2: +0.00, +1.10 mm": "JLCPCB's model has its reference point 1.1 mm from KiCad's; checked in JLCPCB's preview (DF-8)"
   }
 }

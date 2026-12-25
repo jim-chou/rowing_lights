@@ -74,6 +74,17 @@ The slow scripts were sped up; the models did not change.
   - `ENGINE = "numpy"` in the model gives the old loop and, with the same seeds, the old figures exactly.
 - **`screens.py` with 12 batches** of rays per face instead of 3, which halves its noise to about 1 to 2 % per figure (about 5 s). Against the 3-batch numba run the figures moved by 0.6 % (median) and 8 % at most; against the old numpy run by 0.4 % and 5.4 % at most. The figure that swung most settled between the two: dead ahead through the nearly clear tube with no tape, 2.97 cd (3.14 old, 2.75 with 3 numba batches). The nearly clear tube with a ±45° window gives 1.53 cd at 90° (1.61 old). The cut-off and tape-and-fin tables in `../review/iso_19009_2026-12-10.md` now carry these figures: they moved by 0.2 cd or less, and no conclusion changed.
 
+## Update 2026-12-24: long and wide tracks rounded (DL-34)
+
+203 corners of the wide and the long tracks became arcs. `paths.py`, `thermal.py`, `brightness.py`, `range_levels.py` and `match_ntc.py` were run again. Nothing of note moved:
+- **Paths:** the tracks are a little shorter (VBAT to the lever switch 39.6 → 38.6 mm, VSW back from it 60.2 → 57.1 mm), so the copper from the cell to the drivers drops 54.6 mV in nav (55.9 before) and 43.4 mV in stern (44.3), and loses 38.0 mW in nav (39.0). Driver input at a 3.0 V cell is up by 1 mV (2.765 and 2.838 V). The hottest charging track (4.1 °C) and the most loaded via (0.57 A) are the same.
+- **Heat:** every temperature within 0.2 °C; red chips 72.2 °C at 25 °C outside (72.1 before, mean of the string).
+- **Light:** candela and green over red within 0.01.
+
+`paths.py` 0.2.1 also corrects how it picks the "main path" (length, widths, vias, inductance): it takes the tracks with at least half the current, and each red string carries exactly half, so a rounding error decided whether a string counted. The limit now has a small margin. With it the old board's red output path reads 61.3 mm and 2 vias, not 36.2 mm and none, and a few other entries of that kind move a little; no drop, loss or temperature changes. The "before" figures above are the old board with the corrected script.
+
+The circuit and the places of the parts did not change, so `drivers.py`, `swap.py`, `ringing.py`, `emi.py`, `revpol.py`, `hotplug.py`, `lever.py`, `screens.py` and `tape.py` were not rerun. `emi.py` has the corners of its current loops typed in from the layout of 2026-12-11.
+
 ## Update 2026-12-17: lever switch and three sockets (DA-30, DL-31)
 
 `paths.py` (0.2.0) now follows the lever path: VBAT from Q2 to SW3 pin 2, then VSW from SW3 pin 1 to Q6; SW3's contact (about 20 mΩ) is left out. `paths.py`, `thermal.py`, `brightness.py`, `range_levels.py` and `match_ntc.py` were run again on the new board.

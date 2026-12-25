@@ -1,6 +1,8 @@
 # JLCPCB: d18650 combined board
 
-**The files in this folder are the ones quoted on 2026-12-23 and 2026-12-24** (the eighth to tenth quotes, below): `d18650_combined_gerbers.zip` (called `gerbers.zip` until later on 2026-12-24, and so in the quotes below) made from commit 7f2d409, `bom.csv` and `cpl.csv`. Since 2026-12-24 they are also in the JLCPCB cart, 10 boards at $283.42, not ordered. Upload them as they are if the order is entered again.
+**Gerbers since 2026-12-24, evening (rounded tracks):** made again from commit 00e5d42, with the corners of the long and wide tracks rounded (DL-34). Only the two copper layers changed, and the commit, code and date printed in the silkscreen; mask, paste, outline and holes are the same, and so are `bom.csv` and `cpl.csv`. Not quoted: no price change is expected. **The JLCPCB cart entry (10 boards at $283.42, not ordered) still has the gerbers from before, made from commit 7f2d409.** Those are electrically the same board; upload the ones in this folder to have the rounded tracks.
+
+**The files quoted on 2026-12-23 and 2026-12-24** (the eighth to tenth quotes, below) were the gerbers made from commit 7f2d409 (`gerbers.zip`, called `d18650_combined_gerbers.zip` since later on 2026-12-24) and the present `bom.csv` and `cpl.csv`.
 
 **`port_face/` since 2026-12-24:** a shorter `bom.csv` and `cpl.csv` for Economic assembly, which fits one side only: the rows of the port face, copied unchanged from the full list, with the same gerbers. Quoted below at $143.52 for 10 boards; the 14 parts of the cell face are then fitted by hand (DO-26). If a part changes in the full list, change it there too.
 
