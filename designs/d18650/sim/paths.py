@@ -23,7 +23,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -62,6 +62,8 @@ BOARD_T = 1.6
 PLATING = 0.020          # mm via barrel plating (typical fab 18-25 um)
 H_DIEL = BOARD_T - 0.035  # mm, microstrip height over the opposite layer
 ER = 4.5
+HALF = 0.5 * (1 - 1e-6)   # share of the current that puts a track on the main path; two equal
+                          # branches both count, whichever way the last digit is rounded
 VIA = R_VIA = A_VIA = L_VIA = None
 
 
@@ -188,7 +190,7 @@ def analyse(name, net, source, sinks):
     loss = sum(c * c * e[2] for c, e in zip(cur, edges) if e[3] != 'pad')
     tr = [(abs(c), e) for c, e in zip(cur, edges) if e[3] == 'track']
     vi = [(abs(c), e) for c, e in zip(cur, edges) if e[3] == 'via']
-    main = [(c, e) for c, e in tr if c >= 0.5 * itot]
+    main = [(c, e) for c, e in tr if c >= HALF * itot]
     # hottest segment
     worst = max(tr, key=lambda ce: ipc_dt(ce[0], ce[1][4]['w'] / 0.0254 * 1.378), default=None)
     out['loss_mW'] = round(loss * 1e3, 2)
@@ -196,7 +198,7 @@ def analyse(name, net, source, sinks):
     out['main_widths_mm'] = sorted({e[4]['w'] for _, e in main})
     out['min_width_carrying_mm'] = min((e[4]['w'] for c, e in tr if c > 0.05 * itot), default=None)
     out['vias'] = len(vi)
-    out['vias_main_path'] = sum(1 for c, _ in vi if c >= 0.5 * itot)
+    out['vias_main_path'] = sum(1 for c, _ in vi if c >= HALF * itot)
     out['max_via_A'] = round(max((c for c, _ in vi), default=0), 3)
     if worst:
         c, e = worst

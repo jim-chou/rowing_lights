@@ -3,17 +3,17 @@
  "nav": {
   "still air": {
    "0": {
-    "board_mean": 27.4,
+    "board_mean": 27.3,
     "air_green_side": 15.3,
     "air_red_side": 15.6,
     "wall": 8.8,
     "cell": 17.0,
     "TH1": 30.9,
     "heat_W": 1.89,
-    "red_Tj_mean": 50.8,
-    "red_Tj_max": 54.4,
-    "green_Tj_mean": 46.0,
-    "green_Tj_max": 50.7,
+    "red_Tj_mean": 50.9,
+    "red_Tj_max": 54.6,
+    "green_Tj_mean": 46.1,
+    "green_Tj_max": 50.8,
     "U3_Tj": 43.6,
     "U4_Tj": 31.6
    },
@@ -25,10 +25,10 @@
     "cell": 26.1,
     "TH1": 39.5,
     "heat_W": 1.89,
-    "red_Tj_mean": 59.3,
-    "red_Tj_max": 62.9,
-    "green_Tj_mean": 54.5,
-    "green_Tj_max": 59.2,
+    "red_Tj_mean": 59.4,
+    "red_Tj_max": 63.0,
+    "green_Tj_mean": 54.6,
+    "green_Tj_max": 59.3,
     "U3_Tj": 52.3,
     "U4_Tj": 40.2
    },
@@ -40,10 +40,10 @@
     "cell": 35.1,
     "TH1": 48.2,
     "heat_W": 1.89,
-    "red_Tj_mean": 67.9,
-    "red_Tj_max": 71.4,
+    "red_Tj_mean": 68.0,
+    "red_Tj_max": 71.5,
     "green_Tj_mean": 63.1,
-    "green_Tj_max": 67.7,
+    "green_Tj_max": 67.8,
     "U3_Tj": 61.0,
     "U4_Tj": 48.9
    },
@@ -55,11 +55,11 @@
     "cell": 39.7,
     "TH1": 52.6,
     "heat_W": 1.89,
-    "red_Tj_mean": 72.1,
-    "red_Tj_max": 75.6,
-    "green_Tj_mean": 67.3,
-    "green_Tj_max": 71.9,
-    "U3_Tj": 65.3,
+    "red_Tj_mean": 72.2,
+    "red_Tj_max": 75.8,
+    "green_Tj_mean": 67.4,
+    "green_Tj_max": 72.0,
+    "U3_Tj": 65.4,
     "U4_Tj": 53.3
    },
    "30": {
@@ -70,10 +70,10 @@
     "cell": 44.2,
     "TH1": 56.9,
     "heat_W": 1.89,
-    "red_Tj_mean": 76.4,
-    "red_Tj_max": 79.9,
-    "green_Tj_mean": 71.6,
-    "green_Tj_max": 76.2,
+    "red_Tj_mean": 76.5,
+    "red_Tj_max": 80.1,
+    "green_Tj_mean": 71.7,
+    "green_Tj_max": 76.3,
     "U3_Tj": 69.7,
     "U4_Tj": 57.7
    },
@@ -85,10 +85,10 @@
     "cell": 48.8,
     "TH1": 61.3,
     "heat_W": 1.89,
-    "red_Tj_mean": 80.7,
-    "red_Tj_max": 84.2,
-    "green_Tj_mean": 75.9,
-    "green_Tj_max": 80.5,
+    "red_Tj_mean": 80.8,
+    "red_Tj_max": 84.3,
+    "green_Tj_mean": 76.0,
+    "green_Tj_max": 80.6,
     "U3_Tj": 74.1,
     "U4_Tj": 62.1
    },
@@ -98,13 +98,13 @@
     "air_red_side": 55.7,
     "wall": 50.2,
     "cell": 56.1,
-    "TH1": 68.4,
+    "TH1": 68.3,
     "heat_W": 1.89,
-    "red_Tj_mean": 87.6,
-    "red_Tj_max": 91.1,
+    "red_Tj_mean": 87.7,
+    "red_Tj_max": 91.2,
     "green_Tj_mean": 82.9,
-    "green_Tj_max": 87.3,
-    "U3_Tj": 81.1,
+    "green_Tj_max": 87.4,
+    "U3_Tj": 81.2,
     "U4_Tj": 69.1
    }
   },
@@ -117,11 +117,11 @@
     "cell": 11.6,
     "TH1": 25.7,
     "heat_W": 1.89,
-    "red_Tj_mean": 45.7,
-    "red_Tj_max": 49.3,
-    "green_Tj_mean": 40.9,
-    "green_Tj_max": 45.6,
-    "U3_Tj": 38.4,
+    "red_Tj_mean": 45.8,
+    "red_Tj_max": 49.5,
+    "green_Tj_mean": 41.0,
+    "green_Tj_max": 45.7,
+    "U3_Tj": 38.5,
     "U4_Tj": 26.4
    },
    "10": {
@@ -132,10 +132,10 @@
     "cell": 20.9,
     "TH1": 34.6,
     "heat_W": 1.89,
-    "red_Tj_mean": 54.5,
-    "red_Tj_max": 58.1,
-    "green_Tj_mean": 49.7,
-    "green_Tj_max": 54.4,
+    "red_Tj_mean": 54.6,
+    "red_Tj_max": 58.3,
+    "green_Tj_mean": 49.8,
+    "green_Tj_max": 54.5,
     "U3_Tj": 47.4,
     "U4_Tj": 35.3
    },
@@ -147,10 +147,10 @@
     "cell": 30.3,
     "TH1": 43.6,
     "heat_W": 1.89,
-    "red_Tj_mean": 63.4,
-    "red_Tj_max": 66.9,
-    "green_Tj_mean": 58.5,
-    "green_Tj_max": 63.2,
+    "red_Tj_mean": 63.5,
+    "red_Tj_max": 67.0,
+    "green_Tj_mean": 58.6,
+    "green_Tj_max": 63.3,
     "U3_Tj": 56.4,
     "U4_Tj": 44.3
    },
@@ -162,10 +162,10 @@
     "cell": 35.0,
     "TH1": 48.1,
     "heat_W": 1.89,
-    "red_Tj_mean": 67.8,
-    "red_Tj_max": 71.3,
+    "red_Tj_mean": 67.9,
+    "red_Tj_max": 71.4,
     "green_Tj_mean": 63.0,
-    "green_Tj_max": 67.6,
+    "green_Tj_max": 67.7,
     "U3_Tj": 60.9,
     "U4_Tj": 48.9
    },
@@ -177,10 +177,10 @@
     "cell": 39.7,
     "TH1": 52.6,
     "heat_W": 1.89,
-    "red_Tj_mean": 72.2,
-    "red_Tj_max": 75.7,
-    "green_Tj_mean": 67.4,
-    "green_Tj_max": 72.0,
+    "red_Tj_mean": 72.3,
+    "red_Tj_max": 75.9,
+    "green_Tj_mean": 67.5,
+    "green_Tj_max": 72.1,
     "U3_Tj": 65.4,
     "U4_Tj": 53.4
    },
@@ -192,10 +192,10 @@
     "cell": 44.4,
     "TH1": 57.2,
     "heat_W": 1.89,
-    "red_Tj_mean": 76.6,
-    "red_Tj_max": 80.1,
+    "red_Tj_mean": 76.7,
+    "red_Tj_max": 80.3,
     "green_Tj_mean": 71.9,
-    "green_Tj_max": 76.4,
+    "green_Tj_max": 76.5,
     "U3_Tj": 69.9,
     "U4_Tj": 57.9
    },
@@ -207,10 +207,10 @@
     "cell": 52.0,
     "TH1": 64.4,
     "heat_W": 1.89,
-    "red_Tj_mean": 83.8,
-    "red_Tj_max": 87.2,
+    "red_Tj_mean": 83.9,
+    "red_Tj_max": 87.4,
     "green_Tj_mean": 79.0,
-    "green_Tj_max": 83.5,
+    "green_Tj_max": 83.6,
     "U3_Tj": 77.2,
     "U4_Tj": 65.2
    }
@@ -224,11 +224,11 @@
     "cell": 23.1,
     "TH1": 39.7,
     "heat_W": 2.27,
-    "red_Tj_mean": 63.2,
-    "red_Tj_max": 67.5,
-    "green_Tj_mean": 57.6,
-    "green_Tj_max": 63.2,
-    "U3_Tj": 54.3,
+    "red_Tj_mean": 63.4,
+    "red_Tj_max": 67.7,
+    "green_Tj_mean": 57.7,
+    "green_Tj_max": 63.3,
+    "U3_Tj": 54.4,
     "U4_Tj": 40.4
    },
    "10": {
@@ -239,10 +239,10 @@
     "cell": 31.9,
     "TH1": 48.0,
     "heat_W": 2.27,
-    "red_Tj_mean": 71.4,
-    "red_Tj_max": 75.6,
-    "green_Tj_mean": 65.8,
-    "green_Tj_max": 71.4,
+    "red_Tj_mean": 71.5,
+    "red_Tj_max": 75.8,
+    "green_Tj_mean": 65.9,
+    "green_Tj_max": 71.5,
     "U3_Tj": 62.7,
     "U4_Tj": 48.7
    },
@@ -254,11 +254,11 @@
     "cell": 40.7,
     "TH1": 56.4,
     "heat_W": 2.27,
-    "red_Tj_mean": 79.6,
-    "red_Tj_max": 83.8,
-    "green_Tj_mean": 74.0,
-    "green_Tj_max": 79.5,
-    "U3_Tj": 71.0,
+    "red_Tj_mean": 79.7,
+    "red_Tj_max": 84.0,
+    "green_Tj_mean": 74.1,
+    "green_Tj_max": 79.7,
+    "U3_Tj": 71.1,
     "U4_Tj": 57.1
    },
    "25": {
@@ -269,11 +269,11 @@
     "cell": 45.1,
     "TH1": 60.6,
     "heat_W": 2.27,
-    "red_Tj_mean": 83.7,
-    "red_Tj_max": 87.9,
+    "red_Tj_mean": 83.9,
+    "red_Tj_max": 88.1,
     "green_Tj_mean": 78.2,
-    "green_Tj_max": 83.6,
-    "U3_Tj": 75.2,
+    "green_Tj_max": 83.8,
+    "U3_Tj": 75.3,
     "U4_Tj": 61.3
    },
    "30": {
@@ -284,10 +284,10 @@
     "cell": 49.5,
     "TH1": 64.8,
     "heat_W": 2.27,
-    "red_Tj_mean": 87.9,
-    "red_Tj_max": 92.0,
-    "green_Tj_mean": 82.3,
-    "green_Tj_max": 87.8,
+    "red_Tj_mean": 88.0,
+    "red_Tj_max": 92.2,
+    "green_Tj_mean": 82.4,
+    "green_Tj_max": 87.9,
     "U3_Tj": 79.5,
     "U4_Tj": 65.6
    },
@@ -297,12 +297,12 @@
     "air_red_side": 51.4,
     "wall": 43.8,
     "cell": 53.9,
-    "TH1": 69.1,
+    "TH1": 69.0,
     "heat_W": 2.27,
-    "red_Tj_mean": 92.0,
-    "red_Tj_max": 96.2,
-    "green_Tj_mean": 86.4,
-    "green_Tj_max": 91.9,
+    "red_Tj_mean": 92.1,
+    "red_Tj_max": 96.3,
+    "green_Tj_mean": 86.5,
+    "green_Tj_max": 92.0,
     "U3_Tj": 83.7,
     "U4_Tj": 69.8
    },
@@ -314,10 +314,10 @@
     "cell": 61.0,
     "TH1": 75.8,
     "heat_W": 2.27,
-    "red_Tj_mean": 98.7,
-    "red_Tj_max": 102.8,
-    "green_Tj_mean": 93.1,
-    "green_Tj_max": 98.5,
+    "red_Tj_mean": 98.8,
+    "red_Tj_max": 103.0,
+    "green_Tj_mean": 93.2,
+    "green_Tj_max": 98.6,
     "U3_Tj": 90.5,
     "U4_Tj": 76.6
    }
@@ -331,9 +331,9 @@
     "cell": 14.4,
     "TH1": 25.3,
     "heat_W": 1.72,
-    "red_Tj_mean": 42.6,
-    "red_Tj_max": 45.7,
-    "green_Tj_mean": 38.3,
+    "red_Tj_mean": 42.7,
+    "red_Tj_max": 45.9,
+    "green_Tj_mean": 38.4,
     "green_Tj_max": 42.4,
     "U3_Tj": 36.8,
     "U4_Tj": 26.0
@@ -346,10 +346,10 @@
     "cell": 23.5,
     "TH1": 34.2,
     "heat_W": 1.72,
-    "red_Tj_mean": 51.3,
-    "red_Tj_max": 54.4,
+    "red_Tj_mean": 51.4,
+    "red_Tj_max": 54.5,
     "green_Tj_mean": 47.1,
-    "green_Tj_max": 51.0,
+    "green_Tj_max": 51.1,
     "U3_Tj": 45.7,
     "U4_Tj": 34.9
    },
@@ -359,11 +359,11 @@
     "air_red_side": 32.2,
     "wall": 27.4,
     "cell": 32.7,
-    "TH1": 43.1,
+    "TH1": 43.0,
     "heat_W": 1.72,
-    "red_Tj_mean": 60.1,
-    "red_Tj_max": 63.1,
-    "green_Tj_mean": 55.8,
+    "red_Tj_mean": 60.2,
+    "red_Tj_max": 63.2,
+    "green_Tj_mean": 55.9,
     "green_Tj_max": 59.8,
     "U3_Tj": 54.6,
     "U4_Tj": 43.8
@@ -377,9 +377,9 @@
     "TH1": 47.5,
     "heat_W": 1.72,
     "red_Tj_mean": 64.5,
-    "red_Tj_max": 67.5,
-    "green_Tj_mean": 60.2,
-    "green_Tj_max": 64.1,
+    "red_Tj_max": 67.6,
+    "green_Tj_mean": 60.3,
+    "green_Tj_max": 64.2,
     "U3_Tj": 59.0,
     "U4_Tj": 48.3
    },
@@ -392,9 +392,9 @@
     "TH1": 52.0,
     "heat_W": 1.72,
     "red_Tj_mean": 68.9,
-    "red_Tj_max": 71.8,
-    "green_Tj_mean": 64.6,
-    "green_Tj_max": 68.5,
+    "red_Tj_max": 72.0,
+    "green_Tj_mean": 64.7,
+    "green_Tj_max": 68.6,
     "U3_Tj": 63.5,
     "U4_Tj": 52.8
    },
@@ -404,12 +404,12 @@
     "air_red_side": 46.3,
     "wall": 41.9,
     "cell": 46.6,
-    "TH1": 56.5,
+    "TH1": 56.4,
     "heat_W": 1.72,
     "red_Tj_mean": 73.3,
-    "red_Tj_max": 76.2,
-    "green_Tj_mean": 69.0,
-    "green_Tj_max": 72.9,
+    "red_Tj_max": 76.4,
+    "green_Tj_mean": 69.1,
+    "green_Tj_max": 73.0,
     "U3_Tj": 68.0,
     "U4_Tj": 57.3
    },
@@ -421,11 +421,11 @@
     "cell": 54.0,
     "TH1": 63.6,
     "heat_W": 1.72,
-    "red_Tj_mean": 80.3,
-    "red_Tj_max": 83.3,
+    "red_Tj_mean": 80.4,
+    "red_Tj_max": 83.4,
     "green_Tj_mean": 76.1,
-    "green_Tj_max": 79.9,
-    "U3_Tj": 75.1,
+    "green_Tj_max": 80.0,
+    "U3_Tj": 75.2,
     "U4_Tj": 64.5
    }
   }
@@ -438,10 +438,10 @@
     "air_red_side": 33.7,
     "wall": 30.0,
     "cell": 34.4,
-    "TH1": 40.4,
+    "TH1": 40.3,
     "heat_W": 1.13,
     "white_Tj_mean": 50.5,
-    "white_Tj_max": 51.6,
+    "white_Tj_max": 51.5,
     "U4_Tj": 53.4
    },
    "35": {
@@ -452,8 +452,8 @@
     "cell": 43.8,
     "TH1": 49.5,
     "heat_W": 1.13,
-    "white_Tj_mean": 59.6,
-    "white_Tj_max": 60.7,
+    "white_Tj_mean": 59.7,
+    "white_Tj_max": 60.6,
     "U4_Tj": 62.6
    },
    "43": {
@@ -464,7 +464,7 @@
     "cell": 51.3,
     "TH1": 56.9,
     "heat_W": 1.13,
-    "white_Tj_mean": 66.9,
+    "white_Tj_mean": 67.0,
     "white_Tj_max": 68.0,
     "U4_Tj": 69.9
    }
@@ -478,7 +478,7 @@
     "cell": 31.3,
     "TH1": 37.4,
     "heat_W": 1.13,
-    "white_Tj_mean": 47.5,
+    "white_Tj_mean": 47.6,
     "white_Tj_max": 48.6,
     "U4_Tj": 50.5
    },
@@ -490,7 +490,7 @@
     "cell": 40.9,
     "TH1": 46.7,
     "heat_W": 1.13,
-    "white_Tj_mean": 56.8,
+    "white_Tj_mean": 56.9,
     "white_Tj_max": 57.9,
     "U4_Tj": 59.8
    },
@@ -502,7 +502,7 @@
     "cell": 48.6,
     "TH1": 54.3,
     "heat_W": 1.13,
-    "white_Tj_mean": 64.3,
+    "white_Tj_mean": 64.4,
     "white_Tj_max": 65.4,
     "U4_Tj": 67.3
    }
@@ -516,8 +516,8 @@
     "cell": 37.8,
     "TH1": 45.1,
     "heat_W": 1.35,
-    "white_Tj_mean": 56.9,
-    "white_Tj_max": 58.3,
+    "white_Tj_mean": 57.0,
+    "white_Tj_max": 58.2,
     "U4_Tj": 60.4
    },
    "35": {
@@ -528,8 +528,8 @@
     "cell": 47.0,
     "TH1": 54.1,
     "heat_W": 1.35,
-    "white_Tj_mean": 65.8,
-    "white_Tj_max": 67.2,
+    "white_Tj_mean": 65.9,
+    "white_Tj_max": 67.1,
     "U4_Tj": 69.3
    },
    "43": {
@@ -540,7 +540,7 @@
     "cell": 54.4,
     "TH1": 61.3,
     "heat_W": 1.35,
-    "white_Tj_mean": 73.0,
+    "white_Tj_mean": 73.1,
     "white_Tj_max": 74.3,
     "U4_Tj": 76.4
    }
@@ -554,8 +554,8 @@
     "cell": 32.9,
     "TH1": 37.4,
     "heat_W": 1.03,
-    "white_Tj_mean": 46.3,
-    "white_Tj_max": 47.2,
+    "white_Tj_mean": 46.4,
+    "white_Tj_max": 47.3,
     "U4_Tj": 49.0
    },
    "35": {
@@ -566,8 +566,8 @@
     "cell": 42.4,
     "TH1": 46.7,
     "heat_W": 1.03,
-    "white_Tj_mean": 55.6,
-    "white_Tj_max": 56.5,
+    "white_Tj_mean": 55.7,
+    "white_Tj_max": 56.6,
     "U4_Tj": 58.2
    },
    "43": {
@@ -578,8 +578,8 @@
     "cell": 50.0,
     "TH1": 54.2,
     "heat_W": 1.03,
-    "white_Tj_mean": 63.0,
-    "white_Tj_max": 63.9,
+    "white_Tj_mean": 63.1,
+    "white_Tj_max": 64.0,
     "U4_Tj": 65.7
    }
   }
@@ -595,7 +595,7 @@
     "TH1": 20.9,
     "heat_W": 1.37,
     "U1_Tj": 39.9,
-    "D28_Tj": 56.2
+    "D28_Tj": 56.1
    },
    "10": {
     "board_mean": 29.1,
@@ -606,7 +606,7 @@
     "TH1": 29.9,
     "heat_W": 1.37,
     "U1_Tj": 48.8,
-    "D28_Tj": 65.0
+    "D28_Tj": 64.9
    },
    "20": {
     "board_mean": 38.2,
@@ -617,7 +617,7 @@
     "TH1": 38.9,
     "heat_W": 1.37,
     "U1_Tj": 57.8,
-    "D28_Tj": 73.8
+    "D28_Tj": 73.7
    },
    "25": {
     "board_mean": 42.7,
@@ -628,7 +628,7 @@
     "TH1": 43.4,
     "heat_W": 1.37,
     "U1_Tj": 62.3,
-    "D28_Tj": 78.3
+    "D28_Tj": 78.2
    },
    "30": {
     "board_mean": 47.2,
@@ -638,8 +638,8 @@
     "cell": 43.3,
     "TH1": 48.0,
     "heat_W": 1.37,
-    "U1_Tj": 66.8,
-    "D28_Tj": 82.7
+    "U1_Tj": 66.7,
+    "D28_Tj": 82.6
    },
    "35": {
     "board_mean": 51.8,
@@ -650,7 +650,7 @@
     "TH1": 52.5,
     "heat_W": 1.37,
     "U1_Tj": 71.3,
-    "D28_Tj": 87.2
+    "D28_Tj": 87.0
    },
    "40": {
     "board_mean": 56.3,
@@ -661,7 +661,7 @@
     "TH1": 57.1,
     "heat_W": 1.37,
     "U1_Tj": 75.8,
-    "D28_Tj": 91.6
+    "D28_Tj": 91.5
    }
   },
   "3 m/s wind": {
@@ -674,7 +674,7 @@
     "TH1": 16.8,
     "heat_W": 1.37,
     "U1_Tj": 35.8,
-    "D28_Tj": 52.1
+    "D28_Tj": 52.0
    },
    "10": {
     "board_mean": 25.3,
@@ -685,7 +685,7 @@
     "TH1": 26.0,
     "heat_W": 1.37,
     "U1_Tj": 45.0,
-    "D28_Tj": 61.2
+    "D28_Tj": 61.1
    },
    "20": {
     "board_mean": 34.6,
@@ -696,7 +696,7 @@
     "TH1": 35.3,
     "heat_W": 1.37,
     "U1_Tj": 54.2,
-    "D28_Tj": 70.3
+    "D28_Tj": 70.2
    },
    "25": {
     "board_mean": 39.2,
@@ -707,18 +707,18 @@
     "TH1": 39.9,
     "heat_W": 1.37,
     "U1_Tj": 58.8,
-    "D28_Tj": 74.8
+    "D28_Tj": 74.7
    },
    "30": {
     "board_mean": 43.9,
     "air_green_side": 36.7,
-    "air_red_side": 36.4,
+    "air_red_side": 36.3,
     "wall": 32.1,
     "cell": 39.8,
     "TH1": 44.6,
     "heat_W": 1.37,
     "U1_Tj": 63.4,
-    "D28_Tj": 79.4
+    "D28_Tj": 79.3
    },
    "35": {
     "board_mean": 48.5,
@@ -729,7 +729,7 @@
     "TH1": 49.2,
     "heat_W": 1.37,
     "U1_Tj": 68.0,
-    "D28_Tj": 84.0
+    "D28_Tj": 83.8
    },
    "40": {
     "board_mean": 53.2,
@@ -740,7 +740,7 @@
     "TH1": 53.9,
     "heat_W": 1.37,
     "U1_Tj": 72.6,
-    "D28_Tj": 88.5
+    "D28_Tj": 88.4
    }
   },
   "still air, hot case": {
@@ -753,7 +753,7 @@
     "TH1": 28.3,
     "heat_W": 1.79,
     "U1_Tj": 50.4,
-    "D28_Tj": 69.4
+    "D28_Tj": 69.3
    },
    "10": {
     "board_mean": 36.2,
@@ -764,7 +764,7 @@
     "TH1": 37.0,
     "heat_W": 1.79,
     "U1_Tj": 59.0,
-    "D28_Tj": 77.9
+    "D28_Tj": 77.8
    },
    "20": {
     "board_mean": 44.9,
@@ -774,8 +774,8 @@
     "cell": 41.3,
     "TH1": 45.7,
     "heat_W": 1.79,
-    "U1_Tj": 67.7,
-    "D28_Tj": 86.4
+    "U1_Tj": 67.6,
+    "D28_Tj": 86.3
    },
    "25": {
     "board_mean": 49.2,
@@ -786,7 +786,7 @@
     "TH1": 50.1,
     "heat_W": 1.79,
     "U1_Tj": 72.0,
-    "D28_Tj": 90.7
+    "D28_Tj": 90.6
    },
    "30": {
     "board_mean": 53.6,
@@ -797,7 +797,7 @@
     "TH1": 54.4,
     "heat_W": 1.79,
     "U1_Tj": 76.3,
-    "D28_Tj": 95.0
+    "D28_Tj": 94.9
    },
    "35": {
     "board_mean": 58.0,
@@ -808,7 +808,7 @@
     "TH1": 58.8,
     "heat_W": 1.79,
     "U1_Tj": 80.7,
-    "D28_Tj": 99.3
+    "D28_Tj": 99.2
    },
    "40": {
     "board_mean": 62.4,
@@ -819,7 +819,7 @@
     "TH1": 63.2,
     "heat_W": 1.79,
     "U1_Tj": 85.0,
-    "D28_Tj": 103.6
+    "D28_Tj": 103.5
    }
   },
   "still air, cool case": {
@@ -828,11 +828,11 @@
     "air_green_side": 10.5,
     "air_red_side": 9.8,
     "wall": 6.1,
-    "cell": 13.5,
+    "cell": 13.6,
     "TH1": 17.2,
     "heat_W": 1.25,
     "U1_Tj": 34.0,
-    "D28_Tj": 48.2
+    "D28_Tj": 48.1
    },
    "10": {
     "board_mean": 25.7,
@@ -843,7 +843,7 @@
     "TH1": 26.3,
     "heat_W": 1.25,
     "U1_Tj": 43.1,
-    "D28_Tj": 57.2
+    "D28_Tj": 57.1
    },
    "20": {
     "board_mean": 34.9,
@@ -854,7 +854,7 @@
     "TH1": 35.5,
     "heat_W": 1.25,
     "U1_Tj": 52.2,
-    "D28_Tj": 66.2
+    "D28_Tj": 66.1
    },
    "25": {
     "board_mean": 39.5,
@@ -865,7 +865,7 @@
     "TH1": 40.1,
     "heat_W": 1.25,
     "U1_Tj": 56.7,
-    "D28_Tj": 70.7
+    "D28_Tj": 70.6
    },
    "30": {
     "board_mean": 44.1,
@@ -876,7 +876,7 @@
     "TH1": 44.7,
     "heat_W": 1.25,
     "U1_Tj": 61.3,
-    "D28_Tj": 75.2
+    "D28_Tj": 75.1
    },
    "35": {
     "board_mean": 48.7,
@@ -887,7 +887,7 @@
     "TH1": 49.3,
     "heat_W": 1.25,
     "U1_Tj": 65.9,
-    "D28_Tj": 79.8
+    "D28_Tj": 79.7
    },
    "40": {
     "board_mean": 53.3,
@@ -898,7 +898,7 @@
     "TH1": 54.0,
     "heat_W": 1.25,
     "U1_Tj": 70.5,
-    "D28_Tj": 84.3
+    "D28_Tj": 84.2
    }
   },
   "room air": {
@@ -911,7 +911,7 @@
     "TH1": 21.6,
     "heat_W": 1.37,
     "U1_Tj": 40.6,
-    "D28_Tj": 56.7
+    "D28_Tj": 56.6
    },
    "25": {
     "board_mean": 35.2,
@@ -922,7 +922,7 @@
     "TH1": 35.9,
     "heat_W": 1.37,
     "U1_Tj": 54.7,
-    "D28_Tj": 70.7
+    "D28_Tj": 70.6
    },
    "35": {
     "board_mean": 44.7,
@@ -933,7 +933,7 @@
     "TH1": 45.5,
     "heat_W": 1.37,
     "U1_Tj": 64.2,
-    "D28_Tj": 80.1
+    "D28_Tj": 80.0
    },
    "45": {
     "board_mean": 54.3,
@@ -944,7 +944,7 @@
     "TH1": 55.0,
     "heat_W": 1.37,
     "U1_Tj": 73.7,
-    "D28_Tj": 89.4
+    "D28_Tj": 89.3
    }
   },
   "room air, hot case": {
@@ -957,7 +957,7 @@
     "TH1": 26.3,
     "heat_W": 1.79,
     "U1_Tj": 48.4,
-    "D28_Tj": 67.2
+    "D28_Tj": 67.1
    },
    "25": {
     "board_mean": 39.5,
@@ -968,7 +968,7 @@
     "TH1": 40.3,
     "heat_W": 1.79,
     "U1_Tj": 62.3,
-    "D28_Tj": 80.9
+    "D28_Tj": 80.8
    },
    "35": {
     "board_mean": 48.9,
@@ -979,7 +979,7 @@
     "TH1": 49.7,
     "heat_W": 1.79,
     "U1_Tj": 71.6,
-    "D28_Tj": 90.1
+    "D28_Tj": 90.0
    },
    "45": {
     "board_mean": 58.3,
@@ -989,8 +989,8 @@
     "cell": 55.6,
     "TH1": 59.1,
     "heat_W": 1.79,
-    "U1_Tj": 80.9,
-    "D28_Tj": 99.3
+    "U1_Tj": 80.8,
+    "D28_Tj": 99.2
    }
   },
   "room air, cool case": {
@@ -1003,7 +1003,7 @@
     "TH1": 19.0,
     "heat_W": 1.25,
     "U1_Tj": 35.7,
-    "D28_Tj": 49.8
+    "D28_Tj": 49.7
    },
    "25": {
     "board_mean": 32.8,
@@ -1014,7 +1014,7 @@
     "TH1": 33.4,
     "heat_W": 1.25,
     "U1_Tj": 50.0,
-    "D28_Tj": 64.0
+    "D28_Tj": 63.9
    },
    "35": {
     "board_mean": 42.4,
@@ -1036,7 +1036,7 @@
     "TH1": 52.7,
     "heat_W": 1.25,
     "U1_Tj": 69.1,
-    "D28_Tj": 82.9
+    "D28_Tj": 82.8
    }
   }
  },
@@ -1080,13 +1080,13 @@
    "40": {
     "board_mean": 45.8,
     "air_green_side": 42.7,
-    "air_red_side": 42.7,
+    "air_red_side": 42.6,
     "wall": 40.8,
     "cell": 43.5,
     "TH1": 46.1,
     "heat_W": 0.55,
-    "U1_Tj": 54.8,
-    "D28_Tj": 62.0
+    "U1_Tj": 54.7,
+    "D28_Tj": 61.9
    }
   },
   "still air, hot case": {
@@ -1099,7 +1099,7 @@
     "TH1": 36.6,
     "heat_W": 0.74,
     "U1_Tj": 46.7,
-    "D28_Tj": 55.3
+    "D28_Tj": 55.2
    },
    "40": {
     "board_mean": 50.3,
@@ -1110,7 +1110,7 @@
     "TH1": 50.7,
     "heat_W": 0.74,
     "U1_Tj": 60.7,
-    "D28_Tj": 69.2
+    "D28_Tj": 69.1
    }
   },
   "still air, cool case": {
@@ -1169,7 +1169,7 @@
     "TH1": 39.7,
     "heat_W": 0.55,
     "U1_Tj": 48.4,
-    "D28_Tj": 55.6
+    "D28_Tj": 55.5
    },
    "45": {
     "board_mean": 49.2,
@@ -1180,7 +1180,7 @@
     "TH1": 49.5,
     "heat_W": 0.55,
     "U1_Tj": 58.1,
-    "D28_Tj": 65.3
+    "D28_Tj": 65.2
    }
   },
   "room air, hot case": {
@@ -1204,7 +1204,7 @@
     "TH1": 32.2,
     "heat_W": 0.74,
     "U1_Tj": 42.3,
-    "D28_Tj": 50.8
+    "D28_Tj": 50.7
    },
    "35": {
     "board_mean": 41.5,
@@ -1260,7 +1260,7 @@
     "cell": 36.8,
     "TH1": 38.6,
     "heat_W": 0.5,
-    "U1_Tj": 46.3,
+    "U1_Tj": 46.2,
     "D28_Tj": 52.5
    },
    "45": {
@@ -1272,7 +1272,7 @@
     "TH1": 48.5,
     "heat_W": 0.5,
     "U1_Tj": 56.0,
-    "D28_Tj": 62.3
+    "D28_Tj": 62.2
    }
   }
  },
