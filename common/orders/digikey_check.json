@@ -2061,6 +2061,27 @@
    "stock": 2113,
    "url": "https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/D2VW-5L3-1HS/368552"
   },
+  "SW1172-ND": {
+   "checked": "2026-12-25",
+   "description": "SWITCH SNAP ACTION SPDT 5A 125V",
+   "lead_weeks": "26",
+   "manufacturer": "Aratas (Formerly Omron Components)",
+   "moq": 1,
+   "mpn": "D2VW-5L3-1MS",
+   "package": "Bulk",
+   "prices": {
+    "1": 19.94,
+    "10": 16.505,
+    "100": 13.6636,
+    "250": 12.67256,
+    "30": 15.08267,
+    "50": 14.4636,
+    "500": 11.97008
+   },
+   "status": "Active",
+   "stock": 692,
+   "url": "https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/D2VW-5L3-1MS/368553"
+  },
   "TLV431ASN1T1GOSCT-ND": {
    "checked": "2026-12-23",
    "description": "IC VREF SHUNT ADJ 1% SOT23-3",
