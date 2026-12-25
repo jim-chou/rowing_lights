@@ -102,14 +102,14 @@ RowKraft combined (USB-B). Every part for a bare board, stern build (white).
 
 RowKraft combined_usbc. The parts JLCPCB leaves off the two-sided list (fab/jlcpcb/bom.csv). For the sealed build buy the Omron D2VW-5L3-1HS (SW1058-ND) as SW1 instead, for the sealed_leads build the D2VW-5L3-1MS (SW1172-ND).
 
-- Tables: `designs/RowKraft/report/assembly.md:80`
+- Tables: `designs/RowKraft/report/assembly.md:82`
 - JLCPCB list checked against: `designs/RowKraft/combined_usbc/fab/jlcpcb/bom.csv`
 
 ## `rowkraft_usbc_ledless_finish_bow`
 
 RowKraft combined_usbc. For a board from one of the two short one-sided lists (fab/jlcpcb/ledless, ledless_j1j3), bow: the finishing parts, the red and green LEDs and their two ballast resistors.
 
-- Tables: `designs/RowKraft/report/assembly.md:80`, `designs/RowKraft/report/assembly.md:91`
+- Tables: `designs/RowKraft/report/assembly.md:82`, `designs/RowKraft/report/assembly.md:93`
 - JLCPCB list checked against: `designs/RowKraft/combined_usbc/fab/jlcpcb/ledless/bom.csv`
 - Not from DigiKey: D1-D6, 6 x green LED, 5 mm oval, tight brightness bin (Cree C5SMF-GJE-CW34Q7T2): Mouser 941-C5SMFGJECW34Q7T2
 
@@ -117,14 +117,14 @@ RowKraft combined_usbc. For a board from one of the two short one-sided lists (f
 
 RowKraft combined_usbc. For a board from one of the two short one-sided lists (fab/jlcpcb/ledless, ledless_j1j3), stern: the finishing parts, the white LEDs and their two ballast resistors.
 
-- Tables: `designs/RowKraft/report/assembly.md:80`, `designs/RowKraft/report/assembly.md:91`
+- Tables: `designs/RowKraft/report/assembly.md:82`, `designs/RowKraft/report/assembly.md:93`
 - JLCPCB list checked against: `designs/RowKraft/combined_usbc/fab/jlcpcb/ledless/bom.csv`
 
 ## `rowkraft_usbc_greens_by_hand_finish`
 
 RowKraft combined_usbc. For a board from the one-sided list fab/jlcpcb/greens_by_hand (RX-24; JLCPCB also fits the red LEDs D7-D12 and both ballasts on the USB face; a bow light): the finishing parts and the six green LEDs D1-D6.
 
-- Tables: `designs/RowKraft/report/assembly.md:80`, `designs/RowKraft/report/assembly.md:91`
+- Tables: `designs/RowKraft/report/assembly.md:82`, `designs/RowKraft/report/assembly.md:93`
 - JLCPCB list checked against: `designs/RowKraft/combined_usbc/fab/jlcpcb/greens_by_hand/bom.csv`
 - Not from DigiKey: D1-D6, 6 x green LED, 5 mm oval, tight brightness bin (Cree C5SMF-GJE-CW34Q7T2): Mouser 941-C5SMFGJECW34Q7T2
 
@@ -132,35 +132,35 @@ RowKraft combined_usbc. For a board from the one-sided list fab/jlcpcb/greens_by
 
 RowKraft combined_usbc. Every part for a bare board, bow build with the USB-C socket J2 (through-hole positions).
 
-- Tables: `designs/RowKraft/report/assembly.md:36`, `designs/RowKraft/report/assembly.md:111`
+- Tables: `designs/RowKraft/report/assembly.md:36`, `designs/RowKraft/report/assembly.md:113`
 - Not from DigiKey: D1-D6, 6 x Green LED, 5 mm oval, tight brightness bin (Cree C5SMF-GJE-CW34Q7T2): Mouser 941-C5SMFGJECW34Q7T2
 
 ## `rowkraft_usbc_bare_usbb`
 
 RowKraft combined_usbc. Every part for a bare board, bow build with the USB-B socket J1 and its diode D116 in place of J2.
 
-- Tables: `designs/RowKraft/report/assembly.md:36`, `designs/RowKraft/report/assembly.md:111`
+- Tables: `designs/RowKraft/report/assembly.md:36`, `designs/RowKraft/report/assembly.md:113`
 - Not from DigiKey: D1-D6, 6 x Green LED, 5 mm oval, tight brightness bin (Cree C5SMF-GJE-CW34Q7T2): Mouser 941-C5SMFGJECW34Q7T2
 
 ## `rowkraft_usbc_bare_sealed`
 
 RowKraft combined_usbc. Every part for a bare board, bow build with the sealed switch.
 
-- Tables: `designs/RowKraft/report/assembly.md:36`, `designs/RowKraft/report/assembly.md:111`
+- Tables: `designs/RowKraft/report/assembly.md:36`, `designs/RowKraft/report/assembly.md:113`
 - Not from DigiKey: D1-D6, 6 x Green LED, 5 mm oval, tight brightness bin (Cree C5SMF-GJE-CW34Q7T2): Mouser 941-C5SMFGJECW34Q7T2
 
 ## `rowkraft_usbc_bare_sealed_leads`
 
 RowKraft combined_usbc. Every part for a bare board, bow build with the sealed switch with molded leads (its fit is calculated, not tried: buy one first).
 
-- Tables: `designs/RowKraft/report/assembly.md:36`, `designs/RowKraft/report/assembly.md:111`
+- Tables: `designs/RowKraft/report/assembly.md:36`, `designs/RowKraft/report/assembly.md:113`
 - Not from DigiKey: D1-D6, 6 x Green LED, 5 mm oval, tight brightness bin (Cree C5SMF-GJE-CW34Q7T2): Mouser 941-C5SMFGJECW34Q7T2
 
 ## `rowkraft_usbc_bare_stern`
 
 RowKraft combined_usbc. Every part for a bare board, stern build (white) with the USB-C socket J2.
 
-- Tables: `designs/RowKraft/report/assembly.md:36`, `designs/RowKraft/report/assembly.md:111`, `designs/RowKraft/report/assembly.md:53`
+- Tables: `designs/RowKraft/report/assembly.md:36`, `designs/RowKraft/report/assembly.md:113`, `designs/RowKraft/report/assembly.md:53`
 
 ## `us_bowstern_smt_finish`
 

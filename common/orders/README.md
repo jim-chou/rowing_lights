@@ -66,7 +66,7 @@ Order a few spares of the small parts (`--spare 10` adds ten percent, rounded up
 
 - **Cells:** the tables name Li-ion Wholesale for the 18650 cells; they are in no DigiKey list.
 - **d18650:** the cell holder BT1 (MYOUNG BH-18650-B1BA002, LCSC C2988620) and the ICs U1 (LCSC C605432) and U2 (LCSC C154943). JLCPCB fits all three on an assembled board; a bare d18650 board needs an LCSC order as well.
-- **RowKraft and updatedSimple bow:** the tables give Mouser as the source of the green 5 mm Cree LED (941-C5SMFGJECW34Q7T2).
+- **RowKraft and updatedSimple bow:** the tables give Mouser as the source of the green 5 mm Cree LED (941-C5SMFGJECW34Q7T2). For RowKraft, DigiKey stocks the brighter bin C5SMF-GJE-CX14Q7T2, which needs a 62 ohm ballast instead of 47 ohm (RowKraft's assembly notes); the lists here keep the Mouser part.
 - **powerOnly:** five ICs are LCSC parts with no DigiKey number (U1, U2, U3, U4, U6).
 - **updatedSimple bow_smt, one-sided list (`usb_face/`):** the green LED the ballasts are sized for is JLCPCB's (TOGIALED, LCSC C440448).
 - d18650's two screws for SW3 have no recorded source or length; they are listed as "no source recorded".
