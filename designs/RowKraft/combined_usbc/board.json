@@ -10,7 +10,7 @@
     "battery_face": "kicad/board_bottom.svg"
   },
   "builds": {
-    "note": "One board, several builds: each is a parts list for the same PCB. Since 2026-12-19 every part but BT1, SW1, SW2, J1-J3, U1 and the LEDs D1-D12 has two footprints on the same nets, a through-hole one and a surface-mount one (the alternate's reference is the original's plus 100: C101, C102, R101-R110, D113-D116), and a build fits one kind only: the builds bow, usbb, sealed and stern are all through-hole, and smt, smt_usbb, smt_sealed and smt_stern are the same four with the surface-mount parts. Never mix the two kinds on one board, apart from the parts that have one footprint only (U1 is SOT-23-5 in every build; the USB-C sockets are surface-mount). fab/bom.csv is the base build and lists every part in the schematic, and the board-only SW2; a part a build leaves out keeps its row with Qty 0, so every list has the same refs and common/fab/variant_check.py can compare them. The table of which build fits which part is in ../README.md, \"Builds\". Each build's folder has render_usb_face.png and render_battery_face.png showing only the parts it fits (drawn by common/fab/fab_outputs.py from the Qty column of its bom.csv); the stern and sealed builds look the same as the bow build in a render (clear LED model; no model of the sealed switch), so they have none.",
+    "note": "One board, several builds: each is a parts list for the same PCB. Since 2026-12-19 every part but BT1, SW1, SW2, J1-J3, U1 and the LEDs D1-D12 has two footprints on the same nets, a through-hole one and a surface-mount one (the alternate's reference is the original's plus 100: C101, C102, R101-R110, D113-D116), and a build fits one kind only: the builds bow, usbb, sealed, sealed_leads and stern are all through-hole, and smt, smt_usbb, smt_sealed, smt_sealed_leads and smt_stern are the same five with the surface-mount parts. Never mix the two kinds on one board, apart from the parts that have one footprint only (U1 is SOT-23-5 in every build; the USB-C sockets are surface-mount). fab/bom.csv is the base build and lists every part in the schematic, and the board-only SW2; a part a build leaves out keeps its row with Qty 0, so every list has the same refs and common/fab/variant_check.py can compare them. The table of which build fits which part is in ../README.md, \"Builds\". Each build's folder has render_usb_face.png and render_battery_face.png showing only the parts it fits (drawn by common/fab/fab_outputs.py from the Qty column of its bom.csv); the stern, sealed and sealed_leads builds look the same as the bow build in a render (clear LED model; no model of the sealed switches), so they have none.",
     "bow": {
       "bom": "fab/bom.csv",
       "renders": {
@@ -41,6 +41,14 @@
         "SW1"
       ],
       "description": "The bow build with the sealed lever switch D2VW-5L3-1HS on SW1's holes, wired to SW1's pads (switch_options.sealed)."
+    },
+    "sealed_leads": {
+      "bom": "fab/sealed_leads/bom.csv",
+      "variant_of": "bow",
+      "differs": [
+        "SW1"
+      ],
+      "description": "The bow build with the sealed lever switch with molded leads, D2VW-5L3-1MS, on SW1's holes, its leads soldered to SW1's pads (switch_options.sealed_leads). An alternative to the sealed build; its fit is calculated, not tried."
     },
     "stern": {
       "bom": "fab/stern/bom.csv",
@@ -91,6 +99,12 @@
       "differs": [],
       "description": "The sealed build with the surface-mount parts, as in smt but without the parts of the empty sockets J1 and J3."
     },
+    "smt_sealed_leads": {
+      "bom": "fab/smt/sealed_leads/bom.csv",
+      "variant_of": "sealed_leads",
+      "differs": [],
+      "description": "The sealed_leads build with the surface-mount parts, as in smt_sealed."
+    },
     "smt_stern": {
       "bom": "fab/smt/stern/bom.csv",
       "variant_of": "stern",
@@ -99,7 +113,7 @@
     }
   },
   "switch_options": {
-    "note": "Two lever switches fit SW1's position; both are momentary and held on by the lid. A third option, asked for by the user on 2026-12-12, is a latching push button in holes of its own. Fit one switch only. The push button is in no build (push_button.status).",
+    "note": "Three lever switches fit SW1's position; all are momentary and held on by the lid. Another option, asked for by the user on 2026-12-12, is a latching push button in holes of its own. Fit one switch only. The push button is in no build (push_button.status).",
     "standard": {
       "mpn": "V-154-1C25",
       "manufacturer": "Omron",
@@ -111,6 +125,13 @@
       "fit": "Same two M3 holes (22.2 mm) and the same simulated-roller lever position (operating position 18.7 +/- 1.2 mm, both datasheets). The body is 33 mm long against the V-154's 27.8 mm, the extra 5.2 mm at the terminal end, over J3's shell pads (J3 is fitted in no build). The terminals stick out a further 8.4 mm and would hit the tube wall by up to about 2.6 mm: cut COM and NO to 5 mm and NC to about 2 mm, sleeved. Join COM to SW1's pad 1 (VSW) and NO to pad 2 (VBAT) with insulated wires, soldered to the pads before the switch is bolted on, so that NC is dead when the light is off. Coat the joints, which are outside its IP67 rating. Calculated from the drawings, not tried.",
       "ratings": "IP67 excluding the terminals; silver alloy contacts, 5 A at 30 V DC; minimum load 160 mA at 5 V DC as a reference value, the same as the V-154.",
       "price": "Mouser 653-D2VW-5L3-1HS: $5.65 each, $4.96 at 10, 1,670 in stock on 2026-12-12. JLCPCB C6010548: pre-order only, about $1.77."
+    },
+    "sealed_leads": {
+      "mpn": "D2VW-5L3-1MS",
+      "manufacturer": "Omron (now sold as Aratas)",
+      "fit": "Same body, two M3 holes and lever as the D2VW-5L3-1HS (sealed), but the three leads are molded in, so the switch has no exposed terminal. They leave the terminal end straight, through a molded collar that reaches about 3 mm past the 33 mm body (scaled from the datasheet drawing, which does not dimension it). That leaves about 3.3 to 4.8 mm between the collar and the tube wall for the leads to turn, which is tight for wire this thick (drawn about 2.5 mm across). Black (COM) goes to SW1's pad 1 (VSW) and blue (NO) to pad 2 (VBAT), so that NC is dead when the light is off; red (NC) is cut short and sleeved. Cut the leads to length and solder them to the pads before the switch is bolted on, because the collar ends up over pad 1. Never cut or strip at the switch: that breaks the seal. Coat the joints at the pads. If J3 is fitted (it is in no build), cut its shell legs flush and tape over them first. Calculated from the drawings, the board file and the tube measurements, not tried: check one switch on a board in the tube before buying more.",
+      "ratings": "IP67 throughout, leads included (tested 30 min at 1 m; not for use underwater); silver alloy contacts, 5 A at 30 V DC; minimum load 160 mA at 5 V DC as a reference value, the same as the sealed switch, and above the bow light's 87-93 mA, so it does nothing about film on the contacts. Contact resistance 100 milliohm maximum with 300 mm leads. Leads 300 +/- 10 mm, AWG20 UL1015 wire. The D2VW-5L3-1M is the same switch without UL approval.",
+      "price": "Digi-Key SW1172-ND: $19.94 each, $16.51 at 10, 692 in stock on 2026-12-25, against $5.99 for the D2VW-5L3-1HS."
     },
     "push_button": {
       "status": "Dropped 2026-12-12 (user): the push button was wanted only as a cheaper switch than the sealed D2VW-5L3-1HS ($4.96 at 10), and no latching button in US stock beats that while carrying the stern current: those that fit the SW2 holes cost more (E-Switch 700CSP7B60M2QE $6.03, no stock, minimum 216; C&K 8161SHCQE2 $12.56), and the cheap ones (E-Switch TL2230, Alps SPPH, CW GPBS-850L, $0.75-2.38) are rated 100 mA and need other holes. The SW2 holes stay on the board, unused and since 2026-12-18 unconnected (AG-217). Found on 2026-12-12: C&K 8060 series datasheet (Littelfuse, rev. 2024-04-16), read 2026-12-12: 8161 is SPDT On-On, push on push off; termination C has 1.27 x 0.76 mm pins at 4.70 mm (0.185 in) on a line, recommended holes 1.85 mm (0.073 in), the same as SW2; pin 2 is COMM in the middle, pin 1 at one end is made when pushed in (2-1), pin 3 when out (2-3), so pin 1 goes in the VSW hole. Silver (Q): 6 A at 120 V AC or 28 V DC; contact resistance below 20 milliohm at 2-4 V DC, 100 mA; 50,000 cycles; no minimum load stated. Case 12.70 x 6.86 mm, 11.43 mm high, 1.27 mm stand-off; H bushing 7.62 mm; S plunger with its 9.5 mm cap 18.03 mm above the case, so about 30.7 mm from the board, against about 26.6 mm for the 700C. Mouser 611-8161SHCQE2: 87 in stock, $14.56, $12.56 at 10 (2026-12-12). The 3D model on SW2 is still the 700C's",
