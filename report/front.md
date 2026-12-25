@@ -84,4 +84,4 @@ The RowKraft board is for a bow light only. The RowKraft USB-B board and the thr
 
 ### How firm the costs are
 
-Only JLCPCB's prices for 10 boards are quoted, on Dec 24, 2026 for every fully assembled board except the RowKraft USB-C one. That one was quoted on Dec 21, before two of its resistors were changed to higher-power parts, so quote it again before ordering it. The other figures are estimates from the cost model (assumptions in the 18650 cell design's section), with a brokerage allowance that may not be charged. The 18650 board's row uses the bare-board price of its quote; the cost tables in its own section use a slightly lower one. Conformal coating and the Beacon enclosure are not included.
+Only JLCPCB's prices for 10 boards are quoted, on Dec 24, 2026 for every fully assembled board. The other figures are estimates from the cost model (assumptions in the 18650 cell design's section), with a brokerage allowance that may not be charged. The 18650 board's row uses the bare-board price of its quote; the cost tables in its own section use a slightly lower one. Conformal coating and the Beacon enclosure are not included.

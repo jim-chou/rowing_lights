@@ -1,8 +1,8 @@
 # JLCPCB quotes, RowKraft USB-C board (`combined_usbc`)
 
-**Gerbers since 2026-12-24, evening (rounded tracks):** made again from commit 00e5d42, with the corners of the long and wide tracks rounded (RX-27). Only the two copper layers changed; silkscreen, mask, paste, outline and holes are the same, and so are `bom.csv` and `cpl.csv`. The quotes below are all of older gerbers; no price change is expected, so the board was not quoted again. **The two JLCPCB cart entries (`greens_by_hand/` at $65.35 and the bare boards at $18.42, not ordered) still have the gerbers from before;** those are electrically the same board, so upload the ones in this folder only to have the rounded tracks.
+**Gerbers since 2026-12-24, evening (rounded tracks):** made again from commit 00e5d42, with the corners of the long and wide tracks rounded (RX-27). Only the two copper layers changed; silkscreen, mask, paste, outline and holes are the same, and so are `bom.csv` and `cpl.csv`. The full list was quoted with them the same evening (first section below); the other quotes are of older gerbers, and the bare board's price did not change. **The two JLCPCB cart entries (`greens_by_hand/` at $65.35 and the bare boards at $18.42, not ordered) still have the gerbers from before;** those are electrically the same board, so upload the ones in this folder only to have the rounded tracks.
 
-**Changed on 2026-12-24; since then the bare board and `greens_by_hand/` have been quoted (first sections below), the full list has not:** the surface-mount ballasts are higher-power parts, because one shorted LED puts the full cell across its ballast (RR-15): R101 is C2759134 (UNI-ROYAL HP06W2F470JT5E, 47 ohm 1%, 0.5 W) in place of C137268, and R102 is C5759775 (YAGEO SR1206JR-7T33RL, 33 ohm 5%, 0.75 W) in place of C137308, in `bom.csv` and `greens_by_hand/bom.csv`. Both are 1206, so `cpl.csv` is unchanged. The silkscreen has new wording and large PORT, STARBOARD and BOW labels, so the gerbers were made again; copper, mask, paste, outline and holes are the same. Quote the full list again before ordering it; both resistors were in stock on 2026-12-24. `ledless/` and `ledless_j1j3/` have neither resistor.
+**Changed on 2026-12-24; since then the full list, the bare board and `greens_by_hand/` have been quoted (first sections below):** the surface-mount ballasts are higher-power parts, because one shorted LED puts the full cell across its ballast (RR-15): R101 is C2759134 (UNI-ROYAL HP06W2F470JT5E, 47 ohm 1%, 0.5 W) in place of C137268, and R102 is C5759775 (YAGEO SR1206JR-7T33RL, 33 ohm 5%, 0.75 W) in place of C137308, in `bom.csv` and `greens_by_hand/bom.csv`. Both are 1206, so `cpl.csv` is unchanged. The silkscreen has new wording and large PORT, STARBOARD and BOW labels, so the gerbers were made again; copper, mask, paste, outline and holes are the same. Both resistors were in stock on 2026-12-24. `ledless/` and `ledless_j1j3/` have neither resistor.
 
 **A third short list, `greens_by_hand/` (2026-12-23, RX-24), quoted the same day (section of 2026-12-23 below):** the full list without the six green LEDs D1-D6, so that everything JLCPCB fits is on the USB face and Economic assembly can be used: $65.00 for 10, and $65.35 on 2026-12-24 with the new resistors, now in the JLCPCB cart, not ordered. The gerbers did not change: made again from commit b73cb71, the zip came out the same as the one of the silkscreen cleanup.
 
@@ -10,7 +10,7 @@
 
 **Gerbers since 2026-12-21 (RR-14), quoted the same day (section of 2026-12-21 below):** the through-hole footprints R106, R108, R109 and D115 and one via moved so that no hole opens in a surface-mount pad, and D15 moved 1.55 mm down with its row in the three `cpl.csv` files. The gerbers were made again from commit a9212cb (and once more since, with new silkscreen only: paragraph above); don't use the files uploaded for the quotes of 2026-12-20 and before. No part or `bom.csv` change, the same holes, vias and board size, and the new quotes show the same prices for the same parts.
 
-**Parts and placement files are now the surface-mount build (2026-12-19):** the board has a through-hole and a surface-mount footprint for C1, C2, D13-D16 and R1-R10 since that day (the alternates are C101, C102, D113-D116 and R101-R110), and `bom.csv` and `cpl.csv` here were written again for the build `../smt/bom.csv`: 12 lines, 30 parts a board (11 lines since 2026-12-20, next paragraph). At the user's request it fits the parts of all three USB sockets: D14, R5, R6, R9 (J2), D15, R7, R8, R10 (J3) and D16 (J1). Of the sockets themselves only J2 is in the list; J1 and J3 can be soldered in by hand later. The LEDs D1-D6 are JLCPCB's TOGIALED C331033, as in the quotes below, not the Cree part of the hand lists. **Quoted on 2026-12-20 ($145.90 for 10) and, with the parts of the next paragraph, on 2026-12-21 ($141.91); every older quote is for the earlier list** (through-hole C1, C2, D13 and R1-R4 with surface-mount D14, R5, R6 and R9, 25 parts; in git at f7fd0de). New rows in `cpl.csv`: C101, C102, D15, D16, D113, R7, R8, R10 and R101-R104, with KiCad's positions and angles. D15 and D16 are D14's part, whose angle was checked in the preview of 2026-12-14. D113 (yellow LED, C125091 then, C2296 since 2026-12-20, also 90) is turned right at 90: JLCPCB's library footprint has its pin 1, the cathode, on the left as KiCad's does, so it lands on pad 1, the pad farther from the top edge (EasyEDA's library, read 2026-12-19; confirmed in JLCPCB's placement preview, 2026-12-20). J2 also has to be ticked by hand on the BOM page, as before.
+**Parts and placement files are now the surface-mount build (2026-12-19):** the board has a through-hole and a surface-mount footprint for C1, C2, D13-D16 and R1-R10 since that day (the alternates are C101, C102, D113-D116 and R101-R110), and `bom.csv` and `cpl.csv` here were written again for the build `../smt/bom.csv`: 12 lines, 30 parts a board (11 lines since 2026-12-20, next paragraph). At the user's request it fits the parts of all three USB sockets: D14, R5, R6, R9 (J2), D15, R7, R8, R10 (J3) and D16 (J1). Of the sockets themselves only J2 is in the list; J1 and J3 can be soldered in by hand later. The LEDs D1-D6 are JLCPCB's TOGIALED C331033, as in the quotes below, not the Cree part of the hand lists. **Quoted on 2026-12-20 ($145.90 for 10) and, with the parts of the next paragraph, on 2026-12-21 ($141.91) and 2026-12-24 ($142.39, with the new R101 and R102); every older quote is for the earlier list** (through-hole C1, C2, D13 and R1-R4 with surface-mount D14, R5, R6 and R9, 25 parts; in git at f7fd0de). New rows in `cpl.csv`: C101, C102, D15, D16, D113, R7, R8, R10 and R101-R104, with KiCad's positions and angles. D15 and D16 are D14's part, whose angle was checked in the preview of 2026-12-14. D113 (yellow LED, C125091 then, C2296 since 2026-12-20, also 90) is turned right at 90: JLCPCB's library footprint has its pin 1, the cathode, on the left as KiCad's does, so it lands on pad 1, the pad farther from the top edge (EasyEDA's library, read 2026-12-19; confirmed in JLCPCB's placement preview, 2026-12-20). J2 also has to be ticked by hand on the BOM page, as before.
 
 **Three parts changed after the first quote of 2026-12-20 (same day):** C101 and C102 are now Samsung CL21A106KAYNNNE (C15850, 10 uF 25 V, Basic) in place of C84416; D113 is Hubei KENTO KT-0805Y (C2296, Basic) in place of the Lite-On C125091; R103 is 2.0 kohm (C17604), the same part as R104, in place of 3.3 kohm. `bom.csv` here has them, with 11 lines. The full list was quoted with them on 2026-12-21: $141.91 for 10, against $145.90.
 
@@ -21,6 +21,35 @@
 **Also after those quotes (2026-12-18, AG-217, AG-223):** SW2's unused pads are off their nets, the R1-R2 track goes round one of them, and both faces have a port or starboard mark. Gerbers made again; no part, `bom.csv` or `cpl.csv` change. In the quote of 2026-12-20.
 
 **After the 2026-12-17 quotes (2026-12-18, AG-218, RR-13):** D14, R5 and R6 moved 1.7 mm down (RR-13), so their `cpl.csv` rows changed and the gerbers were made again. R1 in `bom.csv` changed from C119150 (CCO 47 ohm, 125 mW) to C385516 (UniOhm RN1/2WS 47 ohm 1 %, 500 mW, D2.4 x L6.5 mm body, Extended, 2,642 in stock, $0.016 against $0.011), because a shorted green LED puts 0.37 W in R1. Its body is longer than the old part's (6.5 against 3.2 mm) but fits the 7.62 mm hole pitch and clears the LEDs. This through-hole R1 was never quoted, and the surface-mount files use R101 in its place. C385516 is about $0.005 dearer than C119150 and both are Extended, so the older totals would not change by more than a few cents.
+
+## 2026-12-24 23:06, full list, Standard, both sides, 10 boards
+
+JLCPCB's website, signed in. The committed files: the gerbers of commit 00e5d42 (rounded tracks), `bom.csv` (11 lines, 30 parts) and `cpl.csv`. The first quote of the full list with the higher-power R101 and R102 (RR-15), the new silkscreen and the rounded tracks (RX-27). **Nothing saved to the cart, nothing ordered.**
+
+**$142.39 for 10 boards, $0.48 more than on 2026-12-21**, nearly all of it the two new resistors.
+
+**Options:** as on 2026-12-21. FR-4, 2 layers, 55 x 109 mm, 1.6 mm, white mask, 1 oz, LeadFree HASL, PCB Qty 10; Standard assembly, Both Sides, PCBA Qty 10, edge rails by JLCPCB (71 x 109 mm), Confirm Parts Placement No, 24 h PCB, everything else default.
+
+**BOM step:** all 11 lines matched the right part and were in stock, R101 as C2759134 and R102 as C5759775. J2 came up unticked again; I ticked it.
+
+**Placement preview, nothing moved, nothing odd:** R101 and R102 on their pads; D14-D16, D113, U1 and J2 as on 2026-12-21; the red LEDs D7-D12 on the USB face and the green D1-D6 on the battery face, on their outlines.
+
+| Line | 2026-12-24 | 2026-12-21 | Change |
+| --- | --- | --- | --- |
+| PCB (engineering $4.00, surface finish $1.50, board $7.50) | $13.00 | $13.00 | none |
+| Setup | $51.50 | $51.50 | none |
+| Stencil | $8.27 | $8.27 | none |
+| Components (11 lines) | $29.71 | $29.21 | +$0.50: R102 about $0.35 more, R101 $0.03, the rest small rises in U1, J2 and the LEDs |
+| Feeder loading (9 x $1.55) | $13.95 | $13.95 | none |
+| SMT assembly | $1.00 | $1.02 | -$0.02: the page does not say why |
+| Hand-soldering labor | $3.61 | $3.61 | none |
+| Manual assembly | $3.99 | $3.99 | none |
+| PCB assembly fixture | $16.54 | $16.54 | none |
+| Packaging | $0.52 | $0.52 | none |
+| Special components fee (J2) | $0.30 | $0.30 | none |
+| **Total before shipping** | **$142.39** | **$141.91** | **+$0.48** |
+
+Component lines, price (quantity bought): C101/C102 C15850 $0.66 (30), D1-D6 C331033 $3.34 (61), D7-D12 C6138614 $9.13 (60), D14-D16 C22452 $1.48 (34), D113 C2296 $0.30 (20), J2 C5246813 $7.47 (10), R5-R10 C27834 $0.19 (70), R101 C2759134 $0.16 (20), R102 C5759775 $0.48 (15), R103/R104 C17604 $0.07 (30), U1 C424093 $6.42 (10); unrounded they add to $29.71. Weight 1.31 kg. Build time: PCB 24 hours, assembly 4 to 5 days.
 
 ## 2026-12-24, later, `greens_by_hand/` list, Economic, 10 boards, in the cart
 

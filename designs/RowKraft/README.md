@@ -57,7 +57,7 @@ One column per build. Each parts list has a row for every part on its board; a p
 - **Before SW1 is bolted on (RR-4, AG-105):** cut flush every lead that comes through under its base on the battery face (J1's four pins and two shell legs; on `combined_usbc` also D13's two leads in a through-hole build (JLCPCB's surface-mount list has D113 instead, without leads), both leads of R107 when it is fitted, and the leads of D114 and D116 nearest the switch, pin 1 and pin 2, whose pads lie on the edge of that area), and put polyimide tape over that area. On the real board the switch rested on J1's cut pins and wore the mask through to copper (`reference/under_switch.jpg`).
 - **Stern light with another socket or switch:** take the D1-D12, R1 and R2 rows from a stern list and the rest from that build's list.
 - **Renders** show only the parts the build fits, from copies of the boards. The `jlcpcb` render is the board as JLCPCB delivers it, before BT1, J1 and SW1 are fitted. The cell BT1 has no model in any of them, and KiCad's model of the yellow LED D13 is red.
-- **`combined_usbc/fab/jlcpcb/`** has the JLCPCB files and the quotes (`quote.md`: 2026-12-13, $134.69 for 10 assembled boards; 2026-12-14, $136.96 with J2's diode D14 and bleeder R9, RX-18; 2026-12-20, $145.90 for the surface-mount build; 2026-12-21, $141.91 for the same with cheaper C101, C102, D113 and R103 and the RR-14 gerbers, and the four quotes without the LEDs below). Since 2026-12-19 `bom.csv` and `cpl.csv` are the surface-mount bow build (`smt`) with the parts of all three sockets, J2 fitted by JLCPCB, and green LED C331033 at D1-D6; SW1 and BT1 are fitted by hand afterwards, and J1 or J3 if wanted. The quotes before 2026-12-20 are for the list before that (the combined board's JLCPCB parts, with the 3 mm D13, plus J2, R5, R6, R9 and D14). It has no column above yet. **Without the LEDs (2026-12-20):** `ledless/` there is a list without D1-D12, R101 and R102, so every part is on the USB face and one assembled core serves as bow or stern light once the LEDs and the two resistors are soldered in by hand; `ledless_j1j3/` also has the sockets J1 (TE 292304-1, C86462) and J3 fitted. For 10 boards (2026-12-21, within a cent of 2026-12-20): $76.08 Standard and $43.71 Economic without J1 and J3, $93.27 and $60.89 with them. With white mask, Economic takes only leaded HASL. **Greens by hand (2026-12-23, RX-24):** `greens_by_hand/` leaves off only D1-D6, so JLCPCB also fits the red LEDs D7-D12 and the ballasts R101 and R102 on the USB face, on Economic: $65.00 for 10, and $65.35 on 2026-12-24 with the higher-power R101 and R102. D1-D6, SW1 and BT1 are fitted by hand, and the board is a bow light only.
+- **`combined_usbc/fab/jlcpcb/`** has the JLCPCB files and the quotes (`quote.md`: 2026-12-13, $134.69 for 10 assembled boards; 2026-12-14, $136.96 with J2's diode D14 and bleeder R9, RX-18; 2026-12-20, $145.90 for the surface-mount build; 2026-12-21, $141.91 for the same with cheaper C101, C102, D113 and R103 and the RR-14 gerbers, and the four quotes without the LEDs below; 2026-12-24, $142.39 with the higher-power R101 and R102 and the rounded tracks, RX-28). Since 2026-12-19 `bom.csv` and `cpl.csv` are the surface-mount bow build (`smt`) with the parts of all three sockets, J2 fitted by JLCPCB, and green LED C331033 at D1-D6; SW1 and BT1 are fitted by hand afterwards, and J1 or J3 if wanted. The quotes before 2026-12-20 are for the list before that (the combined board's JLCPCB parts, with the 3 mm D13, plus J2, R5, R6, R9 and D14). It has no column above yet. **Without the LEDs (2026-12-20):** `ledless/` there is a list without D1-D12, R101 and R102, so every part is on the USB face and one assembled core serves as bow or stern light once the LEDs and the two resistors are soldered in by hand; `ledless_j1j3/` also has the sockets J1 (TE 292304-1, C86462) and J3 fitted. For 10 boards (2026-12-21, within a cent of 2026-12-20): $76.08 Standard and $43.71 Economic without J1 and J3, $93.27 and $60.89 with them. With white mask, Economic takes only leaded HASL. **Greens by hand (2026-12-23, RX-24):** `greens_by_hand/` leaves off only D1-D6, so JLCPCB also fits the red LEDs D7-D12 and the ballasts R101 and R102 on the USB face, on Economic: $65.00 for 10, and $65.35 on 2026-12-24 with the higher-power R101 and R102. D1-D6, SW1 and BT1 are fitted by hand, and the board is a bow light only.
 - **`combined_shortusbc/` (2026-12-17), archived the same day: a cost experiment, results in its `ARCHIVE.md`; no further work.** board variant of `combined_usbc` cut to 55 x 99 mm, "mostly moving things up from the bottom": D2, D5, D8, D11 up 7 mm; D3, D6, D9, D12 and BT1 up 10 mm; R4 moved beside the charger; the charger's GND, VBAT, PROG and CHG_A tracks rerouted (change script kept outside the repository; `board_apply.py` found no new DRC findings). Same schematic, same parts. `fab/jlcpcb/` has the gerbers, `bom.csv` and `cpl.csv` (usbc's, with the moved parts' nine rows corrected) and `quote.md` (JLCONE, 2026-12-17: bare $3.20 for 5, $6.30 for 10, against $8.10 and $11.20 for `combined_usbc`; assembled $111.89 for 5, $130.25 for 10, against $117.69 and $136.85; under 100 x 100 mm it gets JLCPCB's special offer). Not checked: that the cell still fits between the moved parts, and the shorter board in the enclosure.
 
 ## What the photos show
@@ -159,18 +159,18 @@ KiCad 10, 2026-12-12, after the conversion:
 
 Generated by `report/cost_model.py` from each board's JLCPCB quote (its `board.json` "quote" and "cost") and the design's battery and options (`design.json` "battery", "cost_options", "cost_note"); the tables between the model markers are rewritten by `.venv/Scripts/python.exe report/cost_model.py --design RowKraft --write`, so don't edit them by hand. The same assumptions as the d18650 report's cost model: bare boards at JLCPCB's prices for each batch size (scaled to the $13.00 these quotes showed for 10), duty at JLCPCB's flat 35 % on the boards and 90 % on the stencil, 8.25 % sales tax on everything and the shipping, JLCPCB shipping at $30 + $1 a board, and $40 brokerage per order. Parts, assembly and fees scale from the quote: one setup, stencil, fixture and feeder charge per assembly order, the rest per board. Hand-fitted parts bought in the US pay sales tax but no duty. The reference, RowKraft's pair of boards, is $70 a pair plus $10 shipping a order, with tax.
 
-A boat takes two boards: the bow build and the stern build of the same board. Each build has its own parts list, so it is its own assembly order with its own setup fees. Only the bow builds are quoted (`combined/fab/quote.md`, 2026-12-12 15:00, the `jlcpcb` build; `combined_usbc/fab/jlcpcb/quote.md`, 2026-12-21 22:31, the surface-mount build); the stern build, with white Cree LEDs, is priced as its bow build. Each board adds its hand-fitted parts (USB-B board: J1 and SW1, $7.04; USB-C board: SW1, $4.39) and the YDL cell ($2.40 at 4 to 9, $2.10 at 10, $1.95 at 50, $1.65 at 100, plus duty; freight from China not known, left out).
+A boat takes two boards: the bow build and the stern build of the same board. Each build has its own parts list, so it is its own assembly order with its own setup fees. Only the bow builds are quoted (`combined/fab/quote.md`, 2026-12-24, the `jlcpcb` build; `combined_usbc/fab/jlcpcb/quote.md`, 2026-12-24 23:06, the surface-mount build); the stern build, with white Cree LEDs, is priced as its bow build. Each board adds its hand-fitted parts (USB-B board: J1 and SW1, $7.04; USB-C board: SW1, $4.39) and the YDL cell ($2.40 at 4 to 9, $2.10 at 10, $1.95 at 50, $1.65 at 100, plus duty; freight from China not known, left out).
 
 **JLCPCB cost per board, without the setup fees** (bare board, parts and assembly; no cell, no hand-fitted parts, no shipping or duty)
 
 <!-- model: per_board -->
 | Boards per order | A: RowKraft Beacon board (bow) | A: RowKraft Beacon board (stern) | B: RowKraft Beacon board, USB-B or USB-C, lever switch or push button (bow) | B: RowKraft Beacon board, USB-B or USB-C, lever switch or push button (stern) |
 | --- | --- | --- | --- | --- |
-| 5 | $5.31 | $5.31 | $5.95 | $5.95 |
-| 10 | $4.53 | $4.53 | $5.17 | $5.17 |
-| 20 | $4.27 | $4.27 | $4.91 | $4.91 |
-| 50 | $4.01 | $4.01 | $4.65 | $4.65 |
-| 100 | $3.88 | $3.88 | $4.52 | $4.52 |
+| 5 | $5.31 | $5.31 | $5.99 | $5.99 |
+| 10 | $4.53 | $4.53 | $5.21 | $5.21 |
+| 20 | $4.27 | $4.27 | $4.95 | $4.95 |
+| 50 | $4.01 | $4.01 | $4.69 | $4.69 |
+| 100 | $3.88 | $3.88 | $4.56 | $4.56 |
 <!-- end model -->
 
 <!-- model: breakdown -->
@@ -192,26 +192,26 @@ A boat takes two boards: the bow build and the stern build of the same board. Ea
 | Boats | Boards | Factory price | Shipping | Brokerage | Tariffs | Sales tax | **Total** |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 5 | 10 | $305 | $40 | $40 | $102 | $29 | **$516** |
-| 10 | 20 | $414 | $50 | $40 | $126 | $40 | **$669** |
-| 15 | 30 | $525 | $60 | $40 | $150 | $50 | **$826** |
-| 20 | 40 | $636 | $70 | $40 | $175 | $61 | **$983** |
-| 25 | 50 | $738 | $80 | $40 | $196 | $71 | **$1,126** |
-| 30 | 60 | $846 | $90 | $40 | $220 | $81 | **$1,278** |
-| 50 | 100 | $1,249 | $130 | $40 | $302 | $119 | **$1,840** |
-| 100 | 200 | $2,291 | $230 | $40 | $523 | $219 | **$3,304** |
+| 10 | 20 | $415 | $50 | $40 | $126 | $40 | **$670** |
+| 15 | 30 | $526 | $60 | $40 | $151 | $50 | **$828** |
+| 20 | 40 | $638 | $70 | $40 | $176 | $61 | **$985** |
+| 25 | 50 | $741 | $80 | $40 | $197 | $71 | **$1,129** |
+| 30 | 60 | $849 | $90 | $40 | $221 | $81 | **$1,282** |
+| 50 | 100 | $1,254 | $130 | $40 | $304 | $120 | **$1,847** |
+| 100 | 200 | $2,301 | $230 | $40 | $527 | $220 | **$3,317** |
 
 **Both options, delivered**
 
 | Boats | A: bow board | A: stern board | A: order total | B: bow board | B: stern board | B: order total | Lower-cost option |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 5 | $49.97 | $49.97 | $500 | $51.57 | $51.57 | $516 | A, by $16 |
-| 10 | $33.62 | $33.62 | $672 | $33.44 | $33.44 | $669 | B, by $3 |
-| 15 | $28.30 | $28.30 | $849 | $27.52 | $27.52 | $826 | B, by $23 |
-| 20 | $25.63 | $25.63 | $1,025 | $24.57 | $24.57 | $983 | B, by $42 |
-| 25 | $23.76 | $23.76 | $1,188 | $22.51 | $22.51 | $1,126 | B, by $62 |
-| 30 | $22.66 | $22.66 | $1,360 | $21.30 | $21.30 | $1,278 | B, by $82 |
-| 50 | $20.01 | $20.01 | $2,001 | $18.40 | $18.40 | $1,840 | B, by $161 |
-| 100 | $18.30 | $18.30 | $3,659 | $16.52 | $16.52 | $3,304 | B, by $355 |
+| 5 | $49.97 | $49.97 | $500 | $51.64 | $51.64 | $516 | A, by $16 |
+| 10 | $33.62 | $33.62 | $672 | $33.51 | $33.51 | $670 | B, by $2 |
+| 15 | $28.30 | $28.30 | $849 | $27.59 | $27.59 | $828 | B, by $21 |
+| 20 | $25.63 | $25.63 | $1,025 | $24.63 | $24.63 | $985 | B, by $40 |
+| 25 | $23.76 | $23.76 | $1,188 | $22.58 | $22.58 | $1,129 | B, by $59 |
+| 30 | $22.66 | $22.66 | $1,360 | $21.36 | $21.36 | $1,282 | B, by $78 |
+| 50 | $20.01 | $20.01 | $2,001 | $18.47 | $18.47 | $1,847 | B, by $154 |
+| 100 | $18.30 | $18.30 | $3,659 | $16.59 | $16.59 | $3,317 | B, by $342 |
 <!-- end model -->
 
 **Delivered cost per boat**, both lights with their cells and hand-fitted parts (the lowest in each row in bold)
@@ -219,14 +219,14 @@ A boat takes two boards: the bow build and the stern build of the same board. Ea
 <!-- model: per_boat -->
 | Boats | A: USB-B board | B: USB-C board | RowKraft |
 | --- | --- | --- | --- |
-| 5 | $99.95 | $103.14 | **$77.94** |
-| 10 | $67.25 | **$66.89** | $76.86 |
-| 15 | $56.60 | **$55.05** | $76.50 |
-| 20 | $51.27 | **$49.13** | $76.32 |
-| 25 | $47.52 | **$45.02** | $76.21 |
-| 30 | $45.32 | **$42.59** | $76.14 |
-| 50 | $40.01 | **$36.81** | $75.99 |
-| 100 | $36.59 | **$33.04** | $75.88 |
+| 5 | $99.95 | $103.27 | **$77.94** |
+| 10 | $67.25 | **$67.02** | $76.86 |
+| 15 | $56.60 | **$55.19** | $76.50 |
+| 20 | $51.27 | **$49.27** | $76.32 |
+| 25 | $47.52 | **$45.16** | $76.21 |
+| 30 | $45.32 | **$42.73** | $76.14 |
+| 50 | $40.01 | **$36.95** | $75.99 |
+| 100 | $36.59 | **$33.17** | $75.88 |
 <!-- end model -->
 
 ## Files
