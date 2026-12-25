@@ -202,9 +202,9 @@
   },
   "quote": {
     "source": "combined/fab/jlcpcb/quote.md",
-    "note": "JLCPCB online quote of 2026-12-24 for 10 combined boards, on the website, saved to the cart, with the files quoted the day before (C23 at 22 uF, DO-18; gerbers of 7f2d409): parts $129.06, total $283.42 (129 parts on 42 JLCPCB part numbers, 363 joints: 355 SMD pads and the 8 shell legs of J1 and J2; no hand-soldering charged). Earlier quotes: $278.52, $278.79 and $276.53 on 2026-12-09, $269.93 at 8 am, $261.90 at 3 pm and $279.61 at 10:30 pm on 2026-12-10, $283.00 on 2026-12-17, $282.99 on 2026-12-23, and $283.67 earlier on 2026-12-24 in the JLCONE app. Standard PCBA charges a feeder-loading fee of $1.55 per part number per order, Basic and Extended alike; it is entered here as extended_fee with extended_part_sides = 42. No fixture, hand-soldering or manual-assembly charges. Conformal coating is not included: $38.07 more for 10 boards (fifth quote, 2026-12-10). The lever switch SW3 and the USB-B socket J5 are fitted by hand and not in the quote (combined/board.json, cost.hand_fitted).",
+    "note": "JLCPCB online quote of 2026-12-24, about 23:00, for 10 combined boards, on the website, saved to the cart, with the rounded tracks (gerbers of 00e5d42): parts $129.00, total $283.36 (129 parts on 42 JLCPCB part numbers, 363 joints: 355 SMD pads and the 8 shell legs of J1 and J2; no hand-soldering charged). Earlier quotes: $278.52, $278.79 and $276.53 on 2026-12-09, $269.93 at 8 am, $261.90 at 3 pm and $279.61 at 10:30 pm on 2026-12-10, $283.00 on 2026-12-17, $282.99 on 2026-12-23, and on 2026-12-24 $283.67 in the JLCONE app and then $283.42 on the website. Standard PCBA charges a feeder-loading fee of $1.55 per part number per order, Basic and Extended alike; it is entered here as extended_fee with extended_part_sides = 42. No fixture, hand-soldering or manual-assembly charges. Conformal coating is not included: $38.07 more for 10 boards (fifth quote, 2026-12-10). The lever switch SW3 and the USB-B socket J5 are fitted by hand and not in the quote (combined/board.json, cost.hand_fitted).",
     "boards": 10,
-    "parts": 129.06,
+    "parts": 129.0,
     "smt": 7.1,
     "smt_joints": 363,
     "per_board_fees": {

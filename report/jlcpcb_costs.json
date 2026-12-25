@@ -109,7 +109,7 @@
       "quote": {
         "boards": 10,
         "pcb": 9.8,
-        "parts": 30.38,
+        "parts": 30.5,
         "smt": 1.62,
         "per_board_fees": {
           "confirm placement": 0.45,
@@ -133,7 +133,7 @@
       "quote": {
         "boards": 10,
         "pcb": 9.8,
-        "parts": 25.67,
+        "parts": 25.77,
         "smt": 0.85,
         "per_board_fees": {
           "hand soldering": 3.61,
