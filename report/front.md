@@ -6,7 +6,8 @@ Front matter of "Boat Light Design Report.pdf": title, contents and overview. Bu
 table" by the comparison table, both written from each design's designs/<design>/report/build/summary.json
 (see the summary() function in that design's build_section.py). "jlcpcb cost table" and "after
 delivery table" are replaced by the costs per board and what each still needs, and the two "one-sided"
-marks by the same for boards with one face assembled, from report/cost_model.py and report/jlcpcb_costs.json. The hand-written text here should carry no figures, so it does not go
+marks by the same for boards with one face assembled, from report/cost_model.py and report/jlcpcb_costs.json.
+"brightness" is replaced by the renders, chart and table of the brightness comparison, from each design's renders. The hand-written text here should carry no figures, so it does not go
 stale when a design changes. Markdown as in report/mdconv.py; # here is the title, then # Overview.
 -->
 
@@ -40,7 +41,7 @@ These are the two current designs and the RowKraft reference. All use boards tha
 
 <!-- designs -->
 
-**How the two lights differ.** Both run from one 18650 cell in a holder, on a board of the same outline. The 18650 cell design has boost drivers that hold the LED currents constant, so it stays as bright at the end of an outing as at the start, and its sidelights are sized for 2 nm on eights. updatedSimple has only a resistor for each bank of LEDs: fewer kinds of part and less to go wrong, but it dims steadily as the cell runs down, and by the render model its red side does not hold the 2 nm level. Its light through the tube has had no study of its own, so the two designs' brightness figures are not comparable. Both are cheaper per boat than RowKraft's pair of boards once enough boats are ordered together; the cost tables in each section show where.
+**How the two lights differ.** Both run from one 18650 cell in a holder, on a board of the same outline. The 18650 cell design has boost drivers that hold the LED currents constant, so it stays as bright at the end of an outing as at the start, and its sidelights are sized for 2 nm on eights. updatedSimple has only a resistor for each bank of LEDs: fewer kinds of part and less to go wrong, but it dims steadily as the cell runs down, and by the render model its red side does not hold the 2 nm level. The brightness figures in the two designs' own sections rest on different models, so compare the lights by [How bright each design is](#front-how-bright-each-design-is) instead, which puts them all through one. Both are cheaper per boat than RowKraft's pair of boards once enough boats are ordered together; the cost tables in each section show where.
 
 **How the 18650 cell design differs from the preliminary design.** Both use the same board outline, the same tube and the same TPS61165 boost drivers, so their LED currents stay constant as the battery runs down. The 18650 design swaps the preliminary design's LiPo pouch for a larger replaceable cell in a holder, which brings its own cell protection and reverse-cell handling, and a faster switching charger. It spends most of the larger cell on brightness: its sidelights are sized for 2 nm on eights and its stern light is brighter, so its runtimes come out shorter than the preliminary design's rather than longer. Its brightness figures also use a more pessimistic basis (the worst tube wall considered, red LEDs taken warm), so the two designs' intensities are not directly comparable. Both are priced from JLCPCB quotes for their combined boards; the nav and stern boards of each are estimates worked out from those quotes.
 
@@ -49,6 +50,16 @@ These are the two current designs and the RowKraft reference. All use boards tha
 **Main figures.** The sections that follow explain them. The archived designs' figures are in their appendices.
 
 <!-- overview table -->
+
+## How bright each design is
+
+The same render model draws every light here: the same tube, the same wall, the same camera and the same exposure, so a picture that looks brighter is brighter. The archived designs are left out.
+
+<!-- brightness -->
+
+**Why they differ.** The two new designs carry more LEDs or stronger ones, run them harder from a much larger cell, and put them all on the edge that faces the way the light has to be seen. RowKraft's board drives six LEDs of each colour gently from a small cell and stands them along both long edges, so its light goes backward as strongly as forward, and it runs far longer. Its stern light also looks greyer in the pictures because its LEDs are a cooler white.
+
+**What this comparison can and cannot tell.** It ranks the designs. It does not show that any of them reaches 2 nm: the wall has not been measured, and a wall that passes more or scatters less changes every figure. The model is simple, and the LED grades are not taken alike: the 18650 cell design's red LEDs are taken at their dimmest grade, the other designs' at the middle of theirs. RowKraft's light is worked out from its LEDs' datasheets, their oval beam included, not measured on a Beacon, and its fading is modelled only for the bow light, on a slightly smaller cell than it has now. The 18650 cell design's own section assumes a different wall and warm LEDs, and gives lower figures.
 
 ## What each board costs from JLCPCB
 

@@ -20,6 +20,9 @@ Its "<!-- jlcpcb cost table -->" is replaced by what each board costs from JLCPC
 report/cost_model.py, and its "<!-- after delivery table -->" by what each still needs after delivery,
 from report/jlcpcb_costs.json; its two "one-sided" marks get the same tables for the boards quoted with one
 face assembled.
+Its "<!-- brightness -->" is replaced by the brightness comparison of the current designs: their renders side
+by side, a chart of the render model's intensities (each design's build/renders/manifest.json; written to
+report/build/brightness.json) and a table of how they fade as the cell runs down.
 A section whose inputs changed since it was built is reported as out of date (and is still used), unless
 its design is archived;
 a design with no built section yet is built.
@@ -35,7 +38,7 @@ import argparse
 import os
 import sys
 
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
@@ -165,6 +168,80 @@ def overview_md(summaries):
     return "\n".join(rows) + "\n"
 
 
+# The brightness comparison: the lights, and for each design where its fading comes from.
+LIGHTS = (("red", "Red sidelight", "nav"), ("green", "Green sidelight", "nav"), ("white", "White stern light", "stern"))
+TWO_NM_CD = 4.3          # COLREG Annex I, 2 nm: the sidelights of a boat of 12 m or more, and stern lights
+REFERENCE = "RowKraft"   # the design the others are compared with
+BAR_COLORS = {"d18650": "#257de0", "updatedSimple": "#f47230", "RowKraft": "#00b894"}   # a design keeps its colour
+RESISTOR_FED = {         # results_runtime.json: (variant, key); white is filed under both colours
+    ("updatedSimple", "red"): ("bowstern_bow", "red_cd"), ("updatedSimple", "green"): ("bowstern_bow", "green_cd"),
+    ("updatedSimple", "white"): ("bowstern_stern", "red_cd"),
+    ("RowKraft", "red"): ("rowkraft_bow", "red_cd"), ("RowKraft", "green"): ("rowkraft_bow", "green_cd")}
+FADE_HOURS = (0, 2, 4, 6, 8)
+
+
+def fade_cells(design, colour, mode, start):
+    """The intensity toward the LED edge at each of FADE_HOURS: constant on drivers, else scaled by the LEDs' own dimming."""
+    if design == "d18650":
+        hours = json.loads((ROOT / "designs/d18650/design.json").read_text(encoding="utf-8"))["key_figures"][mode]["runtime_h"]
+        at = lambda h: start
+    elif (design, colour) in RESISTOR_FED:
+        variant, key = RESISTOR_FED[design, colour]
+        sim = json.loads((ROOT / "designs/updatedSimple/sim/results_runtime.json").read_text(encoding="utf-8"))["variants"][variant]
+        hours, points = sim["hours_to_3V0"], sim["points"]
+        at = lambda h: start * points[str(h)][key] / points["0"][key]
+    else:
+        return [f"{start:.1f}"] + ["no data"] * (len(FADE_HOURS) - 1)
+    return [f"{at(h):.1f}" if h <= hours else f"out at {hours} h" for h in FADE_HOURS]
+
+
+def brightness_md(summaries):
+    """The overview's brightness comparison: renders side by side, the chart and the fading table."""
+    shown = []
+    for s in summaries:
+        man = section.build_dir(s["design"]) / "renders" / "manifest.json"
+        if man.exists() and s["design"] in BAR_COLORS:
+            cd = json.loads(man.read_text(encoding="utf-8"))["figures"]["intensity_cd"]
+            shown.append((s["design"], s["title"].split(":")[0], {c: cd[c][0] for c, _, _ in LIGHTS}))
+        else:
+            print(f"{s['design']}: no renders or no chart colour, so it is not in the brightness comparison")
+    ref = next((v for d, _, v in shown if d == REFERENCE), None)
+    others = [v for d, _, v in shown if d != REFERENCE]
+    if not ref or not others:
+        sys.exit(f"the brightness comparison needs renders of {REFERENCE} and another design; "
+                 "run python report/build.py --design NAME")
+    times = {c: [v[c] / ref[c] for v in others] for c, _, _ in LIGHTS}
+    span = lambda t: f"{min(t):.0f} to {max(t):.0f}" if round(min(t)) != round(max(t)) else f"{min(t):.0f}"
+    top = max(v for _, _, cd in shown for v in cd.values())
+    x_max = 5 * (int(top // 5) + 1)
+    chart = {"type": "bars",
+             "title": f"The new designs are {span([t for v in times.values() for t in v])} times as bright as {REFERENCE}'s board",
+             "subtitle": "Intensity through the tube, straight out from the LED edge, full cell (candela)",
+             "x_label": "Candela: dead ahead for the sidelights, dead astern for the stern light",
+             "caption": "The render model, one wall for every design (passes 50%, fully diffusing; not measured). LED figures ±15% or more.",
+             "x_max": x_max, "x_ticks": list(range(0, x_max + 1, 5)),
+             "marker": {"x": TWO_NM_CD, "label": f"{TWO_NM_CD} cd: seen from 2 nm"},
+             "series": [{"name": name, "color": BAR_COLORS[d]} for d, name, _ in shown],
+             "groups": [{"name": label, "values": [cd[c] for _, _, cd in shown]} for c, label, _ in LIGHTS]}
+    HTML_OUT.parent.mkdir(exist_ok=True)
+    (HTML_OUT.parent / "brightness.json").write_text(json.dumps(chart, indent=1, ensure_ascii=False), encoding="utf-8")
+    names = ", ".join(name for _, name, _ in shown)
+    row = lambda view: " ".join(f"![{name}](../designs/{d}/report/build/renders/enclosure_{view}.png)" for d, name, _ in shown)
+    table = ["| Light | Design | " + " | ".join("Full cell" if h == 0 else f"{h} h" for h in FADE_HOURS) + " |",
+             "| --- " * (len(FADE_HOURS) + 2) + "|"]
+    for c, label, mode in LIGHTS:
+        table += [f"| {label.split()[0]} | {name} | " + " | ".join(fade_cells(d, c, mode, cd[c])) + " |" for d, name, cd in shown]
+    return "\n\n".join((
+        f"In every row, left to right: {names}.",
+        "**Bow light from dead ahead**, green and red together:", row("nav_ahead"),
+        "**Bow light from the port side**, the red face:", row("nav_port"),
+        "**Stern light from astern**, facing the LED edge:", row("stern_ahead"),
+        "![Intensity of each design's lights](build/brightness.json)",
+        f"On a full cell the new designs' red sidelights are {span(times['red'])} times as bright as {REFERENCE}'s, "
+        f"their green ones {span(times['green'])} times and their stern lights {span(times['white'])} times.",
+        "**As the cell runs down** (candela, same direction and wall, by hours of use):", "\n".join(table))) + "\n"
+
+
 def jlcpcb_costs_md(summaries):
     """Four tables for the boards in report/jlcpcb_costs.json: the cost from JLCPCB and what is needed after
     delivery, first for the fully assembled boards, then for those quoted with one face assembled."""
@@ -271,6 +348,7 @@ def compile_report(html_only=False):
     current = [s for s in summaries if s["design"] not in archived]
     costs, finish, costs_one, finish_one = jlcpcb_costs_md(current)
     for mark, text in (("<!-- designs -->", designs_md(current)), ("<!-- overview table -->", overview_md(current)),
+                       ("<!-- brightness -->", brightness_md(current)),
                        ("<!-- jlcpcb cost table -->", costs), ("<!-- after delivery table -->", finish),
                        ("<!-- one-sided cost table -->", costs_one), ("<!-- one-sided after delivery table -->", finish_one)):
         if mark not in md:

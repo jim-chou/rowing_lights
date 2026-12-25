@@ -116,7 +116,7 @@ A section build updates the design's cost tables from `report/cost_model.py` (if
 
 | Path | Holds |
 | --- | --- |
-| `report/front.md` | Title, contents, the overview's hand-written text; the list of designs and the comparison table are generated |
+| `report/front.md` | Title, contents, the overview's hand-written text; the list of designs, the comparison table and the brightness comparison are generated |
 | `report/build.py` | The compiler and the command line |
 | `report/report_check.py`, `report/built_from.json` | The pre-commit check that the report was built from the design files being committed, and the build's record of them (generated; commit it with the PDF) |
 | `report/page_diff.py` | The changed text and pictures of only the changed pages of a generated PDF, against a commit |
