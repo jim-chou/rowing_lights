@@ -1,10 +1,13 @@
 {
-  "note": "The boards of the overview's JLCPCB cost tables (report/build.py, jlcpcb_costs_md()), in order. Figures come from report/cost_model.py. 'parts' and 'work' are hand-written: what the board still needs after delivery. {cell} is the price of the design's battery at 10 boards and {hand} that of the hand-fitted parts of one board, both before shipping, tax and duty. Only boards with their own JLCPCB quote belong here: the d18650 nav and stern boards are estimates.",
+  "note": "The boards of the overview's JLCPCB cost tables (report/build.py, jlcpcb_costs_md()), in order. Figures come from report/cost_model.py. 'parts' and 'work' are hand-written: what the board still needs after delivery. {cell} is the price of the design's battery at 10 boards and {hand} that of the hand-fitted parts of one board, both before shipping, tax and duty. An entry's optional 'quote' replaces figures of the board's quote in these tables only. 'one_sided' holds JLCPCB's Economic quotes with one face assembled: the board's quote.md figures for 10 boards, in full, since the cost model does not have them; 'parts' and 'work' there are what comes on top of the full board's. Only boards with their own JLCPCB quote belong here: the d18650 nav and stern boards are estimates.",
   "boards": [
     {
       "design": "d18650",
       "board": "combined",
       "name": "18650 cell design, combined board (bow or stern)",
+      "quote": {
+        "pcb": 13.0
+      },
       "parts": "Lever switch and USB-B socket ({hand} for both). Two M3 screws and nuts for the switch (not priced). One NCR18650GA cell, unprotected flat top ({cell}). One 2.0 mm jumper cap, about a cent",
       "work": "Solder in the USB-B socket and trim its pins flush, then screw on the lever switch and solder it. Push the cell into its holder, put the cap on the 4/8-hour jumper, and choose bow or stern with the button. Solder the USB-C sockets' shell legs, unless JLCPCB agrees to do it (about $5 for 10 boards, not in the quote)"
     },
@@ -49,6 +52,103 @@
       "name": "RowKraft Beacon copy, USB-C, bow light",
       "parts": "Lever switch ({hand}). The same LiPo pouch ({cell}, before freight and duty)",
       "work": "Bolt on the lever switch and solder it. Cut the plug off the battery's leads and solder them to the board"
+    }
+  ],
+  "one_sided": [
+    {
+      "design": "d18650",
+      "board": "combined",
+      "name": "18650 cell design, port face only",
+      "quoted": "Dec 24, 2026",
+      "quote": {
+        "boards": 10,
+        "pcb": 9.8,
+        "parts": 70.15,
+        "smt": 5.84,
+        "per_board_fees": {
+          "special components": 0.6,
+          "nitrogen reflow": 0.99
+        },
+        "setup": 8.24,
+        "stencil": 1.55,
+        "fixture": 0.0,
+        "extended_fee": 3.09,
+        "extended": 15
+      },
+      "parts": "The 14 parts of the starboard face: cell holder, three green and four white LEDs, button and five small parts. About $6 to $8",
+      "work": "Solder on the 14 parts. The seven LEDs need hot air or a hotplate, and they set the brightness of the starboard and stern lights"
+    },
+    {
+      "design": "updatedSimple",
+      "board": "bow_smt",
+      "name": "updatedSimple, surface-mount bow light, USB face only",
+      "quoted": "Dec 23, 2026",
+      "quote": {
+        "boards": 10,
+        "pcb": 9.8,
+        "parts": 39.82,
+        "smt": 1.6,
+        "per_board_fees": {
+          "special components": 0.3,
+          "nitrogen reflow": 0.99
+        },
+        "setup": 8.24,
+        "stencil": 1.55,
+        "fixture": 0.0,
+        "extended_fee": 3.09,
+        "extended": 8
+      },
+      "parts": "12 green LEDs, the same part JLCPCB fits (LCSC C440448). About $0.60 at JLCPCB's price",
+      "work": "Solder on the 12 green LEDs with paste and hot air. The large pad is the cathode"
+    },
+    {
+      "design": "updatedSimple",
+      "board": "bowstern_smt",
+      "name": "updatedSimple, bow/stern board, USB face only",
+      "quoted": "Dec 24, 2026",
+      "quote": {
+        "boards": 10,
+        "pcb": 9.8,
+        "parts": 30.38,
+        "smt": 1.62,
+        "per_board_fees": {
+          "confirm placement": 0.45,
+          "special components": 0.3,
+          "nitrogen reflow": 0.99
+        },
+        "setup": 8.24,
+        "stencil": 1.55,
+        "fixture": 0.0,
+        "extended_fee": 3.09,
+        "extended": 8
+      },
+      "parts": "Six green LEDs for a bow light (about $1.40) or six white ones for a stern light (about $0.25)",
+      "work": "Solder on the six LEDs for the end of the boat the board is for, with paste and hot air. The large pad is the cathode"
+    },
+    {
+      "design": "RowKraft",
+      "board": "combined_usbc",
+      "name": "RowKraft Beacon copy, USB-C, green LEDs by hand",
+      "quoted": "Dec 24, 2026",
+      "quote": {
+        "boards": 10,
+        "pcb": 9.8,
+        "parts": 25.67,
+        "smt": 0.85,
+        "per_board_fees": {
+          "hand soldering": 3.61,
+          "manual assembly": 1.98,
+          "special components": 0.3,
+          "nitrogen reflow": 0.99
+        },
+        "setup": 8.24,
+        "stencil": 1.55,
+        "fixture": 0.0,
+        "extended_fee": 3.09,
+        "extended": 4
+      },
+      "parts": "Six green 5 mm LEDs (Cree C5SMF-GJE-CW34Q7T2, Mouser). About $1.70",
+      "work": "Solder in the six through-hole green LEDs with an iron"
     }
   ]
 }
