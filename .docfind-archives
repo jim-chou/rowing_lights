@@ -1,0 +1,6 @@
+# Read by ~/.claude/scripts/docfind.py: paths it leaves out of a lookup unless given --all.
+# One glob per line, relative to the repository root. Folders named archive or with
+# "backup" in the name are left out without being listed here.
+designs/preliminary/*
+designs/powerOnly/*
+designs/RowKraft/combined_shortusbc/*
