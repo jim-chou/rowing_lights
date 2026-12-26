@@ -31,6 +31,7 @@ The repo includes design files, simulations, fab outputs and the design report.
 | `common/fab/gerbers_name.py` | The file name of each board's gerbers, `<design>_<board>_gerbers.zip`, made from its folder. The other scripts take the name from here |
 | `common/orders/README.md`, `common/fab/order_lists.py` | Ordering: what to send to JLCPCB for each board, and the DigiKey lists that follow, made from the parts tables in each design's `report/assembly.md` (kits to finish an assembled board, and kits for a bare board). The script writes lists only; it orders nothing |
 | `.ignore` | Keeps old review text out of AI agents' searches (ripgrep reads it, git does not). The files are still there to open by name |
+| `.docfind-archives` | The archived designs and old review text that `~/.claude/scripts/docfind.py` leaves out of a lookup unless given `--all` (it also skips every `archive` and `backup` folder by itself) |
 | `common/fab/KICAD_NOTES.md` | Konnect MCP gaps, `pcbnew` pitfalls and KiCad GUI workarounds (part of `AGENTS.md` until 2026-12-15) |
 | `designs/d18650/sim/RUNNING.md` | Which d18650 simulations to run after a change, and in what order (part of `AGENTS.md` until 2026-12-14) |
 | `requirements.txt` | Python packages for the simulations and the report (numpy, matplotlib, numba, pillow, pymupdf, pypdf, with their dependencies) |
